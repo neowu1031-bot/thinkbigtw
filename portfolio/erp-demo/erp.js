@@ -16,7 +16,7 @@
   const uid = prefix => `${prefix}-${crypto.randomUUID()}`;
   const categories = [['paper','紙品','Paper'],['writing','書寫','Writing'],['filing','收納','Filing'],['tools','事務用品','Office tools']];
   const categoryName = key => { const c = categories.find(c => c[0] === key); return c ? c[en ? 2 : 1] : key; };
-  const modules = [['dashboard','首頁待辦','Overview'],['crm','客戶管理','CRM'],['attendance','員工出勤','Attendance'],['receivables','報價與收款','Quotes & payments'],['products','商品','Products'],['purchases','進貨單','Purchases'],['sales','出貨（銷貨）','Sales / shipping'],['inventory','庫存','Inventory'],['contacts','客戶與供應商','Contacts'],['reports','報表','Reports']];
+  const modules = [['dashboard','首頁待辦','Overview'],['crm','客戶管理','CRM'],['attendance','員工出勤','Attendance'],['receivables','報價與收款','Quotes & payments'],['products','商品','Products'],['purchases','進貨單','Purchases'],['sales','出貨（銷貨）','Sales / shipping'],['inventory','庫存','Inventory'],['payables','應付帳款','Payables'],['aging','帳齡分析','Aging'],['statements','對帳單','Statements'],['checks','票據','Checks'],['contacts','客戶與供應商','Contacts'],['reports','報表','Reports']];
   let view = 'dashboard', search = '', category = '', reportMonth = currentMonth();
   let editing = null, orderLines = [], lineSequence = 0;
   let state, lastSaved = null, volatile = false, corrupt = false;
@@ -74,8 +74,8 @@
       if (status === 'posted' && type === 'sale' && qty > p.stock) throw new Error(t(`${name(p)} 庫存不足：可出貨 ${p.stock}，本單合計 ${qty}。`,`${name(p)} has insufficient stock: ${p.stock} available, ${qty} requested in this order.`));
       if (status === 'posted' && type === 'purchase' && p.stock+qty > 100000000) throw new Error(t('數量超過示範範圍。','Quantity exceeds the demo limit.'));
     }
-    const due = new Date(date+'T12:00:00'); due.setDate(due.getDate()+14);
-    const order = {id,type,date,partyId,partyName:party.name,partyNameEn:party.nameEn,lines:[],total:0,cost:0,status,kind,dueDate:dateKey(due),paid:type==='purchase'||(id.includes('DEMO') && Number(id.split('-').at(-1))%3!==0)};
+    const due = new Date(date+'T12:00:00'); due.setDate(due.getDate()+(type==='purchase'?30:14));
+    const order = {id,type,date,partyId,partyName:party.name,partyNameEn:party.nameEn,lines:[],total:0,cost:0,status,kind,dueDate:dateKey(due),paid:type==='purchase'?id.includes('DEMO'):(id.includes('DEMO') && Number(id.split('-').at(-1))%3!==0)};
     for (const line of lines) {
       const p = data.products.find(p => p.id === line.productId);
       const cost = p.cost;
@@ -110,6 +110,7 @@
       if(!data.attendance.every(a=>str(a.id)&&employees.has(a.employeeId)&&date(a.date)&&/^\d{2}:\d{2}$/.test(a.in)&&(a.out===''||/^\d{2}:\d{2}$/.test(a.out))&&int(a.overtime)))return false;
       if(!data.leaves.every(l=>str(l.id)&&employees.has(l.employeeId)&&date(l.date)&&['annual','sick'].includes(l.kind)&&['pending','approved','rejected'].includes(l.status)))return false;
     }
+    if(!validFinance(data,str,int,date))return false;
     return data.products.every(p => data.movements.filter(m=>m.productId===p.id).reduce((sum,m)=>sum+m.qty,0) === p.stock);
   }
   function storageNotice(message) { $('#storage-status').textContent = message; }
@@ -168,7 +169,7 @@
     $('#module-nav').innerHTML = modules.map(([key,zh,english])=>button('navigate',t(zh,english),`data-view="${key}" ${key===view?'aria-current="page"':''}`)).join('');
     const title = modules.find(m=>m[0]===view);
     content.innerHTML = `<header class="module-head"><h2 id="module-title" tabindex="-1">${t(title[1],title[2])}</h2>${button('export',t('匯出 CSV','Export CSV'))}</header>`;
-    ({dashboard:renderDashboard,crm:()=>renderCRM(content),attendance:()=>renderAttendance(content),receivables:()=>renderReceivables(content),products:renderProducts,purchases:renderOrder,sales:renderOrder,inventory:renderInventory,contacts:renderContacts,reports:renderReports})[view]();
+    ({dashboard:renderDashboard,crm:()=>renderCRM(content),attendance:()=>renderAttendance(content),receivables:()=>renderReceivables(content),payables:()=>renderPayables(content),aging:()=>renderAging(content),statements:()=>renderStatements(content),checks:()=>renderChecks(content),products:renderProducts,purchases:renderOrder,sales:renderOrder,inventory:renderInventory,contacts:renderContacts,reports:renderReports})[view]();
     if (pendingIntent) updatePreview();
     if (focus) $('#module-title').focus({preventScroll:true});
   }
@@ -251,7 +252,7 @@
   }
   function orderTable(orders) {
     return table([t('日期 / 單號','Date / Order'),t('往來對象','Contact'),t('進出貨','Type'),t('數量','Units'),t('金額 / 明細','Amount / Details')],orders.map(o=>[
-      `${escape(o.date)}<br><small title="${escape(o.id)}">${escape(o.id.startsWith('PO-DEMO')||o.id.startsWith('SO-DEMO')?o.id:o.id.slice(0,11))}</small>`,o.type==='sale'?customerLink(o.partyId):escape(en?o.partyNameEn:o.partyName),`<span class="order-status" data-status="${o.status||'posted'}">${statusName(o)}</span>${o.kind==='quote'?`<small>${t('報價','Quote')}</small>`:''}${o.type==='sale'&&posted(o)?`<small class="payment-note">${o.paid===false?t('未付款','Unpaid'):t('已付款','Paid')}${o.paid===false&&o.dueDate?` · ${t('到期','due')} ${escape(o.dueDate)}`:''}</small>`:''}`,number(sum(o.lines,'qty')),
+      `${escape(o.date)}<br><small title="${escape(o.id)}">${escape(o.id.startsWith('PO-DEMO')||o.id.startsWith('SO-DEMO')?o.id:o.id.slice(0,11))}</small>`,o.type==='sale'?customerLink(o.partyId):escape(en?o.partyNameEn:o.partyName),`<span class="order-status" data-status="${o.status||'posted'}">${statusName(o)}</span>${o.kind==='quote'?`<small>${t('報價','Quote')}</small>`:''}${posted(o)?`<small class="payment-note">${o.paid===false?t('未付款','Unpaid'):t('已付款','Paid')}${o.paid===false&&o.dueDate?` · ${t('到期','due')} ${escape(o.dueDate)}`:''}</small>`:''}`,number(sum(o.lines,'qty')),
       `<details><summary>${money(o.total)}</summary><ul class="order-detail">${o.lines.map(l=>`<li>${escape(l.sku)} · ${escape(name(l))}<br>${l.qty} × ${money(l.unit)} = ${money(l.qty*l.unit)}</li>`).join('')}</ul></details><div class="table-actions">${!posted(o)?button('advance-order',o.status==='draft'?t('確認單據','Confirm order'):t('完成出入庫','Post stock'),`data-id="${escape(o.id)}"`):''}${button('print-order',t('檢視 / 列印','View / Print'),`data-id="${escape(o.id)}"`)}</div>`
     ]));
   }
@@ -286,7 +287,9 @@
   }
   function exportCSV() {
     let headers,rows;
-    if(view==='crm'){
+    const finance=financeCSV();
+    if(finance)[headers,rows]=finance;
+    else if(view==='crm'){
       headers=[t('客戶','Customer'),t('階段','Stage'),t('下次跟進','Next follow-up'),t('聯絡紀錄','Notes')];
       rows=state.crm.map(r=>[name(state.customers.find(c=>c.id===r.customerId)),stages().find(s=>s[0]===r.stage)[1],r.next,r.notes.map(n=>n.date+' '+n.text).join(' / ')]);
     } else if(view==='attendance'){
@@ -509,7 +512,7 @@
   function renderAgentData(panel=$('#agent-data')) {
     if(!panel)return;
     if(panel.id==='agent-data')document.querySelectorAll('.ops-agent-nav button').forEach(b=>{if(b.dataset.view===agentView)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
-    if(panel.id==='agent-data' && agentView!=='inventory'){panel.innerHTML='';({dashboard:renderOverview,crm:renderCRM,attendance:renderAttendance,receivables:renderReceivables})[agentView](panel);return;}
+    if(panel.id==='agent-data' && agentView!=='inventory'){panel.innerHTML='';({dashboard:renderOverview,crm:renderCRM,attendance:renderAttendance,receivables:renderReceivables,payables:renderPayables,aging:renderAging,statements:renderStatements,checks:renderChecks})[agentView](panel);return;}
     const products=activeProducts().slice().sort((a,b)=>Number(b.id===agentChange?.id)-Number(a.id===agentChange?.id));
     panel.innerHTML=`<header><span class="eyebrow">${panel.id==='agent-data'?t('03 · 看資料變化','03 · See what changed'):t('兩版同步 · 即時資料','SHARED LIVE RECORDS')}</span><h3>${t('現在的庫存','Stock right now')}</h3><p class="hint">${t('確認後同步更新；底色標出最近一次變動。','Updates after confirmation. Highlight shows the latest change.')}</p></header><div class="agent-stock-scroll" tabindex="0" role="region" aria-label="${t('商品庫存，可上下捲動','Product stock, scroll for more')}"><table><thead><tr><th>${t('商品','Product')}</th><th>${t('現有數量','On hand')}</th><th>${t('提醒','Status')}</th></tr></thead><tbody>${products.map(p=>`<tr data-product="${escape(p.id)}" class="${agentChange?.id===p.id?'agent-changed':''}"><td>${escape(name(p))}</td><td>${agentChange?.id===p.id&&agentChange.before!==p.stock?`<span class="agent-before">${agentChange.before} → </span>`:''}<strong>${p.stock}</strong></td><td>${p.stock<=p.safety?t('需補貨','Low stock'):t('充足','In stock')}</td></tr>`).join('')}</tbody></table></div><h3 class="agent-orders-heading">${t('最近單據','Recent orders')}</h3><div class="agent-orders">${state.orders.slice(-3).reverse().map(o=>`<article class="${agentChange?.orderId===o.id?'agent-changed':''}"><strong>${o.type==='purchase'?t('進貨單','Purchase order'):o.kind==='quote'?t('報價草稿','Quote draft'):t('出貨單','Sales order')}</strong><span>${statusName(o)}</span><small>${escape(o.id)}</small><p>${escape(o.lines.map(l=>name(l)+' × '+l.qty).join(', '))}</p></article>`).join('')||`<p>${t('還沒有單據。確認第一筆操作後會出現在這裡。','No orders yet. Confirm your first action to see it here.')}</p>`}</div>`;
   }
@@ -563,10 +566,10 @@
   }
   function agentRespond(text) {
     pendingIntent=null;$('#agent-preview').innerHTML='';$('#agent-result').textContent='';
-    setTimeout(()=>$('#agent-result').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}),0);
-    if(operationsAgent(text))return;
+    setTimeout(()=>$('#agent-result')?.scrollIntoView?.({block:'nearest',behavior:window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}),0);
+    if(financeAgent(text)||operationsAgent(text))return;
     const intent=parseAgent(text);
-    if(!intent){$('#agent-result').innerHTML=`<p>${t('這個示範版還聽不懂這句。可以問：今天營收、今天的打卡紀錄、待跟進客戶、未收款、某商品還剩多少；或下指令：售出／進貨某商品幾個、開報價、請假。','This demo does not understand that yet. Try: today’s revenue, today’s clock-ins, follow-ups, unpaid invoices, stock of a product; or: sell/receive a quantity, create a quote, request leave.')}</p>${agentExamples.slice(0,3).map(([zh,english])=>button('agent-example',escape(t(zh,english)),`data-text="${escape(t(zh,english))}"`)).join('')}`;return;}
+    if(!intent){$('#agent-result').innerHTML=`<p>${t('這個示範版還聽不懂這句。可以問：今天營收、今天的打卡紀錄、待跟進客戶、未收款、欠廠商多少、下週要兌現的票、帳齡、對帳單、某商品還剩多少；或下指令：售出／進貨某商品幾個、開報價、請假、付清某供應商、登記收票。','This demo does not understand that yet. Try: today’s revenue, today’s clock-ins, follow-ups, unpaid invoices, what we owe suppliers, checks due next week, aging, a customer statement, stock of a product; or: sell/receive a quantity, create a quote, request leave, pay a supplier, record a check.')}</p>${agentExamples.slice(0,3).map(([zh,english])=>button('agent-example',escape(t(zh,english)),`data-text="${escape(t(zh,english))}"`)).join('')}`;return;}
     if(intent.type==='stock'){const p=state.products.find(p=>p.id===intent.productId);$('#agent-result').innerHTML=`<p>${escape(name(p))} · ${p.stock} ${t('件；安全量','units; safety stock')} ${p.safety}</p>${button('agent-product',t('點我看明細 →','View details →'),`data-id="${escape(p.id)}"`)}`;return;}
     if(intent.type==='insight'){const r=insights(intent.key);$('#agent-result').innerHTML=`<p>${escape(r.message).replace(/\n/g,'<br>')}</p>${button('insight-detail',t('點我看明細 →','View details →'),`data-detail="${intent.key}"`)}`;return;}
     pendingIntent=intent;$('#agent-result').textContent=t('請檢查下方內容；按確認後才會寫入。','Review the fields below. Nothing changes until you confirm.');
@@ -611,7 +614,7 @@
     const extras=document.createElement('div');extras.className='help-tools';
     document.querySelectorAll('.workspace-tools > button').forEach(el=>extras.append(el));
     help.append(extras);
-    $('.erp-layout').insertAdjacentHTML('beforebegin',`<section id="agent-workspace" hidden><div class="agent-intro"><span class="eyebrow">${t('你的營運工作台','YOUR OPERATIONS DESK')}</span><h2>${t('說一句，處理今天的營運。','One request. Run today’s operations.')}</h2><p>${t('客戶跟進、請假、報價與庫存。每次修改都由你確認。','Follow-ups, leave, quotes and stock. You confirm every change.')}</p></div><div class="agent-desk"><section class="agent-conversation" aria-label="${t('操作與確認','Request and confirmation')}"><span class="eyebrow">${t('01 · 說出要做的事','01 · Make a request')}</span><form id="agent-form"><label for="agent-input">${t('想處理什麼事？','What would you like to do?')}</label><div class="agent-input-row"><input id="agent-input" maxlength="300" autocomplete="off" placeholder="${t('例如：A4 再生影印紙 售出 5 個給 C01','Example: Sell 5 A4 recycled paper to C01')}" required><button type="submit" class="primary">${t('送出指令','Preview action')}</button><button type="button" id="voice-button" hidden>${t('語音輸入','Voice input')}</button></div></form><div id="agent-result" role="status" aria-live="polite"></div><div id="agent-preview"></div><p id="voice-note" class="hint" hidden></p><div class="agent-examples">${agentExamples.map(([zh,english])=>button('agent-example',escape(t(zh,english)),`data-text="${escape(t(zh,english))}"`)).join('')}</div><p class="hint">${t('本機示範：依範例辨識文字，未連接 AI 或正式資料。先確認，才會改動資料。','Local demo: recognizes example patterns; no AI or live business connection. Changes require your confirmation.')}</p></section><section id="agent-data" aria-label="${t('庫存與單據','Stock and orders')}"></section></div></section>`);
+    $('.erp-layout').insertAdjacentHTML('beforebegin',`<section id="agent-workspace" hidden><div class="agent-intro"><span class="eyebrow">${t('你的營運工作台','YOUR OPERATIONS DESK')}</span><h2>${t('說一句，處理今天的營運。','One request. Run today’s operations.')}</h2><p>${t('客戶跟進、請假、報價、庫存、應付與票據。每次修改都由你確認。','Follow-ups, leave, quotes, stock, payables and checks. You confirm every change.')}</p></div><div class="agent-desk"><section class="agent-conversation" aria-label="${t('操作與確認','Request and confirmation')}"><span class="eyebrow">${t('01 · 說出要做的事','01 · Make a request')}</span><form id="agent-form"><label for="agent-input">${t('想處理什麼事？','What would you like to do?')}</label><div class="agent-input-row"><input id="agent-input" maxlength="300" autocomplete="off" placeholder="${t('例如：A4 再生影印紙 售出 5 個給 C01','Example: Sell 5 A4 recycled paper to C01')}" required><button type="submit" class="primary">${t('送出指令','Preview action')}</button><button type="button" id="voice-button" hidden>${t('語音輸入','Voice input')}</button></div></form><div id="agent-result" role="status" aria-live="polite"></div><div id="agent-preview"></div><p id="voice-note" class="hint" hidden></p><div class="agent-examples">${agentExamples.map(([zh,english])=>button('agent-example',escape(t(zh,english)),`data-text="${escape(t(zh,english))}"`)).join('')}</div><p class="hint">${t('本機示範：依範例辨識文字，未連接 AI 或正式資料。先確認，才會改動資料。','Local demo: recognizes example patterns; no AI or live business connection. Changes require your confirmation.')}</p></section><section id="agent-data" aria-label="${t('庫存與單據','Stock and orders')}"></section></div></section>`);
     document.body.insertAdjacentHTML('beforeend',`<div id="undo-toast" hidden><span role="status"></span>${button('undo',t('復原','Undo'))}</div><dialog id="command-dialog" aria-labelledby="command-title"><header class="assistant-top"><h2 id="command-title">${t('搜尋與指令','Search and commands')}</h2>${button('close-dialog',t('關閉','Close'))}</header><label>${t('搜尋商品、客戶、單據或功能','Search products, customers, orders or actions')}<input id="command-search" type="search" autocomplete="off"></label><p class="hint">${t('↑ ↓ 選擇 · Enter 開啟 · Esc 關閉','↑ ↓ select · Enter open · Esc close')}</p><div id="command-results"></div></dialog><dialog id="detail-dialog" aria-labelledby="detail-title"><header class="assistant-top"><h2 id="detail-title"></h2>${button('close-dialog',t('關閉','Close'))}</header><div id="detail-body"></div></dialog>`);
     document.querySelectorAll('dialog').forEach(dialog=>{
       dialog.addEventListener('keydown',event=>{
@@ -714,9 +717,11 @@
   });
 
   let agentView='inventory', customerId='C01', overdueOnly=false;
+  const agentViews=['dashboard','crm','attendance','receivables','payables','aging','statements','checks','inventory'];
   const stages=()=>[['talk',t('洽談','Discussion')],['quote',t('報價','Quotation')],['won',t('成交','Won')],['lost',t('流失','Lost')]];
   function offsetDate(days){const d=new Date();d.setDate(d.getDate()+days);return dateKey(d);}
   function upgradeOperations(data){
+    upgradeFinance(data);
     if(data.operationsVersion===1)return;
     data.customers[0].name='鼎成文具（虛構）';data.customers[0].nameEn='Dingcheng Stationery (fictional)';
     data.customers[0].contact='王老闆（虛構）';data.customers[0].contactEn='Mr Wang (fictional)';
@@ -728,7 +733,7 @@
   function customerLink(id){const c=state.customers.find(c=>c.id===id);return c?button('ops-customer',escape(name(c)),`data-id="${escape(id)}" class="text-link"`):escape(id);}
   function unpaid(){return state.orders.filter(o=>o.type==='sale'&&posted(o)&&!o.paid);}
   function overdue(o,days=0){return o.dueDate<offsetDate(-days);}
-  function morning(){const due=unpaid().filter(o=>overdue(o));return t(`今天營收 ${money(sum(salesFor(currentMonth()).filter(o=>o.date===today()),'total'))}；${state.orders.filter(o=>o.type==='sale'&&!posted(o)).length} 張單待出貨、${lowStock().length} 項商品需補貨。逾期應收 ${due.length} 筆，${state.crm.filter(c=>c.next&&c.next<=today()).length} 位客戶待跟進；今天已有 ${state.attendance.filter(a=>a.date===today()).length} 人打卡。`,`Today's revenue is ${money(sum(salesFor(currentMonth()).filter(o=>o.date===today()),'total'))}; ${state.orders.filter(o=>o.type==='sale'&&!posted(o)).length} orders await shipping and ${lowStock().length} products need replenishment. ${due.length} payments are overdue, ${state.crm.filter(c=>c.next&&c.next<=today()).length} customers need follow-up, and ${state.attendance.filter(a=>a.date===today()).length} people have clocked in.`);}
+  function morning(){const due=unpaid().filter(o=>overdue(o));return t(`今天營收 ${money(sum(salesFor(currentMonth()).filter(o=>o.date===today()),'total'))}；${state.orders.filter(o=>o.type==='sale'&&!posted(o)).length} 張單待出貨、${lowStock().length} 項商品需補貨。逾期應收 ${due.length} 筆，${state.crm.filter(c=>c.next&&c.next<=today()).length} 位客戶待跟進；今天已有 ${state.attendance.filter(a=>a.date===today()).length} 人打卡。${financeBrief()}`,`Today's revenue is ${money(sum(salesFor(currentMonth()).filter(o=>o.date===today()),'total'))}; ${state.orders.filter(o=>o.type==='sale'&&!posted(o)).length} orders await shipping and ${lowStock().length} products need replenishment. ${due.length} payments are overdue, ${state.crm.filter(c=>c.next&&c.next<=today()).length} customers need follow-up, and ${state.attendance.filter(a=>a.date===today()).length} people have clocked in.${financeBrief()}`);}
   function renderOverview(target){target.insertAdjacentHTML('beforeend',`<section class="morning"><h3>${t('今日營運 · 晨報','Today · Morning brief')}</h3><p>${morning()}</p></section><div class="ops-metrics">${[[t('今日營收','Today’s revenue'),money(sum(salesFor(currentMonth()).filter(o=>o.date===today()),'total')),'sales'],[t('待出貨','Awaiting shipment'),state.orders.filter(o=>o.type==='sale'&&!posted(o)).length,'receivables'],[t('缺貨提醒','Low stock'),lowStock().length,'inventory'],[t('逾期應收','Overdue payments'),unpaid().filter(o=>overdue(o)).length,'receivables'],[t('今日出勤','Clocked in today'),state.attendance.filter(a=>a.date===today()).length,'attendance'],[t('待跟進客戶','Follow-ups due'),state.crm.filter(c=>c.next&&c.next<=today()).length,'crm']].map(([label,value,v])=>button('ops-view',`<small>${label}</small><strong>${value}</strong>`,`data-view="${v}"`)).join('')}</div>`);}
   function renderCRM(target){
     const record=state.crm.find(c=>c.customerId===customerId)||state.crm[0],c=state.customers.find(c=>c.id===record.customerId);
@@ -742,11 +747,11 @@
     const rows=state.orders.filter(o=>o.type==='sale'&&(!overdueOnly||(posted(o)&&!o.paid&&overdue(o,30)))).slice().reverse();
     target.insertAdjacentHTML('beforeend',`<p class="hint">${t('報價 → 確認訂單 → 出貨扣庫存 → 登記收款。金額均為虛構交易示範。','Quote → confirm order → ship and deduct stock → record payment. All amounts are fictional transaction data.')}</p><form data-ops-form="quote" class="edit-panel"><div class="form-grid"><label>${t('客戶','Customer')}<select name="customerId">${options(state.customers.map(c=>[c.id,name(c)]),customerId)}</select></label><label>${t('商品','Product')}<select name="productId">${options(activeProducts().map(p=>[p.id,name(p)]),'P001')}</select></label><label>${t('數量','Quantity')}<input name="qty" type="number" min="1" max="100000" step="1" value="50" required></label></div><div class="form-actions"><button class="primary">${t('建立報價草稿','Create quote draft')}</button></div></form><label class="check-label"><input type="checkbox" data-ops-overdue ${overdueOnly?'checked':''}>${t('只看逾期超過 30 天','Only overdue by more than 30 days')}</label>${table([t('單號 / 客戶','Order / Customer'),t('狀態','Status'),t('應收金額','Amount'),t('到期日','Due date'),t('下一步','Next step')],rows.map(o=>[`${escape(o.id)}<br>${customerLink(o.partyId)}`,o.status==='draft'?t('報價草稿','Quote draft'):o.status==='confirmed'?t('待出貨','Awaiting shipment'):o.paid?t('已收款','Paid'):t('待收款','Unpaid'),money(o.total),`<span class="${!o.paid&&posted(o)&&overdue(o)?'warning':''}">${o.dueDate}</span>`,!posted(o)?button('advance-order',o.status==='draft'?t('轉訂單','Convert to order'):t('出貨扣庫存','Ship & deduct stock'),`data-id="${o.id}"`):!o.paid?button('ops-pay',t('登記收款','Record payment'),`data-id="${o.id}"`):'—']))}`);
   }
-  function opsNavigate(v){if(mode==='agent'&&['dashboard','crm','attendance','receivables','inventory'].includes(v)){agentView=v;renderAgentData();}else navigate(v);}
+  function opsNavigate(v){if(mode==='agent'&&agentViews.includes(v)){agentView=v;renderAgentData();}else navigate(v);}
   function createQuote(data,customerId,productId,qty){const p=data.products.find(p=>p.id===productId);addOrder(data,'sale',customerId,[{productId,qty,unit:p?.price}],today(),uid('QT'),'draft','quote');const c=data.crm.find(c=>c.customerId===customerId);if(c.stage!=='won')c.stage='quote';}
   function createLeave(data,employeeId,date,kind){if(!data.employees.some(e=>e.id===employeeId)||!/^\d{4}-\d{2}-\d{2}$/.test(date)||!['annual','sick'].includes(kind))throw Error(t('請檢查員工、日期與假別。','Check employee, date and leave type.'));if(data.leaves.some(l=>l.employeeId===employeeId&&l.date===date&&l.status!=='rejected'))throw Error(t('這一天已有請假申請。','A leave request already exists for this date.'));data.leaves.push({id:uid('LV'),employeeId,date,kind,status:'pending'});}
   function setupOperations(){
-    $('#agent-data').insertAdjacentHTML('beforebegin',`<nav class="ops-agent-nav" aria-label="${t('營運模組','Operations modules')}">${modules.filter(m=>['dashboard','crm','attendance','receivables','inventory'].includes(m[0])).map(([v,zh,english])=>button('ops-view',t(zh,english),`data-view="${v}"`)).join('')}</nav>`);
+    $('#agent-data').insertAdjacentHTML('beforebegin',`<nav class="ops-agent-nav" aria-label="${t('營運模組','Operations modules')}">${modules.filter(m=>agentViews.includes(m[0])).map(([v,zh,english])=>button('ops-view',t(zh,english),`data-view="${v}"`)).join('')}</nav>`);
     $('.agent-examples').insertAdjacentHTML('beforeend',[[t('王老闆說下週要下單，幫我記下來、週一提醒我','Mr Wang will order next week; note this and remind me Monday')],[t('小陳明天請特休一天','Chen needs annual leave tomorrow')],[t('這個月誰加班最多','Who has the most overtime this month')],[t('幫鼎成開一張報價，A4 紙 50 箱','Quote 50 boxes of A4 paper for Dingcheng')],[t('哪些客戶超過 30 天沒付款','Which payments are over 30 days overdue')],[t('每日晨報','Morning brief')]].map(([q])=>button('agent-example',escape(q),`data-text="${escape(q)}"`)).join(''));
     document.addEventListener('submit',e=>{const f=e.target;if(!f.dataset.opsForm)return;e.preventDefault();if(!f.reportValidity())return;const fields=Object.fromEntries(new FormData(f));try{transact(data=>{if(f.dataset.opsForm==='crm'){const r=data.crm.find(c=>c.customerId===fields.customerId);r.stage=fields.stage;r.next=fields.next;if(fields.note.trim())r.notes.push({date:today(),text:fields.note.trim()});}if(f.dataset.opsForm==='quote')createQuote(data,fields.customerId,fields.productId,Number(fields.qty));if(f.dataset.opsForm==='leave')createLeave(data,fields.employeeId,fields.date,fields.kind);});if(f.id==='ops-agent-confirm'){$('#agent-preview').innerHTML='';$('#agent-result').textContent=t('已儲存，兩版資料同步。','Saved. Both modes are in sync.');}render();announce(t('已儲存，兩版資料同步。','Saved. Both modes are in sync.'));}catch(error){announce(error.message);$('#agent-result').textContent=error.message;}});
     document.addEventListener('change',e=>{if(e.target.hasAttribute('data-ops-overdue')){overdueOnly=e.target.checked;render();}});
@@ -767,5 +772,244 @@
     return false;
   }
 
-  load();upgradeOperations(state);setupWorkspace();setupOperations();render();
+
+  // P1 finance: payables, aging, statements and checks. Amounts are integer cents; all parties are fictional.
+  let apSupplier='S01', apOverdueOnly=false, agingKind='ar', stmtKind='ar', stmtParty='C01', stmtMonth=currentMonth(), checkFilter='';
+  const daysFrom=(from,to=today())=>Math.round((new Date(to+'T12:00:00')-new Date(from+'T12:00:00'))/86400000);
+  const parties=kind=>kind==='ap'?state.suppliers:state.customers;
+  const partyName=(kind,id)=>{const p=parties(kind).find(p=>p.id===id);return p?name(p):id;};
+  const methodName=m=>({transfer:t('匯款','Bank transfer'),cash:t('現金','Cash'),check:t('開票','Check')}[m]||m);
+  const buckets=()=>[['current',t('未到期','Not yet due')],['d30',t('逾期 1–30 天','1–30 days')],['d60',t('31–60 天','31–60 days')],['d90',t('61–90 天','61–90 days')],['d90plus',t('90 天以上','Over 90 days')]];
+  function bucketOf(dueDate){const d=daysFrom(dueDate);return d<=0?'current':d<=30?'d30':d<=60?'d60':d<=90?'d90':'d90plus';}
+  function upgradeFinance(data){
+    if(data.financeVersion===1)return;
+    // Seeded purchases: every fourth one is on 30-day terms and still unpaid.
+    for(const o of data.orders)if(o.type==='purchase'&&o.id.startsWith('PO-DEMO-')){const due=new Date(o.date+'T12:00:00');due.setDate(due.getDate()+30);o.dueDate=dateKey(due);o.paid=Number(o.id.split('-').at(-1))%4!==0;}
+    const s=id=>data.suppliers.some(p=>p.id===id),c=id=>data.customers.some(p=>p.id===id);
+    data.openItems=[['OB-AR-01','ar','C03',-100,-70,186000],['OB-AR-02','ar','C06',-135,-105,94500],['OB-AP-01','ap','S02',-125,-95,243000],['OB-AP-02','ap','S04',-96,-66,128000],['OB-AP-03','ap','S01',-70,-40,76000]].filter(r=>r[1]==='ar'?c(r[2]):s(r[2])).map(([id,kind,partyId,d,due,amount])=>({id,kind,partyId,date:offsetDate(d),dueDate:offsetDate(due),amount,paid:false}));
+    data.payments=[];
+    data.checks=[['CK-001','DM100231','received','C02',126000,-20,5,'open'],['CK-002','DM100245','received','C04',158000,-10,9,'open'],['CK-003','DM100198','received','C05',82000,-40,-2,'open'],['CK-004','DM100260','received','C07',210000,-5,45,'open'],['CK-005','DM100152','received','C01',63000,-60,-30,'cleared'],['CK-006','TB200081','issued','S03',185000,-15,9,'open'],['CK-007','TB200084','issued','S05',99000,-3,28,'open'],['CK-008','TB200077','issued','S01',112000,-50,-20,'cleared']].filter(r=>r[2]==='received'?c(r[3]):s(r[3])).map(([id,no,kind,partyId,amount,issue,due,status])=>({id,no,kind,partyId,amount,issueDate:offsetDate(issue),dueDate:offsetDate(due),status,...(status==='cleared'?{clearedDate:offsetDate(due)}:{})}));
+    data.financeVersion=1;
+  }
+  function validFinance(data,str,int,date){
+    if(data.financeVersion===undefined)return true;
+    if(data.financeVersion!==1||!['openItems','payments','checks'].every(k=>Array.isArray(data[k])))return false;
+    const cust=new Set(data.customers.map(c=>c.id)),sup=new Set(data.suppliers.map(s=>s.id));
+    if(!data.orders.every(o=>(!o.paidDate||date(o.paidDate))&&(!o.paymentId||str(o.paymentId))))return false;
+    if(!data.openItems.every(i=>i&&str(i.id)&&['ar','ap'].includes(i.kind)&&(i.kind==='ar'?cust:sup).has(i.partyId)&&date(i.date)&&date(i.dueDate)&&int(i.amount)&&typeof i.paid==='boolean'&&(!i.paidDate||date(i.paidDate))))return false;
+    if(!data.payments.every(p=>p&&str(p.id)&&sup.has(p.partyId)&&date(p.date)&&['transfer','cash','check'].includes(p.method)&&int(p.amount)&&Array.isArray(p.refs)&&p.refs.length&&p.refs.every(str)&&(!p.checkId||str(p.checkId))))return false;
+    return data.checks.every(c=>c&&str(c.id)&&str(c.no)&&['received','issued'].includes(c.kind)&&(c.kind==='received'?cust:sup).has(c.partyId)&&int(c.amount)&&c.amount>0&&date(c.issueDate)&&date(c.dueDate)&&['open','cleared'].includes(c.status)&&(!c.clearedDate||date(c.clearedDate)));
+  }
+  // One list for both sides: posted orders plus opening balances carried over from the previous system.
+  function ledgerItems(kind,data=state){
+    const orders=data.orders.filter(o=>o.type===(kind==='ap'?'purchase':'sale')&&posted(o)).map(o=>({ref:o.id,source:'order',partyId:o.partyId,date:o.date,dueDate:o.dueDate||o.date,amount:o.total,paid:o.paid!==false,paidDate:o.paidDate||'',paymentId:o.paymentId||''}));
+    const opening=(data.openItems||[]).filter(i=>i.kind===kind).map(i=>({ref:i.id,source:'opening',partyId:i.partyId,date:i.date,dueDate:i.dueDate,amount:i.amount,paid:i.paid,paidDate:i.paidDate||'',paymentId:i.paymentId||''}));
+    return [...opening,...orders];
+  }
+  const outstanding=(kind,partyId)=>ledgerItems(kind).filter(i=>!i.paid&&(!partyId||i.partyId===partyId)).sort((a,b)=>a.dueDate.localeCompare(b.dueDate));
+  const docName=i=>i.source==='opening'?t('期初未結','Opening balance'):i.ref.startsWith('PO')?t('進貨','Purchase'):t('銷貨','Sale');
+  function agingRows(kind){
+    const rows=new Map();
+    for(const i of outstanding(kind)){const r=rows.get(i.partyId)||{partyId:i.partyId,current:0,d30:0,d60:0,d90:0,d90plus:0,total:0};r[bucketOf(i.dueDate)]+=i.amount;r.total+=i.amount;rows.set(i.partyId,r);}
+    return [...rows.values()].sort((a,b)=>b.total-a.total);
+  }
+  function findItem(data,kind,ref){
+    const o=data.orders.find(o=>o.id===ref&&o.type===(kind==='ap'?'purchase':'sale')&&posted(o));
+    if(o)return {paid:o.paid!==false,partyId:o.partyId,amount:o.total,settle(date,id){o.paid=true;o.paidDate=date;o.paymentId=id;}};
+    const i=(data.openItems||[]).find(i=>i.id===ref&&i.kind===kind);
+    return i?{paid:i.paid,partyId:i.partyId,amount:i.amount,settle(date,id){i.paid=true;i.paidDate=date;i.paymentId=id;}}:null;
+  }
+  const nextId=(rows,prefix)=>{let n=rows.length+1;while(rows.some(r=>r.id===`${prefix}-${String(n).padStart(3,'0')}`))n++;return `${prefix}-${String(n).padStart(3,'0')}`;};
+  function createCheck(data,kind,partyId,amount,dueDate,no=''){
+    if(!['received','issued'].includes(kind)||!(kind==='received'?data.customers:data.suppliers).some(p=>p.id===partyId))throw Error(t('請選擇票據往來對象。','Choose who the check is from or to.'));
+    if(!Number.isSafeInteger(amount)||amount<=0||amount>10000000000)throw Error(t('票面金額請填 1 元以上的有效金額。','Enter a check amount of at least NT$ 1.'));
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(dueDate)||dueDate<offsetDate(-365))throw Error(t('請填有效的到期日。','Enter a valid due date.'));
+    const id=nextId(data.checks,'CK');no=String(no||'').trim().slice(0,30)||(kind==='received'?'DM':'TB')+String(300000+data.checks.length+1);
+    if(data.checks.some(c=>c.no===no&&c.kind===kind))throw Error(t('票號已登記過。','This check number is already recorded.'));
+    data.checks.push({id,no,kind,partyId,amount,issueDate:today(),dueDate,status:'open'});return id;
+  }
+  function createPayment(data,partyId,refs,method,checkDue){
+    if(!data.suppliers.some(s=>s.id===partyId))throw Error(t('請選擇供應商。','Choose a supplier.'));
+    if(!refs.length)throw Error(t('請至少勾選一筆應付帳款。','Select at least one payable.'));
+    if(!['transfer','cash','check'].includes(method))throw Error(t('請選擇付款方式。','Choose a payment method.'));
+    const items=refs.map(ref=>findItem(data,'ap',ref));
+    if(items.some(i=>!i||i.paid||i.partyId!==partyId))throw Error(t('所選帳款已付清或不屬於此供應商，請重新整理清單。','A selected payable is already paid or belongs to another supplier.'));
+    const id=nextId(data.payments,'PAY'),amount=items.reduce((n,i)=>n+i.amount,0),payment={id,date:today(),partyId,method,amount,refs:[...refs]};
+    if(method==='check')payment.checkId=createCheck(data,'issued',partyId,amount,checkDue||offsetDate(30));
+    items.forEach(i=>i.settle(today(),id));data.payments.push(payment);return id;
+  }
+  function statement(kind,partyId,month){
+    const start=month+'-01',items=ledgerItems(kind).filter(i=>i.partyId===partyId),events=[];
+    for(const i of items){
+      events.push({date:i.date,doc:i.ref,desc:docName(i),inc:i.amount,dec:0,order:0});
+      if(i.paid)events.push({date:i.paidDate||i.date,doc:i.paymentId||i.ref,desc:i.paymentId?t('付款單','Payment'):i.paidDate?(kind==='ap'?t('付款','Payment'):t('收款','Receipt')):t('貨到現結','Paid on delivery'),inc:0,dec:i.amount,order:1,key:i.paymentId});
+    }
+    // Merge one payment slip that settles several documents into a single row.
+    const merged=[];for(const e of events){const m=e.key&&merged.find(r=>r.key===e.key);if(m)m.dec+=e.dec;else merged.push({...e});}
+    merged.sort((a,b)=>a.date.localeCompare(b.date)||a.order-b.order);
+    const opening=merged.filter(e=>e.date<start).reduce((n,e)=>n+e.inc-e.dec,0);
+    let balance=opening;const rows=merged.filter(e=>e.date.startsWith(month)).map(e=>({...e,balance:balance+=e.inc-e.dec}));
+    return {opening,rows,closing:balance,inc:sum(rows,'inc'),dec:sum(rows,'dec')};
+  }
+  const financeMonths=()=>[...new Set([currentMonth(),...state.orders.map(o=>o.date.slice(0,7))])].sort().reverse();
+  const finStat=(label,value,v)=>button('ops-view',`<small>${label}</small><strong>${value}</strong>`,`data-view="${v}"`);
+  function dueLabel(i){const d=daysFrom(i.dueDate);return d>0?`<span class="warning">${t(`逾期 ${d} 天`,`${d} days overdue`)}</span>`:d===0?t('今天到期','Due today'):t(`${-d} 天後到期`,`Due in ${-d} days`);}
+  function statementTable(kind,partyId,month){
+    const s=statement(kind,partyId,month);
+    return table([t('日期','Date'),t('單號','Document'),t('摘要','Description'),t('增加','Charges'),kind==='ap'?t('已付','Paid'):t('已收','Received'),t('餘額','Balance')],[['—','—',t('前期餘額','Balance brought forward'),'','',money(s.opening)],...s.rows.map(r=>[escape(r.date),escape(r.doc),escape(r.desc),r.inc?money(r.inc):'',r.dec?money(r.dec):'',money(r.balance)]),['','',`<strong>${t('本期合計 / 期末餘額','Period total / closing balance')}</strong>`,money(s.inc),money(s.dec),`<strong>${money(s.closing)}</strong>`]],'statement-table');
+  }
+  const payItems=items=>items.map(i=>`<label class="check-label"><input type="checkbox" name="ref" value="${escape(i.ref)}" checked>${escape(i.ref)} · ${docName(i)} · ${money(i.amount)} · ${t('到期','due')} ${escape(i.dueDate)}</label>`).join('');
+  const methodField=selected=>`<label>${t('付款方式','Method')}<select name="method">${options([['transfer',methodName('transfer')],['cash',methodName('cash')],['check',methodName('check')]],selected)}</select></label><label>${t('支票到期日（開票才需要）','Check due date (checks only)')}<input name="checkDue" type="date" value="${offsetDate(30)}"></label>`;
+  function renderPayables(target){
+    const all=outstanding('ap'),late=all.filter(i=>daysFrom(i.dueDate)>0),paidMonth=state.payments.filter(p=>p.date.startsWith(currentMonth()));
+    if(!state.suppliers.some(s=>s.id===apSupplier))apSupplier=state.suppliers[0].id;
+    const mine=outstanding('ap',apSupplier),rows=apOverdueOnly?late:all;
+    target.insertAdjacentHTML('beforeend',`<p class="hint">${t('進貨入庫 → 產生應付（月結 30 天）→ 開付款單（匯款、現金或開票）→ 供應商對帳。金額均為虛構示範。','Receive stock → payable on 30-day terms → payment (transfer, cash or check) → supplier reconciliation. All amounts are fictional.')}</p><div class="ops-metrics">${finStat(t('應付總額','Total payable'),money(sum(all,'amount')),'aging')}${finStat(t('已逾期應付','Overdue payables'),`${late.length} · ${money(sum(late,'amount'))}`,'aging')}${finStat(t('本月已付','Paid this month'),money(sum(paidMonth,'amount')),'statements')}</div>`
+      +`<section class="erp-panel"><h3>${t('開付款單','New payment')}</h3><form data-fin-form="payment" class="edit-panel"><div class="form-grid"><label>${t('供應商','Supplier')}<select name="partyId" data-fin-supplier>${options(state.suppliers.map(s=>[s.id,name(s)]),apSupplier)}</select></label>${methodField('transfer')}</div><fieldset class="pay-items"><legend class="hint">${t('勾選這次要付的帳款','Select the payables to settle')}</legend>${mine.length?payItems(mine):`<p class="empty-state">${t('這家供應商目前沒有未付帳款。','No unpaid amounts for this supplier.')}</p>`}</fieldset><div class="form-actions"><output class="order-total">${t('未付合計 ','Unpaid total ')}${money(sum(mine,'amount'))}</output><button class="primary" ${mine.length?'':'disabled'}>${t('建立付款單','Create payment')}</button></div></form></section>`
+      +`<section class="erp-panel"><h3>${t('應付一覽','Payables')}</h3><label class="check-label"><input type="checkbox" data-fin-overdue ${apOverdueOnly?'checked':''}>${t('只看逾期應付','Overdue only')}</label>${table([t('單號 / 供應商','Document / Supplier'),t('日期','Date'),t('到期日','Due date'),t('金額','Amount'),t('狀態','Status')],rows.map(i=>[`${escape(i.ref)}<br>${escape(partyName('ap',i.partyId))}`,escape(i.date),escape(i.dueDate),money(i.amount),dueLabel(i)]))}</section>`
+      +`<section class="erp-panel"><h3>${t('付款單紀錄','Payment history')}</h3>${table([t('付款單','Payment'),t('日期','Date'),t('供應商','Supplier'),t('方式','Method'),t('金額','Amount'),t('沖銷單據','Settled documents')],state.payments.slice().reverse().map(p=>[escape(p.id),escape(p.date),escape(partyName('ap',p.partyId)),methodName(p.method)+(p.checkId?`<br><small>${escape(state.checks.find(c=>c.id===p.checkId)?.no||'')}</small>`:''),money(p.amount),escape(p.refs.join(', '))]))}</section>`
+      +`<section class="erp-panel"><h3>${t('供應商對帳','Supplier reconciliation')} · ${escape(partyName('ap',apSupplier))} · ${escape(currentMonth())}</h3>${statementTable('ap',apSupplier,currentMonth())}<p class="hint">${t('前期餘額＋本期進貨－本期付款＝期末餘額，可與供應商寄來的對帳單逐筆核對。其他月份請到「對帳單」。','Balance brought forward + purchases − payments = closing balance; compare line by line with the supplier’s statement. Other months are under Statements.')}</p></section>`);
+  }
+  function renderAging(target){
+    const rows=agingRows(agingKind),kind=agingKind;
+    const totals=Object.fromEntries(buckets().map(([k])=>[k,rows.reduce((n,r)=>n+r[k],0)]));
+    target.insertAdjacentHTML('beforeend',`<div class="toolbar"><label>${t('帳款類型','Ledger')}<select data-fin-aging>${options([['ar',t('應收帳款（客戶欠我們）','Receivables (customers owe us)')],['ap',t('應付帳款（我們欠廠商）','Payables (we owe suppliers)')]],kind)}</select></label></div><p class="hint">${t('依到期日起算逾期天數，分 30／60／90 天四段；含期初未結帳款。','Grouped by days past the due date into 30 / 60 / 90-day bands; includes opening balances.')}</p>${chart(buckets().map(([k,label])=>({label:label.replace(/^逾期 /,''),value:totals[k],display:money(totals[k])})),t('帳齡分布','Aging distribution'))}${table([kind==='ap'?t('供應商','Supplier'):t('客戶','Customer'),...buckets().map(b=>b[1]),t('合計','Total')],[...rows.map(r=>[kind==='ar'?customerLink(r.partyId):escape(partyName('ap',r.partyId)),...buckets().map(([k])=>`<span class="${['d60','d90','d90plus'].includes(k)&&r[k]?'warning':''}">${r[k]?money(r[k]):'—'}</span>`),`<strong>${money(r.total)}</strong>`]),...(rows.length?[[`<strong>${t('合計','Total')}</strong>`,...buckets().map(([k])=>money(totals[k])),`<strong>${money(rows.reduce((n,r)=>n+r.total,0))}</strong>`]]:[])],'aging-table')}`);
+  }
+  function renderStatements(target){
+    if(!parties(stmtKind).some(p=>p.id===stmtParty))stmtParty=parties(stmtKind)[0].id;
+    const s=statement(stmtKind,stmtParty,stmtMonth);
+    target.insertAdjacentHTML('beforeend',`<div class="toolbar"><label>${t('對象','Type')}<select data-fin-stmt="kind">${options([['ar',t('客戶對帳單','Customer statement')],['ap',t('供應商對帳','Supplier reconciliation')]],stmtKind)}</select></label><label>${stmtKind==='ap'?t('供應商','Supplier'):t('客戶','Customer')}<select data-fin-stmt="party">${options(parties(stmtKind).map(p=>[p.id,name(p)]),stmtParty)}</select></label><label>${t('月份','Month')}<select data-fin-stmt="month">${options(financeMonths().map(m=>[m,m]),stmtMonth)}</select></label>${button('print-statement',t('檢視 / 列印對帳單','View / Print statement'),'class="primary"')}</div><div class="ops-metrics">${finStat(t('前期餘額','Brought forward'),money(s.opening),'statements')}${finStat(stmtKind==='ap'?t('本期進貨','Purchases this period'):t('本期銷貨','Sales this period'),money(s.inc),'statements')}${finStat(t('期末餘額','Closing balance'),money(s.closing),'aging')}</div>${statementTable(stmtKind,stmtParty,stmtMonth)}<p class="hint">${t('月底寄給客戶核對用。可列印成 PDF，或用上方「匯出 CSV」下載明細（示範資料）。','Send at month end for confirmation. Print to PDF, or use Export CSV above for the detail (demo data).')}</p>`);
+  }
+  function printStatement(){
+    const kind=stmtKind,p=partyName(kind,stmtParty),s=statement(kind,stmtParty,stmtMonth);
+    $('#detail-title').textContent=(kind==='ap'?t('供應商對帳單','Supplier statement'):t('客戶對帳單','Customer statement'))+' · '+stmtMonth;
+    $('#detail-body').innerHTML=`<div class="print-sheet"><p>${t('示範對帳單・非正式交易憑證','Demo statement · not a transaction record')}</p><p>${t('紙星練習所（虛構）','Paper Star Studio (fictional)')}<br>${escape(p)} · ${escape(stmtMonth)}</p>${statementTable(kind,stmtParty,stmtMonth)}<p class="order-total">${t('期末餘額','Closing balance')} ${money(s.closing)}</p><p class="hint">${t('如有差異請於收到後 7 日內告知（示範文字）。','Please report any differences within 7 days of receipt (sample wording).')}</p></div>${button('print',t('列印對帳單','Print statement'),'class="primary no-print"')}`;
+    openDialog($('#detail-dialog'));
+  }
+  const checkParty=c=>partyName(c.kind==='received'?'ar':'ap',c.partyId);
+  const checkStatus=c=>c.status==='cleared'?`<span class="ok">${t('已兌現','Cleared')}</span>`:daysFrom(c.dueDate)>0?`<span class="warning">${t('到期未兌現','Past due, not cleared')}</span>`:c.kind==='received'?t('在庫待兌現','Held, awaiting deposit'):t('已開出待兌現','Issued, awaiting clearing');
+  const dueText=c=>{const d=daysFrom(c.dueDate);return d>0?t(`已過期 ${d} 天`,`${d} days past due`):d===0?t('今天到期','due today'):t(`${-d} 天後到期`,`due in ${-d} days`);};
+  function checkAging(){
+    const open=state.checks.filter(c=>c.status==='open'),bands=[['past',t('已到期','Past due')],['w1',t('7 天內','Within 7 days')],['m1',t('8–30 天','8–30 days')],['m2',t('31–60 天','31–60 days')],['m3',t('60 天以上','Over 60 days')]];
+    const band=c=>{const d=-daysFrom(c.dueDate);return d<0?'past':d<=7?'w1':d<=30?'m1':d<=60?'m2':'m3';};
+    return table([t('距到期','Time to due date'),t('應收票據','Checks received'),t('應付票據','Checks issued')],bands.map(([k,label])=>[label,...['received','issued'].map(kind=>{const rows=open.filter(c=>c.kind===kind&&band(c)===k);return rows.length?`${rows.length} · ${money(sum(rows,'amount'))}`:'—';})]));
+  }
+  const dueSoonChecks=()=>state.checks.filter(c=>c.status==='open'&&daysFrom(c.dueDate)>=-7).sort((a,b)=>a.dueDate.localeCompare(b.dueDate));
+  function checkForm(kind){
+    return `<form data-fin-form="check" class="edit-panel"><h3>${kind==='received'?t('收票（客戶付來的支票）','Record a check received'):t('開票（付給廠商的支票）','Record a check issued')}</h3><input type="hidden" name="kind" value="${kind}"><div class="form-grid"><label>${kind==='received'?t('客戶','Customer'):t('供應商','Supplier')}<select name="partyId">${options((kind==='received'?state.customers:state.suppliers).map(p=>[p.id,name(p)]))}</select></label><label>${t('票面金額（NT$）','Amount (NT$)')}<input name="amount" type="number" min="1" max="100000000" step="1" required value="10000"></label><label>${t('到期日','Due date')}<input name="dueDate" type="date" required value="${offsetDate(30)}"></label><label>${t('票號（選填）','Check number (optional)')}<input name="no" maxlength="30" placeholder="${t('留空自動編號','Leave blank to auto-number')}"></label></div><div class="form-actions"><button class="primary">${kind==='received'?t('登記收票','Record check received'):t('登記開票','Record check issued')}</button></div></form>`;
+  }
+  function renderChecks(target){
+    const soon=dueSoonChecks(),rows=state.checks.filter(c=>!checkFilter||c.kind===checkFilter).slice().sort((a,b)=>a.dueDate.localeCompare(b.dueDate));
+    target.insertAdjacentHTML('beforeend',`<section class="morning"><h3>${t('到期兌現提醒','Clearing reminders')}</h3><p>${soon.length?soon.map(c=>`${c.kind==='received'?t('收','In'):t('付','Out')} · ${escape(c.no)} · ${escape(checkParty(c))} · ${money(c.amount)} · ${dueText(c)}`).join('<br>'):t('未來 7 天沒有要兌現的票據。','No checks due in the next 7 days.')}</p></section>`
+      +`<section class="erp-panel"><h3>${t('票齡分析（未兌現）','Check aging (open)')}</h3>${checkAging()}</section>`
+      +`<section class="erp-panel"><h3>${t('票據清單','Checks')}</h3><div class="toolbar"><label>${t('類型','Type')}<select data-fin-checks>${options([['',t('全部','All')],['received',t('應收票據','Received')],['issued',t('應付票據','Issued')]],checkFilter)}</select></label></div>${table([t('票號 / 類型','Number / Type'),t('對象','Party'),t('金額','Amount'),t('開票日 / 到期日','Issued / Due'),t('票期','Term'),t('狀態','Status'),t('操作','Action')],rows.map(c=>[`${escape(c.no)}<br><small>${c.kind==='received'?t('應收票據','Received'):t('應付票據','Issued')}</small>`,escape(checkParty(c)),money(c.amount),`${escape(c.issueDate)}<br>${escape(c.dueDate)}`,t(`${daysFrom(c.issueDate,c.dueDate)} 天`,`${daysFrom(c.issueDate,c.dueDate)} days`),checkStatus(c),c.status==='open'?button('fin-clear',c.kind==='received'?t('兌現入帳','Mark cleared'):t('確認兌付','Mark cleared'),`data-id="${escape(c.id)}"`):'—']),'checks-table')}</section>`
+      +`<section class="erp-panel">${checkForm('received')}${checkForm('issued')}<p class="hint">${t('票號與金額均為虛構示範。登記與兌現都可復原。','Check numbers and amounts are fictional. Recording and clearing can be undone.')}</p></section>`);
+  }
+  function financeCSV(){
+    if(view==='payables')return [[t('單號','Document'),t('供應商','Supplier'),t('日期','Date'),t('到期日','Due date'),t('金額 NTD','Amount NTD'),t('逾期天數','Days overdue')],outstanding('ap').map(i=>[i.ref,partyName('ap',i.partyId),i.date,i.dueDate,i.amount/100,Math.max(0,daysFrom(i.dueDate))])];
+    if(view==='aging')return [[agingKind==='ap'?t('供應商','Supplier'):t('客戶','Customer'),...buckets().map(b=>b[1]+' NTD'),t('合計 NTD','Total NTD')],agingRows(agingKind).map(r=>[partyName(agingKind,r.partyId),...buckets().map(([k])=>r[k]/100),r.total/100])];
+    if(view==='statements'){const s=statement(stmtKind,stmtParty,stmtMonth),p=partyName(stmtKind,stmtParty);return [[t('對象','Party'),t('日期','Date'),t('單號','Document'),t('摘要','Description'),t('增加 NTD','Charges NTD'),t('減少 NTD','Payments NTD'),t('餘額 NTD','Balance NTD')],[[p,stmtMonth+'-01','',t('前期餘額','Balance brought forward'),'','',s.opening/100],...s.rows.map(r=>[p,r.date,r.doc,r.desc,r.inc/100,r.dec/100,r.balance/100])]];}
+    if(view==='checks')return [[t('票號','Number'),t('類型','Type'),t('對象','Party'),t('金額 NTD','Amount NTD'),t('開票日','Issued'),t('到期日','Due'),t('狀態','Status')],state.checks.map(c=>[c.no,c.kind==='received'?t('應收票據','Received'):t('應付票據','Issued'),checkParty(c),c.amount/100,c.issueDate,c.dueDate,c.status==='cleared'?t('已兌現','Cleared'):t('未兌現','Open')])];
+    return null;
+  }
+  function financeBrief(){const late=outstanding('ap').filter(i=>daysFrom(i.dueDate)>0).length,soon=dueSoonChecks().length;return t(`逾期應付 ${late} 筆，7 天內要兌現的票據 ${soon} 張。`,` ${late} supplier payments are overdue and ${soon} checks are due within 7 days.`);}
+  function resolveFinanceParty(text,kind){
+    const list=kind==='ap'?state.suppliers:state.customers;
+    const found=list.filter(p=>[p.id,p.name,p.nameEn].some(n=>new RegExp(n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![0-9])','i').test(text)));
+    if(found.length===1)return found[0];
+    if(kind==='ar'&&!found.length&&/鼎成|Dingcheng|王老闆|Mr Wang/i.test(text))return list[0];
+    return null;
+  }
+  const confirmHead=title=>`<span class="eyebrow">${t('02 · 確認再執行','02 · Review and confirm')}</span><h3>${t('我理解成：','My understanding: ')}${title}</h3>`;
+  const confirmActions=label=>`<div class="form-actions">${button('agent-cancel',t('取消','Cancel'))}<button type="submit" class="primary">${label}</button></div>`;
+  function nextWeek(){const d=new Date(weekEnd()+'T12:00:00');d.setDate(d.getDate()+1);const from=dateKey(d);d.setDate(d.getDate()+6);return [from,dateKey(d)];}
+  function financeAgent(text){
+    if(/不要|取消|別|刪除|don't|do not|cancel|delete/i.test(text))return false;
+    const result=$('#agent-result'),preview=$('#agent-preview');
+    if(/對帳單|對帳|statement|reconcil/i.test(text)){
+      const kind=/供應商|廠商|supplier|vendor|\bS0\d\b/i.test(text)?'ap':'ar',p=resolveFinanceParty(text,kind);
+      if(!p){result.textContent=t('請說明要哪一位客戶或供應商的對帳單，例如「幫我出 C01 這個月的對帳單」。','Tell me which customer or supplier, e.g. “Prepare this month’s statement for C01”.');return true;}
+      const d=new Date();d.setDate(1);if(/上個月|上月|last month/i.test(text))d.setMonth(d.getMonth()-1);
+      stmtKind=kind;stmtParty=p.id;stmtMonth=dateKey(d).slice(0,7);const s=statement(kind,p.id,stmtMonth);
+      opsNavigate('statements');
+      result.innerHTML=`<p>${escape(t(`${name(p)} ${stmtMonth} 對帳單：前期 ${money(s.opening)}，本期${kind==='ap'?'進貨':'銷貨'} ${money(s.inc)}、${kind==='ap'?'已付':'已收'} ${money(s.dec)}，期末餘額 ${money(s.closing)}。`,`${name(p)} statement for ${stmtMonth}: brought forward ${money(s.opening)}, charges ${money(s.inc)}, ${kind==='ap'?'paid':'received'} ${money(s.dec)}, closing ${money(s.closing)}.`))}</p>${button('print-statement',t('列印對帳單 →','Print statement →'))}`;
+      return true;
+    }
+    if(/帳齡|aging|超過\s*(60|90)\s*天|over\s*(60|90)\s*days/i.test(text)){
+      const kind=/應付|廠商|供應商|payable|supplier|vendor/i.test(text)?'ap':'ar',limit=Number(text.match(/(60|90)/)?.[1]||0);agingKind=kind;
+      const rows=outstanding(kind).filter(i=>daysFrom(i.dueDate)>limit),ids=[...new Set(rows.map(i=>i.partyId))];
+      opsNavigate('aging');
+      result.textContent=limit?(rows.length?t(`${kind==='ap'?'應付':'應收'}逾期超過 ${limit} 天：`,`${kind==='ap'?'Payables':'Receivables'} over ${limit} days past due: `)+ids.map(id=>`${partyName(kind,id)} ${money(sum(rows.filter(i=>i.partyId===id),'amount'))}`).join(t('、',', ')):t(`沒有逾期超過 ${limit} 天的帳款。`,`Nothing is more than ${limit} days past due.`)):t(`${kind==='ap'?'應付':'應收'}帳齡：`,`${kind==='ap'?'Payables':'Receivables'} aging: `)+buckets().map(([k,label])=>`${label} ${money(agingRows(kind).reduce((n,r)=>n+r[k],0))}`).join(t('；','; '));
+      return true;
+    }
+    if(/收到.*(支票|票)|收.*支票|receiv\w*.*(check|cheque)|(check|cheque).*from/i.test(text)){
+      const p=resolveFinanceParty(text,'ar');
+      const rest=text.replace(/\b[CS]0\d\b|\d{4}-\d{2}-\d{2}|\d+\s*天後|in\s+\d+\s+days|\d{1,2}\/\d{1,2}/gi,' ');
+      const amount=Number((rest.match(/(\d[\d,]{2,})/)?.[1]||'').replace(/,/g,''))||'';
+      const iso=text.match(/(\d{4}-\d{2}-\d{2})/)?.[1],rel=text.match(/(\d+)\s*天後|in\s+(\d+)\s+days/i),md=text.match(/(?:^|[^\d])(\d{1,2})\/(\d{1,2})(?!\d)/);
+      let due=iso||(rel?offsetDate(Number(rel[1]||rel[2])):'');
+      if(!due&&md){const d=new Date();d.setMonth(Number(md[1])-1,Number(md[2]));if(dateKey(d)<today())d.setFullYear(d.getFullYear()+1);due=dateKey(d);}
+      opsNavigate('checks');
+      result.textContent=t('請檢查下方票據內容；按確認後才會登記。','Review the check below. Nothing is recorded until you confirm.');
+      preview.innerHTML=`<form id="ops-agent-confirm" data-fin-form="check" class="edit-panel">${confirmHead(t('登記收到的支票','record a check received'))}<input type="hidden" name="kind" value="received"><div class="form-grid"><label>${t('客戶','Customer')}<select name="partyId" required>${options([['',t('請選擇','Choose a customer')],...state.customers.map(c=>[c.id,name(c)])],p?.id||'')}</select></label><label>${t('票面金額（NT$）','Amount (NT$)')}<input name="amount" type="number" min="1" max="100000000" step="1" required value="${amount}"></label><label>${t('到期日','Due date')}<input name="dueDate" type="date" required value="${due||offsetDate(30)}"></label><label>${t('票號（選填）','Check number (optional)')}<input name="no" maxlength="30"></label></div>${confirmActions(t('確認登記','Confirm'))}</form>`;
+      return true;
+    }
+    if(/(兌現|到期).*票|票.*(兌現|到期)|(checks?|cheques?)\b.*\b(due|clear)/i.test(text)){
+      const [from,to]=/下週|下周|next week/i.test(text)?nextWeek():[today(),offsetDate(7)];
+      const rows=state.checks.filter(c=>c.status==='open'&&c.dueDate>=from&&c.dueDate<=to).sort((a,b)=>a.dueDate.localeCompare(b.dueDate)),late=state.checks.filter(c=>c.status==='open'&&c.dueDate<today());
+      opsNavigate('checks');
+      result.textContent=(rows.length?t(`${from}～${to} 要兌現 ${rows.length} 張：`,`${rows.length} checks due ${from} to ${to}: `)+rows.map(c=>`${c.kind==='received'?t('收','in'):t('付','out')} ${c.no} ${checkParty(c)} ${money(c.amount)} ${t('到期','due')} ${c.dueDate}`).join(t('、','; ')):t(`${from}～${to} 沒有要兌現的票據。`,`No checks due ${from} to ${to}.`))+(late.length?t(`另有 ${late.length} 張已到期還沒兌現。`,` ${late.length} more are past due and not yet cleared.`):'');
+      return true;
+    }
+    if(/付清|付掉|結清|付款給|pay\s+(off|all|everything|what we owe)|settle/i.test(text)){
+      const p=resolveFinanceParty(text,'ap');
+      if(!p){result.textContent=t('請說明要付哪一家供應商，例如「把欠示範供應商 S02 的貨款全部付清」。','Tell me which supplier, e.g. “Pay everything we owe S02”.');return true;}
+      apSupplier=p.id;const items=outstanding('ap',p.id);opsNavigate('payables');
+      if(!items.length){result.textContent=t(`${name(p)} 目前沒有未付帳款。`,`Nothing is owed to ${name(p)}.`);return true;}
+      result.textContent=t('請檢查下方付款單；按確認後才會沖銷應付。','Review the payment below. Nothing is settled until you confirm.');
+      preview.innerHTML=`<form id="ops-agent-confirm" data-fin-form="payment" class="edit-panel">${confirmHead(t('開付款單給 ','pay ')+escape(name(p)))}<input type="hidden" name="partyId" value="${escape(p.id)}"><div class="form-grid">${methodField(/票|check|cheque/i.test(text)?'check':/現金|cash/i.test(text)?'cash':'transfer')}</div><fieldset class="pay-items"><legend class="hint">${t('要沖銷的帳款','Payables to settle')}</legend>${payItems(items)}</fieldset><p>${t('應付餘額','Balance owed')} ${money(sum(items,'amount'))} → ${money(0)}</p>${confirmActions(t('確認付款','Confirm payment'))}</form>`;
+      return true;
+    }
+    if(/(欠|應付).*(廠商|供應商)|(廠商|供應商).*(欠|應付)|owe.*suppliers?|suppliers?.*\bowe|payables?/i.test(text)){
+      const rows=agingRows('ap');
+      if(rows.length)apSupplier=rows[0].partyId;opsNavigate('payables');
+      result.textContent=rows.length?t(`欠最多的是 ${partyName('ap',rows[0].partyId)}：${money(rows[0].total)}（其中逾期 ${money(rows[0].total-rows[0].current)}）。應付總額 ${money(rows.reduce((n,r)=>n+r.total,0))}，共 ${rows.length} 家。`,`We owe the most to ${partyName('ap',rows[0].partyId)}: ${money(rows[0].total)} (${money(rows[0].total-rows[0].current)} overdue). Total payable ${money(rows.reduce((n,r)=>n+r.total,0))} across ${rows.length} suppliers.`):t('目前沒有未付的廠商帳款。','Nothing is owed to suppliers.');
+      return true;
+    }
+    return false;
+  }
+  function setupFinance(){
+    $('.agent-examples').insertAdjacentHTML('beforeend',[t('欠廠商最多的是誰？','Which supplier do we owe the most?'),t('把欠示範供應商 S02 的貨款全部付清','Pay everything we owe S02'),t('應收帳款超過 60 天的有哪些？','Which receivables are over 60 days past due?'),t('幫我出 C01 這個月的對帳單','Prepare this month’s statement for C01'),t('下週有哪些票要兌現？','Which checks are due next week?'),t('收到 C02 支票 1200 元，30 天後到期','Received a 1200 check from C02, due in 30 days')].map(q=>button('agent-example',escape(q),`data-text="${escape(q)}"`)).join(''));
+    document.addEventListener('submit',e=>{
+      const f=e.target;if(!f.dataset.finForm)return;e.preventDefault();if(!f.reportValidity())return;
+      const d=new FormData(f),agent=f.id==='ops-agent-confirm';let done='';
+      try{
+        transact(data=>{
+          if(f.dataset.finForm==='payment'){const id=createPayment(data,String(d.get('partyId')),d.getAll('ref').map(String),String(d.get('method')),String(d.get('checkDue')||''));done=t(`付款單 ${id} 已建立，應付已沖銷。`,`Payment ${id} created and payables settled.`);}
+          if(f.dataset.finForm==='check'){const kind=String(d.get('kind'));createCheck(data,kind,String(d.get('partyId')),Math.round(Number(d.get('amount'))*100),String(d.get('dueDate')),String(d.get('no')||''));done=kind==='received'?t('收票已登記。','Check received recorded.'):t('開票已登記。','Check issued recorded.');}
+        });
+        render();announce(done+t(' 可復原。',' Undo is available.'));
+        if(agent){$('#agent-preview').innerHTML='';$('#agent-result').innerHTML=`<article class="agent-receipt"><h3>${t('已完成 · 做了這些事','Done · Here is what changed')}</h3><p>${escape(done)}</p>${button('undo',t('復原這次操作','Undo this action'))}</article>`;$('#agent-input').focus();}
+      }catch(error){announce(error.message);if(agent)$('#agent-result').textContent=error.message;}
+    });
+    document.addEventListener('change',e=>{
+      const el=e.target;
+      if(el.hasAttribute('data-fin-supplier')){apSupplier=el.value;render();document.querySelector('#erp-content [data-fin-supplier]')?.focus();}
+      if(el.hasAttribute('data-fin-overdue')){apOverdueOnly=el.checked;render();}
+      if(el.hasAttribute('data-fin-aging')){agingKind=el.value;render();document.querySelector('[data-fin-aging]')?.focus();}
+      if(el.hasAttribute('data-fin-checks')){checkFilter=el.value;render();document.querySelector('[data-fin-checks]')?.focus();}
+      if(el.dataset.finStmt){const k=el.dataset.finStmt;if(k==='kind'){stmtKind=el.value;stmtParty=parties(stmtKind)[0].id;}else if(k==='party')stmtParty=el.value;else stmtMonth=el.value;render();document.querySelector(`[data-fin-stmt="${k}"]`)?.focus();}
+    });
+    document.addEventListener('click',async e=>{
+      const b=e.target.closest('[data-action]');if(!b)return;
+      if(b.dataset.action==='print-statement')printStatement();
+      if(b.dataset.action==='fin-clear'){
+        const c=state.checks.find(c=>c.id===b.dataset.id);if(!c)return;
+        if(!await confirmAction(t('確認票據已兌現？','Mark this check as cleared?'),t(`${c.no} · ${money(c.amount)} 將標為已兌現，可復原。`,`${c.no} · ${money(c.amount)} will be marked as cleared. You can undo this.`)))return;
+        try{transact(data=>{const row=data.checks.find(r=>r.id===c.id);if(!row||row.status!=='open')throw Error(t('此票據已處理。','Already processed.'));row.status='cleared';row.clearedDate=today();});render();announce(t('票據已兌現，可復原。','Check cleared. Undo is available.'));}catch(error){announce(error.message);}
+      }
+    });
+  }
+
+  load();upgradeOperations(state);setupWorkspace();setupOperations();setupFinance();render();
 })();
