@@ -16,11 +16,15 @@ body{margin:0;background:#f5f4f0;color:#232426;font-family:-apple-system,BlinkMa
 #tb-survey-guard a{display:inline-block;padding:12px 28px;background:#232426;color:#f7f6f2;border-radius:8px;text-decoration:none;font-size:15px;font-weight:600}
 /* 問卷主體 */
 #tb-survey-wrap{display:none;min-height:100svh;padding:0 0 60px}
+/* Logo */
+.sv-logo-bar{padding:20px 24px 0;max-width:640px;margin:0 auto 0}
+.sv-logo-bar a{display:inline-block;line-height:0}
+.sv-logo-bar img{height:30px;width:auto;display:block}
 /* 進度條 */
-.sv-header{padding:20px 24px 0;max-width:640px;margin:0 auto}
+.sv-header{padding:12px 24px 0;max-width:640px;margin:0 auto}
 .sv-progress-bar{height:3px;background:#e3e1da;border-radius:2px;margin:8px 0 0}
 .sv-progress-fill{height:100%;background:#232426;border-radius:2px;transition:width .3s}
-.sv-progress-label{font-size:13px;color:#9a9b9e;margin:6px 0 0}
+.sv-progress-label{font-size:13px;color:#6b6c70;margin:6px 0 0}
 /* 問題 */
 .sv-step{display:none;max-width:640px;margin:0 auto;padding:32px 24px 0}
 .sv-step.active{display:block}
@@ -54,34 +58,42 @@ body{margin:0;background:#f5f4f0;color:#232426;font-family:-apple-system,BlinkMa
 .sv-btn-next{background:#232426;color:#f7f6f2;border:none;padding:12px 32px;border-radius:8px;font-size:16px;font-weight:650;cursor:pointer;transition:background .12s}
 .sv-btn-next:hover{background:#111}
 .sv-btn-next:disabled{opacity:.45;cursor:not-allowed}
-.sv-btn-skip{background:none;border:none;font-size:14px;color:#9a9b9e;cursor:pointer;text-decoration:underline;padding:0;text-underline-offset:3px}
-.sv-btn-skip:hover{color:#6b6c70}
+.sv-btn-skip{background:none;border:none;font-size:14px;color:#6b6c70;cursor:pointer;text-decoration:underline;padding:12px 8px;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:3px}
+.sv-btn-skip:hover{color:#232426}
 .sv-status{font-size:14px;color:#c0392b;margin:8px 0 0}
 /* 結果頁 */
 #tb-survey-result{display:none;max-width:640px;margin:0 auto;padding:32px 24px 60px}
 .sv-result-heading{font-size:24px;font-weight:700;margin:0 0 20px;line-height:1.4}
 .sv-result-body{font-size:16px;line-height:1.75;color:#3a3b3d;margin:0 0 32px;white-space:pre-line}
 .sv-result-actions{display:flex;gap:12px;flex-wrap:wrap}
-.sv-result-actions a{padding:14px 24px;border-radius:8px;font-size:16px;font-weight:650;text-decoration:none;text-align:center}
-.sv-result-line{background:#06C755;color:#fff}
-.sv-result-book{background:#232426;color:#f7f6f2}
+.sv-result-actions a{padding:14px 24px;border-radius:8px;font-size:16px;font-weight:650;text-decoration:none;text-align:center;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.sv-result-line{background:#232426;color:#f7f6f2}
+.sv-result-line-icon{flex-shrink:0;width:20px;height:20px}
+.sv-result-book{background:#f0ede6;color:#232426}
 .sv-result-promise{font-size:14px;color:#6b6c70;margin:20px 0 0}
 /* 送出中 */
 #tb-submit-status{font-size:15px;color:#232426;margin:16px 0 0}
+/* 整列聚焦框 */
+.sv-radio-list li:has(input:focus-visible) label,
+.sv-check-list li:has(input:focus-visible) label{outline:2px solid #232426;outline-offset:2px;border-color:#232426}
 /* 手機優化 */
-@media(max-width:600px){.sv-step{padding:24px 16px 0}.sv-header{padding:16px 16px 0}.sv-q{font-size:18px}.sv-btn-next{padding:12px 24px}.sv-result-actions{flex-direction:column}.sv-result-actions a{width:100%}}
+@media(max-width:600px){.sv-logo-bar{padding:16px 16px 0}.sv-step{padding:24px 16px 0}.sv-header{padding:12px 16px 0}.sv-q{font-size:20px}.sv-btn-next{padding:12px 24px}.sv-result-actions{flex-direction:column}.sv-result-actions a{width:100%}}
 </style>
 </head>
 <body>
 
 <!-- 引導頁：直接打網址、沒有帶 from=entry 或 sessionStorage 旗標 -->
 <div id="tb-survey-guard" role="main">
+  <a href="/" aria-label="Think BIG 首頁"><img src="/assets/brand/thinkbig-dark.png" alt="Think BIG" style="height:30px;width:auto;margin-bottom:8px"></a>
   <p>這份問卷要從首頁開始喔。</p>
   <a href="/">回首頁</a>
 </div>
 
 <!-- 問卷主體 -->
 <div id="tb-survey-wrap" role="main">
+  <div class="sv-logo-bar">
+    <a href="/" aria-label="Think BIG 首頁"><img src="/assets/brand/thinkbig-dark.png" alt="Think BIG" width="1509" height="327"></a>
+  </div>
   <div class="sv-header">
     <div class="sv-progress-bar" role="progressbar" aria-label="問卷進度" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1" id="sv-progress-bar">
       <div class="sv-progress-fill" id="sv-progress-fill" style="width:16.67%"></div>
@@ -219,10 +231,13 @@ body{margin:0;background:#f5f4f0;color:#232426;font-family:-apple-system,BlinkMa
 
 <!-- 結果頁 -->
 <div id="tb-survey-result" role="main">
+  <div class="sv-logo-bar" style="margin-bottom:24px">
+    <a href="/" aria-label="Think BIG 首頁"><img src="/assets/brand/thinkbig-dark.png" alt="Think BIG" width="1509" height="327"></a>
+  </div>
   <h1 class="sv-result-heading" id="sv-result-heading">我們聽到的是：</h1>
   <p class="sv-result-body" id="sv-result-body"></p>
   <div class="sv-result-actions">
-    <a class="sv-result-line" href="https://lin.ee/n5KW430" target="_blank" rel="noopener noreferrer">加入 LINE 預約／討論</a>
+    <a class="sv-result-line" href="https://lin.ee/n5KW430" target="_blank" rel="noopener noreferrer"><svg class="sv-result-line-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="#06C755"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>用 LINE 預約／討論</a>
     <a class="sv-result-book" href="/book/">預約 30 分鐘</a>
   </div>
   <p class="sv-result-promise" id="sv-result-promise"></p>
@@ -361,7 +376,7 @@ function bindRadio(name, answerKey) {
       document.querySelectorAll('input[name="' + name + '"]').forEach(function(x) {
         x.closest('li').classList.toggle('checked', x.checked);
       });
-      ga('survey_q' + name.slice(-1) + '_answer', { answer: r.value });
+      ga('survey_q' + name.slice(-1) + '_answer');
     });
     if (r.value === answers[answerKey]) { r.checked = true; r.closest('li').classList.add('checked'); }
   });
@@ -462,13 +477,13 @@ function buildResult() {
     tips.push('LINE 訊息量大：可以讓 AI 處理常見問題、自動分流，只把需要人工決策的留給你。');
   }
   if (q2items.some(function(x){ return x.indexOf('報表') > -1 || x.indexOf('對帳') > -1 || x.indexOf('月底') > -1 || x.indexOf('數字') > -1; })) {
-    tips.push('月底對帳與報表：可以讓 AI 自動彙整，好幾天的手工整理可以在 5 分鐘內完成。');
+    tips.push('月底對帳與報表：這類整理可以先交給 AI 跑一遍，人只要確認結果。');
   }
   if (q2items.some(function(x){ return x.indexOf('會議') > -1 || x.indexOf('記錄') > -1 || x.indexOf('紀錄') > -1; })) {
     tips.push('會議記錄：錄音或文字直接送進 AI，整理成摘要與待辦，不用再靠記憶。');
   }
   if (q2items.some(function(x){ return x.indexOf('報價') > -1 || x.indexOf('合約') > -1 || x.indexOf('文件') > -1; })) {
-    tips.push('報價與文件：建一個 AI 知識庫，讓它幫你找最新版，幾秒內答覆。');
+    tips.push('報價與文件：建一個 AI 知識庫，讓它幫你找最新版，不用再翻舊信件或資料夾。');
   }
   if (q2items.some(function(x){ return x.indexOf('新人') > -1 || x.indexOf('上手') > -1 || x.indexOf('教') > -1; })) {
     tips.push('教育訓練：把 SOP 和常見問題建進 AI，新人自己查就能上手，不用一直帶。');
@@ -492,6 +507,24 @@ function buildResult() {
 
   return body;
 }
+
+// ── UUID v4 生成（L1: 合規 fallback；L2: 只產生一次） ──
+function tbUid() {
+  try {
+    if (window.crypto && typeof crypto.randomUUID === 'function') return crypto.randomUUID();
+    var b = new Uint8Array(16);
+    crypto.getRandomValues(b);
+    b[6] = (b[6] & 0x0f) | 0x40;
+    b[8] = (b[8] & 0x3f) | 0x80;
+    var h = Array.from(b, function(x) { return x.toString(16).padStart(2, '0'); });
+    return [h.slice(0,4).join(''), h.slice(4,6).join(''), h.slice(6,8).join(''), h.slice(8,10).join(''), h.slice(10,16).join('')].join('-');
+  } catch(_) {}
+  // 最後備用（舊環境無 getRandomValues）
+  var t = Date.now().toString(16).padStart(12, '0');
+  var r = Math.floor(Math.random() * 0xfff).toString(16).padStart(3, '0');
+  return t.slice(0,8) + '-' + t.slice(8,12) + '-4' + r + '-' + (8 + Math.floor(Math.random()*4)).toString(16) + '000-' + Math.floor(Math.random() * 0xffffffffffff).toString(16).padStart(12, '0');
+}
+var submitInquiryId = null; // L2: 同一次送出重試沿用同一 id
 
 // ── 送出 ──
 var submitBtn = document.getElementById('sv-submit');
@@ -522,17 +555,14 @@ submitBtn.addEventListener('click', async function() {
   var consentTime = new Date().toISOString();
   var marketingTime = answers.marketing ? consentTime : '';
 
-  function tbUid() {
-    try { if (window.crypto && crypto.randomUUID) return crypto.randomUUID(); } catch(_) {}
-    return 'f-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12);
-  }
+  if (!submitInquiryId) submitInquiryId = tbUid(); // L2
 
   var scaleStr = 'source=home-chat\nentry=home-chat';
   if (answers.marketing) scaleStr += '\nmarketing_opt_in=true\nmarketing_opt_in_time=' + marketingTime;
   else scaleStr += '\nmarketing_opt_in=false';
 
   var payload = {
-    id: tbUid(),
+    id: submitInquiryId,
     consent: true,
     name: answers.q1 || '問卷訪客',
     organization: '',
