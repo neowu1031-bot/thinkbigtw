@@ -91,7 +91,7 @@
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --red:#e8422a;
+  --red:var(--tb-feedback-ink);
   --bg:#ffffff;
   --ink:#1a1a1a;
   --gray:#f5f5f5;
@@ -110,7 +110,7 @@ a{color:var(--red);text-decoration:none}
 @media(hover:hover)and(pointer:fine){a:hover{text-decoration:underline}}
 .container{max-width:1160px;margin:0 auto;padding:0 clamp(20px,5vw,60px)}
 section{padding:68px 0}
-.crumb{font-family:var(--mono);font-size:11px;letter-spacing:1px;color:var(--muted);margin-bottom:18px}
+.crumb{font-family:var(--tc);font-size:11px;letter-spacing:1px;color:var(--muted);margin-bottom:18px}
 .crumb a{color:var(--muted)}
 .crumb span{color:var(--ink)}
 .track-tag{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--red);border:1.5px solid var(--red);border-radius:4px;padding:4px 10px;margin-bottom:20px}
@@ -120,7 +120,7 @@ section{padding:68px 0}
 .s-gray{background:var(--gray)}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .cta-btn{display:inline-block;background:var(--red);color:#fff;font-family:var(--tc);font-weight:700;font-size:15px;padding:13px 26px;border-radius:10px;text-decoration:none;transition:background .2s,transform .15s;letter-spacing:0.3px}
-@media(hover:hover)and(pointer:fine){.cta-btn:hover{background:#c73821;transform:translateY(-1px);text-decoration:none}}
+@media(hover:hover)and(pointer:fine){.cta-btn:hover{background:var(--tb-feedback-ink);filter:brightness(.88);transform:translateY(-1px);text-decoration:none}}
 .cta-btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--gray2)}
 @media(hover:hover)and(pointer:fine){.cta-btn.ghost:hover{background:var(--gray)}}
 /* price table */
@@ -155,6 +155,19 @@ details[open] .faq-q::after{transform:rotate(45deg)}
 .cta-btn.line-btn{background:#06c755;color:#fff}
 @media(hover:hover)and(pointer:fine){.cta-btn.line-btn:hover{background:#04a844}}
 .fine-print{font-size:12px;color:rgba(255,255,255,.5);margin-top:16px}
+@media(max-width:640px){
+  .tbl-wrap{overflow:visible}
+  table.price-tbl{min-width:0;background:transparent;border:0}
+  table.price-tbl,table.price-tbl tbody{display:block}
+  table.price-tbl thead{display:none}
+  table.price-tbl tbody tr,table.price-tbl tbody tr:nth-child(even){display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px;background:#fff;border:1.5px solid var(--gray2);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+  table.price-tbl td{display:block;border:0;padding:0}
+  table.price-tbl td:nth-child(1){flex:1 1 auto;font-weight:700;font-size:15px}
+  table.price-tbl td:nth-child(2){flex:0 0 auto;text-align:right}
+  table.price-tbl td:nth-child(3),table.price-tbl td:nth-child(4){flex:0 0 100%;font-size:13px;color:#444}
+  table.price-tbl td:nth-child(3)::before{content:'適合：';font-weight:700;color:var(--ink)}
+  table.price-tbl td:nth-child(4)::before{content:'包含：';font-weight:700;color:var(--ink)}
+}
 @media(max-width:768px){
   section{padding:48px 0}
   .s-hero{padding:36px 0 32px}
@@ -162,7 +175,8 @@ details[open] .faq-q::after{transform:rotate(45deg)}
 }
 </style>
 
-<link rel="stylesheet" href="/assets/generated/site-e284d01edacf.css">
+
+<link rel="stylesheet" href="/assets/generated/site-6065067581d4.css">
 </head>
 <body>
 <!-- TB:NAV:START -->
@@ -175,7 +189,7 @@ details[open] .faq-q::after{transform:rotate(45deg)}
 <h1>導入 AI 助理要多少錢？</h1>
 <p class="answer"><strong>公司導入 AI 助理 NT$52,600 起（未稅），個人裝一套 NT$7,840 起。</strong> 本地大模型不另收模型用量費；改用雲端大模型時，用量費依實際使用向模型廠商支付。</p>
 <div class="cta-row">
-  <a class="cta-btn" href="/book/" onclick="gtag('event','click',{event_category:'cta',event_label:'cost-to-book'})">預約 30 分鐘免費評估</a>
+  <a class="cta-btn" href="/book/?from=cost" onclick="gtag('event','click',{event_category:'cta',event_label:'cost-to-book'})">預約 30 分鐘免費評估</a>
   <a class="cta-btn ghost" href="/pricing/personal/" onclick="gtag('event','click',{event_category:'cta',event_label:'cost-to-personal'})">看個人方案</a>
 </div>
 <p class="note">價格查證日 2026-11-30，以 <a href="/pricing/">方案與價格</a> 頁為準。</p>
@@ -345,9 +359,9 @@ details[open] .faq-q::after{transform:rotate(45deg)}
 <div class="cta-section">
 <p>先聊 30 分鐘，再決定要不要裝。</p>
 <div class="cta-row">
-  <a class="cta-btn white" href="/book/" onclick="gtag('event','click',{event_category:'cta',event_label:'cost-bottom-book'})">預約免費評估</a>
+  <a class="cta-btn white" href="/book/?from=cost" onclick="gtag('event','click',{event_category:'cta',event_label:'cost-bottom-book'})">預約免費評估</a>
   <a class="cta-btn line-btn" href="https://lin.ee/n5KW430" target="_blank" rel="noopener" onclick="gtag('event','click',{event_category:'cta',event_label:'cost-bottom-line'})">LINE 詢問</a>
-  <a class="cta-btn ghost" href="/enterprise/start/" onclick="gtag('event','click',{event_category:'cta',event_label:'cost-bottom-enterprise'})">企業導入自助評估</a>
+  <a href="/enterprise/start/" onclick="gtag('event','click',{event_category:'cta',event_label:'cost-bottom-enterprise'})" style="color:rgba(255,255,255,.85);text-decoration:underline;align-self:center;font-size:14px">先填需求單（選填）</a>
 </div>
 <p class="fine-print">價格為 Think BIG 服務費，不含第三方 AI 模型用量費。本頁不作成效承諾；實際效果依使用情境而定。</p>
 </div>

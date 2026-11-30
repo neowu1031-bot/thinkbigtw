@@ -7430,7 +7430,7 @@ Cost breakdown
 
 A company AI deployment starts at NT$52,600 (excl. tax). A personal AI assistant setup starts at NT$7,840.  Local models carry no usage fee. If you use a cloud model, usage is billed by the model provider based on what you use.
 
-[Contact us](https://thinkbigtw.com/en/contact/)
+[Book a free 30-minute assessment](https://thinkbigtw.com/book/?from=cost)
 [See personal plans](https://thinkbigtw.com/en/pricing/personal/)
 
 Prices checked 2026-11-30. See [Plans and Pricing](https://thinkbigtw.com/en/pricing/) for current terms.
@@ -7545,8 +7545,8 @@ Contact us and tell us what repetitive work you want to hand off. For a company 
 
 Tell us about your work first, then decide.
 
-[Contact us](https://thinkbigtw.com/en/contact/)
-[Enterprise AI Self-Assessment](https://thinkbigtw.com/en/enterprise/start/)
+[Book a free assessment](https://thinkbigtw.com/book/?from=cost)
+[Fill in the needs form first (optional)](https://thinkbigtw.com/en/enterprise/start/)
 
 Prices are Think BIG service fees and do not include third-party AI model usage. This page makes no outcome claims; results depend on how you use it.
 
@@ -36998,7 +36998,7 @@ URL: https://thinkbigtw.com/pricing/ai-assistant-cost/
 
 公司導入 AI 助理 NT$52,600 起（未稅），個人裝一套 NT$7,840 起。  本地大模型不另收模型用量費；改用雲端大模型時，用量費依實際使用向模型廠商支付。
 
-[預約 30 分鐘免費評估](https://thinkbigtw.com/book/)
+[預約 30 分鐘免費評估](https://thinkbigtw.com/book/?from=cost)
 [看個人方案](https://thinkbigtw.com/pricing/personal/)
 
 價格查證日 2026-11-30，以 [方案與價格](https://thinkbigtw.com/pricing/) 頁為準。
@@ -37113,9 +37113,9 @@ Factor 05
 
 先聊 30 分鐘，再決定要不要裝。
 
-[預約免費評估](https://thinkbigtw.com/book/)
+[預約免費評估](https://thinkbigtw.com/book/?from=cost)
 [LINE 詢問](https://lin.ee/n5KW430)
-[企業導入自助評估](https://thinkbigtw.com/enterprise/start/)
+[先填需求單（選填）](https://thinkbigtw.com/enterprise/start/)
 
 價格為 Think BIG 服務費，不含第三方 AI 模型用量費。本頁不作成效承諾；實際效果依使用情境而定。
 
