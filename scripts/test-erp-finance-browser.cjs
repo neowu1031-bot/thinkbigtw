@@ -49,6 +49,7 @@ const KEY='tb-erp-demo-v1';
    await ask(en?'Received a 1200 check from C02, due in 30 days':'收到 C02 支票 1200 元，30 天後到期');assert.equal(await page.locator('#ops-agent-confirm [name=amount]').inputValue(),'1200');await shot('agent-check-preview');
    await page.locator('#ops-agent-confirm [type=submit]').click();assert.equal((await data()).checks.at(-1).amount,120000);
    await noOverflow('agent done');
+   if(width<=480){await page.locator('[data-mode=manual]').click();for(const v of ['payables','aging','checks','statements']){await nav(v);const shape=await page.evaluate(()=>[...document.querySelectorAll('#erp-content table.fin-cards')].map(t=>({thead:getComputedStyle(t.querySelector('thead')).position,row:getComputedStyle(t.querySelector('tbody tr')).display,narrow:t.getBoundingClientRect().width<=innerWidth})));assert.ok(shape.length,v);assert.ok(shape.every(s=>s.thead==='absolute'&&s.row==='grid'&&s.narrow),v+' cards');await noOverflow(v+' cards');}}
    assert.deepEqual(errors,[]);results.push({width,en,consoleErrors:errors.length});await context.close();
   }
   fs.writeFileSync(path.join(out,'results.json'),JSON.stringify(results,null,2));console.log('PASS',JSON.stringify(results));

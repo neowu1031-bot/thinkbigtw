@@ -59,6 +59,7 @@ const offset=days=>{const d=new Date();d.setDate(d.getDate()+days);return d.toLo
  // Legacy saves upgrade in place; corrupt finance data is preserved and flagged.
  const legacy=data();for(const k of ['financeVersion','openItems','payments','checks'])delete legacy[k];const up=boot(en,JSON.stringify(legacy));assert.equal(up.q('#storage-status').textContent,'');up.nav('checks');assert.ok(up.q('#erp-content .checks-table'));assert.deepEqual(up.errors,[]);up.w.close();
  const bad=data();bad.checks[0].amount=-1;const broken=boot(en,JSON.stringify(bad));assert.ok(broken.q('#storage-status').textContent);assert.equal(broken.w.localStorage.getItem('tb-erp-demo-v1'),JSON.stringify(bad));broken.w.close();checks+=5;
+ for(const k of ['customers','suppliers']){const empty=data();empty[k]=[];const e=boot(en,JSON.stringify(empty));assert.ok(e.q('#storage-status').textContent,k);assert.ok(e.q('#erp-content').textContent.length>50,k+' renders');assert.deepEqual(e.errors,[]);e.w.close();checks+=3;}
  // Nothing in the new modules may contain a raw script tag from data.
  assert.equal(q('#erp-content script'),null);assert.deepEqual(errors,[]);checks+=2;w.close();
  }console.log(`PASS: ${checks} P1 finance assertions (payables, aging, statements, checks; manual + Agent; Chinese + English).`);

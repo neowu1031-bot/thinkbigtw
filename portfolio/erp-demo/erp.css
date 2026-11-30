@@ -282,3 +282,21 @@
 @media(max-width:700px){.ops-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.pipeline{gap:8px}.pipeline section{padding:10px}.erp-page .ops-agent-nav{flex-wrap:nowrap;overflow-x:auto}.ops-agent-nav button{flex-shrink:0}.erp-page .erp-heading h1{font-size:24px}.morning{padding:16px}.erp-page #agent-data{padding:0}.erp-page .agent-desk{gap:20px}}
 .erp-page .ops-agent-nav [aria-current=page]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-line)}
 .erp-page .shared-data-note{border-left:1px solid var(--line)}
+
+/* P1 finance tables: one card per row on phones so dates, numbers and names stay readable. */
+@media(max-width:480px){
+ .erp-page table.fin-cards{min-width:0;border-collapse:separate}
+ .erp-page .table-scroll:has(>table.fin-cards){border:0;background:transparent;overflow:visible}
+ .erp-page table.fin-cards thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .erp-page table.fin-cards tbody{display:grid;gap:10px}
+ .erp-page table.fin-cards tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+ .erp-page table.fin-cards tbody tr:hover{background:var(--surface)}
+ .erp-page table.fin-cards td{display:block;padding:0;border:0;white-space:normal;min-width:0;overflow-wrap:anywhere;font-size:14px}
+ .erp-page table.fin-cards td::before{content:attr(data-label);display:block;font-size:11px;color:var(--muted);font-weight:500;margin-bottom:2px}
+ .erp-page table.fin-cards td:first-child{grid-column:1/-1;white-space:normal;font-weight:600;padding-bottom:8px;border-bottom:1px solid var(--line)}
+ .erp-page table.fin-cards td:first-child::before,.erp-page table.fin-cards td.empty-state::before{display:none}
+ .erp-page table.fin-cards td:empty,.erp-page table.fin-cards td[data-label=""]{display:none}
+ .erp-page table.fin-cards td.empty-state{grid-column:1/-1;padding:8px 0}
+ .erp-page table.fin-cards td:last-child:has(button){grid-column:1/-1}
+ .erp-page table.fin-cards td button{width:100%}
+}
