@@ -7422,18 +7422,18 @@ THINK BIG NEWS   ·  Enterprise Security Notes
 
 URL: https://thinkbigtw.com/en/pricing/ai-assistant-cost/
 
-# How Much Does an AI Assistant Cost? From NT$7,840 | Think BIG
+# How Much Does an AI Assistant Cost? Business From NT$52,600 | Think BIG
 
 Cost breakdown
 
 # How much does it cost to set up an AI assistant?
 
-A personal AI assistant setup starts at NT$7,840. A company deployment starts at NT$52,600 (excl. tax).  Local models carry no usage fee. If you use a cloud model, usage is billed by the model provider based on what you use.
+A company AI deployment starts at NT$52,600 (excl. tax). A personal AI assistant setup starts at NT$7,840.  Local models carry no usage fee. If you use a cloud model, usage is billed by the model provider based on what you use.
 
-[See personal plans](https://thinkbigtw.com/en/pricing/personal/)
 [Contact us](https://thinkbigtw.com/en/contact/)
+[See personal plans](https://thinkbigtw.com/en/pricing/personal/)
 
-Prices checked 2026-11-13. See [Plans and Pricing](https://thinkbigtw.com/en/pricing/) for current terms.
+Prices checked 2026-11-30. See [Plans and Pricing](https://thinkbigtw.com/en/pricing/) for current terms.
 
 ## Price table
 
@@ -7441,6 +7441,12 @@ Plan
 Price
 Who it's for
 What's included
+[Business plan](https://thinkbigtw.com/en/enterprise/)
+From NT$52,600
+Excl. tax; NT$55,230 incl. tax
+Companies with several users, data that must stay in-house, or a need for a contract and SLA
+Cloud-Assisted or On-Premises, AI readiness check, department AI agents, knowledge base Q&A; quoted after a requirements interview
+
 [Single Agent](https://thinkbigtw.com/en/single-agent/)
 NT$7,840
 Individuals getting their first AI assistant
@@ -7463,12 +7469,6 @@ Renewal NT$43,010
 Individuals or small teams covering several functions
 Dual-agent architecture, one year of maintenance, fault repair within 48 hours, CRM / cloud drive / Google Workspace integration
 
-[Business plan](https://thinkbigtw.com/en/enterprise/)
-From NT$52,600
-Excl. tax; NT$55,230 incl. tax
-Companies with several users, data that must stay in-house, or a need for a contract and SLA
-Cloud-Assisted or On-Premises, AI readiness check, department AI agents, knowledge base Q&A; quoted after a requirements interview
-
 - AI model usage:  none for local models. With a cloud model, you apply for your own API key and pay the model provider for what you use. This is not included in the prices above.
 
 - Hardware:  not included in any plan. Personal plans run on your own computer; the On-Premises Business plan runs on equipment your company designates.
@@ -7483,7 +7483,7 @@ Factor 01
 
 ### One person or the whole company
 
-Personal plans run on your own computer at a fixed price. When several people use it, we have to set up accounts and permissions, split work by department and turn company documents into a knowledge base. That is why the Business plan starts at NT$52,600 and is quoted to scope.
+When several people use it, we have to set up accounts and permissions, split work by department and turn company documents into a knowledge base. That is why the Business plan starts at NT$52,600 and is quoted to scope. Personal plans run on your own computer at a fixed price.
 
 Factor 02
 
@@ -7511,13 +7511,13 @@ A Business plan quote mostly depends on three things: how many department agents
 
 ## FAQ
 
-- Q1. What is the cheapest way to get an AI assistant set up?
-
-The lowest price is NT$7,840 for the Single Agent: one AI assistant installed on your own computer (OpenClaw or Hermes, same price), with remote installation, a tutorial video and 7 days of technical support after installation. You pay once, with no monthly fee.
-
-- Q2. How much does it cost for a company to adopt AI?
+- Q1. How much does it cost for a company to adopt AI?
 
 The Business plan starts at NT$52,600 (excl. tax; NT$55,230 incl. tax), hardware not included, and includes an AI readiness check. You can choose Cloud-Assisted or On-Premises. The final price is quoted after a requirements interview.
+
+- Q2. What is the cheapest way to get an AI assistant set up?
+
+The lowest price is NT$7,840 for the Single Agent: one AI assistant installed on your own computer (OpenClaw or Hermes, same price), with remote installation, a tutorial video and 7 days of technical support after installation. You pay once, with no monthly fee.
 
 - Q3. Does the price include AI model fees?
 
@@ -36990,18 +36990,18 @@ App 宣傳片 已經做好角色卡司和分鏡片段，一部影片介紹一個
 
 URL: https://thinkbigtw.com/pricing/ai-assistant-cost/
 
-# 導入 AI 助理要多少錢？個人 NT$7,840 起｜Think BIG
+# 導入 AI 助理要多少錢？公司 NT$52,600 起｜Think BIG
 
 費用說明
 
 # 導入 AI 助理要多少錢？
 
-個人裝一套 AI 助理 NT$7,840 起，公司導入 NT$52,600 起（未稅）。  本地大模型不另收模型用量費；改用雲端大模型時，用量費依實際使用向模型廠商支付。
+公司導入 AI 助理 NT$52,600 起（未稅），個人裝一套 NT$7,840 起。  本地大模型不另收模型用量費；改用雲端大模型時，用量費依實際使用向模型廠商支付。
 
-[看個人方案](https://thinkbigtw.com/pricing/personal/)
 [預約 30 分鐘免費評估](https://thinkbigtw.com/book/)
+[看個人方案](https://thinkbigtw.com/pricing/personal/)
 
-價格查證日 2026-11-13，以 [方案與價格](https://thinkbigtw.com/pricing/) 頁為準。
+價格查證日 2026-11-30，以 [方案與價格](https://thinkbigtw.com/pricing/) 頁為準。
 
 ## 價格一覽
 
@@ -37009,6 +37009,12 @@ URL: https://thinkbigtw.com/pricing/ai-assistant-cost/
 價格
 適合誰
 包含什麼
+[企業方案](https://thinkbigtw.com/enterprise/)
+NT$52,600 起
+未稅；含稅 NT$55,230
+多人使用、資料不能出公司、需要合約與 SLA 的公司
+雲端輔助版或地端版、AI 導入健檢、部門 AI Agent、知識庫問答；需求訪談後報價
+
 [單 Agent 搭建](https://thinkbigtw.com/single-agent/)
 NT$7,840
 第一次要一個 AI 助理的個人
@@ -37031,12 +37037,6 @@ NT$48,010
 要多部門覆蓋的個人或小公司
 雙 Agent 多 Agent 架構、一年維護、故障 48 小時內修復、CRM／雲端硬碟／Google Workspace 整合
 
-[企業方案](https://thinkbigtw.com/enterprise/)
-NT$52,600 起
-未稅；含稅 NT$55,230
-多人使用、資料不能出公司、需要合約與 SLA 的公司
-雲端輔助版或地端版、AI 導入健檢、部門 AI Agent、知識庫問答；需求訪談後報價
-
 - AI 模型用量費 ：本地大模型不另收。選雲端大模型時，API Key 由你本人申請，用量費依實際使用向模型廠商支付，不含在上表價格裡。
 
 - 硬體 ：上表都不含電腦或主機。個人方案裝在你自己的電腦上；企業地端版要有公司指定的設備。
@@ -37051,7 +37051,7 @@ Factor 01
 
 ### 給一個人用，還是全公司用
 
-個人方案裝在你自己的電腦上，價格固定。公司多人使用時要處理帳號權限、部門分工、公司文件建成知識庫，所以企業方案從 NT$52,600 起，訪談後依範圍報價。
+公司多人使用時要處理帳號權限、部門分工、公司文件建成知識庫，所以企業方案從 NT$52,600 起，訪談後依範圍報價。個人方案裝在你自己的電腦上，價格固定。
 
 Factor 02
 
@@ -37079,13 +37079,13 @@ Factor 05
 
 ## 常見問題
 
-- Q1. 導入 AI 助理最便宜多少錢？
-
-個人方案最低 NT$7,840，是單 Agent 搭建：在你自己的電腦裝一個 AI 助理（OpenClaw 或 Hermes 擇一，同價），含遠端安裝、教學影片與安裝後 7 天技術諮詢，一次付清、沒有月費。
-
-- Q2. 公司導入 AI 要多少錢？
+- Q1. 公司導入 AI 要多少錢？
 
 企業方案 NT$52,600 起（未稅，含稅 NT$55,230），不含硬體，包含 AI 導入健檢。可選雲端輔助版或地端版，實際金額依需求訪談後報價。
+
+- Q2. 導入 AI 助理最便宜多少錢？
+
+個人方案最低 NT$7,840，是單 Agent 搭建：在你自己的電腦裝一個 AI 助理（OpenClaw 或 Hermes 擇一，同價），含遠端安裝、教學影片與安裝後 7 天技術諮詢，一次付清、沒有月費。
 
 - Q3. 價格包含 AI 模型費用嗎？
 
