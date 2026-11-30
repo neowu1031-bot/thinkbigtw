@@ -84,7 +84,7 @@ body{margin:0;background:#f5f4f0;color:#232426;font-family:-apple-system,BlinkMa
 
 <!-- 引導頁：直接打網址、沒有帶 from=entry 或 sessionStorage 旗標 -->
 <div id="tb-survey-guard" role="main">
-  <a href="/" aria-label="Think BIG 首頁"><img src="/assets/brand/thinkbig-dark.png" alt="Think BIG" style="height:30px;width:auto;margin-bottom:8px"></a>
+  <a href="/" aria-label="Think BIG 首頁"><img src="/assets/brand/thinkbig-light.png" alt="Think BIG" style="height:30px;width:auto;margin-bottom:8px"></a>
   <p>這份問卷要從首頁開始喔。</p>
   <a href="/">回首頁</a>
 </div>
@@ -92,7 +92,7 @@ body{margin:0;background:#f5f4f0;color:#232426;font-family:-apple-system,BlinkMa
 <!-- 問卷主體 -->
 <div id="tb-survey-wrap" role="main">
   <div class="sv-logo-bar">
-    <a href="/" aria-label="Think BIG 首頁"><img src="/assets/brand/thinkbig-dark.png" alt="Think BIG" width="1509" height="327"></a>
+    <a href="/" aria-label="Think BIG 首頁"><img src="/assets/brand/thinkbig-light.png" alt="Think BIG" width="1509" height="327"></a>
   </div>
   <div class="sv-header">
     <div class="sv-progress-bar" role="progressbar" aria-label="問卷進度" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1" id="sv-progress-bar">
@@ -232,7 +232,7 @@ body{margin:0;background:#f5f4f0;color:#232426;font-family:-apple-system,BlinkMa
 <!-- 結果頁 -->
 <div id="tb-survey-result" role="main">
   <div class="sv-logo-bar" style="margin-bottom:24px">
-    <a href="/" aria-label="Think BIG 首頁"><img src="/assets/brand/thinkbig-dark.png" alt="Think BIG" width="1509" height="327"></a>
+    <a href="/" aria-label="Think BIG 首頁"><img src="/assets/brand/thinkbig-light.png" alt="Think BIG" width="1509" height="327"></a>
   </div>
   <h1 class="sv-result-heading" id="sv-result-heading">我們聽到的是：</h1>
   <p class="sv-result-body" id="sv-result-body"></p>
@@ -524,7 +524,49 @@ function tbUid() {
   var r = Math.floor(Math.random() * 0xfff).toString(16).padStart(3, '0');
   return t.slice(0,8) + '-' + t.slice(8,12) + '-4' + r + '-' + (8 + Math.floor(Math.random()*4)).toString(16) + '000-' + Math.floor(Math.random() * 0xffffffffffff).toString(16).padStart(12, '0');
 }
-var submitInquiryId = null; // L2: 同一次送出重試沿用同一 id
+// L2': 凍結 payload（含 id、timestamp）供重試沿用；訪客改答案後清空以換新 id
+var frozenPayload = null;
+
+function buildPayload() {
+  var emailVal = document.getElementById('sv-email-input').value.trim();
+  var marketing = document.getElementById('sv-consent-marketing').checked;
+  var consentTime = new Date().toISOString();
+  var marketingTime = marketing ? consentTime : '';
+  var scaleStr = 'source=home-chat\nentry=home-chat';
+  if (marketing) scaleStr += '\nmarketing_opt_in=true\nmarketing_opt_in_time=' + marketingTime;
+  else scaleStr += '\nmarketing_opt_in=false';
+  return {
+    id: tbUid(),
+    consent: true,
+    name: answers.q1 || '問卷訪客',
+    organization: '',
+    need: buildNeed().slice(0, 1200),
+    scale: scaleStr.slice(0, 120),
+    contactMethod: 'email',
+    contact: emailVal
+  };
+}
+
+// 訪客修改 email 或 marketing 時清空凍結 payload，讓下次送出重建
+document.getElementById('sv-email-input').addEventListener('input', function() { frozenPayload = null; });
+document.getElementById('sv-consent-marketing').addEventListener('change', function() { frozenPayload = null; });
+
+async function doSubmit(payload, retrying) {
+  var r = await fetch('https://moneyradar-ai-proxy.thinkbigtw.workers.dev/thinkbig-inquiry', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  });
+  var d = await r.json().catch(function() { return {}; });
+  if (d.accepted) return 'ok';
+  if (r.status === 409 && !retrying) {
+    // 409: id 已存在，換新 id 重試一次
+    frozenPayload = Object.assign({}, payload, { id: tbUid() });
+    return 'retry_409';
+  }
+  if (d.error === 'rate_limited') return 'rate_limited';
+  throw new Error(d.error || 'http_' + r.status);
+}
 
 // ── 送出 ──
 var submitBtn = document.getElementById('sv-submit');
@@ -552,41 +594,21 @@ submitBtn.addEventListener('click', async function() {
   submitBtn.disabled = true;
   submitStatus.textContent = '送出中…';
 
-  var consentTime = new Date().toISOString();
-  var marketingTime = answers.marketing ? consentTime : '';
-
-  if (!submitInquiryId) submitInquiryId = tbUid(); // L2
-
-  var scaleStr = 'source=home-chat\nentry=home-chat';
-  if (answers.marketing) scaleStr += '\nmarketing_opt_in=true\nmarketing_opt_in_time=' + marketingTime;
-  else scaleStr += '\nmarketing_opt_in=false';
-
-  var payload = {
-    id: submitInquiryId,
-    consent: true,
-    name: answers.q1 || '問卷訪客',
-    organization: '',
-    need: buildNeed().slice(0, 1200),
-    scale: scaleStr.slice(0, 120),
-    contactMethod: 'email',
-    contact: answers.email
-  };
+  if (!frozenPayload) frozenPayload = buildPayload(); // L2': 第一次才建
 
   try {
-    var r = await fetch('https://moneyradar-ai-proxy.thinkbigtw.workers.dev/thinkbig-inquiry', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    });
-    var d = await r.json().catch(function() { return {}; });
-    if (d.accepted) {
+    var result = await doSubmit(frozenPayload, false);
+    if (result === 'retry_409') {
+      result = await doSubmit(frozenPayload, true); // 用新 id 重試一次
+    }
+    if (result === 'ok') {
       ga('survey_submit_success');
       try { sessionStorage.removeItem('tb_entry'); } catch(_) {}
       showResult();
       return;
     }
-    if (d.error === 'rate_limited') { submitStatus.textContent = '目前送出次數較多，請稍後再試或改用 LINE 聯繫。'; submitBtn.disabled = false; return; }
-    throw new Error(d.error || 'unknown');
+    if (result === 'rate_limited') { submitStatus.textContent = '目前送出次數較多，請稍後再試或改用 LINE 聯繫。'; submitBtn.disabled = false; return; }
+    throw new Error(result || 'unknown');
   } catch(err) {
     submitStatus.textContent = '送出失敗，請改用 LINE 聯繫。';
     submitBtn.disabled = false;
