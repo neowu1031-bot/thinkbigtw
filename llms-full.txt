@@ -1113,9 +1113,9 @@ PART 04
 
 Can't wait?
 
-## 想先聊聊你公司的第一件事？
+## 客人每天問一樣的問題、月底報表要花好幾天、想用 AI 卻不知從哪開始？
 
-用 LINE 傳一兩句你想交給 AI 的工作，或預約 30 分鐘免費評估。
+用 LINE 說你的狀況，或預約 30 分鐘免費評估。
 
 [用 LINE 說你的需求](https://lin.ee/n5KW430)
 [預約 30 分鐘免費評估](https://thinkbigtw.com/book/)
@@ -20304,10 +20304,6 @@ A：若因我方技術問題無法完成安裝，全額退費。服務依消費�
 
 URL: https://thinkbigtw.com/
 
-# 台灣企業 AI Agent 導入與治理 | Think BIG
-
-AI THAT WORKS. FOR YOUR BUSINESS.
-
 # 回訊息、找資料、整理報表，
 交給你的 AI 助理。
 
@@ -20322,21 +20318,17 @@ AI 生成虛擬人物廣告・主持人為 AI 生成非真實存在
 
 [預約 30 分鐘免費評估 →](https://thinkbigtw.com/enterprise/start/)
 
-方案與價格
+## 方案與價格
 
-- [雲端／本地大模型 單 Agent 個人助理 NT$7,840 第一次想要一個裝在自己電腦上的 AI 助理](https://thinkbigtw.com/single-agent/)
+方案與價格比較表 方案 費用 部署方式 適合誰 [單 Agent 個人助理](https://thinkbigtw.com/single-agent/) NT$7,840 雲端或本地大模型 第一次想要一個裝在自己電腦上的 AI 助理
 
-- [雲端／本地大模型 雙 Agent NT$17,920 想讓兩個 AI 助理分工、記憶互通](https://thinkbigtw.com/dual-agent/)
+[雙 Agent](https://thinkbigtw.com/dual-agent/) NT$17,920 雲端或本地大模型 想讓兩個 AI 助理分工、記憶互通
 
-- [雲端／本地大模型 尊榮年約 NT$39,910 想要有人顧一整年的個人](https://thinkbigtw.com/annual-pro/)
+[尊榮年約](https://thinkbigtw.com/annual-pro/) NT$39,910 雲端或本地大模型 想要有人顧一整年的個人
 
-- [雲端／本地大模型 旗艦年約 NT$48,010 想把多個部門的事交出去](https://thinkbigtw.com/annual-flagship/)
+[旗艦年約](https://thinkbigtw.com/annual-flagship/) NT$48,010 雲端或本地大模型 想把多個部門的事交出去
 
-- [雲端／本地大模型 公司方案 NT$52,600 起（未稅） 多人使用、要用公司資料建知識庫的公司](https://thinkbigtw.com/enterprise/)
-
-流程整合 權限與覆核 持續維運
-
-ABOUT THINK BIG
+[公司方案](https://thinkbigtw.com/enterprise/) NT$52,600 起（未稅） 雲端或本地大模型 多人使用、要用公司資料建知識庫的公司
 
 ## Think BIG 是誰、做什麼
 
@@ -20346,32 +20338,60 @@ Think BIG（大想成業有限公司）是台灣的 AI Agent 導入團隊，服�
 
 延伸閱讀：[問答圖書館](https://thinkbigtw.com/library/)・[AI Agent 有哪些？各家一次看懂](https://thinkbigtw.com/guides/ai-agents/)
 
-01 / WHAT WE DO
+## 查文件、看數據、跑流程，三種企業 AI 應用。
 
-## 從一件重複的工作，開始改變。
+知識庫查詢 示範資料
+
+「台中店的月結是怎麼算的？」
+
+依 SOP v2.3：月結以系統關帳日為準，次日前可補登…（找到 3 份相關文件）
+
+回覆時間 1.4 秒
+
+找到文件 3 份
 
 ### 企業知識助理
 
-整合企業內部知識，讓團隊更快找到正確資訊，做出更好的判斷。
+問一句，AI 從內部文件找出答案，附上出處。
 
 [了解企業知識應用 →](https://thinkbigtw.com/enterprise/rag/)
 
+財務月報・應付帳款 示範資料
+
+待付款總額 NT$1,240,000
+
+逾期 30 天 NT$180,000
+
+即將到期（本週） 2 筆
+
+AI 摘要：有 2 筆即將到期，建議本週安排付款。
+
 ### 業務與營運
 
-從市場、客戶到營運數據，協助團隊看見重點、採取行動。
+帳款快到期的先列出來，業績有異常的也標出來，AI 整理好清單，人再決定。
 
 [探索 AI 部門 →](https://thinkbigtw.com/enterprise/departments/)
 
+詢價自動化流程 示範資料
+
+✓ Email 收到客戶詢價
+
+✓ AI 擷取品項與數量
+
+✓ 查詢庫存系統
+
+◎ 產出報價草稿（等待確認）
+
+平均處理時間：25 分鐘 → 3 分鐘
+
 ### 流程自動化
 
-串連工具與流程，減少重複作業，讓人專注在更有價值的工作。
+客人詢價進來，AI 先整理需求、查庫存、擬報價，人只要確認。
 
 [查看導入流程 →](https://thinkbigtw.com/enterprise/process/)
 
-02 / TRY IT YOURSELF
-
-## 少一點想像，
-直接試一次。
+## 用一間示範門市的數字，
+看 AI 怎麼拆業績落差。
 
 ### AI 實戰體驗
 
@@ -20400,10 +20420,8 @@ Think BIG（大想成業有限公司）是台灣的 AI Agent 導入團隊，服�
 
 [試試這個案例 →](https://thinkbigtw.com/experience/retail/)
 
-03 / HOW WE WORK
-
-## 每一步，
-都知道為什麼。
+## TB FRAME 四個階段，
+每個都有交付物。
 
 [認識 TB FRAME →](https://thinkbigtw.com/enterprise/process/)
 
@@ -20413,11 +20431,15 @@ Think BIG（大想成業有限公司）是台灣的 AI Agent 導入團隊，服�
 
 釐清目標與現況，找到最有價值的切入點。
 
+交付：需求確認文件、優先場景清單
+
 - 02
 
 ### 建置
 
 設計解決方案，串連資料、工具與流程。
+
+交付：知識庫、AI Agent、工具串接設定
 
 - 03
 
@@ -20425,19 +20447,21 @@ Think BIG（大想成業有限公司）是台灣的 AI Agent 導入團隊，服�
 
 在真實情境中測試，確認成果符合需求。
 
+交付：測試紀錄、問題調整報告
+
 - 04
 
 ### 維運
 
 持續優化與支援，讓 AI 長期創造價值。
 
-THINK BIG. MAKE IT REAL.
+交付：月度報告、版本更新、問題回應
 
-## 你的下一步，從一段對話開始。
+## AI 加入工作與生活，
+從這裡開始。
 
-帶著一個工作上的問題來，我們一起找到可執行的起點。
-
-[聊聊你的需求 ↗](https://thinkbigtw.com/contact/)
+客人每天問一樣的問題、月底對帳花好幾天、
+想用 AI 卻不知道從哪裡開始——這些都能處理。
 
 ---
 
@@ -20479,7 +20503,7 @@ URL: https://thinkbigtw.com/library/academy/ep01-too-late-to-start-ai/
 
 想把這招用在公司流程？
 
-預約 30 分鐘免費評估，一起看哪些工作適合交給 AI Agent。
+預約 30 分鐘免費評估，一起看：回訊息到很晚、月底對帳花好幾天、開完會沒人整理紀錄，哪一件先處理。
 
 [預約免費評估](https://thinkbigtw.com/enterprise/start/)　[LINE 洽詢 ↗](https://lin.ee/n5KW430)
 
@@ -20529,7 +20553,7 @@ URL: https://thinkbigtw.com/library/academy/ep02-ai-confident-but-wrong/
 
 想把這招用在公司流程？
 
-預約 30 分鐘免費評估，一起看哪些工作適合交給 AI Agent。
+預約 30 分鐘免費評估，一起看：回訊息到很晚、月底對帳花好幾天、開完會沒人整理紀錄，哪一件先處理。
 
 [預約免費評估](https://thinkbigtw.com/enterprise/start/)　[LINE 洽詢 ↗](https://lin.ee/n5KW430)
 
@@ -20577,7 +20601,7 @@ URL: https://thinkbigtw.com/library/academy/ep03-first-time-one-task/
 
 想把這招用在公司流程？
 
-預約 30 分鐘免費評估，一起看哪些工作適合交給 AI Agent。
+預約 30 分鐘免費評估，一起看：回訊息到很晚、月底對帳花好幾天、開完會沒人整理紀錄，哪一件先處理。
 
 [預約免費評估](https://thinkbigtw.com/enterprise/start/)　[LINE 洽詢 ↗](https://lin.ee/n5KW430)
 
@@ -20621,7 +20645,7 @@ URL: https://thinkbigtw.com/library/academy/ep04-what-is-ai-daily-examples/
 
 想把這招用在公司流程？
 
-預約 30 分鐘免費評估，一起看哪些工作適合交給 AI Agent。
+預約 30 分鐘免費評估，一起看：回訊息到很晚、月底對帳花好幾天、開完會沒人整理紀錄，哪一件先處理。
 
 [預約免費評估](https://thinkbigtw.com/enterprise/start/)　[LINE 洽詢 ↗](https://lin.ee/n5KW430)
 
@@ -20667,7 +20691,7 @@ URL: https://thinkbigtw.com/library/academy/ep05-english-notice-action-items/
 
 想把這招用在公司流程？
 
-預約 30 分鐘免費評估，一起看哪些工作適合交給 AI Agent。
+預約 30 分鐘免費評估，一起看：回訊息到很晚、月底對帳花好幾天、開完會沒人整理紀錄，哪一件先處理。
 
 [預約免費評估](https://thinkbigtw.com/enterprise/start/)　[LINE 洽詢 ↗](https://lin.ee/n5KW430)
 
@@ -20715,7 +20739,7 @@ URL: https://thinkbigtw.com/library/academy/ep06-personal-data-before-pasting-ai
 
 想把這招用在公司流程？
 
-預約 30 分鐘免費評估，一起看哪些工作適合交給 AI Agent。
+預約 30 分鐘免費評估，一起看：回訊息到很晚、月底對帳花好幾天、開完會沒人整理紀錄，哪一件先處理。
 
 [預約免費評估](https://thinkbigtw.com/enterprise/start/)　[LINE 洽詢 ↗](https://lin.ee/n5KW430)
 
@@ -20761,7 +20785,7 @@ URL: https://thinkbigtw.com/library/academy/ep07-no-english-no-coding-ok/
 
 想把這招用在公司流程？
 
-預約 30 分鐘免費評估，一起看哪些工作適合交給 AI Agent。
+預約 30 分鐘免費評估，一起看：回訊息到很晚、月底對帳花好幾天、開完會沒人整理紀錄，哪一件先處理。
 
 [預約免費評估](https://thinkbigtw.com/enterprise/start/)　[LINE 洽詢 ↗](https://lin.ee/n5KW430)
 
@@ -20809,7 +20833,7 @@ AI 沒有住在你的腦袋裡。對象、場合、長度、語氣這些背景�
 
 想把這招用在公司流程？
 
-預約 30 分鐘免費評估，一起看哪些工作適合交給 AI Agent。
+預約 30 分鐘免費評估，一起看：回訊息到很晚、月底對帳花好幾天、開完會沒人整理紀錄，哪一件先處理。
 
 [預約免費評估](https://thinkbigtw.com/enterprise/start/)　[LINE 洽詢 ↗](https://lin.ee/n5KW430)
 
@@ -20857,7 +20881,7 @@ AI 回答一大串、看完還不知道要做什麼？請它排成清單或表�
 
 想把這招用在公司流程？
 
-預約 30 分鐘免費評估，一起看哪些工作適合交給 AI Agent。
+預約 30 分鐘免費評估，一起看：回訊息到很晚、月底對帳花好幾天、開完會沒人整理紀錄，哪一件先處理。
 
 [預約免費評估](https://thinkbigtw.com/enterprise/start/)　[LINE 洽詢 ↗](https://lin.ee/n5KW430)
 
@@ -20903,7 +20927,7 @@ URL: https://thinkbigtw.com/library/academy/ep10-typing-slow-use-voice/
 
 想把這招用在公司流程？
 
-預約 30 分鐘免費評估，一起看哪些工作適合交給 AI Agent。
+預約 30 分鐘免費評估，一起看：回訊息到很晚、月底對帳花好幾天、開完會沒人整理紀錄，哪一件先處理。
 
 [預約免費評估](https://thinkbigtw.com/enterprise/start/)　[LINE 洽詢 ↗](https://lin.ee/n5KW430)
 
@@ -20949,7 +20973,7 @@ URL: https://thinkbigtw.com/library/academy/ep11-let-ai-ask-you-first/
 
 想把這招用在公司流程？
 
-預約 30 分鐘免費評估，一起看哪些工作適合交給 AI Agent。
+預約 30 分鐘免費評估，一起看：回訊息到很晚、月底對帳花好幾天、開完會沒人整理紀錄，哪一件先處理。
 
 [預約免費評估](https://thinkbigtw.com/enterprise/start/)　[LINE 洽詢 ↗](https://lin.ee/n5KW430)
 
@@ -20995,7 +21019,7 @@ URL: https://thinkbigtw.com/library/academy/ep12-give-an-example/
 
 想把這招用在公司流程？
 
-預約 30 分鐘免費評估，一起看哪些工作適合交給 AI Agent。
+預約 30 分鐘免費評估，一起看：回訊息到很晚、月底對帳花好幾天、開完會沒人整理紀錄，哪一件先處理。
 
 [預約免費評估](https://thinkbigtw.com/enterprise/start/)　[LINE 洽詢 ↗](https://lin.ee/n5KW430)
 
@@ -21041,7 +21065,7 @@ URL: https://thinkbigtw.com/library/academy/ep13-task-audience-constraints/
 
 想把這招用在公司流程？
 
-預約 30 分鐘免費評估，一起看哪些工作適合交給 AI Agent。
+預約 30 分鐘免費評估，一起看：回訊息到很晚、月底對帳花好幾天、開完會沒人整理紀錄，哪一件先處理。
 
 [預約免費評估](https://thinkbigtw.com/enterprise/start/)　[LINE 洽詢 ↗](https://lin.ee/n5KW430)
 
@@ -21089,7 +21113,7 @@ URL: https://thinkbigtw.com/library/academy/ep14-need-new-phone-or-laptop/
 
 想把這招用在公司流程？
 
-預約 30 分鐘免費評估，一起看哪些工作適合交給 AI Agent。
+預約 30 分鐘免費評估，一起看：回訊息到很晚、月底對帳花好幾天、開完會沒人整理紀錄，哪一件先處理。
 
 [預約免費評估](https://thinkbigtw.com/enterprise/start/)　[LINE 洽詢 ↗](https://lin.ee/n5KW430)
 
@@ -21135,7 +21159,7 @@ URL: https://thinkbigtw.com/library/academy/ep15-fridge-leftovers-what-to-cook/
 
 想把這招用在公司流程？
 
-預約 30 分鐘免費評估，一起看哪些工作適合交給 AI Agent。
+預約 30 分鐘免費評估，一起看：回訊息到很晚、月底對帳花好幾天、開完會沒人整理紀錄，哪一件先處理。
 
 [預約免費評估](https://thinkbigtw.com/enterprise/start/)　[LINE 洽詢 ↗](https://lin.ee/n5KW430)
 
@@ -21185,7 +21209,7 @@ URL: https://thinkbigtw.com/library/academy/ep18-weekly-dinner-shopping-list/
 
 想把這招用在公司流程？
 
-預約 30 分鐘免費評估，一起看哪些工作適合交給 AI Agent。
+預約 30 分鐘免費評估，一起看：回訊息到很晚、月底對帳花好幾天、開完會沒人整理紀錄，哪一件先處理。
 
 [預約免費評估](https://thinkbigtw.com/enterprise/start/)　[LINE 洽詢 ↗](https://lin.ee/n5KW430)
 
@@ -21229,7 +21253,7 @@ URL: https://thinkbigtw.com/library/academy/ep19-what-can-ai-do-for-me/
 
 想把這招用在公司流程？
 
-預約 30 分鐘免費評估，一起看哪些工作適合交給 AI Agent。
+預約 30 分鐘免費評估，一起看：回訊息到很晚、月底對帳花好幾天、開完會沒人整理紀錄，哪一件先處理。
 
 [預約免費評估](https://thinkbigtw.com/enterprise/start/)　[LINE 洽詢 ↗](https://lin.ee/n5KW430)
 
@@ -21279,7 +21303,7 @@ URL: https://thinkbigtw.com/library/academy/ep20-continue-or-new-chat/
 
 想把這招用在公司流程？
 
-預約 30 分鐘免費評估，一起看哪些工作適合交給 AI Agent。
+預約 30 分鐘免費評估，一起看：回訊息到很晚、月底對帳花好幾天、開完會沒人整理紀錄，哪一件先處理。
 
 [預約免費評估](https://thinkbigtw.com/enterprise/start/)　[LINE 洽詢 ↗](https://lin.ee/n5KW430)
 
@@ -21321,7 +21345,7 @@ URL: https://thinkbigtw.com/library/academy/ep21-ai-unsure-ask-this-line/
 
 想把這招用在公司流程？
 
-預約 30 分鐘免費評估，一起看哪些工作適合交給 AI Agent。
+預約 30 分鐘免費評估，一起看：回訊息到很晚、月底對帳花好幾天、開完會沒人整理紀錄，哪一件先處理。
 
 [預約免費評估](https://thinkbigtw.com/enterprise/start/)　[LINE 洽詢 ↗](https://lin.ee/n5KW430)
 
@@ -21363,7 +21387,7 @@ URL: https://thinkbigtw.com/library/academy/ep22-photo-menu-order-practice/
 
 想把這招用在公司流程？
 
-預約 30 分鐘免費評估，一起看哪些工作適合交給 AI Agent。
+預約 30 分鐘免費評估，一起看：回訊息到很晚、月底對帳花好幾天、開完會沒人整理紀錄，哪一件先處理。
 
 [預約免費評估](https://thinkbigtw.com/enterprise/start/)　[LINE 洽詢 ↗](https://lin.ee/n5KW430)
 
@@ -21405,7 +21429,7 @@ URL: https://thinkbigtw.com/library/academy/ep25-packing-list/
 
 想把這招用在公司流程？
 
-預約 30 分鐘免費評估，一起看哪些工作適合交給 AI Agent。
+預約 30 分鐘免費評估，一起看：回訊息到很晚、月底對帳花好幾天、開完會沒人整理紀錄，哪一件先處理。
 
 [預約免費評估](https://thinkbigtw.com/enterprise/start/)　[LINE 洽詢 ↗](https://lin.ee/n5KW430)
 
@@ -21451,7 +21475,7 @@ URL: https://thinkbigtw.com/library/academy/ep26-plan-todo-today/
 
 想把這招用在公司流程？
 
-預約 30 分鐘免費評估，一起看哪些工作適合交給 AI Agent。
+預約 30 分鐘免費評估，一起看：回訊息到很晚、月底對帳花好幾天、開完會沒人整理紀錄，哪一件先處理。
 
 [預約免費評估](https://thinkbigtw.com/enterprise/start/)　[LINE 洽詢 ↗](https://lin.ee/n5KW430)
 
@@ -21531,7 +21555,7 @@ AI 沒有住在你的腦袋裡。對象、場合、長度、語氣這些背景�
 
 想把這招用在公司流程？
 
-預約 30 分鐘免費評估，一起看哪些工作適合交給 AI Agent。
+預約 30 分鐘免費評估，一起看：回訊息到很晚、月底對帳花好幾天、開完會沒人整理紀錄，哪一件先處理。
 
 [預約免費評估](https://thinkbigtw.com/enterprise/start/)　[LINE 洽詢 ↗](https://lin.ee/n5KW430)
 
@@ -37121,7 +37145,7 @@ Factor 05
 
 - Q8. 不確定該選哪一種，怎麼開始？
 
-可以先預約 30 分鐘免費評估，聊聊哪些重複的工作適合交給 AI Agent，聽完再決定。公司導入也可以先填 [企業 AI 導入自助評估](https://thinkbigtw.com/enterprise/start/) 問卷。
+可以先預約 30 分鐘免費評估，一起看：回訊息、找文件、整報表，哪一件先交給 AI，聽完再決定。公司導入也可以先填 [企業 AI 導入自助評估](https://thinkbigtw.com/enterprise/start/) 問卷。
 
 先聊 30 分鐘，再決定要不要裝。
 
@@ -37681,7 +37705,7 @@ URL: https://thinkbigtw.com/privacy.html
 
 # 隱私權政策
 
-更新日期：2026-11-25　[English version](https://thinkbigtw.com/en/privacy/)
+更新日期：2026-11-30　[English version](https://thinkbigtw.com/en/privacy/)
 
 大想成業有限公司(統一編號 62136066,以下稱「本公司」)重視您的隱私權。本政策說明本公司於 thinkbigtw.com 網站及所提供之各項服務(包括企業 AI 導入、個人 AI 助理等)中,如何蒐集、處理及利用您的個人資料。提供本公司服務所需的資料(例如聯絡方式、需求內容)為您的自由選擇;若不提供,本公司可能無法回覆您的詢問或提供相關服務,但仍可瀏覽本網站。請在提供資料前閱讀本政策;若有疑問,歡迎來信詢問。
 
@@ -37705,7 +37729,7 @@ URL: https://thinkbigtw.com/privacy.html
 
 - 地區:台灣,以及本公司所使用雲端服務與 AI 工具服務商之伺服器所在地(包括美國)。
 
-- 對象:本公司,以及為完成服務所必要之受託處理者,包括綠界科技股份有限公司(金流與電子發票)、Google LLC(分析與雲端服務)、Cloudflare, Inc.(網站與資安服務)、Supabase Inc.(資料庫服務)、Meta Platforms, Inc.(廣告成效追蹤，投放期間適用)、Anthropic PBC 與 OpenAI(遠端安裝施作所用 AI 工具,見第十二節 )。除法令要求或前述必要範圍外,本公司不會將您的個人資料提供予第三人。
+- 對象:本公司,以及為完成服務所必要之受託處理者,包括綠界科技股份有限公司(金流與電子發票)、Google LLC(分析與雲端服務)、Cloudflare, Inc.(網站與資安服務)、Supabase Inc.(資料庫服務)、Meta Platforms, Inc.(廣告成效追蹤，投放期間適用)、Anthropic PBC 與 OpenAI(遠端安裝施作及企劃書整理所用 AI 工具,見第十二節 )。除法令要求或前述必要範圍外,本公司不會將您的個人資料提供予第三人。
 
 - 方式:以自動化系統或其他合於法令之方式蒐集、處理及利用。
 
@@ -37773,7 +37797,7 @@ tb_consent 本公司（瀏覽器 localStorage，非 Cookie） 記住您在 Cooki
 
 ## 七、未成年人保護
 
-本網站服務以成年人為對象。未成年人使用本服務,應由法定代理人同意。涉及兒童照片的服務(例如客製童書)另有專屬的個人資料告知與同意書,於訂購前提供,不適用本政策取代。
+本網站服務以成年人為對象。未成年人使用本服務,應由法定代理人同意。涉及兒童照片的服務（例如客製童書）另有專屬的個人資料告知與同意書，於訂購前提供，以該同意書為準。
 
 ## 八、政策修訂
 
@@ -37799,11 +37823,19 @@ tb_consent 本公司（瀏覽器 localStorage，非 Cookie） 記住您在 Cooki
 
 諮詢摘要先在目前瀏覽器分頁整理。您可以編修稱呼、公司／產業（可略）、想解決的問題、規模與單一聯絡方式及聯絡資料。這些欄位不送給 AI 模型；您預覽內容、勾選同意並按「確認送出」後，才傳送至本公司的諮詢資料庫，供顧問回覆本次需求。
 
-諮詢資料庫只保存上述摘要欄位、同意時間及內部隨機識別值，不保存 IP 或聊天逐字稿。您提供的聯絡資料與諮詢內容，保存至您請求刪除為止。您可以隨時來信 AI@thinkbigtw.com ，或透過 LINE 官方帳號，請求查詢、更正或刪除您的資料，我們會在 14 天內處理完成並回覆。備份與基礎設施技術紀錄的保存另依服務供應方設定管理。本節各管道（AI 顧問、完整問卷、快速需求表、說明會報名表）取得的聯絡資料，只用於回覆您提出的需求或您報名的活動通知，不會自動加入行銷訂閱或其他名單。
+諮詢資料庫只保存上述摘要欄位、同意時間及內部隨機識別值，不保存 IP 或聊天逐字稿。您提供的聯絡資料與諮詢內容，保存至您請求刪除為止。您可以隨時來信 AI@thinkbigtw.com ，或透過 LINE 官方帳號，請求查詢、更正或刪除您的資料，我們會在 14 天內處理完成並回覆。備份與基礎設施技術紀錄的保存另依服務供應方設定管理。本節各管道（AI 顧問、完整問卷、快速需求表、說明會報名表、首頁「我有興趣」問卷）取得的聯絡資料，只用於回覆您提出的需求、您報名的活動通知，或寄送您要求的企劃書與後續聯繫；除非您另外勾選同意，不會加入電子報或其他行銷名單。
 
 介面確認入庫成功後才顯示「已送出」。若未能確認收件，可重試同一份摘要或使用 LINE 聯繫。聊天與未送出的草稿不寫入瀏覽器持久儲存；關閉或重新整理分頁後即不保留。此詢問保存規則優先於本頁一般保存期間說明。網站仍保留 GA4 瀏覽統計。
 
 快速需求表與說明會報名表： 您在官網「快速需求表」或「企業導入 AI 說明會」報名表填寫的資料，包括稱呼、聯絡方式（Email、手機或 LINE ID）、需求，以及選填的公司／產業與想解決的問題，會傳送至本公司的諮詢資料庫。用途限於：回覆您的需求並說明評估方向；以及寄送「企業導入 AI 說明會」的報名確認、開播提醒與回放通知。報名者只會收到這場說明會的相關通知，不會因此被加入其他行銷名單。這些資料保存至您請求刪除為止；如需查詢、更正或刪除，請寄信至 AI@thinkbigtw.com ，我們會在 14 天內處理完成並回覆。我們處理與回覆詢問時會使用 AI 工具，您填寫的內容會因此傳送至 AI 服務商處理（目前為 Anthropic PBC（美國）；內部通知與協作另使用 MiniMax 與 OpenAI 的服務）；請勿在表單填寫密碼、金鑰、付款資料或機密文件內容。
+
+首頁「我有興趣」問卷與企劃書寄送： 您在官網首頁按「我有興趣」後填寫的問卷，包括身分、常遇到的狀況、目前使用的工具、團隊人數、希望何時開始，以及 Email，會經由本網站的表單服務傳送並存放於本公司內部收件匣（相關服務商見第三節），再存進本公司內部的客戶名單。
+
+這些資料只用在三件事：一、依您的答案整理一份企劃書（PDF）與說明影片，寄到您留的 Email；二、邀請您加入 Think BIG 的 LINE 官方帳號預約或討論；三、就這份企劃書與您的需求做後續聯繫，例如確認您有沒有收到、有沒有問題想討論。
+
+我們不會出售這些資料，也不會提供給第三方做他們自己的用途；只有替我們寄信、存放資料的服務商（見第三節）會在技術上經手。網站的 Google Analytics 只記錄「打開問卷」「送出問卷」這類匿名操作事件，您的 Email 與問卷答案不會傳給 Google Analytics。
+
+除非您另外勾選同意，填這份問卷不會讓您收到電子報或其他行銷內容。資料保存至您要求刪除為止；您可以隨時來信 AI@thinkbigtw.com ，或透過 LINE 官方帳號，要求查詢、更正、刪除或停止利用，我們會在 14 天內處理完成並回覆。整理企劃書時，我們可能使用 AI 工具協助，只會送出問卷答案，不會送出您的 Email。
 
 LINE 官方帳號： 透過 Think BIG LINE 官方帳號發送的私訊，由 AI 客服回覆。對話內容會整理成摘要，供內部服務品質分析與後續聯繫使用；聯絡資料與摘要保存於本公司受控設備，以加密、限制權限的方式存放，保存至您請求刪除為止。如需查詢、更正或刪除，來信 AI@thinkbigtw.com 或於 LINE 官方帳號中提出，我們會在 14 天內處理完成並回覆。
 
@@ -38582,7 +38614,7 @@ AI Agent 是會聊天的大腦，技能才是手腳。
 
 - 完全客製的技能，對準你的職業場景，不是通用模板
 
-- 固定重複的工作變成「一句話的事」
+- 重複抄的報價、每天回一樣的問題、月底對帳——先讓這些變成「一句話的事」
 
 - 0-Token 優先設計，多數技能不增加 AI 模型費用
 
