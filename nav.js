@@ -164,7 +164,8 @@
       var h3 = a.closest('[data-cta]');
       tbEvent('click_telegram', { page_location: location.href, page_path: location.pathname, link_url: href, cta: h3 ? h3.getAttribute('data-cta') : 'inline' });
     } else if (href.indexOf('shopee.tw') !== -1) {
-      tbEvent('shopee_click', { page_location: location.pathname, link_url: href });
+      var h4 = a.closest('[data-cta]');
+      tbEvent('shopee_click', { page_location: location.pathname, link_url: href, cta: h4 ? h4.getAttribute('data-cta') : 'inline' });
     }
   }, true);
 })();
