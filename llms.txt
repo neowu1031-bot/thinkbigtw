@@ -24,6 +24,8 @@ Think BIG 的服務由 TB FRAME（Assess／Build／Validate／Operate）串起�
 - [TB FRAME 導入方法論](https://thinkbigtw.com/enterprise/process/)：四階段交付物與責任
 - [AI 治理與資安承諾](https://thinkbigtw.com/trust/)：資料流向、權限與人工核准
 - [企業部署架構](https://thinkbigtw.com/pricing/enterprise/)：雲端整合與地端主權
+- [導入 AI 助理要多少錢？](https://thinkbigtw.com/pricing/ai-assistant-cost/)：個人 NT$7,840 起、企業 NT$52,600 起（未稅，不含硬體）；本地大模型不另收用量費，雲端大模型依用量向模型廠商付費；影響價格的 5 個因素與 8 題常見問題
+- [AI assistant cost (English)](https://thinkbigtw.com/en/pricing/ai-assistant-cost/)：Personal from NT$7,840, Business plan from NT$52,600 excl. tax; model usage and hardware not included
 - [導入工作表](https://thinkbigtw.com/enterprise/process/worksheet/)：可列印的內部規劃範本
 
 ## 企業指南
