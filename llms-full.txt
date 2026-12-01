@@ -68,7 +68,7 @@ URL: https://thinkbigtw.com/annual-flagship/
 
 老闆或主理人每天要看的數字、要寫的報告、要發的內容，交給兩個 Agent 分工，每週有人維護。
 
-NT$48,010（續約 NT$43,010）
+NT$48,010（含稅；續約 NT$43,010）
 
 ## 購買保障
 
@@ -182,7 +182,7 @@ URL: https://thinkbigtw.com/annual-pro/
 
 你只管用，每週有人檢查、有人整理報告，缺什麼功能，看使用情形再補。
 
-NT$39,910（續約 NT$35,910）
+NT$39,910（含稅；續約 NT$35,910）
 
 ## 購買保障
 
@@ -1179,7 +1179,7 @@ URL: https://thinkbigtw.com/dual-agent/
 
 你睡前交代的事，早上已經有結果；你的習慣與做事方式，它隔天還記得。
 
-NT$17,920
+NT$17,920（含稅）
 
 ## 跟單 Agent 差在哪
 
@@ -20729,13 +20729,13 @@ AI 生成虛擬人物廣告・主持人為 AI 生成非真實存在
 
 ## 方案與價格
 
-方案與價格比較表 方案 費用 部署方式 適合誰 [單 Agent 個人助理](https://thinkbigtw.com/single-agent/) NT$7,840 雲端或本地大模型 第一次想要一個裝在自己電腦上的 AI 助理
+方案與價格比較表 方案 費用 部署方式 適合誰 [單 Agent 個人助理](https://thinkbigtw.com/single-agent/) NT$7,840（含稅） 雲端或本地大模型 第一次想要一個裝在自己電腦上的 AI 助理
 
-[雙 Agent](https://thinkbigtw.com/dual-agent/) NT$17,920 雲端或本地大模型 想讓兩個 AI 助理分工、記憶互通
+[雙 Agent](https://thinkbigtw.com/dual-agent/) NT$17,920（含稅） 雲端或本地大模型 想讓兩個 AI 助理分工、記憶互通
 
-[尊榮年約](https://thinkbigtw.com/annual-pro/) NT$39,910 雲端或本地大模型 想要有人顧一整年的個人
+[尊榮年約](https://thinkbigtw.com/annual-pro/) NT$39,910（含稅） 雲端或本地大模型 想要有人顧一整年的個人
 
-[旗艦年約](https://thinkbigtw.com/annual-flagship/) NT$48,010 雲端或本地大模型 想把多個部門的事交出去
+[旗艦年約](https://thinkbigtw.com/annual-flagship/) NT$48,010（含稅） 雲端或本地大模型 想把多個部門的事交出去
 
 [公司方案](https://thinkbigtw.com/enterprise/) NT$52,600 起（未稅） 雲端或本地大模型 多人使用、要用公司資料建知識庫的公司
 
@@ -38438,12 +38438,12 @@ URL: https://thinkbigtw.com/pricing/personal/
 
 [單 Agent 搭建｜OpenClaw
 變體 A · 完整技能包＋客製小幫手
-NT$7,840
+NT$7,840（含稅）
 完整個人技能包＋1 客製小幫手；Coding Agent 串接為選配
 前往蝦皮下單 →](https://shopee.tw/product/105010395/45107951008)
 [單 Agent 搭建｜Hermes
 變體 B · 跨對話持久記憶，越用越懂你
-NT$7,840
+NT$7,840（含稅）
 跨對話持久記憶＋完整個人技能包；同價，擇一即可
 前往蝦皮下單 →](https://shopee.tw/product/105010395/45107951008)
 
@@ -38461,7 +38461,7 @@ NT$7,840
 
 [雙 Agent
 記憶互通＋跨 Agent 協作會議室
-NT$17,920
+NT$17,920（含稅）
 OpenClaw＋Hermes MCP 記憶互通；跨 Agent 協作會議室（此方案專屬）；技能數依訪談；遠端安裝＋教學影片＋安裝後 7 天技術諮詢
 看雙 Agent 頁 →](https://thinkbigtw.com/dual-agent/)
 
@@ -38479,12 +38479,12 @@ AnyDesk／DeskIn 遠端安裝；無年度維運承諾。裝好後要人長期顧
 
 [單 Agent
 副標：尊榮年約
-NT$39,910（續約 35,910）
+NT$39,910（含稅；續約 35,910）
 OpenClaw 或 Hermes 擇一、全客製；每週維護＋每週新增技能一次（需提出需求，當週未提出不累計）
 看尊榮年約頁 →](https://thinkbigtw.com/annual-pro/)
 [雙 Agent
 副標：旗艦年約
-NT$48,010（續約 43,010）
+NT$48,010（含稅；續約 43,010）
 Hermes × OpenClaw × Claude Code 多 Agent 架構、多部門覆蓋、CRM／雲端硬碟／Google Workspace 整合
 看旗艦年約頁 →](https://thinkbigtw.com/annual-flagship/)
 
@@ -38512,8 +38512,8 @@ SLA — — 48 小時故障修復
 
 續約 — — 次年可選配續約（尊榮 NT$35,910／旗艦 NT$43,010）
 
-價格 NT$7,840 NT$17,920 尊榮年約　首年 NT$39,910／續約 NT$35,910
-旗艦年約　首年 NT$48,010／續約 NT$43,010
+價格 NT$7,840 （含稅） NT$17,920 （含稅） 尊榮年約　首年 NT$39,910／續約 NT$35,910
+旗艦年約　首年 NT$48,010／續約 NT$43,010 （均含稅）
 
 CTA [蝦皮下單](https://shopee.tw/product/105010395/45107951008) [雙 Agent](https://thinkbigtw.com/dual-agent/) [尊榮年約](https://thinkbigtw.com/annual-pro/)／[旗艦年約](https://thinkbigtw.com/annual-flagship/)
 
@@ -39489,7 +39489,7 @@ URL: https://thinkbigtw.com/single-agent/
 
 早上有人幫你排好今天要做什麼，開會錄音有人整理成文字，忘記的事到時間自動提醒你。
 
-NT$7,840
+NT$7,840（含稅）
 
 ## 購買保障
 
