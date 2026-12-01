@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """CI gate: every HTML page that loads gtag.js must have the tb-consent Consent Mode block,
-and that block must appear BEFORE the gtag('config') call.
+that block must appear BEFORE the gtag('config') call, and the block must be byte-identical
+to the canonical copy in index.html.
 Exit 1 if any violations are found, so the PR fails.
 """
+import hashlib
+import re
 import sys
 from pathlib import Path
 
@@ -11,8 +14,20 @@ ROOT = Path(__file__).resolve().parents[1]
 # Pages that deliberately skip the consent block (operational tools, meeting rooms, etc.)
 SKIP_PREFIXES = ('meeting/', 'clawland/', 'tbos/', 'v2/', 'puig/', 'bearsay/', 'start/')
 
+# ── Canonical block ────────────────────────────────────────────────────────────
+# Extract the /*tb-consent*/ IIFE from index.html and compute its sha256.
+# Every gtag page must carry an identical copy.
+_canonical_text = (ROOT / 'index.html').read_text(encoding='utf-8')
+_canonical_match = re.search(r'/\*tb-consent\*/.+?\)\(\);', _canonical_text)
+if not _canonical_match:
+    print('FATAL: /*tb-consent*/ block not found in index.html — cannot run gate.')
+    sys.exit(1)
+CANONICAL_BLOCK = _canonical_match.group()
+CANONICAL_HASH = hashlib.sha256(CANONICAL_BLOCK.encode()).hexdigest()
+
 violations = []
 order_violations = []
+stale_violations = []
 
 for p in ROOT.rglob('*.html'):
     rel = p.relative_to(ROOT).as_posix()
@@ -32,6 +47,15 @@ for p in ROOT.rglob('*.html'):
     config_pos = text.find("gtag('config'")
     if config_pos != -1 and consent_pos > config_pos:
         order_violations.append(rel)
+        continue
+    # L2: verify the block is byte-identical to the canonical copy
+    m = re.search(r'/\*tb-consent\*/.+?\)\(\);', text)
+    if not m:
+        stale_violations.append(rel)
+        continue
+    page_hash = hashlib.sha256(m.group().encode()).hexdigest()
+    if page_hash != CANONICAL_HASH:
+        stale_violations.append(rel)
 
 failed = False
 
@@ -53,6 +77,15 @@ if order_violations:
     print('Fix: move the /*tb-consent*/ block so it appears before gtag(\'config\', ...).')
     failed = True
 
+if stale_violations:
+    print(f'FAIL: {len(stale_violations)} page(s) have a stale /*tb-consent*/ block')
+    print(f'      (sha256 mismatch vs index.html canonical: {CANONICAL_HASH[:16]}…):')
+    for v in sorted(stale_violations):
+        print(' ', v)
+    print()
+    print('Fix: copy the /*tb-consent*/ block verbatim from index.html to each page.')
+    failed = True
+
 if failed:
     sys.exit(1)
 
@@ -62,4 +95,4 @@ gtag_count = sum(
     and 'http-equiv="refresh"' not in p.read_text(encoding='utf-8', errors='ignore')
     and not any(p.relative_to(ROOT).as_posix().startswith(s) for s in SKIP_PREFIXES)
 )
-print(f'OK: all {gtag_count} gtag pages have Consent Mode default (order verified).')
+print(f'OK: all {gtag_count} gtag pages have Consent Mode default (order verified, block sha256 verified).')
