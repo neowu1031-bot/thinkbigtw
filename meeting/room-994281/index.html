@@ -189,7 +189,7 @@ function splitAttach(content){
 }
 function attHtml(atts){
   return atts.map(a => {
-    if(a.kind==="image") return '<div class="att"><img src="'+esc(a.url)+'" loading="lazy" onclick="window.open(this.src)"></div>';
+    if(a.kind==="image") return '<div class="att"><img src="'+esc(a.url)+'" loading="lazy" alt="'+esc(a.name||'')+'" onclick="window.open(this.src)"></div>';
     if(a.kind==="video") return '<div class="att"><video src="'+esc(a.url)+'" controls playsinline></video></div>';
     const ic = /\.pdf$/i.test(a.name)?"📄":/\.(xls|xlsx|csv)$/i.test(a.name)?"📊":/\.(zip|rar|7z)$/i.test(a.name)?"🗜️":"📎";
     return '<div class="att"><a class="file" href="'+esc(a.url)+'" target="_blank" rel="noopener"><span class="ic">'+ic+'</span><span class="fn">'+esc(a.name||"檔案")+'</span></a></div>';
