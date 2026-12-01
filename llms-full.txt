@@ -8171,7 +8171,7 @@ URL: https://thinkbigtw.com/en/privacy/
 
 # Think BIG Privacy Policy
 
-Last updated: November 25, 2026
+Last updated: December 1, 2026
 
 [中文版](https://thinkbigtw.com/privacy.html)
 
@@ -8269,6 +8269,8 @@ Do-not-contact list (after you refuse marketing) Only the contact detail needed 
 
 Threads engagement tool review records 30 days, then deleted automatically (Section 11)
 
+Instagram comment-keyword DM records The Instagram user ID is cleared 30 days after each comment is closed; the whole record is deleted 180 days after it is closed; the hashed do-not-message list is deleted 30 days after the feature is discontinued (Section 11)
+
 Conversation context held by messaging apps Cleared after about 30 minutes of inactivity, at most 2 hours (Section 6)
 
 Website enquiries, quick request forms, event sign-ups, AI assistant enquiry summaries and the contact details in them Until you ask us to delete them (Section 6)
@@ -8283,9 +8285,9 @@ You can ask to access, copy, correct, restrict or delete your personal data, or 
 
 ## 11. Threads / Instagram social engagement tool (Meta Platform data)
 
-Think BIG uses an internal tool, the ThinkBIG Threads Reply Console (Meta app: ThinkBIG Social Monitor), to manage how our official account @think_big_ai takes part in conversations on Threads.
+Think BIG uses an internal tool, the ThinkBIG Threads Reply Console (Meta app: ThinkBIG Social Monitor), to manage how our official account @think_big_ai takes part in conversations on Threads. We use the same Meta app to send comment-keyword DMs from @think_big_ai on Instagram (item 3 below).
 
-- Purpose : We search public Threads posts about using AI at work by keyword. Our staff draft replies, and a human reviewer approves each reply before it is published from our account. We publish at most 10 replies per 24 hours. We do not automatically like, follow, repost or send direct messages.
+- Purpose : We search public Threads posts about using AI at work by keyword. Our staff draft replies, and a human reviewer approves each reply before it is published from our account. We publish at most 10 replies per 24 hours. Except for the Instagram comment-keyword DMs in item 3, we do not automatically like, follow, repost or send direct messages.
 
 - Data we process :
 
@@ -8295,11 +8297,23 @@ Think BIG uses an internal tool, the ThinkBIG Threads Reply Console (Meta app: T
 
 - Comments on our own posts and posts that mention our account: we read the comment text and the commenter's public username to notify our staff for follow-up replies. These are retained in our internal work records; you may request deletion under the Deletion requests section below.
 
-- Retention : Review records are deleted automatically 30 days after they are created. We do not build profiles of the people whose posts appear in searches. Reply notifications are sent to the messaging apps used by our staff and remain on their devices; these are outside the automatic deletion described above. If you submit a deletion request, we will handle the portions we are able to delete. Links to public posts may be cited in internal research reports to understand market discussion trends; such citations are for internal reference only.
+- Instagram comment-keyword DMs :
+
+- When we message you: only when you choose to comment a post's designated keyword under a post by our Instagram account @think_big_ai. Our system then uses Instagram's official Private Replies feature to send you one direct message with a link to the material you asked for. We send it once per person per post. If you have messaged us in the last 24 hours, Instagram's rules require us to send the same message as a regular direct message instead. After the message is sent, we post a short public reply under your comment (for example, “We've sent you a DM”). If the message cannot be delivered, we post a short public reply saying where to find the material. People who do not comment a keyword do not receive a message.
+
+- Data we process: our system reads the comment text only to check for the keyword and does not store it. We keep only the comment ID and the user ID that Instagram gives our app (if Instagram does not provide one, an irreversible hash of the username instead), to avoid duplicate sends and to reconcile our records; plus the post ID, the matched keyword, timestamps, delivery status and our message ID. If you reply to our message, our system reads the reply text only to check whether you are asking us to stop or delete your data, and does not store it. We do not store the comment text, the text of your replies, your username, profile photo or profile. When we post a public reply under a comment, we record the comment ID, the post ID, our reply text and the time; we do not record the username, and any @username in the reply text is masked. If a comment has no author information, or we cannot tell whether a message was delivered, our staff check the Instagram inbox and handle it manually; they will see your account in the Instagram app at that point, but do not record it anywhere else. The link in the message points to a public page on our website that needs no login, and it carries nothing that identifies you.
+
+- Retention: the user ID (or hash) is cleared 30 days after each comment is closed (message sent, public reply posted instead, or confirmed undeliverable). The whole record, including the public-reply record, is deleted 180 days after it is closed; after that we keep only statistics that contain no personal data. If you ask us to delete it, we delete it right away.
+
+- What we do not do: we use this data only to send you what you asked for. We do not use it for marketing, we will not message you again because of it, and we do not sell or share it or use it for any other purpose. The one exception is our do-not-message list: if you reply “stop” or ask us to delete your data, we add you to this list. It holds only an irreversible hash of your user ID (or username), which cannot be turned back into your account, and is used only to make sure we do not message you again. The list is deleted 30 days after this feature is discontinued.
+
+- Stopping and deletion: reply “stop” (or 「停止」) to the message, or email AI@thinkbigtw.com , to ask us to stop and delete the related records. We will handle your request and reply within 14 days. When our system recognises a stop request automatically, it deletes the records right away and sends a one-line confirmation within 24 hours; to send it, your user ID is held for up to 24 hours and cleared once the confirmation is sent. After 24 hours, a member of our staff replies instead.
+
+- Retention (Threads reply review records) : Review records are deleted automatically 30 days after they are created. We do not build profiles of the people whose posts appear in searches. Reply notifications are sent to the messaging apps used by our staff and remain on their devices; these are outside the automatic deletion described above. If you submit a deletion request, we will handle the portions we are able to delete. Links to public posts may be cited in internal research reports to understand market discussion trends; such citations are for internal reference only.
 
 - No sharing : We do not sell this data, share it with third parties or use it for advertising. We handle it in line with Meta's Platform Terms and Developer Policies.
 
-- Deletion requests : To ask us to delete records related to your Threads account or posts, email AI@thinkbigtw.com  with your Threads username. We will delete the records and confirm within 14 days. You can also remove this app's access in your Threads account settings, under Website permissions.
+- Deletion requests (data deletion instructions) : To ask us to delete records related to your Threads or Instagram account, posts or comments (including the DM records in item 3), email AI@thinkbigtw.com  with your Threads or Instagram username. If you received a DM under item 3, you can also reply “stop” to that message. Because we do not store usernames, if you ask by Instagram username, our system reads the comments under our campaign posts to match the username and find your records; if no match is found, we pause all DMs until a member of staff has checked. After we delete your Instagram DM records, we keep only an irreversible hash on our do-not-message list so that we do not message you again (see item 3). We will delete the records and confirm within 14 days. You can also remove this app's access in your Threads account settings, under Website permissions.
 
 ## 12. Children
 
@@ -38704,7 +38718,7 @@ URL: https://thinkbigtw.com/privacy.html
 
 # 隱私權政策
 
-更新日期：2026-11-30　[English version](https://thinkbigtw.com/en/privacy/)
+更新日期：2026-12-01　[English version](https://thinkbigtw.com/en/privacy/)
 
 大想成業有限公司(統一編號 62136066,以下稱「本公司」)重視您的隱私權。本政策說明本公司於 thinkbigtw.com 網站及所提供之各項服務(包括企業 AI 導入、個人 AI 助理等)中,如何蒐集、處理及利用您的個人資料。提供本公司服務所需的資料(例如聯絡方式、需求內容)為您的自由選擇;若不提供,本公司可能無法回覆您的詢問或提供相關服務,但仍可瀏覽本網站。請在提供資料前閱讀本政策;若有疑問,歡迎來信詢問。
 
@@ -38750,6 +38764,8 @@ URL: https://thinkbigtw.com/privacy.html
 不再聯絡名單(您拒絕行銷後) 僅保存避免再次聯絡您所需的聯絡方式,至您另行同意接收為止
 
 Threads 互動工具的審核紀錄 自建立起 30 天,期滿自動刪除(見第十一節)
+
+Instagram 留言關鍵字私訊的處理紀錄 使用者專屬 id 於該則處理結束後 30 天清除;整筆紀錄於處理結束後 180 天刪除;「不再私訊名單」的雜湊代碼於本功能停用後 30 天刪除(見第十一節)
 
 LINE 官方帳號暫存的對話脈絡 閒置約 30 分鐘後清除,最長不超過 2 小時(見第十節)
 
@@ -38840,9 +38856,9 @@ LINE 官方帳號： 透過 Think BIG LINE 官方帳號發送的私訊，由 AI 
 
 ## 十一、Threads／Instagram 社群互動工具（Meta 平台資料）
 
-本公司使用自行開發的內部工具「ThinkBIG Threads Reply Console」（Meta App：ThinkBIG Social Monitor），管理本公司官方帳號 @think_big_ai 在 Threads 上的互動。
+本公司使用自行開發的內部工具「ThinkBIG Threads Reply Console」（Meta App：ThinkBIG Social Monitor），管理本公司官方帳號 @think_big_ai 在 Threads 上的互動；同一個 Meta App 也用來處理 @think_big_ai 在 Instagram 上的留言關鍵字私訊（見下方第 3 項）。
 
-- 用途 ：以關鍵字搜尋 Threads 上與「工作中使用 AI」相關的公開貼文，由本公司人員撰寫回覆，經人工逐則審核後，以本公司帳號發佈。每 24 小時最多發佈 10 則。不自動按讚、追蹤、轉發或私訊。
+- 用途 ：以關鍵字搜尋 Threads 上與「工作中使用 AI」相關的公開貼文，由本公司人員撰寫回覆，經人工逐則審核後，以本公司帳號發佈。每 24 小時最多發佈 10 則。除下方第 3 項「Instagram 留言關鍵字私訊」外，不自動按讚、追蹤、轉發或私訊。
 
 - 處理的資料 ：
 
@@ -38852,11 +38868,23 @@ LINE 官方帳號： 透過 Think BIG LINE 官方帳號發送的私訊，由 AI 
 
 - 本公司帳號自己貼文下的留言與提及我們的貼文：讀取留言內容與留言者公開帳號名稱，用於通知本公司人員回覆；留存於內部工作紀錄，您可依下方刪除請求要求刪除。
 
-- 保存期間 ：審核紀錄自建立起保存 30 天，期滿自動刪除。本公司不就被搜尋的使用者建立個人檔案。回覆清單會以通知訊息傳送到本公司人員使用的通訊軟體，該通知由人員裝置保存，不在上述自動刪除範圍內；如有刪除請求，我們會一併處理可刪除的部分。為了解市場討論趨勢，本公司內部研究報告可能引用公開貼文的連結，此類引用僅供內部參考。
+- Instagram 留言關鍵字私訊 ：
+
+- 什麼時候會私訊：只有在您主動於本公司 Instagram 帳號 @think_big_ai 的貼文下，留言該貼文指定的關鍵字時，本公司系統才會使用 Instagram 官方提供的「私訊回覆留言」（Private Replies）功能私訊您一次，內容是您要的資料連結。同一支貼文每人只送一次；若您在 24 小時內曾私訊本公司，依 Instagram 規則改以一般私訊送出同一則內容。私訊送出後，本公司會在您的留言下公開回覆一句通知（例如「已私訊你」）；私訊無法送達時，改為公開回覆一句說明資料放在哪裡。沒有留言關鍵字的人，不會收到私訊。
+
+- 處理的資料：系統讀取留言文字，只用來比對是否含有關鍵字，比對完不保存。保存的只有：留言 id 與 Instagram 提供給本公司的使用者專屬 id（若 Instagram 未提供，改存帳號名稱經不可逆雜湊後的代碼），用於避免重複傳送與對帳；以及貼文 id、命中的關鍵字、時間、送出狀態與本公司的訊息 id。若您回覆我們的私訊，系統會讀取回覆文字，只用來判斷您是否要求停止或刪除，比對完不保存內容。不保存留言內容、私訊回覆內容、帳號名稱、大頭貼或個人檔案。在留言下公開回覆時，系統會記下留言 id、貼文 id、本公司的回覆文字和時間，不記帳號名稱，回覆文字裡的 @帳號也會遮掉。如果留言沒有作者資料，或私訊送出結果不明，會由本公司人員到 Instagram 收件匣確認後處理；這時人員會在 Instagram App 看到您的帳號，但不會另外記錄。私訊裡的連結指向本公司官網的公開頁面，不需登入，連結也不帶任何可識別您的資訊。
+
+- 保存期間：每則留言處理結束（已送出、已改為公開回覆，或確認無法送出）後 30 天，清除使用者專屬 id（或雜湊代碼）；整筆紀錄（含公開回覆紀錄）於處理結束後 180 天刪除，之後只留不含個人資料的統計數字；您要求刪除時則立即刪除。
+
+- 不做的事：這些資料只用於送出您要的資料，不用於行銷，不會因此再主動私訊您，不出售或提供第三人，也不用於其他目的。唯一例外是「不再私訊名單」：回覆「停止」或要求刪除的人會列入這份名單，名單只存由您的使用者 id（或帳號名稱）經不可逆雜湊產生的代碼，不能還原成您的帳號，用途僅限於確保不再私訊您；這份名單在本功能停用後 30 天刪除。
+
+- 停止與刪除：您可以直接回覆該則私訊「停止」，或來信 AI@thinkbigtw.com ，要求停止並刪除相關紀錄，本公司於 14 天內處理並回覆。系統自動辨識到停止要求時，會立即刪除紀錄，並在 24 小時內回一句確認；為了回這句確認，您的使用者 id 會暫存最多 24 小時，送出後即清除；超過 24 小時則由本公司人員回覆。
+
+- 保存期間（Threads 回覆審核紀錄） ：審核紀錄自建立起保存 30 天，期滿自動刪除。本公司不就被搜尋的使用者建立個人檔案。回覆清單會以通知訊息傳送到本公司人員使用的通訊軟體，該通知由人員裝置保存，不在上述自動刪除範圍內；如有刪除請求，我們會一併處理可刪除的部分。為了解市場討論趨勢，本公司內部研究報告可能引用公開貼文的連結，此類引用僅供內部參考。
 
 - 不提供第三人 ：上述資料不出售、不提供第三人，也不用於廣告投放。資料依 Meta 平台條款與開發者政策處理。
 
-- 刪除請求 ：若您希望本公司刪除與您的 Threads 帳號或貼文相關的紀錄，請來信 AI@thinkbigtw.com ，註明您的 Threads 帳號名稱。本公司將於 14 天內刪除並回覆確認。您也可以在 Threads 帳號設定的「網站權限」中移除本 App 的授權。
+- 刪除請求（資料刪除說明） ：若您希望本公司刪除與您的 Threads 或 Instagram 帳號、貼文、留言相關的紀錄（包括第 3 項的私訊處理紀錄），請來信 AI@thinkbigtw.com ，註明您的 Threads 或 Instagram 帳號名稱；收到第 3 項私訊的人，也可以直接回覆該則私訊「停止」。您用 Instagram 帳號名稱提出刪除時，因為本公司不保存帳號名稱，系統會讀取本公司活動貼文下的留言比對帳號名稱，找出對應紀錄；找不到時會先暫停所有私訊，由人員確認。本公司將於 14 天內刪除並回覆確認；刪除 Instagram 私訊紀錄後，只會在「不再私訊名單」保留不可逆的雜湊代碼，確保不再私訊您（見第 3 項）。您也可以在 Threads 帳號設定的「網站權限」中移除本 App 的授權。
 
 English version of this section: [Threads / Instagram social engagement tool (Meta Platform data)](https://thinkbigtw.com/en/privacy/#threads).
 
