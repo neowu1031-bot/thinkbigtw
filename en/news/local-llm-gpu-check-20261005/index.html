@@ -70,23 +70,23 @@
           "name": "How do I check whether my local AI model is using the GPU?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "For Ollama, run `ollama ps` and look at the PROCESSOR column. 100% GPU means the model is fully on the GPU; 100% CPU means the GPU is not being used at all; a CPU/GPU split means only part of the model fits in video RAM."
+            "text": "For Ollama, run ollama ps and look at the PROCESSOR column. 100% GPU means fully on GPU; 100% CPU means the GPU is not being used; a split ratio means only part of the model fits in video RAM."
           }
         },
         {
           "@type": "Question",
-          "name": "I have a dedicated GPU — why is the AI still running on the CPU?",
+          "name": "I have a dedicated GPU — why is the AI still running on CPU?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Common causes include an outdated driver, an environment variable that has disabled GPU access, a model that is larger than your available video RAM, or the GPU not being detected by the software at all. In most cases none of these produce an error message, so you have to check actively."
+            "text": "Common causes: outdated driver, an environment variable that has disabled GPU access, a model larger than available video RAM, or the GPU not detected by the software. Most of these produce no error message, so you have to check actively."
           }
         },
         {
           "@type": "Question",
-          "name": "My local AI takes several minutes per response. Is my hardware too weak?",
+          "name": "My local AI takes minutes per response. Is my hardware too weak?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Not necessarily. In most cases we have investigated, the model was running entirely on the CPU. Confirm that the GPU is being used before deciding to upgrade hardware."
+            "text": "Not necessarily. In most cases we've investigated, the model was running entirely on CPU. Confirm GPU is being used before deciding to upgrade."
           }
         },
         {
@@ -94,15 +94,15 @@
           "name": "Is a bigger model always better?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. A model that doesn't fit fully in video RAM will have part of it offloaded to the CPU, which can actually make it slower than a smaller model that fits entirely on the GPU. Match model size to your available video RAM."
+            "text": "No. A model that doesn't fit in video RAM has part offloaded to CPU, which can make it slower than a smaller model that fits entirely on the GPU. Match model size to available video RAM."
           }
         },
         {
           "@type": "Question",
-          "name": "How large should I set the context window (AI memory)?",
+          "name": "How large should I set the context window?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ollama defaults to 4096 tokens. You can increase it, but each step up consumes more RAM; setting it too high can destabilize the whole machine. Adjust gradually based on your hardware, rather than setting it to the maximum."
+            "text": "Ollama defaults to 4096 tokens. Increasing is fine, but each step up consumes more RAM; setting it too high can destabilize the whole machine. Increase gradually based on your hardware, not all at once."
           }
         }
       ]
@@ -110,9 +110,24 @@
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        {"@type":"ListItem","position":1,"name":"Home","item":"https://thinkbigtw.com/en/"},
-        {"@type":"ListItem","position":2,"name":"Think BIG NEWS","item":"https://thinkbigtw.com/en/news/"},
-        {"@type":"ListItem","position":3,"name":"Is Your Local AI Actually Using the GPU?","item":"https://thinkbigtw.com/en/news/local-llm-gpu-check-20261005/"}
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://thinkbigtw.com/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Think BIG NEWS",
+          "item": "https://thinkbigtw.com/en/news/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Is Your Local AI Actually Using the GPU?",
+          "item": "https://thinkbigtw.com/en/news/local-llm-gpu-check-20261005/"
+        }
       ]
     }
   ]

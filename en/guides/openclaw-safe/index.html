@@ -30,7 +30,8 @@
 <meta name="twitter:description" content="6 concrete risks broken down with practical mitigations for each one.">
 <meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
 
-<script type="application/ld+json">{
+<script type="application/ld+json">
+{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -45,7 +46,10 @@
         "width": 1254,
         "height": 1254
       },
-      "address": {"@type": "PostalAddress", "addressCountry": "TW"},
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "TW"
+      },
       "areaServed": "Worldwide"
     },
     {
@@ -55,8 +59,12 @@
       "name": "Is OpenClaw Safe? 6 Specific Risks Before You Install | Think BIG",
       "description": "Search results for 'Is OpenClaw safe?' skew negative. This guide breaks down 6 specific risks, tells you what to do if you install yourself — and what our installation service does by default to address each one.",
       "inLanguage": "en",
-      "isPartOf": {"@id": "https://thinkbigtw.com/#website"},
-      "publisher": {"@id": "https://thinkbigtw.com/#organization"},
+      "isPartOf": {
+        "@id": "https://thinkbigtw.com/#website"
+      },
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      },
       "dateModified": "2026-09-30"
     },
     {
@@ -67,7 +75,7 @@
           "name": "Is OpenClaw safe?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It depends on how you install it. Most security risks come from 'no permissions set after installation,' 'unknown-source skills installed,' or 'default account not password-changed' — not from the framework itself being unsafe. Least privilege, local deployment, and only installing official skills are the three basic things."
+            "text": "It depends on how you install it. Most security risks come from \"no permissions set after installation,\" \"unknown-source skills installed,\" or \"default account not password-changed\" — not from the framework itself being unsafe. Least privilege, local deployment, and only installing official skills are the three basic things."
           }
         },
         {
@@ -75,7 +83,23 @@
           "name": "Will OpenClaw steal my data?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "OpenClaw in local deployment runs on your own computer and doesn't actively upload any data anywhere by default. Data leaves through only two paths: calling an external AI model API (necessary for cloud version; local version processes on your machine), and external services you connect to. If you haven't connected those, OpenClaw only runs on your computer."
+            "text": "OpenClaw in local deployment runs on your own computer and doesn't actively upload any data anywhere by default. Data leaves through only two paths: calling an external AI model API (necessary for cloud version; local version processes on your machine — questions don't go to the model provider; messages via messaging platforms do pass through that platform), and external services you connect to. If you haven't connected those, OpenClaw only runs on your computer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can OpenClaw be hacked?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The framework is actively updated with patches for known vulnerabilities. But if you've opened external ports with default passwords, or installed unknown-source skills, the hacking risk is real. We always change default passwords, don't open external ports, and restrict skill sources during installation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Couldn't the engineer tamper with things during remote installation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We use AnyDesk/DeskIn for the remote session — you can see everything the engineer does throughout. We won't ask you for any account passwords. Keys and passwords are never transmitted via chat. After the session ends, no remote access is retained."
           }
         },
         {
@@ -83,13 +107,22 @@
           "name": "Who should not install OpenClaw?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Three types of people: (1) work computers or company-issued equipment — IT policy usually disallows this kind of tool; (2) people completely unwilling to spend any time learning basic configuration; (3) people who expect 'install and everything runs on defaults, zero maintenance.'"
+            "text": "Three types of people: (1) work computers or company-issued equipment — IT policy usually disallows this kind of tool; (2) people completely unwilling to spend any time learning basic configuration; (3) people who expect \"install and everything runs on defaults, zero maintenance.\""
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How often do I need to update after installation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The OpenClaw framework typically releases an official update every 1–3 months. After installation we recommend subscribing to official announcements. Annual plans (Premier Annual, Flagship Annual) include weekly maintenance and 48-hour failure repair — we handle updates. The Single Agent is installed once to run; you decide when to update."
           }
         }
       ]
     }
   ]
-}</script>
+}
+</script>
 <link rel="icon" href="/favicon.ico" sizes="32x32 48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
 <style>
