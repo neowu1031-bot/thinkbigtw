@@ -151,7 +151,7 @@ a{color:var(--red);text-decoration:none}
       "publisher": {
         "@id": "https://thinkbigtw.com/#organization"
       },
-      "dateModified": "2026-09-30",
+      "dateModified": "2026-12-01",
       "breadcrumb": {
         "@id": "https://thinkbigtw.com/guides/openclaw-safe/#breadcrumb"
       }
@@ -201,7 +201,7 @@ a{color:var(--red);text-decoration:none}
         "@id": "https://thinkbigtw.com/#organization"
       },
       "datePublished": "2026-09-13",
-      "dateModified": "2026-09-30",
+      "dateModified": "2026-12-01",
       "author": {
         "@id": "https://thinkbigtw.com/#editorial"
       },
@@ -297,7 +297,7 @@ a{color:var(--red);text-decoration:none}
 
     <div class="art-body">
 
-      <p>如果你搜「OpenClaw 安全嗎」，多半會看到論壇文章、資安指南、負面心得，AI 摘要也常直接寫「不建議一般使用者安裝」。這篇要做的，是把那些結論背後的「具體風險」拆開來給你看，然後告訴你對應的「自己裝要做什麼」、「找人代裝時對方應該做什麼」。</p>
+      <p>如果你搜「OpenClaw 安全嗎」，會看到論壇文章、資安指南和各種使用心得。這篇要做的，是把那些結論背後的「具體風險」拆開來給你看，然後告訴你對應的「自己裝要做什麼」、「找人代裝時對方應該做什麼」。</p>
       <p>先講結論：<strong>OpenClaw 框架本身不是設計來害你的，但它的能力強到「裝錯」就出事</strong>。會出問題的，多半是裝的人沒設權限、裝了來路不明的技能、或用預設值不動。這跟你買一把好刀一樣——刀沒問題，你亂揮才會受傷。</p>
 
       <hr style="border:none;border-top:1px solid var(--gray2);margin:32px 0">
@@ -321,7 +321,7 @@ a{color:var(--red);text-decoration:none}
         <p>技能（Skills）是 OpenClaw 讓它「會做事」的擴充包，社群有非常多來源。來路不明的技能可能內藏讀取密碼、外連中繼站、執行任意程式碼的能力。</p>
         <div class="risk-do">
           <div><strong>自己裝要做什麼</strong>只裝官方或信任作者發出的技能；裝之前看程式碼、不要跳過警告；定期審查已裝的技能清單。</div>
-          <div><strong>我們代裝預設做什麼</strong>單 Agent 搭建含完整個人技能包＋1 個客製小幫手，沒有任何第三方來源；技能包加購（依需求報價）為 Think BIG 內部維護的版本，附審查紀錄。</div>
+          <div><strong>我們代裝預設做什麼</strong>單 Agent 搭建含完整個人技能包＋1 個客製小幫手，技能只用 OpenClaw 官方與 Think BIG 內部維護的版本，不裝社群來路不明的技能；技能包加購（依需求報價）為 Think BIG 內部維護的版本，附審查紀錄。</div>
         </div>
       </div>
 
@@ -339,7 +339,7 @@ a{color:var(--red);text-decoration:none}
         <p>AI 模型 API 金鑰（如 Anthropic / OpenAI）一旦外洩，別人可以花你的額度、甚至用你的金鑰亂跑被記帳到你頭上。常見外洩管道：寫進公開 GitHub repo、貼在社群截圖、把金鑰直接交給別人。</p>
         <div class="risk-do">
           <div><strong>自己裝要做什麼</strong>金鑰存進本機環境變數，不寫進任何 commit；不要把 .env 推到公開 repo；定期到模型供應商後台看用量。</div>
-          <div><strong>我們代裝預設做什麼</strong>本地版不需要 API Key；改搭雲端大模型時，金鑰由你自己申請、自己保管，工程師只引導流程、不代你申請也不保留你的金鑰；裝完後在你面前刪除連線暫存。</div>
+          <div><strong>我們代裝預設做什麼</strong>本地版不需要 API Key；改搭雲端大模型時，金鑰由你自己申請、自己保管，工程師只引導流程、不代你申請也不保留你的金鑰。</div>
         </div>
       </div>
 
@@ -348,7 +348,7 @@ a{color:var(--red);text-decoration:none}
         <p>OpenClaw 會動手做事，動手就包含「刪檔、改檔、寄信、發訊息」。如果沒有保護，AI 可能因為一個誤判把你整個資料夾刪掉、或把草稿訊息發給不該發的人。</p>
         <div class="risk-do">
           <div><strong>自己裝要做什麼</strong>高風險動作（刪檔、外寄訊息）設二次確認；保留異動日誌；重要資料先備份再開權限。</div>
-          <div><strong>我們代裝預設做什麼</strong>預設把可寫入範圍限縮在你指定的資料夾；外寄訊息需手機推播確認；保留 90 天異動紀錄。</div>
+          <div><strong>我們代裝預設做什麼</strong>預設把可寫入範圍限縮在你指定的資料夾。</div>
         </div>
       </div>
 
@@ -371,7 +371,7 @@ a{color:var(--red);text-decoration:none}
           <tr><td style="border:1.5px solid var(--gray2);padding:10px">改預設密碼</td><td style="border:1.5px solid var(--gray2);padding:10px">找設定檔、改、重啟</td><td style="border:1.5px solid var(--gray2);padding:10px">裝完已改</td></tr>
           <tr><td style="border:1.5px solid var(--gray2);padding:10px">綁本機不對外</td><td style="border:1.5px solid var(--gray2);padding:10px">查預設綁定 IP</td><td style="border:1.5px solid var(--gray2);padding:10px">預設 127.0.0.1</td></tr>
           <tr><td style="border:1.5px solid var(--gray2);padding:10px">高風險動作二次確認</td><td style="border:1.5px solid var(--gray2);padding:10px">改 policy 設定</td><td style="border:1.5px solid var(--gray2);padding:10px">預設開啟</td></tr>
-          <tr><td style="border:1.5px solid var(--gray2);padding:10px">技能白名單</td><td style="border:1.5px solid var(--gray2);padding:10px">自己維護清單</td><td style="border:1.5px solid var(--gray2);padding:10px">只裝官方原裝</td></tr>
+          <tr><td style="border:1.5px solid var(--gray2);padding:10px">技能白名單</td><td style="border:1.5px solid var(--gray2);padding:10px">自己維護清單</td><td style="border:1.5px solid var(--gray2);padding:10px">只用官方與 Think BIG 維護的技能</td></tr>
           <tr><td style="border:1.5px solid var(--gray2);padding:10px">金鑰保管</td><td style="border:1.5px solid var(--gray2);padding:10px">本地版不需要 API Key；雲端版自己設環境變數、不 commit</td><td style="border:1.5px solid var(--gray2);padding:10px">本地版不需要 API Key；雲端版引導你自己申請，工程師不留存</td></tr>
           <tr><td style="border:1.5px solid var(--gray2);padding:10px">更新維護</td><td style="border:1.5px solid var(--gray2);padding:10px">每 1–3 個月手動</td><td style="border:1.5px solid var(--gray2);padding:10px">年約方案含每週維護</td></tr>
         </tbody>
@@ -400,7 +400,7 @@ a{color:var(--red);text-decoration:none}
       <div class="callout">這三件事做完，能降低權限、技能來源與存取設定帶來的風險。剩下的風險，是真的遇到針對性攻擊——仍需要持續檢查、更新與異常處理。</div>
 
       <h2>為什麼這篇要寫在 Think BIG 的官網</h2>
-      <p>因為網路搜尋上現在這題的答案幾乎一面倒負面，全是論壇、資安指南、媒體報導，商業服務站一篇都沒有。我們是台灣做 OpenClaw 代裝服務的團隊，<strong>每天都在跟這些風險打交道</strong>——怎麼設權限、怎麼跟客戶解釋風險、裝完怎麼讓它真的能用又不踩雷，這些事我們有第一手經驗。</p>
+      <p>因為「OpenClaw 安全嗎」是裝之前最常被問的問題，而答案取決於怎麼裝。我們是台灣做 OpenClaw 代裝服務的團隊，<strong>代裝時要處理的就是這些風險</strong>——怎麼設權限、怎麼跟客戶解釋風險、裝完怎麼讓它真的能用又不踩雷。</p>
       <p>寫這篇不是要你「放心裝」，是要你<strong>看清楚風險、知道怎麼處理、然後自己決定</strong>。</p>
 
       <h2>常見問題 FAQ</h2>

@@ -3331,7 +3331,7 @@ Search results for "Is OpenClaw safe?" skew negative. This guide breaks down 6 s
 
 Published: 2026-09-13
 
-Search "Is OpenClaw safe?" and you'll mostly find forum posts, security guides, and negative reviews — AI summaries often directly say "not recommended for general users." What this guide aims to do is break down the specific risks behind those conclusions and tell you what "do if you install yourself" and "what a good installation service should do" looks like for each one.
+Search "Is OpenClaw safe?" and you'll find forum posts, security guides, and user reviews. What this guide aims to do is break down the specific risks behind those conclusions and tell you what "do if you install yourself" and "what a good installation service should do" looks like for each one.
 
 The conclusion first: the OpenClaw framework isn't designed to harm you, but it's powerful enough that "installing it wrong" can cause problems . Issues usually come from the installer not setting permissions, installing unknown-source skills, or leaving defaults unchanged. It's like buying a good knife — the knife is fine; swinging it carelessly is what causes injuries.
 
@@ -3355,7 +3355,7 @@ Skills are the extension packs that let OpenClaw "do things" — the community h
 
 If you install yourself Only install skills from official or trusted authors. Review the code before installing; don't skip warnings. Periodically audit your installed skills list.
 
-What we do by default The Single Agent includes a full personal skill package + 1 custom helper — no third-party sources. Add-on skill packages are Think BIG internally maintained versions with audit records.
+What we do by default The Single Agent includes a full personal skill package + 1 custom helper. Skills come only from official OpenClaw and Think BIG internally maintained versions — no unknown community skills. Add-on skill packages are Think BIG internally maintained versions with audit records.
 
 ### Risk 3: Exposed Port / Web UI Exposed Externally
 
@@ -3371,7 +3371,7 @@ An AI model API key (like Anthropic / OpenAI) once leaked lets others use your c
 
 If you install yourself Store keys in local environment variables — never commit them. Don't push .env files to public repos. Regularly check usage in the model provider's dashboard.
 
-What we do by default Local version: no API key needed. Cloud version: you apply for and keep your own key. The engineer only guides the process, doesn't apply on your behalf and doesn't retain your key. Deleted from connection cache in front of you after installation.
+What we do by default Local version: no API key needed. Cloud version: you apply for and keep your own key. The engineer only guides the process, doesn't apply on your behalf and doesn't retain your key.
 
 ### Risk 5: Accidental Deletion or Overwrite
 
@@ -3379,7 +3379,7 @@ OpenClaw takes action — and "taking action" includes deleting files, editing f
 
 If you install yourself Set second confirmation for high-risk actions (deleting files, sending external messages). Keep a change log. Back up important data before granting permissions.
 
-What we do by default Default: writable scope restricted to folders you specify. External message sending requires phone push notification confirmation. 90-day change record kept.
+What we do by default Default: writable scope restricted to folders you specify.
 
 ### Risk 6: Outdated Version / Unpatched Vulnerabilities
 
@@ -3400,7 +3400,7 @@ Bind localhost, no external exposure Check default binding IP Default 127.0.0.1
 
 Second confirmation for high-risk actions Modify policy settings Enabled by default
 
-Skills whitelist Maintain list yourself Official only
+Skills whitelist Maintain list yourself Official and Think BIG maintained skills only
 
 API key security Local version: no key needed. Cloud: set env variables yourself, don't commit Local version: no key needed. Cloud: guide you to apply yourself; engineer doesn't retain it
 
@@ -3436,7 +3436,7 @@ Doing these three things substantially reduces risks from permissions, skill sou
 
 ## Why this article exists on Think BIG's website
 
-Because search results on this topic are almost entirely negative — forums, security guides, media coverage, and no commercial service page at all. We're a team that provides OpenClaw installation services and deals with these risks every day  — how to set permissions, how to explain risks to clients, how to make it actually usable after installation without hitting landmines. We have first-hand experience.
+Because "Is OpenClaw safe?" is the question people ask most before installing, and the answer depends on how it is installed. We're a team in Taiwan that provides OpenClaw installation services, and these are the risks we handle when we install  — how to set permissions, how to explain risks to clients, how to make it actually usable after installation without hitting landmines.
 
 This article isn't here to tell you to "go ahead and install it without worry." It's to help you see the risks clearly, understand how to handle them, and then make your own decision .
 
@@ -20396,7 +20396,7 @@ Think BIG 編輯部
 
 發布：2026-09-13
 
-如果你搜「OpenClaw 安全嗎」，多半會看到論壇文章、資安指南、負面心得，AI 摘要也常直接寫「不建議一般使用者安裝」。這篇要做的，是把那些結論背後的「具體風險」拆開來給你看，然後告訴你對應的「自己裝要做什麼」、「找人代裝時對方應該做什麼」。
+如果你搜「OpenClaw 安全嗎」，會看到論壇文章、資安指南和各種使用心得。這篇要做的，是把那些結論背後的「具體風險」拆開來給你看，然後告訴你對應的「自己裝要做什麼」、「找人代裝時對方應該做什麼」。
 
 先講結論：OpenClaw 框架本身不是設計來害你的，但它的能力強到「裝錯」就出事 。會出問題的，多半是裝的人沒設權限、裝了來路不明的技能、或用預設值不動。這跟你買一把好刀一樣——刀沒問題，你亂揮才會受傷。
 
@@ -20420,7 +20420,7 @@ Think BIG 編輯部
 
 自己裝要做什麼 只裝官方或信任作者發出的技能；裝之前看程式碼、不要跳過警告；定期審查已裝的技能清單。
 
-我們代裝預設做什麼 單 Agent 搭建含完整個人技能包＋1 個客製小幫手，沒有任何第三方來源；技能包加購（依需求報價）為 Think BIG 內部維護的版本，附審查紀錄。
+我們代裝預設做什麼 單 Agent 搭建含完整個人技能包＋1 個客製小幫手，技能只用 OpenClaw 官方與 Think BIG 內部維護的版本，不裝社群來路不明的技能；技能包加購（依需求報價）為 Think BIG 內部維護的版本，附審查紀錄。
 
 ### 風險 3：對外連接埠開著（Open Port / Web UI 暴露）
 
@@ -20436,7 +20436,7 @@ AI 模型 API 金鑰（如 Anthropic / OpenAI）一旦外洩，別人可以花�
 
 自己裝要做什麼 金鑰存進本機環境變數，不寫進任何 commit；不要把 .env 推到公開 repo；定期到模型供應商後台看用量。
 
-我們代裝預設做什麼 本地版不需要 API Key；改搭雲端大模型時，金鑰由你自己申請、自己保管，工程師只引導流程、不代你申請也不保留你的金鑰；裝完後在你面前刪除連線暫存。
+我們代裝預設做什麼 本地版不需要 API Key；改搭雲端大模型時，金鑰由你自己申請、自己保管，工程師只引導流程、不代你申請也不保留你的金鑰。
 
 ### 風險 5：誤刪或覆寫重要檔案
 
@@ -20444,7 +20444,7 @@ OpenClaw 會動手做事，動手就包含「刪檔、改檔、寄信、發訊�
 
 自己裝要做什麼 高風險動作（刪檔、外寄訊息）設二次確認；保留異動日誌；重要資料先備份再開權限。
 
-我們代裝預設做什麼 預設把可寫入範圍限縮在你指定的資料夾；外寄訊息需手機推播確認；保留 90 天異動紀錄。
+我們代裝預設做什麼 預設把可寫入範圍限縮在你指定的資料夾。
 
 ### 風險 6：版本過舊、漏洞未修
 
@@ -20465,7 +20465,7 @@ OpenClaw 會動手做事，動手就包含「刪檔、改檔、寄信、發訊�
 
 高風險動作二次確認 改 policy 設定 預設開啟
 
-技能白名單 自己維護清單 只裝官方原裝
+技能白名單 自己維護清單 只用官方與 Think BIG 維護的技能
 
 金鑰保管 本地版不需要 API Key；雲端版自己設環境變數、不 commit 本地版不需要 API Key；雲端版引導你自己申請，工程師不留存
 
@@ -20501,7 +20501,7 @@ OpenClaw 會動手做事，動手就包含「刪檔、改檔、寄信、發訊�
 
 ## 為什麼這篇要寫在 Think BIG 的官網
 
-因為網路搜尋上現在這題的答案幾乎一面倒負面，全是論壇、資安指南、媒體報導，商業服務站一篇都沒有。我們是台灣做 OpenClaw 代裝服務的團隊，每天都在跟這些風險打交道 ——怎麼設權限、怎麼跟客戶解釋風險、裝完怎麼讓它真的能用又不踩雷，這些事我們有第一手經驗。
+因為「OpenClaw 安全嗎」是裝之前最常被問的問題，而答案取決於怎麼裝。我們是台灣做 OpenClaw 代裝服務的團隊，代裝時要處理的就是這些風險 ——怎麼設權限、怎麼跟客戶解釋風險、裝完怎麼讓它真的能用又不踩雷。
 
 寫這篇不是要你「放心裝」，是要你看清楚風險、知道怎麼處理、然後自己決定 。
 
