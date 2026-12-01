@@ -115,7 +115,7 @@ EN_PREFIXES=('en/','portfolio/en/')
 # keep their application layout. Brand image metadata is updated separately.
 for p in ROOT.rglob('*.html'):
  rel=p.relative_to(ROOT).as_posix()
- if rel.startswith(('meeting/','clawland/','tbos/','v2/','puig/')) or rel in ['og-image.html','google1d7d25342b26d0e8.html']:continue
+ if rel.startswith(('meeting/','clawland/','tbos/','v2/','puig/','bearsay/','start/')) or rel in ['og-image.html','google1d7d25342b26d0e8.html']:continue
  original=p.read_text()
  s=original
  if '<body' not in s:continue
