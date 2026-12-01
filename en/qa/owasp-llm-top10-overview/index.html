@@ -31,120 +31,112 @@
 <meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
 <script type="application/ld+json">
 {
- "@context": "https://schema.org",
- "@graph": [
-  {
-   "@type": "Article",
-   "@id": "https://thinkbigtw.com/en/qa/owasp-llm-top10-overview/#article",
-   "headline": "What Are the Security Risks of Generative AI? The OWASP LLM Top 10 (2025) at a Glance",
-   "description": "The 2025 OWASP list names ten security risks for large language model applications: prompt injection, sensitive information disclosure, supply chain, data and model poisoning, improper output handling, excessive agency, system prompt leakage, vector and embedding weaknesses, misinformation, and unbounded consumption. Each gets a one-line explanation and a link to an in-depth answer on what to do.",
-   "keywords": "OWASP LLM Top 10, OWASP LLM Top 10 2025, generative AI security risks, LLM security, prompt injection, excessive agency, AI Agent security, Think BIG",
-   "author": {
-    "@type": "Organization",
-    "name": "Think BIG Q&A Library",
-    "url": "https://thinkbigtw.com/en/qa/"
-   },
-   "publisher": {
-    "@type": "Organization",
-    "@id": "https://thinkbigtw.com/#organization",
-    "name": "Think BIG Make it Real CO., LTD.",
-    "url": "https://thinkbigtw.com/",
-    "logo": {
-     "@type": "ImageObject",
-     "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://thinkbigtw.com/en/qa/owasp-llm-top10-overview/#article",
+      "headline": "What Are the Security Risks of Generative AI? The OWASP LLM Top 10 (2025) at a Glance",
+      "description": "The 2025 OWASP list names ten security risks for large language model applications: prompt injection, sensitive information disclosure, supply chain, data and model poisoning, improper output handling, excessive agency, system prompt leakage, vector and embedding weaknesses, misinformation, and unbounded consumption. Each gets a one-line explanation and a link to an in-depth answer on what to do.",
+      "keywords": "OWASP LLM Top 10, OWASP LLM Top 10 2025, generative AI security risks, LLM security, prompt injection, excessive agency, AI Agent security, Think BIG",
+      "author": {
+        "@type": "Organization",
+        "name": "Think BIG Q&A Library",
+        "url": "https://thinkbigtw.com/en/qa/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://thinkbigtw.com/#organization",
+        "name": "Think BIG Make it Real CO., LTD.",
+        "url": "https://thinkbigtw.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
+        }
+      },
+      "datePublished": "2026-11-01T16:00:00+08:00",
+      "dateModified": "2026-11-01T16:00:00+08:00",
+      "url": "https://thinkbigtw.com/en/qa/owasp-llm-top10-overview/",
+      "mainEntityOfPage": "https://thinkbigtw.com/en/qa/owasp-llm-top10-overview/",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "name": "Q&A Library",
+        "url": "https://thinkbigtw.com/en/qa/"
+      },
+      "citation": [
+        "https://genai.owasp.org/llm-top-10/",
+        "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+        "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+        "https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/",
+        "https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/",
+        "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/",
+        "https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/",
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://thinkbigtw.com/en/qa/owasp-llm-top10-overview/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the OWASP LLM Top 10?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The OWASP Top 10 for LLM Applications is a list from OWASP, an open international application security community, of the ten most important security risks and countermeasures in building and deploying large language model applications; the 2025 edition is the current one. In December 2025 OWASP also published the Top 10 for Agentic Applications 2026, which focuses on autonomous AI Agents."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the ten items in the 2025 edition?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "LLM01 Prompt Injection, LLM02 Sensitive Information Disclosure, LLM03 Supply Chain, LLM04 Data and Model Poisoning, LLM05 Improper Output Handling, LLM06 Excessive Agency, LLM07 System Prompt Leakage, LLM08 Vector and Embedding Weaknesses, LLM09 Misinformation, and LLM10 Unbounded Consumption."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a local LLM remove these risks?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. On-premises deployment decides whether data leaves the company; prompt injection, excessive agency, vector and embedding weaknesses, and misinformation can happen wherever the model runs, and are handled with permission design, human approval, and testing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do the OWASP and NIST lists differ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The OWASP LLM Top 10 lists weaknesses and countermeasures from the angle of building and deploying applications; NIST AI 600-1 lists 12 generative AI risks from the angle of organizational risk management. The first suits checking systems; the second suits building management practices."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://thinkbigtw.com/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Q&A Library",
+          "item": "https://thinkbigtw.com/en/qa/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "OWASP LLM Top 10 (2025) overview",
+          "item": "https://thinkbigtw.com/en/qa/owasp-llm-top10-overview/"
+        }
+      ]
     }
-   },
-   "datePublished": "2026-11-01T16:00:00+08:00",
-   "dateModified": "2026-11-01T16:00:00+08:00",
-   "url": "https://thinkbigtw.com/en/qa/owasp-llm-top10-overview/",
-   "mainEntityOfPage": "https://thinkbigtw.com/en/qa/owasp-llm-top10-overview/",
-   "inLanguage": "en",
-   "isPartOf": {
-    "@type": "CollectionPage",
-    "name": "Q&A Library",
-    "url": "https://thinkbigtw.com/en/qa/"
-   },
-   "citation": [
-    "https://genai.owasp.org/llm-top-10/",
-    "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
-    "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
-    "https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/",
-    "https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/",
-    "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/",
-    "https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/",
-    "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
-   ]
-  },
-  {
-   "@type": "FAQPage",
-   "@id": "https://thinkbigtw.com/en/qa/owasp-llm-top10-overview/#faq",
-   "mainEntity": [
-    {
-     "@type": "Question",
-     "name": "What Are the Security Risks of Generative AI? The OWASP LLM Top 10 (2025) at a Glance",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "The 2025 OWASP Top 10 for LLM applications is: LLM01 Prompt Injection, LLM02 Sensitive Information Disclosure, LLM03 Supply Chain, LLM04 Data and Model Poisoning, LLM05 Improper Output Handling, LLM06 Excessive Agency, LLM07 System Prompt Leakage, LLM08 Vector and Embedding Weaknesses, LLM09 Misinformation, and LLM10 Unbounded Consumption. When a company deploys AI Agents and document Q&amp;A, it can start with LLM01, LLM02, LLM06, and LLM08, because they bear directly on whether data leaks and whether the AI takes actions it should not."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "What is the OWASP LLM Top 10?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "The OWASP Top 10 for LLM Applications is a list from OWASP, an open international application security community, of the ten most important security risks and countermeasures in building and deploying large language model applications; the 2025 edition is the current one. In December 2025 OWASP also published the Top 10 for Agentic Applications 2026, which focuses on autonomous AI Agents."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "What are the ten items in the 2025 edition?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "LLM01 Prompt Injection, LLM02 Sensitive Information Disclosure, LLM03 Supply Chain, LLM04 Data and Model Poisoning, LLM05 Improper Output Handling, LLM06 Excessive Agency, LLM07 System Prompt Leakage, LLM08 Vector and Embedding Weaknesses, LLM09 Misinformation, and LLM10 Unbounded Consumption."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Does a local LLM remove these risks?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "No. On-premises deployment decides whether data leaves the company; prompt injection, excessive agency, vector and embedding weaknesses, and misinformation can happen wherever the model runs, and are handled with permission design, human approval, and testing."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "How do the OWASP and NIST lists differ?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "The OWASP LLM Top 10 lists weaknesses and countermeasures from the angle of building and deploying applications; NIST AI 600-1 lists 12 generative AI risks from the angle of organizational risk management. The first suits checking systems; the second suits building management practices."
-     }
-    }
-   ]
-  },
-  {
-   "@type": "BreadcrumbList",
-   "itemListElement": [
-    {
-     "@type": "ListItem",
-     "position": 1,
-     "name": "Home",
-     "item": "https://thinkbigtw.com/en/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 2,
-     "name": "Q&A Library",
-     "item": "https://thinkbigtw.com/en/qa/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 3,
-     "name": "OWASP LLM Top 10 (2025) overview",
-     "item": "https://thinkbigtw.com/en/qa/owasp-llm-top10-overview/"
-    }
-   ]
-  }
- ]
+  ]
 }
 </script>
 <style>

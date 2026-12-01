@@ -38,32 +38,106 @@
       "headline": "Give Your Local AI Too Much \"Memory\" and It Can Drag Down the Whole Machine — How to Size the Context Length",
       "description": "When you run an AI model locally, a larger context length needs more memory. Drawing on Ollama's official documentation, this article covers the defaults, how to change them, and how to check what is actually allocated, plus symptoms we commonly see in deployments and a practical way to pick a sensible value.",
       "keywords": "context length, num_ctx, OLLAMA_CONTEXT_LENGTH, local LLM, slow local AI, out of memory, ollama ps, local AI agent deployment, K/V cache",
-      "author": {"@type": "Organization", "name": "Think BIG Content Team", "url": "https://thinkbigtw.com/"},
-      "publisher": {"@type": "Organization", "@id": "https://thinkbigtw.com/#organization", "name": "Think BIG Make it Real CO., LTD.", "url": "https://thinkbigtw.com/", "logo": {"@type": "ImageObject", "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"}},
+      "author": {
+        "@type": "Organization",
+        "name": "Think BIG Content Team",
+        "url": "https://thinkbigtw.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://thinkbigtw.com/#organization",
+        "name": "Think BIG Make it Real CO., LTD.",
+        "url": "https://thinkbigtw.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
+        }
+      },
       "datePublished": "2026-10-27T20:00:00+08:00",
       "dateModified": "2026-10-27T20:00:00+08:00",
       "url": "https://thinkbigtw.com/en/news/ai-context-length-too-large-20261027/",
       "inLanguage": "en",
-      "isPartOf": {"@type": "Periodical", "name": "Think BIG NEWS", "url": "https://thinkbigtw.com/en/news/"}
+      "isPartOf": {
+        "@type": "Periodical",
+        "name": "Think BIG NEWS",
+        "url": "https://thinkbigtw.com/en/news/"
+      }
     },
     {
       "@type": "FAQPage",
       "@id": "https://thinkbigtw.com/en/news/ai-context-length-too-large-20261027/#faq",
       "mainEntity": [
-        {"@type": "Question", "name": "What is context length?", "acceptedAnswer": {"@type": "Answer", "text": "The amount of material the AI can carry while it answers, counted in tokens. Ollama defines it as the maximum number of tokens the model has access to in memory."}},
-        {"@type": "Question", "name": "What is Ollama's default context length?", "acceptedAnswer": {"@type": "Answer", "text": "The FAQ says 4,096 tokens; the Context length page describes VRAM-based defaults of 4k, 32k, or 256k. Because they differ, check the CONTEXT column in ollama ps for what your machine actually uses."}},
-        {"@type": "Question", "name": "How do I change the context length?", "acceptedAnswer": {"@type": "Answer", "text": "Use the OLLAMA_CONTEXT_LENGTH environment variable for the server-wide default, and num_ctx for a single model or request (/set parameter num_ctx in the CLI, or the API options)."}},
-        {"@type": "Question", "name": "Is a bigger context always better?", "acceptedAnswer": {"@type": "Answer", "text": "Ollama recommends at least 64,000 tokens for agents and coding tools, and also notes that larger contexts need more memory, so confirm you have enough VRAM. Our advice is to measure your actual need first."}},
-        {"@type": "Question", "name": "What if memory is tight but I need a longer context?", "acceptedAnswer": {"@type": "Answer", "text": "Ollama's documentation points to Flash Attention and K/V cache quantization (q8_0 at roughly half, q4_0 at roughly a quarter of f16 memory). How much quantization affects quality depends on the model and task, so test it yourself."}},
-        {"@type": "Question", "name": "Is this the same problem as the GPU not being used?", "acceptedAnswer": {"@type": "Answer", "text": "Not quite, but you check it the same way. Our Issue 2 covered a model not using the GPU; this article covers a context too large for memory. In both cases, start with the PROCESSOR column in ollama ps."}}
+        {
+          "@type": "Question",
+          "name": "What is context length?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The amount of material the AI can carry while it answers, counted in tokens. Ollama defines it as the maximum number of tokens the model has access to in memory.[2]"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Ollama’s default context length?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The FAQ says 4,096 tokens; the “Context length” page describes VRAM-based defaults of 4k, 32k, or 256k.[1][2] Because they differ, check the CONTEXT column in ollama ps for what your machine actually uses.[2]"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I change it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use the OLLAMA_CONTEXT_LENGTH environment variable for the server-wide default, and num_ctx for a single model or request ( /set parameter num_ctx in the CLI, or the API options).[1]"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a bigger context always better?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ollama recommends at least 64,000 tokens for agents and coding tools, and also notes that larger contexts need more memory, so confirm you have enough VRAM.[2] Our advice is to measure your actual need first."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if memory is tight but I need a longer context?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ollama’s documentation points to Flash Attention and K/V cache quantization ( q8_0 at roughly half, q4_0 at roughly a quarter of f16 memory). How much quantization affects quality depends on the model and task, so test it yourself.[1]"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this the same problem as “the GPU isn’t being used”?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not quite, but you check it the same way. Our Issue 2 covered a model not using the GPU; this article covers a context too large for memory. In both cases, start with the PROCESSOR column in ollama ps .[1]"
+          }
+        }
       ]
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        {"@type":"ListItem","position":1,"name":"Home","item":"https://thinkbigtw.com/"},
-        {"@type":"ListItem","position":2,"name":"News","item":"https://thinkbigtw.com/en/news/"},
-        {"@type":"ListItem","position":3,"name":"Give Your Local AI Too Much Memory and It Can Drag Down the Whole Machine","item":"https://thinkbigtw.com/en/news/ai-context-length-too-large-20261027/"}
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://thinkbigtw.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "News",
+          "item": "https://thinkbigtw.com/en/news/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Give Your Local AI Too Much Memory and It Can Drag Down the Whole Machine",
+          "item": "https://thinkbigtw.com/en/news/ai-context-length-too-large-20261027/"
+        }
       ]
     }
   ]

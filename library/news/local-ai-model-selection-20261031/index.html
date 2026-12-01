@@ -38,32 +38,106 @@
       "headline": "本地 AI 模型怎麼選？參數量不是越大越好——用自己的工作實測再決定",
       "description": "在自己的電腦或機房跑 AI 模型，模型大小、上下文長度與並行數會搶同一塊記憶體。本文依 Ollama 官方文件、量化技術文件與 NIST AI 風險管理框架，整理一套可以自己驗證的選型方法：先定任務與指標，再算記憶體，最後用真實工作實測。",
       "keywords": "本地 AI 模型選型, 本地大模型, 參數量, 模型量化, 顯示記憶體, ollama ps, AI Agent 本地部署, 模型評測, NIST AI RMF",
-      "author": {"@type": "Organization", "name": "Think BIG 自媒體部", "url": "https://thinkbigtw.com/"},
-      "publisher": {"@type": "Organization", "@id": "https://thinkbigtw.com/#organization", "name": "大想成業有限公司", "url": "https://thinkbigtw.com/", "logo": {"@type": "ImageObject", "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"}},
+      "author": {
+        "@type": "Organization",
+        "name": "Think BIG 自媒體部",
+        "url": "https://thinkbigtw.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://thinkbigtw.com/#organization",
+        "name": "大想成業有限公司",
+        "url": "https://thinkbigtw.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
+        }
+      },
       "datePublished": "2026-10-31T20:00:00+08:00",
       "dateModified": "2026-10-31T20:00:00+08:00",
       "url": "https://thinkbigtw.com/library/news/local-ai-model-selection-20261031/",
       "inLanguage": "zh-Hant-TW",
-      "isPartOf": {"@type": "Periodical", "name": "Think BIG NEWS", "url": "https://thinkbigtw.com/library/news/"}
+      "isPartOf": {
+        "@type": "Periodical",
+        "name": "Think BIG NEWS",
+        "url": "https://thinkbigtw.com/library/news/"
+      }
     },
     {
       "@type": "FAQPage",
       "@id": "https://thinkbigtw.com/library/news/local-ai-model-selection-20261031/#faq",
       "mainEntity": [
-        {"@type": "Question", "name": "參數量越大的模型越好嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不一定。模型本身、上下文長度與並行請求都要佔記憶體。放不進顯示記憶體時，模型會部分跑到 CPU，速度可能明顯變慢。建議用自己的工作實測再決定。"}},
-        {"@type": "Question", "name": "怎麼知道模型有沒有完整跑在顯卡上？", "acceptedAnswer": {"@type": "Answer", "text": "執行 ollama ps，PROCESSOR 欄顯示 100% GPU 代表完整載入顯卡；顯示 100% CPU 或 CPU/GPU 比例，代表全部或部分放在系統記憶體。"}},
-        {"@type": "Question", "name": "量化會讓模型變笨嗎？", "acceptedAnswer": {"@type": "Answer", "text": "量化用較低精度儲存權重來省記憶體，同時盡量保留準確度。實際影響依模型與任務而定，Ollama 文件也建議自己實驗找平衡。請用你的驗收題組比較量化前後。"}},
-        {"@type": "Question", "name": "怎麼量本地模型的速度？", "acceptedAnswer": {"@type": "Answer", "text": "Ollama API 回應附有 eval_count 與 eval_duration（奈秒），兩者相除可算出每秒產生的 token 數；load_duration 可看模型載入花了多久。"}},
-        {"@type": "Question", "name": "測試題目要怎麼準備？", "acceptedAnswer": {"@type": "Answer", "text": "NIST AI RMF 建議用定義清楚、貼近實際使用情境的測試集，並記錄測試方法。實務上，請負責人準備他們真正會問的問題與標準答案。"}},
-        {"@type": "Question", "name": "AI Agent 的上下文要開多大？", "acceptedAnswer": {"@type": "Answer", "text": "Ollama 建議 Agent 類任務至少 64000 個 token。這會吃掉不少記憶體，所以選模型時要把上下文一起算進去；設定方式可參考本報第 11 期。"}}
+        {
+          "@type": "Question",
+          "name": "參數量越大的模型越好嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不一定。模型本身、上下文長度與並行請求都要佔記憶體。[1][2] 放不進顯示記憶體時，模型會部分跑到 CPU，速度可能明顯變慢。建議用自己的工作實測再決定。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "怎麼知道模型有沒有完整跑在顯卡上？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "執行 ollama ps ，PROCESSOR 欄顯示 100% GPU 代表完整載入顯卡；顯示 100% CPU 或 CPU/GPU 比例，代表全部或部分放在系統記憶體。[1]"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "量化會讓模型變笨嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "量化用較低精度儲存權重來省記憶體，同時盡量保留準確度。[4] 實際影響依模型與任務而定，Ollama 文件也建議自己實驗找平衡。[1] 請用你的驗收題組比較量化前後。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "怎麼量本地模型的速度？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ollama API 回應附有 eval_count 與 eval_duration （奈秒），兩者相除可算出每秒產生的 token 數； load_duration 可看模型載入花了多久。[3]"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "測試題目要怎麼準備？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "NIST AI RMF 建議用定義清楚、貼近實際使用情境的測試集，並記錄測試方法。[5] 實務上，請負責人準備他們真正會問的問題與標準答案。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AI Agent 的上下文要開多大？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ollama 建議 Agent 類任務至少 64000 個 token。[2] 這會吃掉不少記憶體，所以選模型時要把上下文一起算進去；設定方式可參考本報第 11 期。"
+          }
+        }
       ]
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        {"@type":"ListItem","position":1,"name":"首頁","item":"https://thinkbigtw.com/"},
-        {"@type":"ListItem","position":2,"name":"Think BIG NEWS","item":"https://thinkbigtw.com/library/news/"},
-        {"@type":"ListItem","position":3,"name":"本地 AI 模型怎麼選？參數量不是越大越好","item":"https://thinkbigtw.com/library/news/local-ai-model-selection-20261031/"}
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://thinkbigtw.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Think BIG NEWS",
+          "item": "https://thinkbigtw.com/library/news/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "本地 AI 模型怎麼選？參數量不是越大越好",
+          "item": "https://thinkbigtw.com/library/news/local-ai-model-selection-20261031/"
+        }
       ]
     }
   ]

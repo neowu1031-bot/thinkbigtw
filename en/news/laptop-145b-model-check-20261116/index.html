@@ -78,7 +78,7 @@
           "name": "Does 145B mean I need enough memory to hold 145 billion parameters?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "You can't conclude that from this number alone. The post says about 10B parameters take part in each step and that weights are spread across GPU memory, system memory, and SSD. What you actually need depends on your machine and settings, so test it."
+            "text": "You can't conclude that from this number alone. The post says about 10B parameters take part in each step and that weights are spread across GPU memory, system memory, and SSD.[1] What you actually need depends on your machine and settings, so test it."
           }
         },
         {
@@ -86,7 +86,7 @@
           "name": "The post says 29GB. Is my 32GB laptop enough?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "You can't infer that directly. The post doesn't say which machine or context length produced 29GB, and it mentions use on a laptop with 48GB of memory. It also describes model weights as competing with the operating system and other apps for limited memory and bandwidth. Go by a test on your own machine."
+            "text": "You can't infer that directly. The post doesn't say which machine or context length produced 29GB, and it mentions use on a laptop with 48GB of memory. It also describes model weights as competing with the operating system and other apps for limited memory and bandwidth.[1] Go by a test on your own machine."
           }
         },
         {
@@ -94,7 +94,7 @@
           "name": "Can I treat the vendor-reported speed as what I'll get?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Treat it as a lead. The post says the full evaluation setup and hardware environment will be released with a technical report. NIST's guidance is to measure under conditions similar to deployment and to document the results."
+            "text": "Treat it as a lead. The post says the full evaluation setup and hardware environment will be released with a technical report.[1] NIST's guidance is to measure under conditions similar to deployment and to document the results.[3]"
           }
         },
         {
@@ -102,7 +102,7 @@
           "name": "The announcement doesn't name a license. What should I do?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The post says open source and points to Hugging Face for the weights, but it names no license. Before adoption, read the license text on the model page and confirm the limits on commercial use, redistribution, and modification."
+            "text": "The post says open source and points to Hugging Face for the weights, but it names no license.[1] Before adoption, read the license text on the model page and confirm the limits on commercial use, redistribution, and modification."
           }
         },
         {
@@ -110,7 +110,7 @@
           "name": "How can I tell whether a model is fully loaded into video memory?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "With Ollama, run ollama ps and read the PROCESSOR column. \"100% GPU\" means the model is fully loaded on the GPU, and a CPU percentage means part of it sits in system memory. For other tools, check their own documentation for the equivalent."
+            "text": "With Ollama, run ollama ps and read the PROCESSOR column. \"100% GPU\" means the model is fully loaded on the GPU, and a CPU percentage means part of it sits in system memory.[2] For other tools, check their own documentation for the equivalent."
           }
         }
       ]

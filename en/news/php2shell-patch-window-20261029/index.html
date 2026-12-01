@@ -38,32 +38,106 @@
       "headline": "AI Joins the Bug Hunt, and the Patch Window Shrinks — What PHP2Shell Means for Enterprise IT",
       "description": "On October 21, 2026, PHP released 8.5.12, 8.4.27, 8.3.36, and 8.2.35 to fix two critical vulnerabilities that can allow unauthenticated remote code execution (known as php2shell). This article covers the facts, perspectives from PHP, CISA, and the PHP Foundation, first-hand lessons from deployments, and three things to do first.",
       "keywords": "PHP2Shell, php2shell, CVE-2026-109618, CVE-2026-109619, PHP vulnerability, PHP update, remote code execution, enterprise security, patch management, AI security research, CISA",
-      "author": {"@type": "Organization", "name": "Think BIG Media", "url": "https://thinkbigtw.com/"},
-      "publisher": {"@type": "Organization", "@id": "https://thinkbigtw.com/#organization", "name": "Think BIG", "url": "https://thinkbigtw.com/", "logo": {"@type": "ImageObject", "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"}},
+      "author": {
+        "@type": "Organization",
+        "name": "Think BIG Media",
+        "url": "https://thinkbigtw.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://thinkbigtw.com/#organization",
+        "name": "Think BIG",
+        "url": "https://thinkbigtw.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
+        }
+      },
       "datePublished": "2026-10-29T20:00:00+08:00",
       "dateModified": "2026-10-29T20:00:00+08:00",
       "url": "https://thinkbigtw.com/en/news/php2shell-patch-window-20261029/",
       "inLanguage": "en",
-      "isPartOf": {"@type": "Periodical", "name": "Think BIG NEWS", "url": "https://thinkbigtw.com/en/news/"}
+      "isPartOf": {
+        "@type": "Periodical",
+        "name": "Think BIG NEWS",
+        "url": "https://thinkbigtw.com/en/news/"
+      }
     },
     {
       "@type": "FAQPage",
       "@id": "https://thinkbigtw.com/en/news/php2shell-patch-window-20261029/#faq",
       "mainEntity": [
-        {"@type": "Question", "name": "What is PHP2Shell?", "acceptedAnswer": {"@type": "Answer", "text": "It's CISA's name for two critical PHP vulnerabilities, CVE-2026-109618 and CVE-2026-109619, both of which can allow unauthenticated remote code execution."}},
-        {"@type": "Question", "name": "Which versions need updating, and to what?", "acceptedAnswer": {"@type": "Answer", "text": "The fixed releases are PHP 8.5.12, 8.4.27, 8.3.36, and 8.2.35, and every installation serving web requests is in scope. If you use operating-system packages, confirm the matching version with your vendor."}},
-        {"@type": "Question", "name": "What if we're still on PHP 8.1 or older?", "acceptedAnswer": {"@type": "Answer", "text": "PHP no longer updates 8.1 and earlier; some distributions and LTS vendors provide backports, so contact your vendor or upgrade. CISA advises taking systems offline if they can't be updated right away."}},
-        {"@type": "Question", "name": "Has anyone been attacked yet?", "acceptedAnswer": {"@type": "Answer", "text": "CISA had not observed successful exploitation when its alert was published. When we checked the KEV catalog on October 24 (version 2026.10.23), neither CVE was listed. That doesn't mean there's no risk; patch promptly."}},
-        {"@type": "Question", "name": "Is there a workaround if we can't update right now?", "acceptedAnswer": {"@type": "Answer", "text": "PHP lists settings that reduce exposure to specific attack paths, but states plainly that only an update is a complete solution and that these measures don't make an installation safe. CISA notes a WAF may offer some protection in the meantime."}},
-        {"@type": "Question", "name": "What role did AI play here?", "acceptedAnswer": {"@type": "Answer", "text": "The PHP Foundation says AI-assisted research has driven a large increase in reports, and AI is also used to validate reports and group those with a shared root cause, while people make every decision and write every patch. Our Issue 10 covered how attackers use AI; this issue covers the defense."}}
+        {
+          "@type": "Question",
+          "name": "What is PHP2Shell?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It's CISA's name for two critical PHP vulnerabilities, CVE-2026-109618 and CVE-2026-109619, both of which can allow unauthenticated remote code execution.[4][1]"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which versions need updating, and to what?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The fixed releases are PHP 8.5.12, 8.4.27, 8.3.36, and 8.2.35, and every installation serving web requests is in scope.[1] If you use operating-system packages, confirm the matching version with your vendor.[1]"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if we're still on PHP 8.1 or older?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "PHP no longer updates 8.1 and earlier; some distributions and LTS vendors provide backports, so contact your vendor or upgrade.[1] CISA advises taking systems offline if they can't be updated right away.[4]"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Has anyone been attacked yet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "CISA had not observed successful exploitation when its alert was published.[4] When we checked the KEV catalog on October 24 (version 2026.10.23), neither CVE was listed.[5] That doesn't mean there's no risk; patch promptly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a workaround if we can't update right now?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "PHP lists settings that reduce exposure to specific attack paths, but states plainly that only an update is a complete solution and that these measures don't make an installation safe.[1] CISA notes a WAF may offer some protection in the meantime.[4]"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What role did AI play here?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The PHP Foundation says AI-assisted research has driven a large increase in reports, and AI is also used to validate reports and group those with a shared root cause, while people make every decision and write every patch.[8] Our Issue 10 covered how attackers use AI; this issue covers the defense."
+          }
+        }
       ]
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        {"@type":"ListItem","position":1,"name":"Home","item":"https://thinkbigtw.com/en/"},
-        {"@type":"ListItem","position":2,"name":"Think BIG NEWS","item":"https://thinkbigtw.com/en/news/"},
-        {"@type":"ListItem","position":3,"name":"AI Joins the Bug Hunt, and the Patch Window Shrinks","item":"https://thinkbigtw.com/en/news/php2shell-patch-window-20261029/"}
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://thinkbigtw.com/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Think BIG NEWS",
+          "item": "https://thinkbigtw.com/en/news/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "AI Joins the Bug Hunt, and the Patch Window Shrinks",
+          "item": "https://thinkbigtw.com/en/news/php2shell-patch-window-20261029/"
+        }
       ]
     }
   ]

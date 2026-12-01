@@ -31,115 +31,107 @@
 <meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
 <script type="application/ld+json">
 {
- "@context": "https://schema.org",
- "@graph": [
-  {
-   "@type": "Article",
-   "@id": "https://thinkbigtw.com/en/qa/what-is-embedding-vector-db/#article",
-   "headline": "What Is a Vector Database, and How Does AI Find Relevant Documents?",
-   "description": "Understand numeric representations, embeddings, retrieval, and generation, with checks for source versions, access, and processing locations.",
-   "keywords": "vector database, embeddings, enterprise retrieval, Think BIG",
-   "author": {
-    "@type": "Organization",
-    "name": "Think BIG Q&A Library",
-    "url": "https://thinkbigtw.com/en/qa/"
-   },
-   "publisher": {
-    "@type": "Organization",
-    "@id": "https://thinkbigtw.com/#organization",
-    "name": "Think BIG Make it Real Co., Ltd.",
-    "url": "https://thinkbigtw.com/",
-    "logo": {
-     "@type": "ImageObject",
-     "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://thinkbigtw.com/en/qa/what-is-embedding-vector-db/#article",
+      "headline": "What Is a Vector Database, and How Does AI Find Relevant Documents?",
+      "description": "Understand numeric representations, embeddings, retrieval, and generation, with checks for source versions, access, and processing locations.",
+      "keywords": "vector database, embeddings, enterprise retrieval, Think BIG",
+      "author": {
+        "@type": "Organization",
+        "name": "Think BIG Q&A Library",
+        "url": "https://thinkbigtw.com/en/qa/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://thinkbigtw.com/#organization",
+        "name": "Think BIG Make it Real Co., Ltd.",
+        "url": "https://thinkbigtw.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
+        }
+      },
+      "datePublished": "2026-11-24T16:00:00+08:00",
+      "dateModified": "2026-11-24T16:00:00+08:00",
+      "url": "https://thinkbigtw.com/en/qa/what-is-embedding-vector-db/",
+      "mainEntityOfPage": "https://thinkbigtw.com/en/qa/what-is-embedding-vector-db/",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "name": "Q&A Library",
+        "url": "https://thinkbigtw.com/en/qa/"
+      },
+      "citation": [
+        "https://learn.microsoft.com/en-us/azure/search/vector-search-overview",
+        "https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/",
+        "https://thinkbigtw.com/trust/"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://thinkbigtw.com/en/qa/what-is-embedding-vector-db/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is the database the AI model?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Storing and querying representations is distinct from generating answers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a high similarity score prove correctness?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Verify applicability, version, and support."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can vectors be public?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Numeric form does not remove disclosure risk. Review them according to source sensitivity."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Must we acquire another database?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Review existing systems and requirements first; this article prescribes no purchase."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://thinkbigtw.com/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Q&A Library",
+          "item": "https://thinkbigtw.com/en/qa/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Vectors and document retrieval",
+          "item": "https://thinkbigtw.com/en/qa/what-is-embedding-vector-db/"
+        }
+      ]
     }
-   },
-   "datePublished": "2026-11-24T16:00:00+08:00",
-   "dateModified": "2026-11-24T16:00:00+08:00",
-   "url": "https://thinkbigtw.com/en/qa/what-is-embedding-vector-db/",
-   "mainEntityOfPage": "https://thinkbigtw.com/en/qa/what-is-embedding-vector-db/",
-   "inLanguage": "en",
-   "isPartOf": {
-    "@type": "CollectionPage",
-    "name": "Q&A Library",
-    "url": "https://thinkbigtw.com/en/qa/"
-   },
-   "citation": [
-    "https://learn.microsoft.com/en-us/azure/search/vector-search-overview",
-    "https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/",
-    "https://thinkbigtw.com/trust/"
-   ]
-  },
-  {
-   "@type": "FAQPage",
-   "@id": "https://thinkbigtw.com/en/qa/what-is-embedding-vector-db/#faq",
-   "mainEntity": [
-    {
-     "@type": "Question",
-     "name": "What Is a Vector Database, and How Does AI Find Relevant Documents?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "A vector database stores and queries numeric representations of content. In document Q&amp;A, an embedding model represents passages and queries as vectors, retrieval finds similar candidates, and a language model uses the retrieved text to answer. Similarity is not proof that a passage answers the question or is authorized for the user."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Is the database the AI model?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "No. Storing and querying representations is distinct from generating answers."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Does a high similarity score prove correctness?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "No. Verify applicability, version, and support."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Can vectors be public?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Numeric form does not remove disclosure risk. Review them according to source sensitivity."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Must we acquire another database?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Review existing systems and requirements first; this article prescribes no purchase."
-     }
-    }
-   ]
-  },
-  {
-   "@type": "BreadcrumbList",
-   "itemListElement": [
-    {
-     "@type": "ListItem",
-     "position": 1,
-     "name": "Home",
-     "item": "https://thinkbigtw.com/en/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 2,
-     "name": "Q&A Library",
-     "item": "https://thinkbigtw.com/en/qa/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 3,
-     "name": "Vectors and document retrieval",
-     "item": "https://thinkbigtw.com/en/qa/what-is-embedding-vector-db/"
-    }
-   ]
-  }
- ]
+  ]
 }
 </script>
 <style>
