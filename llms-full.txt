@@ -146,7 +146,7 @@ NT$48,010（含稅；續約 NT$43,010）
 
 ## 資料說明
 
-選雲端大模型時，對話內容會傳給模型服務商處理；簽約前會說明使用哪一家服務與其資料條款。選本地大模型，資料留在你自己的電腦。
+選雲端大模型時，對話內容會傳給模型服務商處理；簽約前會說明使用哪一家服務與其資料條款。選本地大模型，模型運算在你自己的電腦上；若用到雲端服務或外部工具，那一段仍會連出去，簽約前逐項說明。
 
 遠端安裝時，工程師可能會看到你畫面上的資料；我們只做安裝與設定，不複製、不保存。
 
@@ -252,7 +252,7 @@ NT$39,910（含稅；續約 NT$35,910）
 
 ## 資料說明
 
-選雲端大模型時，對話內容會傳給模型服務商處理；簽約前會說明使用哪一家服務與其資料條款。選本地大模型，資料留在你自己的電腦。
+選雲端大模型時，對話內容會傳給模型服務商處理；簽約前會說明使用哪一家服務與其資料條款。選本地大模型，模型運算在你自己的電腦上；若用到雲端服務或外部工具，那一段仍會連出去，簽約前逐項說明。
 
 遠端安裝時，工程師可能會看到你畫面上的資料；我們只做安裝與設定，不複製、不保存。
 
@@ -1175,7 +1175,7 @@ NT$17,920（含稅）
 
 ## 資料說明
 
-選雲端大模型時，對話內容會傳給模型服務商處理；簽約前會說明使用哪一家服務與其資料條款。選本地大模型，資料留在你自己的電腦。
+選雲端大模型時，對話內容會傳給模型服務商處理；簽約前會說明使用哪一家服務與其資料條款。選本地大模型，模型運算在你自己的電腦上；若用到雲端服務或外部工具，那一段仍會連出去，簽約前逐項說明。
 
 遠端安裝時，工程師可能會看到你畫面上的資料；我們只做安裝與設定，不複製、不保存。
 
@@ -1335,7 +1335,7 @@ Everything in the Premier Annual and the Dual Agent can be set up to your needs 
 
 ## About your data
 
-With a cloud model, your conversations are sent to the model provider for processing; before signing we tell you which provider is used and its data terms. With a local model, your data stays on your own computer.
+With a cloud model, your conversations are sent to the model provider for processing; before signing we tell you which provider is used and its data terms. With a local model, model inference runs on your own computer; if any cloud services or external tools are involved, those requests still go out — we go through each one before you sign.
 
 During remote installation, the engineer may see data on your screen; we only install and configure, and we do not copy or keep it.
 
@@ -1441,7 +1441,7 @@ Everything in the Single Agent can be set up to your needs , and alongside weekl
 
 ## About your data
 
-With a cloud model, your conversations are sent to the model provider for processing; before signing we tell you which provider is used and its data terms. With a local model, your data stays on your own computer.
+With a cloud model, your conversations are sent to the model provider for processing; before signing we tell you which provider is used and its data terms. With a local model, model inference runs on your own computer; if any cloud services or external tools are involved, those requests still go out — we go through each one before you sign.
 
 During remote installation, the engineer may see data on your screen; we only install and configure, and we do not copy or keep it.
 
@@ -1593,7 +1593,7 @@ Everything in the Single Agent can be set up to your needs  (date calculation, r
 
 ## About your data
 
-With a cloud model, your conversations are sent to the model provider for processing; before signing we tell you which provider is used and its data terms. With a local model, your data stays on your own computer.
+With a cloud model, your conversations are sent to the model provider for processing; before signing we tell you which provider is used and its data terms. With a local model, model inference runs on your own computer; if any cloud services or external tools are involved, those requests still go out — we go through each one before you sign.
 
 During remote installation, the engineer may see data on your screen; we only install and configure, and we do not copy or keep it.
 
@@ -1854,7 +1854,7 @@ Business includes an AI readiness check: with your company's written consent, an
 
 ## About your data
 
-With a cloud model, your conversations are sent to the model provider for processing; before signing we tell you which provider is used and its data terms. With a local model, your data stays on your own computer.
+With a cloud model, your conversations are sent to the model provider for processing; before signing we tell you which provider is used and its data terms. With a local model, model inference runs on your own computer; if any cloud services or external tools are involved, those requests still go out — we go through each one before you sign.
 
 During remote installation, the engineer may see data on your screen; we only install and configure, and we do not copy or keep it.
 
@@ -3030,7 +3030,7 @@ This is what everyone wants to know. Here's the Single Agent broken down so you 
 
 What's installed is the official OpenClaw release — not a modified or counterfeit version. "One Agent" means you have one dedicated AI assistant instance running on your own machine.
 
-### 2. Local deployment — data stays on your computer
+### 2. Local deployment — model runs on your computer (cloud services or external tools still send data out)
 
 The Single Agent is installed on your own computer, not sent to some cloud somewhere. For many people, "my stuff is in my own hands" is itself valuable.
 
@@ -3172,7 +3172,7 @@ The conclusion first: the OpenClaw framework isn't designed to harm you, but it'
 
 ## One-sentence conclusion
 
-Safety isn't about "not installing it" — it's about doing three things together : least privilege (grant only necessary access), local deployment (data stays on your computer), and only official skills (the skill layer is OpenClaw's biggest attack surface). Do all three and risk is manageable. Skip all three and nothing is safe no matter what you install.
+Safety isn't about "not installing it" — it's about doing three things together : least privilege (grant only necessary access), local deployment — model runs on your computer (cloud services or external tools still send data out), and only official skills (the skill layer is OpenClaw's biggest attack surface). Do all three and risk is manageable. Skip all three and nothing is safe no matter what you install.
 
 ## 6 specific risks, broken down
 
@@ -5816,7 +5816,7 @@ The three questions above are precisely what we lock down at the start of every 
 
 1. No single-model lock-in; API costs stay predictable.  The underlying model is interchangeable — switch to a lower-cost model when saving budget, switch to a higher-capability model when the task demands it. The same assistant can cost dramatically different amounts from month to month, and you control it.
 
-2. Your data stays on your hardware.  Local deployment keeps records and configuration on your machine, not someone else's cloud.
+2. The model runs on your own hardware.  Local deployment keeps records and configuration on your machine, not someone else's cloud.
 
 3. Pinned versions, layered security review.  No automatic updates; every skill goes through a security check before going live — stable, maintainable, and auditable.
 
@@ -6008,7 +6008,7 @@ In other words: a "slow local AI" is usually not a performance problem. It's a c
 
 ## 2.  The Debate: Is local deployment worth it?
 
-The case for local deployment  is concrete: data stays on your hardware, there's no per-token bill anxiety, and the model can run around the clock as part of an AI Agent workflow. For anyone who cares about privacy or wants continuous AI presence without ongoing cloud costs, this is something cloud services simply can't offer.
+The case for local deployment  is concrete: the model runs on your own hardware, there's no per-token bill anxiety, and the model can run around the clock as part of an AI Agent workflow. For anyone who cares about privacy or wants continuous AI presence without ongoing cloud costs, this is something cloud services simply can't offer.
 
 The reservations  cluster around two points:
 
@@ -6054,7 +6054,7 @@ When we deploy a local AI Agent on a client's machine, "GPU actually running" is
 
 Evidence before handoff, not a verbal "it's installed."  We confirm which hardware the model is using and record the video RAM consumption. We also run a task that calls a tool — not just a chat response — and verify the response time. Screenshots are kept as delivery documentation.
 
-Your data stays on your hardware.  Local deployment keeps records and configuration on your machine. The model can be swapped as better or lower-cost options emerge.
+The model runs on your own hardware.  Local deployment keeps records and configuration on your machine. The model can be swapped as better or lower-cost options emerge.
 
 Pinned versions; no automatic updates.  A version update is one of the most common causes of GPU fallback. We pin the version and validate any update before applying it — stability over chasing the latest release.
 
@@ -7438,7 +7438,7 @@ Factor 02
 
 ### Local model or cloud model
 
-A local model runs on your own device with no usage fee, and your data stays on your computer. A cloud model needs less hardware, but conversations are sent to the model provider for processing and usage is billed separately; we tell you which provider and its data terms before you sign. Personal plans work with either, at the same price.
+A local model runs on your own device with no usage fee, and model inference runs on your own computer; if any cloud services or external tools are involved, those requests still go out — we go through each one before you sign. A cloud model needs less hardware, but conversations are sent to the model provider for processing and usage is billed separately; we tell you which provider and its data terms before you sign. Personal plans work with either, at the same price.
 
 Factor 03
 
@@ -7517,7 +7517,7 @@ How it differs from the personal annual plan: used by multiple people in a compa
 
 The business plan includes an AI readiness check: with your company's written consent and after your company has informed its employees, we take stock of software usage time and file types on the computers, without reading contents or recording passwords, to find the first thing AI is best placed to do.
 
-With a cloud model, conversations are processed by the model provider; we'll tell you which provider and its data terms before you sign. With a local model, your data stays on your own computers.
+With a cloud model, conversations are processed by the model provider; we'll tell you which provider and its data terms before you sign. With a local model, model inference runs on your own computers; if any cloud services or external tools are involved, those requests still go out — we go through each one before you sign.
 
 ## Initial deployment assessment
 
@@ -7809,7 +7809,7 @@ Personal plan directory
 
 ## Four personal plans (two of them annual)
 
-With a cloud model, conversations are processed by the model provider; we'll tell you which provider and its data terms before you sign. With a local model, your data stays on your own computers.
+With a cloud model, conversations are processed by the model provider; we'll tell you which provider and its data terms before you sign. With a local model, model inference runs on your own computers; if any cloud services or external tools are involved, those requests still go out — we go through each one before you sign.
 
 Single Agent · 7-day technical consultation after installation
 
@@ -18012,7 +18012,7 @@ These are example features. What you get is decided after an interview and an as
 
 ## About your data
 
-With a cloud model, your conversations are sent to the model provider for processing; before signing we tell you which provider is used and its data terms. With a local model, your data stays on your own computer.
+With a cloud model, your conversations are sent to the model provider for processing; before signing we tell you which provider is used and its data terms. With a local model, model inference runs on your own computer; if any cloud services or external tools are involved, those requests still go out — we go through each one before you sign.
 
 During remote installation, the engineer may see data on your screen; we only install and configure, and we do not copy or keep it.
 
@@ -18434,7 +18434,7 @@ NT$52,600 起（未稅，含稅 NT$55,230；不含硬體）
 
 ## 資料說明
 
-選雲端大模型時，對話內容會傳給模型服務商處理；簽約前會說明使用哪一家服務與其資料條款。選本地大模型，資料留在你自己的電腦。
+選雲端大模型時，對話內容會傳給模型服務商處理；簽約前會說明使用哪一家服務與其資料條款。選本地大模型，模型運算在你自己的電腦上；若用到雲端服務或外部工具，那一段仍會連出去，簽約前逐項說明。
 
 遠端安裝時，工程師可能會看到你畫面上的資料；我們只做安裝與設定，不複製、不保存。
 
@@ -18920,7 +18920,7 @@ HOW IT WORKS
 
 MAKE IT REAL.
 
-本體驗使用雲端 AI 示範；正式導入可部署在企業自己的環境（地端），資料不出公司。
+本體驗使用雲端 AI 示範；正式導入可部署在企業自己的環境（地端）；若用到雲端模型或外部服務，相關資料仍會送出，導入前逐項說明。
 
 ## 如果每天，都有人幫你先看一遍？
 
@@ -38025,7 +38025,7 @@ URL: https://thinkbigtw.com/pricing/enterprise/
 
 企業方案包含 AI 導入健檢：經貴公司書面同意並由貴公司告知員工，盤點電腦上的軟體使用時間與檔案類型，不讀內容、不記錄密碼，找出 AI 最值得先做的事。
 
-選雲端大模型時，對話內容會傳給模型服務商處理；簽約前會說明使用哪一家服務與其資料條款。選本地大模型，資料留在你自己的電腦。
+選雲端大模型時，對話內容會傳給模型服務商處理；簽約前會說明使用哪一家服務與其資料條款。選本地大模型，模型運算在你自己的電腦上；若用到雲端服務或外部工具，那一段仍會連出去，簽約前逐項說明。
 
 ## 部署條件初步評估
 
@@ -38189,7 +38189,7 @@ NT$7,840 起 · 蝦皮賣場選購
 
 - 雲端輔助版企業雲端大模型 API 部署 · 依合約 NT$52,600 起（未稅）
 
-- 地端版本地部署，資料不出公司 · 依合約 NT$52,600 起（未稅）
+- 地端版本地部署 · 外部服務仍會連出 · 依合約 NT$52,600 起（未稅）
 
 ### 個人使用 → [看比較表](https://thinkbigtw.com/pricing/personal/)
 
@@ -38263,7 +38263,7 @@ URL: https://thinkbigtw.com/pricing/personal/
 
 ## 個人 4 個方案（年約 2 個）
 
-選雲端大模型時，對話內容會傳給模型服務商處理；簽約前會說明使用哪一家服務與其資料條款。選本地大模型，資料留在你自己的電腦。
+選雲端大模型時，對話內容會傳給模型服務商處理；簽約前會說明使用哪一家服務與其資料條款。選本地大模型，模型運算在你自己的電腦上；若用到雲端服務或外部工具，那一段仍會連出去，簽約前逐項說明。
 
 單 Agent 搭建 · 安裝後 7 天技術諮詢
 
@@ -39434,7 +39434,7 @@ NT$7,840（含稅）
 
 ## 資料說明
 
-選雲端大模型時，對話內容會傳給模型服務商處理；簽約前會說明使用哪一家服務與其資料條款。選本地大模型，資料留在你自己的電腦。
+選雲端大模型時，對話內容會傳給模型服務商處理；簽約前會說明使用哪一家服務與其資料條款。選本地大模型，模型運算在你自己的電腦上；若用到雲端服務或外部工具，那一段仍會連出去，簽約前逐項說明。
 
 遠端安裝時，工程師可能會看到你畫面上的資料；我們只做安裝與設定，不複製、不保存。
 

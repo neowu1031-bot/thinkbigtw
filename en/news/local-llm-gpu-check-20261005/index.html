@@ -243,7 +243,7 @@
     <p>In other words: a "slow local AI" is usually not a performance problem. It's a <strong>configuration problem that hasn't been noticed yet.</strong></p>
 
     <h2><span class="no">2.</span> The Debate: Is local deployment worth it?</h2>
-    <p>The <strong>case for local deployment</strong> is concrete: data stays on your hardware, there's no per-token bill anxiety, and the model can run around the clock as part of an AI Agent workflow. For anyone who cares about privacy or wants continuous AI presence without ongoing cloud costs, this is something cloud services simply can't offer.</p>
+    <p>The <strong>case for local deployment</strong> is concrete: the model runs on your own hardware, there's no per-token bill anxiety, and the model can run around the clock as part of an AI Agent workflow. For anyone who cares about privacy or wants continuous AI presence without ongoing cloud costs, this is something cloud services simply can't offer.</p>
     <p>The <strong>reservations</strong> cluster around two points:</p>
     <p><strong>The setup threshold is higher than expected.</strong> Driver version, environment variables, model size relative to video RAM, memory allocation — any one of these being wrong degrades the result significantly, and there's no obvious starting point for diagnosis.</p>
     <p><strong>Hardware has to match the model.</strong> If the model is larger than the available video RAM, the overflow gets offloaded to the CPU. The official Ollama FAQ notes that models can end up in a "partial CPU, partial GPU" state. (<a href="https://docs.ollama.com/faq" target="_blank" rel="noopener">docs.ollama.com/faq</a>) That split slows everything down.</p>
@@ -272,7 +272,7 @@
       <h2>What "delivered and running well" actually means</h2>
       <p>When we deploy a local AI Agent on a client's machine, "GPU actually running" is a mandatory pre-delivery check — not something we do only when a problem surfaces. Our delivery standard includes:</p>
       <p><strong>Evidence before handoff, not a verbal "it's installed."</strong> We confirm which hardware the model is using and record the video RAM consumption. We also run a task that calls a tool — not just a chat response — and verify the response time. Screenshots are kept as delivery documentation.</p>
-      <p><strong>Your data stays on your hardware.</strong> Local deployment keeps records and configuration on your machine. The model can be swapped as better or lower-cost options emerge.</p>
+      <p><strong>The model runs on your own hardware.</strong> Local deployment keeps records and configuration on your machine. The model can be swapped as better or lower-cost options emerge.</p>
       <p><strong>Pinned versions; no automatic updates.</strong> A version update is one of the most common causes of GPU fallback. We pin the version and validate any update before applying it — stability over chasing the latest release.</p>
       <p>The value of local AI only materializes once it's confirmed to be running on the right hardware. That confirmation is what we deliver before handing over the keys.</p>
     </section>
