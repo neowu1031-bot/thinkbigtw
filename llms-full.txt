@@ -8024,7 +8024,7 @@ Identity and contact: name, email, phone / WhatsApp handle, company name and bus
 
 To deliver the Services and support you; to reply to enquiries; to process payments and issue invoices; to send you information you asked for (you can opt out at any time); to measure website traffic and improve our services; and to meet legal obligations. Our legal basis under GDPR, where it applies, is mainly performance of a contract (Art. 6(1)(b)), plus legitimate interests for site analytics and security, and consent where we ask for it.
 
-Marketing and how to say no.  When we use your personal data for marketing, we give you a free way to refuse at the time of the first marketing message: reply "unsubscribe" to the email, or email AI@thinkbigtw.com with "unsubscribe" in the subject line; on our LINE official account you can block us at any time or tell us in writing. Within 2 business days of receiving your request we stop using your personal data for any marketing, on every channel, and add your contact detail to a do-not-contact list that we keep only so we do not contact you again. Contact details you give us through an enquiry, the quick request form, an event sign-up or our AI assistant are used only to reply to that request or to send notices about that event, and are not added to marketing lists. The exception is sign-ups for our 17 December 2026 online seminar (on our website or ACCUPASS), requests made on our Get a Quote page, and planning guide requests submitted at /checklist/: when you submit these, we tell you that we will also email you about AI adoption, events and our services, and you can unsubscribe from any email at any time.
+Marketing and how to say no.  When we use your personal data for marketing, we give you a free way to refuse at the time of the first marketing message: reply "unsubscribe" to the email, or email AI@thinkbigtw.com with "unsubscribe" in the subject line; on our LINE official account you can block us at any time or tell us in writing. Within 2 business days of receiving your request we stop using your personal data for any marketing, on every channel, and add your contact detail to a do-not-contact list that we keep only so we do not contact you again. Contact details you give us through an enquiry, the quick request form, an event sign-up or our AI assistant are used only to reply to that request or to send notices about that event, and are not added to marketing lists. The exception is sign-ups for our 14 December 2026 online seminar (on our website or ACCUPASS), requests made on our Get a Quote page, and planning guide requests submitted at /checklist/: when you submit these, we tell you that we will also email you about AI adoption, events and our services, and you can unsubscribe from any email at any time.
 
 ## 4. Who receives it, and where
 
@@ -38571,7 +38571,7 @@ URL: https://thinkbigtw.com/privacy.html
 
 契約履行與服務提供、客戶服務與聯繫、金流處理與電子發票開立、行銷訊息發送(拒絕方式見本節末段)、網站流量統計與服務改善,以及其他經營登記業務所必要之目的。
 
-行銷訊息與拒絕方式: 本公司以您的個人資料進行行銷時,會在第一次行銷的同時,免費提供您表示拒絕的方式:電子郵件可直接回覆「退訂」,或寄信至 AI@thinkbigtw.com 並於主旨註明「退訂」;LINE 官方帳號可隨時封鎖或來信表示拒絕。本公司收到後 2 個工作日內停止以您的個人資料進行任何行銷(不限於原本的管道),並將您的聯絡方式列入不再聯絡名單;該名單僅用於避免再次聯絡您。您透過詢問、快速需求表、說明會報名或 AI 顧問提供的聯絡資料,只用於回覆該次需求或該活動的通知,不會因此被加入行銷名單;但 12/17 線上研討會報名(官網 /briefing/ 與 ACCUPASS)、「取得報價」頁，以及 /checklist/ 索取規劃頁,在蒐集時已告知並取得您的同意,會寄送 AI 導入資訊、活動與服務介紹,詳見第十節。
+行銷訊息與拒絕方式: 本公司以您的個人資料進行行銷時,會在第一次行銷的同時,免費提供您表示拒絕的方式:電子郵件可直接回覆「退訂」,或寄信至 AI@thinkbigtw.com 並於主旨註明「退訂」;LINE 官方帳號可隨時封鎖或來信表示拒絕。本公司收到後 2 個工作日內停止以您的個人資料進行任何行銷(不限於原本的管道),並將您的聯絡方式列入不再聯絡名單;該名單僅用於避免再次聯絡您。您透過詢問、快速需求表、說明會報名或 AI 顧問提供的聯絡資料,只用於回覆該次需求或該活動的通知,不會因此被加入行銷名單;但 12/14 線上研討會報名(官網 /briefing/ 與 ACCUPASS)、「取得報價」頁，以及 /checklist/ 索取規劃頁,在蒐集時已告知並取得您的同意,會寄送 AI 導入資訊、活動與服務介紹,詳見第十節。
 
 ## 三、利用期間、地區、對象與方式
 
@@ -38608,7 +38608,7 @@ LINE 官方帳號暫存的對話脈絡 閒置約 30 分鐘後清除,最長不超
 
 官網詢問、快速需求表、說明會報名、AI 顧問諮詢摘要及其中的聯絡資料 保存至您請求刪除為止(見第十節)
 
-12/17 線上研討會報名資料(官網 /briefing/、ACCUPASS),以及「取得報價」頁的聯絡資料 保存至您退訂或請求刪除為止;退訂後只把 Email 留在不再聯絡名單(見第十節)
+12/14 線上研討會報名資料(官網 /briefing/、ACCUPASS),以及「取得報價」頁的聯絡資料 保存至您退訂或請求刪除為止;退訂後只把 Email 留在不再聯絡名單(見第十節)
 
 /checklist/ 索取「AI 公司部門建置規劃」的 Email 與稱呼 保存至您退訂或請求刪除為止;退訂後只把 Email 留在不再聯絡名單(見第十節)
 
@@ -38679,13 +38679,13 @@ tb_consent 本公司（瀏覽器 localStorage，非 Cookie） 記住您在 Cooki
 
 諮詢摘要先在目前瀏覽器分頁整理。您可以編修稱呼、公司／產業（可略）、想解決的問題、規模與單一聯絡方式及聯絡資料。這些欄位不送給 AI 模型；您預覽內容、勾選同意並按「確認送出」後，才傳送至本公司的諮詢資料庫，供顧問回覆本次需求。
 
-諮詢資料庫只保存上述摘要欄位、同意時間及內部隨機識別值，不保存 IP 或聊天逐字稿。您提供的聯絡資料與諮詢內容，保存至您請求刪除為止。您可以隨時來信 AI@thinkbigtw.com ，或透過 LINE 官方帳號，請求查詢、更正或刪除您的資料，我們會在 14 天內處理完成並回覆。備份與基礎設施技術紀錄的保存另依服務供應方設定管理。本節各管道（AI 顧問、完整問卷、快速需求表、說明會報名表、首頁「我有興趣」問卷）取得的聯絡資料，只用於回覆您提出的需求、您報名的活動通知，或寄送您要求的企劃書與後續聯繫；除非您另外勾選同意，不會加入電子報或其他行銷名單；12/17 線上研討會報名、「取得報價」頁，以及 /checklist/ 索取規劃頁，依下方各該段的說明處理。
+諮詢資料庫只保存上述摘要欄位、同意時間及內部隨機識別值，不保存 IP 或聊天逐字稿。您提供的聯絡資料與諮詢內容，保存至您請求刪除為止。您可以隨時來信 AI@thinkbigtw.com ，或透過 LINE 官方帳號，請求查詢、更正或刪除您的資料，我們會在 14 天內處理完成並回覆。備份與基礎設施技術紀錄的保存另依服務供應方設定管理。本節各管道（AI 顧問、完整問卷、快速需求表、說明會報名表、首頁「我有興趣」問卷）取得的聯絡資料，只用於回覆您提出的需求、您報名的活動通知，或寄送您要求的企劃書與後續聯繫；除非您另外勾選同意，不會加入電子報或其他行銷名單；12/14 線上研討會報名、「取得報價」頁，以及 /checklist/ 索取規劃頁，依下方各該段的說明處理。
 
 介面確認入庫成功後才顯示「已送出」。若未能確認收件，可重試同一份摘要或使用 LINE 聯繫。聊天與未送出的草稿不寫入瀏覽器持久儲存；關閉或重新整理分頁後即不保留。此詢問保存規則優先於本頁一般保存期間說明。網站仍保留 GA4 瀏覽統計。
 
-快速需求表與說明會報名表： 您在官網「快速需求表」或「企業導入 AI 說明會」報名表填寫的資料，包括稱呼、聯絡方式（Email、手機或 LINE ID）、需求，以及選填的公司／產業與想解決的問題，會傳送至本公司的諮詢資料庫。用途限於：回覆您的需求並說明評估方向；以及寄送「企業導入 AI 說明會」的報名確認、開播提醒與回放通知。報名者只會收到這場說明會的相關通知，不會因此被加入其他行銷名單。這些資料保存至您請求刪除為止。12/17 線上研討會報名、「取得報價」頁，以及 /checklist/ 索取規劃頁另有說明，請見下方三段。如需查詢、更正或刪除，請寄信至 AI@thinkbigtw.com ，我們會在 14 天內處理完成並回覆。我們處理與回覆詢問時會使用 AI 工具，您填寫的內容會因此傳送至 AI 服務商處理（目前為 Anthropic PBC（美國）；內部通知與協作另使用 MiniMax 與 OpenAI 的服務）；請勿在表單填寫密碼、金鑰、付款資料或機密文件內容。
+快速需求表與說明會報名表： 您在官網「快速需求表」或「企業導入 AI 說明會」報名表填寫的資料，包括稱呼、聯絡方式（Email、手機或 LINE ID）、需求，以及選填的公司／產業與想解決的問題，會傳送至本公司的諮詢資料庫。用途限於：回覆您的需求並說明評估方向；以及寄送「企業導入 AI 說明會」的報名確認、開播提醒與回放通知。報名者只會收到這場說明會的相關通知，不會因此被加入其他行銷名單。這些資料保存至您請求刪除為止。12/14 線上研討會報名、「取得報價」頁，以及 /checklist/ 索取規劃頁另有說明，請見下方三段。如需查詢、更正或刪除，請寄信至 AI@thinkbigtw.com ，我們會在 14 天內處理完成並回覆。我們處理與回覆詢問時會使用 AI 工具，您填寫的內容會因此傳送至 AI 服務商處理（目前為 Anthropic PBC（美國）；內部通知與協作另使用 MiniMax 與 OpenAI 的服務）；請勿在表單填寫密碼、金鑰、付款資料或機密文件內容。
 
-12/17 線上研討會報名（官網 /briefing/ 與 ACCUPASS）： 蒐集者：Think BIG（大想成業有限公司）。蒐集的資料：您在 /briefing/ 報名頁填寫的 Email 與稱呼；或您透過 ACCUPASS 報名時，ACCUPASS 提供給主辦單位的姓名與 Email。手機號碼是 ACCUPASS 平台的必填欄位，本公司不會用來聯絡您，也不會存進本公司的名單。用途：① 以 Email 寄送本場研討會的通知與資料，包括報名確認、觀看連結、開播提醒、回放連結，以及首播後寄送的「AI 公司部門建置規劃」；② 之後以 Email 寄送 Think BIG 的 AI 導入資訊、活動與服務介紹（行銷）。以上用途已在報名頁與活動頁告知，您報名前可以先看過，完成報名即表示同意。利用期間：保存到您退訂或要求刪除為止。退訂後，本公司停止寄送行銷資訊，只把您的 Email 留在不再聯絡名單，用來避免再寄給您；其他報名資料在 14 天內刪除。退訂方式：每封信都附退訂方式（直接回覆「退訂」，或點信末連結），也可以寄信到 AI@thinkbigtw.com ，主旨寫「退訂」；退訂免費，2 個工作日內停止。退訂行銷資訊以後，本場研討會的通知與資料仍會照寄；如果這些也不要，請回覆「全部退訂」。利用地區與對象依第三節，寄信會使用 Email 寄送服務商。廣告追蹤像素（例如 Meta Pixel，經您同意後才會載入）不會收到您的 Email。Email 是必填欄位，沒有提供就無法寄送觀看連結；首播與回放也可以直接在 Think BIG 的 YouTube 頻道觀看，不需要報名。如需查詢、閱覽、取得複本、補充或更正、停止利用或刪除，請來信 AI@thinkbigtw.com ，本公司會在 14 天內處理完成並回覆。
+12/14 線上研討會報名（官網 /briefing/ 與 ACCUPASS）： 蒐集者：Think BIG（大想成業有限公司）。蒐集的資料：您在 /briefing/ 報名頁填寫的 Email 與稱呼；或您透過 ACCUPASS 報名時，ACCUPASS 提供給主辦單位的姓名與 Email。手機號碼是 ACCUPASS 平台的必填欄位，本公司不會用來聯絡您，也不會存進本公司的名單。用途：① 以 Email 寄送本場研討會的通知與資料，包括報名確認、觀看連結、開播提醒、回放連結，以及首播後寄送的「AI 公司部門建置規劃」；② 之後以 Email 寄送 Think BIG 的 AI 導入資訊、活動與服務介紹（行銷）。以上用途已在報名頁與活動頁告知，您報名前可以先看過，完成報名即表示同意。利用期間：保存到您退訂或要求刪除為止。退訂後，本公司停止寄送行銷資訊，只把您的 Email 留在不再聯絡名單，用來避免再寄給您；其他報名資料在 14 天內刪除。退訂方式：每封信都附退訂方式（直接回覆「退訂」，或點信末連結），也可以寄信到 AI@thinkbigtw.com ，主旨寫「退訂」；退訂免費，2 個工作日內停止。退訂行銷資訊以後，本場研討會的通知與資料仍會照寄；如果這些也不要，請回覆「全部退訂」。利用地區與對象依第三節，寄信會使用 Email 寄送服務商。廣告追蹤像素（例如 Meta Pixel，經您同意後才會載入）不會收到您的 Email。Email 是必填欄位，沒有提供就無法寄送觀看連結；首播與回放也可以直接在 Think BIG 的 YouTube 頻道觀看，不需要報名。如需查詢、閱覽、取得複本、補充或更正、停止利用或刪除，請來信 AI@thinkbigtw.com ，本公司會在 14 天內處理完成並回覆。
 
 取得報價頁（/get-quote/）： 蒐集者：Think BIG（大想成業有限公司）。當您在取得報價頁勾選項目、填寫產業、稱呼或公司名稱與 Email 後，本公司用這些資料：①依您的選擇整理報價，寄到您留的 Email；②依您勾選的「我是看 Think BIG 研討會來的」或研討會連結，確認是否適用研討會優惠；③就這份報價與您後續聯繫；④之後以 Email 寄送 Think BIG 的 AI 導入資訊、活動與服務介紹（行銷）；這個用途已在報價頁告知，送出報價申請即表示同意。每封信都附退訂方式（直接回覆「退訂」，或點信末連結），也可以寄信到 AI@thinkbigtw.com ，主旨寫「退訂」；退訂免費，2 個工作日內停止。退訂只停止行銷資訊，不影響這份報價的後續聯繫。若報價製作使用 AI 工具，只傳送您勾選的項目、產業、補充說明（送出前會以程式移除 Email 與電話號碼格式的內容；請勿在補充說明填寫姓名、LINE ID 或其他聯絡資料）、4 題評估分數、來源與優惠選擇，不傳送 Email；您的 Email 由本公司直接用於寄送報價，不進入 AI 服務處理。資料保存至您請求刪除為止；退訂後不再用於行銷，Email 列入不再聯絡名單；已開立的報價單依「保存期間表」保存。如需查詢、更正或刪除，請來信 AI@thinkbigtw.com ，我們會在 14 天內處理完成並回覆。
 
