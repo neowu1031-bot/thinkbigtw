@@ -3785,149 +3785,6 @@ THINK BIG NEWS   ·  First-hand AI deployment notes
 
 ---
 
-URL: https://thinkbigtw.com/en/news/ai-agent-exposure-inventory-20261202/
-
-# AI Agents Can Find Their Own Way In: Start by Listing What You Expose to the Internet | Think BIG NEWS
-
-[← Think BIG NEWS](https://thinkbigtw.com/en/news/)
-
-AI Deployment Field Notes · Issue 030
-THINKBIGTW.COM
-
-# THINK BIG
-
-NEWS
-
-AI 導入實測手記
-
-December 2, 2026 · Wednesday
-◆
-AI Deployment Field Notes
-◆
-Issue 030
-
-AI Agent Attacks · Exposure Inventory · Small Business Security
-
-## AI Agents Can Find Their Own Way In: Start by Listing What You Expose to the Internet
-
-Think BIG Media  |  December 2, 2026
-
-Know what you have open before you talk about how fast you can patch it. A six-column table to record every internet-facing service: who needs it, whether it has to be public, how people sign in, who updates it, and when to close it.
-
-## One.  What's Happening: A Government Agency Reports AI-Agent-Assisted Attacks
-
-On November 24, 2026, Switzerland's National Cyber Security Centre (NCSC) said it had recently received its first reports of cyberattacks against organizations in Switzerland carried out with the help of an AI agent. It wrote that in all such attacks known to the NCSC, the use of AI agents led to successful compromise of the victim's IT systems.[1] That statement covers the cases the agency knows about. It does not mean every attack of this kind succeeds.
-
-The notice describes tools that can search for vulnerabilities on their own, choose attack tools, evaluate results, and plan and carry out the next steps. Security specialists can use them for penetration testing, and attackers can use them to break in.[1]
-
-The way in is familiar. The notice gives standard or easily guessed passwords as examples, along with known vulnerabilities in software or internet-connected systems. What changes is speed: AI agents often need only a fraction of the time a person would to find and exploit these weaknesses, and they can switch to other known methods when they meet a defense.[1]
-
-## Two.  How It Is Being Read: Old Methods, Less Time to Respond
-
-The Swiss NCSC: the threat landscape has shifted.  It says AI-enabled attacks greatly increase the speed of common attack methods, expects more rapid and successful attacks, and urges companies and critical infrastructure operators in Switzerland to act.[1]
-
-Microsoft: the techniques are old, the tempo is new.  On November 25, Microsoft Threat Intelligence analyzed a publicly available AI penetration testing framework abused by multiple threat actors. It found that the framework introduces no new attack techniques and uses existing penetration testing tools. The most reliable signal is behavior: many different requests in a short time, with retries and new steps at machine speed.[2] Reducing internet-facing exposure is one of the groups of mitigations it recommends.[2]
-
-Our reading of the two together: you do not need to start by shopping for something that defends "against AI." Where basic work is unfinished, it may now be found sooner.
-
-Two earlier reports covered the trend and patching speed: [AI is being used to automate attacks](https://thinkbigtw.com/en/news/ai-attacks-became-automated-20261024/) and [AI joins the bug hunt, and the patch window shrinks](https://thinkbigtw.com/en/news/php2shell-patch-window-20261029/). This one covers a single question: what do you actually have open to the internet?
-
-The NCSC's Six Recommendations [1]
-
-Recommendation Summary of the notice
-Limit exposed systems Minimize systems reachable from the internet; where possible restrict access, for example by geo-blocking or allow-listing IP addresses or network segments
-
-Patch management Install critical security updates for internet-facing systems as soon as possible, no later than 24 hours after release
-
-MFA or passkeys Apply them consistently, without exception, to internal resources reachable from the internet, such as webmail and VPN
-
-Least privilege Grant the lowest access rights possible
-
-Detect changes in behavior and data volume Detect departures from established patterns across identities, applications, workloads, and infrastructure
-
-Regular penetration tests Test your own infrastructure, yourself or through an external specialist
-
-The 24-hour figure is the NCSC's recommendation to companies in Switzerland. It is not a legal requirement in Taiwan, and it is not a response-time commitment from us for any service. Our suggestion: if you cannot meet it, decide in advance whether the service will be restricted, taken offline, or watched by a named person while it waits.
-
-◆ First-hand notes
-
-## Three. What We Do in Practice
-
-These are practices we use for inventory and maintenance. They are not industry statistics and do not describe any particular client. This article is not an account of handling an attack of this kind.
-
-1. Remote maintenance access counts as exposure.  It is easy to think only of the website and email. Remote connections and admin panels opened for convenience are also entry points someone could find, so they go on the same list.
-
-2. Include temporary services.  Test servers, demos, and things opened "just for now" are the easiest to leave without an owner. Write down the shutdown date when you open them.
-
-3. Update in three steps: back up, test afterward, and be able to restore.  Fast patching depends on knowing how to get back if an update breaks something. An update is done when the functions have been tested, not when the installer reports success.
-
-## Four.  Our Recommendation: One Table, Six Columns
-
-Each row is one service or entry point reachable from the internet.
-
-Column Question to answer Fictional example
-What is open Service name, address or port, and which machine A file-sharing web page on an office storage device
-
-Who needs it Which roles, connecting from where Sales staff when away from the office
-
-Can it be non-public Could it be limited to certain sources, placed behind a VPN, or shut off Move it behind the VPN
-
-How people sign in MFA or passkeys? Any default passwords or shared accounts? Password only today; MFA needed
-
-Who updates it Owner and backup, and how they learn of new versions One named owner and one backup
-
-When to close it Retirement condition or next review date Review quarterly
-
-Three reminders:
-
-1. Don't build the list from memory.  Compare it with your network devices' inbound settings, your domain's subdomain records, and your list of cloud services. Only scan systems you own or are authorized to test.
-
-2. Start with three groups:  items with no owner, items protected by a password alone, and items nobody can name a user for.
-
-3. Verify the change.  Connect from outside the company network and confirm that what should be closed is unreachable and what is needed still works.
-
-In one sentence: know what you have open before you talk about how fast you can patch it.
-
-◆ Editor's note · How Think BIG approaches this: every entry point needs someone to claim it
-
-## Every external entry point needs a purpose, an owner, and a condition for closing it.
-
-(The following is Think BIG's practical position, separate from the reporting above.)
-
-Think BIG's position is that every external entry point needs a purpose, an owner, and a condition for closing it. Some items we think belong on a handover checklist:
-
-- Entry-point inventory:  including remote maintenance access and temporary services, with sign-in method and owner for each.
-
-- Update and restore steps:  what to back up, what to test afterward, and how to roll back.
-
-- Review rhythm:  when to look again, and what gets closed on expiry.
-
-These are only a few examples. Other workflows can be tailored to your needs.
-
-### FAQ
-
-Q1: We're a small company. Does this matter to us?
-The NCSC addresses companies and critical infrastructure operators in Switzerland, and notes that growing use of these public tools can lead to attacks on all types of organizations.[1] In our view, the fewer entry points you have, and the clearer their ownership, the more manageable this is for a small team.
-Q2: Must critical updates be installed within 24 hours?
-That is the NCSC's recommendation to companies in Switzerland.[1] Your obligations depend on local law, contracts, and industry requirements. If you can't meet it, we suggest restricting access or taking the service offline for now, with a named person following up.
-Q3: We have antivirus and a firewall. Do we still need an inventory?
-Yes. The inventory answers what is open, why, and who is responsible, and people have to confirm those answers. Close what you don't need.
-Q4: If AI attacks are new, do older defenses still help?
-The framework Microsoft analyzed introduces no new attack techniques, and its recommended mitigations include reducing exposure, protecting accounts and secrets, and limiting lateral movement.[2] That finding concerns this framework and should not be extended to every AI attack tool.
-
-Sources
-    Checked on 2026-11-28. Summaries are ours; the original text governs.
-
-    [1] National Cyber Security Centre (Switzerland), "Cyberattacks involving AI agents: First confirmed cases in Switzerland," November 24, 2026: [bacs.admin.ch](https://www.bacs.admin.ch/en/26-ki-agenten-1-en) ·
-    [2] Microsoft Threat Intelligence, "What defenders need to know about ARTEX, the agentic AI framework threat actors abuse," November 25, 2026: [microsoft.com](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/)
-
-This article is Think BIG's industry observation and first-hand practice summary, with all citations noted. The first-hand notes, recommendations, and editor's note are Think BIG's practical views. They are not industry statistics or evidence of client results.
-
-THINK BIG NEWS   ·  AI Deployment Field Notes
-    Think BIG, Make it Real!　大想成業有限公司
-
----
-
 URL: https://thinkbigtw.com/en/news/ai-agent-memory-20261130/
 
 # Will an AI Assistant Remember This? — Manage History, Summaries, and Memory | Think BIG NEWS
@@ -22120,149 +21977,6 @@ THINK BIG NEWS   ·  AI 導入第一手手記
 
 ---
 
-URL: https://thinkbigtw.com/library/news/ai-agent-exposure-inventory-20261202/
-
-# AI Agent 會自己找門路攻擊：先盤點你有什麼開在網路上 | Think BIG NEWS
-
-[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
-
-AI 導入實測手記 · 第 030 期
-THINKBIGTW.COM
-
-# THINK BIG
-
-NEWS
-
-AI DEPLOYMENT FIELD NOTES
-
-2026 年 12 月 2 日　星期三
-◆
-AI 導入實測手記
-◆
-第 030 期
-
-AI Agent 攻擊 · 對外服務盤點 · 中小企業資安
-
-## AI Agent 會自己找門路攻擊：先盤點你有什麼開在網路上
-
-Think BIG 自媒體部  |  2026 年 12 月 2 日
-
-先知道自己開了什麼，才談得上多快補起來。一張六欄表，逐一回答誰要用、能否不公開、怎麼登入、誰更新、何時關。
-
-## 一 現象：政府機關公告了由 AI Agent 協助的攻擊案例
-
-2026 年 11 月 24 日，瑞士聯邦網路安全辦公室（BACS，英文頁簡稱 NCSC）發布公告：近日首次收到通報，瑞士的組織遭到由 AI Agent 協助的網路攻擊。公告寫到，在該機關所知的案例中，使用 AI Agent 的攻擊都成功入侵了受害者的 IT 系統。[1] 這句話講的是該機關掌握到的案例，不能讀成所有這類攻擊都會成功。
-
-公告對這類工具的描述是：它們可以自行尋找弱點、挑選攻擊工具、判讀結果，再規劃並執行下一步。同類工具資安人員可以拿來做滲透測試，攻擊者也可以拿來入侵。[1]
-
-被利用的入口並不新奇。公告舉的例子是預設或容易猜到的密碼，以及軟體或對外連網系統的已知漏洞。差別在速度：AI Agent 找到有弱點的系統並加以利用，往往只需要人類所需時間的一小部分；遇到防禦時，還能改用其他已知手法。[1]
-
-## 二 各方評價：手法不新，留給防守方的時間變短
-
-瑞士 BACS 的角度：威脅情勢改變了。 公告認為 AI 讓常見攻擊手法的速度大幅提高，預期快速且成功的攻擊會增加，因此建議瑞士的企業與關鍵基礎設施營運者儘快採取措施。[1]
-
-Microsoft 的角度：技術是舊的，行為節奏是新的。 Microsoft 威脅情報團隊 11 月 25 日分析一套被多個攻擊者濫用的公開 AI 滲透測試框架，指出它沒有帶來新的攻擊技術，用的是既有的滲透測試工具；最可靠的辨識訊號是行為，也就是短時間內送出大量不同請求，並以機器的速度換手法重試。[2] 在防護建議裡，它把「減少對外曝露」列為其中一組重點。[2]
-
-兩邊放在一起看：不必先去找「專門防 AI」的新東西。舊功課沒做完的地方，現在被發現的時間可能更短。
-
-之前兩篇報導談過趨勢與修補速度：〈[AI 已被用來自動化攻擊](https://thinkbigtw.com/library/news/ai-attacks-became-automated-20261024/)〉、〈[AI 加入找漏洞的行列，修補時間跟著被壓縮](https://thinkbigtw.com/library/news/php2shell-patch-window-20261029/)〉。這篇只處理一件事：你到底有什麼開在網路上。
-
-BACS 列的六項建議 [1]
-
-建議 公告內容（本文中譯摘要）
-減少對外系統 盡量減少能從網路連到的系統；可行時限制存取來源，例如地理區域阻擋，或只允許指定 IP 位址、網段
-
-更新修補 對外連網系統的重大安全更新應盡快安裝，最晚在發布後 24 小時內
-
-多因素驗證或通行密鑰 能從網路連到的內部資源（例如網頁信箱、VPN）一律啟用，不留例外
-
-最小權限 盡可能只給最低必要的存取權限
-
-偵測行為與資料量異常 能發現身分、應用程式、工作負載與基礎設施偏離既有行為模式的情況
-
-定期滲透測試 自行或委由外部資安專家定期測試
-
-「24 小時」是 BACS 給瑞士企業的建議，不是台灣的法規要求，也不是本公司對任何服務的時限承諾。做不到時，至少要事先決定：等待更新的這段時間，這個服務要限制來源、暫時下線，還是由誰盯著。後面這句是我們的建議。
-
-◆ 第一手心得
-
-## 三、我們實際做的時候的心得
-
-以下是我們盤點與維運時採用的做法，不是產業統計，也不代表任何特定客戶。本文不是這類攻擊的事件處理紀錄。
-
-1. 遠端維運入口也算對外開口。 盤點時很容易只想到官網和信箱。為了方便維護而開的遠端連線、管理後台，同樣是別人可能找到的入口，要列在同一張表上。
-
-2. 臨時開的服務一起盤。 測試用、展示用、「先開一下」的服務，最容易沒有負責人。開的時候就寫下何時關。
-
-3. 更新分三步：先備份，更新後實測，壞了能還原。 要更新得快，前提是知道更新壞掉時怎麼回到原狀。更新完成的判斷是功能實際測過，不是畫面顯示安裝成功。
-
-## 四 我們的建議：一張表，六個欄位
-
-照下面的順序填。每一列是一個能從網路連到的服務或入口。
-
-欄位 要回答的問題 虛構範例
-什麼開著 服務名稱、網址或連接埠、在哪台機器 檔案分享網頁，放在辦公室的儲存設備上
-
-誰要用 哪些角色、從哪裡連 業務同仁在外出時使用
-
-能否不公開 能不能改成只限特定來源、經 VPN，或直接關掉 改成經 VPN 才能連
-
-怎麼登入 是否啟用多因素驗證或通行密鑰；有沒有預設密碼、共用帳號 目前只有密碼，需啟用多因素驗證
-
-誰更新 負責人與代理人、從哪裡知道有新版本 指定一位負責人與一位代理人
-
-何時關 停用條件或下次複查日期 每季複查一次
-
-填表時有三個提醒：
-
-1. 不要只靠記憶列。 對照網路設備的對外開放設定、網域的子網域紀錄、雲端服務清單，再看一次有沒有漏掉的項目。只掃描你自己擁有、或取得授權的系統。
-
-2. 先處理三類。 沒有負責人的、只靠密碼登入的、說不出誰在用的。
-
-3. 改完要驗。 從公司網路以外的地方實際連一次，確認該關的連不到、該用的還能用。
-
-一句話：先知道自己開了什麼，才談得上多快補起來。
-
-◆ 編按 · Think BIG 的做法：把對外入口當成要有人認領的清單
-
-## 每個對外入口，都要有用途、有負責人、有關閉條件。
-
-（以下是 Think BIG 的實作主張，與上方報導區隔。）
-
-Think BIG 主張，每個對外入口都要有用途、有負責人、有關閉條件。舉幾個我們認為值得放進交接清單的項目：
-
-- 對外入口清單 ：包含遠端維運入口與臨時服務，每項寫明登入方式與負責人。
-
-- 更新與還原步驟 ：更新前備份、更新後要測哪些功能、失敗時怎麼還原。
-
-- 複查節奏 ：什麼時候重看一次，哪些項目到期就關。
-
-這只是其中幾件，其他流程也能依你的需求客製。
-
-### 常見問題
-
-Q1：我們是小公司，也需要在意嗎？
-BACS 的建議對象是瑞士的企業與關鍵基礎設施營運者，並提到這類公開工具的使用增加，可能針對各種類型的組織。[1] 我們的看法是，對外入口越少、每個都有人管，小公司越顧得過來。
-Q2：重大安全更新一定要在 24 小時內裝完嗎？
-這是 BACS 對瑞士企業的建議。[1] 你的義務要看所在地法規、合約與產業要求。做不到時，建議先限制存取來源或暫時下線，並指定追蹤的人。
-Q3：裝了防毒或防火牆，還要做盤點嗎？
-要。盤點回答的是「有什麼開著、為什麼開、誰負責」，這些需要由人確認。不需要的入口，直接關掉。
-Q4：AI 攻擊是新技術，舊的防護還有用嗎？
-Microsoft 分析的那套框架沒有引入新的攻擊技術，它建議的防護包含減少對外曝露、保護帳號與憑證、限制橫向移動。[2] 這是針對該框架的分析，不能推到所有 AI 攻擊工具。
-
-參考來源
-    查核日期：2026-11-28。中文為本文摘譯，以原文為準。
-
-    [1] National Cyber Security Centre（瑞士），〈Cyberattacks involving AI agents: First confirmed cases in Switzerland〉，2026-11-24：[bacs.admin.ch](https://www.bacs.admin.ch/en/26-ki-agenten-1-en)　·
-    [2] Microsoft Threat Intelligence，〈What defenders need to know about ARTEX, the agentic AI framework threat actors abuse〉，2026-11-25：[microsoft.com](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/)
-
-本文為 Think BIG 產業觀察與第一手實作整理，引用均標註來源。「第一手心得」、建議與編按為 Think BIG 的實作觀點，不作為產業統計或客戶成效證據。
-
-THINK BIG NEWS   ·  AI 導入實測手記
-    Think BIG, Make it Real!　大想成業有限公司
-
----
-
 URL: https://thinkbigtw.com/library/news/ai-agent-memory-20261130/
 
 # AI 會記得你說過的話嗎？——對話、摘要與長期記憶要分開管理 | Think BIG NEWS
@@ -40005,3 +39719,289 @@ GOVERNANCE ADVISORY
 ## 遠端安裝與存取權限
 
 遠端安裝期間，工程師會透過 AnyDesk／DeskIn 操作客戶電腦，可能看到畫面上的工作資料或敏感資訊。僅依安裝所需的最小權限與客戶確認的範圍操作；客戶在場確認，可先關閉無關文件與視窗。安裝後客戶可中止連線並移除遠端存取權限，後續連線須另行取得授權。
+
+---
+
+URL: https://thinkbigtw.com/en/news/ai-agent-exposure-inventory-20261202/
+
+# AI Agents Can Find Their Own Way In: Start by Listing What You Expose to the Internet | Think BIG NEWS
+
+[← Think BIG NEWS](https://thinkbigtw.com/en/news/)
+
+AI Deployment Field Notes · Issue 030
+THINKBIGTW.COM
+
+# THINK BIG
+
+NEWS
+
+AI 導入實測手記
+
+December 2, 2026 · Wednesday
+◆
+AI Deployment Field Notes
+◆
+Issue 030
+
+AI Agent Attacks · Exposure Inventory · Small Business Security
+
+## AI Agents Can Find Their Own Way In: Start by Listing What You Expose to the Internet
+
+Think BIG Media  |  December 2, 2026
+
+Know what you have open before you talk about how fast you can patch it. A six-column table to record every internet-facing service: who needs it, whether it has to be public, how people sign in, who updates it, and when to close it.
+
+## One.  What's Happening: A Government Agency Reports AI-Agent-Assisted Attacks
+
+On November 24, 2026, Switzerland's National Cyber Security Centre (NCSC) said it had recently received its first reports of cyberattacks against organizations in Switzerland carried out with the help of an AI agent. It wrote that in all such attacks known to the NCSC, the use of AI agents led to successful compromise of the victim's IT systems.[1] That statement covers the cases the agency knows about. It does not mean every attack of this kind succeeds.
+
+The notice describes tools that can search for vulnerabilities on their own, choose attack tools, evaluate results, and plan and carry out the next steps. Security specialists can use them for penetration testing, and attackers can use them to break in.[1]
+
+The way in is familiar. The notice gives standard or easily guessed passwords as examples, along with known vulnerabilities in software or internet-connected systems. What changes is speed: AI agents often need only a fraction of the time a person would to find and exploit these weaknesses, and they can switch to other known methods when they meet a defense.[1]
+
+## Two.  How It Is Being Read: Old Methods, Less Time to Respond
+
+The Swiss NCSC: the threat landscape has shifted.  It says AI-enabled attacks greatly increase the speed of common attack methods, expects more rapid and successful attacks, and urges companies and critical infrastructure operators in Switzerland to act.[1]
+
+Microsoft: the techniques are old, the tempo is new.  On November 25, Microsoft Threat Intelligence analyzed a publicly available AI penetration testing framework abused by multiple threat actors. It found that the framework introduces no new attack techniques and uses existing penetration testing tools. The most reliable signal is behavior: many different requests in a short time, with retries and new steps at machine speed.[2] Reducing internet-facing exposure is one of the groups of mitigations it recommends.[2]
+
+Our reading of the two together: you do not need to start by shopping for something that defends "against AI." Where basic work is unfinished, it may now be found sooner.
+
+Two earlier reports covered the trend and patching speed: [AI is being used to automate attacks](https://thinkbigtw.com/en/news/ai-attacks-became-automated-20261024/) and [AI joins the bug hunt, and the patch window shrinks](https://thinkbigtw.com/en/news/php2shell-patch-window-20261029/). This one covers a single question: what do you actually have open to the internet?
+
+The NCSC's Six Recommendations [1]
+
+Recommendation Summary of the notice
+Limit exposed systems Minimize systems reachable from the internet; where possible restrict access, for example by geo-blocking or allow-listing IP addresses or network segments
+
+Patch management Install critical security updates for internet-facing systems as soon as possible, no later than 24 hours after release
+
+MFA or passkeys Apply them consistently, without exception, to internal resources reachable from the internet, such as webmail and VPN
+
+Least privilege Grant the lowest access rights possible
+
+Detect changes in behavior and data volume Detect departures from established patterns across identities, applications, workloads, and infrastructure
+
+Regular penetration tests Test your own infrastructure, yourself or through an external specialist
+
+The 24-hour figure is the NCSC's recommendation to companies in Switzerland. It is not a legal requirement in Taiwan, and it is not a response-time commitment from us for any service. Our suggestion: if you cannot meet it, decide in advance whether the service will be restricted, taken offline, or watched by a named person while it waits.
+
+◆ First-hand notes
+
+## Three. What We Do in Practice
+
+These are practices we use for inventory and maintenance. They are not industry statistics and do not describe any particular client. This article is not an account of handling an attack of this kind.
+
+1. Remote maintenance access counts as exposure.  It is easy to think only of the website and email. Remote connections and admin panels opened for convenience are also entry points someone could find, so they go on the same list.
+
+2. Include temporary services.  Test servers, demos, and things opened "just for now" are the easiest to leave without an owner. Write down the shutdown date when you open them.
+
+3. Update in three steps: back up, test afterward, and be able to restore.  Fast patching depends on knowing how to get back if an update breaks something. An update is done when the functions have been tested, not when the installer reports success.
+
+## Four.  Our Recommendation: One Table, Six Columns
+
+Each row is one service or entry point reachable from the internet.
+
+Column Question to answer Fictional example
+What is open Service name, address or port, and which machine A file-sharing web page on an office storage device
+
+Who needs it Which roles, connecting from where Sales staff when away from the office
+
+Can it be non-public Could it be limited to certain sources, placed behind a VPN, or shut off Move it behind the VPN
+
+How people sign in MFA or passkeys? Any default passwords or shared accounts? Password only today; MFA needed
+
+Who updates it Owner and backup, and how they learn of new versions One named owner and one backup
+
+When to close it Retirement condition or next review date Review quarterly
+
+Three reminders:
+
+1. Don't build the list from memory.  Compare it with your network devices' inbound settings, your domain's subdomain records, and your list of cloud services. Only scan systems you own or are authorized to test.
+
+2. Start with three groups:  items with no owner, items protected by a password alone, and items nobody can name a user for.
+
+3. Verify the change.  Connect from outside the company network and confirm that what should be closed is unreachable and what is needed still works.
+
+In one sentence: know what you have open before you talk about how fast you can patch it.
+
+◆ Editor's note · How Think BIG approaches this: every entry point needs someone to claim it
+
+## Every external entry point needs a purpose, an owner, and a condition for closing it.
+
+(The following is Think BIG's practical position, separate from the reporting above.)
+
+Think BIG's position is that every external entry point needs a purpose, an owner, and a condition for closing it. Some items we think belong on a handover checklist:
+
+- Entry-point inventory:  including remote maintenance access and temporary services, with sign-in method and owner for each.
+
+- Update and restore steps:  what to back up, what to test afterward, and how to roll back.
+
+- Review rhythm:  when to look again, and what gets closed on expiry.
+
+These are only a few examples. Other workflows can be tailored to your needs.
+
+### FAQ
+
+Q1: We're a small company. Does this matter to us?
+The NCSC addresses companies and critical infrastructure operators in Switzerland, and notes that growing use of these public tools can lead to attacks on all types of organizations.[1] In our view, the fewer entry points you have, and the clearer their ownership, the more manageable this is for a small team.
+Q2: Must critical updates be installed within 24 hours?
+That is the NCSC's recommendation to companies in Switzerland.[1] Your obligations depend on local law, contracts, and industry requirements. If you can't meet it, we suggest restricting access or taking the service offline for now, with a named person following up.
+Q3: We have antivirus and a firewall. Do we still need an inventory?
+Yes. The inventory answers what is open, why, and who is responsible, and people have to confirm those answers. Close what you don't need.
+Q4: If AI attacks are new, do older defenses still help?
+The framework Microsoft analyzed introduces no new attack techniques, and its recommended mitigations include reducing exposure, protecting accounts and secrets, and limiting lateral movement.[2] That finding concerns this framework and should not be extended to every AI attack tool.
+
+Sources
+    Checked on 2026-11-28. Summaries are ours; the original text governs.
+
+    [1] National Cyber Security Centre (Switzerland), "Cyberattacks involving AI agents: First confirmed cases in Switzerland," November 24, 2026: [bacs.admin.ch](https://www.bacs.admin.ch/en/26-ki-agenten-1-en) ·
+    [2] Microsoft Threat Intelligence, "What defenders need to know about ARTEX, the agentic AI framework threat actors abuse," November 25, 2026: [microsoft.com](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/)
+
+This article is Think BIG's industry observation and first-hand practice summary, with all citations noted. The first-hand notes, recommendations, and editor's note are Think BIG's practical views. They are not industry statistics or evidence of client results.
+
+THINK BIG NEWS   ·  AI Deployment Field Notes
+    Think BIG, Make it Real!　大想成業有限公司
+
+---
+
+URL: https://thinkbigtw.com/library/news/ai-agent-exposure-inventory-20261202/
+
+# AI Agent 會自己找門路攻擊：先盤點你有什麼開在網路上 | Think BIG NEWS
+
+[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
+
+AI 導入實測手記 · 第 030 期
+THINKBIGTW.COM
+
+# THINK BIG
+
+NEWS
+
+AI DEPLOYMENT FIELD NOTES
+
+2026 年 12 月 2 日　星期三
+◆
+AI 導入實測手記
+◆
+第 030 期
+
+AI Agent 攻擊 · 對外服務盤點 · 中小企業資安
+
+## AI Agent 會自己找門路攻擊：先盤點你有什麼開在網路上
+
+Think BIG 自媒體部  |  2026 年 12 月 2 日
+
+先知道自己開了什麼，才談得上多快補起來。一張六欄表，逐一回答誰要用、能否不公開、怎麼登入、誰更新、何時關。
+
+## 一 現象：政府機關公告了由 AI Agent 協助的攻擊案例
+
+2026 年 11 月 24 日，瑞士聯邦網路安全辦公室（BACS，英文頁簡稱 NCSC）發布公告：近日首次收到通報，瑞士的組織遭到由 AI Agent 協助的網路攻擊。公告寫到，在該機關所知的案例中，使用 AI Agent 的攻擊都成功入侵了受害者的 IT 系統。[1] 這句話講的是該機關掌握到的案例，不能讀成所有這類攻擊都會成功。
+
+公告對這類工具的描述是：它們可以自行尋找弱點、挑選攻擊工具、判讀結果，再規劃並執行下一步。同類工具資安人員可以拿來做滲透測試，攻擊者也可以拿來入侵。[1]
+
+被利用的入口並不新奇。公告舉的例子是預設或容易猜到的密碼，以及軟體或對外連網系統的已知漏洞。差別在速度：AI Agent 找到有弱點的系統並加以利用，往往只需要人類所需時間的一小部分；遇到防禦時，還能改用其他已知手法。[1]
+
+## 二 各方評價：手法不新，留給防守方的時間變短
+
+瑞士 BACS 的角度：威脅情勢改變了。 公告認為 AI 讓常見攻擊手法的速度大幅提高，預期快速且成功的攻擊會增加，因此建議瑞士的企業與關鍵基礎設施營運者儘快採取措施。[1]
+
+Microsoft 的角度：技術是舊的，行為節奏是新的。 Microsoft 威脅情報團隊 11 月 25 日分析一套被多個攻擊者濫用的公開 AI 滲透測試框架，指出它沒有帶來新的攻擊技術，用的是既有的滲透測試工具；最可靠的辨識訊號是行為，也就是短時間內送出大量不同請求，並以機器的速度換手法重試。[2] 在防護建議裡，它把「減少對外曝露」列為其中一組重點。[2]
+
+兩邊放在一起看：不必先去找「專門防 AI」的新東西。舊功課沒做完的地方，現在被發現的時間可能更短。
+
+之前兩篇報導談過趨勢與修補速度：〈[AI 已被用來自動化攻擊](https://thinkbigtw.com/library/news/ai-attacks-became-automated-20261024/)〉、〈[AI 加入找漏洞的行列，修補時間跟著被壓縮](https://thinkbigtw.com/library/news/php2shell-patch-window-20261029/)〉。這篇只處理一件事：你到底有什麼開在網路上。
+
+BACS 列的六項建議 [1]
+
+建議 公告內容（本文中譯摘要）
+減少對外系統 盡量減少能從網路連到的系統；可行時限制存取來源，例如地理區域阻擋，或只允許指定 IP 位址、網段
+
+更新修補 對外連網系統的重大安全更新應盡快安裝，最晚在發布後 24 小時內
+
+多因素驗證或通行密鑰 能從網路連到的內部資源（例如網頁信箱、VPN）一律啟用，不留例外
+
+最小權限 盡可能只給最低必要的存取權限
+
+偵測行為與資料量異常 能發現身分、應用程式、工作負載與基礎設施偏離既有行為模式的情況
+
+定期滲透測試 自行或委由外部資安專家定期測試
+
+「24 小時」是 BACS 給瑞士企業的建議，不是台灣的法規要求，也不是本公司對任何服務的時限承諾。做不到時，至少要事先決定：等待更新的這段時間，這個服務要限制來源、暫時下線，還是由誰盯著。後面這句是我們的建議。
+
+◆ 第一手心得
+
+## 三、我們實際做的時候的心得
+
+以下是我們盤點與維運時採用的做法，不是產業統計，也不代表任何特定客戶。本文不是這類攻擊的事件處理紀錄。
+
+1. 遠端維運入口也算對外開口。 盤點時很容易只想到官網和信箱。為了方便維護而開的遠端連線、管理後台，同樣是別人可能找到的入口，要列在同一張表上。
+
+2. 臨時開的服務一起盤。 測試用、展示用、「先開一下」的服務，最容易沒有負責人。開的時候就寫下何時關。
+
+3. 更新分三步：先備份，更新後實測，壞了能還原。 要更新得快，前提是知道更新壞掉時怎麼回到原狀。更新完成的判斷是功能實際測過，不是畫面顯示安裝成功。
+
+## 四 我們的建議：一張表，六個欄位
+
+照下面的順序填。每一列是一個能從網路連到的服務或入口。
+
+欄位 要回答的問題 虛構範例
+什麼開著 服務名稱、網址或連接埠、在哪台機器 檔案分享網頁，放在辦公室的儲存設備上
+
+誰要用 哪些角色、從哪裡連 業務同仁在外出時使用
+
+能否不公開 能不能改成只限特定來源、經 VPN，或直接關掉 改成經 VPN 才能連
+
+怎麼登入 是否啟用多因素驗證或通行密鑰；有沒有預設密碼、共用帳號 目前只有密碼，需啟用多因素驗證
+
+誰更新 負責人與代理人、從哪裡知道有新版本 指定一位負責人與一位代理人
+
+何時關 停用條件或下次複查日期 每季複查一次
+
+填表時有三個提醒：
+
+1. 不要只靠記憶列。 對照網路設備的對外開放設定、網域的子網域紀錄、雲端服務清單，再看一次有沒有漏掉的項目。只掃描你自己擁有、或取得授權的系統。
+
+2. 先處理三類。 沒有負責人的、只靠密碼登入的、說不出誰在用的。
+
+3. 改完要驗。 從公司網路以外的地方實際連一次，確認該關的連不到、該用的還能用。
+
+一句話：先知道自己開了什麼，才談得上多快補起來。
+
+◆ 編按 · Think BIG 的做法：把對外入口當成要有人認領的清單
+
+## 每個對外入口，都要有用途、有負責人、有關閉條件。
+
+（以下是 Think BIG 的實作主張，與上方報導區隔。）
+
+Think BIG 主張，每個對外入口都要有用途、有負責人、有關閉條件。舉幾個我們認為值得放進交接清單的項目：
+
+- 對外入口清單 ：包含遠端維運入口與臨時服務，每項寫明登入方式與負責人。
+
+- 更新與還原步驟 ：更新前備份、更新後要測哪些功能、失敗時怎麼還原。
+
+- 複查節奏 ：什麼時候重看一次，哪些項目到期就關。
+
+這只是其中幾件，其他流程也能依你的需求客製。
+
+### 常見問題
+
+Q1：我們是小公司，也需要在意嗎？
+BACS 的建議對象是瑞士的企業與關鍵基礎設施營運者，並提到這類公開工具的使用增加，可能針對各種類型的組織。[1] 我們的看法是，對外入口越少、每個都有人管，小公司越顧得過來。
+Q2：重大安全更新一定要在 24 小時內裝完嗎？
+這是 BACS 對瑞士企業的建議。[1] 你的義務要看所在地法規、合約與產業要求。做不到時，建議先限制存取來源或暫時下線，並指定追蹤的人。
+Q3：裝了防毒或防火牆，還要做盤點嗎？
+要。盤點回答的是「有什麼開著、為什麼開、誰負責」，這些需要由人確認。不需要的入口，直接關掉。
+Q4：AI 攻擊是新技術，舊的防護還有用嗎？
+Microsoft 分析的那套框架沒有引入新的攻擊技術，它建議的防護包含減少對外曝露、保護帳號與憑證、限制橫向移動。[2] 這是針對該框架的分析，不能推到所有 AI 攻擊工具。
+
+參考來源
+    查核日期：2026-11-28。中文為本文摘譯，以原文為準。
+
+    [1] National Cyber Security Centre（瑞士），〈Cyberattacks involving AI agents: First confirmed cases in Switzerland〉，2026-11-24：[bacs.admin.ch](https://www.bacs.admin.ch/en/26-ki-agenten-1-en)　·
+    [2] Microsoft Threat Intelligence，〈What defenders need to know about ARTEX, the agentic AI framework threat actors abuse〉，2026-11-25：[microsoft.com](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/)
+
+本文為 Think BIG 產業觀察與第一手實作整理，引用均標註來源。「第一手心得」、建議與編按為 Think BIG 的實作觀點，不作為產業統計或客戶成效證據。
+
+THINK BIG NEWS   ·  AI 導入實測手記
+    Think BIG, Make it Real!　大想成業有限公司
