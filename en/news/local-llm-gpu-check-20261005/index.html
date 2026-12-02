@@ -272,7 +272,7 @@
       <h2>What "delivered and running well" actually means</h2>
       <p>When we deploy a local AI Agent on a client's machine, "GPU actually running" is a mandatory pre-delivery check — not something we do only when a problem surfaces. Our delivery standard includes:</p>
       <p><strong>Evidence before handoff, not a verbal "it's installed."</strong> We confirm which hardware the model is using and record the video RAM consumption. We also run a task that calls a tool — not just a chat response — and verify the response time. Screenshots are kept as delivery documentation.</p>
-      <p><strong>The model runs on your own hardware.</strong> Local deployment keeps records and configuration on your machine. The model can be swapped as better or lower-cost options emerge.</p>
+      <p><strong>The model runs on your own hardware.</strong> Local deployment keeps records and configuration on your machine. If you use cloud models or external tools, those requests still go out. The model can be swapped as better or lower-cost options emerge.</p>
       <p><strong>Pinned versions; no automatic updates.</strong> A version update is one of the most common causes of GPU fallback. We pin the version and validate any update before applying it — stability over chasing the latest release.</p>
       <p>The value of local AI only materializes once it's confirmed to be running on the right hardware. That confirmation is what we deliver before handing over the keys.</p>
     </section>
