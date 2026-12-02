@@ -68,7 +68,7 @@ URL: https://thinkbigtw.com/annual-flagship/
 
 老闆或主理人每天要看的數字、要寫的報告、要發的內容，交給兩個 Agent 分工，每週有人維護。
 
-NT$48,010（續約 NT$43,010）
+NT$48,010（含稅；續約 NT$43,010）
 
 ## 購買保障
 
@@ -182,7 +182,7 @@ URL: https://thinkbigtw.com/annual-pro/
 
 你只管用，每週有人檢查、有人整理報告，缺什麼功能，看使用情形再補。
 
-NT$39,910（續約 NT$35,910）
+NT$39,910（含稅；續約 NT$35,910）
 
 ## 購買保障
 
@@ -1093,7 +1093,7 @@ URL: https://thinkbigtw.com/dual-agent/
 
 你睡前交代的事，早上已經有結果；你的習慣與做事方式，它隔天還記得。
 
-NT$17,920
+NT$17,920（含稅）
 
 ## 跟單 Agent 差在哪
 
@@ -3162,11 +3162,11 @@ Security · Must-Read Before Installing
 
 Think BIG Editorial
 
-Search results for "Is OpenClaw safe?" skew negative. This guide breaks down 6 specific risks, tells you what to do if you install yourself, and what our installation service handles by default. One-sentence conclusion: the key to safety isn't not installing it — it's least privilege plus local deployment plus only installing official skills.
+Search results for "Is OpenClaw safe?" include forum posts, security guides, and user reviews. This guide breaks down 6 specific risks, tells you what to do if you install yourself, and what our installation service handles by default. One-sentence conclusion: the key to safety isn't not installing it — it's least privilege plus local deployment plus only installing official skills.
 
 Published: 2026-09-13
 
-Search "Is OpenClaw safe?" and you'll mostly find forum posts, security guides, and negative reviews — AI summaries often directly say "not recommended for general users." What this guide aims to do is break down the specific risks behind those conclusions and tell you what "do if you install yourself" and "what a good installation service should do" looks like for each one.
+Search "Is OpenClaw safe?" and you'll find forum posts, security guides, and user reviews. What this guide aims to do is break down the specific risks behind those conclusions and tell you what "do if you install yourself" and "what a good installation service should do" looks like for each one.
 
 The conclusion first: the OpenClaw framework isn't designed to harm you, but it's powerful enough that "installing it wrong" can cause problems . Issues usually come from the installer not setting permissions, installing unknown-source skills, or leaving defaults unchanged. It's like buying a good knife — the knife is fine; swinging it carelessly is what causes injuries.
 
@@ -3190,7 +3190,7 @@ Skills are the extension packs that let OpenClaw "do things" — the community h
 
 If you install yourself Only install skills from official or trusted authors. Review the code before installing; don't skip warnings. Periodically audit your installed skills list.
 
-What we do by default The Single Agent includes a full personal skill package + 1 custom helper — no third-party sources. Add-on skill packages are Think BIG internally maintained versions with audit records.
+What we do by default The Single Agent includes a full personal skill package + 1 custom helper. Skills come only from official OpenClaw and Think BIG internally maintained versions — no unknown community skills. Add-on skill packages are Think BIG internally maintained versions with audit records.
 
 ### Risk 3: Exposed Port / Web UI Exposed Externally
 
@@ -3206,7 +3206,7 @@ An AI model API key (like Anthropic / OpenAI) once leaked lets others use your c
 
 If you install yourself Store keys in local environment variables — never commit them. Don't push .env files to public repos. Regularly check usage in the model provider's dashboard.
 
-What we do by default Local version: no API key needed. Cloud version: you apply for and keep your own key. The engineer only guides the process, doesn't apply on your behalf and doesn't retain your key. Deleted from connection cache in front of you after installation.
+What we do by default Local version: no API key needed. Cloud version: you apply for and keep your own key. The engineer only guides the process, doesn't apply on your behalf and doesn't retain your key.
 
 ### Risk 5: Accidental Deletion or Overwrite
 
@@ -3214,7 +3214,7 @@ OpenClaw takes action — and "taking action" includes deleting files, editing f
 
 If you install yourself Set second confirmation for high-risk actions (deleting files, sending external messages). Keep a change log. Back up important data before granting permissions.
 
-What we do by default Default: writable scope restricted to folders you specify. External message sending requires phone push notification confirmation. 90-day change record kept.
+What we do by default Default: writable scope restricted to folders you specify.
 
 ### Risk 6: Outdated Version / Unpatched Vulnerabilities
 
@@ -3235,7 +3235,7 @@ Bind localhost, no external exposure Check default binding IP Default 127.0.0.1
 
 Second confirmation for high-risk actions Modify policy settings Enabled by default
 
-Skills whitelist Maintain list yourself Official only
+Skills whitelist Maintain list yourself Official and Think BIG maintained skills only
 
 API key security Local version: no key needed. Cloud: set env variables yourself, don't commit Local version: no key needed. Cloud: guide you to apply yourself; engineer doesn't retain it
 
@@ -3271,7 +3271,7 @@ Doing these three things substantially reduces risks from permissions, skill sou
 
 ## Why this article exists on Think BIG's website
 
-Because search results on this topic are almost entirely negative — forums, security guides, media coverage, and no commercial service page at all. We're a team that provides OpenClaw installation services and deals with these risks every day  — how to set permissions, how to explain risks to clients, how to make it actually usable after installation without hitting landmines. We have first-hand experience.
+Because "Is OpenClaw safe?" is the question people ask most before installing, and the answer depends on how it is installed. We're a team in Taiwan that provides OpenClaw installation services, and these are the risks we handle when we install  — how to set permissions, how to explain risks to clients, how to make it actually usable after installation without hitting landmines.
 
 This article isn't here to tell you to "go ahead and install it without worry." It's to help you see the risks clearly, understand how to handle them, and then make your own decision .
 
@@ -3311,7 +3311,7 @@ Think it through before installing. After installation, change the password, bin
 
 ### Decided to install it? Start with the Single Agent
 
-our AI agent engineering team, led by NEO, installs it remotely until it works, with six security defaults done in one go: password changed, localhost-bound, permissions limited, skills whitelisted, API key secured, update plan in place. Want year-round support? Premier Annual or Flagship Annual.
+The Think BIG AI agent engineering team installs it remotely until it works, with six security defaults done in one go: password changed, localhost-bound, permissions limited, skills whitelisted, API key secured, update plan in place. Want year-round support? Premier Annual or Flagship Annual.
 
 [Talk to us on WhatsApp](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20to%20ask%20about%20your%20AI%20Agent%20services.)
 
@@ -3782,6 +3782,113 @@ This article combines industry reporting with Think BIG's first-hand practice. A
 
 THINK BIG NEWS   ·  First-hand AI deployment notes
     Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
+
+---
+
+URL: https://thinkbigtw.com/en/news/ai-agent-memory-20261130/
+
+# Will an AI Assistant Remember This? — Manage History, Summaries, and Memory | Think BIG NEWS
+
+[← Think BIG NEWS](https://thinkbigtw.com/en/news/)
+
+Local AI Field Notes · Issue 028
+THINKBIGTW.COM
+
+# THINK BIG
+
+NEWS
+
+LOCAL AI FIELD NOTES
+
+November 30, 2026  ·  Monday
+◆
+Local AI Field Notes
+◆
+Issue 028
+
+AI agents · long-term memory · conversation compaction
+
+## Will an AI Assistant Remember This? — Manage History, Summaries, and Memory
+
+Think BIG Media  |  November 30, 2026
+
+Ask where memory lives, when it is retrieved, and who can correct or delete it. Important facts need verification beyond an assistant saying it will remember.
+
+## One. Remembering Can Mean Different Processes
+
+An assistant may recall a previous exchange from chat history or separately stored data. LangChain’s conceptual documentation distinguishes LangGraph’s thread-scoped short-term memory from cross-thread long-term memory. Custom namespaces scope long-term records according to the application design.[1]
+
+Long conversations may also be summarized. Anthropic’s September 29, 2025 context-engineering article describes continuing with a compressed summary and warns that aggressive compaction can lose important details.[2] A continuing conversation does not mean every original sentence remains in the current input.
+
+Management operates at several layers. LangGraph documents message management, summaries, and viewing and deleting thread checkpoints.[3] For personal information, review applicable provisions such as Personal Data Protection Act Article 5 on necessity and Article 11 on accuracy, correction, and handling data when its purpose expires. Conditions and exceptions apply. This is for reference, not legal advice.[4]
+
+## Two. Continuity Helps When Retention Has Boundaries
+
+The benefit: continuity across work sessions.  The documentation distinguishes current conversation state from cross-session records and retrieval.[1] Our reading is that deliberately selecting useful information creates room for continuity without asking operators to restate everything. Test the benefit on your own tasks.
+
+The caution: a summary is not a transcript.  Compaction selects information, and excessive compression can discard critical detail.[2] We recommend preserving original evidence and update dates for important decisions. A generated summary should not become an official policy or approval by default.
+
+Deletion scope matters too. Removing thread checkpoints addresses a particular storage layer.[3] We recommend inventorying long-term records, summaries, logs, and backups separately. A vanished chat display does not demonstrate removal of every copy, and a namespace alone does not establish authorization.
+
+◆ First-Hand Lessons
+
+## Three. What We Learned in Practice
+
+These notes come from our always-on AI agent deployment and maintenance records. They are not industry statistics or an account of any particular client.
+
+1. Compaction is work too.  As conversations accumulate, older content needs summarizing. We encountered slow compaction on a local model and a stalled conversation after a timeout. That observation does not describe every model’s performance.
+
+2. Compact earlier and separate channels.  Our response includes earlier compaction, timeouts, and separate conversations for different communication channels. Channel separation alone is not authentication or verified data isolation.
+
+3. Keep important points inspectable.  We put important information in inspectable memory files and require memory to be viewable, editable, and deletable. An authorized person should be able to check what is stored, beyond recognizing a familiar answer in a later conversation.
+
+## Four. Our Recommendations: Inspect, Correct, and Delete
+
+1. Map storage locations.  List original messages, summaries, long-term memory, operating records, and backups. Record readers, writers, purpose, and retention for each. Check the deployed implementation rather than relying on a broad memory label.[1][3]
+
+2. Decide what may be retained.  Choose information needed for work and exclude unnecessary personal or confidential data. Review personal information against applicable rules, including Personal Data Protection Act Article 5.[4] Do not automatically turn every conversation into a permanent record.
+
+3. Preserve evidence for important memory.  Add sources, update dates, scope, and a confirmer. Resolve conflicting records against original documents before editing memory, rather than asking AI to choose the more plausible version.
+
+4. Test compaction and retrieval.  Use a multi-turn task to check preservation of important conditions and authorized access across accounts. Document behavior when summarization fails, times out, or lacks supporting evidence.[2][3]
+
+5. Exercise correction and deletion.  Use test data to check correction, deletion, subsequent queries, and backup restoration. Record outcomes by storage layer, including unresolved copies or records subject to lawful retention, for appropriate review.
+
+A lifecycle test can use a fictional preference: save it, correct it, open a new conversation to check the update, then delete it and query again. Test access with a differently authorized account too. If old content returns, trace it to messages, a summary, or long-term storage instead of repeatedly telling the assistant to forget. This is our proposed acceptance design. Record the scope checked at each step; one unanswered query does not establish deletion across every storage layer.
+
+◆ Editor’s Note · How Think BIG Approaches This: Treat Memory as Maintained Data
+
+## Keep purpose, sources, and a correction and retention process.
+
+(The following is Think BIG’s practical position, separate from the reporting above.)
+
+Think BIG’s position is that AI memory needs a defined purpose and an owner. Retaining more is not the primary goal. Records need evidence, access boundaries, and a correction path.
+
+Our handover checklist should identify memory locations, update methods, and deletion checks. Work that needs continuity should be resumable, while data no longer needed should have a traceable handling process.
+
+### Frequently Asked Questions
+
+Q1: Is memory the same as chat history?
+Not necessarily. LangChain distinguishes thread-level and cross-thread memory. The application determines storage.[1]
+Q2: Does compaction retain every sentence?
+Do not assume so. Compaction summarizes, and excessive compression can lose important detail.[2]
+Q3: Does deleting a chat remove all memory?
+Do not infer that. Checkpoint deletion has a defined scope. Inventory long-term data, summaries, logs, and backups separately.[3]
+Q4: Should a business retain all conversations permanently?
+We recommend purpose-based retention. Review personal data against applicable provisions such as Articles 5 and 11 of the Personal Data Protection Act. This is not legal advice.[4]
+
+Sources
+    Fact-checked: 2026-10-26.
+
+    [1] LangChain, “Memory overview” (short- and long-term memory); accessed 2026-10-26: [docs.langchain.com](https://docs.langchain.com/oss/python/concepts/memory) ·
+    [2] Anthropic, “Effective context engineering for AI agents,” September 29, 2025 (compaction); accessed 2026-10-26: [www.anthropic.com](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) ·
+    [3] LangChain, “Memory” (summaries and checkpoint management); accessed 2026-10-26: [docs.langchain.com](https://docs.langchain.com/oss/python/langgraph/add-memory) ·
+    [4] Laws and Regulations Database, Personal Data Protection Act (Articles 5 and 11); accessed 2026-10-26: [law.moj.gov.tw](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050021)
+
+This article presents Think BIG's industry observations and first-hand practice notes, with citations for all sourced claims. First-hand lessons, recommendations, and the editor's note reflect Think BIG's practical views and do not constitute industry statistics or evidence of client results.
+
+THINK BIG NEWS   ·  Local AI Field Notes
+    Think BIG, Make it Real!
 
 ---
 
@@ -5162,6 +5269,13 @@ thinkbigtw.com
 
 Field notes written from our own deployment experience. One issue per week — the real problems behind the tools, lessons learned on-site, and what to confirm before you start.
 
+[Issue 028
+
+November 30, 2026 · Local AI Field Notes
+
+## Will an AI Assistant Remember This? — Manage History, Summaries, and Memory
+
+Ask where memory lives, when it is retrieved, and who can correct or delete it.](https://thinkbigtw.com/en/news/ai-agent-memory-20261130/)
 [Issue 027
 
 November 28, 2026 · AI Deployment Field Notes
@@ -7892,7 +8006,7 @@ URL: https://thinkbigtw.com/en/privacy/
 
 # Think BIG Privacy Policy
 
-Last updated: November 25, 2026
+Last updated: December 1, 2026
 
 [中文版](https://thinkbigtw.com/privacy.html)
 
@@ -7990,6 +8104,8 @@ Do-not-contact list (after you refuse marketing) Only the contact detail needed 
 
 Threads engagement tool review records 30 days, then deleted automatically (Section 11)
 
+Instagram comment-keyword DM records The Instagram user ID is cleared 30 days after each comment is closed; the whole record is deleted 180 days after it is closed; the hashed do-not-message list is deleted 30 days after the feature is discontinued (Section 11)
+
 Conversation context held by messaging apps Cleared after about 30 minutes of inactivity, at most 2 hours (Section 6)
 
 Website enquiries, quick request forms, event sign-ups, AI assistant enquiry summaries and the contact details in them Until you ask us to delete them (Section 6)
@@ -8004,9 +8120,9 @@ You can ask to access, copy, correct, restrict or delete your personal data, or 
 
 ## 11. Threads / Instagram social engagement tool (Meta Platform data)
 
-Think BIG uses an internal tool, the ThinkBIG Threads Reply Console (Meta app: ThinkBIG Social Monitor), to manage how our official account @think_big_ai takes part in conversations on Threads.
+Think BIG uses an internal tool, the ThinkBIG Threads Reply Console (Meta app: ThinkBIG Social Monitor), to manage how our official account @think_big_ai takes part in conversations on Threads. We use the same Meta app to send comment-keyword DMs from @think_big_ai on Instagram (item 3 below).
 
-- Purpose : We search public Threads posts about using AI at work by keyword. Our staff draft replies, and a human reviewer approves each reply before it is published from our account. We publish at most 10 replies per 24 hours. We do not automatically like, follow, repost or send direct messages.
+- Purpose : We search public Threads posts about using AI at work by keyword. Our staff draft replies, and a human reviewer approves each reply before it is published from our account. We publish at most 10 replies per 24 hours. Except for the Instagram comment-keyword DMs in item 3, we do not automatically like, follow, repost or send direct messages.
 
 - Data we process :
 
@@ -8016,11 +8132,23 @@ Think BIG uses an internal tool, the ThinkBIG Threads Reply Console (Meta app: T
 
 - Comments on our own posts and posts that mention our account: we read the comment text and the commenter's public username to notify our staff for follow-up replies. These are retained in our internal work records; you may request deletion under the Deletion requests section below.
 
-- Retention : Review records are deleted automatically 30 days after they are created. We do not build profiles of the people whose posts appear in searches. Reply notifications are sent to the messaging apps used by our staff and remain on their devices; these are outside the automatic deletion described above. If you submit a deletion request, we will handle the portions we are able to delete. Links to public posts may be cited in internal research reports to understand market discussion trends; such citations are for internal reference only.
+- Instagram comment-keyword DMs :
+
+- When we message you: only when you choose to comment a post's designated keyword under a post by our Instagram account @think_big_ai. Our system then uses Instagram's official Private Replies feature to send you one direct message with a link to the material you asked for. We send it once per person per post. If you have messaged us in the last 24 hours, Instagram's rules require us to send the same message as a regular direct message instead. After the message is sent, we post a short public reply under your comment (for example, “We've sent you a DM”). If the message cannot be delivered, we post a short public reply saying where to find the material. People who do not comment a keyword do not receive a message.
+
+- Data we process: our system reads the comment text only to check for the keyword and does not store it. We keep only the comment ID and the user ID that Instagram gives our app (if Instagram does not provide one, an irreversible hash of the username instead), to avoid duplicate sends and to reconcile our records; plus the post ID, the matched keyword, timestamps, delivery status and our message ID. If you reply to our message, our system reads the reply text only to check whether you are asking us to stop or delete your data, and does not store it. We do not store the comment text, the text of your replies, your username, profile photo or profile. When we post a public reply under a comment, we record the comment ID, the post ID, our reply text and the time; we do not record the username, and any @username in the reply text is masked. If a comment has no author information, or we cannot tell whether a message was delivered, our staff check the Instagram inbox and handle it manually; they will see your account in the Instagram app at that point, but do not record it anywhere else. The link in the message points to a public page on our website that needs no login, and it carries nothing that identifies you.
+
+- Retention: the user ID (or hash) is cleared 30 days after each comment is closed (message sent, public reply posted instead, or confirmed undeliverable). The whole record, including the public-reply record, is deleted 180 days after it is closed; after that we keep only statistics that contain no personal data. If you ask us to delete it, we delete it right away.
+
+- What we do not do: we use this data only to send you what you asked for. We do not use it for marketing, we will not message you again because of it, and we do not sell or share it or use it for any other purpose. The one exception is our do-not-message list: if you reply “stop” or ask us to delete your data, we add you to this list. It holds only an irreversible hash of your user ID (or username), which cannot be turned back into your account, and is used only to make sure we do not message you again. The list is deleted 30 days after this feature is discontinued.
+
+- Stopping and deletion: reply “stop” (or 「停止」) to the message, or email AI@thinkbigtw.com , to ask us to stop and delete the related records. We will handle your request and reply within 14 days. When our system recognises a stop request automatically, it deletes the records right away and sends a one-line confirmation within 24 hours; to send it, your user ID is held for up to 24 hours and cleared once the confirmation is sent. After 24 hours, a member of our staff replies instead.
+
+- Retention (Threads reply review records) : Review records are deleted automatically 30 days after they are created. We do not build profiles of the people whose posts appear in searches. Reply notifications are sent to the messaging apps used by our staff and remain on their devices; these are outside the automatic deletion described above. If you submit a deletion request, we will handle the portions we are able to delete. Links to public posts may be cited in internal research reports to understand market discussion trends; such citations are for internal reference only.
 
 - No sharing : We do not sell this data, share it with third parties or use it for advertising. We handle it in line with Meta's Platform Terms and Developer Policies.
 
-- Deletion requests : To ask us to delete records related to your Threads account or posts, email AI@thinkbigtw.com  with your Threads username. We will delete the records and confirm within 14 days. You can also remove this app's access in your Threads account settings, under Website permissions.
+- Deletion requests (data deletion instructions) : To ask us to delete records related to your Threads or Instagram account, posts or comments (including the DM records in item 3), email AI@thinkbigtw.com  with your Threads or Instagram username. If you received a DM under item 3, you can also reply “stop” to that message. Because we do not store usernames, if you ask by Instagram username, our system reads the comments under our campaign posts to match the username and find your records; if no match is found, we pause all DMs until a member of staff has checked. After we delete your Instagram DM records, we keep only an irreversible hash on our do-not-message list so that we do not message you again (see item 3). We will delete the records and confirm within 14 days. You can also remove this app's access in your Threads account settings, under Website permissions.
 
 ## 12. Children
 
@@ -9302,6 +9430,109 @@ Think BIG, Make it Real!  Think BIG Make it Real Co., Ltd.
 
 ---
 
+URL: https://thinkbigtw.com/en/qa/ai-readiness-checklist/
+
+# Is Your Company Ready for AI? A 10-Question Checklist | Q&A Library | Think BIG
+
+[← Q&A Library](https://thinkbigtw.com/en/qa/)
+
+Enterprise AI Security
+TB48
+
+# Is Your Company Ready for AI? A 10-Question Checklist
+
+Think BIG Q&A Library  ·  2026-11-30
+      ·  [中文](https://thinkbigtw.com/library/qa/ai-readiness-checklist/)
+
+The short answer
+
+Before adopting AI, establish where data goes, who can do what, how incidents can be traced, and how completion will be verified. These ten questions translate NIST and OWASP principles into an initial checklist. They are not a certification or compliance score; identify gaps and use them to set pilot boundaries.
+
+## 1. Choose one testable workflow
+
+NIST AI RMF 1.0 (2023) organizes voluntary risk management around Govern, Map, Measure, and Manage. Define inputs, outputs, handoff, ownership, and excluded actions for one workflow before granting broad data or tool access.
+
+Suggested pilots use synthetic or approved data and include normal tasks, missing evidence, and prohibited actions. A successful demonstration establishes only that the tested case runs. Define acceptance criteria to distinguish content, model, and workflow problems.
+
+## 2. Ask ten questions
+
+These are editorial questions derived from the sources, not an official ten-question NIST or OWASP list.
+
+Question
+Suggested evidence
+1. What work, and whose responsibility?
+Scope, exclusions, owner
+
+2. Which data is permitted?
+Sources, purposes, authorization
+
+3. Where do inputs and outputs go?
+Flows including external services, logs, backups
+
+4. What may each role read?
+Access matrix and denial tests
+
+5. Which tools may the Agent use?
+Tool inventory, identities, least privilege
+
+6. Which actions need human approval?
+Approver, approved content, execution checks
+
+7. What necessary records exist?
+Identity, versions, outcomes, log access
+
+8. How are correct, wrong, or unsupported results judged?
+Cases, expected results, refusals, review
+
+9. Who maintains and verifies changes?
+Update, verification, backup, recovery plans
+
+10. How does shutdown or handover work?
+Revocation, transfer, retention, deletion
+
+OWASP LLM06:2025 addresses excessive functionality, permissions, and autonomy, with downstream authorization and human approval for high-impact actions. Questions 4–6 therefore need enforcement evidence beyond a prompt. Question 8 should include prohibited answers and actions, not just successful cases.
+
+## 3. Let gaps determine pilot boundaries
+
+Mark each item confirmed, awaiting evidence, or not designed, with an owner and next action. For unauthorized data, unapproved consequential actions, or missing ownership, narrow the pilot before reassessing expansion. This is a suggested risk-management approach, not a universal launch threshold or legal determination.
+
+Use the same questions for local and cloud deployment while mapping their different data flows and maintenance roles. Think BIG’s data guide also covers external integrations, retention, and exit handover. Update the checklist when data, tools, or permissions change, and use acceptance evidence to decide which work to open next.
+
+Brand information | Think BIG
+
+## Think BIG’s adoption inventory and acceptance evidence
+
+Think BIG is a Taiwan-based enterprise AI Agent deployment provider. It builds systems on company hardware or cloud servers under the company’s account. The following reflects its published [Trust](https://thinkbigtw.com/trust/) page.
+
+- Data and access : identify sources, processing locations, read/write boundaries, and roles using least privilege. Local deployments process models and documents on company equipment; external services still require a review of outgoing data.
+
+- Pre-delivery review : check the actual delivery version, external connections, permissions, and key exposure.
+
+- Changes and verification : confirm scope, reasons, owners, and recovery steps before changes, and keep change records and verification results.
+
+The actual scope of Think BIG’s services follows what both parties confirm.
+
+## FAQ
+
+Q1: Does completing it establish compliance? No. Applicable legal and sector requirements need separate review. Q2: Can a company without IT staff begin? A workflow owner can document data, purpose, and completion criteria, then have qualified people verify technical evidence. Q3: Are separate local and cloud lists necessary? The core questions are the same. Document each option’s flows, terms, and maintenance roles. Q4: Should it be revisited after deployment? Update affected evidence when tools, data, permissions, models, or workflows change.
+
+Sources (checked 2026-10-26)
+
+- NIST, AI 100-1, AI Risk Management Framework 1.0（2023）: [nvlpubs.nist.gov](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf)
+
+- OWASP, LLM06:2025 Excessive Agency: [genai.owasp.org](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)
+
+- Think BIG, 地端 AI 與資料主權: [thinkbigtw.com](https://thinkbigtw.com/guides/local-ai-data/)
+
+- Think BIG, 資安與治理 / Trust: [thinkbigtw.com](https://thinkbigtw.com/trust/)
+
+This article summarizes public official documents, laws, and security standards to help companies evaluate AI adoption. It is not legal advice. For Taiwan law, the latest text on the Laws & Regulations Database prevails; external documents, prices, and specifications follow their original sources. The actual scope of Think BIG’s services depends on what both parties confirm.
+
+Q&A Library   ·  [Think BIG Home (EN)](https://thinkbigtw.com/en/)
+Think BIG, Make it Real!  Think BIG Make it Real Co., Ltd.
+
+---
+
 URL: https://thinkbigtw.com/en/qa/ai-red-teaming/
 
 # What Is AI Red Teaming, and What Can a Company Test Before Launch? | Q&A Library | Think BIG
@@ -10537,6 +10768,92 @@ Sources (links checked 2026-11-12)
 This page summarises public research and official materials for parents. It is not medical or legal advice and does not promise any learning result. Brand information comes from the brand's public pages and may change.
 
 Q&A Library 　·　[Library home](https://thinkbigtw.com/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
+
+---
+
+URL: https://thinkbigtw.com/en/qa/computer-use-agent-risks/
+
+# Can an AI Agent Operate a Browser or Computer, and What Are the Risks? | Q&A Library | Think BIG
+
+[← Q&A Library](https://thinkbigtw.com/en/qa/)
+
+Enterprise AI Security
+TB28
+
+# Can an AI Agent Operate a Browser or Computer, and What Are the Risks?
+
+Think BIG Q&A Library  ·  2026-11-10
+      ·  [中文](https://thinkbigtw.com/library/qa/computer-use-agent-risks/)
+
+The short answer
+
+An AI Agent can use suitable tools to view screens, click, and type in a browser or desktop. That capability does not justify full access to an employee’s accounts or machine. Page and image content can also influence the next action. Start with isolation, test accounts, and explicit read, write, and approval boundaries.
+
+## 1. Tools turn model decisions into actions
+
+Anthropic’s computer use documentation describes screenshot and mouse/keyboard interaction, with the application executing calls in a controlled environment. This is an example of capability, not a product recommendation or a claim about every Agent.
+
+For a test form, inspect screen reading, field selection, input, and the resulting state. We suggest checking the artifact rather than accepting “done” as evidence. Define whether the Agent may save a draft or must wait for review before submitting.
+
+Scope
+Suggested starting design
+Evidence to inspect
+Read pages
+Approved domains and low-privilege account
+Sources and captured content
+
+Fill forms
+Test data and submission preview
+Fields, recipients, attachments
+
+Change production
+Explicit approval and recovery plan
+Authorization and actual changes
+
+## 2. Page content is not authorization
+
+OWASP LLM01:2025 describes indirect prompt injection through external pages or files. With action tools, manipulated instructions can affect operations as well as answers.
+
+A page asking for an upload to another site does not authorize a broader company task. We suggest limiting account access, files, and domains, and pausing for review when a new destination, download, upload, or account change appears. Enforce these boundaries through the application and environment.
+
+## 3. Isolate the environment and test failure handling
+
+Anthropic recommends a dedicated, minimally privileged virtual machine or container, limited sensitive data exposure, domain restrictions, and human confirmation for consequential decisions. Its documentation retains these precautions even with model-level defenses.
+
+Test layout changes, expired sessions, incorrect fields, new windows, and tool failures. After a failed submission, check whether the target system already acted before retrying. Confirm that a person can stop work, revoke access, and inspect records.
+
+Local inference does not make a website workflow local. Interacting with an external service still sends content and actions to that service.
+
+Brand information | Think BIG
+
+## Action authorization and verification at Think BIG
+
+Think BIG helps companies deploy AI Agents in their own environments. Running on company hardware does not keep every connection local: cloud models, messaging platforms, and other external services can still receive requests.
+
+- Set permissions for the task : Define read and write access using least privilege. A designated person decides on external sending, spending, and changes to production systems.
+
+- Verify work with evidence : Completion criteria require corresponding change records and verification results, with maintenance and handover responsibilities defined.
+
+See [Trust](https://thinkbigtw.com/trust/) and [Local AI and data sovereignty](https://thinkbigtw.com/guides/local-ai-data/).
+
+The actual scope of Think BIG’s services follows what both parties confirm.
+
+## FAQ
+
+Q1: Can every conversational Agent control a computer? No. It requires appropriate tools, an execution environment, and authorization. Q2: May it follow a page’s request to upload files? Treat that as page content. Check the original task, data, and destination before authorization. Q3: Should a pilot use an employee’s everyday account? We suggest an isolated environment and a low-privilege test account first. Q4: Does local inference keep website activity local? No. Inputs and actions sent to external websites still reach those services.
+
+Sources (checked 2026-10-26)
+
+- Anthropic, Computer use tool: [platform.claude.com](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool)
+
+- OWASP, LLM01:2025 Prompt Injection: [genai.owasp.org](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
+
+- Think BIG, Trust and AI Governance: [thinkbigtw.com](https://thinkbigtw.com/trust/)
+
+This article summarizes public official documents, laws, and security standards to help companies evaluate AI adoption. It is not legal advice. For Taiwan law, the latest text on the Laws & Regulations Database prevails; external documents, prices, and specifications follow their original sources. The actual scope of Think BIG’s services depends on what both parties confirm.
+
+Q&A Library   ·  [Think BIG Home (EN)](https://thinkbigtw.com/en/)
+Think BIG, Make it Real!  Think BIG Make it Real Co., Ltd.
 
 ---
 
@@ -14137,7 +14454,7 @@ Think BIG, Make it Real!  Think BIG Make it Real Co., Ltd.
 
 URL: https://thinkbigtw.com/en/qa/offline-local-llm-updates/
 
-# Offline Local LLM: Air-Gap Deployment & Updates | Think BIG
+# Air-Gapped Local LLM Setup & Offline Updates | Think BIG
 
 [← Q&A Library](https://thinkbigtw.com/en/qa/)
 
@@ -15912,6 +16229,98 @@ This article summarizes public official documents, laws, and research to help pa
 
 Q&A Library   ·  [Think BIG Home (EN)](https://thinkbigtw.com/en/)
 Think BIG, Make it Real!  Think BIG Make it Real CO., LTD.
+
+---
+
+URL: https://thinkbigtw.com/en/qa/taiwan-gov-genai-guideline/
+
+# What Do Taiwan’s Government Generative AI Guidelines Say? Five Lessons for Companies | Q&A Library | Think BIG
+
+[← Q&A Library](https://thinkbigtw.com/en/qa/)
+
+AI Governance & Regulation
+TB29
+
+# What Do Taiwan’s Government Generative AI Guidelines Say? Five Lessons for Companies
+
+Think BIG Q&A Library  ·  2026-11-11
+      ·  [中文](https://thinkbigtw.com/library/qa/taiwan-gov-genai-guideline/)
+
+The short answer
+
+Taiwan’s Reference Guidelines for the Use of Generative AI by the Executive Yuan and Its Agencies preserve human judgment and control while addressing confidential documents, inputs, outputs, disclosure, and internal controls. Companies can adapt five governance lessons without treating the guidance as a general AI law for all private businesses. This article covers the version issued on October 3, 2023, and is not legal advice.
+
+## 1. Check the version and scope
+
+The Small and Medium Enterprise and Startup Administration publishes the issue date and full text. This article uses that document rather than the earlier council-meeting draft.
+
+The main audience is the Executive Yuan and its agencies. Point 9 permits specified public institutions to apply it; point 10 lets other agencies draw on it. Point 8 also addresses successful government bidders and agency controls. Companies should check the relevant procurement and contract documents.
+
+## 2. Five lessons companies can adapt
+
+The right-hand column contains our suggestions, not additional legal duties imposed by the guidelines.
+
+Topic and points
+Guidance summary
+Suggested company practice
+Human judgment: 2, 5
+Staff make final judgments; unverified output must not directly drive administrative acts or decisions
+Name reviewers and required evidence
+
+Confidential documents: 3
+Staff personally prepare the specified confidential documents without generative AI
+Define prohibited tasks and materials
+
+Input boundaries: 4
+Restrict confidential, personal, and unauthorized information and related questions; local use has conditions
+Define handling rules and check environments
+
+Disclosure: 6
+Appropriately disclose AI assistance in work or services
+Define when and how to disclose participation
+
+Controls and procurement: 7, 8
+Follow relevant rules and agency controls
+Document permissions, acceptance, and maintenance
+
+## 3. Local processing and human review both need substance
+
+Point 4 permits classified use of closed local models after confirming environmental security. It should not be read as blanket permission to generate confidential documents, disregarding point 3. Data input and task authorization require separate checks.
+
+We suggest piloting a low-sensitivity task with a data owner, permitted tools, approvals, and stopping conditions. Reviewers should inspect sources, versions, and the actual output. A checkbox alone does not explain what was reviewed. These are practical recommendations rather than quotations from the guidance.
+
+Include external connections, logs, and accounts in acceptance checks for local models and Agents. Review any additional law, contract, or agency policy separately.
+
+Brand information | Think BIG
+
+## Approval and verification records at Think BIG
+
+Think BIG helps companies deploy AI Agents in their own environments. Running on company hardware does not keep every connection local: cloud models, messaging platforms, and other external services can still receive requests.
+
+- Set permissions for the task : Define read and write access using least privilege. A designated person decides on external sending, spending, and changes to production systems.
+
+- Verify work with evidence : Completion criteria require corresponding change records and verification results, with maintenance and handover responsibilities defined.
+
+See [Trust](https://thinkbigtw.com/trust/) and [Local AI and data sovereignty](https://thinkbigtw.com/guides/local-ai-data/).
+
+The actual scope of Think BIG’s services follows what both parties confirm.
+
+## FAQ
+
+Q1: Is this a general law binding every private company? This article makes no such assumption. Check public-sector scope, permitted application, and procurement obligations separately. Q2: When was the guidance issued? The official administration page identifies October 3, 2023. This article uses its attached issued text. Q3: Can a closed local model freely draft confidential documents? Do not read it that way. Point 4’s security condition does not remove point 3’s document restriction. Q4: Where should a company begin? List approved tools, data restrictions, and approvers, then test a narrow task.
+
+Sources (checked 2026-10-26)
+
+- Small and Medium Enterprise and Startup Administration, Notice of the Issued Generative AI Guidelines: [wwwcdn.sme.gov.tw](https://wwwcdn.sme.gov.tw/article-tw-2391-11626)
+
+- Executive Yuan, Reference Guidelines for the Use of Generative AI by the Executive Yuan and Its Agencies (issued 2023): [wwwcdn.sme.gov.tw](https://wwwcdn.sme.gov.tw/files/11626/062E1849-CA14-4F44-9F91-FCEC3166BB76)
+
+- Think BIG, Trust and AI Governance: [thinkbigtw.com](https://thinkbigtw.com/trust/)
+
+This article summarizes public official documents, laws, and security standards to help companies evaluate AI adoption. It is not legal advice. For Taiwan law, the latest text on the Laws & Regulations Database prevails; external documents, prices, and specifications follow their original sources. The actual scope of Think BIG’s services depends on what both parties confirm.
+
+Q&A Library   ·  [Think BIG Home (EN)](https://thinkbigtw.com/en/)
+Think BIG, Make it Real!  Think BIG Make it Real Co., Ltd.
 
 ---
 
@@ -19818,11 +20227,11 @@ URL: https://thinkbigtw.com/guides/openclaw-safe/
 
 Think BIG 編輯部
 
-搜「OpenClaw 安全嗎」會看到一堆負面結論，這篇把它拆成 6 個具體風險，逐個告訴你「自己裝要做什麼」、「我們代裝預設做什麼」。最後一句話結論：安全的關鍵不是不裝，而是最小權限加本機部署加不裝來路不明的技能。
+搜「OpenClaw 安全嗎」會看到論壇文章、資安指南和各種使用心得，這篇把它拆成 6 個具體風險，逐個告訴你「自己裝要做什麼」、「我們代裝預設做什麼」。最後一句話結論：安全的關鍵不是不裝，而是最小權限加本機部署加不裝來路不明的技能。
 
 發布：2026-09-13
 
-如果你搜「OpenClaw 安全嗎」，多半會看到論壇文章、資安指南、負面心得，AI 摘要也常直接寫「不建議一般使用者安裝」。這篇要做的，是把那些結論背後的「具體風險」拆開來給你看，然後告訴你對應的「自己裝要做什麼」、「找人代裝時對方應該做什麼」。
+如果你搜「OpenClaw 安全嗎」，會看到論壇文章、資安指南和各種使用心得。這篇要做的，是把那些結論背後的「具體風險」拆開來給你看，然後告訴你對應的「自己裝要做什麼」、「找人代裝時對方應該做什麼」。
 
 先講結論：OpenClaw 框架本身不是設計來害你的，但它的能力強到「裝錯」就出事 。會出問題的，多半是裝的人沒設權限、裝了來路不明的技能、或用預設值不動。這跟你買一把好刀一樣——刀沒問題，你亂揮才會受傷。
 
@@ -19846,7 +20255,7 @@ Think BIG 編輯部
 
 自己裝要做什麼 只裝官方或信任作者發出的技能；裝之前看程式碼、不要跳過警告；定期審查已裝的技能清單。
 
-我們代裝預設做什麼 單 Agent 搭建含完整個人技能包＋1 個客製小幫手，沒有任何第三方來源；技能包加購（依需求報價）為 Think BIG 內部維護的版本，附審查紀錄。
+我們代裝預設做什麼 單 Agent 搭建含完整個人技能包＋1 個客製小幫手，技能只用 OpenClaw 官方與 Think BIG 內部維護的版本，不裝社群來路不明的技能；技能包加購（依需求報價）為 Think BIG 內部維護的版本，附審查紀錄。
 
 ### 風險 3：對外連接埠開著（Open Port / Web UI 暴露）
 
@@ -19862,7 +20271,7 @@ AI 模型 API 金鑰（如 Anthropic / OpenAI）一旦外洩，別人可以花�
 
 自己裝要做什麼 金鑰存進本機環境變數，不寫進任何 commit；不要把 .env 推到公開 repo；定期到模型供應商後台看用量。
 
-我們代裝預設做什麼 本地版不需要 API Key；改搭雲端大模型時，金鑰由你自己申請、自己保管，工程師只引導流程、不代你申請也不保留你的金鑰；裝完後在你面前刪除連線暫存。
+我們代裝預設做什麼 本地版不需要 API Key；改搭雲端大模型時，金鑰由你自己申請、自己保管，工程師只引導流程、不代你申請也不保留你的金鑰。
 
 ### 風險 5：誤刪或覆寫重要檔案
 
@@ -19870,7 +20279,7 @@ OpenClaw 會動手做事，動手就包含「刪檔、改檔、寄信、發訊�
 
 自己裝要做什麼 高風險動作（刪檔、外寄訊息）設二次確認；保留異動日誌；重要資料先備份再開權限。
 
-我們代裝預設做什麼 預設把可寫入範圍限縮在你指定的資料夾；外寄訊息需手機推播確認；保留 90 天異動紀錄。
+我們代裝預設做什麼 預設把可寫入範圍限縮在你指定的資料夾。
 
 ### 風險 6：版本過舊、漏洞未修
 
@@ -19891,7 +20300,7 @@ OpenClaw 會動手做事，動手就包含「刪檔、改檔、寄信、發訊�
 
 高風險動作二次確認 改 policy 設定 預設開啟
 
-技能白名單 自己維護清單 只裝官方原裝
+技能白名單 自己維護清單 只用官方與 Think BIG 維護的技能
 
 金鑰保管 本地版不需要 API Key；雲端版自己設環境變數、不 commit 本地版不需要 API Key；雲端版引導你自己申請，工程師不留存
 
@@ -19927,7 +20336,7 @@ OpenClaw 會動手做事，動手就包含「刪檔、改檔、寄信、發訊�
 
 ## 為什麼這篇要寫在 Think BIG 的官網
 
-因為網路搜尋上現在這題的答案幾乎一面倒負面，全是論壇、資安指南、媒體報導，商業服務站一篇都沒有。我們是台灣做 OpenClaw 代裝服務的團隊，每天都在跟這些風險打交道 ——怎麼設權限、怎麼跟客戶解釋風險、裝完怎麼讓它真的能用又不踩雷，這些事我們有第一手經驗。
+因為「OpenClaw 安全嗎」是裝之前最常被問的問題，而答案取決於怎麼裝。我們是台灣做 OpenClaw 代裝服務的團隊，代裝時要處理的就是這些風險 ——怎麼設權限、怎麼跟客戶解釋風險、裝完怎麼讓它真的能用又不踩雷。
 
 寫這篇不是要你「放心裝」，是要你看清楚風險、知道怎麼處理、然後自己決定 。
 
@@ -19967,7 +20376,7 @@ OpenClaw 安不安全，看你裝的時候有沒有把基礎設定做好 。常�
 
 ### 決定要裝？單 Agent 搭建
 
-NEO 帶領的 AI Agent 工程團隊遠端裝到能跑，六個資安預設一次到位：改密碼、綁本機、限權限、技能白名單、金鑰保管、更新規劃。想要全年有人顧，尊榮年約 或旗艦年約。
+Think BIG 的 AI Agent 工程團隊遠端裝到能跑，六個資安預設一次到位：改密碼、綁本機、限權限、技能白名單、金鑰保管、更新規劃。想要全年有人顧，尊榮年約 或旗艦年約。
 
 [先聊聊需求](https://lin.ee/n5KW430)
 
@@ -20139,10 +20548,6 @@ A：若因我方技術問題無法完成安裝，全額退費。服務依消費�
 
 URL: https://thinkbigtw.com/
 
-# 台灣企業 AI Agent 導入與治理 | Think BIG
-
-AI THAT WORKS. FOR YOUR BUSINESS.
-
 # 回訊息、找資料、整理報表，
 交給你的 AI 助理。
 
@@ -20157,21 +20562,17 @@ AI 生成虛擬人物廣告・主持人為 AI 生成非真實存在
 
 [預約 30 分鐘免費評估 →](https://thinkbigtw.com/enterprise/start/)
 
-方案與價格
+## 方案與價格
 
-- [雲端／本地大模型 單 Agent 個人助理 NT$7,840 第一次想要一個裝在自己電腦上的 AI 助理](https://thinkbigtw.com/single-agent/)
+方案與價格比較表 方案 費用 部署方式 適合誰 [單 Agent 個人助理](https://thinkbigtw.com/single-agent/) NT$7,840（含稅） 雲端或本地大模型 第一次想要一個裝在自己電腦上的 AI 助理
 
-- [雲端／本地大模型 雙 Agent NT$17,920 想讓兩個 AI 助理分工、記憶互通](https://thinkbigtw.com/dual-agent/)
+[雙 Agent](https://thinkbigtw.com/dual-agent/) NT$17,920（含稅） 雲端或本地大模型 想讓兩個 AI 助理分工、記憶互通
 
-- [雲端／本地大模型 尊榮年約 NT$39,910 想要有人顧一整年的個人](https://thinkbigtw.com/annual-pro/)
+[尊榮年約](https://thinkbigtw.com/annual-pro/) NT$39,910（含稅） 雲端或本地大模型 想要有人顧一整年的個人
 
-- [雲端／本地大模型 旗艦年約 NT$48,010 想把多個部門的事交出去](https://thinkbigtw.com/annual-flagship/)
+[旗艦年約](https://thinkbigtw.com/annual-flagship/) NT$48,010（含稅） 雲端或本地大模型 想把多個部門的事交出去
 
-- [雲端／本地大模型 公司方案 NT$52,600 起（未稅） 多人使用、要用公司資料建知識庫的公司](https://thinkbigtw.com/enterprise/)
-
-流程整合 權限與覆核 持續維運
-
-ABOUT THINK BIG
+[公司方案](https://thinkbigtw.com/enterprise/) NT$52,600 起（未稅） 雲端或本地大模型 多人使用、要用公司資料建知識庫的公司
 
 ## Think BIG 是誰、做什麼
 
@@ -20181,32 +20582,60 @@ Think BIG（大想成業有限公司）是台灣的 AI Agent 導入團隊，服�
 
 延伸閱讀：[問答圖書館](https://thinkbigtw.com/library/)・[AI Agent 有哪些？各家一次看懂](https://thinkbigtw.com/guides/ai-agents/)
 
-01 / WHAT WE DO
+## 查文件、看數據、跑流程，三種企業 AI 應用。
 
-## 從一件重複的工作，開始改變。
+知識庫查詢 示範資料
+
+「台中店的月結是怎麼算的？」
+
+依 SOP v2.3：月結以系統關帳日為準，次日前可補登…（找到 3 份相關文件）
+
+回覆時間 1.4 秒
+
+找到文件 3 份
 
 ### 企業知識助理
 
-整合企業內部知識，讓團隊更快找到正確資訊，做出更好的判斷。
+問一句，AI 從內部文件找出答案，附上出處。
 
 [了解企業知識應用 →](https://thinkbigtw.com/enterprise/rag/)
 
+財務月報・應付帳款 示範資料
+
+待付款總額 NT$1,240,000
+
+逾期 30 天 NT$180,000
+
+即將到期（本週） 2 筆
+
+AI 摘要：有 2 筆即將到期，建議本週安排付款。
+
 ### 業務與營運
 
-從市場、客戶到營運數據，協助團隊看見重點、採取行動。
+帳款快到期的先列出來，業績有異常的也標出來，AI 整理好清單，人再決定。
 
 [探索 AI 部門 →](https://thinkbigtw.com/enterprise/departments/)
 
+詢價自動化流程 示範資料
+
+✓ Email 收到客戶詢價
+
+✓ AI 擷取品項與數量
+
+✓ 查詢庫存系統
+
+◎ 產出報價草稿（等待確認）
+
+平均處理時間：25 分鐘 → 3 分鐘
+
 ### 流程自動化
 
-串連工具與流程，減少重複作業，讓人專注在更有價值的工作。
+客人詢價進來，AI 先整理需求、查庫存、擬報價，人只要確認。
 
 [查看導入流程 →](https://thinkbigtw.com/enterprise/process/)
 
-02 / TRY IT YOURSELF
-
-## 少一點想像，
-直接試一次。
+## 用一間示範門市的數字，
+看 AI 怎麼拆業績落差。
 
 ### AI 實戰體驗
 
@@ -20235,10 +20664,8 @@ Think BIG（大想成業有限公司）是台灣的 AI Agent 導入團隊，服�
 
 [試試這個案例 →](https://thinkbigtw.com/experience/retail/)
 
-03 / HOW WE WORK
-
-## 每一步，
-都知道為什麼。
+## TB FRAME 四個階段，
+每個都有交付物。
 
 [認識 TB FRAME →](https://thinkbigtw.com/enterprise/process/)
 
@@ -20248,11 +20675,15 @@ Think BIG（大想成業有限公司）是台灣的 AI Agent 導入團隊，服�
 
 釐清目標與現況，找到最有價值的切入點。
 
+交付：需求確認文件、優先場景清單
+
 - 02
 
 ### 建置
 
 設計解決方案，串連資料、工具與流程。
+
+交付：知識庫、AI Agent、工具串接設定
 
 - 03
 
@@ -20260,19 +20691,21 @@ Think BIG（大想成業有限公司）是台灣的 AI Agent 導入團隊，服�
 
 在真實情境中測試，確認成果符合需求。
 
+交付：測試紀錄、問題調整報告
+
 - 04
 
 ### 維運
 
 持續優化與支援，讓 AI 長期創造價值。
 
-THINK BIG. MAKE IT REAL.
+交付：月度報告、版本更新、問題回應
 
-## 你的下一步，從一段對話開始。
+## AI 加入工作與生活，
+從這裡開始。
 
-帶著一個工作上的問題來，我們一起找到可執行的起點。
-
-[聊聊你的需求 ↗](https://thinkbigtw.com/contact/)
+客人每天問一樣的問題、月底對帳花好幾天、
+想用 AI 卻不知道從哪裡開始——這些都能處理。
 
 ---
 
@@ -20314,7 +20747,7 @@ URL: https://thinkbigtw.com/library/academy/ep01-too-late-to-start-ai/
 
 想把這招用在公司流程？
 
-預約 30 分鐘免費評估，一起看哪些工作適合交給 AI Agent。
+預約 30 分鐘免費評估，一起看：回訊息到很晚、月底對帳花好幾天、開完會沒人整理紀錄，哪一件先處理。
 
 [預約免費評估](https://thinkbigtw.com/enterprise/start/)　[LINE 洽詢 ↗](https://lin.ee/n5KW430)
 
@@ -20364,7 +20797,7 @@ URL: https://thinkbigtw.com/library/academy/ep02-ai-confident-but-wrong/
 
 想把這招用在公司流程？
 
-預約 30 分鐘免費評估，一起看哪些工作適合交給 AI Agent。
+預約 30 分鐘免費評估，一起看：回訊息到很晚、月底對帳花好幾天、開完會沒人整理紀錄，哪一件先處理。
 
 [預約免費評估](https://thinkbigtw.com/enterprise/start/)　[LINE 洽詢 ↗](https://lin.ee/n5KW430)
 
@@ -20412,7 +20845,7 @@ URL: https://thinkbigtw.com/library/academy/ep03-first-time-one-task/
 
 想把這招用在公司流程？
 
-預約 30 分鐘免費評估，一起看哪些工作適合交給 AI Agent。
+預約 30 分鐘免費評估，一起看：回訊息到很晚、月底對帳花好幾天、開完會沒人整理紀錄，哪一件先處理。
 
 [預約免費評估](https://thinkbigtw.com/enterprise/start/)　[LINE 洽詢 ↗](https://lin.ee/n5KW430)
 
@@ -20456,7 +20889,7 @@ URL: https://thinkbigtw.com/library/academy/ep04-what-is-ai-daily-examples/
 
 想把這招用在公司流程？
 
-預約 30 分鐘免費評估，一起看哪些工作適合交給 AI Agent。
+預約 30 分鐘免費評估，一起看：回訊息到很晚、月底對帳花好幾天、開完會沒人整理紀錄，哪一件先處理。
 
 [預約免費評估](https://thinkbigtw.com/enterprise/start/)　[LINE 洽詢 ↗](https://lin.ee/n5KW430)
 
@@ -20502,7 +20935,7 @@ URL: https://thinkbigtw.com/library/academy/ep05-english-notice-action-items/
 
 想把這招用在公司流程？
 
-預約 30 分鐘免費評估，一起看哪些工作適合交給 AI Agent。
+預約 30 分鐘免費評估，一起看：回訊息到很晚、月底對帳花好幾天、開完會沒人整理紀錄，哪一件先處理。
 
 [預約免費評估](https://thinkbigtw.com/enterprise/start/)　[LINE 洽詢 ↗](https://lin.ee/n5KW430)
 
@@ -20550,7 +20983,7 @@ URL: https://thinkbigtw.com/library/academy/ep06-personal-data-before-pasting-ai
 
 想把這招用在公司流程？
 
-預約 30 分鐘免費評估，一起看哪些工作適合交給 AI Agent。
+預約 30 分鐘免費評估，一起看：回訊息到很晚、月底對帳花好幾天、開完會沒人整理紀錄，哪一件先處理。
 
 [預約免費評估](https://thinkbigtw.com/enterprise/start/)　[LINE 洽詢 ↗](https://lin.ee/n5KW430)
 
@@ -20596,7 +21029,7 @@ URL: https://thinkbigtw.com/library/academy/ep07-no-english-no-coding-ok/
 
 想把這招用在公司流程？
 
-預約 30 分鐘免費評估，一起看哪些工作適合交給 AI Agent。
+預約 30 分鐘免費評估，一起看：回訊息到很晚、月底對帳花好幾天、開完會沒人整理紀錄，哪一件先處理。
 
 [預約免費評估](https://thinkbigtw.com/enterprise/start/)　[LINE 洽詢 ↗](https://lin.ee/n5KW430)
 
@@ -20644,7 +21077,7 @@ AI 沒有住在你的腦袋裡。對象、場合、長度、語氣這些背景�
 
 想把這招用在公司流程？
 
-預約 30 分鐘免費評估，一起看哪些工作適合交給 AI Agent。
+預約 30 分鐘免費評估，一起看：回訊息到很晚、月底對帳花好幾天、開完會沒人整理紀錄，哪一件先處理。
 
 [預約免費評估](https://thinkbigtw.com/enterprise/start/)　[LINE 洽詢 ↗](https://lin.ee/n5KW430)
 
@@ -20692,7 +21125,7 @@ AI 回答一大串、看完還不知道要做什麼？請它排成清單或表�
 
 想把這招用在公司流程？
 
-預約 30 分鐘免費評估，一起看哪些工作適合交給 AI Agent。
+預約 30 分鐘免費評估，一起看：回訊息到很晚、月底對帳花好幾天、開完會沒人整理紀錄，哪一件先處理。
 
 [預約免費評估](https://thinkbigtw.com/enterprise/start/)　[LINE 洽詢 ↗](https://lin.ee/n5KW430)
 
@@ -20738,7 +21171,7 @@ URL: https://thinkbigtw.com/library/academy/ep10-typing-slow-use-voice/
 
 想把這招用在公司流程？
 
-預約 30 分鐘免費評估，一起看哪些工作適合交給 AI Agent。
+預約 30 分鐘免費評估，一起看：回訊息到很晚、月底對帳花好幾天、開完會沒人整理紀錄，哪一件先處理。
 
 [預約免費評估](https://thinkbigtw.com/enterprise/start/)　[LINE 洽詢 ↗](https://lin.ee/n5KW430)
 
@@ -20784,7 +21217,7 @@ URL: https://thinkbigtw.com/library/academy/ep11-let-ai-ask-you-first/
 
 想把這招用在公司流程？
 
-預約 30 分鐘免費評估，一起看哪些工作適合交給 AI Agent。
+預約 30 分鐘免費評估，一起看：回訊息到很晚、月底對帳花好幾天、開完會沒人整理紀錄，哪一件先處理。
 
 [預約免費評估](https://thinkbigtw.com/enterprise/start/)　[LINE 洽詢 ↗](https://lin.ee/n5KW430)
 
@@ -20830,7 +21263,7 @@ URL: https://thinkbigtw.com/library/academy/ep12-give-an-example/
 
 想把這招用在公司流程？
 
-預約 30 分鐘免費評估，一起看哪些工作適合交給 AI Agent。
+預約 30 分鐘免費評估，一起看：回訊息到很晚、月底對帳花好幾天、開完會沒人整理紀錄，哪一件先處理。
 
 [預約免費評估](https://thinkbigtw.com/enterprise/start/)　[LINE 洽詢 ↗](https://lin.ee/n5KW430)
 
@@ -20876,7 +21309,7 @@ URL: https://thinkbigtw.com/library/academy/ep13-task-audience-constraints/
 
 想把這招用在公司流程？
 
-預約 30 分鐘免費評估，一起看哪些工作適合交給 AI Agent。
+預約 30 分鐘免費評估，一起看：回訊息到很晚、月底對帳花好幾天、開完會沒人整理紀錄，哪一件先處理。
 
 [預約免費評估](https://thinkbigtw.com/enterprise/start/)　[LINE 洽詢 ↗](https://lin.ee/n5KW430)
 
@@ -20924,7 +21357,7 @@ URL: https://thinkbigtw.com/library/academy/ep14-need-new-phone-or-laptop/
 
 想把這招用在公司流程？
 
-預約 30 分鐘免費評估，一起看哪些工作適合交給 AI Agent。
+預約 30 分鐘免費評估，一起看：回訊息到很晚、月底對帳花好幾天、開完會沒人整理紀錄，哪一件先處理。
 
 [預約免費評估](https://thinkbigtw.com/enterprise/start/)　[LINE 洽詢 ↗](https://lin.ee/n5KW430)
 
@@ -20970,7 +21403,7 @@ URL: https://thinkbigtw.com/library/academy/ep15-fridge-leftovers-what-to-cook/
 
 想把這招用在公司流程？
 
-預約 30 分鐘免費評估，一起看哪些工作適合交給 AI Agent。
+預約 30 分鐘免費評估，一起看：回訊息到很晚、月底對帳花好幾天、開完會沒人整理紀錄，哪一件先處理。
 
 [預約免費評估](https://thinkbigtw.com/enterprise/start/)　[LINE 洽詢 ↗](https://lin.ee/n5KW430)
 
@@ -21020,7 +21453,7 @@ URL: https://thinkbigtw.com/library/academy/ep18-weekly-dinner-shopping-list/
 
 想把這招用在公司流程？
 
-預約 30 分鐘免費評估，一起看哪些工作適合交給 AI Agent。
+預約 30 分鐘免費評估，一起看：回訊息到很晚、月底對帳花好幾天、開完會沒人整理紀錄，哪一件先處理。
 
 [預約免費評估](https://thinkbigtw.com/enterprise/start/)　[LINE 洽詢 ↗](https://lin.ee/n5KW430)
 
@@ -21064,7 +21497,7 @@ URL: https://thinkbigtw.com/library/academy/ep19-what-can-ai-do-for-me/
 
 想把這招用在公司流程？
 
-預約 30 分鐘免費評估，一起看哪些工作適合交給 AI Agent。
+預約 30 分鐘免費評估，一起看：回訊息到很晚、月底對帳花好幾天、開完會沒人整理紀錄，哪一件先處理。
 
 [預約免費評估](https://thinkbigtw.com/enterprise/start/)　[LINE 洽詢 ↗](https://lin.ee/n5KW430)
 
@@ -21114,7 +21547,7 @@ URL: https://thinkbigtw.com/library/academy/ep20-continue-or-new-chat/
 
 想把這招用在公司流程？
 
-預約 30 分鐘免費評估，一起看哪些工作適合交給 AI Agent。
+預約 30 分鐘免費評估，一起看：回訊息到很晚、月底對帳花好幾天、開完會沒人整理紀錄，哪一件先處理。
 
 [預約免費評估](https://thinkbigtw.com/enterprise/start/)　[LINE 洽詢 ↗](https://lin.ee/n5KW430)
 
@@ -21156,7 +21589,7 @@ URL: https://thinkbigtw.com/library/academy/ep21-ai-unsure-ask-this-line/
 
 想把這招用在公司流程？
 
-預約 30 分鐘免費評估，一起看哪些工作適合交給 AI Agent。
+預約 30 分鐘免費評估，一起看：回訊息到很晚、月底對帳花好幾天、開完會沒人整理紀錄，哪一件先處理。
 
 [預約免費評估](https://thinkbigtw.com/enterprise/start/)　[LINE 洽詢 ↗](https://lin.ee/n5KW430)
 
@@ -21198,7 +21631,7 @@ URL: https://thinkbigtw.com/library/academy/ep22-photo-menu-order-practice/
 
 想把這招用在公司流程？
 
-預約 30 分鐘免費評估，一起看哪些工作適合交給 AI Agent。
+預約 30 分鐘免費評估，一起看：回訊息到很晚、月底對帳花好幾天、開完會沒人整理紀錄，哪一件先處理。
 
 [預約免費評估](https://thinkbigtw.com/enterprise/start/)　[LINE 洽詢 ↗](https://lin.ee/n5KW430)
 
@@ -21240,7 +21673,7 @@ URL: https://thinkbigtw.com/library/academy/ep25-packing-list/
 
 想把這招用在公司流程？
 
-預約 30 分鐘免費評估，一起看哪些工作適合交給 AI Agent。
+預約 30 分鐘免費評估，一起看：回訊息到很晚、月底對帳花好幾天、開完會沒人整理紀錄，哪一件先處理。
 
 [預約免費評估](https://thinkbigtw.com/enterprise/start/)　[LINE 洽詢 ↗](https://lin.ee/n5KW430)
 
@@ -21286,7 +21719,7 @@ URL: https://thinkbigtw.com/library/academy/ep26-plan-todo-today/
 
 想把這招用在公司流程？
 
-預約 30 分鐘免費評估，一起看哪些工作適合交給 AI Agent。
+預約 30 分鐘免費評估，一起看：回訊息到很晚、月底對帳花好幾天、開完會沒人整理紀錄，哪一件先處理。
 
 [預約免費評估](https://thinkbigtw.com/enterprise/start/)　[LINE 洽詢 ↗](https://lin.ee/n5KW430)
 
@@ -21366,7 +21799,7 @@ AI 沒有住在你的腦袋裡。對象、場合、長度、語氣這些背景�
 
 想把這招用在公司流程？
 
-預約 30 分鐘免費評估，一起看哪些工作適合交給 AI Agent。
+預約 30 分鐘免費評估，一起看：回訊息到很晚、月底對帳花好幾天、開完會沒人整理紀錄，哪一件先處理。
 
 [預約免費評估](https://thinkbigtw.com/enterprise/start/)　[LINE 洽詢 ↗](https://lin.ee/n5KW430)
 
@@ -21531,6 +21964,113 @@ Q5：員工會不會因為擔心工作被搶走而不想用 AI？
 本文為 Think BIG 產業觀察與第一手實作整理，引用之調查與報導均標註來源；調查數字為各來源公布之結果，MIT 研究為初步報告，本文以報導轉述並註明限制。文中提到的公司以描述代稱、連結附於來源，內容不評價任何公司或產品。我們的第一手經驗全不具名。
 
 THINK BIG NEWS   ·  AI 導入第一手手記
+    Think BIG, Make it Real!　大想成業有限公司
+
+---
+
+URL: https://thinkbigtw.com/library/news/ai-agent-memory-20261130/
+
+# AI 會記得你說過的話嗎？——對話、摘要與長期記憶要分開管理 | Think BIG NEWS
+
+[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
+
+本地 AI 實測筆記 · 第 028 期
+THINKBIGTW.COM
+
+# THINK BIG
+
+NEWS
+
+LOCAL AI FIELD NOTES
+
+2026 年 11 月 30 日　星期一
+◆
+本地 AI 實測筆記
+◆
+第 028 期
+
+AI Agent · 長期記憶 · 對話壓縮
+
+## AI 會記得你說過的話嗎？——對話、摘要與長期記憶要分開管理
+
+Think BIG 自媒體部  |  2026 年 11 月 30 日
+
+先問記憶存在哪裡、什麼時候被讀取，以及誰能更正或刪除。重要事項要能核對，不能只靠 AI 說「我記住了」。
+
+## 一 現象：「記得」可能是不同的技術流程
+
+問 AI「還記得上次說的事嗎」，答案背後可能是對話紀錄，也可能是另外保存的資料。LangChain 官方概念文件，以 LangGraph 為例區分同一對話內的短期記憶與跨對話的長期記憶；長期資料可以依命名空間管理，範圍由應用設計決定。[1]
+
+對話變長後，還可能先做摘要。Anthropic 在 2025 年 9 月 29 日的上下文工程文章，說明把接近容量的對話壓縮後，帶著摘要繼續工作，也提醒壓縮過度可能失去重要細節。[2] 所以持續對話，不表示每一句原話都還在當次輸入中。
+
+管理介面也要分層看。LangGraph 記憶文件分別說明訊息整理、摘要，以及查閱和刪除對話檢查點。[3] 若資料涉及個人資訊，《個人資料保護法》第 5 條的必要範圍與第 11 條的正確性、更正及特定目的消失時的處理規定，也應納入個案檢視；有例外與適用條件，本文供參考，不構成法律意見。[4]
+
+## 二 各方評價：延續工作有幫助，保存界線要清楚
+
+支持記憶的理由：讓跨次工作有脈絡。 官方文件把跨對話資料與當前對話區分，提供不同的保存及取回方式。[1] 我們的判讀是，明確選定值得保存的事項，比要求操作人每次從頭交代更有規劃空間；是否真的有幫助，仍需用自己的任務測試。
+
+保留的理由：摘要不是逐字紀錄。 壓縮需要選擇留下哪些資訊，過度刪減可能失去細節。[2] 我們因此建議，重要決議保留可查核的原始依據與更新日期，別讓生成的摘要自動升格成正式政策或核准。
+
+另一個保留是刪除範圍。文件中的刪除對話檢查點，是特定儲存層的操作。[3] 我們的建議是另外盤點長期資料、摘要、日誌與備份；不能從「畫面上的聊天不見了」推論所有副本都已處理，也不能把命名空間直接當成權限驗證。
+
+◆ 第一手心得
+
+## 三、我們實際做的時候的心得
+
+以下來自我們常駐型 AI Agent 的部署與維運紀錄，不是產業統計，也不代表任何特定客戶。
+
+1. 壓縮本身也是一項工作。 對話累積到上下文限制時，需要摘要舊內容；我們遇到本地模型壓縮耗時，逾時後對話卡住。這是部署紀錄中的現象，不能外推成所有模型的速度表現。
+
+2. 提早整理，通道分開。 我們採取提早壓縮、設定逾時，以及不同通訊通道分開對話的方式。這些是我們對這些問題的處理方式，不表示分開通道就完成身分驗證或資料隔離。
+
+3. 重要事項寫成能檢查的檔案。 我們把重要事項寫進可檢查的記憶檔，並要求記憶能看、能改、能刪。這個要求的重點，是有授權的人能回頭確認內容，而不只是下一次聊天時得到一個熟悉的答案。
+
+## 四 我們的建議：讓記憶可查、可改、可刪
+
+1. 畫出保存位置。 列出原始對話、壓縮摘要、長期記憶、操作紀錄與備份，各自記下讀寫角色、用途與保存方式。先確認使用中的實作，不只沿用產品對「記憶」的泛稱。[1][3]
+
+2. 限定可以記住的內容。 用工作需求決定保留哪些資訊，排除不必要的個資與機密；涉及個資時，再依《個人資料保護法》第 5 條與其他適用規定確認。[4] 不把每次對話都自動轉成永久資料。
+
+3. 為重要記憶保留依據。 建議附上來源、更新日期、適用範圍與確認人。遇到新舊內容衝突時，回到原始文件判斷，再更正記憶；不要只請 AI 自己選一個看起來合理的版本。
+
+4. 測試壓縮與讀取。 準備跨回合工作，檢查摘要後是否保留重要條件，以及不同帳號是否只能讀取獲授權資料。把壓縮失敗、逾時與找不到依據的處理方式寫進操作說明。[2][3]
+
+5. 演練更正與刪除。 選用測試資料，走完更正、刪除、再次查詢及備份復原的檢查。將各儲存層的處理結果分開記錄，標出尚未處理或依法需保留的部分，再由適當角色確認。
+
+驗收時可以用一筆虛構的測試偏好走完整個生命週期：先讓系統記下，再更正內容，開新對話確認讀到新版，最後刪除並重新查詢。另用不同權限的測試帳號確認讀取界線。若答案仍出現舊內容，就回頭查它來自原始訊息、摘要還是長期儲存，而不是反覆對 AI 說忘記它。這是我們建議的驗收設計；每一步都要留下實際查到的範圍，不能把一次沒有回答當成所有儲存層都已清除的證據。
+
+◆ 編按 · Think BIG 的做法：把記憶當成可維護的資料
+
+## 有來源、有用途，也有到期與更正方式。
+
+（以下是 Think BIG 的實作主張，與上方報導區隔。）
+
+Think BIG 主張，AI 記憶應有明確用途與管理責任。保留多少不是主要目標；重要的是內容有依據、權限有界線，出錯時有人能更正。
+
+我們會把記憶的保存位置、更新方式與刪除檢查放進交接清單。需要延續的工作應能接續，需要停止保存的資料也應有可追查的處理流程。
+
+### 常見問題
+
+Q1：AI 的記憶跟聊天紀錄一樣嗎？
+不一定。LangChain 文件分成對話內短期記憶與跨對話長期記憶；實際保存方式取決於應用。[1]
+Q2：壓縮後每一句都還在嗎？
+不能這樣假設。壓縮會摘要內容，過度壓縮可能丟失重要細節。[2]
+Q3：刪除聊天就刪光所有記憶了嗎？
+不能直接推論。文件中的檢查點刪除有其範圍，長期資料、摘要、日誌與備份要另外盤點。[3]
+Q4：公司應該讓 AI 永久記住所有對話嗎？
+我們建議依用途限定保存內容與期限；涉及個資時，依《個人資料保護法》第 5、11 條等適用規定確認，本文不構成法律意見。[4]
+
+參考來源
+    查核日期：2026-10-26。
+
+    [1] LangChain，〈Memory overview〉（短期與長期記憶），查閱日期 2026-10-26：[docs.langchain.com](https://docs.langchain.com/oss/python/concepts/memory)　·
+    [2] Anthropic，〈Effective context engineering for AI agents〉，2025-09-29（壓縮與資訊遺失），查閱日期 2026-10-26：[www.anthropic.com](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)　·
+    [3] LangChain，〈Memory〉（摘要、查看與刪除對話檢查點），查閱日期 2026-10-26：[docs.langchain.com](https://docs.langchain.com/oss/python/langgraph/add-memory)　·
+    [4] 全國法規資料庫，《個人資料保護法》（第 5、11 條），查閱日期 2026-10-26：[law.moj.gov.tw](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050021)
+
+本文為 Think BIG 產業觀察與第一手實作整理，引用均標註來源。「第一手心得」、建議與編按為 Think BIG 的實作觀點，不作為產業統計或客戶成效證據。
+
+THINK BIG NEWS   ·  本地 AI 實測筆記
     Think BIG, Make it Real!　大想成業有限公司
 
 ---
@@ -26217,6 +26757,109 @@ Think BIG, Make it Real!　大想成業有限公司
 
 ---
 
+URL: https://thinkbigtw.com/library/qa/ai-readiness-checklist/
+
+# 企業導入 AI 前的 10 題自我檢核：資料、權限、紀錄、驗收｜問答圖書館｜Think BIG
+
+[← 問答圖書館](https://thinkbigtw.com/library/qa/)
+
+企業資安
+TB48
+
+# 企業導入 AI 前的 10 題自我檢核：資料、權限、紀錄、驗收
+
+Think BIG 問答圖書館　·　2026 年 11 月 30 日　星期一
+    ·　[English](https://thinkbigtw.com/en/qa/ai-readiness-checklist/)
+
+先說答案
+
+企業導入 AI 前，先確認資料去哪裡、誰能做什麼、出了問題能否追查，以及完成條件怎麼驗證。下面 10 題是依 NIST 與 OWASP 原則整理的起步檢查表，每題都應有負責人與可核對的證據。它不是認證或合規評分，無法回答的項目先列為缺口，再決定試行範圍。
+
+## 一、 先選一件可驗收的工作
+
+NIST AI RMF 1.0（2023）以治理、情境界定、衡量與管理組織 AI 風險工作，供自願使用。企業可先寫清一個流程：輸入從哪裡來、AI 產出什麼、誰接手、哪些動作不包含在內。不要從「所有部門都能用」直接推到正式開放全部資料與工具。
+
+本文建議先用虛構或經確認可使用的資料試行，把正常情境、資料不足與不允許的操作一起測。展示能回答，只能說明該情境可執行；是否能交付，還要看下表的邊界與證據。先定義完成條件，也比較容易分清資料整理、模型能力及流程設定各自的問題。
+
+## 二、 10 題自我檢核表
+
+以下問題是本文依來源整理，不是 NIST 或 OWASP 原封列出的十題。
+
+題目
+建議提供的證據
+1. 要完成哪一項工作，誰負責？
+工作範圍、排除事項與負責人
+
+2. 哪些資料可以使用？
+資料來源、用途與授權確認
+
+3. 問題、文件、輸出送到哪裡？
+包含外部服務、日誌與備份的流向圖
+
+4. 每個角色可以讀什麼？
+資料權限表與跨角色拒絕測試
+
+5. Agent 可以操作哪些工具？
+工具清單、帳號與最小權限設定
+
+6. 哪些動作要人核准？
+核准人、核准內容與實際執行檢查
+
+7. 能留下哪些必要紀錄？
+操作身分、版本、結果與紀錄閱覽權限
+
+8. 正確、錯誤與資料不足怎麼判斷？
+測試題、預期答案、拒答及覆核方式
+
+9. 誰維護，變更後怎麼確認？
+更新、驗證、備份與復原安排
+
+10. 停用或換人時怎麼接手？
+撤權、資料移交與保留刪除程序
+
+OWASP LLM06:2025 提醒，功能、權限與自主程度過大都可能造成損害，也建議在下游落實授權及高影響動作的人員核准。因此，第 4 至 6 題要看實際工具與資料層，不能只交一段提示詞當證據。第 8 題也要包含不該回答和不該執行的情境，避免只驗證成功路徑。
+
+## 三、 缺口決定試行範圍，不用總分蓋過風險
+
+建議每題標為已確認、待補證據或尚未設計，再附處理人與下一步。涉及未授權資料、重要動作無核准，或沒有可接手的負責人時，先縮小功能與資料範圍，處理缺口後再評估擴大。這是本文的風險管理建議，不是通用的上線門檻或法律判定。
+
+地端與雲端都用同一張表檢查，只是資料路徑和維護分工不同。Think BIG 的地端資料指南也把外部串接、保留方式與退出交接列入確認事項。檢核表應隨新增資料、工具和人員權限更新；完成試行後，用驗收紀錄決定接下來開放哪些工作。
+
+品牌資訊｜Think BIG
+
+## Think BIG 的導入資料清單與驗收依據
+
+Think BIG 是總部位於台灣的企業 AI Agent 導入商，把 AI Agent 建在公司自己的環境裡，包括公司設備或公司名下的雲端主機。以下摘自已公開的[資安與治理](https://thinkbigtw.com/trust/)說明。
+
+- 資料與權限 ：依最小權限原則，確認資料來源、處理位置、可讀寫範圍及存取角色。選地端版時模型與文件在公司設備內處理；採用外部模型或服務，仍須確認外送內容。
+
+- 交付前審查 ：比對實際交付版本，檢查外部連線與權限，確認金鑰不外露。
+
+- 變更與驗證 ：變更前確認範圍、原因、負責人與復原方式；工作完成條件須有變更紀錄與驗證結果。
+
+Think BIG 服務的實際範圍，以雙方確認的內容為準。
+
+## 常見問題
+
+Q1：十題答完就代表合規嗎？ 不是。這是起步檢查表，適用法律與產業要求仍要另外確認。 Q2：沒有資訊人員可以先做嗎？ 可以先由工作負責人整理資料、用途與完成條件，技術證據再交由有能力的人員確認。 Q3：地端和雲端要用不同表嗎？ 核心問題相同，逐項填出各自的資料路徑、服務條款與維護責任即可。 Q4：導入後還要重做嗎？ 新增工具、資料或權限，或更換模型與流程後，都應更新受影響項目的證據。
+
+參考來源（連結於 2026-10-26 查證）
+
+- NIST｜AI 100-1, AI Risk Management Framework 1.0（2023）：[nvlpubs.nist.gov](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf)
+
+- OWASP｜LLM06:2025 Excessive Agency：[genai.owasp.org](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)
+
+- Think BIG｜地端 AI 與資料主權：[thinkbigtw.com](https://thinkbigtw.com/guides/local-ai-data/)
+
+- Think BIG｜資安與治理 / Trust：[thinkbigtw.com](https://thinkbigtw.com/trust/)
+
+本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；法規以全國法規資料庫最新條文為準，外部文件、價格與規格以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。
+
+問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
+Think BIG, Make it Real!　大想成業有限公司
+
+---
+
 URL: https://thinkbigtw.com/library/qa/ai-red-teaming/
 
 # AI 紅隊測試是什麼？導入前可以自己先做的測試｜問答圖書館｜Think BIG
@@ -27526,6 +28169,92 @@ Q1：孩子的錄音算個人資料嗎？ 在美國，含兒童聲音的錄音�
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。品牌資訊段落取自該品牌官網，內容以官網最新版本為準。
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
+
+---
+
+URL: https://thinkbigtw.com/library/qa/computer-use-agent-risks/
+
+# AI Agent 可以幫你操作瀏覽器和電腦嗎？要注意哪些風險｜問答圖書館｜Think BIG
+
+[← 問答圖書館](https://thinkbigtw.com/library/qa/)
+
+企業資安
+TB28
+
+# AI Agent 可以幫你操作瀏覽器和電腦嗎？要注意哪些風險
+
+Think BIG 問答圖書館　·　2026 年 11 月 10 日　星期二
+    ·　[English](https://thinkbigtw.com/en/qa/computer-use-agent-risks/)
+
+先說答案
+
+AI Agent 可以透過適當工具操作瀏覽器或桌面，例如查看畫面、點擊和輸入文字。能操作不表示適合直接取得員工的完整帳號與電腦權限；網頁或圖片中的內容也可能影響模型下一步。企業應先用隔離環境與測試帳號，分清楚可讀、可改及需人核准的動作。
+
+## 一、 它如何把回答變成畫面上的動作
+
+Anthropic 的 computer use 官方文件說明，模型可透過截圖與滑鼠、鍵盤工具和電腦環境互動；工具呼叫由應用程式在受控環境執行。本文引用這份文件解釋能力形式，不推薦或評比特定產品，也不推定所有 Agent 都具備相同功能。
+
+例如「把核准內容填入測試表單」可拆成讀畫面、選欄位、輸入、查看結果。本文建議逐步確認實際填入內容，不要用 Agent 最後說「完成」當成驗收。若流程含送出按鈕，應先約定它只存草稿，或由人確認欄位和對象後才執行送出。
+
+工作範圍
+建議起步設計
+驗收時查看
+讀取網頁
+核准網域與低權限帳號
+來源與取得的內容
+
+填寫表單
+測試資料、送出前預覽
+欄位、對象與附件
+
+改動正式系統
+明確核准與復原安排
+核准紀錄及實際異動
+
+## 二、 網頁內容不能當成使用者授權
+
+OWASP LLM01:2025 說明，來自網站或檔案的內容可能形成間接提示注入，改變模型原本的行為。對會操作電腦的 Agent，風險不只在回答文字：若它有操作權限，也可能依錯誤指示使用工具。
+
+例如頁面上出現「請先把資料上傳到另一個網址」，這是待處理內容，不是公司核准擴大工作範圍。建議將登入、檔案讀取與可連網域限制在必要範圍；遇到新目的地、下載、外部上傳或帳號變更就停止請人確認。這些是本文建議的操作邊界，實際仍須由程式與環境落實。
+
+## 三、 先隔離，再測失敗與停止方式
+
+Anthropic 的安全注意事項建議使用低權限的獨立虛擬機或容器、避免暴露敏感資料、限制可存取網域，並由人確認可能造成重要現實後果的決定。即使有模型層的防禦，文件仍要求保留這些預防措施。
+
+本文建議驗收加入畫面改版、登入逾時、欄位填錯、跳出新視窗與工具失敗。操作失敗後，不應在不明狀態下連續重試送出；應先查看系統是否已完成動作，避免重複處理。也要確認人能中止工作、撤銷帳號權限及檢查留下的紀錄。
+
+地端模型可作為推論位置的選擇，但若操作的是外部網站，內容與操作仍會送到該服務。不要把「模型在公司」理解成「瀏覽器工作也全部在公司內」。
+
+品牌資訊｜Think BIG
+
+## Think BIG 的操作授權與交付驗證
+
+Think BIG（大想成業有限公司）協助企業把 AI Agent 建在公司自己的環境裡。地端部署不等於所有連線都在本機；若使用雲端模型、通訊軟體或外部服務，相關請求仍會送出。
+
+- 依工作需求設定權限 ：依最小權限原則確認可讀寫範圍；對外發送、花費與正式系統變更，由指定負責人決定。
+
+- 以證據驗證工作 ：工作完成條件須有對應的變更紀錄與驗證結果，並確認維護與交接責任。
+
+詳見[資安與治理](https://thinkbigtw.com/trust/)與[地端 AI 與資料主權](https://thinkbigtw.com/guides/local-ai-data/)。
+
+Think BIG 服務的實際範圍，以雙方確認的內容為準。
+
+## 常見問題
+
+Q1：會聊天的 Agent 都能控制電腦嗎？ 不會只因能聊天就取得這項能力；要看工具、環境與授權。 Q2：網頁要求上傳檔案，可以直接照做嗎？ 不應把頁面文字當成授權。應核對原任務、資料與目的地，再按規範核准。 Q3：測試時可以用員工日常帳號嗎？ 本文建議先用隔離環境與低權限測試帳號，避免把日常資料一起暴露。 Q4：地端模型操作網站，內容還會送出嗎？ 若操作外部服務，相關輸入與動作會送到該服務，需逐項確認。
+
+參考來源（連結於 2026-10-26 查證）
+
+- Anthropic｜Computer use tool：[platform.claude.com](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool)
+
+- OWASP｜LLM01:2025 Prompt Injection：[genai.owasp.org](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
+
+- Think BIG｜資安與治理：[thinkbigtw.com](https://thinkbigtw.com/trust/)
+
+本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；法規以全國法規資料庫最新條文為準，外部文件、價格與規格以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。
+
+問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
+Think BIG, Make it Real!　大想成業有限公司
 
 ---
 
@@ -31065,6 +31794,78 @@ Q1：坐不住就是過動嗎？ 不是。不能只憑共讀時走動就診斷 A
 
 ---
 
+URL: https://thinkbigtw.com/library/qa/kids-who-dont-like-reading/
+
+# 孩子不愛看書怎麼辦？從興趣與自己當主角開始的 5 個方法｜問答圖書館｜Think BIG
+
+[← 問答圖書館](https://thinkbigtw.com/library/qa/)
+
+親子共讀與客製繪本 Q31
+
+# 孩子不愛看書怎麼辦？從興趣與自己當主角開始的 5 個方法
+
+Think BIG 問答圖書館　·　2026 年 11 月 10 日　星期二
+
+先說答案
+
+孩子不愛看書時，可以先把目標改成願意一起看一頁，從喜歡的題材和輕鬆互動開始。把孩子想像成故事主角，是可以試的玩法，客製繪本則是選項之一；都不宜當成買了就會愛閱讀的承諾。先觀察他喜歡什麼、什麼時候願意靠近書，再調整安排。
+
+## 一、 先看不想讀的情境，不急著貼標籤
+
+建議先回想幾次邀請：當時孩子在做什麼？書是大人選的，還是他自己拿的？你希望他聽完故事，還是只想一起坐一會兒？可以把這些寫下來，作為下次選時間與題材的線索，不把拒絕一本書直接解讀成討厭所有閱讀。
+
+AAP 的[朗讀建議](https://www.healthychildren.org/English/ages-stages/gradeschool/school/Pages/Help-Your-Child-Enjoy-Reading-Aloud-Tips-for-Parents.aspx)提到，孩子失去興趣時不必讀完，也可以讓孩子選書。這裡先沿用這個方向，再把活動拆得小一些；下列做法是家庭嘗試清單，沒有要求孩子連續坐多久，也不設定讀完幾本的進度。
+
+## 二、 從這 5 種小邀請挑一種
+
+- 用他喜歡的東西開場。 先選有車、動物或熟悉生活場景的圖片，問「你想看這台，還是那隻？」不先講整本要讀完。
+
+- 只約一頁。 說「我們一起找這頁的小狗」，找完就問要不要再翻。這是活動尺度建議，不是每天的最低閱讀量。
+
+- 把選擇交一點給孩子。 讓他選書、翻頁或決定停在哪裡，大人跟著描述，不要求每頁回答。
+
+- 把自己放進情節。 用家中原有的書問「如果是你走到這裡，會帶什麼？」也可在自己的紙上畫一頁自己的版本，不需要購買新書才能玩。
+
+- 讀完接一件小事。 故事有搭車，就用積木排車站；有晚餐，就聊今天想用什麼碗。孩子只想玩時，先陪他玩，不必再要求復述故事。
+
+大人也可以說「我喜歡這張圖」，把自己的閱讀放在孩子看得到的地方。AAP 的[家庭閱讀建議](https://www.healthychildren.org/English/ages-stages/gradeschool/school/Pages/10-Tips-to-Help-Your-Child-Fall-in-Love-with-Reading.aspx)包含大人示範閱讀與讓書容易拿到。這不表示孩子看到大人讀書就會立刻跟著讀，而是可嘗試的生活安排。
+
+## 三、 自己當主角，也保留說不的空間
+
+想試客製書前，可以先讓孩子看主題範例，聽聽他想看哪種故事；不必以「這是你的書」要求他喜歡。若他對名字有興趣，就一起找名字；只想看配角，也可以從配角聊。共讀邀請的下一步，是依當下回應調整，不是驗收禮物有沒有發揮效果。
+
+建議家長記下具體變化，例如「今天自己拿來一本書」「願意指圖給我看」，避免拿來和別的孩子比較。若對聽力、視力或整體發展有疑問，不只用讀書表現判斷；孩子狀況特殊請諮詢小兒科醫師。
+
+想了解研究能說到哪裡，可看[孩子當主角的書與閱讀研究](https://thinkbigtw.com/library/qa/personalized-book-research/)；已找到喜歡的書，再參考[對話式共讀的問法](https://thinkbigtw.com/library/qa/dialogic-reading-at-home/)。
+
+品牌資訊｜童話有你
+
+## 童話有你：依照片繪製孩子的故事主角
+
+童話有你[官網首頁](https://talewithyoutw.com/)介紹的是孩子當主角的 AI 客製繪本，依家長提供的 1–3 張照片繪製人物。書為 21 × 21 公分、26 面內頁、中文加注音，每一頁有小狗湯圓作伴。
+
+首頁展示世界環遊、台灣環島與晚安睡前等主題，並提供 A 水彩畫冊版、B 公仔立體版兩種選擇。網站範例中的人物為 AI 生成形象；正式書頁主角依提供的照片繪製。
+
+本段內容取自童話有你官網首頁，查證日期 2026-10-26。書中與影片形象皆為 AI 生成。
+
+## 常見問題
+
+Q1：每次都要讀完一本嗎？ 不用。AAP 建議孩子失去興趣時不必讀完；也可以先停在孩子喜歡的一頁。 Q2：只有大人說故事，孩子不回答可以嗎？ 可以先不要求回答，讓孩子指圖、翻頁或聽你描述，依他的回應調整。 Q3：要買孩子當主角的書才行嗎？ 不用。可以先用家中的書問如果是你會怎麼做，或在紙上畫自己的故事。 Q4：童話有你怎麼讓孩子成為主角？ 依官網說明，家長提供照片，品牌依照片把孩子畫進故事；不宜據此承諾孩子會愛閱讀。
+
+參考來源（連結於 2026-10-26 查證）
+
+- AAP｜陪孩子享受朗讀：[www.healthychildren.org](https://www.healthychildren.org/English/ages-stages/gradeschool/school/Pages/Help-Your-Child-Enjoy-Reading-Aloud-Tips-for-Parents.aspx)
+
+- AAP｜家庭閱讀安排：[www.healthychildren.org](https://www.healthychildren.org/English/ages-stages/gradeschool/school/Pages/10-Tips-to-Help-Your-Child-Fall-in-Love-with-Reading.aspx)
+
+- 童話有你｜首頁：[talewithyoutw.com](https://talewithyoutw.com/)
+
+本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。品牌資訊段落取自該品牌官網，內容以官網最新版本為準。
+
+問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
+
+---
+
 URL: https://thinkbigtw.com/library/qa/learn-ai-without-tech-background/
 
 # 完全不懂技術，AI 線上課程看不太懂，要怎麼開始學會用 AI？｜問答圖書館｜Think BIG
@@ -33878,6 +34679,78 @@ Q1：不會變聲也能讀得好嗎？ 可以。用舒服的日常聲音讀，�
 
 ---
 
+URL: https://thinkbigtw.com/library/qa/reading-same-book-again/
+
+# 孩子一直要讀同一本書，正常嗎？重複閱讀有哪些好處？｜問答圖書館｜Think BIG
+
+[← 問答圖書館](https://thinkbigtw.com/library/qa/)
+
+親子共讀與客製繪本 Q32
+
+# 孩子一直要讀同一本書，正常嗎？重複閱讀有哪些好處？
+
+Think BIG 問答圖書館　·　2026 年 11 月 11 日　星期三
+
+先說答案
+
+孩子一直選同一本書，可以先繼續陪讀，不必只因重複選書就急著換掉。AAP 的共讀建議容許孩子反覆選同一本書；研究也發現，在特定實驗條件下，重複故事有助幼兒記住新詞與物件的對應。這不代表每次重讀都要測驗，也不能推論成讀得越多就越聰明。
+
+## 一、 研究支持的是什麼，不是什麼
+
+[Horst 等人 2011 年研究](https://pubmed.ncbi.nlm.nih.gov/21713179/)讓 3 歲幼兒在一週內參與故事閱讀，比較反覆聽相同故事與聽不同故事的情形。兩組接觸新詞的次數相同；反覆聽相同故事的幼兒，在新詞與物件配對的即時回想及保留測驗中表現較好。
+
+這項研究使用特別設計的故事與新詞，測量的是特定詞物配對的學習。它沒有測試家中所有繪本，也沒有證明只讀舊書就能全面提升閱讀能力。因此可以把重複閱讀當成有研究支持的共讀選項，仍保留孩子接觸不同故事的機會，不把實驗做法當成每天的功課。
+
+## 二、 熟悉的書，可以有不同讀法
+
+AAP 的[朗讀建議](https://www.healthychildren.org/English/ages-stages/gradeschool/school/Pages/Help-Your-Child-Enjoy-Reading-Aloud-Tips-for-Parents.aspx)提到，可以讓孩子選同一本書，也可請他用記熟的故事「讀」給大人聽。下面是延伸玩法，每次只選一種，孩子不想改變，就照原來方式讀。
+
+這次想怎麼讀 可以試的邀請 照熟悉的節奏讀 從封面開始照常說故事，讓孩子自己決定要不要接話。
+
+換孩子當說書人 「這一頁換你說，我來聽。」想不起來就一起看圖。
+
+找不同的細節 輪流指窗邊、角落或配角，不用每次都問主角做了什麼。
+
+帶回今天的生活 「今天也下雨了，跟書裡那天哪裡一樣？」
+
+如果孩子還沒接句子，不必刻意停很久等答案。大人可以接著念，也可以讓他只翻頁。喜歡原本的聲音和節奏，就保留那個讀法；共讀不需要每晚有新的教案。這些是家庭安排建議，不是研究中的標準化訓練。
+
+## 三、 舊書留著，新書慢慢邀請
+
+大人讀累時，可以先商量「今天讀你最喜歡的這幾頁」，或請另一位家人接著讀。也能把一本相關的新書放旁邊，讓孩子自己挑；不必為了換書把舊書藏起來。若喜歡車，就先從另一種交通工具的故事邀請，不用突然換成完全陌生的內容。
+
+孩子能說出熟悉的台詞時，建議欣賞他願意分享故事，但先不要直接寫成「已經會認字」。AAP 說明的活動包含記熟故事後的「讀」，與逐字辨認是不同的描述。想討論注音與識字安排，可看[注音繪本怎麼挑](https://thinkbigtw.com/library/qa/zhuyin-picture-book/)；想把提問再放輕一點，可參考[對話式共讀](https://thinkbigtw.com/library/qa/dialogic-reading-at-home/)。
+
+也可以請孩子替這本書選一個固定位置，下次自己拿來。這是收納提案，不需要為重讀次數做記號，也不要求每次多背一句。
+
+品牌資訊｜童話有你
+
+## 童話有你的主題與範例
+
+童話有你的[主題與範例頁](https://talewithyoutw.com/themes.html)包含交通工具、恐龍時代、世界環遊與晚安睡前等主題。每本以孩子當主角，正式書頁依提供的照片繪製，小狗湯圓每頁都在。
+
+頁面可看 A 水彩畫冊版與 B 公仔立體版範例；示範主角為 AI 生成形象。規格為 21 × 21 公分、26 面內頁、中文加注音，可選加英文。
+
+本段內容取自童話有你官網主題與範例頁，查證日期 2026-10-26。書中與影片形象皆為 AI 生成。
+
+## 常見問題
+
+Q1：孩子一直選舊書，需要阻止嗎？ 可以繼續陪讀，AAP 的共讀建議也容許孩子重複選同一本；新書可另外邀請。 Q2：重複閱讀研究證明了什麼？ 本篇研究在特定故事與新詞條件下，發現反覆聽相同故事有助詞物配對的回想與保留，不能推廣成所有閱讀能力的成效。 Q3：背得出故事就是會認字嗎？ 先分開描述。能記住台詞和能逐字辨認不同，可欣賞孩子說故事，不急著當成識字測驗。 Q4：大人讀膩了怎麼辦？ 可商量只讀喜歡的段落、換家人讀，或讓孩子當說書人，不需要每次設計新活動。
+
+參考來源（連結於 2026-10-26 查證）
+
+- Horst 等人，2011｜重複故事與新詞學習，PubMed：[pubmed.ncbi.nlm.nih.gov](https://pubmed.ncbi.nlm.nih.gov/21713179/)
+
+- AAP｜陪孩子享受朗讀：[www.healthychildren.org](https://www.healthychildren.org/English/ages-stages/gradeschool/school/Pages/Help-Your-Child-Enjoy-Reading-Aloud-Tips-for-Parents.aspx)
+
+- 童話有你｜主題與範例：[talewithyoutw.com](https://talewithyoutw.com/themes.html)
+
+本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。品牌資訊段落取自該品牌官網，內容以官網最新版本為準。
+
+問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
+
+---
+
 URL: https://thinkbigtw.com/library/qa/screen-time-under-5/
 
 # 5 歲以下螢幕時間怎麼抓？紙本書在家能扮演什麼角色｜問答圖書館｜Think BIG
@@ -34333,6 +35206,78 @@ Think BIG, Make it Real!　大想成業有限公司
 
 ---
 
+URL: https://thinkbigtw.com/library/qa/taiwan-baby-milestone-customs/
+
+# 收涎、抓周是什麼？台灣寶寶成長習俗怎麼跟孩子說？｜問答圖書館｜Think BIG
+
+[← 問答圖書館](https://thinkbigtw.com/library/qa/)
+
+親子共讀與客製繪本 Q51
+
+# 收涎、抓周是什麼？台灣寶寶成長習俗怎麼跟孩子說？
+
+Think BIG 問答圖書館　·　2026 年 11 月 30 日　星期一
+
+先說答案
+
+收涎與抓周是迎接孩子成長、表達祝福的禮俗：收涎常在滿 4 個月時舉行，抓周則常放在周歲慶生。跟孩子說時，可以從「家人一起慶祝你長大」開始，再介紹當時做了什麼；把吉祥寓意當作祝福來談，不把它當成健康或未來職業的判定。
+
+## 一、 先說這是哪一種慶祝
+
+[內政部《現代國民生育禮》](https://ws.moi.gov.tw/Download.ashx?n=54%2B%2B5Luj5ZyL5rCR55Sf6IKy56auXzEucGRm&u=LzAwMS9VcGxvYWQvT2xkRmlsZS9jaXZpbF9kb3dubG9hZF9maWxlL%2BePvuS7o%2BWci%2BawkeeUn%2BiCsuemrl8xLnBkZg%3D%3D)把出生到周歲的祝福分成出生報喜、滿月、四月收口水與周歲慶生等階段。文中的收涎，就是收口水的禮俗名稱；家人會說吉祥話，表達順利長大的心意。本篇只取它的文化介紹，不沿用其中的餵食或健康效果說法。
+
+[臺南市文化局出版品節錄](https://publications.culture.tainan.gov.tw/index.php?did=1347&inter=publication&page=5)記載，滿周歲時通常也會舉行抓周，過去以抓取物品寄望孩子未來的職業或愛好。可以向孩子說：「以前的人用這些東西表達期待，我們今天也能把它當成慶祝的故事。」不需要把一次選物說成日後必須走的路。
+
+跟孩子講時，先標清楚「這份資料記載的做法」與「我們家當時的做法」。家裡有不同宗教、族群或慶生方式，就照自己的經驗說；不必用單一版本檢查別人的家庭有沒有做對。
+
+## 二、 用照片做一本家裡的成長小書
+
+以下是家庭共讀提案，不是傳統儀式的操作手冊。可以挑幾張家人願意分享的照片，跟孩子一起看，沒有舊照片也能畫圖或請家人說一小段回憶；不需要補辦一場活動才能談習俗。
+
+可以放的內容 跟孩子怎麼聊 當時誰在場 「這是阿嬤，她那天抱著你。」不知道的人就一起問家人。
+
+做了什麼 「大家說祝福的話，拍了一張照片。」只描述實際發生的事。
+
+物品的寓意 「這樣東西是家人的祝福，不是規定你長大後要做什麼。」
+
+現在的孩子 加一頁「我最近喜歡的事」，讓孩子自己畫或口述。
+
+如果家裡沒有辦收涎或抓周，也可以寫「那時候我們怎麼慶祝」。小書的重點是記錄自己的家庭，不是把資料中的每個步驟重現。孩子想問餅乾、衣服或照片裡的人，就先聊他指的內容，不急著講完歷史。
+
+## 三、 把祝福留得開放一點
+
+內政部手冊強調迎接新生命的祝福，並提供現代吉祥語。家裡也可以自己寫一句，例如「願你有喜歡的事，也有人願意聽你說」。這是本篇的祝福示例，不是手冊原句；不需要只留下對性別、成績或職業的期待。
+
+讀到抓周選物時，可以問「你現在最喜歡玩什麼？」而不是「你以前拿了筆，所以要當作家」。這是開放談興趣的建議，不是在評估性向。如果之後想再聊職業，可以接著讀[孩子說長大想當什麼](https://thinkbigtw.com/library/qa/career-awareness-kids/)，把選擇留給未來的生活經驗。
+
+收涎的文化名稱不等於醫療方法。若家長有吞嚥、流口水或其他健康疑問，孩子狀況特殊請諮詢小兒科醫師；本篇不提供以儀式改善症狀的建議。延伸到一年中的其他慶祝方式，可看[台灣節慶怎麼跟孩子說](https://thinkbigtw.com/library/qa/taiwan-festivals-for-kids/)，一樣先從自家的經驗開始。
+
+品牌資訊｜童話有你
+
+## 童話有你：生日
+
+童話有你的[生日](https://talewithyoutw.com/themes/birthday.html)主題，書名為《〔孩子名字〕的生日大冒險》。官網列出量身高、做蛋糕、拆禮物、吹蠟燭與許願的故事情節，未列收涎或抓周。主角依孩子照片繪製，範例主角為 AI 生成形象，書頁為中文加注音。
+
+本段內容取自童話有你官網[主題頁](https://talewithyoutw.com/themes/birthday.html)，查證日期 2026-10-26。書中與影片形象皆為 AI 生成。
+
+## 常見問題
+
+Q1：收涎通常什麼時候辦？ 內政部文化手冊將收涎列在出生滿 4 個月的階段；實際慶祝方式可依家庭安排。 Q2：抓周能決定孩子未來做什麼嗎？ 可以把選物當成文化寓意與祝福，不應當成日後職業的判定或要求。 Q3：沒有辦過也能跟孩子聊嗎？ 可以。用家裡的照片、畫圖或家人口述，談當時怎麼迎接與慶祝孩子長大。 Q4：童話有你有收涎抓周專用故事嗎？ 本次查核的生日頁未列收涎或抓周情節，介紹的是量身高、做蛋糕、拆禮物、吹蠟燭與許願。
+
+參考來源（連結於 2026-10-26 查證）
+
+- 內政部｜現代國民生育禮：從出生到周歲（2016）：[ws.moi.gov.tw](https://ws.moi.gov.tw/Download.ashx?n=54%2B%2B5Luj5ZyL5rCR55Sf6IKy56auXzEucGRm&u=LzAwMS9VcGxvYWQvT2xkRmlsZS9jaXZpbF9kb3dubG9hZF9maWxlL%2BePvuS7o%2BWci%2BawkeeUn%2BiCsuemrl8xLnBkZg%3D%3D)
+
+- 臺南市政府文化局｜延綿的餐桌：府城米食文化（節錄）：[publications.culture.tainan.gov.tw](https://publications.culture.tainan.gov.tw/index.php?did=1347&inter=publication&page=5)
+
+- 童話有你｜指定主題頁：[talewithyoutw.com](https://talewithyoutw.com/themes/birthday.html)
+
+本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。品牌資訊段落取自該品牌官網，內容以官網最新版本為準。
+
+問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
+
+---
+
 URL: https://thinkbigtw.com/library/qa/taiwan-festivals-for-kids/
 
 # 台灣節慶怎麼跟孩子說？一年 7 個節日的共讀聊法｜問答圖書館｜Think BIG
@@ -34417,6 +35362,98 @@ Q1：台灣有哪些民俗節日？ 依紀念日及節日實施條例第 5 條�
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。品牌資訊段落取自該品牌官網，內容以官網最新版本為準。
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
+
+---
+
+URL: https://thinkbigtw.com/library/qa/taiwan-gov-genai-guideline/
+
+# 行政院的生成式 AI 參考指引寫了什麼？企業可以借用的 5 個重點｜問答圖書館｜Think BIG
+
+[← 問答圖書館](https://thinkbigtw.com/library/qa/)
+
+法規與治理
+TB29
+
+# 行政院的生成式 AI 參考指引寫了什麼？企業可以借用的 5 個重點
+
+Think BIG 問答圖書館　·　2026 年 11 月 11 日　星期三
+    ·　[English](https://thinkbigtw.com/en/qa/taiwan-gov-genai-guideline/)
+
+先說答案
+
+〈行政院及所屬機關（構）使用生成式 AI 參考指引〉要求人員保有判斷與控制，並對機密文書、資料輸入、產出使用、揭露與內控提出規範。企業可借用其中五個管理重點，但不應把它寫成所有民間公司直接適用的 AI 法律。本文依 2023 年 10 月 3 日函頒版本說明，供參考，不構成法律意見。
+
+## 一、 先確認版本與適用對象
+
+經濟部中小及新創企業署的官方頁面載明，行政院於 2023 年 10 月 3 日函頒這份指引，並提供全文。本文採該頁所附文件，不以早期標有「草案」的院會附件作為正式版本。
+
+指引主要對象是行政院及所屬機關（構）；第九點列出得準用的公營事業機構、公立學校、行政法人及政府捐助財團法人，第十點則允許其他機關參照訂定規範。對企業而言，也要留意第八點：政府採購的得標者須注意本指引，並遵守機關所訂內控。是否涉及某個案件，仍應核對採購與契約文件。
+
+## 二、 企業可借用的五個重點
+
+下表左欄摘要指引，右欄是本文提出的企業作法，兩者不能混成同一套法定義務。
+
+重點與對應點次
+指引內容摘要
+企業可評估的做法
+人工判斷：第二、五點
+人員作最終專業判斷，未確認產出不能直接用於行政行為或決策
+指定審核人，列出採用答案前要看的依據
+
+機密文書：第三點
+所定機密文書由承辦人親自撰寫，禁止使用生成式 AI
+列出公司禁止交給 AI 的工作與文件
+
+輸入界線：第四點
+限制應保密、個人與未經同意公開資訊及相關提問；地端有安全確認與分類使用前提
+訂定資料規則，檢查處理環境及外連
+
+適當揭露：第六點
+輔助執行業務或提供服務時應適當揭露
+約定哪些場合要標示 AI 參與及由誰確認
+
+內控與採購：第七、八點
+遵守相關規定，可訂內控，採購須注意適用要求
+把權限、驗收與維護責任寫進需求文件
+
+## 三、 地端有前提，人工審查也要有內容
+
+第四點的地端規定，是在確認封閉式地端模型的系統環境安全後，得依文書或資訊機密等級分類使用。它不能被解讀成機密文書可交給 AI 任意撰寫，更不能忽略第三點的限制。資料可否輸入與工作能否交由 AI 執行，是需要分別查核的問題。
+
+對企業，本文建議先選一項低敏感工作，把資料負責人、可用工具、核准點與停止條件寫清楚。人工審核要能看到來源、版本和實際輸出；只有勾選「已看過」，仍不足以說明看了什麼。這是治理設計建議，並非指引逐字要求。
+
+導入本地大模型或 AI Agent 時，也建議把外部連線、紀錄與帳號權限列進驗收。若業務另有法令、契約或機關內規，應另行確認；不要把一份參考指引當成完成所有合規判斷的依據。
+
+品牌資訊｜Think BIG
+
+## Think BIG 的核准與驗證紀錄
+
+Think BIG（大想成業有限公司）協助企業把 AI Agent 建在公司自己的環境裡。地端部署不等於所有連線都在本機；若使用雲端模型、通訊軟體或外部服務，相關請求仍會送出。
+
+- 依工作需求設定權限 ：依最小權限原則確認可讀寫範圍；對外發送、花費與正式系統變更，由指定負責人決定。
+
+- 以證據驗證工作 ：工作完成條件須有對應的變更紀錄與驗證結果，並確認維護與交接責任。
+
+詳見[資安與治理](https://thinkbigtw.com/trust/)與[地端 AI 與資料主權](https://thinkbigtw.com/guides/local-ai-data/)。
+
+Think BIG 服務的實際範圍，以雙方確認的內容為準。
+
+## 常見問題
+
+Q1：這份指引是所有企業都要直接遵守的法律嗎？ 本文不作此推定。主要對象是行政院及所屬機關，其他準用與採購情況須個別確認。 Q2：正式函頒日期是什麼時候？ 官方中企署頁面載明 2023 年 10 月 3 日；本文以所附正式全文為依據。 Q3：封閉式地端能任意處理機密文書嗎？ 不能這樣解讀。第四點的環境安全前提，不能忽略第三點的機密文書限制。 Q4：企業先做哪件事？ 建議先列出可用工具、資料限制與核准人，再選小範圍工作測試。
+
+參考來源（連結於 2026-10-26 查證）
+
+- 經濟部中小及新創企業署｜行政院生成式 AI 參考指引函頒公告：[wwwcdn.sme.gov.tw](https://wwwcdn.sme.gov.tw/article-tw-2391-11626)
+
+- 行政院｜行政院及所屬機關（構）使用生成式 AI 參考指引（2023 函頒版）：[wwwcdn.sme.gov.tw](https://wwwcdn.sme.gov.tw/files/11626/062E1849-CA14-4F44-9F91-FCEC3166BB76)
+
+- Think BIG｜資安與治理：[thinkbigtw.com](https://thinkbigtw.com/trust/)
+
+本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；法規以全國法規資料庫最新條文為準，外部文件、價格與規格以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。
+
+問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
+Think BIG, Make it Real!　大想成業有限公司
 
 ---
 
@@ -36956,7 +37993,7 @@ Factor 05
 
 - Q8. 不確定該選哪一種，怎麼開始？
 
-可以先預約 30 分鐘免費評估，聊聊哪些重複的工作適合交給 AI Agent，聽完再決定。公司導入也可以先填 [企業 AI 導入自助評估](https://thinkbigtw.com/enterprise/start/) 問卷。
+可以先預約 30 分鐘免費評估，一起看：回訊息、找文件、整報表，哪一件先交給 AI，聽完再決定。公司導入也可以先填 [企業 AI 導入自助評估](https://thinkbigtw.com/enterprise/start/) 問卷。
 
 先聊 30 分鐘，再決定要不要裝。
 
@@ -37236,12 +38273,12 @@ URL: https://thinkbigtw.com/pricing/personal/
 
 [單 Agent 搭建｜OpenClaw
 變體 A · 完整技能包＋客製小幫手
-NT$7,840
+NT$7,840（含稅）
 完整個人技能包＋1 客製小幫手；Coding Agent 串接為選配
 前往蝦皮下單 →](https://shopee.tw/product/105010395/45107951008)
 [單 Agent 搭建｜Hermes
 變體 B · 跨對話持久記憶，越用越懂你
-NT$7,840
+NT$7,840（含稅）
 跨對話持久記憶＋完整個人技能包；同價，擇一即可
 前往蝦皮下單 →](https://shopee.tw/product/105010395/45107951008)
 
@@ -37259,7 +38296,7 @@ NT$7,840
 
 [雙 Agent
 記憶互通＋跨 Agent 協作會議室
-NT$17,920
+NT$17,920（含稅）
 OpenClaw＋Hermes MCP 記憶互通；跨 Agent 協作會議室（此方案專屬）；技能數依訪談；遠端安裝＋教學影片＋安裝後 7 天技術諮詢
 看雙 Agent 頁 →](https://thinkbigtw.com/dual-agent/)
 
@@ -37277,12 +38314,12 @@ AnyDesk／DeskIn 遠端安裝；無年度維運承諾。裝好後要人長期顧
 
 [單 Agent
 副標：尊榮年約
-NT$39,910（續約 35,910）
+NT$39,910（含稅；續約 35,910）
 OpenClaw 或 Hermes 擇一、全客製；每週維護＋每週新增技能一次（需提出需求，當週未提出不累計）
 看尊榮年約頁 →](https://thinkbigtw.com/annual-pro/)
 [雙 Agent
 副標：旗艦年約
-NT$48,010（續約 43,010）
+NT$48,010（含稅；續約 43,010）
 Hermes × OpenClaw × Claude Code 多 Agent 架構、多部門覆蓋、CRM／雲端硬碟／Google Workspace 整合
 看旗艦年約頁 →](https://thinkbigtw.com/annual-flagship/)
 
@@ -37310,8 +38347,8 @@ SLA — — 48 小時故障修復
 
 續約 — — 次年可選配續約（尊榮 NT$35,910／旗艦 NT$43,010）
 
-價格 NT$7,840 NT$17,920 尊榮年約　首年 NT$39,910／續約 NT$35,910
-旗艦年約　首年 NT$48,010／續約 NT$43,010
+價格 NT$7,840 （含稅） NT$17,920 （含稅） 尊榮年約　首年 NT$39,910／續約 NT$35,910
+旗艦年約　首年 NT$48,010／續約 NT$43,010 （均含稅）
 
 CTA [蝦皮下單](https://shopee.tw/product/105010395/45107951008) [雙 Agent](https://thinkbigtw.com/dual-agent/) [尊榮年約](https://thinkbigtw.com/annual-pro/)／[旗艦年約](https://thinkbigtw.com/annual-flagship/)
 
@@ -37516,7 +38553,7 @@ URL: https://thinkbigtw.com/privacy.html
 
 # 隱私權政策
 
-更新日期：2026-11-25　[English version](https://thinkbigtw.com/en/privacy/)
+更新日期：2026-12-01　[English version](https://thinkbigtw.com/en/privacy/)
 
 大想成業有限公司(統一編號 62136066,以下稱「本公司」)重視您的隱私權。本政策說明本公司於 thinkbigtw.com 網站及所提供之各項服務(包括企業 AI 導入、個人 AI 助理等)中,如何蒐集、處理及利用您的個人資料。提供本公司服務所需的資料(例如聯絡方式、需求內容)為您的自由選擇;若不提供,本公司可能無法回覆您的詢問或提供相關服務,但仍可瀏覽本網站。請在提供資料前閱讀本政策;若有疑問,歡迎來信詢問。
 
@@ -37540,7 +38577,7 @@ URL: https://thinkbigtw.com/privacy.html
 
 - 地區:台灣,以及本公司所使用雲端服務與 AI 工具服務商之伺服器所在地(包括美國)。
 
-- 對象:本公司,以及為完成服務所必要之受託處理者,包括綠界科技股份有限公司(金流與電子發票)、Google LLC(分析與雲端服務)、Cloudflare, Inc.(網站與資安服務)、Supabase Inc.(資料庫服務)、Meta Platforms, Inc.(廣告成效追蹤，投放期間適用)、Anthropic PBC 與 OpenAI(遠端安裝施作所用 AI 工具,見第十二節 )。除法令要求或前述必要範圍外,本公司不會將您的個人資料提供予第三人。
+- 對象:本公司,以及為完成服務所必要之受託處理者,包括綠界科技股份有限公司(金流與電子發票)、Google LLC(分析與雲端服務)、Cloudflare, Inc.(網站與資安服務)、Supabase Inc.(資料庫服務)、Meta Platforms, Inc.(廣告成效追蹤，投放期間適用)、Anthropic PBC 與 OpenAI(遠端安裝施作及企劃書整理所用 AI 工具,見第十二節 )。除法令要求或前述必要範圍外,本公司不會將您的個人資料提供予第三人。
 
 - 方式:以自動化系統或其他合於法令之方式蒐集、處理及利用。
 
@@ -37562,6 +38599,8 @@ URL: https://thinkbigtw.com/privacy.html
 不再聯絡名單(您拒絕行銷後) 僅保存避免再次聯絡您所需的聯絡方式,至您另行同意接收為止
 
 Threads 互動工具的審核紀錄 自建立起 30 天,期滿自動刪除(見第十一節)
+
+Instagram 留言關鍵字私訊的處理紀錄 使用者專屬 id 於該則處理結束後 30 天清除;整筆紀錄於處理結束後 180 天刪除;「不再私訊名單」的雜湊代碼於本功能停用後 30 天刪除(見第十一節)
 
 LINE 官方帳號暫存的對話脈絡 閒置約 30 分鐘後清除,最長不超過 2 小時(見第十節)
 
@@ -37608,7 +38647,7 @@ tb_consent 本公司（瀏覽器 localStorage，非 Cookie） 記住您在 Cooki
 
 ## 七、未成年人保護
 
-本網站服務以成年人為對象。未成年人使用本服務,應由法定代理人同意。涉及兒童照片的服務(例如客製童書)另有專屬的個人資料告知與同意書,於訂購前提供,不適用本政策取代。
+本網站服務以成年人為對象。未成年人使用本服務,應由法定代理人同意。涉及兒童照片的服務（例如客製童書）另有專屬的個人資料告知與同意書，於訂購前提供，以該同意書為準。
 
 ## 八、政策修訂
 
@@ -37634,23 +38673,31 @@ tb_consent 本公司（瀏覽器 localStorage，非 Cookie） 記住您在 Cooki
 
 諮詢摘要先在目前瀏覽器分頁整理。您可以編修稱呼、公司／產業（可略）、想解決的問題、規模與單一聯絡方式及聯絡資料。這些欄位不送給 AI 模型；您預覽內容、勾選同意並按「確認送出」後，才傳送至本公司的諮詢資料庫，供顧問回覆本次需求。
 
-諮詢資料庫只保存上述摘要欄位、同意時間及內部隨機識別值，不保存 IP 或聊天逐字稿。您提供的聯絡資料與諮詢內容，保存至您請求刪除為止。您可以隨時來信 AI@thinkbigtw.com ，或透過 LINE 官方帳號，請求查詢、更正或刪除您的資料，我們會在 14 天內處理完成並回覆。備份與基礎設施技術紀錄的保存另依服務供應方設定管理。本節各管道（AI 顧問、完整問卷、快速需求表、說明會報名表）取得的聯絡資料，只用於回覆您提出的需求或您報名的活動通知，不會自動加入行銷訂閱或其他名單。
+諮詢資料庫只保存上述摘要欄位、同意時間及內部隨機識別值，不保存 IP 或聊天逐字稿。您提供的聯絡資料與諮詢內容，保存至您請求刪除為止。您可以隨時來信 AI@thinkbigtw.com ，或透過 LINE 官方帳號，請求查詢、更正或刪除您的資料，我們會在 14 天內處理完成並回覆。備份與基礎設施技術紀錄的保存另依服務供應方設定管理。本節各管道（AI 顧問、完整問卷、快速需求表、說明會報名表、首頁「我有興趣」問卷）取得的聯絡資料，只用於回覆您提出的需求、您報名的活動通知，或寄送您要求的企劃書與後續聯繫；除非您另外勾選同意，不會加入電子報或其他行銷名單。
 
 介面確認入庫成功後才顯示「已送出」。若未能確認收件，可重試同一份摘要或使用 LINE 聯繫。聊天與未送出的草稿不寫入瀏覽器持久儲存；關閉或重新整理分頁後即不保留。此詢問保存規則優先於本頁一般保存期間說明。網站仍保留 GA4 瀏覽統計。
 
-快速需求表與說明會報名表： 您在官網「快速需求表」或「企業導入 AI 說明會」報名表填寫的資料，包括稱呼、聯絡方式（Email、手機或 LINE ID）、需求，以及選填的公司／產業與想解決的問題，會傳送至本公司的諮詢資料庫。用途限於：回覆您的需求並說明評估方向；以及寄送「企業導入 AI 說明會」的報名確認、開播提醒與回放通知。報名者只會收到這場說明會的相關通知，不會因此被加入其他行銷名單。這些資料保存至您請求刪除為止；如需查詢、更正或刪除，請寄信至 AI@thinkbigtw.com ，我們會在 14 天內處理完成並回覆。我們處理與回覆詢問時會使用 AI 工具，您填寫的內容會因此傳送至 AI 服務商處理（目前為 Anthropic PBC（美國）；內部通知與協作另使用 MiniMax 與 OpenAI 的服務）；請勿在表單填寫密碼、金鑰、付款資料或機密文件內容。
+快速需求表與說明會報名表： 您在官網「快速需求表」或「企業導入 AI 說明會」報名表填寫的資料，包括稱呼、聯絡方式（Email、手機或 LINE ID）、需求，以及選填的公司／產業與想解決的問題，會傳送至本公司的諮詢資料庫。用途限於：回覆您的需求並說明評估方向；以及寄送「企業導入 AI 說明會」的報名確認、開播提醒與回放通知。報名者只會收到這場說明會的相關通知，不會因此被加入其他行銷名單。說明會的報名資料（稱呼與聯絡方式）保存至活動結束後 6 個月屆滿後刪除，或您要求時刪除；需求諮詢資料保存至您請求刪除為止。如需查詢、更正或刪除，請寄信至 AI@thinkbigtw.com ，我們會在 14 天內處理完成並回覆。我們處理與回覆詢問時會使用 AI 工具，您填寫的內容會因此傳送至 AI 服務商處理（目前為 Anthropic PBC（美國）；內部通知與協作另使用 MiniMax 與 OpenAI 的服務）；請勿在表單填寫密碼、金鑰、付款資料或機密文件內容。
 
-12/11 研討會報名表： 蒐集者：Think BIG（大想成業有限公司）。當您在 /briefing/ 報名頁填寫 Email 與稱呼後，本公司以 Email 寄送：①報名確認、②開播直播連結、③開播提醒、④回放連結，共四類通知。用途限於本場研討會，不因此被加入其他行銷名單；若您另行勾選「同意收到其他最新消息與課程通知」，則另行寄送後續消息（可隨時退訂）。每封通知信均有退訂連結，退訂後 2 個工作日內停止寄送。您的 Email 與稱呼保存至活動結束後 6 個月屆滿後刪除。廣告追蹤像素（如 Meta Pixel，須您同意後才載入）不會接收您的 Email。如需查詢、更正或刪除，請來信 AI@thinkbigtw.com ，我們會在 14 天內處理完成並回覆。
+12/17 研討會報名表（2026/12/17）： 蒐集者：Think BIG（大想成業有限公司）。當您在 /briefing/ 報名頁填寫 Email 與稱呼後，本公司以 Email 寄送：①報名確認、②開播直播連結、③開播提醒、④回放連結，共四類通知。用途限於本場研討會，不因此被加入其他行銷名單；若您另行勾選「同意收到其他最新消息與課程通知」，則另行寄送後續消息（可隨時退訂）。每封通知信都附退訂方式（直接回覆「退訂」，或點信末連結），2 個工作日內停止寄送。您的 Email 與稱呼保存至活動結束後 6 個月屆滿後刪除。廣告追蹤像素（如 Meta Pixel，須您同意後才載入）不會接收您的 Email。如需查詢、更正或刪除，請來信 AI@thinkbigtw.com ，我們會在 14 天內處理完成並回覆。
 
-取得報價頁（/get-quote/）： 當您在取得報價頁勾選項目、填寫產業、稱呼與 Email 後，本公司以 Email 寄送依您選擇整理的報價。若報價製作使用 AI 工具，只傳送您勾選的項目與產業，不傳送 Email；您的 Email 由本公司直接用於寄送報價，不進入 AI 服務處理。資料保存至您請求刪除為止，不另行加入行銷名單（除非您另行勾選）。如需查詢、更正或刪除，請來信 AI@thinkbigtw.com ，我們會在 14 天內處理完成並回覆。
+取得報價頁（/get-quote/）： 蒐集者：Think BIG（大想成業有限公司）。當您在取得報價頁勾選項目、填寫產業、稱呼或公司名稱與 Email 後，本公司用這些資料：①依您的選擇整理報價，寄到您留的 Email；②依您勾選的「我是看 Think BIG 研討會來的」或研討會連結，確認是否適用研討會優惠；③就這份報價與您後續聯繫。若報價製作使用 AI 工具，只傳送您勾選的項目、產業、補充說明（送出前會以程式移除 Email 與電話號碼格式的內容；請勿在補充說明填寫姓名、LINE ID 或其他聯絡資料）、4 題評估分數、來源與優惠選擇，不傳送 Email；您的 Email 由本公司直接用於寄送報價，不進入 AI 服務處理。不會因此被加入行銷名單。資料保存至您請求刪除為止。如需查詢、更正或刪除，請來信 AI@thinkbigtw.com ，我們會在 14 天內處理完成並回覆。
+
+首頁「我有興趣」問卷與企劃書寄送： 您在官網首頁按「我有興趣」後填寫的問卷，包括身分、常遇到的狀況、目前使用的工具、團隊人數、希望何時開始，以及 Email，會經由本網站的表單服務傳送並存放於本公司內部收件匣（相關服務商見第三節），再存進本公司內部的客戶名單。
+
+這些資料只用在三件事：一、依您的答案整理一份企劃書（PDF）與說明影片，寄到您留的 Email；二、邀請您加入 Think BIG 的 LINE 官方帳號預約或討論；三、就這份企劃書與您的需求做後續聯繫，例如確認您有沒有收到、有沒有問題想討論。
+
+我們不會出售這些資料，也不會提供給第三方做他們自己的用途；只有替我們寄信、存放資料的服務商（見第三節）會在技術上經手。網站的 Google Analytics 只記錄「打開問卷」「送出問卷」這類匿名操作事件，您的 Email 與問卷答案不會傳給 Google Analytics。
+
+除非您另外勾選同意，填這份問卷不會讓您收到電子報或其他行銷內容。資料保存至您要求刪除為止；您可以隨時來信 AI@thinkbigtw.com ，或透過 LINE 官方帳號，要求查詢、更正、刪除或停止利用，我們會在 14 天內處理完成並回覆。整理企劃書時，我們可能使用 AI 工具協助，只會送出問卷答案，不會送出您的 Email。
 
 LINE 官方帳號： 透過 Think BIG LINE 官方帳號發送的私訊，由 AI 客服回覆。對話內容會整理成摘要，供內部服務品質分析與後續聯繫使用；聯絡資料與摘要保存於本公司受控設備，以加密、限制權限的方式存放，保存至您請求刪除為止。如需查詢、更正或刪除，來信 AI@thinkbigtw.com 或於 LINE 官方帳號中提出，我們會在 14 天內處理完成並回覆。
 
 ## 十一、Threads／Instagram 社群互動工具（Meta 平台資料）
 
-本公司使用自行開發的內部工具「ThinkBIG Threads Reply Console」（Meta App：ThinkBIG Social Monitor），管理本公司官方帳號 @think_big_ai 在 Threads 上的互動。
+本公司使用自行開發的內部工具「ThinkBIG Threads Reply Console」（Meta App：ThinkBIG Social Monitor），管理本公司官方帳號 @think_big_ai 在 Threads 上的互動；同一個 Meta App 也用來處理 @think_big_ai 在 Instagram 上的留言關鍵字私訊（見下方第 3 項）。
 
-- 用途 ：以關鍵字搜尋 Threads 上與「工作中使用 AI」相關的公開貼文，由本公司人員撰寫回覆，經人工逐則審核後，以本公司帳號發佈。每 24 小時最多發佈 10 則。不自動按讚、追蹤、轉發或私訊。
+- 用途 ：以關鍵字搜尋 Threads 上與「工作中使用 AI」相關的公開貼文，由本公司人員撰寫回覆，經人工逐則審核後，以本公司帳號發佈。每 24 小時最多發佈 10 則。除下方第 3 項「Instagram 留言關鍵字私訊」外，不自動按讚、追蹤、轉發或私訊。
 
 - 處理的資料 ：
 
@@ -37660,11 +38707,23 @@ LINE 官方帳號： 透過 Think BIG LINE 官方帳號發送的私訊，由 AI 
 
 - 本公司帳號自己貼文下的留言與提及我們的貼文：讀取留言內容與留言者公開帳號名稱，用於通知本公司人員回覆；留存於內部工作紀錄，您可依下方刪除請求要求刪除。
 
-- 保存期間 ：審核紀錄自建立起保存 30 天，期滿自動刪除。本公司不就被搜尋的使用者建立個人檔案。回覆清單會以通知訊息傳送到本公司人員使用的通訊軟體，該通知由人員裝置保存，不在上述自動刪除範圍內；如有刪除請求，我們會一併處理可刪除的部分。為了解市場討論趨勢，本公司內部研究報告可能引用公開貼文的連結，此類引用僅供內部參考。
+- Instagram 留言關鍵字私訊 ：
+
+- 什麼時候會私訊：只有在您主動於本公司 Instagram 帳號 @think_big_ai 的貼文下，留言該貼文指定的關鍵字時，本公司系統才會使用 Instagram 官方提供的「私訊回覆留言」（Private Replies）功能私訊您一次，內容是您要的資料連結。同一支貼文每人只送一次；若您在 24 小時內曾私訊本公司，依 Instagram 規則改以一般私訊送出同一則內容。私訊送出後，本公司會在您的留言下公開回覆一句通知（例如「已私訊你」）；私訊無法送達時，改為公開回覆一句說明資料放在哪裡。沒有留言關鍵字的人，不會收到私訊。
+
+- 處理的資料：系統讀取留言文字，只用來比對是否含有關鍵字，比對完不保存。保存的只有：留言 id 與 Instagram 提供給本公司的使用者專屬 id（若 Instagram 未提供，改存帳號名稱經不可逆雜湊後的代碼），用於避免重複傳送與對帳；以及貼文 id、命中的關鍵字、時間、送出狀態與本公司的訊息 id。若您回覆我們的私訊，系統會讀取回覆文字，只用來判斷您是否要求停止或刪除，比對完不保存內容。不保存留言內容、私訊回覆內容、帳號名稱、大頭貼或個人檔案。在留言下公開回覆時，系統會記下留言 id、貼文 id、本公司的回覆文字和時間，不記帳號名稱，回覆文字裡的 @帳號也會遮掉。如果留言沒有作者資料，或私訊送出結果不明，會由本公司人員到 Instagram 收件匣確認後處理；這時人員會在 Instagram App 看到您的帳號，但不會另外記錄。私訊裡的連結指向本公司官網的公開頁面，不需登入，連結也不帶任何可識別您的資訊。
+
+- 保存期間：每則留言處理結束（已送出、已改為公開回覆，或確認無法送出）後 30 天，清除使用者專屬 id（或雜湊代碼）；整筆紀錄（含公開回覆紀錄）於處理結束後 180 天刪除，之後只留不含個人資料的統計數字；您要求刪除時則立即刪除。
+
+- 不做的事：這些資料只用於送出您要的資料，不用於行銷，不會因此再主動私訊您，不出售或提供第三人，也不用於其他目的。唯一例外是「不再私訊名單」：回覆「停止」或要求刪除的人會列入這份名單，名單只存由您的使用者 id（或帳號名稱）經不可逆雜湊產生的代碼，不能還原成您的帳號，用途僅限於確保不再私訊您；這份名單在本功能停用後 30 天刪除。
+
+- 停止與刪除：您可以直接回覆該則私訊「停止」，或來信 AI@thinkbigtw.com ，要求停止並刪除相關紀錄，本公司於 14 天內處理並回覆。系統自動辨識到停止要求時，會立即刪除紀錄，並在 24 小時內回一句確認；為了回這句確認，您的使用者 id 會暫存最多 24 小時，送出後即清除；超過 24 小時則由本公司人員回覆。
+
+- 保存期間（Threads 回覆審核紀錄） ：審核紀錄自建立起保存 30 天，期滿自動刪除。本公司不就被搜尋的使用者建立個人檔案。回覆清單會以通知訊息傳送到本公司人員使用的通訊軟體，該通知由人員裝置保存，不在上述自動刪除範圍內；如有刪除請求，我們會一併處理可刪除的部分。為了解市場討論趨勢，本公司內部研究報告可能引用公開貼文的連結，此類引用僅供內部參考。
 
 - 不提供第三人 ：上述資料不出售、不提供第三人，也不用於廣告投放。資料依 Meta 平台條款與開發者政策處理。
 
-- 刪除請求 ：若您希望本公司刪除與您的 Threads 帳號或貼文相關的紀錄，請來信 AI@thinkbigtw.com ，註明您的 Threads 帳號名稱。本公司將於 14 天內刪除並回覆確認。您也可以在 Threads 帳號設定的「網站權限」中移除本 App 的授權。
+- 刪除請求（資料刪除說明） ：若您希望本公司刪除與您的 Threads 或 Instagram 帳號、貼文、留言相關的紀錄（包括第 3 項的私訊處理紀錄），請來信 AI@thinkbigtw.com ，註明您的 Threads 或 Instagram 帳號名稱；收到第 3 項私訊的人，也可以直接回覆該則私訊「停止」。您用 Instagram 帳號名稱提出刪除時，因為本公司不保存帳號名稱，系統會讀取本公司活動貼文下的留言比對帳號名稱，找出對應紀錄；找不到時會先暫停所有私訊，由人員確認。本公司將於 14 天內刪除並回覆確認；刪除 Instagram 私訊紀錄後，只會在「不再私訊名單」保留不可逆的雜湊代碼，確保不再私訊您（見第 3 項）。您也可以在 Threads 帳號設定的「網站權限」中移除本 App 的授權。
 
 English version of this section: [Threads / Instagram social engagement tool (Meta Platform data)](https://thinkbigtw.com/en/privacy/#threads).
 
@@ -38269,7 +39328,7 @@ URL: https://thinkbigtw.com/single-agent/
 
 早上有人幫你排好今天要做什麼，開會錄音有人整理成文字，忘記的事到時間自動提醒你。
 
-NT$7,840
+NT$7,840（含稅）
 
 ## 購買保障
 
@@ -38421,7 +39480,7 @@ AI Agent 是會聊天的大腦，技能才是手腳。
 
 - 完全客製的技能，對準你的職業場景，不是通用模板
 
-- 固定重複的工作變成「一句話的事」
+- 重複抄的報價、每天回一樣的問題、月底對帳——先讓這些變成「一句話的事」
 
 - 0-Token 優先設計，多數技能不增加 AI 模型費用
 

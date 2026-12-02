@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>了解你的需求｜Think BIG</title>
+<link rel="canonical" href="https://thinkbigtw.com/start/">
+<link rel="stylesheet" href="/assets/generated/site-e284d01edacf.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#f5f4f0;color:#232426;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif}
+/* 引導頁（無 from=entry 時顯示）*/
+#tb-survey-guard{display:none;min-height:100svh;align-items:center;justify-content:center;flex-direction:column;gap:20px;padding:40px 24px;text-align:center}
+#tb-survey-guard p{font-size:16px;color:#6b6c70;margin:0}
+#tb-survey-guard a{display:inline-block;padding:12px 28px;background:#232426;color:#f7f6f2;border-radius:8px;text-decoration:none;font-size:15px;font-weight:600}
+/* 問卷主體 */
+#tb-survey-wrap{display:none;min-height:100svh;padding:0 0 60px}
+/* Logo */
+.sv-logo-bar{padding:20px 24px 0;max-width:640px;margin:0 auto 0}
+.sv-logo-bar a{display:inline-block;line-height:0}
+.sv-logo-bar img{height:30px;width:auto;display:block}
+/* 進度條 */
+.sv-header{padding:12px 24px 0;max-width:640px;margin:0 auto}
+.sv-progress-bar{height:3px;background:#e3e1da;border-radius:2px;margin:8px 0 0}
+.sv-progress-fill{height:100%;background:#232426;border-radius:2px;transition:width .3s}
+.sv-progress-label{font-size:13px;color:#6b6c70;margin:6px 0 0}
+/* 問題 */
+.sv-step{display:none;max-width:640px;margin:0 auto;padding:32px 24px 0}
+.sv-step.active{display:block}
+.sv-q{font-size:22px;font-weight:700;line-height:1.4;margin:0 0 24px;color:#232426}
+/* 單選 */
+.sv-radio-list,.sv-check-list{list-style:none;padding:0;margin:0 0 24px;display:flex;flex-direction:column;gap:8px}
+.sv-radio-list li label,.sv-check-list li label{display:flex;align-items:center;gap:14px;padding:14px 18px;background:#fff;border:1.5px solid #e3e1da;border-radius:10px;cursor:pointer;font-size:16px;transition:border-color .15s;line-height:1.4}
+.sv-radio-list li label:hover,.sv-check-list li label:hover{border-color:#9a9b9e}
+.sv-radio-list input,.sv-check-list input{accent-color:#232426;width:18px;height:18px;flex-shrink:0;cursor:pointer}
+.sv-radio-list li.checked label,.sv-check-list li.checked label{border-color:#232426;background:#fafaf8}
+/* 其他文字框 */
+.sv-other-wrap{margin:-12px 0 24px}
+.sv-other-input{width:100%;padding:10px 14px;border:1.5px solid #ccc;border-radius:8px;font-size:15px;font-family:inherit;color:#232426;background:#fff;resize:none}
+.sv-other-input:focus{outline:2px solid #232426;outline-offset:2px}
+/* Email */
+.sv-email-field{margin:0 0 20px}
+.sv-email-field label{display:block;font-size:15px;font-weight:600;margin:0 0 8px}
+.sv-email-field input{width:100%;padding:13px 16px;border:1.5px solid #ccc;border-radius:8px;font-size:16px;font-family:inherit;color:#232426}
+.sv-email-field input:focus{outline:2px solid #232426;outline-offset:2px}
+/* 個資告知 */
+.sv-lex-notice{font-size:13px;color:#6b6c70;line-height:1.65;margin:0 0 16px;padding:14px;background:#f0ede6;border-radius:8px}
+.sv-lex-notice a{color:#232426}
+/* 勾選框 */
+.sv-consent-wrap{display:flex;flex-direction:column;gap:10px;margin:0 0 24px}
+.sv-consent-label{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.5;cursor:pointer;color:#232426}
+.sv-consent-label input{margin-top:2px;width:17px;height:17px;accent-color:#232426;flex-shrink:0;cursor:pointer}
+/* 導覽按鈕 */
+.sv-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:4px}
+.sv-btn-back{background:none;border:1.5px solid #ccc;padding:11px 22px;border-radius:8px;font-size:15px;cursor:pointer;color:#6b6c70;transition:border-color .12s}
+.sv-btn-back:hover{border-color:#888}
+.sv-btn-next{background:#232426;color:#f7f6f2;border:none;padding:12px 32px;border-radius:8px;font-size:16px;font-weight:650;cursor:pointer;transition:background .12s}
+.sv-btn-next:hover{background:#111}
+.sv-btn-next:disabled{opacity:.45;cursor:not-allowed}
+.sv-btn-skip{background:none;border:none;font-size:14px;color:#6b6c70;cursor:pointer;text-decoration:underline;padding:12px 8px;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:3px}
+.sv-btn-skip:hover{color:#232426}
+.sv-status{font-size:14px;color:#c0392b;margin:8px 0 0}
+/* 結果頁 */
+#tb-survey-result{display:none;max-width:640px;margin:0 auto;padding:32px 24px 60px}
+.sv-result-heading{font-size:24px;font-weight:700;margin:0 0 20px;line-height:1.4}
+.sv-result-body{font-size:16px;line-height:1.75;color:#3a3b3d;margin:0 0 32px;white-space:pre-line}
+.sv-result-actions{display:flex;gap:12px;flex-wrap:wrap}
+.sv-result-actions a{padding:14px 24px;border-radius:8px;font-size:16px;font-weight:650;text-decoration:none;text-align:center;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.sv-result-line{background:#232426;color:#f7f6f2}
+.sv-result-line-icon{flex-shrink:0;width:20px;height:20px}
+.sv-result-book{background:#f0ede6;color:#232426}
+.sv-result-promise{font-size:14px;color:#6b6c70;margin:20px 0 0}
+/* 送出中 */
+#tb-submit-status{font-size:15px;color:#232426;margin:16px 0 0}
+/* 整列聚焦框 */
+.sv-radio-list li:has(input:focus-visible) label,
+.sv-check-list li:has(input:focus-visible) label{outline:2px solid #232426;outline-offset:2px;border-color:#232426}
+/* 手機優化 */
+@media(max-width:600px){.sv-logo-bar{padding:16px 16px 0}.sv-step{padding:24px 16px 0}.sv-header{padding:12px 16px 0}.sv-q{font-size:20px}.sv-btn-next{padding:12px 24px}.sv-result-actions{flex-direction:column}.sv-result-actions a{width:100%}}
+</style>
+</head>
+<body>
+
+<!-- 引導頁：直接打網址、沒有帶 from=entry 或 sessionStorage 旗標 -->
+<div id="tb-survey-guard" role="main">
+  <a href="/" aria-label="Think BIG 首頁"><img src="/assets/brand/thinkbig-light.png" alt="Think BIG" style="height:30px;width:auto;margin-bottom:8px"></a>
+  <p>這份問卷要從首頁開始喔。</p>
+  <a href="/">回首頁</a>
+</div>
+
+<!-- 問卷主體 -->
+<div id="tb-survey-wrap" role="main">
+  <div class="sv-logo-bar">
+    <a href="/" aria-label="Think BIG 首頁"><img src="/assets/brand/thinkbig-light.png" alt="Think BIG" width="1509" height="327"></a>
+  </div>
+  <div class="sv-header">
+    <div class="sv-progress-bar" role="progressbar" aria-label="問卷進度" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1" id="sv-progress-bar">
+      <div class="sv-progress-fill" id="sv-progress-fill" style="width:16.67%"></div>
+    </div>
+    <p class="sv-progress-label" id="sv-progress-label">第 1 題／共 6 題</p>
+  </div>
+
+  <!-- Q1：身分 -->
+  <div class="sv-step active" id="sv-step-1" aria-labelledby="sv-q1-heading">
+    <h1 class="sv-q" id="sv-q1-heading">你比較接近哪一種？</h1>
+    <ul class="sv-radio-list" role="radiogroup" aria-required="true" id="sv-q1-list">
+      <li><label><input type="radio" name="q1" value="老闆／負責人"> 公司老闆／負責人</label></li>
+      <li><label><input type="radio" name="q1" value="部門主管"> 部門主管</label></li>
+      <li><label><input type="radio" name="q1" value="業務／門市"> 業務／門市</label></li>
+      <li><label><input type="radio" name="q1" value="行政／會計"> 行政／會計</label></li>
+      <li><label><input type="radio" name="q1" value="客服"> 客服</label></li>
+      <li><label><input type="radio" name="q1" value="一個人接案或正在創業"> 一個人接案或正在創業</label></li>
+    </ul>
+    <div class="sv-nav">
+      <span></span>
+      <div style="display:flex;align-items:center;gap:16px">
+        <button type="button" class="sv-btn-skip" id="sv-skip-1">跳過</button>
+        <button type="button" class="sv-btn-next" id="sv-next-1">下一題</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q2：常發生的事（依 Q1 顯示 5 項） -->
+  <div class="sv-step" id="sv-step-2" aria-labelledby="sv-q2-heading">
+    <h2 class="sv-q" id="sv-q2-heading">這些事，哪幾件常在你身邊發生？</h2>
+    <ul class="sv-check-list" id="sv-q2-list" role="group" aria-label="常發生的情境（可複選）">
+      <!-- 動態填入 -->
+    </ul>
+    <div class="sv-other-wrap" id="sv-q2-other-wrap" style="display:none">
+      <label for="sv-q2-other-input" class="sr-only">其他（請描述）</label>
+      <textarea id="sv-q2-other-input" class="sv-other-input" rows="2" maxlength="200" placeholder="例如：上週為了＿＿加班到很晚"></textarea>
+    </div>
+    <div class="sv-nav">
+      <button type="button" class="sv-btn-back" id="sv-back-2">上一題</button>
+      <div style="display:flex;align-items:center;gap:16px">
+        <button type="button" class="sv-btn-skip" id="sv-skip-2">跳過</button>
+        <button type="button" class="sv-btn-next" id="sv-next-2">下一題</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q3：在哪裡處理 -->
+  <div class="sv-step" id="sv-step-3" aria-labelledby="sv-q3-heading">
+    <h2 class="sv-q" id="sv-q3-heading">這些事現在大多在哪裡處理？</h2>
+    <ul class="sv-check-list" role="group" aria-label="目前使用的工具（可複選）" id="sv-q3-list">
+      <li><label><input type="checkbox" name="q3" value="LINE／Messenger 等通訊軟體"> LINE／Messenger 等通訊軟體</label></li>
+      <li><label><input type="checkbox" name="q3" value="Excel／Google 試算表"> Excel／Google 試算表</label></li>
+      <li><label><input type="checkbox" name="q3" value="公司系統（ERP、POS、CRM 等）"> 公司系統（ERP、POS、CRM 等）</label></li>
+      <li><label><input type="checkbox" name="q3" value="紙本、白板或筆記本"> 紙本、白板或筆記本</label></li>
+      <li><label><input type="checkbox" name="q3" value="還沒有固定的做法"> 還沒有固定的做法</label></li>
+    </ul>
+    <div class="sv-nav">
+      <button type="button" class="sv-btn-back" id="sv-back-3">上一題</button>
+      <div style="display:flex;align-items:center;gap:16px">
+        <button type="button" class="sv-btn-skip" id="sv-skip-3">跳過</button>
+        <button type="button" class="sv-btn-next" id="sv-next-3">下一題</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q4：團隊幾人 -->
+  <div class="sv-step" id="sv-step-4" aria-labelledby="sv-q4-heading">
+    <h2 class="sv-q" id="sv-q4-heading">你的團隊大概幾個人？</h2>
+    <ul class="sv-radio-list" role="radiogroup" id="sv-q4-list">
+      <li><label><input type="radio" name="q4" value="只有我自己"> 只有我自己</label></li>
+      <li><label><input type="radio" name="q4" value="2–10 人"> 2–10 人</label></li>
+      <li><label><input type="radio" name="q4" value="11–50 人"> 11–50 人</label></li>
+      <li><label><input type="radio" name="q4" value="51–200 人"> 51–200 人</label></li>
+      <li><label><input type="radio" name="q4" value="200 人以上"> 200 人以上</label></li>
+    </ul>
+    <div class="sv-nav">
+      <button type="button" class="sv-btn-back" id="sv-back-4">上一題</button>
+      <div style="display:flex;align-items:center;gap:16px">
+        <button type="button" class="sv-btn-skip" id="sv-skip-4">跳過</button>
+        <button type="button" class="sv-btn-next" id="sv-next-4">下一題</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q5：何時開始 -->
+  <div class="sv-step" id="sv-step-5" aria-labelledby="sv-q5-heading">
+    <h2 class="sv-q" id="sv-q5-heading">你希望什麼時候開始？</h2>
+    <ul class="sv-radio-list" role="radiogroup" id="sv-q5-list">
+      <li><label><input type="radio" name="q5" value="這個月就想試"> 這個月就想試</label></li>
+      <li><label><input type="radio" name="q5" value="這一季內"> 這一季內</label></li>
+      <li><label><input type="radio" name="q5" value="先了解看看，還沒有時程"> 先了解看看，還沒有時程</label></li>
+    </ul>
+    <div class="sv-nav">
+      <button type="button" class="sv-btn-back" id="sv-back-5">上一題</button>
+      <div style="display:flex;align-items:center;gap:16px">
+        <button type="button" class="sv-btn-skip" id="sv-skip-5">跳過</button>
+        <button type="button" class="sv-btn-next" id="sv-next-5">下一題</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q6：Email（必填，不能跳過） -->
+  <div class="sv-step" id="sv-step-6" aria-labelledby="sv-q6-heading">
+    <h2 class="sv-q" id="sv-q6-heading">要把企劃書寄到哪裡？</h2>
+    <div class="sv-email-field">
+      <label for="sv-email-input">Email（必填）</label>
+      <input type="email" id="sv-email-input" name="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="name@example.com" required>
+    </div>
+
+    <!-- LEX 個資告知（第 1 點，原文一字不改） -->
+    <p class="sv-lex-notice">大想成業有限公司蒐集問卷答案（身分、狀況、工具、人數、時程）與 Email，用來寄送企劃書與說明影片、邀您用 LINE 預約討論，並列入客戶名單後續聯繫，不對外出售。保存至您要求刪除，可來信 AI@thinkbigtw.com 查詢、更正、刪除或停止利用；未填 Email 無法寄送。詳見<a href="/privacy.html#home-interest">隱私權政策</a>。</p>
+
+    <!-- 勾選框區 -->
+    <div class="sv-consent-wrap">
+      <!-- 必填勾選框（LEX 第 2 點） -->
+      <label class="sv-consent-label" id="sv-consent-required-label">
+        <input type="checkbox" id="sv-consent-required" required>
+        <span>我已閱讀上方說明與隱私權政策，同意 Think BIG 依上述目的使用我填寫的資料。</span>
+      </label>
+      <!-- 選填行銷勾選框（LEX 第 4 點） -->
+      <label class="sv-consent-label" id="sv-consent-marketing-label">
+        <input type="checkbox" id="sv-consent-marketing">
+        <span>（選填）我也想收到 Think BIG 的電子報與活動消息，可隨時取消。</span>
+      </label>
+    </div>
+
+    <p class="sv-status" id="sv-q6-status" role="status" aria-live="polite"></p>
+    <div class="sv-nav">
+      <button type="button" class="sv-btn-back" id="sv-back-6">上一題</button>
+      <button type="button" class="sv-btn-next" id="sv-submit" style="min-width:120px">送出</button>
+    </div>
+    <p id="tb-submit-status" role="status" aria-live="polite"></p>
+  </div>
+</div>
+
+<!-- 結果頁 -->
+<div id="tb-survey-result" role="main">
+  <div class="sv-logo-bar" style="margin-bottom:24px">
+    <a href="/" aria-label="Think BIG 首頁"><img src="/assets/brand/thinkbig-light.png" alt="Think BIG" width="1509" height="327"></a>
+  </div>
+  <h1 class="sv-result-heading" id="sv-result-heading">我們聽到的是：</h1>
+  <p class="sv-result-body" id="sv-result-body"></p>
+  <div class="sv-result-actions">
+    <a class="sv-result-line" href="https://lin.ee/n5KW430" target="_blank" rel="noopener noreferrer"><svg class="sv-result-line-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="#06C755"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>用 LINE 預約／討論</a>
+    <a class="sv-result-book" href="/book/">預約 30 分鐘</a>
+  </div>
+  <p class="sv-result-promise" id="sv-result-promise"></p>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+// ── 情境資料庫（每個身分 5 個具體情境） ──
+var SCENARIOS = {
+  '老闆／負責人': [
+    '客人在 LINE 問的都差不多，每天回到很晚',
+    '資料都在員工腦袋裡，人一走就找不到',
+    '想看營收、庫存，要等人整理好幾天',
+    '報價單、合約版本太多，不確定哪份是最新的',
+    '想用 AI，但不知道公司哪裡用得上'
+  ],
+  '部門主管': [
+    '同事一直來問同樣的規定、流程',
+    '開完會沒人整理紀錄，下次又重講',
+    '排班、請假要來回喬很多次',
+    '新人上手要花好幾週帶',
+    '每週報告要從好幾個地方複製貼上'
+  ],
+  '業務／門市': [
+    '客人問規格、價格，要翻好幾份檔案才答得出來',
+    '報價單每次都從頭做',
+    '客人的需求記在筆記本或手機，之後找不到',
+    '下班後客人傳訊息，回不完',
+    '不知道哪些客人該先追'
+  ],
+  '行政／會計': [
+    '月底對帳要好幾天',
+    '發票、收據要一張張打進系統',
+    '同事一直來問報帳規定',
+    '合約、文件找不到最新版',
+    '報表要從不同系統抓數字湊起來'
+  ],
+  '客服': [
+    '同樣的問題一天被問幾十次',
+    '要查訂單、庫存才能回答，來回好幾個畫面',
+    '下班後的訊息累積到隔天',
+    '客訴要找主管確認，客人等很久',
+    '回覆口徑每個人都不一樣'
+  ],
+  '一個人接案或正在創業': [
+    '一個人要回訊息、做提案、做帳，時間不夠',
+    '想發內容經營自己，但沒時間寫',
+    '報價、合約每次都從頭做',
+    '想找客戶，不知道從哪開始',
+    '想用 AI 幫忙，但工具太多不知道選哪個'
+  ]
+};
+
+// ── 答案存放 ──
+var answers = { q1: '', q2: [], q2other: '', q3: [], q4: '', q5: '', email: '', consent: false, marketing: false };
+var currentStep = 1;
+var TOTAL = 6;
+
+// ── 守衛：確認從首頁進入 ──
+var fromEntry = new URLSearchParams(location.search).get('from') === 'entry';
+var ssEntry = false;
+try { ssEntry = sessionStorage.getItem('tb_entry') === '1'; } catch(_) {}
+if (!fromEntry && !ssEntry) {
+  document.getElementById('tb-survey-guard').style.display = 'flex';
+} else {
+  document.getElementById('tb-survey-wrap').style.display = 'block';
+  updateProgress(1);
+}
+
+// ── 進度 ──
+function updateProgress(step) {
+  var pct = (step / TOTAL * 100).toFixed(2) + '%';
+  document.getElementById('sv-progress-fill').style.width = pct;
+  document.getElementById('sv-progress-bar').setAttribute('aria-valuenow', step);
+  document.getElementById('sv-progress-label').textContent = '第 ' + step + ' 題／共 ' + TOTAL + ' 題';
+}
+
+// ── 顯示 Q2 選項（依 Q1 答案） ──
+function populateQ2() {
+  var role = answers.q1;
+  var items = SCENARIOS[role] || SCENARIOS['老闆／負責人'];
+  var list = document.getElementById('sv-q2-list');
+  list.innerHTML = '';
+  items.forEach(function(text) {
+    var li = document.createElement('li');
+    var label = document.createElement('label');
+    var chk = document.createElement('input');
+    chk.type = 'checkbox';
+    chk.name = 'q2';
+    chk.value = text;
+    if (answers.q2.indexOf(text) > -1) chk.checked = true;
+    chk.addEventListener('change', function() {
+      var v = chk.value;
+      if (chk.checked) { if (answers.q2.indexOf(v) < 0) answers.q2.push(v); }
+      else { answers.q2 = answers.q2.filter(function(x) { return x !== v; }); }
+      li.classList.toggle('checked', chk.checked);
+    });
+    label.appendChild(chk);
+    label.appendChild(document.createTextNode(' ' + text));
+    li.appendChild(label);
+    if (answers.q2.indexOf(text) > -1) li.classList.add('checked');
+    list.appendChild(li);
+  });
+  // 其他
+  var liOther = document.createElement('li');
+  var lblOther = document.createElement('label');
+  var chkOther = document.createElement('input');
+  chkOther.type = 'checkbox';
+  chkOther.name = 'q2';
+  chkOther.value = '__other__';
+  lblOther.appendChild(chkOther);
+  lblOther.appendChild(document.createTextNode(' 其他（寫一句就好）'));
+  liOther.appendChild(lblOther);
+  list.appendChild(liOther);
+  var otherWrap = document.getElementById('sv-q2-other-wrap');
+  chkOther.checked = !!answers.q2other;
+  if (chkOther.checked) otherWrap.style.display = 'block';
+  if (answers.q2other) document.getElementById('sv-q2-other-input').value = answers.q2other;
+  chkOther.addEventListener('change', function() {
+    otherWrap.style.display = chkOther.checked ? 'block' : 'none';
+    if (!chkOther.checked) { answers.q2other = ''; document.getElementById('sv-q2-other-input').value = ''; }
+    else { document.getElementById('sv-q2-other-input').focus(); }
+  });
+  document.getElementById('sv-q2-other-input').addEventListener('input', function() {
+    answers.q2other = this.value.trim();
+  });
+}
+
+// ── 設定選中狀態（單選） ──
+function bindRadio(name, answerKey) {
+  document.querySelectorAll('input[name="' + name + '"]').forEach(function(r) {
+    r.addEventListener('change', function() {
+      answers[answerKey] = r.value;
+      document.querySelectorAll('input[name="' + name + '"]').forEach(function(x) {
+        x.closest('li').classList.toggle('checked', x.checked);
+      });
+      ga('survey_q' + name.slice(-1) + '_answer');
+    });
+    if (r.value === answers[answerKey]) { r.checked = true; r.closest('li').classList.add('checked'); }
+  });
+}
+
+// ── 設定選中狀態（多選 Q3） ──
+function bindCheckbox(name, answerKey) {
+  document.querySelectorAll('input[name="' + name + '"]').forEach(function(c) {
+    c.addEventListener('change', function() {
+      var v = c.value;
+      if (c.checked) { if (answers[answerKey].indexOf(v) < 0) answers[answerKey].push(v); }
+      else { answers[answerKey] = answers[answerKey].filter(function(x) { return x !== v; }); }
+      c.closest('li').classList.toggle('checked', c.checked);
+    });
+    if (answers[answerKey].indexOf(c.value) > -1) { c.checked = true; c.closest('li').classList.add('checked'); }
+  });
+}
+
+bindRadio('q1', 'q1');
+bindRadio('q4', 'q4');
+bindRadio('q5', 'q5');
+bindCheckbox('q3', 'q3');
+
+// ── 切換步驟 ──
+function goTo(step) {
+  document.querySelectorAll('.sv-step').forEach(function(el) { el.classList.remove('active'); });
+  var target = document.getElementById('sv-step-' + step);
+  if (target) { target.classList.add('active'); target.querySelector('.sv-q').focus(); }
+  currentStep = step;
+  updateProgress(step);
+  if (step === 2) populateQ2();
+  ga('survey_step_view', { step: step });
+}
+
+// ── GA ──
+function ga(event, params) {
+  try { if (window.gtag) gtag('event', event, Object.assign({ page_location: location.pathname }, params || {})); } catch(_) {}
+}
+
+// ── 下一題 / 跳過 ──
+function setupNav(step, nextStep) {
+  var nextBtn = document.getElementById('sv-next-' + step);
+  var skipBtn = document.getElementById('sv-skip-' + step);
+  var backBtn = document.getElementById('sv-back-' + step);
+  if (nextBtn) nextBtn.addEventListener('click', function() {
+    ga('survey_q' + step + '_next');
+    goTo(nextStep);
+  });
+  if (skipBtn) skipBtn.addEventListener('click', function() {
+    ga('survey_q' + step + '_skip');
+    goTo(nextStep);
+  });
+  if (backBtn) backBtn.addEventListener('click', function() {
+    goTo(step - 1);
+  });
+}
+setupNav(1, 2);
+setupNav(2, 3);
+setupNav(3, 4);
+setupNav(4, 5);
+setupNav(5, 6);
+
+// ── 返回 Q6 ──
+document.getElementById('sv-back-6').addEventListener('click', function() { goTo(5); });
+
+// ── 組 need 文字 ──
+function buildNeed() {
+  var parts = [];
+  if (answers.q1) parts.push('身分：' + answers.q1);
+  var q2All = answers.q2.slice();
+  if (answers.q2other) q2All.push('其他：' + answers.q2other);
+  if (q2All.length) parts.push('常遇到的情境：' + q2All.join('、'));
+  if (answers.q3.length) parts.push('目前在哪裡處理：' + answers.q3.join('、'));
+  if (answers.q4) parts.push('團隊人數：' + answers.q4);
+  if (answers.q5) parts.push('希望何時開始：' + answers.q5);
+  parts.push('source=home-chat\nentry=home-chat');
+  return parts.join('\n');
+}
+
+// ── 組結果頁文字 ──
+function buildResult() {
+  var role = answers.q1 || '您';
+  var q2items = answers.q2.slice();
+  if (answers.q2other) q2items.push(answers.q2other);
+  var tools = answers.q3.length ? answers.q3.join('、') : '';
+  var timing = answers.q5;
+
+  var body = '';
+  if (q2items.length) {
+    body += q2items.slice(0, 3).join('、') + '——這幾件事我們都見過，也都有處理過。\n\n';
+  } else {
+    body += '您對 AI 導入有興趣，這是很好的起點。\n\n';
+  }
+
+  // 2–3 件可以怎麼處理（依答案組字，不呼叫外部 AI）
+  var tips = [];
+  if (q2items.some(function(x){ return x.indexOf('LINE') > -1 || x.indexOf('客人') > -1 || x.indexOf('訊息') > -1 || x.indexOf('回') > -1; })) {
+    tips.push('LINE 訊息量大：可以讓 AI 處理常見問題、自動分流，只把需要人工決策的留給你。');
+  }
+  if (q2items.some(function(x){ return x.indexOf('報表') > -1 || x.indexOf('對帳') > -1 || x.indexOf('月底') > -1 || x.indexOf('數字') > -1; })) {
+    tips.push('月底對帳與報表：這類整理可以先交給 AI 跑一遍，人只要確認結果。');
+  }
+  if (q2items.some(function(x){ return x.indexOf('會議') > -1 || x.indexOf('記錄') > -1 || x.indexOf('紀錄') > -1; })) {
+    tips.push('會議記錄：錄音或文字直接送進 AI，整理成摘要與待辦，不用再靠記憶。');
+  }
+  if (q2items.some(function(x){ return x.indexOf('報價') > -1 || x.indexOf('合約') > -1 || x.indexOf('文件') > -1; })) {
+    tips.push('報價與文件：建一個 AI 知識庫，讓它幫你找最新版，不用再翻舊信件或資料夾。');
+  }
+  if (q2items.some(function(x){ return x.indexOf('新人') > -1 || x.indexOf('上手') > -1 || x.indexOf('教') > -1; })) {
+    tips.push('教育訓練：把 SOP 和常見問題建進 AI，新人自己查就能上手，不用一直帶。');
+  }
+  if (tips.length === 0) {
+    tips.push('建一個客製 AI 助理，讓它處理你最常被卡住的那件事。');
+    tips.push('把內部文件建成知識庫，讓 AI 幫你找答案、附出處。');
+  }
+
+  if (tips.length > 0) {
+    body += '可以這樣處理：\n' + tips.slice(0, 3).map(function(t) { return '・' + t; }).join('\n') + '\n\n';
+  }
+
+  if (timing === '這個月就想試') {
+    body += '您想這個月就試試，我們可以很快安排。';
+  } else if (timing === '這一季內') {
+    body += '您想在這一季內啟動，我們來幫您規劃第一步。';
+  } else {
+    body += '先了解也很好，我們陪您把問題看清楚，再決定要不要做。';
+  }
+
+  return body;
+}
+
+// ── UUID v4 生成（L1: 合規 fallback；L2: 只產生一次） ──
+function tbUid() {
+  try {
+    if (window.crypto && typeof crypto.randomUUID === 'function') return crypto.randomUUID();
+    var b = new Uint8Array(16);
+    crypto.getRandomValues(b);
+    b[6] = (b[6] & 0x0f) | 0x40;
+    b[8] = (b[8] & 0x3f) | 0x80;
+    var h = Array.from(b, function(x) { return x.toString(16).padStart(2, '0'); });
+    return [h.slice(0,4).join(''), h.slice(4,6).join(''), h.slice(6,8).join(''), h.slice(8,10).join(''), h.slice(10,16).join('')].join('-');
+  } catch(_) {}
+  // 最後備用（舊環境無 getRandomValues）
+  var t = Date.now().toString(16).padStart(12, '0');
+  var r = Math.floor(Math.random() * 0xfff).toString(16).padStart(3, '0');
+  return t.slice(0,8) + '-' + t.slice(8,12) + '-4' + r + '-' + (8 + Math.floor(Math.random()*4)).toString(16) + '000-' + Math.floor(Math.random() * 0xffffffffffff).toString(16).padStart(12, '0');
+}
+// L2': 凍結 payload（含 id、timestamp）供重試沿用；訪客改答案後清空以換新 id
+var frozenPayload = null;
+
+function buildPayload() {
+  var emailVal = document.getElementById('sv-email-input').value.trim();
+  var marketing = document.getElementById('sv-consent-marketing').checked;
+  var consentTime = new Date().toISOString();
+  var marketingTime = marketing ? consentTime : '';
+  var scaleStr = 'source=home-chat\nentry=home-chat';
+  if (marketing) scaleStr += '\nmarketing_opt_in=true\nmarketing_opt_in_time=' + marketingTime;
+  else scaleStr += '\nmarketing_opt_in=false';
+  return {
+    id: tbUid(),
+    consent: true,
+    name: answers.q1 || '問卷訪客',
+    organization: '',
+    need: buildNeed().slice(0, 1200),
+    scale: scaleStr.slice(0, 120),
+    contactMethod: 'email',
+    contact: emailVal
+  };
+}
+
+// 訪客修改 email 或 marketing 時清空凍結 payload，讓下次送出重建
+document.getElementById('sv-email-input').addEventListener('input', function() { frozenPayload = null; });
+document.getElementById('sv-consent-marketing').addEventListener('change', function() { frozenPayload = null; });
+
+async function doSubmit(payload, retrying) {
+  var r = await fetch('https://moneyradar-ai-proxy.thinkbigtw.workers.dev/thinkbig-inquiry', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  });
+  var d = await r.json().catch(function() { return {}; });
+  if (d.accepted) return 'ok';
+  if (r.status === 409 && !retrying) {
+    // 409: id 已存在，換新 id 重試一次
+    frozenPayload = Object.assign({}, payload, { id: tbUid() });
+    return 'retry_409';
+  }
+  if (d.error === 'rate_limited') return 'rate_limited';
+  throw new Error(d.error || 'http_' + r.status);
+}
+
+// ── 送出 ──
+var submitBtn = document.getElementById('sv-submit');
+submitBtn.addEventListener('click', async function() {
+  var emailVal = document.getElementById('sv-email-input').value.trim();
+  var consentChecked = document.getElementById('sv-consent-required').checked;
+  var status = document.getElementById('sv-q6-status');
+  var submitStatus = document.getElementById('tb-submit-status');
+
+  if (!emailVal || !/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(emailVal)) {
+    status.textContent = '請填寫有效的 Email。';
+    document.getElementById('sv-email-input').focus();
+    return;
+  }
+  if (!consentChecked) {
+    status.textContent = '請勾選同意後再送出。';
+    document.getElementById('sv-consent-required').focus();
+    return;
+  }
+  status.textContent = '';
+  answers.email = emailVal;
+  answers.consent = true;
+  answers.marketing = document.getElementById('sv-consent-marketing').checked;
+
+  submitBtn.disabled = true;
+  submitStatus.textContent = '送出中…';
+
+  if (!frozenPayload) frozenPayload = buildPayload(); // L2': 第一次才建
+
+  try {
+    var result = await doSubmit(frozenPayload, false);
+    if (result === 'retry_409') {
+      result = await doSubmit(frozenPayload, true); // 用新 id 重試一次
+    }
+    if (result === 'ok') {
+      ga('survey_submit_success');
+      try { sessionStorage.removeItem('tb_entry'); } catch(_) {}
+      showResult();
+      return;
+    }
+    if (result === 'rate_limited') { submitStatus.textContent = '目前送出次數較多，請稍後再試或改用 LINE 聯繫。'; submitBtn.disabled = false; return; }
+    throw new Error(result || 'unknown');
+  } catch(err) {
+    submitStatus.textContent = '送出失敗，請改用 LINE 聯繫。';
+    submitBtn.disabled = false;
+  }
+  ga('survey_submit_attempt');
+});
+
+// ── 顯示結果頁 ──
+function showResult() {
+  document.getElementById('tb-survey-wrap').style.display = 'none';
+  var result = document.getElementById('tb-survey-result');
+  result.style.display = 'block';
+  result.querySelector('.sv-result-heading').focus();
+  document.getElementById('sv-result-body').textContent = buildResult();
+  document.getElementById('sv-result-promise').textContent = '我們會在 1 個工作天內，把為您整理的企劃書（PDF＋說明影片）寄到 ' + answers.email + '。';
+  ga('survey_result_shown');
+}
+
+// GA 初始化事件
+ga('survey_view');
+
+})();
+</script>
+
+</body>
+</html>

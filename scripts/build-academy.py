@@ -90,7 +90,7 @@ def page(root, title, desc, canonical, body, ld=None):
 '''
 
 
-CTA = '<div class="cta"><b>想把這招用在公司流程？</b><p>預約 30 分鐘免費評估，一起看哪些工作適合交給 AI Agent。</p><p><a href="/enterprise/start/">預約免費評估</a>　<a href="https://lin.ee/n5KW430" target="_blank" rel="noopener noreferrer">LINE 洽詢 ↗</a></p></div>'
+CTA = '<div class="cta"><b>想把這招用在公司流程？</b><p>預約 30 分鐘免費評估，一起看：回訊息到很晚、月底對帳花好幾天、開完會沒人整理紀錄，哪一件先處理。</p><p><a href="/enterprise/start/">預約免費評估</a>　<a href="https://lin.ee/n5KW430" target="_blank" rel="noopener noreferrer">LINE 洽詢 ↗</a></p></div>'
 
 
 def episode_html(root, e, prev, nxt):
