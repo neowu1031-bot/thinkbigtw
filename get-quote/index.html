@@ -229,9 +229,9 @@
 
     <p style="font-size:13px;color:var(--muted);margin:0 0 10px">H．套裝方案</p>
     <div class="fx-check-list">
-      <label class="fx-check-label"><input type="checkbox" name="item" value="H1 接得住套裝"><span>接得住套裝<small>獲客網站＋LINE AI 客服＋AI 能見度體檢（可選：研討會來客贈 GEO 建置啟動包）</small></span></label>
-      <label class="fx-check-label"><input type="checkbox" name="item" value="H2 被找到套裝"><span>被找到套裝<small>接得住全部＋AI 能見度建置啟動包</small></span></label>
-      <label class="fx-check-label"><input type="checkbox" name="item" value="H3 全套＋公司 AI Agent"><span>全套＋公司 AI Agent<small>被找到全部＋公司 AI Agent 基本建置＋AI 自媒體部門</small></span></label>
+      <label class="fx-check-label"><input type="checkbox" name="item" value="H1 接得住套裝"><span>接得住套裝<small>獲客網站＋LINE AI 客服＋AI 能見度體檢</small></span></label>
+      <label class="fx-check-label"><input type="checkbox" name="item" value="H2 被找到套裝"><span>被找到套裝<small>流程設計＋多頁式獲客網站＋LINE AI 客服＋AI 能見度建置啟動包＋AI 自媒體部門建置</small></span></label>
+      <label class="fx-check-label"><input type="checkbox" name="item" value="H3 全套＋公司 AI Agent"><span>全套＋公司 AI Agent<small>被找到全部＋公司 AI Agent 基本建置（含 1 個部門）</small></span></label>
     </div>
   </div>
 
@@ -329,7 +329,7 @@
   <div class="fx-group" style="margin-bottom:20px">
     <label class="fx-consent">
       <input type="checkbox" id="q-consent" name="consent" required>
-      <span>我同意 Think BIG（大想成業有限公司）依<a href="/privacy.html#get-quote-webinar" target="_blank" rel="noopener">隱私權政策</a>保存上述資料（含 Email），並以 Email 寄送報價。若報價製作使用 AI 工具，只傳送我勾選的項目與產業，不傳送 Email。</span>
+      <span>我同意 Think BIG（大想成業有限公司）依<a href="/privacy.html#get-quote-webinar" target="_blank" rel="noopener">隱私權政策</a>保存上述資料（含 Email），並以 Email 寄送報價。若報價製作使用 AI 工具，只傳送我勾選的項目、產業、補充說明（Email 與電話會先移除）、4 題分數、來源與優惠選擇，不傳送 Email。</span>
     </label>
   </div>
 
@@ -338,7 +338,8 @@
 
   <div class="fx-price-note">
     <strong>報價說明：</strong>本報價不含硬體設備。如需在自己電腦執行大型 AI，硬體由您自行準備，我們可提供規格建議。以下費用由您直接付給廠商，不含在本報價內：雲端大模型用量費、生成工具訂閱費、LINE 訊息費、網域與主機費、廣告費。帳號（網域、LINE、Google、Meta 等）一律在您名下。<br>
-    價格以未稅金額加計營業稅 5% 計算。
+    價格以未稅金額加計營業稅 5% 計算。<br>
+    若報價製作使用 AI 工具，只傳送我勾選的項目、產業、補充說明（Email 與電話會先移除）、4 題分數、來源與優惠選擇，不傳送 Email。
   </div>
 </form>
 
@@ -472,7 +473,7 @@
 
     /* 軟提示：贈 GEO 建置僅適用接得住套裝 */
     if (promoChoice === '選購接得住套裝送AI能見度建置') {
-      var hasJieDezhu = items.some(function(v){ return v.indexOf('接得住') >= 0 || v.indexOf('被找到') >= 0 || v.indexOf('全套') >= 0; });
+      var hasJieDezhu = items.some(function(v){ return v.indexOf('接得住') >= 0; });
       if (!hasJieDezhu && !form.dataset.geoWarnShown) {
         form.dataset.geoWarnShown = '1';
         say('提示：「送 AI 能見度建置」只適用「接得住」套裝；若確認符合條件，請再按一次送出。', 'err');
