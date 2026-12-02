@@ -210,7 +210,8 @@
     if (!email) { say(T.errRequired, 'err'); return; }
     if (!/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(email)) { say(T.errEmail, 'err'); return; }
     if (!form.elements.consent.checked) { say(T.errConsent, 'err'); return; }
-    var src = new URLSearchParams(location.search).get('utm_source') || new URLSearchParams(location.search).get('src') || '';
+    var srcRaw = new URLSearchParams(location.search).get('utm_source') || new URLSearchParams(location.search).get('src') || '';
+    var src = /^[A-Za-z0-9_.\-]{1,40}$/.test(srcRaw) ? srcRaw : '';
     var marketing = form.elements.marketing_consent ? form.elements.marketing_consent.checked : false;
     var payload = {
       id: tbUid(),

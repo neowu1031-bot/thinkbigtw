@@ -253,7 +253,7 @@
     <div class="fx-field">
       <label for="q-notes">補充說明 <small>（選填）</small></label>
       <textarea id="q-notes" name="notes" maxlength="600" placeholder="例如：目前每天要手動回 50 則詢問、想先從客服開始試試"></textarea>
-      <small style="color:var(--muted);font-size:12px">聯絡方式請填在上方 Email 欄；補充說明中若含 Email 或電話，送出時會自動移除。</small>
+      <small style="color:var(--muted);font-size:12px">送出時會自動移除常見格式的 Email 與手機號碼；請勿在補充說明填寫姓名、電話、LINE ID 等聯絡方式。</small>
     </div>
   </div>
 
@@ -418,9 +418,9 @@
   var webinarCb = document.getElementById('q-webinar');
   var promoChoiceBlock = document.getElementById('promo-choice-block');
 
-  /* 自動偵測 utm_campaign=seminar01 並勾選 */
+  /* 自動偵測 utm_campaign=seminar01 並勾選（只在優惠有效時執行）*/
   var utmCampaignGlobal = new URLSearchParams(location.search).get('utm_campaign') || '';
-  if (utmCampaignGlobal === 'seminar01' && webinarCb) {
+  if (PROMO_ACTIVE && utmCampaignGlobal === 'seminar01' && webinarCb) {
     webinarCb.checked = true;
     if (promoChoiceBlock) promoChoiceBlock.style.display = 'block';
   }
@@ -463,8 +463,8 @@
     var industry = form.elements.industry ? form.elements.industry.value.trim() : '';
     var org      = form.elements.organization ? form.elements.organization.value.trim() : '';
     var notes    = form.elements.notes ? form.elements.notes.value.trim() : '';
-    /* 研討會資格：只看勾選框（UTM 只用於自動打勾，不影響資格判斷）*/
-    var webinarQualified = !!(form.elements.webinar_attendee && form.elements.webinar_attendee.checked);
+    /* 研討會資格：只看勾選框（UTM 只用於自動打勾，不影響資格判斷）；優惠已結束時強制為 false */
+    var webinarQualified = PROMO_ACTIVE && !!(form.elements.webinar_attendee && form.elements.webinar_attendee.checked);
     var webinar = webinarQualified ? '是' : '否';
 
     var promoChoice = '';
