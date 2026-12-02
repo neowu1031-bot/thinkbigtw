@@ -5816,7 +5816,7 @@ The three questions above are precisely what we lock down at the start of every 
 
 1. No single-model lock-in; API costs stay predictable.  The underlying model is interchangeable — switch to a lower-cost model when saving budget, switch to a higher-capability model when the task demands it. The same assistant can cost dramatically different amounts from month to month, and you control it.
 
-2. The model runs on your own hardware.  Local deployment keeps records and configuration on your machine, not someone else's cloud.
+2. The model runs on your own hardware.  Local deployment keeps records and configuration on your machine. If you use cloud models or external tools, those requests still go out.
 
 3. Pinned versions, layered security review.  No automatic updates; every skill goes through a security check before going live — stable, maintainable, and auditable.
 
@@ -6054,7 +6054,7 @@ When we deploy a local AI Agent on a client's machine, "GPU actually running" is
 
 Evidence before handoff, not a verbal "it's installed."  We confirm which hardware the model is using and record the video RAM consumption. We also run a task that calls a tool — not just a chat response — and verify the response time. Screenshots are kept as delivery documentation.
 
-The model runs on your own hardware.  Local deployment keeps records and configuration on your machine. The model can be swapped as better or lower-cost options emerge.
+The model runs on your own hardware.  Local deployment keeps records and configuration on your machine. If you use cloud models or external tools, those requests still go out. The model can be swapped as better or lower-cost options emerge.
 
 Pinned versions; no automatic updates.  A version update is one of the most common causes of GPU fallback. We pin the version and validate any update before applying it — stability over chasing the latest release.
 
@@ -7438,7 +7438,7 @@ Factor 02
 
 ### Local model or cloud model
 
-A local model runs on your own device with no usage fee, and model inference runs on your own computer; if any cloud services or external tools are involved, those requests still go out — we go through each one before you sign. A cloud model needs less hardware, but conversations are sent to the model provider for processing and usage is billed separately; we tell you which provider and its data terms before you sign. Personal plans work with either, at the same price.
+A local model runs on your own device with no usage fee; if any cloud services or external tools are involved, those requests still go out — we go through each one before you sign. A cloud model needs less hardware, but conversations are sent to the model provider for processing and usage is billed separately; we tell you which provider and its data terms before you sign. Personal plans work with either, at the same price.
 
 Factor 03
 
@@ -7630,7 +7630,7 @@ From NT$52,600 (excl. tax)  · On-premises or cloud
 
 - Cloud-Assisted: low barrier to entry, multiple departments up and running quickly
 
-- On-Premises: data stays on company equipment
+- On-Premises: model runs on company equipment; external services still connect out · per contract
 
 - Process: requirements interview → quote → contract → deployment
 
@@ -7688,7 +7688,7 @@ From NT$52,600 (excl. tax)
 
 - On-Premises
 
-              On-premises deployment, data stays on company equipment · by contract
+              On-premises deployment · model runs on company equipment; external services still connect out · per contract
 
 From NT$52,600 (excl. tax)
 
