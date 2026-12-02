@@ -129,7 +129,7 @@
 <h3>研討會優惠｜完整條件</h3>
 <p>在 2026 年 12 月 31 日前，掃畫面 QR 或點說明欄，到「取得報價」頁送出需求，就能二選一：一次性建置費用「研討會專屬價」，或選購「接得住」套裝，送 AI 能見度建置。月費不在優惠內。</p>
 <ol>
-  <li><strong>適用對象</strong>：看 Think BIG 研討會「AI 開始動手做事了｜一人創業、企業轉型，從哪開始」的朋友，首播或回放都算。在「取得報價」頁勾選「我是看 Think BIG 研討會來的」，或從研討會的連結（片中 QR、YouTube 說明欄）進入報價頁，就適用。不用報名。</li>
+  <li><strong>適用對象</strong>：看 Think BIG 研討會「創業／企業轉型，就從一套完整的 AI Agent 開始！」的朋友，首播或回放都算。在「取得報價」頁勾選「我是看 Think BIG 研討會來的」，或從研討會的連結（片中 QR、YouTube 說明欄）進入報價頁，就適用。不用報名。</li>
   <li><strong>期限</strong>：2026 年 12 月 31 日（台灣時間 23:59）前，在「取得報價」頁送出需求。報價單開立後 30 天內簽約，才適用優惠。</li>
   <li><strong>二選一、不併用</strong>：兩種優惠只能選一種，不能同時用；也不能跟其他優惠或專屬報價（例如開發信專屬報價）一起用。同一個統一編號（個人為同一人）只能用一次。</li>
   <li><strong>第一種：一次性建置費用「研討會專屬價」</strong>
@@ -329,7 +329,7 @@
   <div class="fx-group" style="margin-bottom:20px">
     <label class="fx-consent">
       <input type="checkbox" id="q-consent" name="consent" required>
-      <span>我同意 Think BIG（大想成業有限公司）依<a href="/privacy.html#get-quote-webinar" target="_blank" rel="noopener">隱私權政策</a>保存上述資料（含 Email），並以 Email 寄送報價。若報價製作使用 AI 工具，只傳送我勾選的項目、產業、補充說明（Email 與電話會先移除）、4 題分數、來源與優惠選擇，不傳送 Email。</span>
+      <span>我同意 Think BIG（大想成業有限公司）依<a href="/privacy.html#get-quote-webinar" target="_blank" rel="noopener">隱私權政策</a>保存上述資料（含 Email），用來寄送報價、就這份報價跟我聯繫，以及之後寄送 Think BIG 的 AI 導入資訊、活動與服務介紹；每封信都能退訂，免費，2 個工作日內停止，退訂不影響這份報價。若報價製作使用 AI 工具，只傳送我勾選的項目、產業、補充說明（Email 與電話會先移除）、4 題分數、來源與優惠選擇，不傳送 Email。</span>
     </label>
   </div>
 
@@ -358,7 +358,7 @@
   </div>
 </div>
 
-<p class="fx-note">資料只用於報價聯繫，不用於其他行銷目的。若報價製作使用 AI 工具，只傳送你勾選的項目與產業，不傳送 Email。<a href="/privacy.html#get-quote-webinar" target="_blank" rel="noopener">完整隱私權政策</a></p>
+<p class="fx-note">資料用於報價聯繫，以及之後寄送 AI 導入資訊、活動與服務介紹（每封信都能退訂）。資料保存到你要求刪除為止。若報價製作使用 AI 工具，只傳送你勾選的項目、產業、補充說明（Email 與電話會先移除）、4 題分數、來源與優惠選擇，不傳送 Email。<a href="/privacy.html#get-quote-webinar" target="_blank" rel="noopener">完整隱私權政策</a></p>
 </div></section>
 
 <section class="fx-end"><div class="fx">
@@ -500,7 +500,12 @@
     var industrySafe = industry ? sanitizeContactInfo(industry) : '';
 
     /* need 欄位只含勾選項目與產業，不含 email */
-    var needParts = ['取得報價申請（12/17 研討會）'];
+    var consentTime = new Date().toISOString();
+    var needParts = [
+      'consent_version=quote-v2-20261202',
+      'consent_time=' + consentTime,
+      '取得報價申請（12/17 研討會）'
+    ];
     if (items.length > 0) needParts.push('勾選項目：\n' + items.map(function(i){ return '- ' + i; }).join('\n'));
     if (industrySafe) needParts.push('產業：' + industrySafe);
     if (notesSafe) needParts.push('補充說明（已移除聯絡資訊）：' + notesSafe);
