@@ -3030,7 +3030,7 @@ This is what everyone wants to know. Here's the Single Agent broken down so you 
 
 What's installed is the official OpenClaw release — not a modified or counterfeit version. "One Agent" means you have one dedicated AI assistant instance running on your own machine.
 
-### 2. Local deployment — data stays on your computer
+### 2. Local deployment — model runs on your computer (cloud services or external tools still send data out)
 
 The Single Agent is installed on your own computer, not sent to some cloud somewhere. For many people, "my stuff is in my own hands" is itself valuable.
 
@@ -3172,7 +3172,7 @@ The conclusion first: the OpenClaw framework isn't designed to harm you, but it'
 
 ## One-sentence conclusion
 
-Safety isn't about "not installing it" — it's about doing three things together : least privilege (grant only necessary access), local deployment (data stays on your computer), and only official skills (the skill layer is OpenClaw's biggest attack surface). Do all three and risk is manageable. Skip all three and nothing is safe no matter what you install.
+Safety isn't about "not installing it" — it's about doing three things together : least privilege (grant only necessary access), local deployment — model runs on your computer (cloud services or external tools still send data out), and only official skills (the skill layer is OpenClaw's biggest attack surface). Do all three and risk is manageable. Skip all three and nothing is safe no matter what you install.
 
 ## 6 specific risks, broken down
 
@@ -5816,7 +5816,7 @@ The three questions above are precisely what we lock down at the start of every 
 
 1. No single-model lock-in; API costs stay predictable.  The underlying model is interchangeable — switch to a lower-cost model when saving budget, switch to a higher-capability model when the task demands it. The same assistant can cost dramatically different amounts from month to month, and you control it.
 
-2. Your data stays on your hardware.  Local deployment keeps records and configuration on your machine, not someone else's cloud.
+2. The model runs on your own hardware.  Local deployment keeps records and configuration on your machine, not someone else's cloud.
 
 3. Pinned versions, layered security review.  No automatic updates; every skill goes through a security check before going live — stable, maintainable, and auditable.
 
@@ -6008,7 +6008,7 @@ In other words: a "slow local AI" is usually not a performance problem. It's a c
 
 ## 2.  The Debate: Is local deployment worth it?
 
-The case for local deployment  is concrete: data stays on your hardware, there's no per-token bill anxiety, and the model can run around the clock as part of an AI Agent workflow. For anyone who cares about privacy or wants continuous AI presence without ongoing cloud costs, this is something cloud services simply can't offer.
+The case for local deployment  is concrete: the model runs on your own hardware, there's no per-token bill anxiety, and the model can run around the clock as part of an AI Agent workflow. For anyone who cares about privacy or wants continuous AI presence without ongoing cloud costs, this is something cloud services simply can't offer.
 
 The reservations  cluster around two points:
 
@@ -6054,7 +6054,7 @@ When we deploy a local AI Agent on a client's machine, "GPU actually running" is
 
 Evidence before handoff, not a verbal "it's installed."  We confirm which hardware the model is using and record the video RAM consumption. We also run a task that calls a tool — not just a chat response — and verify the response time. Screenshots are kept as delivery documentation.
 
-Your data stays on your hardware.  Local deployment keeps records and configuration on your machine. The model can be swapped as better or lower-cost options emerge.
+The model runs on your own hardware.  Local deployment keeps records and configuration on your machine. The model can be swapped as better or lower-cost options emerge.
 
 Pinned versions; no automatic updates.  A version update is one of the most common causes of GPU fallback. We pin the version and validate any update before applying it — stability over chasing the latest release.
 
@@ -38189,7 +38189,7 @@ NT$7,840 起 · 蝦皮賣場選購
 
 - 雲端輔助版企業雲端大模型 API 部署 · 依合約 NT$52,600 起（未稅）
 
-- 地端版本地部署，資料不出公司 · 依合約 NT$52,600 起（未稅）
+- 地端版本地部署 · 外部服務仍會連出 · 依合約 NT$52,600 起（未稅）
 
 ### 個人使用 → [看比較表](https://thinkbigtw.com/pricing/personal/)
 
