@@ -500,7 +500,12 @@
     var industrySafe = industry ? sanitizeContactInfo(industry) : '';
 
     /* need 欄位只含勾選項目與產業，不含 email */
-    var needParts = ['取得報價申請（12/17 研討會）'];
+    var consentTime = new Date().toISOString();
+    var needParts = [
+      'consent_version=quote-v2-20261202',
+      'consent_time=' + consentTime,
+      '取得報價申請（12/17 研討會）'
+    ];
     if (items.length > 0) needParts.push('勾選項目：\n' + items.map(function(i){ return '- ' + i; }).join('\n'));
     if (industrySafe) needParts.push('產業：' + industrySafe);
     if (notesSafe) needParts.push('補充說明（已移除聯絡資訊）：' + notesSafe);
@@ -516,9 +521,6 @@
     /* UTM 白名單過濾（只允許 A-Za-z0-9_.-，長度 1–40）*/
     var srcSafe = /^[A-Za-z0-9_.\-]{1,40}$/.test(src) ? src : '';
     if (srcSafe) needParts.push('utm/src=' + srcSafe);
-    var consentTime = new Date().toISOString();
-    needParts.push('consent_version=quote-v2-20261202');
-    needParts.push('consent_time=' + consentTime);
 
     var payload = {
       id: tbUid(),
