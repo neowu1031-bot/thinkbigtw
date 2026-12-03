@@ -402,6 +402,7 @@ bindCheckbox('q3', 'q3');
 
 // ── 切換步驟 ──
 function goTo(step) {
+  frozenPayload = null; // L5: 切換步驟時清空凍結的 payload，確保重送使用最新答案
   document.querySelectorAll('.sv-step').forEach(function(el) { el.classList.remove('active'); });
   var target = document.getElementById('sv-step-' + step);
   if (target) { target.classList.add('active'); target.querySelector('.sv-q').focus(); }
