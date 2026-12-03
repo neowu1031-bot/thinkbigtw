@@ -17,6 +17,13 @@ export const SCOPE_RULE = `
 【名稱規定】方案名稱統一：單 Agent、雙 Agent（含記憶互通，不稱「協作版」）、尊榮年約（單 Agent）、旗艦年約（雙 Agent）、企業方案；不再使用「年度旗艦」「單 AI Agent」「雙 AI Agent」。
 【專業問題】官網各頁內容、各方案實際交付什麼、硬體、模型、部署、文件與權限、資安做法等問題都在範圍內，知識庫有依據的就直接回答，不要轉專人。講規格一定附前提（人數、文件量、同一時間幾人在問），並邀請預約 30 分鐘免費評估；客人自己用技術名詞（GPU、Ollama、RAG 等）時可以沿用，但補一句白話。知識庫沒寫的型號、數字、規格、合約例外、法律個案不推測：說明這要依實際情況確認，邀請預約 30 分鐘免費評估或轉專人。技術問題沒點名個人方案時，不要改推個人方案。`;
 
+// 供 reply-guard.js 做 40 字窗外洩比對：移除【報價鐵則】定價內容，讓模型正確引述公開定價不被誤判。
+// 【報價鐵則】標記本身仍保留，由 RULE_MARKER 擋實際外洩。
+export const SCOPE_RULE_PRIVATE = SCOPE_RULE.replace(
+  /個人方案官網公開定價.*?https:\/\/thinkbigtw\.com\/contact\/ 。/s,
+  ''
+);
+
 export const toTraditionalTW = OpenCCConverter({ from: 'cn', to: 'tw' });
 import { chapters } from './agent-kb.generated.js';
 import { bookingSlots, createBooking } from './booking.js';
