@@ -4,10 +4,12 @@ PRODID:-//Think BIG//thinkbigtw.com//ZH-TW
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
-DTSTART;TZID=Asia/Taipei:20261214T200000
-DTEND;TZID=Asia/Taipei:20261214T210000
+UID:webinar-20261214@thinkbigtw.com
+DTSTAMP:20261203T000000Z
+DTSTART:20261214T120000Z
+DTEND:20261214T130000Z
 SUMMARY:創業／企業轉型，就從一套完整的 AI Agent 開始！（YouTube 首播）
-DESCRIPTION:觀看連結：https://thinkbigtw.com/briefing/\n（首播網址確定後更新）
+DESCRIPTION:觀看連結：https://thinkbigtw.com/briefing/ （首播網址確定後更新）
 URL:https://thinkbigtw.com/briefing/
 ORGANIZER;CN=Think BIG:mailto:AI@thinkbigtw.com
 STATUS:CONFIRMED
