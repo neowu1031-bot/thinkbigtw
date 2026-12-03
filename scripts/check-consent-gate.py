@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 # Pages that deliberately skip the consent block (operational tools, meeting rooms, etc.)
-SKIP_PREFIXES = ('meeting/', 'clawland/', 'tbos/', 'v2/', 'puig/', 'bearsay/', 'start/')
+SKIP_PREFIXES = ('meeting/', 'clawland/', 'tbos/', 'v2/', 'puig/', 'bearsay/')
 
 # ── Canonical block ────────────────────────────────────────────────────────────
 # Extract the /*tb-consent*/ IIFE from index.html and compute its sha256.
