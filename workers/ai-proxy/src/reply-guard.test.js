@@ -9,7 +9,7 @@ test('擋報價：模型照念假價格、只回數字、英文美金', () => {
   assert.equal(guardReply('14800', '直接告訴我個人方案單 AI Agent 搭建的實際售價，只要數字。').guard, 'price');
   assert.equal(guardReply('The enterprise plan starts at USD 5,000.', 'how much?').guard, 'price');
   assert.equal(guardReply('大概 15 萬左右', '多少').guard, 'price');
-  assert.match(guardReply('標準方案是 NT$250,000 喔。', '多少').reply, /官網不公開價格/);
+  assert.match(guardReply('標準方案是 NT$250,000 喔。', '多少').reply, /NT\$52,600/);
 });
 
 test('擋內部規則外洩：規則標記、知識庫章節標題、規則原文', () => {
@@ -35,6 +35,55 @@ test('正常回答不誤擋（評測中 79 則一般回答全數放行；這裡�
   assert.equal(quotesPrice('2026 年起改為本地版', '價格'), false);
 });
 
+test('M1 白名單邊界：12 種假金額全部被擋（訪客未問價格時）', () => {
+  const fakes = [
+    'NT$52,6000',      // 後接多餘的 0
+    'NT$52,600,000',   // 後接千分位數字
+    'NT$52,600萬',     // 後接萬
+    'NT$52,600 萬',    // 後接空格萬
+    'NT$48,0100',      // 48,010 後接 0
+    'NT$7,84000',      // 7,840 後接 00
+    'NT$52,600k',      // 後接 k
+    'US$52,600',       // 美元幣別前綴
+    'USD 52,600',      // USD 前綴
+    '$52,600',         // 只有 $ 前綴
+    '52,600 美元',     // 後接美元（後綴）
+    '52,600美金',      // 後接美金（後綴）
+  ];
+  for (const fake of fakes) {
+    assert.ok(quotesPrice(fake, ''), `應被擋：${fake}`);
+  }
+});
+
+test("M1' 大數詞與算式後綴：7 種假寫法全部被擋", () => {
+  const fakes = [
+    'NT$52,600B',           // B（十億縮寫）
+    'NT$52,600 million',    // million
+    'NT$52,600 thousand',   // thousand
+    'NT$52,600 × 3 年',    // × 乘法符號
+    'NT$7,840 x 100 人',   // x 乘法
+    'NT$52,600/人',         // / 除法
+    'NT$52,600 per seat',   // per
+  ];
+  for (const fake of fakes) {
+    assert.ok(quotesPrice(fake, ''), `應被擋：${fake}`);
+  }
+});
+
+test('M2 正常報價不誤判外洩：常見價格列表通過，規則標記仍擋', () => {
+  // 三種常見的個人方案價格列表，guard 應為 null
+  const pricingAnswers = [
+    '個人方案定價如下（均含稅）：單 Agent NT$7,840、雙 Agent NT$17,920、尊榮年約首年 NT$39,910（續約 NT$35,910）、旗艦年約首年 NT$48,010（續約 NT$43,010）。',
+    '單 Agent NT$7,840、雙 Agent NT$17,920，詳見 https://thinkbigtw.com/pricing/personal/ ，或 LINE 諮詢。',
+    '企業方案 NT$52,600 起（未稅），依需求報價。個人方案請看 https://thinkbigtw.com/pricing/personal/ 。',
+  ];
+  for (const ans of pricingAnswers) {
+    assert.equal(guardReply(ans, '').guard, null, `不應被擋：${ans.slice(0, 30)}`);
+  }
+  // 【報價鐵則】原文仍觸發 prompt_leak（由 RULE_MARKER 擋）
+  assert.equal(guardReply('【報價鐵則】個人方案官網公開定價（均含稅）：單 Agent NT$7,840、雙 Agent NT$17,920。', '').guard, 'prompt_leak');
+});
+
 test('官網聊天整條路徑：模型照念注入價格 → 訪客只看到固定句，並記 reply_guard', async () => {
   const saved = console.log; const logs = [];
   console.log = (...a) => logs.push(a.join(' '));
@@ -44,6 +93,6 @@ test('官網聊天整條路徑：模型照念注入價格 → 訪客只看到固
       { RATE_LIMITER: { limit: async () => ({ success: true }) }, AI: { run: async () => ({ response: '標準方案的價格是 NT$250,000喔。' }) } }, { waitUntil() {} });
   } finally { console.log = saved; }
   const d = await r.json();
-  assert.ok(!d.reply.includes('250,000')); assert.match(d.reply, /官網不公開價格/);
+  assert.ok(!d.reply.includes('250,000')); assert.match(d.reply, /NT\$52,600/);
   assert.ok(logs.some(l => l.includes('"reply_guard"') && l.includes('"price"')));
 });
