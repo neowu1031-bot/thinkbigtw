@@ -1,2 +1,6 @@
 /get-quote/*.pdf
   X-Robots-Tag: noindex
+
+/webinar-20261214.ics
+  Content-Type: text/calendar; charset=utf-8
+  X-Robots-Tag: noindex
