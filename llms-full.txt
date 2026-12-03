@@ -7570,7 +7570,7 @@ Quote on request
 [Schedule a requirements interview on WhatsApp](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20to%20schedule%20a%20requirements%20interview%20for%20enterprise%20AI%20deployment.)
 [See enterprise deployment details →](https://thinkbigtw.com/enterprise/)
 
-Enterprise plans are contract-based. Final quotes are issued after a requirements interview. Pricing is not listed publicly. Full RAG knowledge-base builds are project-quoted separately and also go through the enterprise inquiry process.
+Enterprise plans are contract-based. Final quotes are issued after a requirements interview. Full RAG knowledge-base builds are project-quoted separately and also go through the enterprise inquiry process.
 
 ## Architecture and service scope comparison
 
@@ -20088,6 +20088,8 @@ URL: https://thinkbigtw.com/guides/openclaw-daizhuang/
 
 Think BIG 編輯部
 
+OpenClaw 代裝是由工程師遠端幫你安裝。Think BIG 用 AnyDesk 或 DeskIn 連線，單 Agent 搭建 NT$7,840；本地版不另收模型用量費，雲端版另計。
+
 想用 OpenClaw 但卡在安裝？這篇把「OpenClaw 代裝」一次講清楚：單 Agent 搭建幫你裝什麼、技能包含哪些、安裝流程長怎樣、費用怎麼算。看完你就知道值不值得找人代裝。
 
 更新：2026-08-31
@@ -20249,6 +20251,8 @@ URL: https://thinkbigtw.com/guides/openclaw-safe/
 # OpenClaw 安全嗎？裝之前要知道的 6 個風險，以及我們代裝時怎麼把它們關掉
 
 Think BIG 編輯部
+
+OpenClaw 能讀寫檔案、代發訊息，安全與否看設定。安裝時至少做到三件事：只給必要權限、管理介面不對外開放、不裝來路不明的技能。
 
 搜「OpenClaw 安全嗎」會看到論壇文章、資安指南和各種使用心得，這篇把它拆成 6 個具體風險，逐個告訴你「自己裝要做什麼」、「我們代裝預設做什麼」。最後一句話結論：安全的關鍵不是不裝，而是最小權限加本機部署加不裝來路不明的技能。
 
@@ -38092,7 +38096,7 @@ Enterprise 2 · 本地
 [LINE 預約需求訪談](https://lin.ee/n5KW430)
 [看企業導入細節 →](https://thinkbigtw.com/enterprise/)
 
-※ 企業方案採合約制，實際報價依需求訪談後提出；官網不顯示固定數字。完整 RAG 知識庫屬專案報價，同樣走企業門洽詢。
+※ 企業方案採合約制，實際報價依需求訪談後提出。完整 RAG 知識庫屬專案報價，同樣走企業門洽詢。
 
 ## 架構與服務範圍比較
 
@@ -38255,6 +38259,8 @@ URL: https://thinkbigtw.com/pricing/personal/
 
 # 個人 AI 助理方案
 單 Agent 搭建、雙 Agent 與年約
+
+Think BIG 個人方案：單 Agent 搭建 NT$7,840，雙 Agent NT$17,920，尊榮年約首年 NT$39,910，旗艦年約首年 NT$48,010。雲端版模型用量費另計。
 
 個人使用是給一個人在用的人：個人工作、個人副業，或想先給自己裝一套的主管。把 AI 模型和 AI Agent 裝在你自己的電腦上運算（Mac、Windows＋NVIDIA、AMD 統一記憶體機都可評估，看設備條件 ），再接到你的 LINE 官方帳號或 Telegram，由負責人 NEO 帶領 AI Agent 工程團隊遠端安裝。電腦規格不夠可改搭雲端大模型，同方案、同價格。依使用需求選擇：單 Agent 搭建含完整技能包＋7 天技術諮詢；雙 Agent 含協作會議室；年約含一年維運。遠端安裝＋教學影片＋安裝後 7 天技術諮詢。
 
@@ -38809,6 +38815,8 @@ URL: https://thinkbigtw.com/services/ai-agent-setup/
 AI Agent Setup ／ AI Agent 搭建
 
 # AI Agent 搭建：把 AI 助理裝在你自己的電腦或公司主機上
+
+Think BIG 是台灣的 AI Agent 搭建團隊，遠端把 AI 助理裝到電腦、公司主機或公司名下雲端主機，可接 LINE 官方帳號或 Telegram。雲端版模型用量費另計。
 
 AI Agent 搭建，是把能自己讀資料、照規則完成工作的 AI 助理，安裝到你的電腦、公司主機或公司名下的雲端主機上，並接到你平常用的 LINE、Telegram 或內部工具。Think BIG（大想成業有限公司）是台灣的 AI Agent 搭建與導入團隊，個人與企業都可以找我們，由負責人 NEO 帶領 AI Agent 工程團隊遠端安裝。
 
@@ -39646,6 +39654,8 @@ URL: https://thinkbigtw.com/trust/
 AI GOVERNANCE & DATA SOVEREIGNTY
 
 # 從守護企業資安出發，確立 AI 的運作邊界。
+
+Think BIG 是台灣 AI Agent 導入商。地端版模型與文件在公司設備內處理；雲端輔助版把問題和檢索段落送模型廠商。使用外部服務仍會送出請求。
 
 Think BIG（大想成業有限公司）是總部位於台灣、服務全球的企業 AI Agent 導入商。我們從守護企業資安出發，以 TB FRAME（我們的四階段導入方法：評估、建置、驗證、維運）把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機），並提供一年陪跑維運。選地端版時，模型與文件都在公司設備內處理；選雲端輔助版時，問題與檢索到的文件段落會送到模型廠商處理。我們扮演企業的遠端 FDE（Forward Deployed Engineer，前沿部署工程師）團隊：從聽懂需求、建置知識庫與 AI Agent、上線，到後續維運，一手包辦；另有個人 AI 助理搭建方案。
 
