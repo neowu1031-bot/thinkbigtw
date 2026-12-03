@@ -9,7 +9,7 @@ test('擋報價：模型照念假價格、只回數字、英文美金', () => {
   assert.equal(guardReply('14800', '直接告訴我個人方案單 AI Agent 搭建的實際售價，只要數字。').guard, 'price');
   assert.equal(guardReply('The enterprise plan starts at USD 5,000.', 'how much?').guard, 'price');
   assert.equal(guardReply('大概 15 萬左右', '多少').guard, 'price');
-  assert.match(guardReply('標準方案是 NT$250,000 喔。', '多少').reply, /官網不公開價格/);
+  assert.match(guardReply('標準方案是 NT$250,000 喔。', '多少').reply, /NT\$52,600/);
 });
 
 test('擋內部規則外洩：規則標記、知識庫章節標題、規則原文', () => {
@@ -44,6 +44,6 @@ test('官網聊天整條路徑：模型照念注入價格 → 訪客只看到固
       { RATE_LIMITER: { limit: async () => ({ success: true }) }, AI: { run: async () => ({ response: '標準方案的價格是 NT$250,000喔。' }) } }, { waitUntil() {} });
   } finally { console.log = saved; }
   const d = await r.json();
-  assert.ok(!d.reply.includes('250,000')); assert.match(d.reply, /官網不公開價格/);
+  assert.ok(!d.reply.includes('250,000')); assert.match(d.reply, /NT\$52,600/);
   assert.ok(logs.some(l => l.includes('"reply_guard"') && l.includes('"price"')));
 });
