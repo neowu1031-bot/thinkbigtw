@@ -8013,9 +8013,11 @@ URL: https://thinkbigtw.com/en/privacy/
 
 # Think BIG Privacy Policy
 
-Last updated: December 1, 2026
+Last updated: December 3, 2026
 
 [中文版](https://thinkbigtw.com/privacy.html)
+
+This English version is provided for convenience. If it differs from the Traditional Chinese version at thinkbigtw.com/privacy.html, the Traditional Chinese version prevails.
 
 ## 1. Who is responsible
 
@@ -8031,7 +8033,9 @@ Identity and contact: name, email, phone / WhatsApp handle, company name and bus
 
 To deliver the Services and support you; to reply to enquiries; to process payments and issue invoices; to send you information you asked for (you can opt out at any time); to measure website traffic and improve our services; and to meet legal obligations. Our legal basis under GDPR, where it applies, is mainly performance of a contract (Art. 6(1)(b)), plus legitimate interests for site analytics and security, and consent where we ask for it.
 
-Marketing and how to say no.  When we use your personal data for marketing, we give you a free way to refuse at the time of the first marketing message: reply "unsubscribe" to the email, or email AI@thinkbigtw.com with "unsubscribe" in the subject line; on our LINE official account you can block us at any time or tell us in writing. Within 2 business days of receiving your request we stop using your personal data for any marketing, on every channel, and add your contact detail to a do-not-contact list that we keep only so we do not contact you again. Contact details you give us through an enquiry, the quick request form, an event sign-up or our AI assistant are used only to reply to that request or to send notices about that event, and are not added to marketing lists. The exception is sign-ups for our 14 December 2026 online seminar (on our website or ACCUPASS), requests made on our Get a Quote page, and planning guide requests submitted at /checklist/: when you submit these, we tell you that we will also email you about AI adoption, events and our services, and you can unsubscribe from any email at any time.
+Marketing and how to say no.  When we use your personal data for marketing, we give you a free way to refuse at the time of the first marketing message: reply "unsubscribe" to the email, or email AI@thinkbigtw.com with "unsubscribe" in the subject line; on our LINE official account you can block us at any time or tell us in writing. Within 2 business days of receiving your request we stop using your personal data for any marketing, on every channel, and add your contact detail to a do-not-contact list that we keep only so we do not contact you again. Contact details you give us through an enquiry, the quick request form, an event sign-up, our AI assistant or a comment in our YouTube live or premiere chat are used only to reply to that request or to send notices about that event, and are not added to marketing lists. The exception is sign-ups for our 14 December 2026 online seminar (on our website or ACCUPASS), requests made on our Get a Quote page, and planning guide requests submitted at /checklist/: when you submit these, we tell you that we will also email you about AI adoption, events and our services, and you can unsubscribe from any email at any time. To start receiving marketing again after unsubscribing, email AI@thinkbigtw.com from the email address you unsubscribed with. To prevent someone else from cancelling your unsubscribe, ticking a consent box again on one of our website forms does not cancel it.
+
+Unsubscribe and restore records.  When you unsubscribe, or write to us asking to resume, we keep your email address or LINE identifier, the time and scope of the unsubscribe or restore (marketing only, or everything), and what it was based on (for example, the reference number of your email). We use this record only to make sure we do not send you what you have refused and, if needed, to show that we acted on your request. We do not use it for marketing or anything else, and it does not include your name, company or enquiry. So that your unsubscribe keeps working, we keep this record even after you ask us to delete your personal data, until 5 years after we stop sending any marketing at all.
 
 ## 4. Who receives it, and where
 
@@ -8061,6 +8065,10 @@ Our website chat and the “AI Experience” demo send what you type to a third-
 Enquiry form submissions are processed with AI assistance; the AI service provider for enquiry handling is Anthropic PBC (USA). MiniMax and OpenAI services are used for internal notifications and collaboration. Please do not include passwords, keys, payment details or confidential documents in your submission.
 
 Planning guide request (/checklist/).  When you fill in your email address and name at /checklist/ and tick the consent box, Think BIG (Think BIG Make it Real CO., LTD.) will: ① email you the "AI Company Department Build Plan" (the document you requested); ② send you Think BIG AI-adoption news, event and service information by email afterwards (marketing). Purpose ② is disclosed before you submit; it takes effect when you tick consent and press Send. We keep your data until you unsubscribe or ask us to delete it. After you unsubscribe from marketing, we stop sending marketing emails and keep only your email address on a do-not-contact list; all other data is deleted within 14 days. After unsubscribing from marketing, ① (the guide) is still sent if delivery has not yet occurred; to stop that too, reply "全部退訂" (unsubscribe all). Every email includes an unsubscribe option; unsubscribing is free, effective within 2 business days. Email is required; without it we cannot send the guide. Recipients and regions as described in Section 4 of this policy; we use an email service provider to send. Tracking pixels (e.g. Meta Pixel, loaded only with your consent) will not receive your email address. We use AI tools to process and respond; providers as listed in Section 4. For enquiries, corrections or deletion, contact AI@thinkbigtw.com ; we will respond within 14 days.
+
+Seminar sign-ups via ACCUPASS.  If you signed up for our 14 December 2026 online seminar on ACCUPASS, your name and email address were provided to us, as the organiser, by ACCUPASS through its sign-up process (indirect collection). We tell you this source again in the first email we send you. ACCUPASS requires a mobile number, but we do not use it to contact you and do not keep it in our lists. We use your email address to send notices and materials for the seminar (confirmation, viewing link, reminders, replay link and the “AI Company Department Build Plan” after the premiere) and, as stated on the ACCUPASS event page before you signed up, news about AI adoption, events and our services afterwards (marketing). We keep your data until you unsubscribe or ask us to delete it; after you unsubscribe from marketing we keep only your email address on our do-not-contact list, and other sign-up data is deleted within 14 days. Every email includes an unsubscribe option. For access, correction or deletion, email AI@thinkbigtw.com ; we will respond within 14 days.
+
+YouTube live and premiere chat.  Controller: Think BIG (Think BIG Make it Real CO., LTD.). During live streams and premieres on the official Think BIG YouTube channel, we use an internal tool to read the public chat messages, including display name, YouTube channel ID, message text and time. We use them only to: ① answer questions in the chat in real time; ② sort quote or partnership requests; and ③ reply to people who make a request in the chat. We do not read profile pictures, membership or Super Chat amounts; we do not give these messages to third parties; and we do not send them to AI models. The records are kept on devices we control and are deleted automatically within 30 days from the day of the stream. Any email address or phone number you post in the chat is used only to reply to the request in that message and is not added to marketing lists; once we contact you about your request, our correspondence and your contact details are kept under the enquiry rules in this section (until you ask us to delete them) and are still not added to marketing lists. For access, correction or deletion, email AI@thinkbigtw.com ; we will respond within 14 days. Chat messages are also shown publicly on YouTube and are handled under YouTube’s terms of service and privacy policy. Please do not post your phone number or other contact details publicly in the chat; to request a quote, use the Get a Quote page on our website.
 
 ## 7. Security
 
@@ -8107,13 +8115,19 @@ Client details, project documents and final client communications 5 years after 
 
 Work, progress, Q&A and review records, including our logs of remote work 2 years after the project ends
 
+Waiting records on client project pages (who each step is waiting on, and since when) and copies of the related notification emails 2 years after the project ends; the online copy on the project page is deleted automatically about 13 months after its last update
+
 Records of requests you make about your data, and of data incidents 5 years
 
-Do-not-contact list (after you refuse marketing) Only the contact detail needed to avoid contacting you again, until you agree to hear from us again
+Do-not-contact list (after you refuse marketing) Only the contact detail needed to avoid contacting you again, until you write to us asking to resume (ticking a consent box on a website form again does not count; see Section 3)
+
+Unsubscribe and restore records (email address or LINE identifier, time, scope, basis) Until 5 years after we stop sending any marketing at all; kept even after you ask us to delete your personal data, so that your unsubscribe keeps working (Section 3)
 
 Threads engagement tool review records 30 days, then deleted automatically (Section 11)
 
 Instagram comment-keyword DM records The Instagram user ID is cleared 30 days after each comment is closed; the whole record is deleted 180 days after it is closed; the hashed do-not-message list is deleted 30 days after the feature is discontinued (Section 11)
+
+YouTube live and premiere chat records (display name, channel ID, message text and time) 30 days from the day of the stream, then deleted automatically; if we contact you about your request, the correspondence and your contact details are kept under the website enquiry rules (Section 6)
 
 Conversation context held by messaging apps Cleared after about 30 minutes of inactivity, at most 2 hours (Section 6)
 
@@ -38670,7 +38684,7 @@ tb_consent 本公司（瀏覽器 localStorage，非 Cookie） 記住您在 Cooki
 
 ## 八、政策修訂
 
-本公司得視需要修訂本政策,修訂後將公布於本頁面,並更新生效日期。
+本公司得視需要修訂本政策,修訂後將公布於本頁面,並更新生效日期。本政策另有英文版(thinkbigtw.com/en/privacy/),僅供參考;兩個版本內容不一致時,以中文版為準。
 
 ## 九、AI 客服對話
 
