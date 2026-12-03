@@ -23,8 +23,8 @@ const MONEY = /(?:NT\s?\$|US\s?\$|NTD|TWD|USD|新台幣|台幣|美金|美元|\$)
 const PRICE_ASK = /價|錢|多少|費用|收費|報價|預算|price|cost|how much|quote|fee/i;
 const BARE_NUMBER = /(?<![\d.\/:#A-Za-z-])(?:\d{1,3}(?:[,，]\d{3})+|\d{3,7})(?![\d%.,，\/:A-Za-z]|\s*(?:頁|份|人|位|名|天|日|個月|月|年|秒|分鐘|小時|GB|TB|MB|B\b|字|支|組|次|筆|則|台|張|週|歲|號|%|％|token))/;
 // 官網公開定價白名單：僅匹配 NT$ 前綴、前後無額外數字或單位，合法報價不觸發 MONEY 防線。
-// 前面排除：英數字、$ ＄ . , ；後面排除：數字、千分位後接數字、萬千億百萬 k K M 美元 美金 USD。
-const OFFICIAL_PRICE = /(?<![\w$＄.,，])NT\s?\$\s?(?:7[,，]?840|17[,，]?920|39[,，]?910|35[,，]?910|48[,，]?010|43[,，]?010|52[,，]?600)(?!\d|[,，.]\d|\s*(?:萬|千|億|百萬|[kKmM]\b|美元|美金|USD))/g;
+// 前面排除：英數字、$ ＄ . , ；後面排除：數字、千分位後接數字、萬千億百萬 kKMBbn + 英文大數詞 + 算式符號/per。
+const OFFICIAL_PRICE = /(?<![\w$＄.,，])NT\s?\$\s?(?:7[,，]?840|17[,，]?920|39[,，]?910|35[,，]?910|48[,，]?010|43[,，]?010|52[,，]?600)(?!\d|[,，.]\d|\s*(?:萬|千|億|百萬|[kKmMBb]\b|billion\b|million\b|thousand\b|bn\b|mn\b|per\b|[×xX*\/]))/gi;
 const ALLOWED_NUMBERS = /62136066|thinkbigtw\.com\S*|lin\.ee\/\S+|shopee\.tw\/\S+|https?:\/\/\S+/g;
 
 export function quotesPrice(reply, latestUser = '') {

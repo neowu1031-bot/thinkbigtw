@@ -55,6 +55,21 @@ test('M1 白名單邊界：12 種假金額全部被擋（訪客未問價格時�
   }
 });
 
+test("M1' 大數詞與算式後綴：7 種假寫法全部被擋", () => {
+  const fakes = [
+    'NT$52,600B',           // B（十億縮寫）
+    'NT$52,600 million',    // million
+    'NT$52,600 thousand',   // thousand
+    'NT$52,600 × 3 年',    // × 乘法符號
+    'NT$7,840 x 100 人',   // x 乘法
+    'NT$52,600/人',         // / 除法
+    'NT$52,600 per seat',   // per
+  ];
+  for (const fake of fakes) {
+    assert.ok(quotesPrice(fake, ''), `應被擋：${fake}`);
+  }
+});
+
 test('M2 正常報價不誤判外洩：常見價格列表通過，規則標記仍擋', () => {
   // 三種常見的個人方案價格列表，guard 應為 null
   const pricingAnswers = [
