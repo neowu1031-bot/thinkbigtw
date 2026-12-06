@@ -8,8 +8,13 @@ Changes vs previous version:
 - I1: also detect pages loading via full googletagmanager.com/gtag/js URL
 - I1: order check upgraded to regex-based position matching (avoids false positives)
 - I1: canonical hash hardcoded as sentinel; mismatch means index.html changed unexpectedly
-- I2: meeting/ image src URLs must be https:// or blob: (no mixed-content / bare relative paths)
-- I3: /v2/ and meeting/ must not load Google Fonts from fonts.googleapis.com without consent wrapper
+- I2: meeting/ image URLs (<img src>, any srcset, <source src>, <video poster>) must be https://, blob: or data:;
+      CSS url() in meeting/ may additionally be a same-origin root-relative path (/assets/...), never //host or http:
+- I3: no HTML/CSS/JS page may reference fonts.googleapis.com / fonts.gstatic.com at all (static <link>,
+      preconnect, @import, url(), or script). Google Fonts must not load before consent; a page that injects
+      fonts only after consent must be listed in I3_ALLOWLIST (needs AEGIS review). The tb-consent marker is
+      NOT accepted as proof: it only sets gtag consent defaults and does not block a <link> to Google Fonts.
+- L2: gtag('config' / gtag("config" both recognised for the order check
 """
 import hashlib
 import re
@@ -54,7 +59,7 @@ _GTAG_RE = re.compile(
 
 # ── Order check regex ────────────────────────────────────────────────────────
 _CONSENT_RE  = re.compile(r'/\*tb-consent\*/')
-_CONFIG_RE   = re.compile(r"gtag\('config'")
+_CONFIG_RE   = re.compile(r"""gtag\(\s*['"]config['"]""")
 
 violations = []
 order_violations = []
@@ -117,39 +122,79 @@ if stale_violations:
     print('Fix: copy the /*tb-consent*/ block verbatim from index.html to each page.')
     failed = True
 
-# ── I2: meeting/ image src must be https:// or blob: ────────────────────────
-_IMG_SRC_RE = re.compile(r'''<img\b[^>]*\bsrc=['"]([^'"]+)['"]''', re.IGNORECASE)
+# ── I2: meeting/ image URLs must be https://, blob: or data: ────────────────
+_I2_OK = ('https://', 'blob:', 'data:')
+_I2_ATTR_RES = (
+    re.compile(r"""<img\b[^>]*?\bsrc\s*=\s*(['"])(.+?)\1""", re.IGNORECASE | re.DOTALL),
+    re.compile(r"""<source\b[^>]*?\bsrc\s*=\s*(['"])(.+?)\1""", re.IGNORECASE | re.DOTALL),
+    re.compile(r"""<video\b[^>]*?\bposter\s*=\s*(['"])(.+?)\1""", re.IGNORECASE | re.DOTALL),
+)
+_I2_SRCSET_RE = re.compile(r"""\bsrcset\s*=\s*(['"])(.+?)\1""", re.IGNORECASE | re.DOTALL)
+_I2_CSSURL_RE = re.compile(r"""url\(\s*(['"]?)([^'")]+?)\1\s*\)""", re.IGNORECASE)
+# JS string concatenation inside markup (e.g. src="'+esc(a.url)+'") is runtime data, not a static URL
+_I2_DYNAMIC = re.compile(r"""^['"]?\s*\+""")
+
+
+def _i2_bad(url, allow_root_relative=False):
+    u = url.strip()
+    if not u or _I2_DYNAMIC.match(u):
+        return False
+    if u.lower().startswith(_I2_OK):
+        return False
+    if allow_root_relative and u.startswith('/') and not u.startswith('//'):
+        return False
+    return True
+
+
 img_violations = []
 for p in ROOT.glob('meeting/**/*.html'):
     rel = p.relative_to(ROOT).as_posix()
     text = p.read_text(encoding='utf-8', errors='ignore')
-    for m in _IMG_SRC_RE.finditer(text):
-        src = m.group(1)
-        if not (src.startswith('https://') or src.startswith('blob:') or src.startswith('data:')):
-            img_violations.append(f'{rel}: {src[:80]}')
+    for rx in _I2_ATTR_RES:
+        for m in rx.finditer(text):
+            if _i2_bad(m.group(2)):
+                img_violations.append(f'{rel}: {m.group(2)[:80]}')
+    for m in _I2_SRCSET_RE.finditer(text):
+        val = m.group(2).strip()
+        cands = [val] if val.lower().startswith('data:') else re.split(r',\s+', val)
+        for c in cands:
+            url = c.strip().split()[0] if c.strip() else ''
+            if _i2_bad(url):
+                img_violations.append(f'{rel}: srcset {url[:80]}')
+    for m in _I2_CSSURL_RE.finditer(text):
+        if _i2_bad(m.group(2), allow_root_relative=True):
+            img_violations.append(f'{rel}: url({m.group(2)[:80]})')
 
 if img_violations:
-    print(f'FAIL (I2): {len(img_violations)} meeting/ img src not https/blob/data:')
+    print(f'FAIL (I2): {len(img_violations)} meeting/ image URL(s) not https://, blob: or data:')
     for v in img_violations:
         print(' ', v)
     failed = True
 
-# ── I3: /v2/ and meeting/ must not load bare Google Fonts without consent ────
-_FONTS_RE = re.compile(r'fonts\.googleapis\.com')
+# ── I3: Google Fonts must never load before consent ─────────────────────────
+# Any reference in site HTML/CSS/JS counts (link, preconnect, @import, url(), script). Server-side code
+# (workers/, e.g. CSP header lists) and this script are excluded. Pages that inject Google Fonts only
+# after consent go in I3_ALLOWLIST — empty today; adding one needs AEGIS review.
+I3_ALLOWLIST = frozenset()
+_FONTS_RE = re.compile(r'fonts\.(googleapis|gstatic)\.com', re.IGNORECASE)
+_I3_EXCLUDE = ('.git/', 'node_modules/', 'workers/', 'scripts/')
 fonts_violations = []
-for prefix_dir in ('v2', 'meeting'):
-    for p in ROOT.glob(f'{prefix_dir}/**/*.html'):
+for ext in ('html', 'css', 'js', 'mjs'):
+    for p in ROOT.rglob(f'*.{ext}'):
         rel = p.relative_to(ROOT).as_posix()
+        if rel.startswith(_I3_EXCLUDE) or rel in I3_ALLOWLIST:
+            continue
         text = p.read_text(encoding='utf-8', errors='ignore')
-        if _FONTS_RE.search(text) and 'tb-consent' not in text:
+        if _FONTS_RE.search(text):
             fonts_violations.append(rel)
 
 if fonts_violations:
-    print(f'FAIL (I3): {len(fonts_violations)} v2//meeting/ page(s) load Google Fonts without consent wrapper:')
+    print(f'FAIL (I3): {len(fonts_violations)} page(s) reference Google Fonts (would load before consent):')
     for v in sorted(fonts_violations):
         print(' ', v)
     print()
-    print('Fix: wrap Google Fonts <link> inside the tb-consent gate or use a self-hosted subset.')
+    print('Fix: remove the Google Fonts <link>/@import (use system fonts or self-hosted files),')
+    print('or inject the stylesheet only after consent and add the page to I3_ALLOWLIST (AEGIS review).')
     failed = True
 
 if failed:
