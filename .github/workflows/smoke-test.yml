@@ -17,9 +17,19 @@ jobs:
       - name: Worker - /health
         run: curl -fsS https://moneyradar-ai-proxy.thinkbigtw.workers.dev/health | grep -q '"ok":true'
       - name: Worker - /quote ASML.AS
-        run: curl -fsS 'https://moneyradar-ai-proxy.thinkbigtw.workers.dev/quote?symbol=ASML.AS' | grep -q '"price"'
+        run: |
+          for i in 1 2 3; do
+            curl -fsS 'https://moneyradar-ai-proxy.thinkbigtw.workers.dev/quote?symbol=ASML.AS' | grep -q '"price"' && exit 0
+            echo "attempt $i failed"; [ "$i" -lt 3 ] && sleep 10
+          done
+          exit 1
       - name: Worker - /quote BHP.AX
-        run: curl -fsS 'https://moneyradar-ai-proxy.thinkbigtw.workers.dev/quote?symbol=BHP.AX' | grep -q '"price"'
+        run: |
+          for i in 1 2 3; do
+            curl -fsS 'https://moneyradar-ai-proxy.thinkbigtw.workers.dev/quote?symbol=BHP.AX' | grep -q '"price"' && exit 0
+            echo "attempt $i failed"; [ "$i" -lt 3 ] && sleep 10
+          done
+          exit 1
       - name: Worker - /chat
         run: |
           curl -fsS -X POST -H 'Content-Type: application/json' \
