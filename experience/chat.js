@@ -100,7 +100,7 @@ function renderTool(step){
 function replyForCards(reply,steps){
  const hasCard=Array.isArray(steps)&&steps.slice(0,3).some(step=>step&&typeof step.title==='string'&&typeof step.action==='string');
  // 卡片顯示在回覆上方；沒有卡片時移除指向符號。
- return reply.replace(/👇\uFE0F?/gu,hasCard?'👆':'').trim();
+ return reply.replace(/\u{1F447}\uFE0F?/gu,hasCard?'\u{1F446}':'').trim();
 }
 function addSteps(steps){
  if(!Array.isArray(steps))return;
