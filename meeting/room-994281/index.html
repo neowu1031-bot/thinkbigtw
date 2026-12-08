@@ -7,8 +7,6 @@
 <title>Meeting Room — Think BIG</title>
 <meta name="description" content="Think BIG 跨 Agent 會議室即時儀表板">
 <link rel="icon" href="/images/logo-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Azeret+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#ffffff; --gray:#f0f0f0; --ink:#1a1a1a; --pink:#f8c8d8; --red:#e8422a;
@@ -189,7 +187,7 @@ function splitAttach(content){
 }
 function attHtml(atts){
   return atts.map(a => {
-    if(a.kind==="image") return '<div class="att"><img src="'+esc(a.url)+'" loading="lazy" onclick="window.open(this.src)"></div>';
+    if(a.kind==="image") return '<div class="att"><img src="'+esc(a.url)+'" loading="lazy" alt="'+esc(a.name||'')+'" onclick="window.open(this.src)"></div>';
     if(a.kind==="video") return '<div class="att"><video src="'+esc(a.url)+'" controls playsinline></video></div>';
     const ic = /\.pdf$/i.test(a.name)?"PDF":/\.(xls|xlsx|csv)$/i.test(a.name)?"XLS":/\.(zip|rar|7z)$/i.test(a.name)?"ZIP":"FILE";
     return '<div class="att"><a class="file" href="'+esc(a.url)+'" target="_blank" rel="noopener"><span class="ic">'+ic+'</span><span class="fn">'+esc(a.name||"檔案")+'</span></a></div>';
