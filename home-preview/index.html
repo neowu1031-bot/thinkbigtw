@@ -3,1417 +3,526 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Think BIG — 一人公司，一支 AI 團隊</title>
-<meta name="description" content="大想成業有限公司：NEO 負責人，搭配一整支 AI Agent 工程團隊。企業 AI Agent 導入、個人 AI 助理安裝，全程交給 AI 團隊執行。"/>
+<title>台灣企業 AI Agent 導入與治理 | Think BIG</title>
+<meta name="description" content="Think BIG（大想成業有限公司）是台灣的 AI Agent 導入團隊，服務個人與企業。把 AI Agent 建在你的設備或公司名下的雲端主機，個人方案 NT$7,840 起，公司方案 NT$52,600 起（未稅）。"/>
+<link href="https://thinkbigtw.com/" rel="canonical"/>
 <meta name="robots" content="noindex"/>
-<link rel="icon" href="/favicon.ico"/>
-<!-- 預覽稿：僅供 GM 審核，不對外部署 -->
+<script type="application/ld+json">{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "@id":"https://thinkbigtw.com/#organization",
+  "name":"Think BIG",
+  "legalName":"大想成業有限公司",
+  "founder":{"@type":"Person","name":"NEO","jobTitle":"負責人"},
+  "url":"https://thinkbigtw.com/",
+  "logo":{"@type":"ImageObject","url":"https://thinkbigtw.com/images/logo-nobg.png"},
+  "email":"AI@thinkbigtw.com",
+  "vatID":"62136066",
+  "areaServed":"Worldwide",
+  "sameAs":["https://www.instagram.com/think_big_ai/","https://www.youtube.com/@think_big_ai_tw","https://lin.ee/n5KW430"]
+}</script>
 <style>
-/* ═══════════════════════════════════════════════
-   Think BIG 首頁改版原型 2026-12-08
-   品牌：大人精品 × 極簡 × 科技 × 未來感
-   主色：#f7f6f2（暖米白）/ #161618（深近黑）
-   點綴：#b94d75（粉紅）
-   ═══════════════════════════════════════════════ */
-
-*, *::before, *::after { box-sizing: border-box; }
-
-:root {
-  --bg:       #f7f6f2;
-  --bg-dark:  #161618;
-  --bg-card:  #ffffff;
-  --ink:      #1c1c1f;
-  --ink-mid:  #585558;
-  --ink-muted:#8a878a;
-  --border:   #e2dfd9;
-  --border-dark: #2f2f32;
-  --pink:     #b94d75;
-  --pink-light:#f2d9e3;
-  --radius-sm:6px;
-  --radius-md:12px;
-  --radius-lg:20px;
-  --shadow-card: 0 1px 3px rgba(0,0,0,.06), 0 4px 16px rgba(0,0,0,.04);
-  --max-w:    1240px;
-  --font: -apple-system, BlinkMacSystemFont, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+/* ═══════════════════════════════════════════
+   Think BIG — 形象首頁 v2  2026-12-08
+   腦袋開場 → THINK BIG 浮出 → 選單
+   純 HTML/CSS/Canvas，零外部依賴
+   ═══════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box}
+html,body{
+  margin:0;padding:0;
+  width:100%;max-width:100vw;
+  overflow:hidden; /* locked during animation */
+  background:#09090b;
+  color:#f4f3f8;
+  font-family:-apple-system,BlinkMacSystemFont,'PingFang TC','Noto Sans TC','Microsoft JhengHei',sans-serif;
+  -webkit-font-smoothing:antialiased;
 }
+body.menu-open{overflow-y:auto;overflow-x:hidden;}
 
-html { scroll-behavior: smooth; }
+/* SR-only H1 for SEO */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
 
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--font);
-  font-size: 16px;
-  line-height: 1.75;
-  -webkit-font-smoothing: antialiased;
+/* ═══ STAGE — full-screen canvas ═══ */
+#tb-stage{
+  position:fixed;inset:0;
+  z-index:0;
+  overflow:hidden;
 }
-
-h1,h2,h3,h4,p,ul,ol,figure { margin: 0; }
-a { color: inherit; text-decoration: none; }
-img { display: block; max-width: 100%; }
-button { cursor: pointer; font-family: inherit; }
-
-/* ── Skip link ── */
-.skip-link {
-  position: absolute; top: -100px; left: 20px;
-  background: var(--bg-card); padding: 10px 16px;
-  border-radius: var(--radius-sm); z-index: 999;
-  font-size: 14px; font-weight: 600;
+/* Star canvas layer */
+#tb-stars{
+  position:absolute;inset:0;width:100%;height:100%;
+  pointer-events:none;
 }
-.skip-link:focus { top: 10px; }
-
-/* ══════════════════════════════
-   NAV
-══════════════════════════════ */
-#tb-nav {
-  position: sticky; top: 0; z-index: 80;
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 24px;
-  padding: 0 max(24px, min(64px, calc((100vw - var(--max-w)) / 2)));
-  height: 60px;
-  background: rgba(247,246,242,.88);
-  backdrop-filter: blur(16px) saturate(1.4);
-  -webkit-backdrop-filter: blur(16px) saturate(1.4);
-  border-bottom: 1px solid var(--border);
+/* Neural-net hero3d layer — centred sphere */
+.tb-hero3d-wrap{
+  position:absolute;
+  left:50%;top:50%;
+  transform:translate(-50%,-50%);
+  width:min(90vw,700px);
+  height:min(90vw,700px);
+  border-radius:50%;
+  overflow:hidden;
+  opacity:0;
+  transition:opacity 1.2s ease;
+  pointer-events:none;
 }
-
-.tb-logo img { height: 28px; width: auto; }
-
-.nav-links {
-  display: flex; align-items: center; gap: 2px;
-  list-style: none; padding: 0;
+.tb-hero3d-wrap.glow-in{opacity:1;}
+/* hero3d container element expected by hero.js */
+.tb-hero3d{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  min-height:0;max-height:none;
+  border:none;border-bottom:none;
+  background:transparent;
+  overflow:hidden;
 }
-.nav-links a {
-  display: block;
-  padding: 6px 11px;
-  font-size: 13px; font-weight: 550;
-  color: var(--ink-mid);
-  border-radius: var(--radius-sm);
-  transition: color .15s, background .15s;
-  letter-spacing: .01em;
-}
-.nav-links a:hover { color: var(--ink); background: rgba(0,0,0,.04); }
-.nav-links .nav-cta a {
-  background: var(--ink); color: #fff;
-  padding: 7px 14px; font-weight: 650;
-}
-.nav-links .nav-cta a:hover { background: #2e2e31; }
+/* override hero3d gradient — we want the nodes centred without side fade */
+.tb-hero3d .tb-hero3d-visual::after{display:none;}
+.tb-hero3d canvas{width:100%;height:100%;opacity:0;transition:opacity .35s ease;}
+.tb-hero3d.ready canvas{opacity:1;}
 
-/* hamburger hidden on desktop */
-.nav-toggle { display: none; }
-
-@media (max-width: 860px) {
-  .nav-links { display: none; }
-  .nav-toggle {
-    display: grid; place-items: center;
-    width: 40px; height: 40px;
-    border: 1px solid var(--border); border-radius: var(--radius-sm);
-    background: transparent; color: var(--ink);
-    gap: 5px; padding: 10px;
-    flex-direction: column;
-  }
-  .nav-toggle span {
-    display: block; width: 20px; height: 1.5px;
-    background: var(--ink); border-radius: 2px;
-    transition: transform .2s, opacity .2s;
-  }
+/* Soft radial glow behind the neural net */
+.brain-glow{
+  position:absolute;inset:0;
+  border-radius:50%;
+  background:radial-gradient(ellipse 60% 60% at 50% 50%,
+    rgba(185,77,117,.18) 0%,
+    rgba(100,40,80,.10) 40%,
+    transparent 70%);
+  pointer-events:none;
+  opacity:0;
+  transition:opacity 1.5s ease;
 }
+.brain-glow.visible{opacity:1;}
 
-/* ══════════════════════════════
-   HERO — dark, full bleed
-══════════════════════════════ */
-.hero {
-  background: var(--bg-dark);
-  color: #f0eff4;
-  padding: 100px max(24px, min(80px, calc((100vw - var(--max-w)) / 2))) 90px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 64px;
-  align-items: center;
-  min-height: 580px;
-  position: relative;
-  overflow: hidden;
+/* ═══ WORDMARK layer ═══ */
+#tb-wordmark{
+  position:fixed;
+  left:0;right:0;
+  bottom:calc(50% - clamp(100px,16vw,180px));
+  display:flex;align-items:baseline;justify-content:center;
+  gap:0.1em;
+  z-index:20;
+  pointer-events:none;
+  user-select:none;
+}
+.tb-letter{
+  display:inline-block;
+  font-size:clamp(48px,9.5vw,130px);
+  font-weight:800;
+  letter-spacing:-.03em;
+  line-height:1;
+  color:#f0eef4;
+  opacity:0;
+  will-change:transform,opacity;
+  transform:translate(var(--tx,0px),var(--ty,80px)) scale(.7);
+  transition:none;
+}
+.tb-letter.big-group{color:#b94d75;}
+.tb-space{display:inline-block;width:0.28em;}
+
+/* Light sweep — passes over wordmark after letters land */
+#tb-sweep{
+  position:fixed;inset:0;z-index:25;
+  background:linear-gradient(100deg,
+    transparent 0%,transparent 35%,
+    rgba(255,255,255,.14) 50%,
+    transparent 65%,transparent 100%);
+  transform:translateX(-130%);
+  opacity:0;pointer-events:none;
+  transition:none;
 }
 
-/* subtle grid pattern */
-.hero::before {
-  content: '';
-  position: absolute; inset: 0;
-  background-image:
-    linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
-  background-size: 48px 48px;
-  pointer-events: none;
+/* Tagline */
+#tb-tagline{
+  position:fixed;
+  left:0;right:0;
+  top:calc(50% + clamp(60px,10vw,120px));
+  text-align:center;
+  font-size:clamp(11px,1.5vw,16px);
+  font-weight:500;letter-spacing:.22em;text-transform:uppercase;
+  color:#5e5b63;
+  z-index:20;pointer-events:none;
+  opacity:0;transform:translateY(8px);
+  transition:opacity .6s ease,transform .6s ease;
+}
+#tb-tagline.visible{opacity:1;transform:none;}
+
+/* ═══ SKIP ═══ */
+#tb-skip{
+  position:fixed;bottom:28px;right:max(20px,env(safe-area-inset-right));
+  z-index:60;
+  background:rgba(255,255,255,.07);
+  color:#9e9ba3;border:1px solid rgba(255,255,255,.12);
+  border-radius:40px;padding:8px 20px;
+  font-size:12px;font-weight:600;letter-spacing:.06em;
+  cursor:pointer;font-family:inherit;
+  transition:background .2s,color .2s;
+  opacity:0;animation:fade-skip .4s ease .6s forwards;
+}
+#tb-skip:hover{background:rgba(255,255,255,.14);color:#e0dde5;}
+@keyframes fade-skip{to{opacity:1;}}
+
+/* ═══ MENU ═══ */
+#tb-menu{
+  position:fixed;inset:0;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:clamp(20px,5vh,60px) max(20px,env(safe-area-inset-left));
+  z-index:40;
+  opacity:0;pointer-events:none;
+  transition:opacity .6s cubic-bezier(.2,.8,.2,1);
+  overflow-y:auto;overflow-x:hidden;
+  background:rgba(9,9,11,.85);
+  backdrop-filter:blur(20px) saturate(1.4);
+  -webkit-backdrop-filter:blur(20px) saturate(1.4);
+}
+#tb-menu.visible{opacity:1;pointer-events:auto;}
+
+.menu-logo{
+  margin-bottom:clamp(16px,3vh,32px);
+  opacity:0;transform:translateY(-8px);
+  transition:opacity .5s ease,transform .5s ease;
+}
+#tb-menu.visible .menu-logo{opacity:1;transform:none;transition-delay:.08s;}
+.menu-logo img{height:26px;width:auto;}
+.menu-logo-text{font-size:20px;font-weight:800;letter-spacing:-.03em;color:#f0eef4;}
+.menu-logo-text span{color:#b94d75;}
+
+.menu-eyebrow{
+  font-size:11px;font-weight:650;letter-spacing:.16em;text-transform:uppercase;
+  color:#5e5b63;margin-bottom:clamp(14px,2.5vh,24px);
+  opacity:0;transition:opacity .5s ease .16s;
+}
+#tb-menu.visible .menu-eyebrow{opacity:1;}
+
+.menu-cards{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  width:100%;max-width:860px;
+}
+.menu-card{
+  display:flex;flex-direction:column;gap:8px;
+  padding:22px 18px;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:14px;
+  color:#e0dde5;text-decoration:none;
+  transition:background .2s,border-color .2s,transform .2s,opacity .4s ease,transform .4s ease;
+  opacity:0;transform:translateY(16px);
+}
+#tb-menu.visible .menu-card{opacity:1;transform:none;}
+.menu-card:hover{background:rgba(255,255,255,.08);border-color:rgba(185,77,117,.4);transform:translateY(-2px);}
+.menu-card:focus-visible{outline:2px solid #b94d75;outline-offset:3px;}
+.card-icon{font-size:20px;line-height:1;margin-bottom:2px;}
+.card-title{font-size:14px;font-weight:700;letter-spacing:-.01em;line-height:1.3;}
+.card-desc{font-size:11px;color:#6e6b74;line-height:1.5;}
+.card-arrow{margin-top:auto;padding-top:10px;font-size:11px;font-weight:650;color:#b94d75;letter-spacing:.03em;}
+
+/* Mobile */
+@media(max-width:640px){
+  .menu-cards{grid-template-columns:repeat(2,1fr);gap:10px;}
+  .menu-card{padding:16px 13px;}
+  .card-desc{display:none;}
+  #tb-menu{padding-left:16px;padding-right:16px;}
+}
+@media(max-width:360px){.menu-cards{grid-template-columns:1fr;}}
+
+/* prefers-reduced-motion */
+@media(prefers-reduced-motion:reduce){
+  .tb-letter{opacity:1!important;transform:none!important;transition:none!important;}
+  .tb-hero3d-wrap,.brain-glow{opacity:1!important;transition:none!important;}
+  #tb-menu{opacity:1!important;pointer-events:auto!important;}
+  #tb-menu .menu-logo,.menu-eyebrow,.menu-card{opacity:1!important;transform:none!important;}
+  #tb-stage{display:none;}
 }
 
-.hero-eyebrow {
-  display: inline-flex; align-items: center; gap: 8px;
-  font-size: 11px; font-weight: 650;
-  letter-spacing: .14em; text-transform: uppercase;
-  color: var(--pink);
-  margin-bottom: 24px;
-}
-.hero-eyebrow::before {
-  content: '';
-  display: inline-block;
-  width: 20px; height: 1px;
-  background: var(--pink);
-}
-
-.hero h1 {
-  font-size: clamp(38px, 4.6vw, 68px);
-  font-weight: 760;
-  letter-spacing: -.04em;
-  line-height: 1.18;
-  margin-bottom: 24px;
-  color: #f4f3f8;
-}
-.hero h1 em {
-  font-style: normal;
-  color: var(--pink);
-}
-
-.hero-lead {
-  font-size: 17px;
-  line-height: 1.8;
-  color: #9e9ba3;
-  max-width: 440px;
-  margin-bottom: 36px;
-}
-
-.hero-actions {
-  display: flex; flex-wrap: wrap; gap: 12px;
-}
-
-.btn-primary {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 14px 24px;
-  background: var(--pink); color: #fff;
-  font-size: 15px; font-weight: 650;
-  border-radius: var(--radius-sm);
-  letter-spacing: .02em;
-  transition: background .15s, transform .15s;
-}
-.btn-primary:hover { background: #9e3d61; transform: translateY(-1px); }
-
-.btn-outline {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 13px 22px;
-  background: transparent; color: #c8c5cc;
-  border: 1px solid #3f3e44;
-  font-size: 15px; font-weight: 550;
-  border-radius: var(--radius-sm);
-  letter-spacing: .02em;
-  transition: border-color .15s, color .15s;
-}
-.btn-outline:hover { border-color: #7a7880; color: #f0eff4; }
-
-/* Hero right: status panel */
-.hero-panel {
-  position: relative; z-index: 2;
-}
-
-.status-card {
-  background: rgba(255,255,255,.04);
-  border: 1px solid rgba(255,255,255,.08);
-  border-radius: var(--radius-lg);
-  padding: 28px;
-  backdrop-filter: blur(12px);
-}
-.status-header {
-  display: flex; align-items: center; gap: 10px;
-  margin-bottom: 20px;
-}
-.status-dot {
-  width: 8px; height: 8px; border-radius: 50%;
-  background: #4ade80;
-  box-shadow: 0 0 0 3px rgba(74,222,128,.2);
-  animation: pulse-green 2s infinite;
-}
-@keyframes pulse-green {
-  0%, 100% { box-shadow: 0 0 0 3px rgba(74,222,128,.2); }
-  50%       { box-shadow: 0 0 0 6px rgba(74,222,128,.08); }
-}
-.status-title {
-  font-size: 12px; font-weight: 650;
-  letter-spacing: .1em; text-transform: uppercase;
-  color: #9e9ba3;
-}
-
-.agent-row {
-  display: flex; align-items: center; gap: 10px;
-  padding: 10px 0;
-  border-bottom: 1px solid rgba(255,255,255,.06);
-}
-.agent-row:last-child { border-bottom: 0; padding-bottom: 0; }
-.agent-badge {
-  flex-shrink: 0;
-  display: grid; place-items: center;
-  width: 32px; height: 32px;
-  border-radius: 8px;
-  font-size: 11px; font-weight: 750;
-  letter-spacing: .03em;
-  background: rgba(255,255,255,.07);
-  color: #ccc8d2;
-  border: 1px solid rgba(255,255,255,.08);
-}
-.agent-info { flex: 1; min-width: 0; }
-.agent-name { font-size: 13px; font-weight: 650; color: #e4e1e8; }
-.agent-desc { font-size: 11px; color: #756f7a; line-height: 1.4; }
-.agent-status {
-  font-size: 10px; font-weight: 650;
-  letter-spacing: .04em;
-  padding: 2px 8px; border-radius: 20px;
-  flex-shrink: 0;
-}
-.status-active { background: rgba(74,222,128,.12); color: #4ade80; }
-.status-standby { background: rgba(255,255,255,.06); color: #756f7a; }
-
-@media (max-width: 860px) {
-  .hero {
-    grid-template-columns: 1fr;
-    gap: 40px;
-    padding-top: 70px; padding-bottom: 60px;
-  }
-}
-@media (max-width: 600px) {
-  .hero { min-height: auto; padding-top: 56px; padding-bottom: 50px; }
-  .hero h1 { font-size: clamp(32px, 9vw, 50px); }
-}
-
-/* ══════════════════════════════
-   TICKER / marquee
-══════════════════════════════ */
-.ticker-wrap {
-  overflow: hidden;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  background: var(--bg);
-  padding: 14px 0;
-}
-.ticker-track {
-  display: flex; gap: 0;
-  animation: ticker 30s linear infinite;
-  width: max-content;
-}
-.ticker-track:hover { animation-play-state: paused; }
-.ticker-item {
-  display: inline-flex; align-items: center; gap: 8px;
-  font-size: 12px; font-weight: 650;
-  letter-spacing: .1em; text-transform: uppercase;
-  color: var(--ink-muted);
-  padding: 0 32px;
-  white-space: nowrap;
-}
-.ticker-item::before {
-  content: '◆';
-  font-size: 6px;
-  color: var(--pink);
-  opacity: .6;
-}
-@keyframes ticker {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
-}
-
-/* ══════════════════════════════
-   SECTION commons
-══════════════════════════════ */
-.section {
-  max-width: var(--max-w);
-  margin: 0 auto;
-  padding: 90px max(24px, 30px);
-}
-.section-eyebrow {
-  font-size: 11px; font-weight: 650;
-  letter-spacing: .14em; text-transform: uppercase;
-  color: var(--pink);
-  margin-bottom: 14px;
-  display: flex; align-items: center; gap: 8px;
-}
-.section-eyebrow::before {
-  content: '';
-  display: inline-block;
-  width: 16px; height: 1px;
-  background: var(--pink);
-}
-.section h2 {
-  font-size: clamp(28px, 3.2vw, 46px);
-  font-weight: 740;
-  letter-spacing: -.03em;
-  line-height: 1.25;
-  margin-bottom: 16px;
-}
-.section-lead {
-  font-size: 17px;
-  color: var(--ink-mid);
-  line-height: 1.8;
-  max-width: 600px;
-  margin-bottom: 56px;
-}
-
-/* fade-in on scroll */
-.reveal {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity .5s cubic-bezier(.2,.8,.2,1), transform .5s cubic-bezier(.2,.8,.2,1);
-}
-.reveal.visible { opacity: 1; transform: none; }
-
-/* stagger children */
-.reveal-stagger > * {
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity .4s cubic-bezier(.2,.8,.2,1), transform .4s cubic-bezier(.2,.8,.2,1);
-}
-.reveal-stagger.visible > *:nth-child(1) { opacity: 1; transform: none; transition-delay: 0s; }
-.reveal-stagger.visible > *:nth-child(2) { opacity: 1; transform: none; transition-delay: .07s; }
-.reveal-stagger.visible > *:nth-child(3) { opacity: 1; transform: none; transition-delay: .14s; }
-.reveal-stagger.visible > *:nth-child(4) { opacity: 1; transform: none; transition-delay: .21s; }
-.reveal-stagger.visible > *:nth-child(5) { opacity: 1; transform: none; transition-delay: .28s; }
-.reveal-stagger.visible > *:nth-child(6) { opacity: 1; transform: none; transition-delay: .35s; }
-.reveal-stagger.visible > *:nth-child(7) { opacity: 1; transform: none; transition-delay: .42s; }
-.reveal-stagger.visible > *:nth-child(8) { opacity: 1; transform: none; transition-delay: .49s; }
-.reveal-stagger.visible > *:nth-child(n+9) { opacity: 1; transform: none; transition-delay: .56s; }
-
-/* ══════════════════════════════
-   POSITIONING — 一人公司 × AI 團隊
-══════════════════════════════ */
-.positioning {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 60px;
-  align-items: start;
-}
-.pos-text h2 {
-  font-size: clamp(28px, 3vw, 44px);
-  font-weight: 740;
-  letter-spacing: -.03em;
-  line-height: 1.25;
-  margin-bottom: 20px;
-}
-.pos-text p {
-  font-size: 17px;
-  color: var(--ink-mid);
-  line-height: 1.85;
-  margin-bottom: 28px;
-}
-.pos-text .link-arrow {
-  display: inline-flex; align-items: center; gap: 6px;
-  font-size: 14px; font-weight: 650;
-  color: var(--ink);
-  border-bottom: 1px solid var(--ink);
-  padding-bottom: 3px;
-}
-.pos-text .link-arrow:hover { color: var(--pink); border-color: var(--pink); }
-
-.pos-facts {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1px;
-  background: var(--border);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  overflow: hidden;
-}
-.pos-fact {
-  background: var(--bg-card);
-  padding: 28px 24px;
-}
-.pos-fact strong {
-  display: block;
-  font-size: clamp(28px, 3vw, 42px);
-  font-weight: 760;
-  letter-spacing: -.04em;
-  color: var(--ink);
-  margin-bottom: 4px;
-  line-height: 1;
-}
-.pos-fact strong em {
-  font-style: normal;
-  color: var(--pink);
-}
-.pos-fact span {
-  font-size: 13px;
-  color: var(--ink-muted);
-  line-height: 1.5;
-}
-
-@media (max-width: 860px) {
-  .positioning { grid-template-columns: 1fr; gap: 40px; }
-  .pos-facts { grid-template-columns: 1fr 1fr; }
-}
-@media (max-width: 480px) {
-  .pos-facts { grid-template-columns: 1fr; }
-}
-
-/* ══════════════════════════════
-   AI TEAM GRID
-══════════════════════════════ */
-.team-section {
-  background: var(--bg-dark);
-  color: #f0eff4;
-  padding: 90px max(24px, min(64px, calc((100vw - var(--max-w)) / 2)));
-}
-.team-section .section-eyebrow { color: var(--pink); }
-.team-section .section-eyebrow::before { background: var(--pink); }
-.team-section h2 { color: #f0eff4; }
-.team-section .section-lead { color: #9e9ba3; }
-
-.team-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1px;
-  background: rgba(255,255,255,.07);
-  border: 1px solid rgba(255,255,255,.07);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  margin-top: 48px;
-}
-.team-card {
-  background: rgba(255,255,255,.025);
-  padding: 28px 24px;
-  transition: background .2s;
-  position: relative;
-}
-.team-card:hover {
-  background: rgba(255,255,255,.055);
-}
-.team-card::after {
-  content: '';
-  position: absolute;
-  bottom: 0; left: 24px; right: 24px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--pink), transparent);
-  opacity: 0;
-  transition: opacity .3s;
-}
-.team-card:hover::after { opacity: .4; }
-
-.team-dept {
-  font-size: 10px; font-weight: 650;
-  letter-spacing: .12em; text-transform: uppercase;
-  color: #575358;
-  margin-bottom: 10px;
-}
-.team-name {
-  font-size: 20px; font-weight: 760;
-  letter-spacing: -.01em;
-  color: #e4e1e8;
-  margin-bottom: 8px;
-  line-height: 1;
-}
-.team-role {
-  font-size: 13px; font-weight: 550;
-  color: var(--pink);
-  margin-bottom: 10px;
-}
-.team-desc {
-  font-size: 12px;
-  color: #6e6b72;
-  line-height: 1.6;
-}
-
-@media (max-width: 1024px) {
-  .team-grid { grid-template-columns: repeat(3, 1fr); }
-}
-@media (max-width: 700px) {
-  .team-grid { grid-template-columns: repeat(2, 1fr); }
-}
-@media (max-width: 440px) {
-  .team-grid { grid-template-columns: 1fr; }
-}
-
-/* ══════════════════════════════
-   USE CASES — 三欄示範卡
-══════════════════════════════ */
-.use-cases-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  margin-top: 48px;
-}
-
-.uc-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 28px;
-  transition: border-color .2s, transform .2s, box-shadow .2s;
-}
-.uc-card:hover {
-  border-color: #c5bec6;
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-card);
-}
-
-.uc-label {
-  display: flex; align-items: center; justify-content: space-between;
-  margin-bottom: 20px;
-}
-.uc-label span:first-child {
-  font-size: 11px; font-weight: 650;
-  letter-spacing: .06em; text-transform: uppercase;
-  color: var(--ink-muted);
-}
-.uc-demo-tag {
-  font-size: 10px; font-weight: 650;
-  padding: 2px 8px; border-radius: 20px;
-  background: var(--pink-light);
-  color: var(--pink);
-}
-
-.uc-mock {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: #faf9f7;
-  padding: 16px;
-  margin-bottom: 20px;
-  min-height: 110px;
-}
-.mock-q {
-  font-size: 12px; color: var(--ink-mid);
-  font-style: italic;
-  margin-bottom: 10px;
-}
-.mock-a {
-  font-size: 12px; color: var(--ink);
-  line-height: 1.6;
-  border-left: 2px solid var(--pink);
-  padding-left: 10px;
-}
-.mock-row {
-  display: flex; justify-content: space-between;
-  font-size: 11px; color: var(--ink-muted);
-  padding: 5px 0;
-  border-bottom: 1px solid var(--border);
-}
-.mock-row:last-child { border-bottom: 0; }
-.mock-row strong { color: var(--ink); font-weight: 650; }
-.mock-step {
-  font-size: 11px; color: var(--ink-mid);
-  padding: 4px 0;
-  border-bottom: 1px solid var(--border);
-  display: flex; align-items: center; gap: 6px;
-}
-.mock-step:last-child { border-bottom: 0; }
-.step-done { color: #4ade80; font-size: 10px; }
-.step-active { color: var(--pink); font-size: 10px; }
-.mock-note {
-  font-size: 10px; color: var(--ink-muted);
-  margin-top: 8px;
-  padding: 8px;
-  background: var(--pink-light);
-  border-radius: 4px;
-}
-
-.uc-card h3 {
-  font-size: 17px; font-weight: 650;
-  letter-spacing: -.01em;
-  margin-bottom: 8px;
-}
-.uc-card p {
-  font-size: 14px; color: var(--ink-mid);
-  line-height: 1.7;
-  margin-bottom: 14px;
-}
-.link-text {
-  font-size: 13px; font-weight: 650;
-  color: var(--ink);
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 2px;
-  display: inline-block;
-  transition: border-color .15s, color .15s;
-}
-.link-text:hover { color: var(--pink); border-color: var(--pink); }
-
-@media (max-width: 860px) {
-  .use-cases-grid { grid-template-columns: 1fr; }
-}
-
-/* ══════════════════════════════
-   TB FRAME 四階段
-══════════════════════════════ */
-.frame-section {
-  background: #f0eef2;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-}
-.frame-inner {
-  max-width: var(--max-w);
-  margin: 0 auto;
-  padding: 90px max(24px, 30px);
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 60px;
-  align-items: start;
-}
-.frame-left h2 {
-  font-size: clamp(26px, 3vw, 42px);
-  font-weight: 740;
-  letter-spacing: -.03em;
-  line-height: 1.3;
-  margin-bottom: 20px;
-}
-.frame-left p {
-  font-size: 15px; color: var(--ink-mid);
-  line-height: 1.8;
-  margin-bottom: 24px;
-}
-.frame-steps {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1px;
-  background: var(--border);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  overflow: hidden;
-}
-.frame-step {
-  background: var(--bg-card);
-  padding: 28px 20px;
-}
-.frame-num {
-  font-size: 11px; font-weight: 760;
-  letter-spacing: .1em;
-  color: var(--pink);
-  margin-bottom: 12px;
-}
-.frame-step h3 {
-  font-size: 16px; font-weight: 700;
-  letter-spacing: -.01em;
-  margin-bottom: 8px;
-}
-.frame-step p {
-  font-size: 12px; color: var(--ink-mid);
-  line-height: 1.65;
-  margin-bottom: 10px;
-}
-.frame-deliverable {
-  font-size: 11px; color: var(--ink-muted);
-  line-height: 1.5;
-  display: block;
-  padding-top: 10px;
-  border-top: 1px solid var(--border);
-}
-
-@media (max-width: 860px) {
-  .frame-inner { grid-template-columns: 1fr; gap: 36px; }
-  .frame-steps { grid-template-columns: repeat(2, 1fr); }
-}
-@media (max-width: 500px) {
-  .frame-steps { grid-template-columns: 1fr; }
-}
-
-/* ══════════════════════════════
-   PRICING TABLE
-══════════════════════════════ */
-.pricing-table-wrap {
-  overflow-x: auto;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  margin-top: 48px;
-}
-table.pricing-table {
-  width: 100%; border-collapse: collapse;
-  font-size: 14px;
-  min-width: 540px;
-}
-.pricing-table thead th {
-  text-align: left;
-  padding: 14px 20px;
-  font-size: 11px; font-weight: 650;
-  letter-spacing: .08em; text-transform: uppercase;
-  color: var(--ink-muted);
-  border-bottom: 1px solid var(--border);
-  background: #faf9f7;
-}
-.pricing-table tbody tr:hover td { background: #faf9f7; }
-.pricing-table tbody td {
-  padding: 15px 20px;
-  border-bottom: 1px solid var(--border);
-  vertical-align: middle;
-}
-.pricing-table tbody tr:last-child td { border-bottom: 0; }
-.pricing-table td a {
-  font-weight: 650; color: var(--ink);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.pricing-table td a:hover { color: var(--pink); }
-.price-cell {
-  font-weight: 760;
-  font-size: 16px;
-  letter-spacing: -.02em;
-  color: var(--ink);
-}
-.price-cell small {
-  font-size: 11px; font-weight: 500;
-  color: var(--ink-muted);
-}
-
-/* ══════════════════════════════
-   BOTTOM CTA
-══════════════════════════════ */
-.cta-section {
-  background: var(--bg-dark);
-  color: #f0eff4;
-  padding: 100px max(24px, min(80px, calc((100vw - var(--max-w)) / 2)));
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-}
-.cta-section::before {
-  content: '';
-  position: absolute; inset: 0;
-  background: radial-gradient(ellipse 60% 50% at 50% 100%, rgba(185,77,117,.12) 0%, transparent 70%);
-  pointer-events: none;
-}
-.cta-section h2 {
-  font-size: clamp(30px, 4vw, 56px);
-  font-weight: 760;
-  letter-spacing: -.04em;
-  line-height: 1.2;
-  margin-bottom: 20px;
-  color: #f4f3f8;
-}
-.cta-section p {
-  font-size: 17px; color: #9e9ba3;
-  line-height: 1.8; max-width: 480px;
-  margin: 0 auto 36px;
-}
-.cta-buttons {
-  display: flex; flex-wrap: wrap; gap: 12px;
-  justify-content: center;
-}
-
-/* ══════════════════════════════
-   FOOTER
-══════════════════════════════ */
-#tb-footer {
-  background: var(--bg-dark);
-  color: #9e9ba3;
-  border-top: 1px solid rgba(255,255,255,.07);
-  padding: 48px max(24px, min(64px, calc((100vw - var(--max-w)) / 2)));
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 48px;
-}
-.footer-brand .tb-f-logo img {
-  height: 24px; width: auto;
-  opacity: .7; filter: invert(1);
-  margin-bottom: 14px;
-}
-.footer-brand p {
-  font-size: 13px; line-height: 1.7; color: #6a676e;
-}
-.footer-links {
-  display: flex; flex-wrap: wrap; gap: 10px 20px;
-  align-content: start;
-  list-style: none; padding: 0;
-}
-.footer-links a {
-  font-size: 13px; color: #6a676e;
-  transition: color .15s;
-}
-.footer-links a:hover { color: #d0cdd5; }
-.footer-copy {
-  grid-column: 1 / -1;
-  border-top: 1px solid rgba(255,255,255,.07);
-  padding-top: 20px;
-  font-size: 11px; color: #4a474e;
-  line-height: 1.7;
-  display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap;
-}
-.footer-legal {
-  display: flex; flex-wrap: wrap; gap: 4px 16px;
-}
-.footer-legal a { font-size: 11px; color: #4a474e; }
-.footer-legal a:hover { color: #9e9ba3; }
-
-@media (max-width: 700px) {
-  #tb-footer { grid-template-columns: 1fr; gap: 32px; }
-  .footer-copy { flex-direction: column; }
-}
-
-/* ══════════════════════════════
-   LINE STICKY BUTTON (mobile)
-══════════════════════════════ */
-.line-sticky {
-  position: fixed;
-  bottom: max(20px, env(safe-area-inset-bottom));
-  right: 20px;
-  z-index: 70;
-  display: none;
-}
-.line-sticky a {
-  display: grid; place-items: center;
-  width: 52px; height: 52px;
-  background: #06C755; color: #fff;
-  border-radius: 50%;
-  box-shadow: 0 4px 16px rgba(0,0,0,.25);
-  transition: transform .2s;
-}
-.line-sticky a:hover { transform: scale(1.06); }
-.line-sticky svg { width: 26px; height: 26px; }
-
-@media (max-width: 600px) { .line-sticky { display: block; } }
-
-/* ══════════════════════════════
-   PREVIEW NOTICE banner
-══════════════════════════════ */
-.preview-notice {
-  background: var(--pink);
-  color: #fff;
-  text-align: center;
-  padding: 8px 16px;
-  font-size: 12px; font-weight: 650;
-  letter-spacing: .04em;
-}
-
-/* accessibility */
-:focus-visible {
-  outline: 2px solid var(--pink);
-  outline-offset: 3px;
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
-}
-
-/* ══════════════════════════════
-   CUSTOM CURSOR (desktop only)
-══════════════════════════════ */
-@media (hover: hover) and (pointer: fine) {
-  body { cursor: none; }
-  a, button, [role="button"] { cursor: none; }
-  #tb-cursor {
-    position: fixed; top: 0; left: 0; z-index: 9999;
-    pointer-events: none;
-    mix-blend-mode: difference;
-  }
-  #tb-cursor .c-dot {
-    position: absolute;
-    top: -4px; left: -4px;
-    width: 8px; height: 8px;
-    border-radius: 50%;
-    background: #fff;
-    transition: transform .12s cubic-bezier(.2,.8,.2,1), width .2s, height .2s, top .2s, left .2s;
-  }
-  body.cursor-hover #tb-cursor .c-dot {
-    width: 32px; height: 32px;
-    top: -16px; left: -16px;
-    opacity: .6;
-  }
-}
+/* Preview notice */
+.preview-notice{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  background:#b94d75;color:#fff;text-align:center;
+  padding:5px 16px;font-size:11px;font-weight:650;letter-spacing:.04em;font-family:inherit;
+}
+:focus-visible{outline:2px solid #b94d75;outline-offset:3px;}
 </style>
 </head>
 <body>
 
-<div class="preview-notice">★ 改版原型 2026-12-08 — 僅供 GM 內部審核，尚未部署</div>
+<div class="preview-notice">改版原型 v2  2026-12-08 — 僅供 GM 內部審核</div>
 
-<a class="skip-link" href="#main">跳至主要內容</a>
+<!-- SEO: visually hidden H1 -->
+<h1 class="sr-only">台灣企業 AI Agent 導入與治理 | Think BIG（大想成業有限公司）</h1>
 
-<!-- Custom cursor (desktop) -->
-<div id="tb-cursor" aria-hidden="true"><div class="c-dot"></div></div>
+<!-- Full-screen stage (stars + brain) -->
+<div id="tb-stage" aria-hidden="true">
+  <canvas id="tb-stars"></canvas>
 
-<!-- ══ NAV ══ -->
-<nav id="tb-nav" aria-label="主要導覽">
-  <a class="tb-logo" href="/" aria-label="Think BIG 首頁">
-    <img src="/assets/brand/thinkbig-dark.png" width="1509" height="327" alt="Think BIG" style="height:26px;width:auto;"/>
-  </a>
-  <ul class="nav-links" role="list">
-    <li><a href="/enterprise/">企業導入</a></li>
-    <li><a href="/enterprise/departments/">AI 部門</a></li>
-    <li><a href="/services/ai-visibility/">SEO／GEO</a></li>
-    <li><a href="/pricing/personal/">個人方案</a></li>
-    <li><a href="/enterprise/process/">導入流程</a></li>
-    <li><a href="/library/">Library</a></li>
-    <li class="nav-cta"><a href="/enterprise/start/">預約評估</a></li>
-  </ul>
-  <button class="nav-toggle" aria-label="開啟選單" aria-expanded="false">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
-
-<main id="main">
-
-  <!-- ══ HERO ══ -->
-  <section class="hero" aria-labelledby="hero-h1">
-    <div class="hero-left">
-      <div class="hero-eyebrow">AI Agent 團隊</div>
-      <h1 id="hero-h1">一個人，<br>一支 <em>AI 團隊</em>。</h1>
-      <p class="hero-lead">
-        NEO 是負責人，工程、設計、行銷、維運——全部由 AI Agent 執行。
-        我們把同樣的架構，幫你的公司建起來。
-      </p>
-      <div class="hero-actions">
-        <a class="btn-primary" href="/enterprise/start/">預約 30 分鐘免費評估</a>
-        <a class="btn-outline" href="/enterprise/">了解公司方案</a>
+  <!-- Neural-net "brain" -->
+  <div class="tb-hero3d-wrap" id="tb-brain-wrap">
+    <div class="brain-glow" id="tb-brain-glow"></div>
+    <div class="tb-hero3d" id="tb-hero3d">
+      <div class="tb-hero3d-visual">
+        <canvas></canvas>
       </div>
-    </div>
-
-    <div class="hero-panel" aria-label="AI 團隊運作狀態">
-      <div class="status-card">
-        <div class="status-header">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span class="status-title">AI 團隊現正運作中</span>
-        </div>
-        <div class="agent-row">
-          <div class="agent-badge">SITE</div>
-          <div class="agent-info">
-            <div class="agent-name">SITE</div>
-            <div class="agent-desc">前端維運・官網部署</div>
-          </div>
-          <span class="agent-status status-active">ACTIVE</span>
-        </div>
-        <div class="agent-row">
-          <div class="agent-badge">RANK</div>
-          <div class="agent-info">
-            <div class="agent-name">RANK</div>
-            <div class="agent-desc">SEO／GEO・流量分析</div>
-          </div>
-          <span class="agent-status status-active">ACTIVE</span>
-        </div>
-        <div class="agent-row">
-          <div class="agent-badge">ECHO</div>
-          <div class="agent-info">
-            <div class="agent-name">ECHO</div>
-            <div class="agent-desc">社群內容・IG 文案</div>
-          </div>
-          <span class="agent-status status-active">ACTIVE</span>
-        </div>
-        <div class="agent-row">
-          <div class="agent-badge">AEGIS</div>
-          <div class="agent-info">
-            <div class="agent-name">AEGIS</div>
-            <div class="agent-desc">資安審查・D4 品質關卡</div>
-          </div>
-          <span class="agent-status status-standby">STANDBY</span>
-        </div>
-        <div class="agent-row">
-          <div class="agent-badge">PITCH</div>
-          <div class="agent-info">
-            <div class="agent-name">PITCH</div>
-            <div class="agent-desc">提案・報價</div>
-          </div>
-          <span class="agent-status status-standby">STANDBY</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══ TICKER ══ -->
-  <div class="ticker-wrap" aria-hidden="true">
-    <div class="ticker-track">
-      <!-- duplicate for seamless loop -->
-      <span class="ticker-item">SITE 官網維運</span>
-      <span class="ticker-item">RANK SEO／GEO</span>
-      <span class="ticker-item">ECHO 社群內容</span>
-      <span class="ticker-item">AEGIS 資安審查</span>
-      <span class="ticker-item">PITCH 提案報價</span>
-      <span class="ticker-item">KEEPER 客戶維護</span>
-      <span class="ticker-item">REEL 短影音</span>
-      <span class="ticker-item">LAB 研發</span>
-      <span class="ticker-item">ATLAS 海外多語</span>
-      <span class="ticker-item">DELIVER 交付</span>
-      <span class="ticker-item">LEX 法務</span>
-      <span class="ticker-item">GRID 資料庫</span>
-      <span class="ticker-item">SITE 官網維運</span>
-      <span class="ticker-item">RANK SEO／GEO</span>
-      <span class="ticker-item">ECHO 社群內容</span>
-      <span class="ticker-item">AEGIS 資安審查</span>
-      <span class="ticker-item">PITCH 提案報價</span>
-      <span class="ticker-item">KEEPER 客戶維護</span>
-      <span class="ticker-item">REEL 短影音</span>
-      <span class="ticker-item">LAB 研發</span>
-      <span class="ticker-item">ATLAS 海外多語</span>
-      <span class="ticker-item">DELIVER 交付</span>
-      <span class="ticker-item">LEX 法務</span>
-      <span class="ticker-item">GRID 資料庫</span>
     </div>
   </div>
-
-  <!-- ══ POSITIONING ══ -->
-  <section class="section" aria-labelledby="pos-h2">
-    <div class="positioning reveal-stagger">
-      <div class="pos-text">
-        <div class="section-eyebrow">我們是誰</div>
-        <h2 id="pos-h2">AI 不只是工具，<br>是你的工程團隊。</h2>
-        <p>
-          Think BIG（大想成業有限公司）是台灣的 AI Agent 導入團隊。
-          NEO 負責人以一人公司的規模，搭配一整支 AI Agent 編制：維運、資安、業務、內容、交付，各司其職。
-        </p>
-        <p>
-          我們幫企業與個人建立同樣的架構——把 AI Agent 裝在你的設備或公司名下的雲端主機，讓你的人力乘以十倍。
-        </p>
-        <a class="link-arrow" href="/about/">認識 Think BIG →</a>
-      </div>
-      <div class="pos-facts">
-        <div class="pos-fact">
-          <strong>NT$<em>7,840</em></strong>
-          <span>個人 AI 助理起價</span>
-        </div>
-        <div class="pos-fact">
-          <strong>NT$<em>52,600</em><small>起</small></strong>
-          <span>公司方案（未稅）</span>
-        </div>
-        <div class="pos-fact">
-          <strong><em>30</em> 天</strong>
-          <span>範圍凍結後交付期</span>
-        </div>
-        <div class="pos-fact">
-          <strong><em>1</em> 年</strong>
-          <span>年約維運陪跑</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══ AI TEAM ══ -->
-  <section class="team-section" aria-labelledby="team-h2">
-    <div style="max-width: var(--max-w); margin: 0 auto;">
-      <div class="section-eyebrow">AI 團隊編制</div>
-      <h2 id="team-h2">每一個職能，都有<br>專責的 AI Agent。</h2>
-      <p class="section-lead">
-        Think BIG 不是「用 ChatGPT 幫你」，是一支有完整分工的 AI 工程團隊，各部門各司其職，對品質、資安、交付負責。
-      </p>
-      <div class="team-grid reveal-stagger">
-        <div class="team-card">
-          <div class="team-dept">維運線</div>
-          <div class="team-name">SITE</div>
-          <div class="team-role">前端維運工程師</div>
-          <div class="team-desc">官網部署、前端改版、CI/CD 管線監控。</div>
-        </div>
-        <div class="team-card">
-          <div class="team-dept">維運線</div>
-          <div class="team-name">GRID</div>
-          <div class="team-role">後端與資料庫</div>
-          <div class="team-desc">Supabase、Worker、資料庫遷移與維護。</div>
-        </div>
-        <div class="team-card">
-          <div class="team-dept">資安品質</div>
-          <div class="team-name">AEGIS</div>
-          <div class="team-role">資安審查長</div>
-          <div class="team-desc">D4 四門品質關卡，每個上線物料都過審。</div>
-        </div>
-        <div class="team-card">
-          <div class="team-dept">資安品質</div>
-          <div class="team-name">LEX</div>
-          <div class="team-role">法務顧問</div>
-          <div class="team-desc">合約條款、全球法規清單、上架前法務審查。</div>
-        </div>
-        <div class="team-card">
-          <div class="team-dept">營收線</div>
-          <div class="team-name">PITCH</div>
-          <div class="team-role">提案與報價</div>
-          <div class="team-desc">正式提案文件、報價單，唯一對外報價者。</div>
-        </div>
-        <div class="team-card">
-          <div class="team-dept">營收線</div>
-          <div class="team-name">ECHO</div>
-          <div class="team-role">社群內容</div>
-          <div class="team-desc">IG 文案、內容日曆、短影音腳本。</div>
-        </div>
-        <div class="team-card">
-          <div class="team-dept">營收線</div>
-          <div class="team-name">RANK</div>
-          <div class="team-role">SEO／GEO 分析師</div>
-          <div class="team-desc">搜尋流量、AI 能見度優化、週報解讀。</div>
-        </div>
-        <div class="team-card">
-          <div class="team-dept">交付線</div>
-          <div class="team-name">DELIVER</div>
-          <div class="team-role">交付工程師</div>
-          <div class="team-desc">客戶案最終交付，30 天內完成。</div>
-        </div>
-        <div class="team-card">
-          <div class="team-dept">交付線</div>
-          <div class="team-name">KEEPER</div>
-          <div class="team-role">年約維運</div>
-          <div class="team-desc">客戶機維護、年約技能更新與問題回應。</div>
-        </div>
-        <div class="team-card">
-          <div class="team-dept">內容製作</div>
-          <div class="team-name">REEL</div>
-          <div class="team-role">短影音製作</div>
-          <div class="team-desc">品牌短影音後製、TTS、成片審核。</div>
-        </div>
-        <div class="team-card">
-          <div class="team-dept">研發</div>
-          <div class="team-name">LAB</div>
-          <div class="team-role">研發長</div>
-          <div class="team-desc">新能力研究、新產品原型、大師議會。</div>
-        </div>
-        <div class="team-card">
-          <div class="team-dept">海外</div>
-          <div class="team-name">ATLAS</div>
-          <div class="team-role">海外多語</div>
-          <div class="team-desc">英文版、i18n、海外市場客服。</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══ USE CASES ══ -->
-  <section class="section" aria-labelledby="uc-h2">
-    <div class="section-eyebrow reveal">企業應用場景</div>
-    <h2 id="uc-h2" class="reveal">查文件、看數據、跑流程，<br>三種企業 AI 應用。</h2>
-    <p class="section-lead reveal">AI 不是取代人，是讓你的人力乘以十倍。每個應用場景下方連結到完整說明頁。</p>
-    <div class="use-cases-grid">
-      <article class="uc-card reveal">
-        <div class="uc-label">
-          <span>知識庫查詢</span>
-          <span class="uc-demo-tag">示範資料</span>
-        </div>
-        <div class="uc-mock" aria-label="知識庫查詢示範">
-          <div class="mock-q">「台中店的月結是怎麼算的？」</div>
-          <div class="mock-a">依 SOP v2.3：月結以系統關帳日為準，次日前可補登……（找到 3 份相關文件）</div>
-          <div class="mock-row"><span>回覆時間</span><strong>1.4 秒</strong></div>
-          <div class="mock-row"><span>找到文件</span><strong>3 份</strong></div>
-        </div>
-        <h3>企業知識助理</h3>
-        <p>問一句，AI 從內部文件找出答案，附上出處。</p>
-        <a class="link-text" href="/enterprise/rag/">了解企業知識應用 →</a>
-      </article>
-      <article class="uc-card reveal" style="transition-delay:.08s">
-        <div class="uc-label">
-          <span>財務月報</span>
-          <span class="uc-demo-tag">示範資料</span>
-        </div>
-        <div class="uc-mock" aria-label="財務月報示範">
-          <div class="mock-row"><span>待付款總額</span><strong>NT$1,240,000</strong></div>
-          <div class="mock-row"><span>逾期 30 天</span><strong>NT$180,000</strong></div>
-          <div class="mock-row" style="color:#b94d75"><span>即將到期（本週）</span><strong>2 筆</strong></div>
-          <div class="mock-note">AI 摘要：有 2 筆即將到期，建議本週安排付款。</div>
-        </div>
-        <h3>業務與營運</h3>
-        <p>帳款快到期的先列出來，業績有異常的也標出來，AI 整理好清單，人再決定。</p>
-        <a class="link-text" href="/enterprise/departments/">探索 AI 部門 →</a>
-      </article>
-      <article class="uc-card reveal" style="transition-delay:.16s">
-        <div class="uc-label">
-          <span>流程自動化</span>
-          <span class="uc-demo-tag">示範資料</span>
-        </div>
-        <div class="uc-mock" aria-label="詢價自動化示範">
-          <div class="mock-step"><span class="step-done">✓</span> Email 收到客戶詢價</div>
-          <div class="mock-step"><span class="step-done">✓</span> AI 擷取品項與數量</div>
-          <div class="mock-step"><span class="step-done">✓</span> 查詢庫存系統</div>
-          <div class="mock-step"><span class="step-active">◎</span> 產出報價草稿（等待確認）</div>
-          <div class="mock-note">平均處理時間：25 分鐘 → 3 分鐘</div>
-        </div>
-        <h3>流程自動化</h3>
-        <p>客人詢價進來，AI 先整理需求、查庫存、擬報價，人只要確認。</p>
-        <a class="link-text" href="/enterprise/process/">查看導入流程 →</a>
-      </article>
-    </div>
-  </section>
-
-  <!-- ══ TB FRAME ══ -->
-  <section class="frame-section" aria-labelledby="frame-h2">
-    <div class="frame-inner">
-      <div class="frame-left reveal">
-        <div class="section-eyebrow">TB FRAME</div>
-        <h2 id="frame-h2">四個階段，每個都有交付物。</h2>
-        <p>不是買了就結束——TB FRAME 把導入拆成四個可驗收的里程碑，讓你每一步都看得到進展。</p>
-        <a class="link-text" href="/enterprise/process/">認識 TB FRAME →</a>
-      </div>
-      <ol class="frame-steps reveal-stagger" aria-label="TB FRAME 四階段">
-        <li class="frame-step">
-          <div class="frame-num">01</div>
-          <h3>評估</h3>
-          <p>釐清目標與現況，找到最有價值的切入點。</p>
-          <small class="frame-deliverable">交付：需求確認文件、優先場景清單</small>
-        </li>
-        <li class="frame-step">
-          <div class="frame-num">02</div>
-          <h3>建置</h3>
-          <p>設計解決方案，串連資料、工具與流程。</p>
-          <small class="frame-deliverable">交付：知識庫、AI Agent、工具串接設定</small>
-        </li>
-        <li class="frame-step">
-          <div class="frame-num">03</div>
-          <h3>驗收</h3>
-          <p>在真實情境中測試，確認成果符合需求。</p>
-          <small class="frame-deliverable">交付：測試紀錄、問題調整報告</small>
-        </li>
-        <li class="frame-step">
-          <div class="frame-num">04</div>
-          <h3>維運</h3>
-          <p>持續優化與支援，讓 AI 長期創造價值。</p>
-          <small class="frame-deliverable">交付：月度報告、版本更新、問題回應</small>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- ══ PRICING ══ -->
-  <section class="section" aria-labelledby="pricing-h2">
-    <div class="section-eyebrow reveal">方案與價格</div>
-    <h2 id="pricing-h2" class="reveal">從個人 AI 助理到<br>全公司 AI 導入。</h2>
-    <p class="section-lead reveal">每個方案都可選雲端大模型或本地大模型，選本地版資料不必上傳雲端。</p>
-    <div class="pricing-table-wrap reveal">
-      <table class="pricing-table">
-        <caption class="sr-only">方案與價格比較表</caption>
-        <thead>
-          <tr>
-            <th scope="col">方案</th>
-            <th scope="col">費用</th>
-            <th scope="col">部署方式</th>
-            <th scope="col">適合誰</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><a href="/single-agent/">單 Agent 個人助理</a></td>
-            <td class="price-cell">NT$7,840</td>
-            <td>雲端或本地大模型</td>
-            <td>第一次想要一個裝在自己電腦上的 AI 助理</td>
-          </tr>
-          <tr>
-            <td><a href="/dual-agent/">雙 Agent</a></td>
-            <td class="price-cell">NT$17,920</td>
-            <td>雲端或本地大模型</td>
-            <td>想讓兩個 AI 助理分工、記憶互通</td>
-          </tr>
-          <tr>
-            <td><a href="/annual-pro/">尊榮年約</a></td>
-            <td class="price-cell">NT$39,910</td>
-            <td>雲端或本地大模型</td>
-            <td>想要有人顧一整年的個人</td>
-          </tr>
-          <tr>
-            <td><a href="/annual-flagship/">旗艦年約</a></td>
-            <td class="price-cell">NT$48,010</td>
-            <td>雲端或本地大模型</td>
-            <td>想把多個部門的事交出去</td>
-          </tr>
-          <tr>
-            <td><a href="/enterprise/">公司方案</a></td>
-            <td class="price-cell">NT$52,600 起<small>（未稅）</small></td>
-            <td>雲端或本地大模型</td>
-            <td>多人使用、要用公司資料建知識庫的公司</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- ══ BOTTOM CTA ══ -->
-  <section class="cta-section" aria-labelledby="cta-h2">
-    <div class="reveal">
-      <div class="section-eyebrow" style="justify-content:center; color:var(--pink);">開始合作</div>
-      <h2 id="cta-h2">AI 加入你的工作，<br>從這裡開始。</h2>
-      <p>用 LINE 說需求，或預約 30 分鐘免費評估——我們當天回覆。</p>
-      <div class="cta-buttons">
-        <a class="btn-primary" href="/enterprise/start/">預約 30 分鐘免費評估</a>
-        <a class="btn-outline" href="https://lin.ee/n5KW430" target="_blank" rel="noopener noreferrer">用 LINE 說需求 ↗</a>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<!-- ══ FOOTER ══ -->
-<footer id="tb-footer" aria-label="網站頁尾">
-  <div class="footer-brand">
-    <a class="tb-f-logo" href="/" aria-label="Think BIG 首頁">
-      <img src="/assets/brand/thinkbig-dark.png" width="1509" height="327" alt="Think BIG"/>
-    </a>
-    <p>企業 AI Agent 導入與治理。<br>地端部署・流程整合・年度維運</p>
-  </div>
-  <ul class="footer-links" role="list">
-    <li><a href="/enterprise/">企業導入</a></li>
-    <li><a href="/enterprise/departments/">AI 部門</a></li>
-    <li><a href="/services/ai-visibility/">SEO／GEO</a></li>
-    <li><a href="/pricing/personal/">個人方案</a></li>
-    <li><a href="/enterprise/process/">導入流程</a></li>
-    <li><a href="/trust/">資安與治理</a></li>
-    <li><a href="/guides/">指南</a></li>
-    <li><a href="/portfolio/">作品集</a></li>
-    <li><a href="/library/">Library</a></li>
-    <li><a href="/experience/">AI 實戰體驗</a></li>
-    <li><a href="https://lin.ee/n5KW430" target="_blank" rel="noopener noreferrer">LINE 洽詢 ↗</a></li>
-  </ul>
-  <div class="footer-copy">
-    <span>© 2026 Think BIG・台灣　大想成業有限公司 Think BIG Make it Real CO., LTD.｜統一編號 62136066<br>
-    營業所：臺中市南區五權南路 167 號地下一層之 6｜AI@thinkbigtw.com</span>
-    <div class="footer-legal">
-      <a href="/about/">關於 Think BIG</a>
-      <a href="/privacy.html">隱私權政策</a>
-      <a href="/terms.html">服務條款</a>
-      <a href="/contact/">聯絡我們</a>
-      <a href="/faq/">常見問題</a>
-      <a href="/en/" lang="en">English</a>
-    </div>
-  </div>
-</footer>
-
-<!-- Mobile LINE sticky -->
-<div class="line-sticky">
-  <a href="https://lin.ee/n5KW430" target="_blank" rel="noopener noreferrer" aria-label="LINE 洽詢">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
-    </svg>
-  </a>
 </div>
 
+<!-- Light sweep -->
+<div id="tb-sweep" aria-hidden="true"></div>
+
+<!-- THINK BIG wordmark -->
+<div id="tb-wordmark" aria-hidden="true">
+  <span class="tb-letter" data-i="0">T</span>
+  <span class="tb-letter" data-i="1">H</span>
+  <span class="tb-letter" data-i="2">I</span>
+  <span class="tb-letter" data-i="3">N</span>
+  <span class="tb-letter" data-i="4">K</span>
+  <span class="tb-space"></span>
+  <span class="tb-letter big-group" data-i="5">B</span>
+  <span class="tb-letter big-group" data-i="6">I</span>
+  <span class="tb-letter big-group" data-i="7">G</span>
+</div>
+<div id="tb-tagline">Make it Real</div>
+
+<!-- Skip -->
+<button id="tb-skip" type="button">略過</button>
+
+<!-- Menu (shown after animation) -->
+<section id="tb-menu" aria-label="Think BIG 導覽選單">
+  <div class="menu-logo">
+    <img src="/assets/brand/thinkbig-light.png" width="1509" height="327"
+         alt="Think BIG"
+         onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+    <div class="menu-logo-text" style="display:none">Think <span>BIG</span></div>
+  </div>
+  <p class="menu-eyebrow">你想從哪裡開始？</p>
+  <nav class="menu-cards" aria-label="主要入口">
+    <a class="menu-card" href="/enterprise/" style="transition-delay:.20s">
+      <div class="card-icon">🏢</div>
+      <div class="card-title">企業導入</div>
+      <div class="card-desc">AI Agent 建在公司設備或雲端主機，知識庫、流程自動化、一年維運</div>
+      <div class="card-arrow">了解企業方案 →</div>
+    </a>
+    <a class="menu-card" href="/pricing/personal/" style="transition-delay:.27s">
+      <div class="card-icon">👤</div>
+      <div class="card-title">個人方案</div>
+      <div class="card-desc">裝在自己電腦上的 AI 助理，NT$7,840 起，雲端或本地大模型</div>
+      <div class="card-arrow">看個人方案 →</div>
+    </a>
+    <a class="menu-card" href="/services/ai-visibility/" style="transition-delay:.34s">
+      <div class="card-icon">🔍</div>
+      <div class="card-title">SEO／GEO</div>
+      <div class="card-desc">在搜尋引擎和 AI 工具裡都找得到你，提升品牌能見度</div>
+      <div class="card-arrow">了解 SEO／GEO →</div>
+    </a>
+    <a class="menu-card" href="/enterprise/departments/" style="transition-delay:.41s">
+      <div class="card-icon">🤖</div>
+      <div class="card-title">AI 部門</div>
+      <div class="card-desc">財務、業務、客服、行政——各部門 AI 應用場景一次看懂</div>
+      <div class="card-arrow">探索 AI 部門 →</div>
+    </a>
+    <a class="menu-card" href="/library/" style="transition-delay:.48s">
+      <div class="card-icon">📚</div>
+      <div class="card-title">Library</div>
+      <div class="card-desc">AI 問答圖書館、指南、常見問題，免費閱讀</div>
+      <div class="card-arrow">進入 Library →</div>
+    </a>
+    <a class="menu-card" href="/enterprise/start/" style="transition-delay:.55s">
+      <div class="card-icon">📅</div>
+      <div class="card-title">預約評估</div>
+      <div class="card-desc">30 分鐘免費評估，了解你的需求，不推銷</div>
+      <div class="card-arrow">立即預約 →</div>
+    </a>
+  </nav>
+</section>
+
+<!-- Hero3d WebGL engine (the "glowing brain") -->
+<script src="/assets/hero3d/hero.js" defer></script>
+
 <script>
-/* ── Scroll reveal ── */
 (function(){
-  var els = document.querySelectorAll('.reveal, .reveal-stagger');
-  if(!('IntersectionObserver' in window)){
-    els.forEach(function(el){ el.classList.add('visible'); });
-    return;
+'use strict';
+
+/* ── Starfield ── */
+var cvs = document.getElementById('tb-stars');
+var ctx = cvs.getContext('2d');
+var W,H,stars=[];
+function resize(){W=cvs.width=window.innerWidth;H=cvs.height=window.innerHeight;}
+resize();
+window.addEventListener('resize',resize,{passive:true});
+function mkStars(){
+  stars=[];
+  var n=Math.min(180,Math.floor(W*H/6000));
+  for(var i=0;i<n;i++){
+    stars.push({x:Math.random()*W,y:Math.random()*H,
+      r:Math.random()*1.2+.3,a:Math.random(),
+      da:(Math.random()-.5)*.003,
+      vx:(Math.random()-.5)*.06,vy:(Math.random()-.5)*.06});
   }
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if(e.isIntersecting){
-        e.target.classList.add('visible');
-        io.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-  els.forEach(function(el){ io.observe(el); });
-})();
+}
+mkStars();
+var starsRAF;
+function tickStars(){
+  ctx.clearRect(0,0,W,H);
+  stars.forEach(function(s){
+    s.x+=s.vx;s.y+=s.vy;s.a+=s.da;
+    if(s.a>1){s.a=1;s.da=-Math.abs(s.da);}
+    if(s.a<0){s.a=0;s.da=Math.abs(s.da);}
+    if(s.x<-2)s.x=W+2;if(s.x>W+2)s.x=-2;
+    if(s.y<-2)s.y=H+2;if(s.y>H+2)s.y=-2;
+    ctx.globalAlpha=s.a*.9;
+    ctx.fillStyle='#fff';
+    ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();
+  });
+  ctx.globalAlpha=1;
+  starsRAF=requestAnimationFrame(tickStars);
+}
+tickStars();
 
-/* ── Custom cursor ── */
-(function(){
-  var cursor = document.getElementById('tb-cursor');
-  if(!cursor) return;
-  var mq = window.matchMedia('(hover: hover) and (pointer: fine)');
-  if(!mq.matches) return;
-  var x = 0, y = 0, rafId;
-  document.addEventListener('mousemove', function(e){
-    x = e.clientX; y = e.clientY;
-    if(!rafId) rafId = requestAnimationFrame(function(){
-      cursor.style.transform = 'translate('+x+'px,'+y+'px)';
-      rafId = 0;
-    });
-  });
-  document.querySelectorAll('a, button, [role="button"]').forEach(function(el){
-    el.addEventListener('mouseenter', function(){ document.body.classList.add('cursor-hover'); });
-    el.addEventListener('mouseleave', function(){ document.body.classList.remove('cursor-hover'); });
-  });
-})();
+/* ── Elements ── */
+var letters  = Array.from(document.querySelectorAll('.tb-letter'));
+var BRAIN    = document.getElementById('tb-brain-wrap');
+var GLOW     = document.getElementById('tb-brain-glow');
+var WORDMARK = document.getElementById('tb-wordmark');
+var TAGLINE  = document.getElementById('tb-tagline');
+var SWEEP    = document.getElementById('tb-sweep');
+var MENU     = document.getElementById('tb-menu');
+var SKIP     = document.getElementById('tb-skip');
 
-/* ── Nav mobile toggle ── */
-(function(){
-  var btn = document.querySelector('.nav-toggle');
-  var links = document.querySelector('.nav-links');
-  if(!btn || !links) return;
-  btn.addEventListener('click', function(){
-    var open = btn.getAttribute('aria-expanded') === 'true';
-    btn.setAttribute('aria-expanded', !open);
-    if(!open){
-      links.style.cssText = 'display:flex;flex-direction:column;position:absolute;top:60px;left:0;right:0;background:rgba(247,246,242,.96);backdrop-filter:blur(16px);padding:16px 24px 24px;border-bottom:1px solid #e2dfd9;gap:4px;z-index:70;';
-    } else {
-      links.style.cssText = '';
-    }
+/* Each letter flies in from below */
+letters.forEach(function(el,i){
+  var offsets=[[-60,100],[0,120],[60,100],[-80,90],[60,110],[-70,120],[0,130],[70,110]];
+  var o=offsets[i]||[0,100];
+  el.style.setProperty('--tx',o[0]+'px');
+  el.style.setProperty('--ty',o[1]+'px');
+});
+
+var LETTER_DUR    = 500;  // ms per letter ease-in
+var LETTER_STAG   = 180;  // stagger between letters
+var LETTERS_TOTAL = letters.length;
+var BRAIN_FADE    = 1200; // ms for brain to glow in
+var LETTERS_START = 1800; // start letters after brain is bright
+var SWEEP_START   = LETTERS_START + LETTERS_TOTAL*LETTER_STAG + LETTER_DUR + 80;
+var SWEEP_DUR     = 650;
+var MENU_DELAY    = SWEEP_START + SWEEP_DUR + 350;
+
+var animDone=false,skipReq=false;
+
+/* ── Show menu ── */
+function showMenu(){
+  if(animDone)return;
+  animDone=true;
+  document.body.classList.add('menu-open');
+  /* fade out stage + wordmark */
+  var stage=document.getElementById('tb-stage');
+  stage.style.transition='opacity .6s ease';
+  stage.style.opacity='0';
+  WORDMARK.style.transition='opacity .5s ease';
+  WORDMARK.style.opacity='0';
+  TAGLINE.style.transition='opacity .5s ease';
+  TAGLINE.style.opacity='0';
+  SWEEP.style.opacity='0';
+  setTimeout(function(){stage.style.display='none';},650);
+  SKIP.style.display='none';
+  MENU.classList.add('visible');
+  try{sessionStorage.setItem('tb_intro_seen','1');}catch(e){}
+}
+
+/* ── Animate sequence ── */
+function runAnim(){
+  /* 1. Brain glows in */
+  setTimeout(function(){BRAIN.classList.add('glow-in');},100);
+  setTimeout(function(){GLOW.classList.add('visible');},400);
+
+  /* 2. Letters float up */
+  letters.forEach(function(el,i){
+    setTimeout(function(){
+      el.style.transition='opacity '+LETTER_DUR+'ms cubic-bezier(.2,.8,.2,1),transform '+LETTER_DUR+'ms cubic-bezier(.12,.8,.2,1)';
+      el.style.opacity='1';
+      el.style.transform='translate(0,0) scale(1)';
+    },LETTERS_START+i*LETTER_STAG);
   });
+
+  /* 3. Tagline */
+  setTimeout(function(){TAGLINE.classList.add('visible');},SWEEP_START-200);
+
+  /* 4. Light sweep */
+  setTimeout(function(){
+    SWEEP.style.opacity='1';
+    SWEEP.style.transition='transform '+SWEEP_DUR+'ms cubic-bezier(.4,0,.6,1),opacity 60ms';
+    SWEEP.style.transform='translateX(130%)';
+    setTimeout(function(){SWEEP.style.opacity='0';SWEEP.style.transition='opacity .4s ease';},SWEEP_DUR+60);
+  },SWEEP_START);
+
+  /* 5. Show menu */
+  setTimeout(function(){if(!skipReq)showMenu();},MENU_DELAY);
+}
+
+/* ── Skip handlers ── */
+function doSkip(){
+  skipReq=true;
+  BRAIN.classList.add('glow-in');GLOW.classList.add('visible');
+  letters.forEach(function(el){
+    el.style.transition='opacity .1s ease,transform .1s ease';
+    el.style.opacity='1';el.style.transform='translate(0,0) scale(1)';
+  });
+  setTimeout(showMenu,120);
+}
+document.getElementById('tb-stage').addEventListener('click',doSkip,{once:true});
+SKIP.addEventListener('click',function(e){e.stopPropagation();doSkip();});
+
+/* ── reduced-motion / returning visitor ── */
+var noAnim=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+var seen=false;try{seen=sessionStorage.getItem('tb_intro_seen')==='1';}catch(e){}
+if(noAnim||seen){
+  /* skip straight to menu */
+  animDone=true;
+  document.body.classList.add('menu-open');
+  document.getElementById('tb-stage').style.display='none';
+  WORDMARK.style.display='none';TAGLINE.style.display='none';SKIP.style.display='none';
+  MENU.classList.add('visible');
+  document.querySelectorAll('.menu-card').forEach(function(c){c.style.transitionDelay='0s';});
+} else {
+  runAnim();
+}
+
+/* ── Debug helper (for screenshots) ── */
+window.TB_SHOW_STATE=function(state){
+  if(state==='mid'){
+    /* brain glowing, first 5 letters visible, BIG still hidden */
+    animDone=false;
+    document.getElementById('tb-stage').style.cssText='opacity:1;display:block;';
+    document.getElementById('tb-stage').style.transition='none';
+    BRAIN.classList.add('glow-in');GLOW.classList.add('visible');
+    WORDMARK.style.cssText='opacity:1;';
+    letters.forEach(function(el,i){
+      el.style.transition='none';
+      if(i<5){el.style.opacity='1';el.style.transform='translate(0,0) scale(1)';}
+      else{el.style.opacity='0';el.style.transform='translate(var(--tx),var(--ty)) scale(.7)';}
+    });
+    TAGLINE.classList.remove('visible');
+    SWEEP.style.transform='translateX(-130%)';SWEEP.style.opacity='0';
+    MENU.classList.remove('visible');MENU.style.opacity='0';MENU.style.pointerEvents='none';
+    SKIP.style.opacity='1';SKIP.style.animation='none';
+  } else if(state==='menu'){
+    animDone=true;
+    document.body.classList.add('menu-open');
+    document.getElementById('tb-stage').style.display='none';
+    WORDMARK.style.display='none';TAGLINE.style.display='none';SKIP.style.display='none';
+    MENU.classList.add('visible');
+    document.querySelectorAll('.menu-card').forEach(function(c){c.style.transitionDelay='0s';});
+    document.querySelectorAll('.menu-logo,.menu-eyebrow,.menu-card').forEach(function(c){
+      c.style.opacity='1';c.style.transform='none';
+    });
+  }
+};
+
+/* ── Measure scrollWidth (exposed for verification) ── */
+window.TB_SCROLL_WIDTH=function(){return document.documentElement.scrollWidth;};
+
 })();
 </script>
-
 </body>
 </html>
