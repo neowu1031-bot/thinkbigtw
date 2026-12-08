@@ -95,6 +95,22 @@ body.menu-open{overflow-y:auto;overflow-x:hidden;}
 }
 .brain-glow.visible{opacity:1;}
 
+/* WebGL fallback: CSS pulsing orb — activated when hero.js cannot init WebGL */
+.tb-hero3d-wrap.webgl-fallback .brain-glow{
+  opacity:1!important;
+  transition:none!important;
+  background:radial-gradient(ellipse 56% 56% at 50% 50%,
+    rgba(185,77,117,.55) 0%,
+    rgba(140,55,90,.25) 40%,
+    transparent 68%);
+  animation:orb-pulse 2.8s ease-in-out infinite;
+}
+.tb-hero3d-wrap.webgl-fallback .tb-hero3d canvas{display:none!important;}
+@keyframes orb-pulse{
+  0%,100%{transform:scale(.93);}
+  50%{transform:scale(1.07);}
+}
+
 /* ═══ WORDMARK layer ═══ */
 #tb-wordmark{
   position:fixed;
@@ -399,14 +415,15 @@ letters.forEach(function(el,i){
   el.style.setProperty('--ty',o[1]+'px');
 });
 
-var LETTER_DUR    = 500;  // ms per letter ease-in
-var LETTER_STAG   = 180;  // stagger between letters
+var LETTER_DUR    = 460;  // ms per letter ease-in
+var LETTER_STAG   = 140;  // stagger between letters
 var LETTERS_TOTAL = letters.length;
-var BRAIN_FADE    = 1200; // ms for brain to glow in
-var LETTERS_START = 1800; // start letters after brain is bright
-var SWEEP_START   = LETTERS_START + LETTERS_TOTAL*LETTER_STAG + LETTER_DUR + 80;
-var SWEEP_DUR     = 650;
-var MENU_DELAY    = SWEEP_START + SWEEP_DUR + 350;
+var BRAIN_FADE    = 900;  // ms for brain to glow in
+var LETTERS_START = 1100; // start letters after brain is bright
+var SWEEP_START   = LETTERS_START + LETTERS_TOTAL*LETTER_STAG + LETTER_DUR + 60;
+var SWEEP_DUR     = 380;
+var MENU_DELAY    = SWEEP_START + SWEEP_DUR + 220;
+// MENU_DELAY ≈ 1100 + 8×140 + 460 + 60 + 380 + 220 = 3340ms < 4000ms
 
 var animDone=false,skipReq=false;
 
@@ -473,6 +490,14 @@ function doSkip(){
 document.getElementById('tb-stage').addEventListener('click',doSkip,{once:true});
 SKIP.addEventListener('click',function(e){e.stopPropagation();doSkip();});
 
+/* ── WebGL fallback: if hero.js doesn't set .ready within 900ms, show CSS orb ── */
+setTimeout(function(){
+  var el=document.querySelector('.tb-hero3d');
+  if(el && !el.classList.contains('ready')){
+    BRAIN.classList.add('webgl-fallback');
+  }
+},900);
+
 /* ── reduced-motion / returning visitor ── */
 var noAnim=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
 var seen=false;try{seen=sessionStorage.getItem('tb_intro_seen')==='1';}catch(e){}
@@ -490,31 +515,36 @@ if(noAnim||seen){
 
 /* ── Debug helper (for screenshots) ── */
 window.TB_SHOW_STATE=function(state){
+  /* Kill ALL transitions before touching state so screenshots capture instantly */
+  function instant(el){if(!el)return;el.style.transition='none';el.style.transitionDuration='0s';el.style.animationDuration='0s';}
   if(state==='mid'){
     /* brain glowing, first 5 letters visible, BIG still hidden */
     animDone=false;
-    document.getElementById('tb-stage').style.cssText='opacity:1;display:block;';
-    document.getElementById('tb-stage').style.transition='none';
-    BRAIN.classList.add('glow-in');GLOW.classList.add('visible');
-    WORDMARK.style.cssText='opacity:1;';
+    var stage=document.getElementById('tb-stage');
+    instant(stage);stage.style.opacity='1';stage.style.display='block';
+    instant(BRAIN);BRAIN.style.opacity='1';BRAIN.classList.add('glow-in');
+    instant(GLOW);GLOW.style.opacity='1';GLOW.classList.add('visible');
+    /* Show CSS orb if WebGL not ready */
+    if(!document.querySelector('.tb-hero3d.ready')){BRAIN.classList.add('webgl-fallback');}
+    instant(WORDMARK);WORDMARK.style.opacity='1';WORDMARK.style.display='';
     letters.forEach(function(el,i){
-      el.style.transition='none';
+      instant(el);
       if(i<5){el.style.opacity='1';el.style.transform='translate(0,0) scale(1)';}
       else{el.style.opacity='0';el.style.transform='translate(var(--tx),var(--ty)) scale(.7)';}
     });
     TAGLINE.classList.remove('visible');
-    SWEEP.style.transform='translateX(-130%)';SWEEP.style.opacity='0';
-    MENU.classList.remove('visible');MENU.style.opacity='0';MENU.style.pointerEvents='none';
-    SKIP.style.opacity='1';SKIP.style.animation='none';
+    instant(SWEEP);SWEEP.style.opacity='0';
+    instant(MENU);MENU.classList.remove('visible');MENU.style.opacity='0';MENU.style.pointerEvents='none';
+    instant(SKIP);SKIP.style.opacity='1';SKIP.style.animation='none';
   } else if(state==='menu'){
     animDone=true;
     document.body.classList.add('menu-open');
-    document.getElementById('tb-stage').style.display='none';
+    var stage=document.getElementById('tb-stage');
+    instant(stage);stage.style.display='none';
     WORDMARK.style.display='none';TAGLINE.style.display='none';SKIP.style.display='none';
-    MENU.classList.add('visible');
-    document.querySelectorAll('.menu-card').forEach(function(c){c.style.transitionDelay='0s';});
-    document.querySelectorAll('.menu-logo,.menu-eyebrow,.menu-card').forEach(function(c){
-      c.style.opacity='1';c.style.transform='none';
+    instant(MENU);MENU.style.opacity='1';MENU.style.pointerEvents='auto';MENU.classList.add('visible');
+    document.querySelectorAll('.menu-card,.menu-logo,.menu-eyebrow').forEach(function(c){
+      instant(c);c.style.transitionDelay='0s';c.style.opacity='1';c.style.transform='none';
     });
   }
 };
