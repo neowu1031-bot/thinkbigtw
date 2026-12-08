@@ -322,7 +322,7 @@ html,body{
     <button class="close-btn" onclick="toggleChat()">&times;</button>
   </div>
   <div class="chat-body" id="chat-body">
-    <div class="msg bot">嗨！我是 Think BIG 的 AI 助理 🦞<br>關於 AI 自動化、OpenClaw、企業流程整合，都可以問我！</div>
+    <div class="msg bot">嗨！我是 Think BIG 的 AI 助理<br>關於 AI 自動化、OpenClaw、企業流程整合，都可以問我！</div>
   </div>
   <div class="chat-input">
     <input type="text" id="chat-msg" placeholder="輸入訊息..." onkeydown="if(event.key==='Enter')sendMsg()">
@@ -797,7 +797,7 @@ function sendMsg(){
   body.appendChild(u);input.value='';body.scrollTop=body.scrollHeight;
   setTimeout(()=>{
     const b=document.createElement('div');b.className='msg bot';
-    const r=['感謝您的詢問！我們的 AI 自動化顧問正在處理中 🦞',
+    const r=['感謝您的詢問！我們的 AI 自動化顧問正在處理中',
       '這個問題很好！讓我為您找到最佳解決方案。',
       '我們提供 OpenClaw 安裝、Hermes Agent 整合、以及企業 AI Agent 導入。想了解哪一項呢？',
       '如需更詳細的諮詢，歡迎加入我們的 LINE@ 官方帳號！'];
