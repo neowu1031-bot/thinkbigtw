@@ -231,17 +231,22 @@ body.menu-open{overflow-y:auto;overflow-x:hidden;}
 #tb-menu.visible .menu-card{opacity:1;transform:none;}
 .menu-card:hover{background:rgba(255,255,255,.08);border-color:rgba(185,77,117,.4);transform:translateY(-2px);}
 .menu-card:focus-visible{outline:2px solid #b94d75;outline-offset:3px;}
-.card-icon{line-height:0;margin-bottom:10px;}
-.card-icon-img{
-  display:flex;align-items:center;justify-content:center;
-  width:72px;height:72px;
-  background:rgba(255,255,255,.92);
-  border-radius:14px;
+.card-icon{
+  line-height:0;
+  margin:-22px -18px 14px;
+  border-radius:12px 12px 0 0;
   overflow:hidden;
-  transition:box-shadow .2s,transform .2s;
+  aspect-ratio:16/10;
+  background:#fff;
 }
-.card-icon-img img{width:64px;height:64px;object-fit:contain;display:block;}
-.menu-card:hover .card-icon-img{box-shadow:0 2px 12px rgba(185,77,117,.25);transform:scale(1.03);}
+.card-icon img{
+  width:100%;height:100%;
+  object-fit:cover;
+  object-position:center;
+  display:block;
+  transform:scale(1.22);
+  transform-origin:center;
+}
 .card-title{font-size:14px;font-weight:700;letter-spacing:-.01em;line-height:1.3;}
 .card-desc{font-size:11px;color:#6e6b74;line-height:1.5;}
 .card-arrow{margin-top:auto;padding-top:10px;font-size:11px;font-weight:650;color:#b94d75;letter-spacing:.03em;}
@@ -250,6 +255,7 @@ body.menu-open{overflow-y:auto;overflow-x:hidden;}
 @media(max-width:640px){
   .menu-cards{grid-template-columns:repeat(2,1fr);gap:10px;}
   .menu-card{padding:16px 13px;}
+  .card-icon{margin:-16px -13px 12px;}
   .card-desc{display:none;}
   #tb-menu{padding-left:16px;padding-right:16px;}
 }
@@ -326,37 +332,37 @@ body.menu-open{overflow-y:auto;overflow-x:hidden;}
   <p class="menu-eyebrow">你想從哪裡開始？</p>
   <nav class="menu-cards" aria-label="主要入口">
     <a class="menu-card" href="/enterprise/" style="transition-delay:.20s">
-      <div class="card-icon"><div class="card-icon-img"><img src="../assets/illustrations/department-finance-800.webp" alt="" aria-hidden="true" width="64" height="64"></div></div>
+      <div class="card-icon"><img src="../assets/illustrations/department-finance-800.webp" alt="" aria-hidden="true" width="64" height="64"></div>
       <div class="card-title">企業導入</div>
       <div class="card-desc">AI Agent 建在公司設備或雲端主機，知識庫、流程自動化、一年維運</div>
       <div class="card-arrow">了解企業方案 →</div>
     </a>
     <a class="menu-card" href="/pricing/personal/" style="transition-delay:.27s">
-      <div class="card-icon"><div class="card-icon-img"><img src="../assets/illustrations/home-personal-800.webp" alt="" aria-hidden="true" width="64" height="64"></div></div>
+      <div class="card-icon"><img src="../assets/illustrations/home-personal-800.webp" alt="" aria-hidden="true" width="64" height="64"></div>
       <div class="card-title">個人方案</div>
       <div class="card-desc">裝在自己電腦上的 AI 助理，NT$7,840 起，雲端或本地大模型</div>
       <div class="card-arrow">看個人方案 →</div>
     </a>
     <a class="menu-card" href="/services/ai-visibility/" style="transition-delay:.34s">
-      <div class="card-icon"><div class="card-icon-img"><img src="../assets/illustrations/department-research-800.webp" alt="" aria-hidden="true" width="64" height="64"></div></div>
+      <div class="card-icon"><img src="../assets/illustrations/department-research-800.webp" alt="" aria-hidden="true" width="64" height="64"></div>
       <div class="card-title">SEO／GEO</div>
       <div class="card-desc">在搜尋引擎和 AI 工具裡都找得到你，提升品牌能見度</div>
       <div class="card-arrow">了解 SEO／GEO →</div>
     </a>
     <a class="menu-card" href="/enterprise/departments/" style="transition-delay:.41s">
-      <div class="card-icon"><div class="card-icon-img"><img src="../assets/illustrations/department-marketing-800.webp" alt="" aria-hidden="true" width="64" height="64"></div></div>
+      <div class="card-icon"><img src="../assets/illustrations/department-marketing-800.webp" alt="" aria-hidden="true" width="64" height="64"></div>
       <div class="card-title">AI 部門</div>
       <div class="card-desc">財務、業務、客服、行政——各部門 AI 應用場景一次看懂</div>
       <div class="card-arrow">探索 AI 部門 →</div>
     </a>
     <a class="menu-card" href="/library/" style="transition-delay:.48s">
-      <div class="card-icon"><div class="card-icon-img"><img src="../assets/illustrations/department-training-800.webp" alt="" aria-hidden="true" width="64" height="64"></div></div>
+      <div class="card-icon"><img src="../assets/illustrations/department-training-800.webp" alt="" aria-hidden="true" width="64" height="64"></div>
       <div class="card-title">Library</div>
       <div class="card-desc">AI 問答圖書館、指南、常見問題，免費閱讀</div>
       <div class="card-arrow">進入 Library →</div>
     </a>
     <a class="menu-card" href="/enterprise/start/" style="transition-delay:.55s">
-      <div class="card-icon"><div class="card-icon-img"><img src="../assets/illustrations/department-admin-800.webp" alt="" aria-hidden="true" width="64" height="64"></div></div>
+      <div class="card-icon"><img src="../assets/illustrations/department-admin-800.webp" alt="" aria-hidden="true" width="64" height="64"></div>
       <div class="card-title">預約評估</div>
       <div class="card-desc">30 分鐘免費評估，了解你的需求，不推銷</div>
       <div class="card-arrow">立即預約 →</div>
