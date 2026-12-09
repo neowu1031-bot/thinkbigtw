@@ -92,11 +92,40 @@ h1{font-size:clamp(28px,7vw,40px);line-height:1.2;letter-spacing:-.01em;margin:0
 </style>
 <link rel="stylesheet" href="/assets/brand/chrome.css">
 <link rel="stylesheet" href="/assets/homesplit/apple.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap"/>
+<style>
+/* ── Newspaper staging overlay — book ── */
+:root{--paper:#F5F4F0;--ink:#111118;--muted:#5D5D6A;--rose:#B8477A;--line:#D0CECC;--card:#EAE9E5;--radius:0px;}
+html,body{background:#F5F4F0!important;}
+h1,h2{font-family:'Playfair Display',Georgia,serif!important;}
+.panel{border-radius:0!important;border:1px solid #111118!important;background:#EAE9E5!important;}
+.date{border-radius:0!important;}
+.time{border-radius:0!important;}
+.primary{border-radius:0!important;background:#111118!important;}
+.sheet{border-radius:0!important;}
+.field input{border-radius:0!important;}
+.facts li{border-radius:0!important;}
+.chosen{border-radius:0!important;}
+/* staging banner */
+.np-staging-bar{background:#111118;color:#F5F4F0;font-size:11px;text-align:center;padding:5px 16px;letter-spacing:.06em;position:relative;z-index:100;}
+/* section label bar */
+.np-label-bar{display:flex;align-items:center;border-top:2px solid #111118;border-bottom:1px solid #111118;padding:5px 16px;margin-bottom:0;}
+.np-label-tag{background:#111118;color:#F5F4F0;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;margin-right:12px;}
+.np-label-sub{font-size:11px;color:#5D5D6A;}
+</style>
 </head>
 <body>
 <!-- TB:NAV:START -->
 <nav id="tb-nav" aria-label="主要導覽"><a class="tb-logo" href="/" aria-label="Think BIG 首頁"><img src="/assets/brand/thinkbig-dark.png" width="1509" height="327" alt="Think BIG"></a><div class="tb-links"><a href="/enterprise/">企業導入</a><a href="/enterprise/departments/">AI 部門</a><a href="/services/ai-visibility/">SEO／AEO／GEO</a><a href="/pricing/personal/">個人方案</a><a href="/enterprise/process/" class="tb-info-start">導入流程</a><a href="/trust/">資安與治理</a><a href="/guides/">指南</a><a href="/portfolio/">作品集</a><a href="/library/">Library</a><a href="/experience/">AI 實戰體驗</a></div><details class="tb-menu"><summary>選單</summary><div class="tb-links"><a href="/enterprise/">企業導入</a><a href="/enterprise/departments/">AI 部門</a><a href="/services/ai-visibility/">SEO／AEO／GEO</a><a href="/pricing/personal/">個人方案</a><a href="/enterprise/process/" class="tb-info-start">導入流程</a><a href="/trust/">資安與治理</a><a href="/guides/">指南</a><a href="/portfolio/">作品集</a><a href="/library/">Library</a><a href="/experience/">AI 實戰體驗</a></div></details></nav>
-<!-- TB:NAV:END --><div class="wrap">
+<!-- TB:NAV:END -->
+<div class="np-staging-bar">Staging — Newspaper Layout Prototype — Not For Production</div>
+<div class="np-label-bar">
+  <span class="np-label-tag">Classifieds</span>
+  <span class="np-label-sub">讀者服務 &middot; Appointment Booking &middot; Taiwan</span>
+</div>
+<div class="wrap">
   <div class="top">
     <a href="/" aria-label="Think BIG 首頁"><img src="/assets/brand/thinkbig-light.png" width="1509" height="327" alt="Think BIG"></a>
     <span class="tz">TAIPEI TIME · GMT+8</span>
