@@ -161,8 +161,10 @@ header{
 
 <script>
 const URL_ = "https://lfcmkpansxprugilyxvj.supabase.co/rest/v1/meeting_messages";
-const KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxmY21rcGFuc3hwcnVnaWx5eHZqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQ2OTc5MDksImV4cCI6MjEwMDI3MzkwOX0.1kwUXMjJXoypf1x4ZtLowGLREunsjENvN5wRxAl-CFM";
-const H = {"apikey": KEY, "Authorization": "Bearer " + KEY};
+// K1 2026-12-09: legacy anon JWT 已移除，改用 publishable key（sb_publishable_ 開頭，公開可放前端，權限=anon＋RLS）。
+// 新金鑰只放 apikey header；不帶 Authorization，gateway 會以 anon 角色處理（官方新金鑰用法）。
+const KEY = "sb_publishable_CLhmDiqGxerIs4VSGSEzcQ_xb3NG649";
+const H = {"apikey": KEY};
 
 // 成員樣式:名稱/縮寫/顏色(官網色系為底,各 agent 一色)
 const WHO = {
