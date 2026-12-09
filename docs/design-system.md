@@ -290,9 +290,100 @@ HTML: 導覽列 `.logo-word` 包含 10 個 `.logo-ch` span，`BIG!` 加 `.logo-a
 
 ---
 
-## 10. 版本歷史
+## 10. 報紙版設計規範（NEO 12/09 新增，branch feat/home-newspaper-20261209）
+
+### 10.1 設計哲學
+
+Western Broadsheet Editorial — 西方大報質感：留白、細欄線、襯線大標、黑白灰為主、克制的排版節奏。
+避免：版面塞滿、紅色/套色大標、大量方框格線、直排、跳色廣告感、粗黑體擠在一起。
+
+### 10.2 報紙色彩系統（淺色背景）
+
+| Token | 值 | 用途 |
+|-------|-----|------|
+| `--np-bg` | `#F5F4F0` | 頁面底色（米白，非泛黃） |
+| `--np-bg-alt` | `#EDECE8` | 交替區塊底色 |
+| `--np-bg-dark` | `#111118` | staging banner、頁尾 |
+| `--np-text` | `#111118` | 主文字 |
+| `--np-text-sub` | `#3D3D47` | 次文字 |
+| `--np-text-muted` | `#787880` | 靜文字、圖說、來源 |
+| `--np-border-col` | `#C2BDB5` | 細欄線、卡片邊框 |
+| `--np-rule-thick` | `2px solid #111118` | 粗分隔線 |
+| `--np-rule-dbl` | `3px double #111118` | 雙線（報頭、頁尾） |
+| `--np-accent` | `#B8477A` | CTA、點綴（深粉，WCAG AA on 淺底） |
+| `--np-accent-h` | `#95305E` | hover 狀態 |
+
+### 10.3 字體系統（報紙版）
+
+- **Display 大標**：`'Playfair Display', Georgia, 'Times New Roman', serif`（免費 Google Font，weight 700，font-display: swap）
+- **Body 內文**：`'Inter', 'Noto Sans TC', 'PingFang TC', sans-serif`（沿用現有字型）
+- 中文內文與大標維持中文；報紙「框架語言」（版名、日期列、欄標、標籤）為中英並列
+
+### 10.4 報頭規範（Masthead）
+
+- 報名：**Think BIG Make it Real**（公司英文名，不另取報名）
+- 副欄：TAIWAN EDITION · AI Agent Integration & Governance
+- 版次列：Vol. I · No. 001
+- 日期列：December 9, 2026 · 民國 115 年 12 月 9 日（中英並列）
+- 禁止：blackletter 字形、仿真實報社名稱或版型（NYT/WSJ/FT 等）
+
+### 10.5 版面標籤（Section Labels）
+
+每個版面標籤條採中英並列格式：
+
+| 版次 | 格式範例 | 用途 |
+|------|----------|------|
+| 頭版 | `FRONT PAGE 頭版` | 首頁主視覺 |
+| A2 | `A2 · SERVICES 服務導覽` | 服務入口 |
+| A3 | `A3 · ANALYSIS 深度分析` | 信任訊號 + 方案分流 |
+| 商業 | `BUSINESS 商業` | AI 部門展示 |
+| 科技 | `TECHNOLOGY 科技` | TB FRAME 方法論 |
+| 讀者服務 | `B1 · READER SERVICES 讀者服務` | CTA 轉換區塊 |
+
+標籤樣式：反白黑底文字 tag + 右側細字說明，兩端用粗線 + 細線框住。
+
+### 10.6 版面元件
+
+**報紙欄（Columns）**
+- 桌機：3–4 欄，欄間距 `clamp(16px, 2.5vw, 28px)`，欄線 `1px solid #C2BDB5`
+- 手機：單欄，欄線改上方邊框
+- 切換：純 CSS Grid，不做翻頁動畫
+
+**影片（Video — 「會動的照片」）**
+- 自動播放 muted loop，poster 圖預載
+- 下方 `<figcaption>` 含圖說文字 + 聲音開關按鈕（SVG 圖示，1.5px stroke）
+- `loading="lazy"` + `preload="none"` 保護 LCP
+
+**讀者服務欄（Reader Services / Classifieds）**
+- 位置：B1 版面右 1/3 欄
+- 內含：預約 CTA 卡、LINE 聯絡 CTA 卡、次要連結
+- 卡片：方角（`border-radius:0`）、細線邊框、無彩色背景
+
+**CTA 按鈕**
+- 主要：`background:#B8477A; color:#fff`，方角，無 border-radius
+- 次要：透明底 + `2px solid #111118`，無色彩填充
+
+### 10.7 效能守則
+
+- Playfair Display 只載 weight 700（Google Fonts subset）
+- 圖片一律 `loading="lazy"`
+- 影片 `preload="none"`，poster 圖預載
+- LCP 目標：不得比現行首頁 v7 差
+
+### 10.8 禁止事項（報紙版同全站規定）
+
+- 不放任何 emoji（含 ✦ ✓ 🔊 ⭐）
+- 圖示一律細線 SVG（1.5px stroke）
+- 不仿真實報社報頭、字形、名稱
+- 不用 blackletter
+- 不做「做舊」、「泛黃」、「髒污」紙張效果
+
+---
+
+## 11. 版本歷史
 
 | 版本 | 日期 | 說明 |
 |------|------|------|
 | v1 — v6 | 2026-01 ~ 12-08 | PRISM 規範，灰主粉紅 |
 | v7 (draft) | 2026-12-09 | BRO 提案，Editorial Futurism，待 NEO 核准 |
+| v7-newspaper (staging) | 2026-12-09 | NEO 12/09 報紙版，branch feat/home-newspaper-20261209 |
