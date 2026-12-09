@@ -96,34 +96,98 @@ h1{font-size:clamp(28px,7vw,40px);line-height:1.2;letter-spacing:-.01em;margin:0
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap"/>
 <style>
-/* ── Newspaper staging overlay — book ── */
-:root{--paper:#F5F4F0;--ink:#111118;--muted:#5D5D6A;--rose:#B8477A;--line:#D0CECC;--card:#EAE9E5;--radius:0px;}
+/* ── Newspaper staging overlay v2 — book ── */
+:root{--paper:#F5F4F0;--ink:#111118;--muted:#5D5D6A;--rose:#B8477A;--line:#D0CECC;--card:#EAE9E5;--radius:0px;
+  --np-serif:'Playfair Display',Georgia,serif;--np-sans:'Noto Sans TC',sans-serif;
+  --np-rule:1px solid #111118;--np-rule-dbl:3px double #111118;}
 html,body{background:#F5F4F0!important;}
-h1,h2{font-family:'Playfair Display',Georgia,serif!important;}
-.panel{border-radius:0!important;border:1px solid #111118!important;background:#EAE9E5!important;}
-.date{border-radius:0!important;}
-.time{border-radius:0!important;}
+body{padding-top:0!important;}
+/* Hide old dark nav */
+#tb-nav{display:none!important;}
+/* Headings */
+h1,h2{font-family:var(--np-serif)!important;text-align:left!important;
+  text-wrap:balance;word-break:keep-all!important;overflow-wrap:break-word;}
+h1{font-size:clamp(1.9rem,3.5vw,2.8rem)!important;line-height:1.2!important;}
+/* Internal masthead */
+.np-int-wrap{background:#F5F4F0;}
+.np-staging-bar{background:#111118;color:#F5F4F0;font-size:11px;text-align:center;
+  padding:5px 16px;letter-spacing:.06em;font-family:var(--np-sans);}
+.np-int-topbar{display:flex;justify-content:space-between;align-items:center;
+  padding:5px clamp(16px,3vw,40px);border-bottom:var(--np-rule);
+  font-family:var(--np-sans);font-size:11px;color:#5D5D6A;}
+.np-int-title-wrap{border-top:var(--np-rule-dbl);border-bottom:var(--np-rule-dbl);
+  padding:10px clamp(16px,3vw,40px);text-align:center;}
+.np-int-title{font-family:var(--np-serif);font-size:clamp(.9rem,1.8vw,1.45rem);
+  font-weight:700;color:#111118;}
+.np-int-label-bar{display:flex;justify-content:space-between;align-items:center;
+  padding:4px clamp(16px,3vw,40px);border-bottom:var(--np-rule);
+  font-family:var(--np-sans);font-size:11px;color:#5D5D6A;}
+.np-label-tag{background:#111118;color:#F5F4F0;font-size:11px;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;margin-right:10px;}
+/* Light nav */
+.np-int-nav{display:flex;align-items:center;gap:clamp(12px,2vw,28px);
+  padding:9px clamp(16px,3vw,40px);background:#F5F4F0;border-bottom:var(--np-rule);}
+.np-int-logo img{height:20px;width:auto;display:block;}
+.np-int-links{display:flex;gap:clamp(10px,1.5vw,22px);flex:1;
+  font-family:var(--np-sans);font-size:13px;font-weight:500;}
+.np-int-links a{color:#111118;text-decoration:none;}
+.np-int-links a:hover{text-decoration:underline;}
+.np-int-cta{margin-left:auto;flex-shrink:0;display:inline-block;
+  background:#B8477A;color:#fff;font-family:var(--np-sans);
+  font-size:12px;font-weight:700;padding:6px 15px;text-decoration:none;}
+.np-int-cta:hover{background:#9e3a67;text-decoration:none;}
+/* Form elements */
+.panel{border-radius:0!important;border:var(--np-rule)!important;background:#EAE9E5!important;}
+.date,.time,.chosen{border-radius:0!important;}
 .primary{border-radius:0!important;background:#111118!important;}
 .sheet{border-radius:0!important;}
 .field input{border-radius:0!important;}
 .facts li{border-radius:0!important;}
-.chosen{border-radius:0!important;}
-/* staging banner */
-.np-staging-bar{background:#111118;color:#F5F4F0;font-size:11px;text-align:center;padding:5px 16px;letter-spacing:.06em;position:relative;z-index:100;}
-/* section label bar */
-.np-label-bar{display:flex;align-items:center;border-top:2px solid #111118;border-bottom:1px solid #111118;padding:5px 16px;margin-bottom:0;}
-.np-label-tag{background:#111118;color:#F5F4F0;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;margin-right:12px;}
-.np-label-sub{font-size:11px;color:#5D5D6A;}
+/* AI chatbot float — newspaper square style */
+#tb-ai-launcher,#tb-ai-advisor,[class*="ask-ai"],[id*="ask-ai"]{
+  border-radius:0!important;box-shadow:none!important;
+  border:var(--np-rule)!important;background:#F5F4F0!important;color:#111118!important;}
+/* Mobile */
+@media(max-width:768px){
+  .np-int-topbar span:first-child,.np-int-topbar span:last-child{display:none;}
+  .np-int-links{display:none;}
+}
 </style>
 </head>
 <body>
 <!-- TB:NAV:START -->
 <nav id="tb-nav" aria-label="主要導覽"><a class="tb-logo" href="/" aria-label="Think BIG 首頁"><img src="/assets/brand/thinkbig-dark.png" width="1509" height="327" alt="Think BIG"></a><div class="tb-links"><a href="/enterprise/">企業導入</a><a href="/enterprise/departments/">AI 部門</a><a href="/services/ai-visibility/">SEO／AEO／GEO</a><a href="/pricing/personal/">個人方案</a><a href="/enterprise/process/" class="tb-info-start">導入流程</a><a href="/trust/">資安與治理</a><a href="/guides/">指南</a><a href="/portfolio/">作品集</a><a href="/library/">Library</a><a href="/experience/">AI 實戰體驗</a></div><details class="tb-menu"><summary>選單</summary><div class="tb-links"><a href="/enterprise/">企業導入</a><a href="/enterprise/departments/">AI 部門</a><a href="/services/ai-visibility/">SEO／AEO／GEO</a><a href="/pricing/personal/">個人方案</a><a href="/enterprise/process/" class="tb-info-start">導入流程</a><a href="/trust/">資安與治理</a><a href="/guides/">指南</a><a href="/portfolio/">作品集</a><a href="/library/">Library</a><a href="/experience/">AI 實戰體驗</a></div></details></nav>
 <!-- TB:NAV:END -->
-<div class="np-staging-bar">Staging — Newspaper Layout Prototype — Not For Production</div>
-<div class="np-label-bar">
-  <span class="np-label-tag">Classifieds</span>
-  <span class="np-label-sub">讀者服務 &middot; Appointment Booking &middot; Taiwan</span>
+<div class="np-int-wrap" role="banner">
+  <div class="np-staging-bar">Staging — Newspaper Layout Prototype — Not For Production</div>
+  <div class="np-int-topbar">
+    <span>Taiwan Edition &middot; thinkbigtw.com</span>
+    <span>December 9, 2026 &middot; 民國 115 年 12 月 9 日</span>
+    <span>AI@thinkbigtw.com</span>
+  </div>
+  <div class="np-int-title-wrap">
+    <div class="np-int-title">Think BIG Make it Real</div>
+  </div>
+  <div class="np-int-label-bar">
+    <div>
+      <span class="np-label-tag">Classifieds</span>
+      <span>讀者服務 &middot; BOOKING 預約評估</span>
+    </div>
+    <div>VOL. I &middot; NO. 002</div>
+  </div>
+  <nav class="np-int-nav" aria-label="報紙導覽">
+    <a href="/" class="np-int-logo" aria-label="Think BIG 首頁">
+      <img src="/assets/brand/thinkbig-light.png" width="1509" height="327" alt="Think BIG"/>
+    </a>
+    <div class="np-int-links">
+      <a href="/enterprise/">企業導入</a>
+      <a href="/pricing/personal/">個人方案</a>
+      <a href="/services/ai-visibility/">SEO / GEO</a>
+      <a href="/enterprise/departments/">AI 部門</a>
+      <a href="/library/">Library</a>
+    </div>
+    <a href="/pricing/" class="np-int-cta">方案與價格</a>
+  </nav>
 </div>
 <div class="wrap">
   <div class="top">
