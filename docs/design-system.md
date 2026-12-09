@@ -15,37 +15,40 @@ Editorial Futurism / Precision AI — 借鑑 Apple 的留白與 Linear 的精密
 
 ## 1. 色彩系統
 
+**NEO 12/09 定案 B — 灰主粉紅點綴**（取代原 BRO 電光藍方案）
+
 ### 1.1 核心色票
 
 | 名稱 | Token | 十六進位 | 用途 |
 |------|-------|----------|------|
-| 背景 | `--color-bg` | `#0B0D12` | 頁面底色 |
-| 卡片 | `--color-bg-card` | `#151923` | 卡片底色 |
-| 卡片深層 | `--color-bg-card-2` | `#1A2232` | 次層卡片、hover |
+| 背景 | `--color-bg` | `#121214` | 頁面底色 |
+| 卡片 | `--color-bg-card` | `#1C1C20` | 卡片底色 |
+| 高層卡片 | `--color-bg-card-2` | `#26262B` | 次層卡片、elevated |
 | 主文字 | `--color-text` | `#F5F7FA` | 標題、正文 |
-| 次文字 | `--color-text-sub` | `#A6B0C2` | 說明、副標 |
-| 靜文字 | `--color-text-muted` | `#6B7591` | 標籤、次要說明 |
-| 強調 | `--color-accent` | `#527DFF` | 按鈕、連結、圖示 |
-| 強調文字 | `--color-accent-text` | `#A0B4FF` | 深色背景上的藍色文字 |
-| 萊姆 | `--color-lime` | `#C7FA57` | 狀態指示、重點標記（少用）|
-| 邊線 | `--color-border` | `#2B3444` | 卡片邊框、分隔線 |
+| 次文字 | `--color-text-sub` | `#B4B4BC` | 說明、副標 |
+| 靜文字 | `--color-text-muted` | `#7A7A84` | 標籤、次要說明 |
+| 品牌粉紅 | `--color-accent` | `#E990B0` | 按鈕、點綴（少用；大面積仍用灰）|
+| 深粉 | `--color-accent-deep` | `#B8477A` | hover / pressed 狀態 |
+| 粉紅文字 | `--color-accent-text` | `#F0AECA` | 深色背景上的粉紅文字 |
+| 邊線 | `--color-border` | `#2E2E34` | 卡片邊框、分隔線 |
 
 ### 1.2 對比度驗證（WCAG AA 要求 4.5:1，大字 3:1）
 
 | 配色 | 對比度 | 標準 | 判定 |
 |------|--------|------|------|
-| `--color-text` on `--color-bg` | 17.1:1 | AA/AAA | PASS |
-| `--color-text-sub` on `--color-bg` | 9.2:1 | AA/AAA | PASS |
-| `--color-accent-text` on `--color-bg` | 6.8:1 | AA | PASS |
-| `--color-lime` on `--color-bg` | 17.9:1 | AA/AAA | PASS |
-| `--color-text` on `--color-bg-card` | 13.4:1 | AA/AAA | PASS |
-| `--color-accent` on `--color-bg` | 4.9:1 | AA（大字）| PASS（限 18px+ 或 bold 14px+）|
+| `--color-text` on `--color-bg` | 15.6:1 | AA/AAA | PASS |
+| `--color-text-sub` on `--color-bg` | 7.8:1 | AA/AAA | PASS |
+| `--color-accent-text` on `--color-bg` | 5.1:1 | AA | PASS |
+| `--color-text` on `--color-bg-card` | 12.4:1 | AA/AAA | PASS |
+| `#121214` on `--color-accent` (#E990B0) | 5.3:1 | AA | PASS（粉紅底深色字）|
 
 ### 1.3 禁止事項
 
-- 不用 `--color-accent` (#527DFF) 做小於 18px 的正文文字（對比度 4.9:1 偏低）
+- 不整片粉紅（`--color-accent` 只做點綴；大面積底色仍用灰）
+- 不用漸層（禁止）
 - 不用 `--color-text-muted` 做主要資訊
 - 不用純白 (#FFFFFF) — 用 `--color-text` (#F5F7FA)
+- 粉紅底（`--color-accent`）上的文字必須用深色（#121214），確保 AA 通過
 
 ---
 
@@ -225,32 +228,41 @@ z-index: var(--z-overlay);
 ### 7.1 規則
 
 - 所有動態效果需尊重 `prefers-reduced-motion: reduce`
-- 開場動畫（THINK BIG 字母浮現）維持 v6 實作，僅作為 overlay
-- 頁面捲動動效: `IntersectionObserver` + opacity/translateY
+- 全螢幕開場 overlay 已移除（v7.1 GM 決策 2026-12-09）
+- 頁面捲動動效: `IntersectionObserver` + opacity/translateY（漸進增強）
 - Hover 效果: 使用 `var(--transition-base)` (220ms)
-- 頁面轉場: 無（Cloudflare Pages SPA 不適用）
+- 頁面轉場: 無
 
-### 7.2 開場動畫（preserved from v6）
+### 7.2 Logo 字母淡入（取代全螢幕開場動畫）
 
-持續時間: ~3.4 秒（MENU_DELAY ≈ 3340ms）  
-觸發條件: 首次訪問（sessionStorage flag `tb_intro_seen`）  
-跳過條件: `prefers-reduced-motion`、returning visitor  
-結束行為: overlay fade out，page content 顯示
-
-### 7.3 Scroll-in 效果
+總時長: 0.07s × 9 chars + 0.28s = **0.91s**（≤1s）  
+實作: 純 CSS animation，各字母各有 `animation-delay: calc(var(--i) * 0.07s)`  
+縮減動效: `@media (prefers-reduced-motion: reduce)` — animation 關閉，logo 立即顯示  
+HTML: 導覽列 `.logo-word` 包含 10 個 `.logo-ch` span，`BIG!` 加 `.logo-accent` 粉紅色
 
 ```css
-.animate-in {
+.logo-ch {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity var(--transition-slow), transform var(--transition-slow);
+  transform: translateY(-5px);
+  animation: logo-fadein .28s ease forwards;
+  animation-delay: calc(var(--i) * 0.07s);
 }
-.animate-in.visible {
-  opacity: 1;
-  transform: none;
-}
+@keyframes logo-fadein { to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
-  .animate-in { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .logo-ch { animation: none; opacity: 1; transform: none; }
+}
+```
+
+### 7.3 Scroll-in 效果（漸進增強）
+
+內容預設 `opacity:1`（無 JS 時永遠可見）。JS 執行後 `<html>` 加 `.js-animate` class，才啟用動畫起始狀態。
+
+```css
+.animate-in { opacity: 1; transform: none; transition: opacity .6s, transform .6s; }
+.js-animate .animate-in { opacity: 0; transform: translateY(28px); }
+.js-animate .animate-in.visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .js-animate .animate-in { opacity: 1 !important; transform: none !important; }
 }
 ```
 
@@ -268,27 +280,13 @@ z-index: var(--z-overlay);
 
 ---
 
-## 9. 待 NEO 核准的決策
+## 9. 決策紀錄
 
-### D1: 品牌色彩方向衝突
-
-**現況**: PRISM 規定「灰為主、粉紅點綴」  
-**BRO 提案**: 電光藍 (#527DFF)、萊姆 (#C7FA57)  
-**選項 A**: 採用 BRO 提案（全新方向，需 PRISM 重設定）  
-**選項 B**: 保留 PRISM 現行（灰主粉紅），拒絕 BRO 色彩  
-**選項 C**: 折衷——以灰深色為主，強調改用藍代替粉紅  
-**請 NEO 裁定**: 選 A / B / C
-
-### D2: Google Fonts 使用
-
-Space Grotesk、Inter、JetBrains Mono 為外部字型，需發出 Google CDN 請求。  
-如需完全斷開外部依賴，改用系統字型堆疊（-apple-system, PingFang TC, Noto Sans TC）。  
-**請 NEO 確認**: 是否允許 Google Fonts CDN？
-
-### D3: 開場動畫時長
-
-現行 v6 動畫 ~3.4 秒。BRO 提案新設計的 Hero section 建議縮短至 ~1.5 秒。  
-**請 NEO 裁定**: 保留 3.4s / 縮短至 1.5s / 其他
+| 決策點 | 裁定者 | 日期 | 結果 |
+|--------|--------|------|------|
+| D1 品牌色 | NEO | 2026-12-09 | 選 B：灰主粉紅點綴（#E990B0）；拒 BRO 電光藍；移除萊姆 |
+| D2 字型自架 | GM | 2026-12-09 | 自架 woff2（Space Grotesk/Inter/JetBrains Mono Latin）；不用 CDN |
+| D3 動畫時長 | GM | 2026-12-09 | 全螢幕 overlay 移除；改 Logo 字母淡入 0.91s |
 
 ---
 

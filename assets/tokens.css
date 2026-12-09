@@ -1,31 +1,26 @@
 /*
- * Think BIG — Design System Tokens v7
+ * Think BIG — Design System Tokens v7.1
  * Scope: :root (global)
- * Approved palette: BRO proposal 2026-12-09, PENDING NEO sign-off
- * Per brief: tokens await NEO review before applying to full site
+ * Palette: NEO 12/09 定案 B — 灰主粉紅點綴
  */
 
 :root {
   /* ── Color: Background ── */
-  --color-bg:          #0B0D12;
-  --color-bg-card:     #151923;
-  --color-bg-card-2:   #1A2232;
-  --color-bg-elevated: #202B3D;
+  --color-bg:          #121214;
+  --color-bg-card:     #1C1C20;
+  --color-bg-card-2:   #26262B;
+  --color-bg-elevated: #26262B;
 
   /* ── Color: Text ── */
   --color-text:         #F5F7FA;
-  --color-text-sub:     #A6B0C2;
-  --color-text-muted:   #6B7591;
-  --color-text-disabled:#3F4A5E;
+  --color-text-sub:     #B4B4BC;
+  --color-text-muted:   #7A7A84;
+  --color-text-disabled:#3F3F47;
 
-  /* ── Color: Accent ── */
-  --color-accent:       #527DFF;   /* backgrounds, borders, icons */
-  --color-accent-text:  #A0B4FF;   /* text on dark, WCAG AA confirmed */
-  --color-accent-hover: #6B92FF;
-
-  /* ── Color: Lime — status / highlight only ── */
-  --color-lime:         #C7FA57;
-  --color-lime-text:    #0B0D12;   /* dark text on lime bg */
+  /* ── Color: Accent (品牌粉紅) ── */
+  --color-accent:       #E990B0;   /* pink highlight; use sparingly */
+  --color-accent-deep:  #B8487A;   /* deep pink for hover / pressed */
+  --color-accent-text:  #F0AECA;   /* lighter pink for text on dark, WCAG AA */
 
   /* ── Color: Semantic ── */
   --color-success:  #4ADE80;
@@ -33,13 +28,13 @@
   --color-danger:   #F87171;
 
   /* ── Color: Border ── */
-  --color-border:       #2B3444;
-  --color-border-hover: #3D4F6E;
-  --color-border-focus: #527DFF;
+  --color-border:       #2E2E34;
+  --color-border-hover: #3D3D47;
+  --color-border-focus: #E990B0;
 
   /* ── Typography: Font families ── */
   --font-display: 'Space Grotesk', 'Inter', 'Noto Sans TC', -apple-system, sans-serif;
-  --font-body:    'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body:    'Inter', 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono:    'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
 
   /* ── Typography: Scale (rem, 16px base) ── */
@@ -87,7 +82,7 @@
   --shadow-sm:  0 1px 3px rgba(0,0,0,0.5);
   --shadow-md:  0 4px 16px rgba(0,0,0,0.4);
   --shadow-lg:  0 8px 32px rgba(0,0,0,0.5);
-  --shadow-accent: 0 0 24px rgba(82,125,255,0.15);
+  --shadow-accent: 0 0 24px rgba(233,144,176,0.15);
 
   /* ── Transitions ── */
   --transition-fast: 120ms ease;
@@ -103,7 +98,6 @@
   --z-raised:  10;
   --z-overlay: 50;
   --z-modal:   100;
-  --z-intro:   200;
 }
 
 @media (prefers-reduced-motion: reduce) {
