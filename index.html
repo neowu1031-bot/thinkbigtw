@@ -46,6 +46,8 @@
 <link rel="stylesheet" href="/assets/tokens.css"/>
 <!-- Self-hosted fonts — Space Grotesk + Inter + JetBrains Mono -->
 <link rel="stylesheet" href="/assets/fonts.css"/>
+<!-- Hero3D — neural network sphere -->
+<link rel="stylesheet" href="/assets/hero3d/hero.css"/>
 <script type="application/ld+json">{
   "@context":"https://schema.org",
   "@graph":[
@@ -371,47 +373,28 @@ body{
 .btn-secondary:hover{background:rgba(17,17,24,.06);}
 .np-story-ctas{display:flex;flex-direction:column;gap:8px;margin-top:14px;}
 
-/* Video (col 2) */
-.np-video-figure{
-  margin:0;
+/* Hero3D — col 2 "moving photo" */
+.np-hero3d-figure{margin:0;}
+.np-hero3d-frame.tb-hero3d{
+  height:300px;min-height:0;
+  border:var(--np-border);overflow:hidden;
 }
-.np-video-wrap{
-  position:relative;
-  background:#1A1A1E;
-  overflow:hidden;
-  line-height:0;
+.np-hero3d-frame canvas{width:100%!important;height:300px!important;}
+.np-hero3d-caption{
+  display:flex;align-items:flex-start;gap:8px;
+  padding:6px 10px;
+  background:var(--np-bg-alt);
+  border:var(--np-border);border-top:none;
 }
-.np-video-wrap video{
-  display:block;width:100%;
-  aspect-ratio:16/9;object-fit:cover;
+.np-caption-fig{
+  font-family:var(--np-sans);font-size:10px;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;
+  color:var(--np-text-muted);white-space:nowrap;flex-shrink:0;
 }
-.np-video-caption{
-  display:flex;align-items:flex-start;justify-content:space-between;
-  gap:8px;
-  padding:7px 10px;
-  background:#1A1A1E;
-  border-top:1px solid #2E2E34;
+.np-caption-text{
+  font-family:var(--np-sans);font-size:11px;line-height:1.4;
+  color:var(--np-text-muted);font-style:italic;
 }
-.np-video-caption-text{
-  font-family:var(--np-sans);
-  font-size:11px;line-height:1.45;
-  color:#B4B4BC;font-style:italic;
-  flex:1;
-}
-.np-video-unmute-btn{
-  flex-shrink:0;
-  display:inline-flex;align-items:center;gap:4px;
-  background:transparent;border:1px solid #3D3D47;
-  color:#B4B4BC;
-  padding:4px 9px;
-  font-size:11px;font-weight:500;
-  font-family:var(--np-sans);
-  cursor:pointer;
-  transition:border-color .15s,color .15s;
-  white-space:nowrap;
-}
-.np-video-unmute-btn:hover{border-color:#B4B4BC;color:#F5F7FA;}
-.np-video-unmute-btn svg{width:12px;height:12px;stroke:currentColor;flex-shrink:0;}
 
 /* Quick index (col 3) */
 .np-index-label{
@@ -965,75 +948,18 @@ html{overflow-x:hidden;}
           </div>
         </div>
 
-        <!-- Col 2: Video + diagram -->
+        <!-- Col 2: Hero3D neural network sphere — "moving photo" -->
         <div class="np-front-col animate-in" style="transition-delay:.12s">
-          <figure class="np-video-figure" aria-label="Think BIG 實拍影片">
-            <div class="np-video-wrap">
-              <video id="hero-video"
-                     src="/assets/neo_hero_nof_720.mp4"
-                     poster="/assets/neo_hero_nof_poster.jpg"
-                     autoplay muted loop playsinline
-                     loading="lazy"
-                     preload="none"
-                     aria-label="Think BIG AI Agent 介紹影片（靜音自動播放）">
-              </video>
+          <figure class="np-hero3d-figure" aria-label="Think BIG AI Agent 神經網路示意">
+            <div class="tb-hero3d np-hero3d-frame" data-theme="light"
+                 role="img" aria-label="AI Agent 神經網路動態示意圖（即時渲染）">
+              <canvas aria-hidden="true"></canvas>
             </div>
-            <figcaption class="np-video-caption">
-              <span class="np-video-caption-text">Think BIG 負責人示範 AI Agent 實際操作。點擊右側按鈕開啟聲音。</span>
-              <button class="np-video-unmute-btn" id="video-unmute-btn" aria-label="開啟影片聲音" type="button">
-                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
-                  <line x1="23" y1="9" x2="17" y2="15" class="mute-line"/>
-                  <line x1="17" y1="9" x2="23" y2="15" class="mute-line"/>
-                  <path class="sound-wave" d="M15.54 8.46a5 5 0 0 1 0 7.07" style="display:none"/>
-                  <path class="sound-wave" d="M19.07 4.93a10 10 0 0 1 0 14.14" style="display:none"/>
-                </svg>
-                <span class="unmute-label">聲音</span>
-              </button>
+            <figcaption class="np-hero3d-caption">
+              <span class="np-caption-fig">FIG. 1 &nbsp;圖一</span>
+              <span class="np-caption-text">Think BIG AI Agent 神經網路示意（即時渲染，非即時數據）</span>
             </figcaption>
           </figure>
-
-          <!-- AI flow diagram -->
-          <div class="np-diagram-block">
-            <div class="flow-diagram" role="img" aria-label="AI Agent 工作流程示意圖：資料來源→知識庫→多部門 Agent→人工核准→輸出">
-              <div class="flow-col">
-                <div class="flow-node">
-                  <div class="flow-node-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v4c0 1.657 3.582 3 8 3s8-1.343 8-3V6"/><path d="M4 10v4c0 1.657 3.582 3 8 3s8-1.343 8-3v-4"/></svg></div>
-                  <div class="flow-node-label">資料來源</div>
-                </div>
-              </div>
-              <div class="flow-connector" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="2" y1="12" x2="18" y2="12" class="dash"/><polygon points="16,8 22,12 16,16" class="arrowhead"/></svg></div>
-              <div class="flow-col">
-                <div class="flow-node accent">
-                  <div class="flow-node-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
-                  <div class="flow-node-label">知識庫</div>
-                </div>
-              </div>
-              <div class="flow-connector" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="2" y1="12" x2="18" y2="12" class="dash"/><polygon points="16,8 22,12 16,16" class="arrowhead"/></svg></div>
-              <div class="flow-col">
-                <div class="flow-cluster">
-                  <div class="flow-node" style="border-color:rgba(184,71,122,.3)"><div class="flow-node-label">財務 Agent</div></div>
-                  <div class="flow-node" style="border-color:rgba(184,71,122,.3)"><div class="flow-node-label">業務 Agent</div></div>
-                  <div class="flow-node" style="border-color:rgba(184,71,122,.3)"><div class="flow-node-label">客服 Agent</div></div>
-                </div>
-              </div>
-              <div class="flow-connector" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="2" y1="12" x2="18" y2="12" class="dash"/><polygon points="16,8 22,12 16,16" class="arrowhead"/></svg></div>
-              <div class="flow-col">
-                <div class="flow-node">
-                  <div class="flow-node-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><polyline points="9 12 11 14 15 10"/></svg></div>
-                  <div class="flow-node-label">人工核准</div>
-                </div>
-              </div>
-              <div class="flow-connector" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="2" y1="12" x2="18" y2="12" class="dash"/><polygon points="16,8 22,12 16,16" class="arrowhead"/></svg></div>
-              <div class="flow-col">
-                <div class="flow-node lime">
-                  <div class="flow-node-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
-                  <div class="flow-node-label">輸出</div>
-                </div>
-              </div>
-            </div>
-            <p class="np-diagram-label">示意圖 &mdash; 非即時數據</p>
-          </div>
         </div>
 
         <!-- Col 3: Quick index -->
@@ -1523,29 +1449,6 @@ if(toggle && mobileNav){
   });
 }
 
-/* ── Video unmute toggle ── */
-var video = document.getElementById('hero-video');
-var unmuteBtn = document.getElementById('video-unmute-btn');
-var muteLines = document.querySelectorAll('.mute-line');
-var soundWaves = document.querySelectorAll('.sound-wave');
-var unmuteLabel = document.querySelector('.unmute-label');
-if(video && unmuteBtn){
-  unmuteBtn.addEventListener('click',function(){
-    video.muted = !video.muted;
-    if(!video.muted){
-      muteLines.forEach(function(l){l.style.display='none';});
-      soundWaves.forEach(function(w){w.style.display='';});
-      unmuteLabel.textContent = '靜音';
-      unmuteBtn.setAttribute('aria-label','關閉影片聲音');
-    } else {
-      muteLines.forEach(function(l){l.style.display='';});
-      soundWaves.forEach(function(w){w.style.display='none';});
-      unmuteLabel.textContent = '聲音';
-      unmuteBtn.setAttribute('aria-label','開啟影片聲音');
-    }
-  });
-}
-
 /* ── Logo dark-mode invert fix ── */
 /* On light background, the dark logo image is correct; remove the filter if already visible */
 var navLogoImg = document.querySelector('.nav-logo img');
@@ -1562,5 +1465,6 @@ if(navLogoImg){
 
 })();
 </script>
+<script src="/assets/hero3d/hero.js" defer></script>
 </body>
 </html>
