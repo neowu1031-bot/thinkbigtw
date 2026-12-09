@@ -40,10 +40,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 <!-- Design System Tokens -->
 <link rel="stylesheet" href="/assets/tokens.css"/>
-<!-- Google Fonts — Space Grotesk + Inter + Noto Sans TC + JetBrains Mono -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- Self-hosted fonts — Space Grotesk + Inter + JetBrains Mono (Latin); Noto Sans TC via system stack -->
+<link rel="stylesheet" href="/assets/fonts.css"/>
 <script type="application/ld+json">{
   "@context":"https://schema.org",
   "@graph":[
@@ -406,16 +404,19 @@ body{
 }
 
 /* ══════════════════
-   SCROLL ANIMATION base
+   SCROLL ANIMATION base — progressive enhancement
+   Content is visible by default; animation only runs when JS loads.
    ══════════════════ */
 .animate-in{
-  opacity:0;
-  transform:translateY(28px);
+  opacity:1;
+  transform:none;
   transition:opacity .6s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1);
 }
-.animate-in.visible{opacity:1;transform:none;}
+/* JS adds .js-animate to <html>; then animate-in starts hidden and reveals on scroll */
+.js-animate .animate-in{opacity:0;transform:translateY(28px);}
+.js-animate .animate-in.visible{opacity:1;transform:none;}
 @media(prefers-reduced-motion:reduce){
-  .animate-in{opacity:1!important;transform:none!important;transition:none!important;}
+  .js-animate .animate-in{opacity:1!important;transform:none!important;transition:none!important;}
 }
 
 /* ══════════════════
@@ -1392,14 +1393,14 @@ letters.forEach(function(el,i){
   el.style.setProperty('--ty',o[1]+'px');
 });
 
-var LETTER_DUR    = 460;
-var LETTER_STAG   = 140;
+var LETTER_DUR    = 220;   /* was 460 */
+var LETTER_STAG   = 65;    /* was 140 */
 var LETTERS_TOTAL = letters.length;
-var BRAIN_FADE    = 900;
-var LETTERS_START = 1100;
+var BRAIN_FADE    = 400;   /* was 900 */
+var LETTERS_START = 200;   /* was 1100 */
 var SWEEP_START   = LETTERS_START + LETTERS_TOTAL*LETTER_STAG + LETTER_DUR + 60;
-var SWEEP_DUR     = 380;
-var INTRO_END     = SWEEP_START + SWEEP_DUR + 220; /* ~3340ms */
+var SWEEP_DUR     = 150;   /* was 380 */
+var INTRO_END     = SWEEP_START + SWEEP_DUR + 150; /* ~1370ms (target ≤1500ms) */
 
 var introDone=false,skipReq=false;
 
@@ -1417,8 +1418,8 @@ function hideIntro(){
 }
 
 function runAnim(){
-  setTimeout(function(){BRAIN.classList.add('glow-in');},100);
-  setTimeout(function(){GLOW.classList.add('visible');},400);
+  setTimeout(function(){BRAIN.classList.add('glow-in');},60);
+  setTimeout(function(){GLOW.classList.add('visible');},160);
   letters.forEach(function(el,i){
     setTimeout(function(){
       el.style.transition='opacity '+LETTER_DUR+'ms cubic-bezier(.2,.8,.2,1),transform '+LETTER_DUR+'ms cubic-bezier(.12,.8,.2,1)';
@@ -1462,15 +1463,18 @@ if(noAnim||seen){
 }
 
 /* ═══════════════════════════════
-   SCROLL ANIMATIONS
+   SCROLL ANIMATIONS — progressive enhancement
+   JS marks html.js-animate so CSS can gate the opacity:0 starting state.
+   Without JS or IO, all .animate-in elements stay at opacity:1 (visible).
    ═══════════════════════════════ */
+document.documentElement.classList.add('js-animate');
 var animEls=document.querySelectorAll('.animate-in');
 if('IntersectionObserver' in window){
   var io=new IntersectionObserver(function(entries){
     entries.forEach(function(e){
       if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}
     });
-  },{threshold:.12});
+  },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
   animEls.forEach(function(el){io.observe(el);});
 } else {
   animEls.forEach(function(el){el.classList.add('visible');});
