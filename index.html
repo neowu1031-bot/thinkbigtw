@@ -89,15 +89,12 @@ body{
 .sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
 
 /* ══════════════════
-   LOGO LETTER ANIMATION (navbar brand; ≤1s total, reduced-motion skips)
+   LOGO IMAGE REVEAL (clip-path left→right, ≤1s, reduced-motion: instant)
    ══════════════════ */
-.logo-word{display:inline-flex;align-items:baseline;gap:0;font-size:var(--text-xl);font-weight:800;letter-spacing:-.03em;font-family:var(--font-display);color:var(--color-text);}
-.logo-ch{display:inline-block;opacity:0;transform:translateY(-5px);animation:logo-fadein .28s ease forwards;animation-delay:calc(var(--i)*0.07s);}
-.logo-accent{color:var(--color-accent);}
-@keyframes logo-fadein{to{opacity:1;transform:none;}}
-/* char 9 finishes at 0.07*9 + 0.28 = 0.91s — within 1s */
+@keyframes logo-reveal{from{clip-path:inset(0 100% 0 0);}to{clip-path:inset(0 0% 0 0);}}
+.nav-logo img{animation:logo-reveal .9s cubic-bezier(.4,0,.2,1) forwards;}
 @media(prefers-reduced-motion:reduce){
-  .logo-ch{animation:none;opacity:1;transform:none;}
+  .nav-logo img{animation:none;clip-path:none;}
 }
 
 /* ═══════════════════════════════════════════
@@ -724,8 +721,10 @@ body{
   <header id="tb-nav" role="banner">
     <div class="nav-inner">
       <a href="/" class="nav-logo" aria-label="Think BIG 首頁">
-        <span class="logo-word" aria-hidden="true"><span class="logo-ch" style="--i:0">T</span><span class="logo-ch" style="--i:1">H</span><span class="logo-ch" style="--i:2">I</span><span class="logo-ch" style="--i:3">N</span><span class="logo-ch" style="--i:4">K</span><span class="logo-ch" style="--i:5">&thinsp;</span><span class="logo-ch logo-accent" style="--i:6">B</span><span class="logo-ch logo-accent" style="--i:7">I</span><span class="logo-ch logo-accent" style="--i:8">G</span><span class="logo-ch logo-accent" style="--i:9">!</span></span>
-        <span class="sr-only">Think BIG</span>
+        <img src="/assets/brand/thinkbig-dark.png" width="1509" height="327"
+             alt="Think BIG"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+        <div class="nav-logo-fallback" style="display:none">Think <span>BIG</span></div>
       </a>
       <nav aria-label="主要導覽">
         <ul class="nav-links">
