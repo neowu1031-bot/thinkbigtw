@@ -14,6 +14,8 @@
 <script>(function(){var META_PIXEL_ID='';if(!META_PIXEL_ID)return;(window.tbConsentQ=window.tbConsentQ||[]).push(function(){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',META_PIXEL_ID);fbq('track','PageView');});})();</script>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<!-- STAGING PROTOTYPE — noindex prevents production indexing -->
+<meta name="robots" content="noindex,nofollow"/>
 <title>台灣企業 AI Agent 導入與治理 | Think BIG</title>
 <meta name="description" content="Think BIG（台灣）從守護企業資安出發，把 AI Agent 建在公司自己的環境裡。個人或企業，選地端版或雲端版，以 TB FRAME 四階段完成評估、建置、驗收與一年維運。"/>
 <link href="https://thinkbigtw.com/" rel="canonical"/>
@@ -33,287 +35,740 @@
 <meta name="twitter:title" content="台灣企業 AI Agent 導入與治理 | Think BIG"/>
 <meta name="twitter:description" content="Think BIG（台灣）從守護企業資安出發，把 AI Agent 建在公司自己的環境裡。個人或企業，選地端版或雲端版，以 TB FRAME 四階段完成評估、建置、驗收與一年維運。"/>
 <meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg"/>
-<meta name="theme-color" content="#0c0b10"/>
+<meta name="theme-color" content="#0B0D12"/>
 <link rel="icon" href="/favicon.ico" sizes="32x32 48x48"/>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<!-- Design System Tokens -->
+<link rel="stylesheet" href="/assets/tokens.css"/>
+<!-- Google Fonts — Space Grotesk + Inter + Noto Sans TC + JetBrains Mono -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script type="application/ld+json">{
   "@context":"https://schema.org",
   "@graph":[
     {"@type":"Organization","@id":"https://thinkbigtw.com/#organization","name":"Think BIG","legalName":"大想成業有限公司","founder":{"@type":"Person","name":"NEO","jobTitle":"負責人"},"url":"https://thinkbigtw.com/","logo":{"@type":"ImageObject","@id":"https://thinkbigtw.com/#logo","url":"https://thinkbigtw.com/images/logo-nobg.png","width":1254,"height":1254},"email":"AI@thinkbigtw.com","vatID":"62136066","areaServed":"Worldwide","sameAs":["https://www.instagram.com/think_big_ai/","https://www.threads.net/@think_big_ai","https://www.youtube.com/@think_big_ai_tw","https://lin.ee/n5KW430","https://shopee.tw/shop/105010395"]},
     {"@type":"WebSite","@id":"https://thinkbigtw.com/#website","url":"https://thinkbigtw.com/","name":"Think BIG","inLanguage":"zh-Hant","publisher":{"@id":"https://thinkbigtw.com/#organization"}},
-    {"@type":"WebPage","@id":"https://thinkbigtw.com/#webpage","url":"https://thinkbigtw.com/","name":"台灣企業 AI Agent 導入與治理 | Think BIG","description":"Think BIG 是台灣的 AI Agent 導入團隊，服務個人與企業，提供企業導入、個人方案、SEO/GEO 能見度優化、Library 知識庫、AI 部門解決方案與免費評估。","inLanguage":"zh-Hant","isPartOf":{"@id":"https://thinkbigtw.com/#website"},"publisher":{"@id":"https://thinkbigtw.com/#organization"},"dateModified":"2026-12-08","breadcrumb":{"@id":"https://thinkbigtw.com/#breadcrumb"}},
+    {"@type":"WebPage","@id":"https://thinkbigtw.com/#webpage","url":"https://thinkbigtw.com/","name":"台灣企業 AI Agent 導入與治理 | Think BIG","description":"Think BIG 是台灣的 AI Agent 導入團隊，服務個人與企業，提供企業導入、個人方案、SEO/GEO 能見度優化、Library 知識庫、AI 部門解決方案與免費評估。","inLanguage":"zh-Hant","isPartOf":{"@id":"https://thinkbigtw.com/#website"},"publisher":{"@id":"https://thinkbigtw.com/#organization"},"dateModified":"2026-12-09","breadcrumb":{"@id":"https://thinkbigtw.com/#breadcrumb"}},
     {"@type":"BreadcrumbList","@id":"https://thinkbigtw.com/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://thinkbigtw.com/"}]},
     {"@type":"ItemList","name":"Think BIG 服務導覽","itemListElement":[{"@type":"ListItem","position":1,"name":"企業導入","url":"https://thinkbigtw.com/enterprise/"},{"@type":"ListItem","position":2,"name":"個人方案","url":"https://thinkbigtw.com/pricing/personal/"},{"@type":"ListItem","position":3,"name":"SEO/GEO","url":"https://thinkbigtw.com/services/ai-visibility/"},{"@type":"ListItem","position":4,"name":"AI 部門","url":"https://thinkbigtw.com/enterprise/departments/"},{"@type":"ListItem","position":5,"name":"Library","url":"https://thinkbigtw.com/library/"},{"@type":"ListItem","position":6,"name":"預約評估","url":"https://thinkbigtw.com/enterprise/start/"}]}
   ]
 }</script>
 <style>
-/* ═══════════════════════════════════════════
-   Think BIG — 形象首頁 v2  2026-12-08
-   腦袋開場 → THINK BIG 浮出 → 選單
-   純 HTML/CSS/Canvas，零外部依賴
-   ═══════════════════════════════════════════ */
-*,*::before,*::after{box-sizing:border-box}
-html,body{
-  margin:0;padding:0;
-  width:100%;max-width:100vw;
-  overflow:hidden; /* locked during animation */
-  background:#09090b;
-  color:#f4f3f8;
-  font-family:-apple-system,BlinkMacSystemFont,'PingFang TC','Noto Sans TC','Microsoft JhengHei',sans-serif;
-  -webkit-font-smoothing:antialiased;
-}
-body.menu-open{overflow-y:auto;overflow-x:hidden;}
+/* ═══════════════════════════════════════════════════════════
+   Think BIG — 首頁 v7  2026-12-09  STAGING PROTOTYPE
+   Editorial Futurism / Precision AI — BRO 提案，待 NEO 審核
+   ═══════════════════════════════════════════════════════════ */
 
-/* SR-only H1 for SEO */
+/* ── Reset ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--font-body);
+  font-size:var(--text-base);
+  line-height:var(--leading-normal);
+  color:var(--color-text);
+  background:var(--color-bg);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+/* ── Skip to content ── */
+.skip-link{
+  position:absolute;top:-100px;left:var(--space-2);
+  background:var(--color-accent);color:#fff;
+  padding:8px 16px;border-radius:var(--radius-md);
+  font-weight:600;font-size:var(--text-sm);
+  z-index:calc(var(--z-intro) + 10);
+  transition:top var(--transition-base);
+}
+.skip-link:focus{top:var(--space-2);}
+
+/* ── Focus visible (global) ── */
+:focus-visible{outline:2px solid var(--color-accent);outline-offset:3px;}
+
+/* ── SR-only ── */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
 
-/* ═══ STAGE — full-screen canvas ═══ */
-#tb-stage{
+/* ═══════════════════════════════════════════
+   INTRO OVERLAY (preserved from v6)
+   Position:fixed on top of main page
+   Fades out after animation completes
+   ═══════════════════════════════════════════ */
+#tb-intro{
   position:fixed;inset:0;
-  z-index:0;
-  overflow:hidden;
+  z-index:var(--z-intro);
+  background:var(--color-bg);
+  pointer-events:auto;
+  transition:opacity .6s ease;
 }
-/* Star canvas layer */
-#tb-stars{
-  position:absolute;inset:0;width:100%;height:100%;
-  pointer-events:none;
-}
-/* Neural-net hero3d layer — centred sphere */
+#tb-intro.fading{opacity:0;pointer-events:none;}
+#tb-intro.gone{display:none;}
+
+#tb-stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+
 .tb-hero3d-wrap{
-  position:absolute;
-  left:50%;top:50%;
+  position:absolute;left:50%;top:50%;
   transform:translate(-50%,-50%);
-  width:min(90vw,700px);
-  height:min(90vw,700px);
-  border-radius:50%;
-  overflow:hidden;
-  opacity:0;
-  transition:opacity 1.2s ease;
+  width:min(90vw,700px);height:min(90vw,700px);
+  border-radius:50%;overflow:hidden;
+  opacity:0;transition:opacity 1.2s ease;
   pointer-events:none;
 }
 .tb-hero3d-wrap.glow-in{opacity:1;}
-/* hero3d container element expected by hero.js */
-.tb-hero3d{
-  position:absolute;inset:0;
-  width:100%;height:100%;
-  min-height:0;max-height:none;
-  border:none;border-bottom:none;
-  background:transparent;
-  overflow:hidden;
-}
-/* override hero3d gradient — we want the nodes centred without side fade */
-.tb-hero3d .tb-hero3d-visual::after{display:none;}
+.tb-hero3d{position:absolute;inset:0;width:100%;height:100%;min-height:0;max-height:none;border:none;background:transparent;overflow:hidden;}
+.tb-hero3d-wrap.webgl-fallback .brain-glow{opacity:1!important;transition:none!important;background:radial-gradient(ellipse 56% 56% at 50% 50%,rgba(82,125,255,.5) 0%,rgba(50,80,200,.2) 40%,transparent 68%);animation:orb-pulse 2.8s ease-in-out infinite;}
+.tb-hero3d-wrap.webgl-fallback .tb-hero3d canvas{display:none!important;}
+@keyframes orb-pulse{0%,100%{transform:scale(.93);}50%{transform:scale(1.07);}}
+.brain-glow{position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse 60% 60% at 50% 50%,rgba(82,125,255,.18) 0%,rgba(40,60,180,.1) 40%,transparent 70%);pointer-events:none;opacity:0;transition:opacity 1.5s ease;}
+.brain-glow.visible{opacity:1;}
 .tb-hero3d canvas{width:100%;height:100%;opacity:0;transition:opacity .35s ease;}
 .tb-hero3d.ready canvas{opacity:1;}
+.tb-hero3d .tb-hero3d-visual::after{display:none;}
 
-/* Soft radial glow behind the neural net */
-.brain-glow{
-  position:absolute;inset:0;
-  border-radius:50%;
-  background:radial-gradient(ellipse 60% 60% at 50% 50%,
-    rgba(185,77,117,.18) 0%,
-    rgba(100,40,80,.10) 40%,
-    transparent 70%);
-  pointer-events:none;
-  opacity:0;
-  transition:opacity 1.5s ease;
-}
-.brain-glow.visible{opacity:1;}
-
-/* WebGL fallback: CSS pulsing orb — activated when hero.js cannot init WebGL */
-.tb-hero3d-wrap.webgl-fallback .brain-glow{
-  opacity:1!important;
-  transition:none!important;
-  background:radial-gradient(ellipse 56% 56% at 50% 50%,
-    rgba(185,77,117,.55) 0%,
-    rgba(140,55,90,.25) 40%,
-    transparent 68%);
-  animation:orb-pulse 2.8s ease-in-out infinite;
-}
-.tb-hero3d-wrap.webgl-fallback .tb-hero3d canvas{display:none!important;}
-@keyframes orb-pulse{
-  0%,100%{transform:scale(.93);}
-  50%{transform:scale(1.07);}
-}
-
-/* ═══ WORDMARK layer ═══ */
-#tb-wordmark{
-  position:fixed;
-  left:0;right:0;
-  bottom:calc(50% - clamp(100px,16vw,180px));
-  display:flex;align-items:baseline;justify-content:center;
-  gap:0.1em;
-  z-index:20;
-  pointer-events:none;
-  user-select:none;
-}
-.tb-letter{
-  display:inline-block;
-  font-size:clamp(48px,9.5vw,130px);
-  font-weight:800;
-  letter-spacing:-.03em;
-  line-height:1;
-  color:#f0eef4;
-  opacity:0;
-  will-change:transform,opacity;
-  transform:translate(var(--tx,0px),var(--ty,80px)) scale(.7);
-  transition:none;
-}
-.tb-letter.big-group{color:#b94d75;}
+#tb-wordmark{position:fixed;left:0;right:0;bottom:calc(50% - clamp(100px,16vw,180px));display:flex;align-items:baseline;justify-content:center;gap:0.1em;z-index:calc(var(--z-intro) + 2);pointer-events:none;user-select:none;}
+.tb-letter{display:inline-block;font-size:clamp(48px,9.5vw,130px);font-weight:800;letter-spacing:-.03em;line-height:1;color:#f0eef4;opacity:0;will-change:transform,opacity;transform:translate(var(--tx,0px),var(--ty,80px)) scale(.7);transition:none;font-family:var(--font-display);}
+.tb-letter.big-group{color:var(--color-accent);}
 .tb-space{display:inline-block;width:0.28em;}
 
-/* Light sweep — passes over wordmark after letters land */
-#tb-sweep{
-  position:fixed;inset:0;z-index:25;
-  background:linear-gradient(100deg,
-    transparent 0%,transparent 35%,
-    rgba(255,255,255,.14) 50%,
-    transparent 65%,transparent 100%);
-  transform:translateX(-130%);
-  opacity:0;pointer-events:none;
-  transition:none;
-}
+#tb-sweep{position:fixed;inset:0;z-index:calc(var(--z-intro) + 3);background:linear-gradient(100deg,transparent 0%,transparent 35%,rgba(255,255,255,.12) 50%,transparent 65%,transparent 100%);transform:translateX(-130%);opacity:0;pointer-events:none;transition:none;}
 
-/* Tagline */
-#tb-tagline{
-  position:fixed;
-  left:0;right:0;
-  top:calc(50% + clamp(60px,10vw,120px));
-  text-align:center;
-  font-size:clamp(11px,1.5vw,16px);
-  font-weight:500;letter-spacing:.22em;text-transform:uppercase;
-  color:#5e5b63;
-  z-index:20;pointer-events:none;
-  opacity:0;transform:translateY(8px);
-  transition:opacity .6s ease,transform .6s ease;
-}
+#tb-tagline{position:fixed;left:0;right:0;top:calc(50% + clamp(60px,10vw,120px));text-align:center;font-size:clamp(11px,1.5vw,16px);font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--color-text-muted);z-index:calc(var(--z-intro) + 2);pointer-events:none;opacity:0;transform:translateY(8px);transition:opacity .6s ease,transform .6s ease;}
 #tb-tagline.visible{opacity:1;transform:none;}
 
-/* ═══ SKIP ═══ */
-#tb-skip{
-  position:fixed;bottom:28px;right:max(20px,env(safe-area-inset-right));
-  z-index:60;
-  background:rgba(255,255,255,.07);
-  color:#9e9ba3;border:1px solid rgba(255,255,255,.12);
-  border-radius:40px;padding:8px 20px;
-  font-size:12px;font-weight:600;letter-spacing:.06em;
-  cursor:pointer;font-family:inherit;
-  transition:background .2s,color .2s;
-  opacity:0;animation:fade-skip .4s ease .6s forwards;
-}
-#tb-skip:hover{background:rgba(255,255,255,.14);color:#e0dde5;}
+#tb-skip{position:fixed;bottom:28px;right:max(20px,env(safe-area-inset-right));z-index:calc(var(--z-intro) + 4);background:rgba(255,255,255,.07);color:var(--color-text-muted);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius-full);padding:8px 20px;font-size:12px;font-weight:600;letter-spacing:.06em;cursor:pointer;font-family:inherit;transition:background var(--transition-base),color var(--transition-base);opacity:0;animation:fade-skip .4s ease .6s forwards;}
+#tb-skip:hover{background:rgba(255,255,255,.14);color:var(--color-text);}
 @keyframes fade-skip{to{opacity:1;}}
 
-/* ═══ MENU ═══ */
-#tb-menu{
-  position:fixed;inset:0;
-  display:flex;flex-direction:column;
+/* ═══════════════════════════════════════════
+   MAIN PAGE (behind intro overlay)
+   ═══════════════════════════════════════════ */
+#tb-page{
+  min-height:100vh;
+  background:var(--color-bg);
+}
+
+/* ── Layout container ── */
+.container{
+  width:100%;
+  max-width:var(--max-width);
+  margin:0 auto;
+  padding:0 max(24px, env(safe-area-inset-left));
+}
+
+/* ══════════════════
+   NAV
+   ══════════════════ */
+#tb-nav{
+  position:sticky;top:0;
+  height:var(--nav-height);
+  background:rgba(11,13,18,.92);
+  backdrop-filter:blur(16px) saturate(1.3);
+  -webkit-backdrop-filter:blur(16px) saturate(1.3);
+  border-bottom:1px solid var(--color-border);
+  z-index:var(--z-overlay);
+  display:flex;align-items:center;
+}
+.nav-inner{
+  display:flex;align-items:center;gap:var(--space-3);
+  width:100%;max-width:var(--max-width);
+  margin:0 auto;
+  padding:0 max(24px, env(safe-area-inset-left));
+}
+.nav-logo{
+  display:flex;align-items:center;gap:var(--space-1);
+  text-decoration:none;flex-shrink:0;
+  margin-right:var(--space-4);
+}
+.nav-logo img{height:22px;width:auto;}
+.nav-logo-fallback{font-size:var(--text-xl);font-weight:800;color:var(--color-text);letter-spacing:-.03em;font-family:var(--font-display);}
+.nav-logo-fallback span{color:var(--color-accent);}
+
+.nav-links{
+  display:flex;align-items:center;gap:0;
+  flex:1;
+  list-style:none;
+}
+.nav-links a{
+  display:block;padding:8px 14px;
+  color:var(--color-text-sub);
+  font-size:var(--text-sm);font-weight:500;
+  text-decoration:none;
+  border-radius:var(--radius-md);
+  transition:color var(--transition-fast),background var(--transition-fast);
+  white-space:nowrap;
+}
+.nav-links a:hover{color:var(--color-text);background:rgba(255,255,255,.05);}
+
+.nav-cta{
+  margin-left:auto;flex-shrink:0;
+  display:inline-flex;align-items:center;
+  background:var(--color-accent);color:#fff;
+  padding:9px 20px;
+  border-radius:var(--radius-md);
+  font-size:var(--text-sm);font-weight:600;
+  text-decoration:none;
+  transition:background var(--transition-fast),transform var(--transition-fast);
+}
+.nav-cta:hover{background:var(--color-accent-hover);transform:translateY(-1px);}
+
+.nav-hamburger{
+  display:none;
   align-items:center;justify-content:center;
-  padding:clamp(20px,5vh,60px) max(20px,env(safe-area-inset-left));
-  z-index:40;
-  opacity:0;pointer-events:none;
-  transition:opacity .6s cubic-bezier(.2,.8,.2,1);
-  overflow-y:auto;overflow-x:hidden;
-  background:rgba(9,9,11,.85);
-  backdrop-filter:blur(20px) saturate(1.4);
-  -webkit-backdrop-filter:blur(20px) saturate(1.4);
+  width:40px;height:40px;
+  background:none;border:1px solid var(--color-border);
+  border-radius:var(--radius-md);cursor:pointer;
+  color:var(--color-text);margin-left:auto;
 }
-#tb-menu.visible{opacity:1;pointer-events:auto;}
+.nav-hamburger svg{pointer-events:none;}
 
-.menu-logo{
-  margin-bottom:clamp(16px,3vh,32px);
-  opacity:0;transform:translateY(-8px);
-  transition:opacity .5s ease,transform .5s ease;
+/* Mobile nav */
+#nav-mobile{
+  display:none;
+  position:fixed;top:var(--nav-height);left:0;right:0;
+  background:rgba(11,13,18,.97);
+  border-bottom:1px solid var(--color-border);
+  padding:var(--space-2);
+  z-index:calc(var(--z-overlay) - 1);
 }
-#tb-menu.visible .menu-logo{opacity:1;transform:none;transition-delay:.08s;}
-.menu-logo img{height:26px;width:auto;}
-.menu-logo-text{font-size:20px;font-weight:800;letter-spacing:-.03em;color:#f0eef4;}
-.menu-logo-text span{color:#b94d75;}
-
-.menu-eyebrow{
-  font-size:11px;font-weight:650;letter-spacing:.16em;text-transform:uppercase;
-  color:#5e5b63;margin-bottom:clamp(14px,2.5vh,24px);
-  opacity:0;transition:opacity .5s ease .16s;
+#nav-mobile.open{display:block;}
+#nav-mobile a{
+  display:block;padding:14px 16px;
+  color:var(--color-text-sub);font-size:var(--text-base);font-weight:500;
+  text-decoration:none;border-radius:var(--radius-md);
+  transition:color var(--transition-fast),background var(--transition-fast);
 }
-#tb-menu.visible .menu-eyebrow{opacity:1;}
+#nav-mobile a:hover{color:var(--color-text);background:rgba(255,255,255,.05);}
+#nav-mobile .mobile-cta{
+  display:block;margin-top:var(--space-2);
+  background:var(--color-accent);color:#fff;
+  padding:14px 16px;border-radius:var(--radius-md);
+  font-weight:600;text-align:center;text-decoration:none;
+}
 
-.menu-cards{
+@media(max-width:900px){
+  .nav-links{display:none;}
+  .nav-hamburger{display:flex;}
+  .nav-cta{display:none;}
+}
+
+/* ══════════════════
+   HERO
+   ══════════════════ */
+#hero{
+  min-height:calc(100svh - var(--nav-height));
+  display:flex;align-items:center;
+  padding:var(--space-16) 0 var(--space-12);
+  position:relative;
+  overflow:hidden;
+}
+/* subtle accent glow behind hero */
+#hero::before{
+  content:'';
+  position:absolute;top:-20%;left:30%;
+  width:60%;height:80%;
+  background:radial-gradient(ellipse at center,rgba(82,125,255,.07) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero-inner{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:var(--space-10);
+  align-items:center;
+  width:100%;max-width:var(--max-width);
+  margin:0 auto;
+  padding:0 max(24px, env(safe-area-inset-left));
+}
+.hero-eyebrow{
+  display:inline-block;
+  font-size:var(--text-xs);font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--color-accent-text);
+  background:rgba(82,125,255,.12);
+  border:1px solid rgba(82,125,255,.25);
+  border-radius:var(--radius-full);
+  padding:5px 14px;margin-bottom:var(--space-3);
+}
+.hero-h1{
+  font-family:var(--font-display);
+  font-size:clamp(2.5rem,5vw,3.75rem);
+  font-weight:700;
+  line-height:var(--leading-tight);
+  letter-spacing:-.02em;
+  color:var(--color-text);
+  margin-bottom:var(--space-2);
+}
+.hero-en{
+  font-family:var(--font-display);
+  font-size:clamp(1rem,2vw,1.25rem);
+  font-weight:500;
+  color:var(--color-accent-text);
+  letter-spacing:.02em;
+  margin-bottom:var(--space-3);
+}
+.hero-desc{
+  font-size:var(--text-lg);
+  color:var(--color-text-sub);
+  line-height:var(--leading-relaxed);
+  max-width:480px;
+  margin-bottom:var(--space-5);
+}
+.hero-ctas{
+  display:flex;flex-wrap:wrap;gap:var(--space-2);
+}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--color-accent);color:#fff;
+  padding:14px 28px;border-radius:var(--radius-md);
+  font-size:var(--text-base);font-weight:600;
+  text-decoration:none;
+  transition:background var(--transition-base),transform var(--transition-fast),box-shadow var(--transition-base);
+}
+.btn-primary:hover{background:var(--color-accent-hover);transform:translateY(-2px);box-shadow:0 8px 24px rgba(82,125,255,.3);}
+.btn-secondary{
+  display:inline-flex;align-items:center;gap:8px;
+  background:transparent;color:var(--color-text);
+  border:1px solid var(--color-border);
+  padding:14px 28px;border-radius:var(--radius-md);
+  font-size:var(--text-base);font-weight:500;
+  text-decoration:none;
+  transition:border-color var(--transition-base),background var(--transition-base),transform var(--transition-fast);
+}
+.btn-secondary:hover{border-color:var(--color-border-hover);background:var(--color-bg-card);transform:translateY(-2px);}
+
+/* ── Agent network diagram ── */
+.hero-diagram{
+  position:relative;
+  display:flex;align-items:center;justify-content:center;
+}
+.diagram-label{
+  position:absolute;bottom:-32px;left:50%;transform:translateX(-50%);
+  font-size:var(--text-xs);color:var(--color-text-muted);letter-spacing:.06em;
+  white-space:nowrap;
+}
+.flow-diagram{
+  width:100%;max-width:520px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:0;
+}
+/* individual flow columns */
+.flow-col{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0;}
+.flow-node{
+  background:var(--color-bg-card);
+  border:1px solid var(--color-border);
+  border-radius:var(--radius-lg);
+  padding:10px 14px;
+  text-align:center;
+  min-width:72px;
+}
+.flow-node.accent{border-color:rgba(82,125,255,.5);background:rgba(82,125,255,.1);}
+.flow-node.lime{border-color:rgba(199,250,87,.4);background:rgba(199,250,87,.08);}
+.flow-node-icon{
+  width:28px;height:28px;margin:0 auto 4px;
+  display:flex;align-items:center;justify-content:center;
+}
+.flow-node-icon svg{width:18px;height:18px;stroke:var(--color-accent-text);}
+.flow-node.lime .flow-node-icon svg{stroke:var(--color-lime);}
+.flow-node-label{font-size:11px;font-weight:600;color:var(--color-text-sub);line-height:1.3;}
+.flow-node.accent .flow-node-label{color:var(--color-accent-text);}
+.flow-node.lime .flow-node-label{color:var(--color-lime);}
+
+/* cluster of 3 agents stacked */
+.flow-cluster{display:flex;flex-direction:column;gap:6px;}
+.flow-cluster .flow-node{min-width:84px;padding:7px 10px;}
+.flow-cluster .flow-node-label{font-size:10px;}
+
+/* connector with animated dash */
+.flow-connector{
+  display:flex;align-items:center;flex-shrink:0;padding:0 4px;
+}
+.flow-connector svg{
+  width:28px;height:28px;overflow:visible;
+}
+.flow-connector .dash{
+  stroke:var(--color-border-hover);
+  stroke-width:1.5;
+  stroke-dasharray:4 3;
+  fill:none;
+  animation:flow-dash 2s linear infinite;
+}
+.flow-connector .arrowhead{fill:var(--color-border-hover);}
+@keyframes flow-dash{from{stroke-dashoffset:28;}to{stroke-dashoffset:0;}}
+
+@media(max-width:768px){
+  .hero-inner{grid-template-columns:1fr;gap:var(--space-8);}
+  #hero{padding-top:var(--space-10);}
+  .hero-desc{max-width:100%;}
+  .flow-diagram{flex-direction:column;gap:var(--space-2);max-width:220px;}
+  .flow-connector{transform:rotate(90deg);}
+  .flow-cluster{flex-direction:row;}
+  .flow-cluster .flow-node{min-width:68px;}
+  .diagram-label{position:static;transform:none;text-align:center;margin-top:8px;}
+}
+
+/* ══════════════════
+   SCROLL ANIMATION base
+   ══════════════════ */
+.animate-in{
+  opacity:0;
+  transform:translateY(28px);
+  transition:opacity .6s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1);
+}
+.animate-in.visible{opacity:1;transform:none;}
+@media(prefers-reduced-motion:reduce){
+  .animate-in{opacity:1!important;transform:none!important;transition:none!important;}
+}
+
+/* ══════════════════
+   SECTION commons
+   ══════════════════ */
+.section{padding:var(--space-16) 0;}
+.section-inner{max-width:var(--max-width);margin:0 auto;padding:0 max(24px,env(safe-area-inset-left));}
+.section-eyebrow{font-size:var(--text-xs);font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--color-accent-text);margin-bottom:var(--space-2);}
+.section-title{font-family:var(--font-display);font-size:clamp(1.75rem,3.5vw,2.5rem);font-weight:700;line-height:var(--leading-snug);letter-spacing:-.02em;color:var(--color-text);margin-bottom:var(--space-2);}
+.section-sub{font-size:var(--text-lg);color:var(--color-text-sub);line-height:var(--leading-relaxed);max-width:580px;}
+.section-header{margin-bottom:var(--space-10);}
+
+/* Divider */
+.section-divider{height:1px;background:var(--color-border);border:none;margin:0;}
+
+/* ══════════════════
+   QUICK NAV (6 entry cards — preserved from v6)
+   ══════════════════ */
+#quick-nav{
+  background:var(--color-bg);
+  padding:var(--space-12) 0;
+  border-top:1px solid var(--color-border);
+}
+.entry-grid{
   display:grid;
   grid-template-columns:repeat(3,1fr);
-  gap:12px;
-  width:100%;max-width:860px;
+  gap:var(--space-2);
 }
-.menu-card{
-  display:flex;flex-direction:column;gap:8px;
-  padding:22px 18px;
-  background:rgba(255,255,255,.04);
-  border:1px solid rgba(255,255,255,.08);
-  border-radius:14px;
-  color:#e0dde5;text-decoration:none;
-  transition:background .2s,border-color .2s,transform .2s,opacity .4s ease,transform .4s ease;
-  opacity:0;transform:translateY(16px);
+.entry-card{
+  display:flex;flex-direction:column;gap:var(--space-1);
+  padding:var(--space-3);
+  background:var(--color-bg-card);
+  border:1px solid var(--color-border);
+  border-radius:var(--radius-xl);
+  color:var(--color-text);
+  text-decoration:none;
+  transition:background var(--transition-base),border-color var(--transition-base),transform var(--transition-fast);
 }
-#tb-menu.visible .menu-card{opacity:1;transform:none;}
-.menu-card:hover{background:rgba(255,255,255,.08);border-color:rgba(185,77,117,.4);transform:translateY(-2px);}
-.menu-card:focus-visible{outline:2px solid #b94d75;outline-offset:3px;}
-.card-icon{
-  line-height:0;
-  margin:-22px -18px 14px;
-  border-radius:12px 12px 0 0;
+.entry-card:hover{background:var(--color-bg-card-2);border-color:var(--color-accent);transform:translateY(-3px);}
+.entry-card-img{
+  margin:-24px -24px 16px;
+  border-radius:var(--radius-lg) var(--radius-lg) 0 0;
   overflow:hidden;
-  aspect-ratio:16/10;
-  background:#fff;
+  aspect-ratio:16/9;
+  background:var(--color-bg-card-2);
 }
-.card-icon img{
-  width:100%;height:100%;
-  object-fit:cover;
-  object-position:center;
-  display:block;
-  transform:scale(1.22);
-  transform-origin:center;
+.entry-card-img img{width:100%;height:100%;object-fit:cover;display:block;}
+.entry-card-title{font-size:var(--text-base);font-weight:700;letter-spacing:-.01em;}
+.entry-card-desc{font-size:var(--text-sm);color:var(--color-text-muted);line-height:var(--leading-relaxed);}
+.entry-card-link{
+  margin-top:auto;padding-top:var(--space-1);
+  font-size:var(--text-sm);font-weight:600;
+  color:var(--color-accent-text);letter-spacing:.02em;
+  display:flex;align-items:center;gap:4px;
 }
-.card-title{font-size:14px;font-weight:700;letter-spacing:-.01em;line-height:1.3;}
-.card-desc{font-size:11px;color:#6e6b74;line-height:1.5;}
-.card-arrow{margin-top:auto;padding-top:10px;font-size:11px;font-weight:650;color:#b94d75;letter-spacing:.03em;}
+.entry-card-link svg{width:14px;height:14px;stroke:currentColor;transition:transform var(--transition-fast);}
+.entry-card:hover .entry-card-link svg{transform:translateX(3px);}
 
-/* Mobile */
-@media(max-width:640px){
-  .menu-cards{grid-template-columns:repeat(2,1fr);gap:10px;}
-  .menu-card{padding:16px 13px;}
-  .card-icon{margin:-16px -13px 12px;}
-  .card-desc{display:none;}
-  #tb-menu{padding-left:16px;padding-right:16px;}
-}
-@media(max-width:360px){.menu-cards{grid-template-columns:1fr;}}
+@media(max-width:768px){.entry-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:420px){.entry-grid{grid-template-columns:1fr;}}
 
-/* prefers-reduced-motion */
+/* ══════════════════
+   TRUST SIGNALS
+   ══════════════════ */
+#trust{background:var(--color-bg);}
+.trust-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:var(--space-2);
+}
+.trust-card{
+  background:var(--color-bg-card);
+  border:1px solid var(--color-border);
+  border-radius:var(--radius-xl);
+  padding:var(--space-4);
+}
+.trust-icon{
+  width:40px;height:40px;
+  background:rgba(82,125,255,.12);
+  border-radius:var(--radius-md);
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:var(--space-2);
+}
+.trust-icon svg{width:20px;height:20px;stroke:var(--color-accent-text);}
+.trust-label{font-size:var(--text-sm);font-weight:500;color:var(--color-text-muted);margin-bottom:4px;}
+.trust-value{font-family:var(--font-display);font-size:var(--text-2xl);font-weight:700;color:var(--color-text);line-height:1;margin-bottom:4px;}
+.trust-desc{font-size:var(--text-sm);color:var(--color-text-muted);line-height:var(--leading-relaxed);}
+.trust-source{font-size:10px;color:var(--color-text-disabled);margin-top:var(--space-1);}
+
+@media(max-width:900px){.trust-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:420px){.trust-grid{grid-template-columns:1fr;}}
+
+/* ══════════════════
+   SPLIT (enterprise / personal)
+   ══════════════════ */
+#split{background:var(--color-bg);}
+.split-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3);}
+.split-card{
+  background:var(--color-bg-card);
+  border:1px solid var(--color-border);
+  border-radius:var(--radius-2xl);
+  padding:var(--space-6);
+  display:flex;flex-direction:column;gap:var(--space-3);
+}
+.split-card.featured{border-color:rgba(82,125,255,.4);}
+.split-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:var(--text-xs);font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--color-lime-text);background:var(--color-lime);
+  padding:4px 10px;border-radius:var(--radius-full);
+  width:fit-content;
+}
+.split-title{font-family:var(--font-display);font-size:var(--text-3xl);font-weight:700;color:var(--color-text);line-height:var(--leading-snug);}
+.split-desc{font-size:var(--text-base);color:var(--color-text-sub);line-height:var(--leading-relaxed);}
+.split-features{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.split-features li{
+  display:flex;align-items:flex-start;gap:10px;
+  font-size:var(--text-sm);color:var(--color-text-sub);line-height:var(--leading-relaxed);
+}
+.split-features li::before{
+  content:'';
+  display:block;width:16px;height:16px;flex-shrink:0;margin-top:2px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23527DFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='3 8 7 12 13 5'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-size:contain;
+}
+.split-cta{
+  margin-top:auto;
+  display:inline-flex;align-items:center;gap:8px;
+  color:var(--color-accent-text);font-weight:600;font-size:var(--text-sm);
+  text-decoration:none;
+  transition:gap var(--transition-fast),color var(--transition-fast);
+}
+.split-cta:hover{gap:12px;color:var(--color-text);}
+.split-cta svg{width:16px;height:16px;stroke:currentColor;}
+
+@media(max-width:768px){.split-grid{grid-template-columns:1fr;}}
+
+/* ══════════════════
+   AI DEPARTMENTS SHOWCASE
+   ══════════════════ */
+#departments{background:var(--color-bg);}
+.dept-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:var(--space-2);
+}
+.dept-card{
+  background:var(--color-bg-card);
+  border:1px solid var(--color-border);
+  border-radius:var(--radius-xl);
+  padding:var(--space-3);
+  display:flex;flex-direction:column;gap:var(--space-2);
+  transition:background var(--transition-base),border-color var(--transition-base),transform var(--transition-fast);
+  cursor:default;
+}
+.dept-card:hover{background:var(--color-bg-card-2);border-color:var(--color-border-hover);transform:translateY(-2px);}
+.dept-card-img{
+  border-radius:var(--radius-md);
+  overflow:hidden;
+  aspect-ratio:16/9;
+  background:var(--color-bg-card-2);
+}
+.dept-card-img img{width:100%;height:100%;object-fit:cover;display:block;}
+.dept-card-title{font-size:var(--text-base);font-weight:600;color:var(--color-text);}
+.dept-card-desc{font-size:var(--text-sm);color:var(--color-text-muted);line-height:var(--leading-relaxed);}
+
+@media(max-width:900px){.dept-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:420px){.dept-grid{grid-template-columns:1fr;}}
+
+/* ══════════════════
+   TB FRAME PROCESS
+   ══════════════════ */
+#frame{background:var(--color-bg);}
+.frame-steps{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:var(--space-2);
+  position:relative;
+}
+/* connector line between steps */
+.frame-steps::before{
+  content:'';
+  position:absolute;
+  top:36px;left:calc(12.5% + 24px);right:calc(12.5% + 24px);
+  height:1px;
+  background:linear-gradient(90deg,var(--color-border) 0%,var(--color-accent) 50%,var(--color-border) 100%);
+  z-index:0;
+}
+.frame-step{
+  position:relative;z-index:1;
+  display:flex;flex-direction:column;gap:var(--space-2);
+  padding:var(--space-3);
+  background:var(--color-bg);
+}
+.frame-step-num{
+  width:48px;height:48px;
+  background:var(--color-bg-card);
+  border:1px solid var(--color-border);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-mono);font-size:var(--text-sm);font-weight:600;
+  color:var(--color-accent-text);
+  margin-bottom:var(--space-1);
+}
+.frame-step-title{font-family:var(--font-display);font-size:var(--text-xl);font-weight:700;color:var(--color-text);}
+.frame-step-desc{font-size:var(--text-sm);color:var(--color-text-sub);line-height:var(--leading-relaxed);}
+.frame-step-deliverables{
+  margin-top:var(--space-1);
+  list-style:none;display:flex;flex-direction:column;gap:6px;
+}
+.frame-step-deliverables li{
+  font-size:var(--text-xs);color:var(--color-text-muted);
+  display:flex;align-items:center;gap:6px;
+}
+.frame-step-deliverables li::before{
+  content:'';display:block;
+  width:4px;height:4px;border-radius:50%;
+  background:var(--color-accent);flex-shrink:0;
+}
+
+@media(max-width:900px){
+  .frame-steps{grid-template-columns:repeat(2,1fr);}
+  .frame-steps::before{display:none;}
+}
+@media(max-width:420px){
+  .frame-steps{grid-template-columns:1fr;}
+}
+
+/* ══════════════════
+   CASES (placeholder)
+   ══════════════════ */
+#cases{background:var(--color-bg);}
+.cases-placeholder{
+  background:var(--color-bg-card);
+  border:1px dashed var(--color-border);
+  border-radius:var(--radius-xl);
+  padding:var(--space-10);
+  text-align:center;
+  display:flex;flex-direction:column;align-items:center;gap:var(--space-2);
+}
+.cases-placeholder-icon{
+  width:48px;height:48px;
+  background:rgba(82,125,255,.1);border-radius:var(--radius-md);
+  display:flex;align-items:center;justify-content:center;
+}
+.cases-placeholder-icon svg{width:24px;height:24px;stroke:var(--color-accent-text);}
+.cases-placeholder-title{font-size:var(--text-xl);font-weight:600;color:var(--color-text-sub);}
+.cases-placeholder-note{font-size:var(--text-sm);color:var(--color-text-muted);max-width:480px;line-height:var(--leading-relaxed);}
+
+/* ══════════════════
+   CTA SECTION
+   ══════════════════ */
+#cta-section{
+  background:var(--color-bg-card);
+  border-top:1px solid var(--color-border);
+  border-bottom:1px solid var(--color-border);
+  padding:var(--space-20) 0;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+#cta-section::before{
+  content:'';
+  position:absolute;top:0;left:0;right:0;bottom:0;
+  background:radial-gradient(ellipse 60% 80% at 50% 50%,rgba(82,125,255,.07) 0%,transparent 70%);
+  pointer-events:none;
+}
+.cta-eyebrow{font-size:var(--text-xs);font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--color-accent-text);margin-bottom:var(--space-2);}
+.cta-title{font-family:var(--font-display);font-size:clamp(2rem,4vw,3rem);font-weight:700;line-height:var(--leading-tight);letter-spacing:-.02em;color:var(--color-text);margin-bottom:var(--space-3);}
+.cta-desc{font-size:var(--text-lg);color:var(--color-text-sub);max-width:520px;margin:0 auto var(--space-5);line-height:var(--leading-relaxed);}
+.cta-buttons{display:flex;flex-wrap:wrap;gap:var(--space-2);justify-content:center;}
+
+/* ══════════════════
+   FOOTER
+   ══════════════════ */
+#tb-footer{
+  background:var(--color-bg);
+  border-top:1px solid var(--color-border);
+  padding:var(--space-10) 0 var(--space-6);
+}
+.footer-inner{max-width:var(--max-width);margin:0 auto;padding:0 max(24px,env(safe-area-inset-left));}
+.footer-top{
+  display:grid;grid-template-columns:1fr 1fr 1fr;
+  gap:var(--space-6);
+  padding-bottom:var(--space-6);
+  border-bottom:1px solid var(--color-border);
+  margin-bottom:var(--space-4);
+}
+.footer-brand{}
+.footer-brand img{height:20px;width:auto;margin-bottom:var(--space-2);}
+.footer-brand-fallback{font-size:var(--text-xl);font-weight:800;color:var(--color-text);letter-spacing:-.03em;font-family:var(--font-display);margin-bottom:var(--space-2);}
+.footer-brand-fallback span{color:var(--color-accent);}
+.footer-brand-desc{font-size:var(--text-sm);color:var(--color-text-muted);line-height:var(--leading-relaxed);max-width:260px;}
+
+.footer-nav-title{font-size:var(--text-xs);font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--color-text-muted);margin-bottom:var(--space-2);}
+.footer-nav-links{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.footer-nav-links a{font-size:var(--text-sm);color:var(--color-text-sub);text-decoration:none;transition:color var(--transition-fast);}
+.footer-nav-links a:hover{color:var(--color-text);}
+
+.footer-social{display:flex;gap:var(--space-1);flex-wrap:wrap;}
+.footer-social a{
+  display:flex;align-items:center;justify-content:center;
+  width:36px;height:36px;
+  background:var(--color-bg-card);
+  border:1px solid var(--color-border);
+  border-radius:var(--radius-md);
+  color:var(--color-text-muted);
+  text-decoration:none;
+  transition:background var(--transition-fast),color var(--transition-fast),border-color var(--transition-fast);
+}
+.footer-social a:hover{background:var(--color-bg-card-2);color:var(--color-text);border-color:var(--color-border-hover);}
+.footer-social svg{width:16px;height:16px;stroke:currentColor;}
+
+.footer-bottom{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:var(--space-2);
+}
+.footer-legal{font-size:var(--text-xs);color:var(--color-text-muted);line-height:var(--leading-relaxed);}
+.footer-legal a{color:var(--color-text-muted);text-decoration:none;transition:color var(--transition-fast);}
+.footer-legal a:hover{color:var(--color-text-sub);}
+
+@media(max-width:768px){
+  .footer-top{grid-template-columns:1fr;gap:var(--space-5);}
+  .footer-bottom{flex-direction:column;align-items:flex-start;}
+}
+
+/* ══════════════════
+   reduced-motion (intro)
+   ══════════════════ */
 @media(prefers-reduced-motion:reduce){
   .tb-letter{opacity:1!important;transform:none!important;transition:none!important;}
   .tb-hero3d-wrap,.brain-glow{opacity:1!important;transition:none!important;}
-  #tb-menu{opacity:1!important;pointer-events:auto!important;}
-  #tb-menu .menu-logo,.menu-eyebrow,.menu-card{opacity:1!important;transform:none!important;}
-  #tb-stage{display:none;}
+  #tb-intro{display:none!important;}
 }
-
-:focus-visible{outline:2px solid #b94d75;outline-offset:3px;}
-.menu-foot{margin:56px auto 24px;max-width:860px;text-align:center;color:#8e8b93;font-size:12px;line-height:1.8}.menu-foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin-bottom:6px}.menu-foot a{color:#b5b2ba;text-decoration:none}.menu-foot a:hover{color:#e7a3b8}</style>
+</style>
 </head>
 <body>
 
-<!-- SEO: visually hidden H1 -->
+<!-- Skip to content -->
+<a href="#main-content" class="skip-link">跳至主要內容</a>
+
+<!-- SEO visually hidden H1 -->
 <h1 class="sr-only">台灣企業 AI Agent 導入與治理 | Think BIG（大想成業有限公司）</h1>
 
-<!-- Full-screen stage (stars + brain) -->
-<div id="tb-stage" aria-hidden="true">
+<!-- ═══════════════════════════════════
+     INTRO OVERLAY (preserved from v6)
+     ═══════════════════════════════════ -->
+<div id="tb-intro" aria-hidden="true">
   <canvas id="tb-stars"></canvas>
-
-  <!-- Neural-net "brain" -->
   <div class="tb-hero3d-wrap" id="tb-brain-wrap">
     <div class="brain-glow" id="tb-brain-glow"></div>
     <div class="tb-hero3d" id="tb-hero3d">
-      <div class="tb-hero3d-visual">
-        <canvas></canvas>
-      </div>
+      <div class="tb-hero3d-visual"><canvas></canvas></div>
     </div>
   </div>
 </div>
@@ -323,80 +778,576 @@ body.menu-open{overflow-y:auto;overflow-x:hidden;}
 
 <!-- THINK BIG wordmark -->
 <div id="tb-wordmark" aria-hidden="true">
-  <span class="tb-letter" data-i="0">T</span>
-  <span class="tb-letter" data-i="1">H</span>
-  <span class="tb-letter" data-i="2">I</span>
-  <span class="tb-letter" data-i="3">N</span>
-  <span class="tb-letter" data-i="4">K</span>
-  <span class="tb-space"></span>
-  <span class="tb-letter big-group" data-i="5">B</span>
-  <span class="tb-letter big-group" data-i="6">I</span>
-  <span class="tb-letter big-group" data-i="7">G</span>
+  <span class="tb-letter" data-i="0">T</span><span class="tb-letter" data-i="1">H</span><span class="tb-letter" data-i="2">I</span><span class="tb-letter" data-i="3">N</span><span class="tb-letter" data-i="4">K</span><span class="tb-space"></span><span class="tb-letter big-group" data-i="5">B</span><span class="tb-letter big-group" data-i="6">I</span><span class="tb-letter big-group" data-i="7">G</span>
 </div>
 <div id="tb-tagline">Make it Real</div>
-
-<!-- Skip -->
 <button id="tb-skip" type="button">略過</button>
 
-<!-- Menu (shown after animation) -->
-<section id="tb-menu" aria-label="Think BIG 導覽選單">
-  <div class="menu-logo">
-    <img src="/assets/brand/thinkbig-dark.png" width="1509" height="327"
-         alt="Think BIG"
-         onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
-    <div class="menu-logo-text" style="display:none">Think <span>BIG</span></div>
-  </div>
-  <p class="menu-eyebrow">你想從哪裡開始？</p>
-  <nav class="menu-cards" aria-label="主要入口">
-    <a class="menu-card" href="/enterprise/" style="transition-delay:.20s">
-      <div class="card-icon"><img src="/assets/illustrations/department-finance-800.webp" alt="" aria-hidden="true" width="64" height="64"></div>
-      <div class="card-title">企業導入</div>
-      <div class="card-desc">AI Agent 建在公司設備或雲端主機，知識庫、流程自動化、一年維運</div>
-      <div class="card-arrow">了解企業方案 →</div>
-    </a>
-    <a class="menu-card" href="/pricing/personal/" style="transition-delay:.27s">
-      <div class="card-icon"><img src="/assets/illustrations/home-personal-800.webp" alt="" aria-hidden="true" width="64" height="64"></div>
-      <div class="card-title">個人方案</div>
-      <div class="card-desc">裝在自己電腦上的 AI 助理，NT$7,840 起，雲端或本地大模型</div>
-      <div class="card-arrow">看個人方案 →</div>
-    </a>
-    <a class="menu-card" href="/services/ai-visibility/" style="transition-delay:.34s">
-      <div class="card-icon"><img src="/assets/illustrations/department-research-800.webp" alt="" aria-hidden="true" width="64" height="64"></div>
-      <div class="card-title">SEO／GEO</div>
-      <div class="card-desc">在搜尋引擎和 AI 工具裡都找得到你，提升品牌能見度</div>
-      <div class="card-arrow">了解 SEO／GEO →</div>
-    </a>
-    <a class="menu-card" href="/enterprise/departments/" style="transition-delay:.41s">
-      <div class="card-icon"><img src="/assets/illustrations/department-marketing-800.webp" alt="" aria-hidden="true" width="64" height="64"></div>
-      <div class="card-title">AI 部門</div>
-      <div class="card-desc">財務、業務、客服、行政——各部門 AI 應用場景一次看懂</div>
-      <div class="card-arrow">探索 AI 部門 →</div>
-    </a>
-    <a class="menu-card" href="/library/" style="transition-delay:.48s">
-      <div class="card-icon"><img src="/assets/illustrations/department-training-800.webp" alt="" aria-hidden="true" width="64" height="64"></div>
-      <div class="card-title">Library</div>
-      <div class="card-desc">AI 問答圖書館、指南、常見問題，免費閱讀</div>
-      <div class="card-arrow">進入 Library →</div>
-    </a>
-    <a class="menu-card" href="/enterprise/start/" style="transition-delay:.55s">
-      <div class="card-icon"><img src="/assets/illustrations/department-admin-800.webp" alt="" aria-hidden="true" width="64" height="64"></div>
-      <div class="card-title">預約評估</div>
-      <div class="card-desc">30 分鐘免費評估，了解你的需求，不推銷</div>
-      <div class="card-arrow">立即預約 →</div>
-    </a>
-  </nav>
-  <footer class="menu-foot">
-    <div class="menu-foot-links"><a href="/about/">關於 Think BIG</a><a href="/privacy.html">隱私權政策</a><a href="#cookie-settings">Cookie 設定</a><a href="/terms.html">服務條款</a><a href="/contact/">聯絡我們</a><a href="/en/" lang="en">English</a></div>
-    <p>© 2026 大想成業有限公司 Think BIG Make it Real CO., LTD.｜統一編號 62136066｜AI@thinkbigtw.com</p>
-  </footer>
-</section>
+<!-- ═══════════════════════════════════
+     MAIN PAGE CONTENT
+     ═══════════════════════════════════ -->
+<div id="tb-page">
 
-<!-- Hero3d WebGL engine (the "glowing brain") -->
+  <!-- NAV -->
+  <header id="tb-nav" role="banner">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo" aria-label="Think BIG 首頁">
+        <img src="/assets/brand/thinkbig-dark.png" width="1509" height="327"
+             alt="Think BIG"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+        <div class="nav-logo-fallback" style="display:none">Think <span>BIG</span></div>
+      </a>
+      <nav aria-label="主要導覽">
+        <ul class="nav-links">
+          <li><a href="/enterprise/">企業導入</a></li>
+          <li><a href="/pricing/personal/">個人方案</a></li>
+          <li><a href="/services/ai-visibility/">SEO / GEO</a></li>
+          <li><a href="/enterprise/departments/">AI 部門</a></li>
+          <li><a href="/library/">Library</a></li>
+        </ul>
+      </nav>
+      <a href="/enterprise/start/" class="nav-cta">預約評估</a>
+      <button class="nav-hamburger" id="nav-toggle" aria-label="展開選單" aria-expanded="false" aria-controls="nav-mobile">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <line x1="3" y1="6" x2="17" y2="6"/><line x1="3" y1="10" x2="17" y2="10"/><line x1="3" y1="14" x2="17" y2="14"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile nav -->
+  <nav id="nav-mobile" aria-label="行動版選單">
+    <a href="/enterprise/">企業導入</a>
+    <a href="/pricing/personal/">個人方案</a>
+    <a href="/services/ai-visibility/">SEO / GEO</a>
+    <a href="/enterprise/departments/">AI 部門</a>
+    <a href="/library/">Library</a>
+    <a href="/enterprise/start/" class="mobile-cta">預約免費評估</a>
+  </nav>
+
+  <main id="main-content">
+
+    <!-- ── HERO ── -->
+    <section id="hero" aria-label="主視覺">
+      <div class="hero-inner">
+        <!-- Left: text -->
+        <div class="hero-text animate-in">
+          <span class="hero-eyebrow">AI Agent 導入 · 台灣在地團隊</span>
+          <h2 class="hero-h1">讓 AI 成為企業<br>真正的工作力。</h2>
+          <p class="hero-en">AI that works. Built for your business.</p>
+          <p class="hero-desc">企業 AI Agent 導入、地端與雲端部署、知識庫、流程整合與年度維運。資安優先，建在你自己的環境裡。</p>
+          <div class="hero-ctas">
+            <a href="/enterprise/start/" class="btn-primary">
+              預約免費評估
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="8" x2="13" y2="8"/><polyline points="9 4 13 8 9 12"/></svg>
+            </a>
+            <a href="/experience/" class="btn-secondary">
+              探索 AI 實戰體驗
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Agent network diagram -->
+        <div class="hero-diagram animate-in" style="transition-delay:.15s" aria-label="AI Agent 工作流程示意圖（非即時數據）">
+          <div>
+            <div class="flow-diagram" role="img" aria-label="資料來源經知識庫進入多部門 Agent，通過人工核准後輸出（示意圖）">
+              <!-- Col 1: 資料來源 -->
+              <div class="flow-col">
+                <div class="flow-node">
+                  <div class="flow-node-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v4c0 1.657 3.582 3 8 3s8-1.343 8-3V6"/><path d="M4 10v4c0 1.657 3.582 3 8 3s8-1.343 8-3v-4"/></svg>
+                  </div>
+                  <div class="flow-node-label">資料來源</div>
+                </div>
+              </div>
+              <!-- Connector -->
+              <div class="flow-connector" aria-hidden="true">
+                <svg viewBox="0 0 28 28"><line x1="2" y1="14" x2="22" y2="14" class="dash"/><polygon points="20,10 26,14 20,18" class="arrowhead"/></svg>
+              </div>
+              <!-- Col 2: 知識庫 -->
+              <div class="flow-col">
+                <div class="flow-node accent">
+                  <div class="flow-node-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                  </div>
+                  <div class="flow-node-label">知識庫</div>
+                </div>
+              </div>
+              <!-- Connector -->
+              <div class="flow-connector" aria-hidden="true">
+                <svg viewBox="0 0 28 28"><line x1="2" y1="14" x2="22" y2="14" class="dash"/><polygon points="20,10 26,14 20,18" class="arrowhead"/></svg>
+              </div>
+              <!-- Col 3: Agent 叢集 -->
+              <div class="flow-col">
+                <div class="flow-cluster">
+                  <div class="flow-node" style="border-color:rgba(82,125,255,.3)">
+                    <div class="flow-node-label">財務 Agent</div>
+                  </div>
+                  <div class="flow-node" style="border-color:rgba(82,125,255,.3)">
+                    <div class="flow-node-label">業務 Agent</div>
+                  </div>
+                  <div class="flow-node" style="border-color:rgba(82,125,255,.3)">
+                    <div class="flow-node-label">客服 Agent</div>
+                  </div>
+                </div>
+              </div>
+              <!-- Connector -->
+              <div class="flow-connector" aria-hidden="true">
+                <svg viewBox="0 0 28 28"><line x1="2" y1="14" x2="22" y2="14" class="dash"/><polygon points="20,10 26,14 20,18" class="arrowhead"/></svg>
+              </div>
+              <!-- Col 4: 人工核准 -->
+              <div class="flow-col">
+                <div class="flow-node">
+                  <div class="flow-node-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><polyline points="9 12 11 14 15 10"/></svg>
+                  </div>
+                  <div class="flow-node-label">人工核准</div>
+                </div>
+              </div>
+              <!-- Connector -->
+              <div class="flow-connector" aria-hidden="true">
+                <svg viewBox="0 0 28 28"><line x1="2" y1="14" x2="22" y2="14" class="dash"/><polygon points="20,10 26,14 20,18" class="arrowhead"/></svg>
+              </div>
+              <!-- Col 5: 輸出 -->
+              <div class="flow-col">
+                <div class="flow-node lime">
+                  <div class="flow-node-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                  </div>
+                  <div class="flow-node-label">輸出</div>
+                </div>
+              </div>
+            </div>
+            <p class="diagram-label">示意圖 — 非即時數據</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-divider"/>
+
+    <!-- ── QUICK NAV (6 entry cards — preserved from v6) ── -->
+    <section id="quick-nav" aria-label="服務入口">
+      <div class="section-inner">
+        <div class="section-header animate-in">
+          <p class="section-eyebrow">服務導覽</p>
+          <h2 class="section-title">選擇你的起點</h2>
+        </div>
+        <div class="entry-grid">
+          <a class="entry-card animate-in" href="/enterprise/" style="transition-delay:.05s">
+            <div class="entry-card-img">
+              <img src="/assets/illustrations/department-finance-800.webp" alt="" aria-hidden="true" width="800" height="450" loading="lazy"/>
+            </div>
+            <div class="entry-card-title">企業導入</div>
+            <div class="entry-card-desc">AI Agent 建在公司設備或雲端主機，知識庫、流程自動化、一年維運</div>
+            <span class="entry-card-link">
+              了解企業方案
+              <svg viewBox="0 0 14 14" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="2" y1="7" x2="12" y2="7"/><polyline points="8 3 12 7 8 11"/></svg>
+            </span>
+          </a>
+          <a class="entry-card animate-in" href="/pricing/personal/" style="transition-delay:.10s">
+            <div class="entry-card-img">
+              <img src="/assets/illustrations/home-personal-800.webp" alt="" aria-hidden="true" width="800" height="450" loading="lazy"/>
+            </div>
+            <div class="entry-card-title">個人方案</div>
+            <div class="entry-card-desc">裝在自己電腦上的 AI 助理，雲端或本地大模型，多種規格可選</div>
+            <span class="entry-card-link">
+              看個人方案
+              <svg viewBox="0 0 14 14" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="2" y1="7" x2="12" y2="7"/><polyline points="8 3 12 7 8 11"/></svg>
+            </span>
+          </a>
+          <a class="entry-card animate-in" href="/services/ai-visibility/" style="transition-delay:.15s">
+            <div class="entry-card-img">
+              <img src="/assets/illustrations/department-research-800.webp" alt="" aria-hidden="true" width="800" height="450" loading="lazy"/>
+            </div>
+            <div class="entry-card-title">SEO / GEO</div>
+            <div class="entry-card-desc">在搜尋引擎和 AI 工具裡都找得到你，提升品牌能見度</div>
+            <span class="entry-card-link">
+              了解 SEO / GEO
+              <svg viewBox="0 0 14 14" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="2" y1="7" x2="12" y2="7"/><polyline points="8 3 12 7 8 11"/></svg>
+            </span>
+          </a>
+          <a class="entry-card animate-in" href="/enterprise/departments/" style="transition-delay:.20s">
+            <div class="entry-card-img">
+              <img src="/assets/illustrations/department-marketing-800.webp" alt="" aria-hidden="true" width="800" height="450" loading="lazy"/>
+            </div>
+            <div class="entry-card-title">AI 部門</div>
+            <div class="entry-card-desc">財務、業務、客服、行政——各部門 AI 應用場景一次看懂</div>
+            <span class="entry-card-link">
+              探索 AI 部門
+              <svg viewBox="0 0 14 14" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="2" y1="7" x2="12" y2="7"/><polyline points="8 3 12 7 8 11"/></svg>
+            </span>
+          </a>
+          <a class="entry-card animate-in" href="/library/" style="transition-delay:.25s">
+            <div class="entry-card-img">
+              <img src="/assets/illustrations/department-training-800.webp" alt="" aria-hidden="true" width="800" height="450" loading="lazy"/>
+            </div>
+            <div class="entry-card-title">Library</div>
+            <div class="entry-card-desc">AI 問答圖書館、指南、常見問題，免費閱讀</div>
+            <span class="entry-card-link">
+              進入 Library
+              <svg viewBox="0 0 14 14" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="2" y1="7" x2="12" y2="7"/><polyline points="8 3 12 7 8 11"/></svg>
+            </span>
+          </a>
+          <a class="entry-card animate-in" href="/enterprise/start/" style="transition-delay:.30s">
+            <div class="entry-card-img">
+              <img src="/assets/illustrations/department-admin-800.webp" alt="" aria-hidden="true" width="800" height="450" loading="lazy"/>
+            </div>
+            <div class="entry-card-title">預約評估</div>
+            <div class="entry-card-desc">30 分鐘免費評估，了解你的需求，不推銷</div>
+            <span class="entry-card-link">
+              立即預約
+              <svg viewBox="0 0 14 14" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="2" y1="7" x2="12" y2="7"/><polyline points="8 3 12 7 8 11"/></svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-divider"/>
+
+    <!-- ── TRUST SIGNALS ── -->
+    <section id="trust" class="section" aria-label="可驗證能力與信任訊號">
+      <div class="section-inner">
+        <div class="section-header animate-in">
+          <p class="section-eyebrow">可驗證的承諾</p>
+          <h2 class="section-title">每一項都能查核</h2>
+          <p class="section-sub">這裡列出的數字，都有對應的服務頁面可以核對。沒有的就不寫。</p>
+        </div>
+        <div class="trust-grid">
+          <div class="trust-card animate-in" style="transition-delay:.05s">
+            <div class="trust-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>
+            </div>
+            <div class="trust-label">導入框架</div>
+            <div class="trust-value">TB FRAME</div>
+            <div class="trust-desc">評估、建置、驗收、維運四階段，每階段有明確交付物</div>
+            <div class="trust-source">來源: thinkbigtw.com/enterprise/</div>
+          </div>
+          <div class="trust-card animate-in" style="transition-delay:.10s">
+            <div class="trust-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div class="trust-label">交付期限</div>
+            <div class="trust-value">30 天內</div>
+            <div class="trust-desc">範圍凍結後 30 天內完成建置與驗收</div>
+            <div class="trust-source">來源: thinkbigtw.com/enterprise/</div>
+          </div>
+          <div class="trust-card animate-in" style="transition-delay:.15s">
+            <div class="trust-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div class="trust-label">維運期</div>
+            <div class="trust-value">一年</div>
+            <div class="trust-desc">交付後一年維運陪跑，包含更新與問題排除</div>
+            <div class="trust-source">來源: thinkbigtw.com/enterprise/</div>
+          </div>
+          <div class="trust-card animate-in" style="transition-delay:.20s">
+            <div class="trust-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <div class="trust-label">部署選項</div>
+            <div class="trust-value">地端 / 雲端</div>
+            <div class="trust-desc">部署在公司設備（地端）或雲端主機，依資安需求決定</div>
+            <div class="trust-source">來源: thinkbigtw.com/enterprise/</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-divider"/>
+
+    <!-- ── SPLIT ── -->
+    <section id="split" class="section" aria-label="企業與個人方案分流">
+      <div class="section-inner">
+        <div class="section-header animate-in">
+          <p class="section-eyebrow">找到適合你的起點</p>
+          <h2 class="section-title">企業 或 個人？</h2>
+          <p class="section-sub">兩條服務線各有側重，選擇最符合你現況的入口。</p>
+        </div>
+        <div class="split-grid">
+          <div class="split-card featured animate-in" style="transition-delay:.05s">
+            <div>
+              <span class="split-badge">企業</span>
+            </div>
+            <h3 class="split-title">企業 AI 導入</h3>
+            <p class="split-desc">AI Agent 建在公司設備或雲端，整合知識庫、流程自動化，全程由 TB 工程團隊負責。</p>
+            <ul class="split-features">
+              <li>部署在公司自有環境，資料不外流</li>
+              <li>知識庫建置與文件整理</li>
+              <li>財務、業務、客服等部門 Agent</li>
+              <li>TB FRAME 四階段交付，30 天內完成</li>
+              <li>一年維運陪跑</li>
+            </ul>
+            <a href="/enterprise/" class="split-cta">
+              了解企業方案
+              <svg viewBox="0 0 16 16" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="8" x2="13" y2="8"/><polyline points="9 4 13 8 9 12"/></svg>
+            </a>
+          </div>
+          <div class="split-card animate-in" style="transition-delay:.10s">
+            <div>
+              <span class="split-badge" style="background:var(--color-bg-card-2);color:var(--color-text-sub);border:1px solid var(--color-border);">個人</span>
+            </div>
+            <h3 class="split-title">個人方案</h3>
+            <p class="split-desc">AI 助理裝在你自己的電腦上，支援雲端大模型或本地模型，依需求選配。</p>
+            <ul class="split-features">
+              <li>安裝在個人電腦（Mac / Windows）</li>
+              <li>雲端模型或本地模型均可選</li>
+              <li>個人知識庫、文件問答</li>
+              <li>單一 Agent 或多 Agent 配置</li>
+              <li>年約維護方案可選</li>
+            </ul>
+            <a href="/pricing/personal/" class="split-cta">
+              看個人方案
+              <svg viewBox="0 0 16 16" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="8" x2="13" y2="8"/><polyline points="9 4 13 8 9 12"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-divider"/>
+
+    <!-- ── DEPARTMENTS ── -->
+    <section id="departments" class="section" aria-label="AI 部門應用展示">
+      <div class="section-inner">
+        <div class="section-header animate-in">
+          <p class="section-eyebrow">AI 部門展示</p>
+          <h2 class="section-title">AI 可以負責哪些部門？</h2>
+          <p class="section-sub">每個部門都有專屬的 Agent 配置，接收真實資料、執行真實工作，依需求客製。</p>
+        </div>
+        <div class="dept-grid">
+          <div class="dept-card animate-in" style="transition-delay:.05s">
+            <div class="dept-card-img">
+              <img src="/assets/illustrations/department-finance-800.webp" alt="財務部門 AI Agent" width="800" height="450" loading="lazy"/>
+            </div>
+            <div class="dept-card-title">財務部門</div>
+            <div class="dept-card-desc">月結帳單整理、費用核銷、財務報表摘要，與既有財務系統整合。</div>
+          </div>
+          <div class="dept-card animate-in" style="transition-delay:.10s">
+            <div class="dept-card-img">
+              <img src="/assets/illustrations/department-sales-800.webp" alt="業務部門 AI Agent" width="800" height="450" loading="lazy"/>
+            </div>
+            <div class="dept-card-title">業務部門</div>
+            <div class="dept-card-desc">客戶提案草稿、合約條款比對、跟進提醒，與 CRM 連動。</div>
+          </div>
+          <div class="dept-card animate-in" style="transition-delay:.15s">
+            <div class="dept-card-img">
+              <img src="/assets/illustrations/department-service-800.webp" alt="客服部門 AI Agent" width="800" height="450" loading="lazy"/>
+            </div>
+            <div class="dept-card-title">客服部門</div>
+            <div class="dept-card-desc">24 小時回覆、FAQ 自動更新、異常升級到人工，支援 LINE / 網頁。</div>
+          </div>
+          <div class="dept-card animate-in" style="transition-delay:.20s">
+            <div class="dept-card-img">
+              <img src="/assets/illustrations/department-admin-800.webp" alt="行政部門 AI Agent" width="800" height="450" loading="lazy"/>
+            </div>
+            <div class="dept-card-title">行政部門</div>
+            <div class="dept-card-desc">會議記錄整理、行程提醒、文件歸檔與搜尋，減少重複行政工作。</div>
+          </div>
+          <div class="dept-card animate-in" style="transition-delay:.25s">
+            <div class="dept-card-img">
+              <img src="/assets/illustrations/department-marketing-800.webp" alt="行銷部門 AI Agent" width="800" height="450" loading="lazy"/>
+            </div>
+            <div class="dept-card-title">行銷部門</div>
+            <div class="dept-card-desc">內容草稿、競品監測、SEO 分析，輸出符合品牌的初稿供人工審核。</div>
+          </div>
+          <div class="dept-card animate-in" style="transition-delay:.30s">
+            <div class="dept-card-img">
+              <img src="/assets/illustrations/department-research-800.webp" alt="研究部門 AI Agent" width="800" height="450" loading="lazy"/>
+            </div>
+            <div class="dept-card-title">研究部門</div>
+            <div class="dept-card-desc">法規與市場資料彙整、文件摘要、知識庫問答，加快研究效率。</div>
+          </div>
+        </div>
+        <div style="text-align:center;margin-top:var(--space-6)">
+          <a href="/enterprise/departments/" class="btn-secondary">查看所有 AI 部門應用</a>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-divider"/>
+
+    <!-- ── TB FRAME ── -->
+    <section id="frame" class="section" aria-label="TB FRAME 導入流程">
+      <div class="section-inner">
+        <div class="section-header animate-in">
+          <p class="section-eyebrow">導入方法論</p>
+          <h2 class="section-title">TB FRAME — 四階段導入</h2>
+          <p class="section-sub">每個階段有明確的進入條件、交付物與驗收標準，不模糊、不超賣。</p>
+        </div>
+        <div class="frame-steps">
+          <div class="frame-step animate-in" style="transition-delay:.05s">
+            <div class="frame-step-num">01</div>
+            <h3 class="frame-step-title">評估</h3>
+            <p class="frame-step-desc">了解公司現有流程、工具、資料結構與資安需求，確定導入範圍。</p>
+            <ul class="frame-step-deliverables">
+              <li>AI 能力評估報告</li>
+              <li>範圍定義文件</li>
+              <li>部署方案建議</li>
+            </ul>
+          </div>
+          <div class="frame-step animate-in" style="transition-delay:.10s">
+            <div class="frame-step-num">02</div>
+            <h3 class="frame-step-title">建置</h3>
+            <p class="frame-step-desc">安裝、設定 Agent，建立知識庫，整合既有系統，依確認範圍執行。</p>
+            <ul class="frame-step-deliverables">
+              <li>Agent 環境安裝</li>
+              <li>知識庫建置完成</li>
+              <li>系統整合測試</li>
+            </ul>
+          </div>
+          <div class="frame-step animate-in" style="transition-delay:.15s">
+            <div class="frame-step-num">03</div>
+            <h3 class="frame-step-title">驗收</h3>
+            <p class="frame-step-desc">逐項對照驗收清單，確認每個功能符合承諾，客戶實際操作確認。</p>
+            <ul class="frame-step-deliverables">
+              <li>驗收測試紀錄</li>
+              <li>操作說明文件</li>
+              <li>客戶確認簽核</li>
+            </ul>
+          </div>
+          <div class="frame-step animate-in" style="transition-delay:.20s">
+            <div class="frame-step-num">04</div>
+            <h3 class="frame-step-title">維運</h3>
+            <p class="frame-step-desc">一年維運陪跑，模型更新、問題排除、功能微調，確保 AI 持續正常運作。</p>
+            <ul class="frame-step-deliverables">
+              <li>一年維運合約</li>
+              <li>月度狀態報告</li>
+              <li>優先技術支援</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-divider"/>
+
+    <!-- ── CASES (placeholder) ── -->
+    <section id="cases" class="section" aria-label="實際案例與治理">
+      <div class="section-inner">
+        <div class="section-header animate-in">
+          <p class="section-eyebrow">實際案例與治理</p>
+          <h2 class="section-title">真實部署，可驗證的結果</h2>
+          <p class="section-sub">這個區塊保留給已取得授權的客戶案例。授權前不放任何內容。</p>
+        </div>
+        <div class="cases-placeholder animate-in" style="transition-delay:.05s">
+          <div class="cases-placeholder-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          </div>
+          <div class="cases-placeholder-title">案例區塊預留</div>
+          <div class="cases-placeholder-note">待客戶授權後補入。信任訊號與案例只使用官網已公開、已授權的內容，不放任何虛構數字、客戶名稱或 logo。</div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-divider"/>
+
+    <!-- ── CTA ── -->
+    <section id="cta-section" aria-label="行動呼籲">
+      <div class="container">
+        <p class="cta-eyebrow animate-in">準備好了嗎？</p>
+        <h2 class="cta-title animate-in" style="transition-delay:.05s">讓 AI 成為你下一個部門。</h2>
+        <p class="cta-desc animate-in" style="transition-delay:.10s">30 分鐘免費評估，了解你的需求，不推銷。評估報告當場給你帶走。</p>
+        <div class="cta-buttons animate-in" style="transition-delay:.15s">
+          <a href="/enterprise/start/" class="btn-primary">
+            預約免費評估
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="8" x2="13" y2="8"/><polyline points="9 4 13 8 9 12"/></svg>
+          </a>
+          <a href="https://lin.ee/n5KW430" class="btn-secondary" rel="noopener noreferrer" target="_blank">
+            用 LINE 聯絡我們
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="tb-footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <!-- Brand -->
+        <div class="footer-brand">
+          <img src="/assets/brand/thinkbig-dark.png" width="1509" height="327" alt="Think BIG"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <div class="footer-brand-fallback" style="display:none">Think <span>BIG</span></div>
+          <p class="footer-brand-desc">台灣在地 AI Agent 導入與治理團隊，服務企業與個人，資安優先。</p>
+          <div class="footer-social" style="margin-top:var(--space-2)">
+            <a href="https://www.instagram.com/think_big_ai/" aria-label="Instagram" rel="noopener noreferrer" target="_blank">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="https://www.youtube.com/@think_big_ai_tw" aria-label="YouTube" rel="noopener noreferrer" target="_blank">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+            </a>
+            <a href="https://lin.ee/n5KW430" aria-label="LINE" rel="noopener noreferrer" target="_blank">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2C6.48 2 2 5.92 2 10.75c0 3.14 1.86 5.9 4.68 7.52-.19.69-.7 2.52-.8 2.91-.13.5.18.5.37.36.15-.11 1.98-1.35 2.78-1.9.63.09 1.28.13 1.97.13 5.52 0 10-3.92 10-8.75C22 5.92 17.52 2 12 2z"/></svg>
+            </a>
+            <a href="https://www.threads.net/@think_big_ai" aria-label="Threads" rel="noopener noreferrer" target="_blank">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M8 12c0-2.21 1.79-4 4-4s4 1.79 4 4-1.79 4-4 4"/></svg>
+            </a>
+          </div>
+        </div>
+        <!-- Services nav -->
+        <nav aria-label="服務連結">
+          <p class="footer-nav-title">服務</p>
+          <ul class="footer-nav-links">
+            <li><a href="/enterprise/">企業導入</a></li>
+            <li><a href="/pricing/personal/">個人方案</a></li>
+            <li><a href="/services/ai-visibility/">SEO / GEO</a></li>
+            <li><a href="/enterprise/departments/">AI 部門</a></li>
+            <li><a href="/library/">Library</a></li>
+            <li><a href="/enterprise/start/">預約評估</a></li>
+          </ul>
+        </nav>
+        <!-- Legal nav -->
+        <nav aria-label="法規連結">
+          <p class="footer-nav-title">公司</p>
+          <ul class="footer-nav-links">
+            <li><a href="/about/">關於 Think BIG</a></li>
+            <li><a href="/contact/">聯絡我們</a></li>
+            <li><a href="/privacy.html">隱私權政策</a></li>
+            <li><a href="/terms.html">服務條款</a></li>
+            <li><a href="/en/" lang="en">English</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-legal">
+          © 2026 大想成業有限公司 Think BIG Make it Real CO., LTD.｜統一編號 62136066｜<a href="mailto:AI@thinkbigtw.com">AI@thinkbigtw.com</a>
+        </p>
+        <p class="footer-legal">
+          <a href="/privacy.html">隱私</a> · <a href="/terms.html">條款</a> · <a href="#cookie-settings">Cookie 設定</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+</div><!-- #tb-page -->
+
+<!-- Hero3d WebGL engine (preserved) -->
 <script src="/assets/hero3d/hero.js" defer></script>
 
 <script>
 (function(){
 'use strict';
+
+/* ═══════════════════════════════
+   INTRO ANIMATION (preserved from v6)
+   After animation: overlay fades out,
+   page content is revealed.
+   Animation does NOT block content —
+   it sits as a fixed overlay on top.
+   ═══════════════════════════════ */
+
+var INTRO = document.getElementById('tb-intro');
+var letters  = Array.from(document.querySelectorAll('.tb-letter'));
+var BRAIN    = document.getElementById('tb-brain-wrap');
+var GLOW     = document.getElementById('tb-brain-glow');
+var WORDMARK = document.getElementById('tb-wordmark');
+var TAGLINE  = document.getElementById('tb-tagline');
+var SWEEP    = document.getElementById('tb-sweep');
+var SKIP     = document.getElementById('tb-skip');
 
 /* ── Starfield ── */
 var cvs = document.getElementById('tb-stars');
@@ -425,8 +1376,7 @@ function tickStars(){
     if(s.a<0){s.a=0;s.da=Math.abs(s.da);}
     if(s.x<-2)s.x=W+2;if(s.x>W+2)s.x=-2;
     if(s.y<-2)s.y=H+2;if(s.y>H+2)s.y=-2;
-    ctx.globalAlpha=s.a*.9;
-    ctx.fillStyle='#fff';
+    ctx.globalAlpha=s.a*.9;ctx.fillStyle='#fff';
     ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();
   });
   ctx.globalAlpha=1;
@@ -434,17 +1384,7 @@ function tickStars(){
 }
 tickStars();
 
-/* ── Elements ── */
-var letters  = Array.from(document.querySelectorAll('.tb-letter'));
-var BRAIN    = document.getElementById('tb-brain-wrap');
-var GLOW     = document.getElementById('tb-brain-glow');
-var WORDMARK = document.getElementById('tb-wordmark');
-var TAGLINE  = document.getElementById('tb-tagline');
-var SWEEP    = document.getElementById('tb-sweep');
-var MENU     = document.getElementById('tb-menu');
-var SKIP     = document.getElementById('tb-skip');
-
-/* Each letter flies in from below */
+/* ── Letter entry points ── */
 letters.forEach(function(el,i){
   var offsets=[[-60,100],[0,120],[60,100],[-80,90],[60,110],[-70,120],[0,130],[70,110]];
   var o=offsets[i]||[0,100];
@@ -452,105 +1392,116 @@ letters.forEach(function(el,i){
   el.style.setProperty('--ty',o[1]+'px');
 });
 
-var LETTER_DUR    = 460;  // ms per letter ease-in
-var LETTER_STAG   = 140;  // stagger between letters
+var LETTER_DUR    = 460;
+var LETTER_STAG   = 140;
 var LETTERS_TOTAL = letters.length;
-var BRAIN_FADE    = 900;  // ms for brain to glow in
-var LETTERS_START = 1100; // start letters after brain is bright
+var BRAIN_FADE    = 900;
+var LETTERS_START = 1100;
 var SWEEP_START   = LETTERS_START + LETTERS_TOTAL*LETTER_STAG + LETTER_DUR + 60;
 var SWEEP_DUR     = 380;
-var MENU_DELAY    = SWEEP_START + SWEEP_DUR + 220;
-// MENU_DELAY ≈ 1100 + 8×140 + 460 + 60 + 380 + 220 = 3340ms < 4000ms
+var INTRO_END     = SWEEP_START + SWEEP_DUR + 220; /* ~3340ms */
 
-var animDone=false,skipReq=false;
+var introDone=false,skipReq=false;
 
-/* ── Show menu ── */
-function showMenu(){
-  if(animDone)return;
-  animDone=true;
-  document.body.classList.add('menu-open');
-  /* fade out stage + wordmark */
-  var stage=document.getElementById('tb-stage');
-  stage.style.transition='opacity .6s ease';
-  stage.style.opacity='0';
-  WORDMARK.style.transition='opacity .5s ease';
-  WORDMARK.style.opacity='0';
-  TAGLINE.style.transition='opacity .5s ease';
-  TAGLINE.style.opacity='0';
+function hideIntro(){
+  if(introDone)return;
+  introDone=true;
+  cancelAnimationFrame(starsRAF);
+  INTRO.classList.add('fading');
+  WORDMARK.style.transition='opacity .5s ease';WORDMARK.style.opacity='0';
+  TAGLINE.style.transition='opacity .5s ease';TAGLINE.style.opacity='0';
   SWEEP.style.opacity='0';
-  setTimeout(function(){stage.style.display='none';},650);
   SKIP.style.display='none';
-  MENU.classList.add('visible');
+  setTimeout(function(){INTRO.classList.add('gone');},700);
   try{sessionStorage.setItem('tb_intro_seen','1');}catch(e){}
 }
 
-/* ── Animate sequence ── */
 function runAnim(){
-  /* 1. Brain glows in */
   setTimeout(function(){BRAIN.classList.add('glow-in');},100);
   setTimeout(function(){GLOW.classList.add('visible');},400);
-
-  /* 2. Letters float up */
   letters.forEach(function(el,i){
     setTimeout(function(){
       el.style.transition='opacity '+LETTER_DUR+'ms cubic-bezier(.2,.8,.2,1),transform '+LETTER_DUR+'ms cubic-bezier(.12,.8,.2,1)';
-      el.style.opacity='1';
-      el.style.transform='translate(0,0) scale(1)';
+      el.style.opacity='1';el.style.transform='translate(0,0) scale(1)';
     },LETTERS_START+i*LETTER_STAG);
   });
-
-  /* 3. Tagline */
   setTimeout(function(){TAGLINE.classList.add('visible');},SWEEP_START-200);
-
-  /* 4. Light sweep */
   setTimeout(function(){
     SWEEP.style.opacity='1';
     SWEEP.style.transition='transform '+SWEEP_DUR+'ms cubic-bezier(.4,0,.6,1),opacity 60ms';
     SWEEP.style.transform='translateX(130%)';
     setTimeout(function(){SWEEP.style.opacity='0';SWEEP.style.transition='opacity .4s ease';},SWEEP_DUR+60);
   },SWEEP_START);
-
-  /* 5. Show menu */
-  setTimeout(function(){if(!skipReq)showMenu();},MENU_DELAY);
+  setTimeout(function(){if(!skipReq)hideIntro();},INTRO_END);
 }
 
-/* ── Skip handlers ── */
 function doSkip(){
   skipReq=true;
   BRAIN.classList.add('glow-in');GLOW.classList.add('visible');
   letters.forEach(function(el){
-    el.style.transition='opacity .1s ease,transform .1s ease';
-    el.style.opacity='1';el.style.transform='translate(0,0) scale(1)';
+    el.style.transition='none';el.style.opacity='1';el.style.transform='translate(0,0) scale(1)';
   });
-  setTimeout(showMenu,120);
+  setTimeout(hideIntro,80);
 }
-document.getElementById('tb-stage').addEventListener('click',doSkip,{once:true});
+INTRO.addEventListener('click',doSkip,{once:true});
 SKIP.addEventListener('click',function(e){e.stopPropagation();doSkip();});
 
-/* ── WebGL fallback: if hero.js doesn't set .ready within 900ms, show CSS orb ── */
 setTimeout(function(){
   var el=document.querySelector('.tb-hero3d');
-  if(el && !el.classList.contains('ready')){
-    BRAIN.classList.add('webgl-fallback');
-  }
+  if(el && !el.classList.contains('ready')){BRAIN.classList.add('webgl-fallback');}
 },900);
 
-/* ── reduced-motion / returning visitor ── */
+/* reduced-motion / returning visitor: skip intro immediately */
 var noAnim=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
 var seen=false;try{seen=sessionStorage.getItem('tb_intro_seen')==='1';}catch(e){}
 if(noAnim||seen){
-  /* skip straight to menu */
-  animDone=true;
-  document.body.classList.add('menu-open');
-  document.getElementById('tb-stage').style.display='none';
+  INTRO.classList.add('gone');
   WORDMARK.style.display='none';TAGLINE.style.display='none';SKIP.style.display='none';
-  MENU.classList.add('visible');
-  document.querySelectorAll('.menu-card').forEach(function(c){c.style.transitionDelay='0s';});
 } else {
   runAnim();
 }
 
+/* ═══════════════════════════════
+   SCROLL ANIMATIONS
+   ═══════════════════════════════ */
+var animEls=document.querySelectorAll('.animate-in');
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}
+    });
+  },{threshold:.12});
+  animEls.forEach(function(el){io.observe(el);});
+} else {
+  animEls.forEach(function(el){el.classList.add('visible');});
+}
 
+/* ═══════════════════════════════
+   MOBILE NAV
+   ═══════════════════════════════ */
+var toggle=document.getElementById('nav-toggle');
+var mobileNav=document.getElementById('nav-mobile');
+if(toggle&&mobileNav){
+  toggle.addEventListener('click',function(){
+    var open=mobileNav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded',open?'true':'false');
+    toggle.setAttribute('aria-label',open?'關閉選單':'展開選單');
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&mobileNav.classList.contains('open')){
+      mobileNav.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+      toggle.setAttribute('aria-label','展開選單');
+      toggle.focus();
+    }
+  });
+  mobileNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){
+      mobileNav.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+    });
+  });
+}
 
 })();
 </script>
