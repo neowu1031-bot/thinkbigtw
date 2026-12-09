@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════
-   Think BIG — Self-hosted fonts (staging prototype)
+   Think BIG — Self-hosted fonts
    Latin subsets only. Downloaded from Google Fonts CDN.
    Noto Sans TC uses system font stack (too large to bundle).
    ═══════════════════════════════════════════════════════ */
@@ -40,5 +40,5 @@
     U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* Noto Sans TC — system font fallback (CJK; file too large to self-host in staging) */
+/* Noto Sans TC — system font fallback (CJK; file too large to self-host) */
 /* font-family stack in tokens.css: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif */
