@@ -3487,7 +3487,7 @@ AI THAT WORKS. FOR YOUR BUSINESS.
 hand them to your AI assistant.
 
 Cloud or local AI models — your choice.
-Go local and your data doesn't have to leave your computers.
+Go local and your files stay on your own machines.
 
 [Cloud / Local LLM Personal plan from NT$7,840](https://thinkbigtw.com/en/single-agent/)
 [Cloud / Local LLM Business plan from NT$52,600 (excl. tax)](https://thinkbigtw.com/en/enterprise/)
@@ -20577,33 +20577,58 @@ URL: https://thinkbigtw.com/
 
 # 台灣企業 AI Agent 導入與治理 | Think BIG
 
-AI Agent 導入 · 台灣在地團隊
+Front Page
+頭版  ·  AI Agent Integration · Taiwan
 
 ## 讓 AI 成為企業
 真正的工作力。
 
-AI that works. Built for your business.
-
 企業 AI Agent 導入、地端與雲端部署、知識庫、流程整合與年度維運。資安優先，建在你自己的環境裡。
+
+AI Agent Integration
+
+### 企業 AI 導入的第一步，從評估開始
+
+Think BIG 以 TB FRAME 四階段方法論協助企業完成 AI Agent 導入：評估需求、建置環境、逐項驗收、一年維運陪跑。
+
+無論是財務自動化、客服 24 小時回覆、還是業務流程整合，AI Agent 建在你指定的設備或雲端主機上，資料放在你的環境，權限由你控管。
+
+By Think BIG Engineering Team · thinkbigtw.com
 
 [預約免費評估](https://thinkbigtw.com/enterprise/start/)
 [探索 AI 實戰體驗](https://thinkbigtw.com/experience/)
 
-資料來源
+FIG. 1  圖一
+                Think BIG 企業 AI 導入品牌廣告。主持人 Kai、Ivy 為 AI 生成虛擬人物
 
-知識庫
+Today's Services
 
-財務 Agent
+- [企業導入
 
-業務 Agent
+AI Agent 建在公司設備或雲端，30 天內交付](https://thinkbigtw.com/enterprise/)
 
-客服 Agent
+- [個人方案
 
-人工核准
+裝在自己電腦上的 AI 助理，雲端或本地模型](https://thinkbigtw.com/pricing/personal/)
 
-輸出
+- [SEO / GEO
 
-示意圖 — 非即時數據
+在搜尋引擎和 AI 工具裡都找得到你](https://thinkbigtw.com/services/ai-visibility/)
+
+- [AI 部門
+
+財務、業務、客服、行政 AI 應用場景](https://thinkbigtw.com/enterprise/departments/)
+
+- [Library
+
+AI 問答圖書館、指南、常見問題，免費閱讀](https://thinkbigtw.com/library/)
+
+- [預約評估
+
+30 分鐘免費評估，了解你的需求，不推銷](https://thinkbigtw.com/enterprise/start/)
+
+A2
+Services  ·  服務導覽
 
 服務導覽
 
@@ -20639,6 +20664,9 @@ AI 問答圖書館、指南、常見問題，免費閱讀
 30 分鐘免費評估，了解你的需求，不推銷
 
 立即預約](https://thinkbigtw.com/enterprise/start/)
+
+A3
+Analysis & Plans  ·  深度分析
 
 可驗證的承諾
 
@@ -20682,15 +20710,13 @@ TB FRAME
 
 ## 企業 或 個人？
 
-兩條服務線各有側重，選擇最符合你現況的入口。
-
 企業
 
 ### 企業 AI 導入
 
 AI Agent 建在公司設備或雲端，整合知識庫、流程自動化，全程由 TB 工程團隊負責。
 
-- 部署在公司自有環境，資料不外流
+- 部署在你指定的環境，資料權限由你控管
 
 - 知識庫建置與文件整理
 
@@ -20714,11 +20740,10 @@ AI 助理裝在你自己的電腦上，支援雲端大模型或本地模型，�
 
 - 個人知識庫、文件問答
 
-- 單一 Agent 或多 Agent 配置
-
-- 年約維護方案可選
-
 [看個人方案](https://thinkbigtw.com/pricing/personal/)
+
+Business
+商業  ·  AI Departments
 
 AI 部門展示
 
@@ -20751,6 +20776,9 @@ AI 部門展示
 法規與市場資料彙整、文件摘要、知識庫問答，加快研究效率。
 
 [查看所有 AI 部門應用](https://thinkbigtw.com/enterprise/departments/)
+
+Technology
+科技  ·  TB FRAME Methodology
 
 導入方法論
 
@@ -20806,6 +20834,12 @@ AI 部門展示
 
 - 優先技術支援
 
+FIG. 2  圖二
+Think BIG AI Agent 神經網路示意（即時渲染・游標互動・非即時數據）
+
+B1
+讀者服務  ·  Classifieds & Reader Services
+
 實際案例與治理
 
 ## 真實部署，可驗證的結果
@@ -20816,14 +20850,24 @@ AI 部門展示
 
 待客戶授權後補入。信任訊號與案例只使用官網已公開、已授權的內容，不放任何虛構數字、客戶名稱或 logo。
 
-準備好了嗎？
+Reader Services
 
-## 讓 AI 成為你下一個部門。
+Editorial
+
+讓 AI 成為你下一個部門。
 
 30 分鐘免費評估，了解你的需求，不推銷。評估報告當場給你帶走。
 
 [預約免費評估](https://thinkbigtw.com/enterprise/start/)
 [用 LINE 聯絡我們](https://lin.ee/n5KW430)
+
+Classifieds
+
+探索 AI 實戰體驗
+
+互動式 AI 情境演示，了解 AI Agent 如何在真實業務場景中運作。
+
+[探索體驗](https://thinkbigtw.com/experience/)
 
 ---
 
