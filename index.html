@@ -102,7 +102,8 @@ body{
 .skip-link:focus{top:8px;}
 
 /* ── Utility ── */
-.np-container{max-width:var(--np-max);margin:0 auto;padding:0 max(20px,env(safe-area-inset-left));}
+.np-container{max-width:var(--np-max);margin:0 auto;padding:0 max(20px,env(safe-area-inset-left));width:100%;}
+.np-masthead-inner{overflow:hidden;}
 
 /* ══════════════════════════════
    STAGING BANNER
@@ -826,7 +827,30 @@ html.js-animate .animate-in.visible{opacity:1;transform:none;}
 @media(max-width:480px){
   .np-trust-grid{grid-template-columns:1fr;}
   .np-trust-card{border-right:none!important;}
+  /* Masthead narrow fixes */
+  .np-masthead-topbar{
+    flex-direction:column;align-items:center;
+    gap:2px;text-align:center;font-size:10px;
+  }
+  .np-masthead-topbar span:first-child,
+  .np-masthead-topbar span:last-child{display:none;}
+  .np-masthead-title{
+    font-size:clamp(1.35rem,7vw,2rem);
+    word-break:break-word;hyphens:auto;
+    padding:10px 0 8px;
+  }
+  .np-masthead-bottombar{
+    flex-direction:column;align-items:center;
+    gap:2px;font-size:10px;text-align:center;
+  }
+  .np-masthead-bottombar span:nth-child(2){display:none;}
+  /* Ensure nothing overflows viewport */
+  .np-label-sub{display:none;}
+  .np-front-deck{font-size:14px;}
+  .btn-primary,.btn-secondary{font-size:12px;padding:9px 14px;}
 }
+/* Global overflow guard */
+html{overflow-x:hidden;}
 </style>
 </head>
 <body>
@@ -849,7 +873,7 @@ html.js-animate .animate-in.visible{opacity:1;transform:none;}
     </div>
     <div class="np-masthead-title">Think BIG Make it Real</div>
     <div class="np-masthead-bottombar">
-      <span><strong>AI Agent Authority &nbsp;&middot;&nbsp; AI Agent 導入與治理</strong></span>
+      <span><strong>AI Agent Integration &amp; Governance &nbsp;&middot;&nbsp; AI Agent 導入與治理</strong></span>
       <span>Vol. I &nbsp;&middot;&nbsp; No. 001</span>
       <span>December 9, 2026 &nbsp;&middot;&nbsp; 民國 115 年 12 月 9 日</span>
     </div>
@@ -862,7 +886,7 @@ html.js-animate .animate-in.visible{opacity:1;transform:none;}
 <header id="tb-nav">
   <div class="nav-inner">
     <a href="/" class="nav-logo" aria-label="Think BIG 首頁">
-      <img src="/assets/brand/thinkbig-dark.png" width="1509" height="327"
+      <img src="/assets/brand/thinkbig-light.png" width="1509" height="327"
            alt="Think BIG"
            onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
       <div class="nav-logo-fallback">Think <span>BIG</span></div>
@@ -925,7 +949,7 @@ html.js-animate .animate-in.visible{opacity:1;transform:none;}
             Think BIG 以 TB FRAME 四階段方法論協助企業完成 AI Agent 導入：評估需求、建置環境、逐項驗收、一年維運陪跑。
           </p>
           <p class="np-story-body">
-            無論是財務自動化、客服 24 小時回覆、還是業務流程整合，AI Agent 都建在公司自己的設備或雲端主機上，資料不外流。
+            無論是財務自動化、客服 24 小時回覆、還是業務流程整合，AI Agent 建在你指定的設備或雲端主機上，資料放在你的環境，權限由你控管。
           </p>
           <p class="np-story-byline">By Think BIG Engineering Team &middot; thinkbigtw.com</p>
           <div class="np-story-ctas">
@@ -1201,7 +1225,7 @@ html.js-animate .animate-in.visible{opacity:1;transform:none;}
               <h3 class="np-split-title">企業 AI 導入</h3>
               <p class="np-split-desc">AI Agent 建在公司設備或雲端，整合知識庫、流程自動化，全程由 TB 工程團隊負責。</p>
               <ul class="np-split-features">
-                <li>部署在公司自有環境，資料不外流</li>
+                <li>部署在你指定的環境，資料權限由你控管</li>
                 <li>知識庫建置與文件整理</li>
                 <li>財務、業務、客服等部門 Agent</li>
                 <li>TB FRAME 四階段交付，30 天內完成</li>
