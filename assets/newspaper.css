@@ -8,7 +8,8 @@
 .pp-btn, .pp-btn-ghost,
 .pp-assure, .pp-compare, .pp-intro, .pp-tag,
 .dp-card, .dp-card *,
-.pc-slide, .pc-dot, .pc-thumb,
+.pc-wrap, .pc-track, .pc-slide, .pc-slide img, .pc-slide video, .pc-dot, .pc-thumb,
+.home-button, .plan-card, .tb-tag, .plan-tag,
 .cta-btn, .track-tag, .track-btn,
 .ov-list li,
 .picker, .picker label,
@@ -153,7 +154,12 @@ figcaption, .caption {
 /* Text label next to icon stays black */
 .tb-line-dock span, .tb-line-dock em { color: #111118 !important; }
 
-/* 8 ── General polish ── */
+/* 8 ── Mobile label bar: hide descriptive text, keep tag + number ── */
+@media(max-width:768px){
+  .np-int-label-bar > div > span:not(.np-label-tag){ display:none !important; }
+}
+
+/* 9 ── General polish ── */
 /* Remove all box-shadows from card-like elements */
 [class*="-card"], [class*="-panel"], .pp-assure, .pp-compare,
 .ov-list li, .door, .picker, .dp-card {
