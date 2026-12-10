@@ -20607,32 +20607,6 @@ By Think BIG Engineering Team · thinkbigtw.com
 FIG. 1  圖一
                 Think BIG 企業 AI 導入品牌廣告。主持人 Kai、Ivy 為 AI 生成虛擬人物
 
-Today's Services
-
-- [企業導入
-
-AI Agent 建在公司設備或雲端，30 天內交付](https://thinkbigtw.com/enterprise/)
-
-- [個人方案
-
-裝在自己電腦上的 AI 助理，雲端或本地模型](https://thinkbigtw.com/pricing/personal/)
-
-- [SEO / GEO
-
-在搜尋引擎和 AI 工具裡都找得到你](https://thinkbigtw.com/services/ai-visibility/)
-
-- [AI 部門
-
-財務、業務、客服、行政 AI 應用場景](https://thinkbigtw.com/enterprise/departments/)
-
-- [Library
-
-AI 問答圖書館、指南、常見問題，免費閱讀](https://thinkbigtw.com/library/)
-
-- [預約評估
-
-30 分鐘免費評估，了解你的需求，不推銷](https://thinkbigtw.com/enterprise/start/)
-
 A2
 Services  ·  服務導覽
 
@@ -20847,11 +20821,29 @@ B1
 
 ## 真實部署，可驗證的結果
 
-這個區塊保留給已取得授權的客戶案例。授權前不放任何內容。
+以下為已上線的部署。我們不公開客戶名稱。
 
-案例區塊預留
+營造業｜地端部署
 
-待客戶授權後補入。信任訊號與案例只使用官網已公開、已授權的內容，不放任何虛構數字、客戶名稱或 logo。
+### 各部門專屬 AI 助理，運算在公司自有主機
+
+- 以 LINE 為操作界面，各部門各有專屬知識庫
+
+- AI 模型主要在公司自有主機運算
+
+- 多層資安防護與每週資安檢查
+
+- 每晚備份、每週定期維護
+
+餐飲業｜多品牌連鎖
+
+### 多品牌餐飲集團，每天早上自動收到業績日報
+
+- 財務 AI 助理每天早上自動彙整業績與訂位，推送給管理者
+
+- 多個 AI 助理分工：財務、檔案整理、待辦提醒
+
+- 每晚自動備份、定期維護與問題排除
 
 Reader Services
 
