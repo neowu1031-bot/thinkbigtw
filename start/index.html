@@ -13,7 +13,7 @@ body{margin:0;background:#f5f4f0;color:#232426;font-family:-apple-system,BlinkMa
 /* 引導頁（無 from=entry 時顯示）*/
 #tb-survey-guard{display:none;min-height:100svh;align-items:center;justify-content:center;flex-direction:column;gap:20px;padding:40px 24px;text-align:center}
 #tb-survey-guard p{font-size:16px;color:#6b6c70;margin:0}
-#tb-survey-guard a{display:inline-block;padding:12px 28px;background:#232426;color:#f7f6f2;border-radius:8px;text-decoration:none;font-size:15px;font-weight:600}
+#tb-survey-guard a{display:inline-block;padding:12px 28px;background:#232426;color:#f7f6f2;border-radius:8px;text-decoration:none;font-size:15px;font-weight:600}#tb-survey-guard a.sv-guard-logo{padding:0;background:none;border-radius:0}
 /* 問卷主體 */
 #tb-survey-wrap{display:none;min-height:100svh;padding:0 0 60px}
 /* Logo */
@@ -84,7 +84,7 @@ body{margin:0;background:#f5f4f0;color:#232426;font-family:-apple-system,BlinkMa
 
 <!-- 引導頁：直接打網址、沒有帶 from=entry 或 sessionStorage 旗標 -->
 <div id="tb-survey-guard" role="main">
-  <a href="/" aria-label="Think BIG 首頁"><img src="/assets/brand/thinkbig-light.png" alt="Think BIG" style="height:30px;width:auto;margin-bottom:8px"></a>
+  <a class="sv-guard-logo" href="/" aria-label="Think BIG 首頁"><img src="/assets/brand/thinkbig-light.png" alt="Think BIG" style="height:30px;width:auto;margin-bottom:8px"></a>
   <p>這份問卷要從首頁開始喔。</p>
   <a href="/">回首頁</a>
 </div>

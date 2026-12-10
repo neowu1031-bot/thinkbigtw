@@ -41,7 +41,6 @@
 <!-- Self-hosted fonts — Space Grotesk + Inter + JetBrains Mono -->
 <link rel="stylesheet" href="/assets/fonts.css"/>
 <!-- Hero3D — neural network sphere -->
-<link rel="stylesheet" href="/assets/hero3d/hero.css"/>
 <script type="application/ld+json">{
   "@context":"https://schema.org",
   "@graph":[
@@ -364,10 +363,17 @@ body{
   border:var(--np-border);
   box-shadow:inset 0 0 1px rgba(0,0,0,.55),inset 0 0 5px rgba(0,0,0,.10);
 }
+.np-fig1-frame{background:#111118;}
+/* Mobile source is 540x960 (9:16), desktop source (>=901px) is 960x768 (5:4).
+   Box follows each source's own ratio; contain guarantees no cropping. */
 .np-fig1-frame video{
-  display:block;width:100%;
-  aspect-ratio:16/9;object-fit:cover;
+  display:block;width:100%;height:auto;
+  aspect-ratio:9/16;max-height:78svh;
+  object-fit:contain;margin:0 auto;
   filter:saturate(.92) contrast(1.03);
+}
+@media(min-width:901px){
+  .np-fig1-frame video{aspect-ratio:5/4;max-height:none;}
 }
 /* Paper fiber texture overlay — same visual as page background */
 .np-fig1-frame::before{
@@ -405,24 +411,88 @@ body{
 }
 .np-fig1-ctrl:hover{color:var(--np-text);}
 
-/* FIG. 2 — Hero3D neural sphere (TECHNOLOGY section) */
-.np-fig2-wrap{margin-top:28px;max-width:400px;margin-left:auto;}
-.np-hero3d-figure{margin:0;}
-.np-hero3d-frame.tb-hero3d{
-  height:380px;min-height:0;
-  border:var(--np-border);overflow:hidden;
+/* ENTRY STAGE — glowing neural-network brain, first screen.
+   hero.js is lazy-loaded after window load; until it paints (or when WebGL is
+   unavailable) the CSS orb below stands in, so the brain is visible immediately. */
+.tb-entry{
+  position:relative;overflow:hidden;isolation:isolate;
+  height:clamp(420px,64svh,640px);
+  background:radial-gradient(ellipse 70% 60% at 50% 50%,#1d1420 0%,#0d0d12 62%,#08080b 100%);
+  color:#F5F4F0;
+  border-bottom:var(--np-rule-dbl);
 }
-/* scale(2.2) zooms WebGL sphere to ~75% frame width;
-   transform-origin at hero.js cy=46% keeps sphere centred */
-.np-hero3d-frame canvas{
-  width:100%!important;height:100%!important;
-  transform:scale(2.2);transform-origin:50% 46%;
+.tb-entry-stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;}
+.tb-entry-glow{
+  position:absolute;left:50%;top:42%;z-index:1;
+  width:min(96vw,92%);max-width:760px;aspect-ratio:1;
+  transform:translate(-50%,-50%);
+  border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,
+    rgba(238,164,187,.30) 0%,rgba(185,77,117,.20) 22%,
+    rgba(120,45,85,.10) 42%,transparent 66%);
+  animation:tb-entry-breathe 5.2s ease-in-out infinite;
 }
-.np-hero3d-caption{
-  display:flex;align-items:flex-start;gap:8px;
-  padding:6px 10px;
-  background:var(--np-bg-alt);
-  border:var(--np-border);border-top:none;
+@keyframes tb-entry-breathe{
+  0%,100%{opacity:.78;transform:translate(-50%,-50%) scale(.96);}
+  50%{opacity:1;transform:translate(-50%,-50%) scale(1.04);}
+}
+/* CSS orb: placeholder before WebGL paints, permanent fallback without WebGL */
+.tb-entry-orb{
+  position:absolute;left:50%;top:42%;z-index:2;
+  width:min(80vw,calc(clamp(420px,64svh,640px) * .58));aspect-ratio:1;
+  transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+  border:1px solid rgba(238,164,187,.28);
+  background:
+    radial-gradient(circle at 40% 36%,rgba(255,236,243,.55) 0%,rgba(238,164,187,.30) 18%,transparent 46%),
+    repeating-radial-gradient(circle at 50% 50%,transparent 0 22px,rgba(238,164,187,.22) 23px,transparent 24px 36px);
+  box-shadow:0 0 60px rgba(238,164,187,.35),inset 0 0 50px rgba(238,164,187,.18);
+  transition:opacity 1s ease;
+}
+.tb-entry.is-live .tb-entry-orb{opacity:0;}
+.tb-entry.webgl-fallback .tb-entry-orb{opacity:1;animation:tb-entry-pulse 3.2s ease-in-out infinite;}
+@keyframes tb-entry-pulse{
+  0%,100%{box-shadow:0 0 50px rgba(238,164,187,.30),inset 0 0 40px rgba(238,164,187,.14);}
+  50%{box-shadow:0 0 90px rgba(238,164,187,.50),inset 0 0 70px rgba(238,164,187,.26);}
+}
+/* hero.js container (data-layout="center" centres the sphere) */
+.tb-entry .tb-hero3d{position:absolute;inset:0;z-index:3;touch-action:pan-y;}
+.tb-entry .tb-hero3d-visual{position:absolute;inset:0;}
+.tb-entry .tb-hero3d canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity .9s ease;}
+.tb-entry .tb-hero3d.ready canvas{opacity:1;}
+.tb-entry.webgl-fallback .tb-hero3d{display:none;}
+.tb-entry-copy{
+  position:absolute;left:0;right:0;bottom:22px;z-index:4;
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  text-align:center;pointer-events:none;padding:0 20px;
+}
+.tb-entry-kicker{
+  font-family:var(--np-serif);font-size:clamp(18px,2.4vw,26px);font-weight:700;
+  letter-spacing:.01em;color:#F5F4F0;
+  text-shadow:0 0 18px rgba(238,164,187,.45);
+}
+.tb-entry-kicker span{color:#EEA4BB;}
+.tb-entry-sub{
+  font-family:var(--np-sans);font-size:11px;font-weight:600;letter-spacing:.16em;
+  text-transform:uppercase;color:rgba(245,244,240,.62);
+}
+.tb-entry-cue{
+  pointer-events:auto;display:inline-flex;align-items:center;gap:6px;
+  min-height:44px;padding:0 14px;
+  font-family:var(--np-sans);font-size:12px;letter-spacing:.06em;
+  color:rgba(245,244,240,.78);text-decoration:none;
+}
+.tb-entry-cue:hover{color:#F5F4F0;}
+.tb-entry-cue svg{width:16px;height:16px;stroke:currentColor;animation:tb-entry-cue 2.4s ease-in-out infinite;}
+@keyframes tb-entry-cue{0%,100%{transform:translateY(0);}50%{transform:translateY(3px);}}
+@media(max-width:600px){
+  .tb-entry{height:clamp(420px,calc(100svh - 200px),620px);}
+  .tb-entry-orb{width:min(78vw,calc((100svh - 200px) * .58),300px);}
+  .tb-entry-copy{bottom:12px;gap:6px;}
+}
+@media(prefers-reduced-motion:reduce){
+  .tb-entry-glow,.tb-entry-cue svg,.tb-entry.webgl-fallback .tb-entry-orb{animation:none!important;}
+  .tb-entry-glow{opacity:1;transform:translate(-50%,-50%);}
+  .tb-entry .tb-hero3d canvas,.tb-entry-orb{transition:none!important;}
 }
 .np-caption-fig{
   font-family:var(--np-sans);font-size:10px;font-weight:700;
@@ -552,9 +622,9 @@ body{
   transition:background .15s;
 }
 .np-service-card:hover{background:rgba(17,17,24,.04);}
-.np-service-img{overflow:hidden;}
+.np-service-img{overflow:hidden;background:#FEFEFE;}
 .np-service-img img{
-  display:block;width:100%;height:110px;object-fit:cover;
+  display:block;width:100%;height:160px;object-fit:contain;background:#FEFEFE;
   filter:grayscale(25%);
   transition:filter .3s;
 }
@@ -658,8 +728,9 @@ body{
 .np-dept-card{
   border-right:var(--np-border);border-bottom:var(--np-border);
 }
+.np-dept-img{background:#FEFEFE;}
 .np-dept-img img{
-  display:block;width:100%;height:110px;object-fit:cover;
+  display:block;width:100%;height:160px;object-fit:contain;background:#FEFEFE;
   filter:grayscale(35%);
   transition:filter .3s;
 }
@@ -772,7 +843,7 @@ body{
   padding-bottom:18px;
   border-bottom:1px solid rgba(245,244,240,.15);
 }
-.footer-brand img{height:17px;width:auto;filter:invert(1) brightness(1.8);}
+.footer-brand img{height:17px;width:auto;}
 .footer-brand-fallback{
   font-size:17px;font-weight:800;color:#F5F4F0;
   font-family:var(--np-serif);display:none;
@@ -870,6 +941,14 @@ html.js-animate .animate-in.visible{opacity:1;transform:none;}
   .np-front-deck{font-size:14px;}
   .btn-primary,.btn-secondary{font-size:12px;padding:9px 14px;}
 }
+@media(max-width:760px){
+  /* Footer link groups: horizontal wrap instead of one link per line */
+  .footer-top{gap:16px;}
+  .footer-nav-title{margin-bottom:2px;}
+  .footer-nav-links{display:flex;flex-wrap:wrap;column-gap:20px;row-gap:0;}
+  .footer-nav-links li{margin:0;}
+  .footer-nav-links a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;}
+}
 /* Global overflow guard */
 html{overflow-x:hidden;}
 </style>
@@ -944,8 +1023,26 @@ html{overflow-x:hidden;}
      ═══════════════════════════════════════════ -->
 <main id="main-content">
 
+  <!-- ── ENTRY STAGE — glowing neural-network brain ── -->
+  <section class="tb-entry" id="tb-entry" aria-label="Think BIG 開場：AI Agent 神經網路">
+    <canvas class="tb-entry-stars" id="tb-entry-stars" aria-hidden="true"></canvas>
+    <div class="tb-entry-glow" aria-hidden="true"></div>
+    <div class="tb-entry-orb" aria-hidden="true"></div>
+    <div class="tb-hero3d" data-layout="center" data-theme="dark" role="img"
+         aria-label="AI Agent 神經網路動態示意圖（即時渲染，可互動，非即時數據）">
+      <div class="tb-hero3d-visual"><canvas aria-hidden="true"></canvas></div>
+    </div>
+    <div class="tb-entry-copy">
+      <p class="tb-entry-kicker">Think <span>BIG</span> &nbsp;Make it Real</p>
+      <p class="tb-entry-sub">AI Agent 導入與治理 &middot; Taiwan</p>
+      <a class="tb-entry-cue" href="#front-page">往下閱讀頭版
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </a>
+    </div>
+  </section>
+
   <!-- ── FRONT PAGE ── -->
-  <div class="np-frontpage">
+  <div class="np-frontpage" id="front-page">
     <div class="np-container">
 
       <div class="np-label-bar">
@@ -990,7 +1087,7 @@ html{overflow-x:hidden;}
             <div class="np-fig1-frame" id="fig1-frame">
               <video id="fig1-video"
                      muted loop playsinline preload="none"
-                     poster="/assets/video/tb-ad-v3a-54-poster.webp"
+                     poster="/assets/video/tb-ad-v3a-poster.webp"
                      aria-label="Think BIG 企業 AI 導入品牌廣告">
                 <source src="/assets/video/tb-ad-v3a-54.mp4" media="(min-width:901px)" type="video/mp4"/>
                 <source src="/assets/video/tb-ad-v3a.mp4" type="video/mp4"/>
@@ -1088,7 +1185,7 @@ html{overflow-x:hidden;}
       </div>
       <div class="np-services-grid animate-in" style="transition-delay:.05s">
         <a class="np-service-card" href="/enterprise/">
-          <div class="np-service-img"><img src="/assets/illustrations/department-finance-800.webp" alt="" aria-hidden="true" width="800" height="450" loading="lazy"/></div>
+          <div class="np-service-img"><img src="/assets/illustrations/department-finance-800.webp" alt="" aria-hidden="true" width="800" height="533" loading="lazy"/></div>
           <div class="np-service-body">
             <div class="np-service-title">企業導入</div>
             <div class="np-service-desc">AI Agent 建在公司設備或雲端主機，知識庫、流程自動化、一年維運</div>
@@ -1096,7 +1193,7 @@ html{overflow-x:hidden;}
           </div>
         </a>
         <a class="np-service-card" href="/pricing/personal/">
-          <div class="np-service-img"><img src="/assets/illustrations/home-personal-800.webp" alt="" aria-hidden="true" width="800" height="450" loading="lazy"/></div>
+          <div class="np-service-img"><img src="/assets/illustrations/home-personal-800.webp" alt="" aria-hidden="true" width="800" height="800" loading="lazy"/></div>
           <div class="np-service-body">
             <div class="np-service-title">個人方案</div>
             <div class="np-service-desc">裝在自己電腦上的 AI 助理，雲端或本地大模型，多種規格可選</div>
@@ -1104,7 +1201,7 @@ html{overflow-x:hidden;}
           </div>
         </a>
         <a class="np-service-card" href="/services/ai-visibility/">
-          <div class="np-service-img"><img src="/assets/illustrations/department-research-800.webp" alt="" aria-hidden="true" width="800" height="450" loading="lazy"/></div>
+          <div class="np-service-img"><img src="/assets/illustrations/department-research-800.webp" alt="" aria-hidden="true" width="800" height="533" loading="lazy"/></div>
           <div class="np-service-body">
             <div class="np-service-title">SEO / GEO</div>
             <div class="np-service-desc">在搜尋引擎和 AI 工具裡都找得到你，提升品牌能見度</div>
@@ -1112,7 +1209,7 @@ html{overflow-x:hidden;}
           </div>
         </a>
         <a class="np-service-card" href="/enterprise/departments/">
-          <div class="np-service-img"><img src="/assets/illustrations/department-marketing-800.webp" alt="" aria-hidden="true" width="800" height="450" loading="lazy"/></div>
+          <div class="np-service-img"><img src="/assets/illustrations/department-marketing-800.webp" alt="" aria-hidden="true" width="800" height="533" loading="lazy"/></div>
           <div class="np-service-body">
             <div class="np-service-title">AI 部門</div>
             <div class="np-service-desc">財務、業務、客服、行政——各部門 AI 應用場景一次看懂</div>
@@ -1120,7 +1217,7 @@ html{overflow-x:hidden;}
           </div>
         </a>
         <a class="np-service-card" href="/library/">
-          <div class="np-service-img"><img src="/assets/illustrations/department-training-800.webp" alt="" aria-hidden="true" width="800" height="450" loading="lazy"/></div>
+          <div class="np-service-img"><img src="/assets/illustrations/department-training-800.webp" alt="" aria-hidden="true" width="800" height="533" loading="lazy"/></div>
           <div class="np-service-body">
             <div class="np-service-title">Library</div>
             <div class="np-service-desc">AI 問答圖書館、指南、常見問題，免費閱讀</div>
@@ -1129,7 +1226,7 @@ html{overflow-x:hidden;}
         </a>
         <a class="np-service-card" href="/enterprise/start/"
            onclick="gtag('event','click_cta',{cta_id:'a2_start',page_section:'services'})">
-          <div class="np-service-img"><img src="/assets/illustrations/department-admin-800.webp" alt="" aria-hidden="true" width="800" height="450" loading="lazy"/></div>
+          <div class="np-service-img"><img src="/assets/illustrations/department-admin-800.webp" alt="" aria-hidden="true" width="800" height="533" loading="lazy"/></div>
           <div class="np-service-body">
             <div class="np-service-title">預約評估</div>
             <div class="np-service-desc">30 分鐘免費評估，了解你的需求，不推銷</div>
@@ -1237,42 +1334,42 @@ html{overflow-x:hidden;}
       </div>
       <div class="np-dept-grid animate-in" style="transition-delay:.05s">
         <div class="np-dept-card">
-          <div class="np-dept-img"><img src="/assets/illustrations/department-finance-800.webp" alt="財務部門 AI Agent" width="800" height="450" loading="lazy"/></div>
+          <div class="np-dept-img"><img src="/assets/illustrations/department-finance-800.webp" alt="財務部門 AI Agent" width="800" height="533" loading="lazy"/></div>
           <div class="np-dept-body">
             <div class="np-dept-title">財務部門</div>
             <div class="np-dept-desc">月結帳單整理、費用核銷、財務報表摘要，與既有財務系統整合。</div>
           </div>
         </div>
         <div class="np-dept-card">
-          <div class="np-dept-img"><img src="/assets/illustrations/department-sales-800.webp" alt="業務部門 AI Agent" width="800" height="450" loading="lazy"/></div>
+          <div class="np-dept-img"><img src="/assets/illustrations/department-sales-800.webp" alt="業務部門 AI Agent" width="800" height="533" loading="lazy"/></div>
           <div class="np-dept-body">
             <div class="np-dept-title">業務部門</div>
             <div class="np-dept-desc">客戶提案草稿、合約條款比對、跟進提醒，與 CRM 連動。</div>
           </div>
         </div>
         <div class="np-dept-card">
-          <div class="np-dept-img"><img src="/assets/illustrations/department-service-800.webp" alt="客服部門 AI Agent" width="800" height="450" loading="lazy"/></div>
+          <div class="np-dept-img"><img src="/assets/illustrations/department-service-800.webp" alt="客服部門 AI Agent" width="800" height="533" loading="lazy"/></div>
           <div class="np-dept-body">
             <div class="np-dept-title">客服部門</div>
             <div class="np-dept-desc">24 小時回覆、FAQ 自動更新、異常升級到人工，支援 LINE / 網頁。</div>
           </div>
         </div>
         <div class="np-dept-card">
-          <div class="np-dept-img"><img src="/assets/illustrations/department-admin-800.webp" alt="行政部門 AI Agent" width="800" height="450" loading="lazy"/></div>
+          <div class="np-dept-img"><img src="/assets/illustrations/department-admin-800.webp" alt="行政部門 AI Agent" width="800" height="533" loading="lazy"/></div>
           <div class="np-dept-body">
             <div class="np-dept-title">行政部門</div>
             <div class="np-dept-desc">會議記錄整理、行程提醒、文件歸檔與搜尋，減少重複行政工作。</div>
           </div>
         </div>
         <div class="np-dept-card">
-          <div class="np-dept-img"><img src="/assets/illustrations/department-marketing-800.webp" alt="行銷部門 AI Agent" width="800" height="450" loading="lazy"/></div>
+          <div class="np-dept-img"><img src="/assets/illustrations/department-marketing-800.webp" alt="行銷部門 AI Agent" width="800" height="533" loading="lazy"/></div>
           <div class="np-dept-body">
             <div class="np-dept-title">行銷部門</div>
             <div class="np-dept-desc">內容草稿、競品監測、SEO 分析，輸出符合品牌的初稿供人工審核。</div>
           </div>
         </div>
         <div class="np-dept-card">
-          <div class="np-dept-img"><img src="/assets/illustrations/department-research-800.webp" alt="研究部門 AI Agent" width="800" height="450" loading="lazy"/></div>
+          <div class="np-dept-img"><img src="/assets/illustrations/department-research-800.webp" alt="研究部門 AI Agent" width="800" height="533" loading="lazy"/></div>
           <div class="np-dept-body">
             <div class="np-dept-title">研究部門</div>
             <div class="np-dept-desc">法規與市場資料彙整、文件摘要、知識庫問答，加快研究效率。</div>
@@ -1340,19 +1437,6 @@ html{overflow-x:hidden;}
         </div>
       </div>
 
-      <!-- FIG. 2 — Hero3D neural sphere (interactive, 75% frame width) -->
-      <div class="np-fig2-wrap animate-in" style="transition-delay:.12s">
-        <figure class="np-hero3d-figure" aria-label="Think BIG AI Agent 神經網路示意">
-          <div class="tb-hero3d np-hero3d-frame" id="hero3d-fig2" data-theme="light"
-               role="img" aria-label="AI Agent 神經網路動態示意圖（即時渲染，可互動）">
-            <canvas aria-hidden="true"></canvas>
-          </div>
-          <figcaption class="np-hero3d-caption">
-            <span class="np-caption-fig">FIG. 2 &nbsp;圖二</span>
-            <span class="np-caption-text">Think BIG AI Agent 神經網路示意（即時渲染・游標互動・非即時數據）</span>
-          </figcaption>
-        </figure>
-      </div>
     </div>
   </section>
 
@@ -1557,6 +1641,97 @@ if(navLogoImg){
 
 })();
 </script>
-<script src="/assets/hero3d/hero.js" defer></script>
+<script>
+/* ── ENTRY STAGE — starfield + lazy WebGL brain ── */
+(function(){
+  'use strict';
+  var stage = document.getElementById('tb-entry');
+  if(!stage) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Starfield (2D canvas, cheap). Reduced motion: drawn once, static. */
+  var cvs = document.getElementById('tb-entry-stars');
+  var ctx = cvs && cvs.getContext && cvs.getContext('2d');
+  var stars = [], W = 0, H = 0, raf = 0, onScreen = true;
+  function size(){
+    var r = stage.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
+    W = r.width; H = r.height;
+    cvs.width = Math.round(W * d); cvs.height = Math.round(H * d);
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+    stars = [];
+    var n = Math.min(160, Math.floor(W * H / 5200));
+    for(var i = 0; i < n; i++){
+      stars.push({x:Math.random()*W, y:Math.random()*H, r:Math.random()*1.1+.3,
+        a:Math.random(), da:(Math.random()-.5)*.006,
+        vx:(Math.random()-.5)*.05, vy:(Math.random()-.5)*.05});
+    }
+  }
+  function draw(move){
+    ctx.clearRect(0, 0, W, H);
+    for(var i = 0; i < stars.length; i++){
+      var s = stars[i];
+      if(move){
+        s.x += s.vx; s.y += s.vy; s.a += s.da;
+        if(s.a > 1){ s.a = 1; s.da = -Math.abs(s.da); }
+        if(s.a < .1){ s.a = .1; s.da = Math.abs(s.da); }
+        if(s.x < -2) s.x = W + 2; if(s.x > W + 2) s.x = -2;
+        if(s.y < -2) s.y = H + 2; if(s.y > H + 2) s.y = -2;
+      }
+      ctx.globalAlpha = s.a * .85; ctx.fillStyle = '#fff';
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.2832); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+  function tick(){ raf = 0; if(!onScreen || document.hidden) return; draw(true); raf = requestAnimationFrame(tick); }
+  function run(){ if(reduce){ draw(false); return; } if(!raf) raf = requestAnimationFrame(tick); }
+  if(ctx){
+    size(); run();
+    window.addEventListener('resize', function(){ size(); if(reduce) draw(false); }, {passive:true});
+    document.addEventListener('visibilitychange', run);
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(e){ onScreen = e[0].isIntersecting; run(); }).observe(stage);
+    }
+  }
+
+  /* WebGL brain: hero.js is fetched only after the page has loaded, so it never
+     competes with first-screen content. No WebGL -> CSS orb stays as fallback. */
+  function hasWebGL(){
+    try { var c = document.createElement('canvas');
+      return !!(window.WebGLRenderingContext && (c.getContext('webgl') || c.getContext('experimental-webgl')));
+    } catch(e){ return false; }
+  }
+  function fallback(){ stage.classList.add('webgl-fallback'); }
+  function loadBrain(){
+    if(!hasWebGL()){ fallback(); return; }
+    var hero = stage.querySelector('.tb-hero3d');
+    var sc = document.createElement('script');
+    sc.src = '/assets/hero3d/hero.js'; sc.async = true;
+    sc.onerror = fallback;
+    sc.onload = function(){
+      var t0 = Date.now();
+      (function check(){
+        if(hero.classList.contains('ready')){ stage.classList.add('is-live'); return; }
+        if(Date.now() - t0 > 2500){ fallback(); return; }
+        setTimeout(check, 120);
+      })();
+    };
+    document.body.appendChild(sc);
+  }
+  function later(){
+    if('requestIdleCallback' in window) requestIdleCallback(loadBrain, {timeout:1200});
+    else setTimeout(loadBrain, 200);
+  }
+  if(document.readyState === 'complete') later();
+  else window.addEventListener('load', later, {once:true});
+})();
+
+/* FIG. 1 poster: desktop plays the 5:4 cut, so show its matching poster */
+(function(){
+  var v = document.getElementById('fig1-video');
+  if(v && window.matchMedia && window.matchMedia('(min-width:901px)').matches){
+    v.setAttribute('poster', '/assets/video/tb-ad-v3a-54-poster.webp');
+  }
+})();
+</script>
 </body>
 </html>
