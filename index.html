@@ -287,7 +287,7 @@ body{
 /* 3-col front page grid */
 .np-front-cols{
   display:grid;
-  grid-template-columns:1fr 1fr 1fr;
+  grid-template-columns:1fr 2fr;
   gap:0;
   margin-top:0;
 }
@@ -791,15 +791,34 @@ body{
   border-bottom:var(--np-rule-thick);
   margin-bottom:14px;
 }
-.np-cases-ph{
-  border:var(--np-border);padding:28px;
-  display:flex;flex-direction:column;align-items:center;
-  gap:7px;text-align:center;
+.np-cases-list{
+  display:grid;grid-template-columns:1fr 1fr;gap:var(--np-col-gap);
 }
-.np-cases-ph svg{width:28px;height:28px;stroke:var(--np-text-muted);}
-.np-cases-ph-title{font-family:var(--np-serif);font-size:0.95rem;font-weight:700;color:var(--np-text);}
-.np-cases-ph-note{font-size:12px;color:var(--np-text-muted);line-height:1.5;}
-
+.np-case-card{border:var(--np-border);overflow:hidden;}
+.np-case-img{width:100%;aspect-ratio:3/2;overflow:hidden;border-bottom:var(--np-border);}
+.np-case-img img{width:100%;height:100%;object-fit:cover;display:block;}
+.np-case-body{padding:14px;}
+.np-case-industry{
+  font-family:var(--np-sans);font-size:10px;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;
+  color:var(--np-text-muted);margin-bottom:6px;
+}
+.np-case-title{
+  font-family:var(--np-serif);font-size:1rem;font-weight:700;
+  color:var(--np-text);line-height:1.4;margin-bottom:8px;
+}
+.np-case-facts{
+  list-style:none;padding:0;margin:0;
+  border-top:1px solid var(--np-border-col);padding-top:8px;
+}
+.np-case-facts li{
+  font-size:12px;color:var(--np-text-sub);line-height:1.6;
+  padding:2px 0;border-bottom:1px solid var(--np-border-col);
+}
+.np-case-facts li:last-child{border-bottom:none;}
+@media(max-width:640px){
+  .np-cases-list{grid-template-columns:1fr;}
+}
 .np-cta-card{border:var(--np-border);padding:14px;margin-bottom:10px;}
 .np-cta-eyebrow{
   font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
@@ -1114,68 +1133,6 @@ html{overflow-x:hidden;}
           </figure>
         </div>
 
-        <!-- Col 3: Quick index -->
-        <div class="np-front-col animate-in" style="transition-delay:.16s">
-          <div class="np-index-label">Today's Services</div>
-          <ul class="np-index-list" role="list">
-            <li>
-              <a href="/enterprise/" class="np-index-item">
-                <div class="np-index-info">
-                  <div class="np-index-name">企業導入</div>
-                  <div class="np-index-desc">AI Agent 建在公司設備或雲端，30 天內交付</div>
-                </div>
-                <span class="np-index-arr" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="7" x2="12" y2="7"/><polyline points="8 3 12 7 8 11"/></svg></span>
-              </a>
-            </li>
-            <li>
-              <a href="/pricing/personal/" class="np-index-item">
-                <div class="np-index-info">
-                  <div class="np-index-name">個人方案</div>
-                  <div class="np-index-desc">裝在自己電腦上的 AI 助理，雲端或本地模型</div>
-                </div>
-                <span class="np-index-arr" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="7" x2="12" y2="7"/><polyline points="8 3 12 7 8 11"/></svg></span>
-              </a>
-            </li>
-            <li>
-              <a href="/services/ai-visibility/" class="np-index-item">
-                <div class="np-index-info">
-                  <div class="np-index-name">SEO / GEO</div>
-                  <div class="np-index-desc">在搜尋引擎和 AI 工具裡都找得到你</div>
-                </div>
-                <span class="np-index-arr" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="7" x2="12" y2="7"/><polyline points="8 3 12 7 8 11"/></svg></span>
-              </a>
-            </li>
-            <li>
-              <a href="/enterprise/departments/" class="np-index-item">
-                <div class="np-index-info">
-                  <div class="np-index-name">AI 部門</div>
-                  <div class="np-index-desc">財務、業務、客服、行政 AI 應用場景</div>
-                </div>
-                <span class="np-index-arr" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="7" x2="12" y2="7"/><polyline points="8 3 12 7 8 11"/></svg></span>
-              </a>
-            </li>
-            <li>
-              <a href="/library/" class="np-index-item">
-                <div class="np-index-info">
-                  <div class="np-index-name">Library</div>
-                  <div class="np-index-desc">AI 問答圖書館、指南、常見問題，免費閱讀</div>
-                </div>
-                <span class="np-index-arr" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="7" x2="12" y2="7"/><polyline points="8 3 12 7 8 11"/></svg></span>
-              </a>
-            </li>
-            <li>
-              <a href="/enterprise/start/" class="np-index-item"
-                 onclick="gtag('event','click_cta',{cta_id:'index_start',page_section:'front_index'})">
-                <div class="np-index-info">
-                  <div class="np-index-name">預約評估</div>
-                  <div class="np-index-desc">30 分鐘免費評估，了解你的需求，不推銷</div>
-                </div>
-                <span class="np-index-arr" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="7" x2="12" y2="7"/><polyline points="8 3 12 7 8 11"/></svg></span>
-              </a>
-            </li>
-          </ul>
-        </div>
-
       </div><!-- .np-front-cols -->
     </div><!-- .np-container -->
   </div><!-- .np-frontpage -->
@@ -1461,12 +1418,42 @@ html{overflow-x:hidden;}
           <div class="np-section-head">
             <p class="np-section-eyebrow">實際案例與治理</p>
             <h2 class="np-section-title">真實部署，可驗證的結果</h2>
-            <p class="np-section-sub">這個區塊保留給已取得授權的客戶案例。授權前不放任何內容。</p>
+            <p class="np-section-sub">以下為已上線的部署，依保密約定不列出客戶名稱。</p>
           </div>
-          <div class="np-cases-ph">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-            <div class="np-cases-ph-title">案例區塊預留</div>
-            <div class="np-cases-ph-note">待客戶授權後補入。信任訊號與案例只使用官網已公開、已授權的內容，不放任何虛構數字、客戶名稱或 logo。</div>
+          <div class="np-cases-list">
+            <!-- Case 1: Construction industry -->
+            <article class="np-case-card">
+              <div class="np-case-img">
+                <img src="/assets/illustrations/department-security-800.webp"
+                     alt="資安防護示意圖" width="800" height="533" loading="lazy"/>
+              </div>
+              <div class="np-case-body">
+                <div class="np-case-industry">營造業｜地端部署</div>
+                <h3 class="np-case-title">16 個部門 AI 助理，運算在自有主機</h3>
+                <ul class="np-case-facts">
+                  <li>以 LINE 為操作界面，各部門各有專屬知識庫</li>
+                  <li>AI 模型在公司自有主機運算，資料不出公司內網</li>
+                  <li>12 層資安防護：私人網路隔離、只收金鑰的遠端維護、敏感助理名單、每週對外曝露檢查</li>
+                  <li>每晚備份、每週定期維護</li>
+                </ul>
+              </div>
+            </article>
+            <!-- Case 2: F&B / multi-brand -->
+            <article class="np-case-card">
+              <div class="np-case-img">
+                <img src="/assets/illustrations/department-finance-800.webp"
+                     alt="財務營收報告示意圖" width="800" height="533" loading="lazy"/>
+              </div>
+              <div class="np-case-body">
+                <div class="np-case-industry">餐飲業｜多品牌連鎖</div>
+                <h3 class="np-case-title">5 家公司、多門市，每日自動彙整業績</h3>
+                <ul class="np-case-facts">
+                  <li>AI 助理串接 POS 系統，每日 09:30 自動產出各品牌營收報告</li>
+                  <li>管理後台支援多帳號分權限，各門市獨立查閱</li>
+                  <li>歷史天氣與排班資料整合，異常門市即時標示</li>
+                </ul>
+              </div>
+            </article>
           </div>
         </div>
         <!-- Reader Services / Classifieds -->
