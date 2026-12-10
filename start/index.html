@@ -1,15 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<!-- Google tag (gtag.js)；內部測試排除：?tb_qa（記在 localStorage）與自動化瀏覽器 -->
-<script>(function(){var q=false;try{q=new URLSearchParams(location.search).has('tb_qa');if(q)localStorage.setItem('tb_qa','1');q=q||!!localStorage.getItem('tb_qa')}catch(e){}if(q||navigator.webdriver)window['ga-disable-G-7V41XYLLP5']=true;})();</script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-7V41XYLLP5"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}/*tb-consent*/(function(){var D='denied',G='granted',c=null;gtag('consent','default',{ad_storage:D,ad_user_data:D,ad_personalization:D,analytics_storage:D,wait_for_update:500,region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('consent','default',{ad_storage:G,ad_user_data:G,ad_personalization:G,analytics_storage:G});gtag('set','ads_data_redaction',true);try{c=localStorage.getItem('tb_consent')}catch(e){}if(c===G||c===D)gtag('consent','update',{ad_storage:c,ad_user_data:c,ad_personalization:c,analytics_storage:c});var s=document.createElement('script');s.src='/assets/consent.js';s.async=true;document.head.appendChild(s);})();
-  gtag('js', new Date());
-  gtag('config', 'G-7V41XYLLP5', { allow_google_signals: false, allow_ad_personalization_signals: false });
-</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
@@ -243,7 +234,7 @@ body{margin:0;background:#f5f4f0;color:#232426;font-family:-apple-system,BlinkMa
   <div class="sv-logo-bar" style="margin-bottom:24px">
     <a href="/" aria-label="Think BIG 首頁"><img src="/assets/brand/thinkbig-light.png" alt="Think BIG" width="1509" height="327"></a>
   </div>
-  <h1 class="sv-result-heading" id="sv-result-heading">給您的幾個起點</h1>
+  <h1 class="sv-result-heading" id="sv-result-heading">我們聽到的是：</h1>
   <p class="sv-result-body" id="sv-result-body"></p>
   <div class="sv-result-actions">
     <a class="sv-result-line" href="https://lin.ee/n5KW430" target="_blank" rel="noopener noreferrer"><svg class="sv-result-line-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="#06C755"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>用 LINE 預約／討論</a>
@@ -306,7 +297,6 @@ var SCENARIOS = {
 var answers = { q1: '', q2: [], q2other: '', q3: [], q4: '', q5: '', email: '', consent: false, marketing: false };
 var currentStep = 1;
 var TOTAL = 6;
-var q6Reached = false;
 
 // ── 守衛：確認從首頁進入 ──
 var fromEntry = new URLSearchParams(location.search).get('from') === 'entry';
@@ -317,7 +307,6 @@ if (!fromEntry && !ssEntry) {
 } else {
   document.getElementById('tb-survey-wrap').style.display = 'block';
   updateProgress(1);
-  ga('survey_view');
 }
 
 // ── 進度 ──
@@ -334,7 +323,6 @@ function populateQ2() {
   var items = SCENARIOS[role] || SCENARIOS['老闆／負責人'];
   var list = document.getElementById('sv-q2-list');
   list.innerHTML = '';
-  answers.q2 = answers.q2.filter(function(x) { return items.indexOf(x) > -1; });
   items.forEach(function(text) {
     var li = document.createElement('li');
     var label = document.createElement('label');
@@ -422,12 +410,11 @@ function goTo(step) {
   updateProgress(step);
   if (step === 2) populateQ2();
   ga('survey_step_view', { step: step });
-  if (step === TOTAL && !q6Reached) { q6Reached = true; ga('survey_q6_reached'); }
 }
 
 // ── GA ──
 function ga(event, params) {
-  try { if (window.gtag) gtag('event', event, Object.assign({ page_location: location.origin + location.pathname }, params || {})); } catch(_) {}
+  try { if (window.gtag) gtag('event', event, Object.assign({ page_location: location.pathname }, params || {})); } catch(_) {}
 }
 
 // ── 下一題 / 跳過 ──
@@ -471,61 +458,52 @@ function buildNeed() {
 }
 
 // ── 組結果頁文字 ──
-// M-3：結果頁不顯示任何填答原文；分流只看選項編號。自由文字與 Email 不回顯、不摘要、不參與分流。
-var TIPS = {
-  line:     'LINE 訊息量大：可以讓 AI 處理常見問題、自動分流，只把需要人工決策的留給你。',
-  report:   '月底對帳與報表：這類整理可以先交給 AI 跑一遍，人只要確認結果。',
-  meeting:  '會議記錄：錄音或文字直接送進 AI，整理成摘要與待辦，不用再靠記憶。',
-  quote:    '報價與文件：建一個 AI 知識庫，讓它幫你找最新版，不用再翻舊信件或資料夾。',
-  training: '教育訓練：把 SOP 和常見問題建進 AI，新人自己查就能上手，不用一直帶。'
-};
-var TIP_ORDER = ['line', 'report', 'meeting', 'quote', 'training'];
-// 外層：第 1 題選項編號；內層：第 2 題選項編號（順序同 SCENARIOS）
-var TIP_ROUTES = [
-  [['line'], [], [], ['quote'], []],
-  [[], ['meeting'], ['line'], ['training'], []],
-  [['line'], ['quote'], ['line'], ['line'], ['line']],
-  [['report'], [], [], ['quote'], ['report']],
-  [[], ['line'], ['line'], ['line'], ['line']],
-  [['line'], [], ['quote'], [], []]
-];
-
-function checkedIndexes(name) {
-  var out = [];
-  document.querySelectorAll('input[name="' + name + '"]').forEach(function(el, i) {
-    if (el.checked && el.value !== '__other__') out.push(i);
-  });
-  return out;
-}
-
 function buildResult() {
-  var roleIdx = checkedIndexes('q1')[0];
-  var routes = TIP_ROUTES[roleIdx === undefined ? 0 : roleIdx];
-  var picked = checkedIndexes('q2');
-  var timingIdx = checkedIndexes('q5')[0];
+  var role = answers.q1 || '您';
+  var q2items = answers.q2.slice();
+  if (answers.q2other) q2items.push(answers.q2other);
+  var tools = answers.q3.length ? answers.q3.join('、') : '';
+  var timing = answers.q5;
 
   var body = '';
-  if (picked.length || answers.q2other) {
-    body += '依您剛剛的選擇，先整理幾個可以著手的方向。\n\n';
+  if (q2items.length) {
+    body += q2items.slice(0, 3).join('、') + '——這幾件事我們都見過，也都有處理過。\n\n';
   } else {
     body += '您對 AI 導入有興趣，這是很好的起點。\n\n';
   }
 
-  var tips = TIP_ORDER.filter(function(k) {
-    return picked.some(function(i) { return (routes[i] || []).indexOf(k) > -1; });
-  }).map(function(k) { return TIPS[k]; });
+  // 2–3 件可以怎麼處理（依答案組字，不呼叫外部 AI）
+  var tips = [];
+  if (q2items.some(function(x){ return x.indexOf('LINE') > -1 || x.indexOf('客人') > -1 || x.indexOf('訊息') > -1 || x.indexOf('回') > -1; })) {
+    tips.push('LINE 訊息量大：可以讓 AI 處理常見問題、自動分流，只把需要人工決策的留給你。');
+  }
+  if (q2items.some(function(x){ return x.indexOf('報表') > -1 || x.indexOf('對帳') > -1 || x.indexOf('月底') > -1 || x.indexOf('數字') > -1; })) {
+    tips.push('月底對帳與報表：這類整理可以先交給 AI 跑一遍，人只要確認結果。');
+  }
+  if (q2items.some(function(x){ return x.indexOf('會議') > -1 || x.indexOf('記錄') > -1 || x.indexOf('紀錄') > -1; })) {
+    tips.push('會議記錄：錄音或文字直接送進 AI，整理成摘要與待辦，不用再靠記憶。');
+  }
+  if (q2items.some(function(x){ return x.indexOf('報價') > -1 || x.indexOf('合約') > -1 || x.indexOf('文件') > -1; })) {
+    tips.push('報價與文件：建一個 AI 知識庫，讓它幫你找最新版，不用再翻舊信件或資料夾。');
+  }
+  if (q2items.some(function(x){ return x.indexOf('新人') > -1 || x.indexOf('上手') > -1 || x.indexOf('教') > -1; })) {
+    tips.push('教育訓練：把 SOP 和常見問題建進 AI，新人自己查就能上手，不用一直帶。');
+  }
   if (tips.length === 0) {
     tips.push('建一個客製 AI 助理，讓它處理你最常被卡住的那件事。');
     tips.push('把內部文件建成知識庫，讓 AI 幫你找答案、附出處。');
   }
-  body += '可以這樣處理：\n' + tips.slice(0, 3).map(function(t) { return '・' + t; }).join('\n') + '\n\n';
 
-  if (timingIdx === 0) {
-    body += '接下來我們可以很快跟您安排。';
-  } else if (timingIdx === 1) {
-    body += '接下來我們來幫您規劃第一步。';
+  if (tips.length > 0) {
+    body += '可以這樣處理：\n' + tips.slice(0, 3).map(function(t) { return '・' + t; }).join('\n') + '\n\n';
+  }
+
+  if (timing === '這個月就想試') {
+    body += '您想這個月就試試，我們可以很快安排。';
+  } else if (timing === '這一季內') {
+    body += '您想在這一季內啟動，我們來幫您規劃第一步。';
   } else {
-    body += '不急著決定也沒關係，我們陪您把問題看清楚，再決定要不要做。';
+    body += '先了解也很好，我們陪您把問題看清楚，再決定要不要做。';
   }
 
   return body;
@@ -618,7 +596,6 @@ submitBtn.addEventListener('click', async function() {
   submitStatus.textContent = '送出中…';
 
   if (!frozenPayload) frozenPayload = buildPayload(); // L2': 第一次才建
-  ga('survey_submit_attempt');
 
   try {
     var result = await doSubmit(frozenPayload, false);
@@ -636,8 +613,8 @@ submitBtn.addEventListener('click', async function() {
   } catch(err) {
     submitStatus.textContent = '送出失敗，請改用 LINE 聯繫。';
     submitBtn.disabled = false;
-    ga('survey_submit_error');
   }
+  ga('survey_submit_attempt');
 });
 
 // ── 顯示結果頁 ──
@@ -647,9 +624,12 @@ function showResult() {
   result.style.display = 'block';
   result.querySelector('.sv-result-heading').focus();
   document.getElementById('sv-result-body').textContent = buildResult();
-  document.getElementById('sv-result-promise').textContent = '我們會在 1 個工作天內，把為您整理的企劃書（PDF＋說明影片）寄到您剛剛填寫的 Email。';
+  document.getElementById('sv-result-promise').textContent = '我們會在 1 個工作天內，把為您整理的企劃書（PDF＋說明影片）寄到 ' + answers.email + '。';
   ga('survey_result_shown');
 }
+
+// GA 初始化事件
+ga('survey_view');
 
 })();
 </script>
