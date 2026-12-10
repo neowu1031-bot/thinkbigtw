@@ -778,10 +778,11 @@ body{
    B1 — CASES + READER SERVICES
    ══════════════════════════════ */
 .np-b1-grid{
-  display:grid;grid-template-columns:2fr 1fr;gap:0;
+  display:grid;grid-template-columns:1fr;gap:0;
 }
 .np-b1-cases{padding-right:var(--np-col-gap);border-right:var(--np-border);}
-.np-b1-services{padding-left:var(--np-col-gap);}
+.np-b1-services{display:grid;grid-template-columns:1fr 1fr;gap:var(--np-col-gap);align-items:stretch;}
+.np-b1-services .np-reader-services-hd{grid-column:1/-1;margin-bottom:0;}
 .np-reader-services-hd{
   font-family:var(--np-sans);
   font-size:10px;font-weight:700;
@@ -921,7 +922,7 @@ html.js-animate .animate-in.visible{opacity:1;transform:none;}
   .np-frame-step:nth-child(1),.np-frame-step:nth-child(2){border-bottom:var(--np-border);}
   .np-b1-grid{grid-template-columns:1fr;}
   .np-b1-cases{padding-right:0;border-right:none;padding-bottom:22px;border-bottom:var(--np-border);}
-  .np-b1-services{padding-left:0;padding-top:18px;}
+  .np-b1-services{grid-template-columns:1fr;padding-top:18px;}
   .footer-top{grid-template-columns:1fr;gap:20px;}
   .footer-bottom{flex-direction:column;align-items:flex-start;}
 }
@@ -1406,56 +1407,13 @@ html{overflow-x:hidden;}
   </section>
 
   <!-- ── B1 — CASES + READER SERVICES ── -->
-  <section class="np-section" aria-label="案例與讀者服務">
+  <section class="np-section" aria-label="讀者服務">
     <div class="np-container">
       <div class="np-label-bar">
         <span class="np-label-tag">B1</span>
         <span class="np-label-sub">讀者服務 &nbsp;&middot;&nbsp; Classifieds &amp; Reader Services</span>
       </div>
       <div class="np-b1-grid animate-in" style="transition-delay:.05s">
-        <!-- Cases -->
-        <div class="np-b1-cases">
-          <div class="np-section-head">
-            <p class="np-section-eyebrow">實際案例與治理</p>
-            <h2 class="np-section-title">真實部署，可驗證的結果</h2>
-            <p class="np-section-sub">以下為已上線的部署。我們不公開客戶名稱。</p>
-          </div>
-          <div class="np-cases-list">
-            <!-- Case 1: Construction industry -->
-            <article class="np-case-card">
-              <div class="np-case-img">
-                <img src="/assets/illustrations/department-security-800.webp"
-                     alt="資安防護示意圖" width="800" height="533" loading="lazy"/>
-              </div>
-              <div class="np-case-body">
-                <div class="np-case-industry">營造業｜地端部署</div>
-                <h3 class="np-case-title">各部門專屬 AI 助理，運算在公司自有主機</h3>
-                <ul class="np-case-facts">
-                  <li>以 LINE 為操作界面，各部門各有專屬知識庫</li>
-                  <li>AI 模型主要在公司自有主機運算</li>
-                  <li>多層資安防護與每週資安檢查</li>
-                  <li>每晚備份、每週定期維護</li>
-                </ul>
-              </div>
-            </article>
-            <!-- Case 2: F&B / multi-brand -->
-            <article class="np-case-card">
-              <div class="np-case-img">
-                <img src="/assets/illustrations/department-finance-800.webp"
-                     alt="財務營收報告示意圖" width="800" height="533" loading="lazy"/>
-              </div>
-              <div class="np-case-body">
-                <div class="np-case-industry">餐飲業｜多品牌連鎖</div>
-                <h3 class="np-case-title">多品牌餐飲集團，每天早上自動收到業績日報</h3>
-                <ul class="np-case-facts">
-                  <li>財務 AI 助理每天早上自動彙整業績與訂位，推送給管理者</li>
-                  <li>多個 AI 助理分工：財務、檔案整理、待辦提醒</li>
-                  <li>每晚自動備份、定期維護與問題排除</li>
-                </ul>
-              </div>
-            </article>
-          </div>
-        </div>
         <!-- Reader Services / Classifieds -->
         <div class="np-b1-services">
           <div class="np-reader-services-hd">Reader Services</div>
