@@ -207,7 +207,7 @@ body{
 .nav-hamburger svg{pointer-events:none;}
 #nav-mobile{
   display:none;
-  position:fixed;top:var(--np-nav-h);left:0;right:0;
+  position:absolute;top:100%;left:0;right:0;
   background:rgba(245,244,240,.98);
   border-bottom:var(--np-rule-thick);
   padding:8px;z-index:199;
@@ -287,7 +287,7 @@ body{
 /* 3-col front page grid */
 .np-front-cols{
   display:grid;
-  grid-template-columns:1fr 1fr 1fr;
+  grid-template-columns:1fr 2fr;
   gap:0;
   margin-top:0;
 }
@@ -778,10 +778,11 @@ body{
    B1 — CASES + READER SERVICES
    ══════════════════════════════ */
 .np-b1-grid{
-  display:grid;grid-template-columns:2fr 1fr;gap:0;
+  display:grid;grid-template-columns:1fr;gap:0;
 }
 .np-b1-cases{padding-right:var(--np-col-gap);border-right:var(--np-border);}
-.np-b1-services{padding-left:var(--np-col-gap);}
+.np-b1-services{display:grid;grid-template-columns:1fr 1fr;gap:var(--np-col-gap);align-items:stretch;}
+.np-b1-services .np-reader-services-hd{grid-column:1/-1;margin-bottom:0;}
 .np-reader-services-hd{
   font-family:var(--np-sans);
   font-size:10px;font-weight:700;
@@ -791,15 +792,34 @@ body{
   border-bottom:var(--np-rule-thick);
   margin-bottom:14px;
 }
-.np-cases-ph{
-  border:var(--np-border);padding:28px;
-  display:flex;flex-direction:column;align-items:center;
-  gap:7px;text-align:center;
+.np-cases-list{
+  display:grid;grid-template-columns:1fr 1fr;gap:var(--np-col-gap);
 }
-.np-cases-ph svg{width:28px;height:28px;stroke:var(--np-text-muted);}
-.np-cases-ph-title{font-family:var(--np-serif);font-size:0.95rem;font-weight:700;color:var(--np-text);}
-.np-cases-ph-note{font-size:12px;color:var(--np-text-muted);line-height:1.5;}
-
+.np-case-card{border:var(--np-border);overflow:hidden;}
+.np-case-img{width:100%;aspect-ratio:3/2;overflow:hidden;border-bottom:var(--np-border);}
+.np-case-img img{width:100%;height:100%;object-fit:cover;display:block;}
+.np-case-body{padding:14px;}
+.np-case-industry{
+  font-family:var(--np-sans);font-size:10px;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;
+  color:var(--np-text-muted);margin-bottom:6px;
+}
+.np-case-title{
+  font-family:var(--np-serif);font-size:1rem;font-weight:700;
+  color:var(--np-text);line-height:1.4;margin-bottom:8px;
+}
+.np-case-facts{
+  list-style:none;padding:0;margin:0;
+  border-top:1px solid var(--np-border-col);padding-top:8px;
+}
+.np-case-facts li{
+  font-size:12px;color:var(--np-text-sub);line-height:1.6;
+  padding:2px 0;border-bottom:1px solid var(--np-border-col);
+}
+.np-case-facts li:last-child{border-bottom:none;}
+@media(max-width:640px){
+  .np-cases-list{grid-template-columns:1fr;}
+}
 .np-cta-card{border:var(--np-border);padding:14px;margin-bottom:10px;}
 .np-cta-eyebrow{
   font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
@@ -902,7 +922,7 @@ html.js-animate .animate-in.visible{opacity:1;transform:none;}
   .np-frame-step:nth-child(1),.np-frame-step:nth-child(2){border-bottom:var(--np-border);}
   .np-b1-grid{grid-template-columns:1fr;}
   .np-b1-cases{padding-right:0;border-right:none;padding-bottom:22px;border-bottom:var(--np-border);}
-  .np-b1-services{padding-left:0;padding-top:18px;}
+  .np-b1-services{grid-template-columns:1fr;padding-top:18px;}
   .footer-top{grid-template-columns:1fr;gap:20px;}
   .footer-bottom{flex-direction:column;align-items:flex-start;}
 }
@@ -1019,17 +1039,16 @@ html{overflow-x:hidden;}
       </svg>
     </button>
   </div>
+  <!-- Mobile nav — 置於 #tb-nav 內，position:absolute 跟著 sticky header -->
+  <nav id="nav-mobile" aria-label="行動版選單">
+    <a href="/enterprise/">企業導入</a>
+    <a href="/pricing/personal/">個人方案</a>
+    <a href="/services/ai-visibility/">SEO / GEO</a>
+    <a href="/enterprise/departments/">AI 部門</a>
+    <a href="/library/">Library</a>
+    <a href="/enterprise/start/" class="mobile-cta">預約免費評估</a>
+  </nav>
 </header>
-
-<!-- Mobile nav -->
-<nav id="nav-mobile" aria-label="行動版選單">
-  <a href="/enterprise/">企業導入</a>
-  <a href="/pricing/personal/">個人方案</a>
-  <a href="/services/ai-visibility/">SEO / GEO</a>
-  <a href="/enterprise/departments/">AI 部門</a>
-  <a href="/library/">Library</a>
-  <a href="/enterprise/start/" class="mobile-cta">預約免費評估</a>
-</nav>
 
 <!-- ═══════════════════════════════════════════
      MAIN CONTENT
@@ -1117,68 +1136,6 @@ html{overflow-x:hidden;}
               </div>
             </figcaption>
           </figure>
-        </div>
-
-        <!-- Col 3: Quick index -->
-        <div class="np-front-col animate-in" style="transition-delay:.16s">
-          <div class="np-index-label">Today's Services</div>
-          <ul class="np-index-list" role="list">
-            <li>
-              <a href="/enterprise/" class="np-index-item">
-                <div class="np-index-info">
-                  <div class="np-index-name">企業導入</div>
-                  <div class="np-index-desc">AI Agent 建在公司設備或雲端，30 天內交付</div>
-                </div>
-                <span class="np-index-arr" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="7" x2="12" y2="7"/><polyline points="8 3 12 7 8 11"/></svg></span>
-              </a>
-            </li>
-            <li>
-              <a href="/pricing/personal/" class="np-index-item">
-                <div class="np-index-info">
-                  <div class="np-index-name">個人方案</div>
-                  <div class="np-index-desc">裝在自己電腦上的 AI 助理，雲端或本地模型</div>
-                </div>
-                <span class="np-index-arr" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="7" x2="12" y2="7"/><polyline points="8 3 12 7 8 11"/></svg></span>
-              </a>
-            </li>
-            <li>
-              <a href="/services/ai-visibility/" class="np-index-item">
-                <div class="np-index-info">
-                  <div class="np-index-name">SEO / GEO</div>
-                  <div class="np-index-desc">在搜尋引擎和 AI 工具裡都找得到你</div>
-                </div>
-                <span class="np-index-arr" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="7" x2="12" y2="7"/><polyline points="8 3 12 7 8 11"/></svg></span>
-              </a>
-            </li>
-            <li>
-              <a href="/enterprise/departments/" class="np-index-item">
-                <div class="np-index-info">
-                  <div class="np-index-name">AI 部門</div>
-                  <div class="np-index-desc">財務、業務、客服、行政 AI 應用場景</div>
-                </div>
-                <span class="np-index-arr" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="7" x2="12" y2="7"/><polyline points="8 3 12 7 8 11"/></svg></span>
-              </a>
-            </li>
-            <li>
-              <a href="/library/" class="np-index-item">
-                <div class="np-index-info">
-                  <div class="np-index-name">Library</div>
-                  <div class="np-index-desc">AI 問答圖書館、指南、常見問題，免費閱讀</div>
-                </div>
-                <span class="np-index-arr" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="7" x2="12" y2="7"/><polyline points="8 3 12 7 8 11"/></svg></span>
-              </a>
-            </li>
-            <li>
-              <a href="/enterprise/start/" class="np-index-item"
-                 onclick="gtag('event','click_cta',{cta_id:'index_start',page_section:'front_index'})">
-                <div class="np-index-info">
-                  <div class="np-index-name">預約評估</div>
-                  <div class="np-index-desc">30 分鐘免費評估，了解你的需求，不推銷</div>
-                </div>
-                <span class="np-index-arr" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="7" x2="12" y2="7"/><polyline points="8 3 12 7 8 11"/></svg></span>
-              </a>
-            </li>
-          </ul>
         </div>
 
       </div><!-- .np-front-cols -->
@@ -1454,26 +1411,13 @@ html{overflow-x:hidden;}
   </section>
 
   <!-- ── B1 — CASES + READER SERVICES ── -->
-  <section class="np-section" aria-label="案例與讀者服務">
+  <section class="np-section" aria-label="讀者服務">
     <div class="np-container">
       <div class="np-label-bar">
         <span class="np-label-tag">B1</span>
         <span class="np-label-sub">讀者服務 &nbsp;&middot;&nbsp; Classifieds &amp; Reader Services</span>
       </div>
       <div class="np-b1-grid animate-in" style="transition-delay:.05s">
-        <!-- Cases -->
-        <div class="np-b1-cases">
-          <div class="np-section-head">
-            <p class="np-section-eyebrow">實際案例與治理</p>
-            <h2 class="np-section-title">真實部署，可驗證的結果</h2>
-            <p class="np-section-sub">這個區塊保留給已取得授權的客戶案例。授權前不放任何內容。</p>
-          </div>
-          <div class="np-cases-ph">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-            <div class="np-cases-ph-title">案例區塊預留</div>
-            <div class="np-cases-ph-note">待客戶授權後補入。信任訊號與案例只使用官網已公開、已授權的內容，不放任何虛構數字、客戶名稱或 logo。</div>
-          </div>
-        </div>
         <!-- Reader Services / Classifieds -->
         <div class="np-b1-services">
           <div class="np-reader-services-hd">Reader Services</div>
