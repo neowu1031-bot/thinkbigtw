@@ -17677,7 +17677,7 @@ We install an AI assistant that can read your materials and complete tasks by yo
 
 How is the cost of AI Agent setup calculated?
 
-The cost is made up of a setup service fee, hardware, third-party software, and AI model usage fees. The on-premises version has no separate model usage fee; the cloud-assisted version is billed separately by the model provider based on usage. Personal plans can be purchased on our Shopee store; business projects are quoted by workflow scope and deployment type.
+The cost is made up of a setup service fee, hardware, third-party software, and AI model usage fees. The on-premises version has no separate model usage fee; the cloud-assisted version is billed separately by the model provider based on usage. Personal plans are ordered by contacting us on LINE; business projects are quoted by workflow scope and deployment type.
 
 How is personal setup different from business setup?
 
