@@ -207,7 +207,7 @@ body{
 .nav-hamburger svg{pointer-events:none;}
 #nav-mobile{
   display:none;
-  position:fixed;top:var(--np-nav-h);left:0;right:0;
+  position:absolute;top:100%;left:0;right:0;
   background:rgba(245,244,240,.98);
   border-bottom:var(--np-rule-thick);
   padding:8px;z-index:199;
@@ -1034,17 +1034,16 @@ html{overflow-x:hidden;}
       </svg>
     </button>
   </div>
+  <!-- Mobile nav — 置於 #tb-nav 內，position:absolute 跟著 sticky header -->
+  <nav id="nav-mobile" aria-label="行動版選單">
+    <a href="/enterprise/">企業導入</a>
+    <a href="/pricing/personal/">個人方案</a>
+    <a href="/services/ai-visibility/">SEO / GEO</a>
+    <a href="/enterprise/departments/">AI 部門</a>
+    <a href="/library/">Library</a>
+    <a href="/enterprise/start/" class="mobile-cta">預約免費評估</a>
+  </nav>
 </header>
-
-<!-- Mobile nav -->
-<nav id="nav-mobile" aria-label="行動版選單">
-  <a href="/enterprise/">企業導入</a>
-  <a href="/pricing/personal/">個人方案</a>
-  <a href="/services/ai-visibility/">SEO / GEO</a>
-  <a href="/enterprise/departments/">AI 部門</a>
-  <a href="/library/">Library</a>
-  <a href="/enterprise/start/" class="mobile-cta">預約免費評估</a>
-</nav>
 
 <!-- ═══════════════════════════════════════════
      MAIN CONTENT
