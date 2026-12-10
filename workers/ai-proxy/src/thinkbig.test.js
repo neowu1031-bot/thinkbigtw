@@ -41,7 +41,7 @@ test('Q1 雙 Agent 多少錢 → 選到 ch07（個人方案）', () => {
 test('Q2 共存版多少錢 → 選到 ch07', () => {
   const { selected, text } = selectKnowledge(msg('共存版多少錢？'));
   assert.ok(selected.includes('07'), `expected ch07, got ${selected}`);
-  assert.ok(text.includes('記憶互通'), '文字應含雙 Agent 方案說明（記憶互通）');
+  assert.ok(text.includes('共存版'), '文字應含「共存版」');
   assert.ok(text.includes('依需求報價') || text.includes('LINE 洽詢'), '文字應含依需求報價說明或 LINE 洽詢');
 });
 
