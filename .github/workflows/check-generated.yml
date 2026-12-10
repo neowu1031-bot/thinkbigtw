@@ -50,3 +50,9 @@ jobs:
 
       - name: Check customer-service KB covers the 60 test questions
         run: node scripts/eval-agent-kb.mjs --min 54
+
+      - name: Consent gate — every gtag page must have Consent Mode default
+        run: python3 scripts/check-consent-gate.py
+
+      - name: English news/QA pages carry no Chinese-site chrome (LINE, zh footer label)
+        run: python3 scripts/check-en-chrome.py

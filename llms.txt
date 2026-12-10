@@ -11,7 +11,6 @@ Think BIG 的服務由 TB FRAME（Assess／Build／Validate／Operate）串起�
 - [AI Agent Portfolio（English）](https://thinkbigtw.com/portfolio/en/)：De-identified enterprise deployments, our own products and demos, and video production, in plain language
 
 ## 服務
-- [服務總覽](https://thinkbigtw.com/services/)：Think BIG 服務一覽，含企業 AI Agent 導入與 SEO＋GEO 搜尋能見度服務
 - [SEO＋GEO 搜尋能見度服務](https://thinkbigtw.com/services/ai-visibility/)：讓 Google 找得到你、讓 ChatGPT 與 Perplexity 在回答時提到你；體檢、建置地基、每月監測報告
 - [Search Visibility Service (SEO + GEO)](https://thinkbigtw.com/en/services/seo-geo/)：Found on Google and cited by AI — one shared foundation, monthly monitoring reports
 - [方案與價格總覽](https://thinkbigtw.com/pricing/)：個人方案 NT$7,840 起（單 Agent 7,840、雙 Agent 17,920、尊榮年約 39,910、旗艦年約 48,010）與公司方案 NT$52,600 起（未稅，含稅 NT$55,230）（不含硬體），AI Agent 工程團隊遠端安裝。兩種方案都可選雲端或本地大模型：選雲端大模型時，對話內容會傳給模型服務商處理，簽約前會說明使用哪一家服務與其資料條款；選本地大模型，資料留在你自己的電腦
@@ -86,6 +85,12 @@ Think BIG 的服務由 TB FRAME（Assess／Build／Validate／Operate）串起�
 - [微調跟 RAG 怎麼選？想讓 AI 懂公司的事，先分清楚兩種做法](https://thinkbigtw.com/library/qa/fine-tuning-vs-rag/)
 - [開放權重模型跟開源模型差在哪？企業看授權前要先懂的名詞](https://thinkbigtw.com/library/qa/open-weights-vs-open-source/)
 - [地端、私有雲、公有雲差在哪？怎麼確認 AI 的資料流向？](https://thinkbigtw.com/library/qa/on-prem-private-public-cloud/)
+- [地端 AI 要做哪些資安防護？預防、偵測、還原分層清單](https://thinkbigtw.com/library/qa/on-prem-ai-security-layers/)
+- [AI 導入資安從哪裡開始？以風險為基礎的四個步驟](https://thinkbigtw.com/library/qa/ai-security-where-to-start/)
+- [地端 AI 資料真的完全不出公司嗎？](https://thinkbigtw.com/library/qa/on-prem-ai-data-stays-local/)
+- [OpenClaw 企業版是什麼？跟正式版差在哪？](https://thinkbigtw.com/library/qa/openclaw-enterprise-edition/)
+- [雲端 AI 企業版和地端 AI，資安怎麼比？](https://thinkbigtw.com/library/qa/cloud-vs-on-prem-ai-security/)
+- [AI 主機每週對外曝露檢查要查什麼？](https://thinkbigtw.com/library/qa/ai-host-weekly-exposure-check/)
 - [孩子幾歲開始學第二語言最好？研究怎麼說](https://thinkbigtw.com/library/qa/when-to-start-second-language/)
 - [孩子學華語每天要練多久？一次學很久，還是每天學一點](https://thinkbigtw.com/library/qa/daily-practice-spaced-review/)
 - [在家怎麼陪孩子練口說？「對話來回」比「多說幾句」重要](https://thinkbigtw.com/library/qa/practice-speaking-at-home/)
@@ -189,7 +194,6 @@ English summary: Think BIG (Think BIG Co., Ltd.) is a Taiwan-based enterprise AI
 - [Think BIG (English home)](https://thinkbigtw.com/en/)：Enterprise AI Agent deployment and governance, Taiwan-based, serving clients worldwide
 - [About Think BIG (English)](https://thinkbigtw.com/en/about/)：Who we are, the company and scope of service, leadership and team, TB FRAME delivery and governance principles
 - [Contact Think BIG (English)](https://thinkbigtw.com/en/contact/)：Email and WhatsApp
-- [Briefing (English)](https://thinkbigtw.com/en/briefing/)
 - [Terms of Service (English)](https://thinkbigtw.com/en/terms/)：Services, delivery with AI tools, cancellation and refunds, liability, governing law
 - [Privacy Policy (English)](https://thinkbigtw.com/en/privacy/)：Data we collect, AI tools used in remote work, retention, your rights
 - [FAQ (English)](https://thinkbigtw.com/en/faq/)：Pricing, delivery with AI tools, tax and invoices, refunds, data and security
