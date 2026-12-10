@@ -8161,7 +8161,7 @@ URL: https://thinkbigtw.com/en/privacy/
 
 # Think BIG Privacy Policy
 
-Last updated: December 3, 2026
+Last updated: December 10, 2026
 
 [中文版](https://thinkbigtw.com/privacy.html)
 
@@ -8191,7 +8191,7 @@ We use these service providers: ECPay (payments and e-invoices, Taiwan), Google 
 
 ## 5. Cookies and analytics
 
-We use Google Analytics 4 to count visits, pages, time on page and conversions (for example, an enquiry form sent). You can opt out with the [Google Analytics opt-out browser add-on](https://tools.google.com/dlpage/gaoptout) or by blocking third-party cookies. While we run ads, we use the Meta Pixel to measure ad clicks and conversions; you can manage this in [Meta ad preferences](https://www.facebook.com/help/568137493302217). The Pixel does not load when no ads are running.
+We use Google Analytics 4 to count visits, pages, time on page and conversions (for example, an enquiry form sent). On our Chinese-language interest survey linked from the home page, Google Analytics also records how you move through the survey: for example, opening it, which question you reach, whether a question was answered, pressing Next or Skip, and whether sending succeeded, together with the random identifier in the Google Analytics cookie (see the cookie table below). We use this only to see where people leave the survey. Your email address, the options you chose and anything you type are never sent to Google Analytics, and we do not link these records to the answers or email address you send us. You can opt out with the [Google Analytics opt-out browser add-on](https://tools.google.com/dlpage/gaoptout) or by blocking third-party cookies. While we run ads, we use the Meta Pixel to measure ad clicks and conversions; you can manage this in [Meta ad preferences](https://www.facebook.com/help/568137493302217). The Pixel does not load when no ads are running.
 
 ### Cookies and browser storage we use
 
@@ -39668,7 +39668,7 @@ URL: https://thinkbigtw.com/privacy.html
 
 # 隱私權政策
 
-更新日期：2026-12-01　[English version](https://thinkbigtw.com/en/privacy/)
+更新日期：2026-12-10　[English version](https://thinkbigtw.com/en/privacy/)
 
 大想成業有限公司(統一編號 62136066,以下稱「本公司」)重視您的隱私權。本政策說明本公司於 thinkbigtw.com 網站及所提供之各項服務(包括企業 AI 導入、個人 AI 助理等)中,如何蒐集、處理及利用您的個人資料。提供本公司服務所需的資料(例如聯絡方式、需求內容)為您的自由選擇;若不提供,本公司可能無法回覆您的詢問或提供相關服務,但仍可瀏覽本網站。請在提供資料前閱讀本政策;若有疑問,歡迎來信詢問。
 
@@ -39741,7 +39741,7 @@ LINE 官方帳號暫存的對話脈絡 閒置約 30 分鐘後清除,最長不超
 
 ### Google Analytics 4（GA4）
 
-本網站使用 Google Analytics 4（網站追蹤 ID：G-7V41XYLLP5）統計訪客行為，包括頁面瀏覽、停留時間及轉換事件（如諮詢表單送出）。資料由 Google LLC 依其隱私權政策處理。如需退出，可安裝 [Google Analytics 退出瀏覽器擴充功能](https://tools.google.com/dlpage/gaoptout)，或在瀏覽器設定中封鎖第三方 Cookie。
+本網站使用 Google Analytics 4（網站追蹤 ID：G-7V41XYLLP5）統計訪客行為，包括頁面瀏覽、停留時間、轉換事件（如諮詢表單送出），以及首頁問卷的作答進度（見第十節）。資料由 Google LLC 依其隱私權政策處理。如需退出，可安裝 [Google Analytics 退出瀏覽器擴充功能](https://tools.google.com/dlpage/gaoptout)，或在瀏覽器設定中封鎖第三方 Cookie。
 
 ### Meta 像素（Facebook Pixel）
 
@@ -39814,7 +39814,7 @@ AI 公司部門建置規劃索取（/checklist/）： 蒐集者：Think BIG（�
 
 這些資料只用在三件事：一、依您的答案整理一份企劃書（PDF）與說明影片，寄到您留的 Email；二、邀請您加入 Think BIG 的 LINE 官方帳號預約或討論；三、就這份企劃書與您的需求做後續聯繫，例如確認您有沒有收到、有沒有問題想討論。
 
-我們不會出售這些資料，也不會提供給第三方做他們自己的用途；只有替我們寄信、存放資料的服務商（見第三節）會在技術上經手。網站的 Google Analytics 只記錄「打開問卷」「送出問卷」這類匿名操作事件，您的 Email 與問卷答案不會傳給 Google Analytics。
+我們不會出售這些資料，也不會提供給第三方做他們自己的用途；只有替我們寄信、存放資料的服務商（見第三節）會在技術上經手。網站的 Google Analytics 會記錄您在問卷頁的操作，例如打開問卷、看到第幾題、某一題有沒有作答、按下一題或跳過、是否送出成功，連同 Google Analytics Cookie 的隨機識別碼（見第四節），用來統計問卷在哪一題最多人離開。您的 Email、選了哪個選項以及您輸入的文字，都不會傳給 Google Analytics；本公司也不會把這些操作紀錄跟您送出的問卷答案或 Email 對應起來。
 
 除非您另外勾選同意，填這份問卷不會讓您收到電子報或其他行銷內容。資料保存至您要求刪除為止；您可以隨時來信 AI@thinkbigtw.com ，或透過 LINE 官方帳號，要求查詢、更正、刪除或停止利用，我們會在 14 天內處理完成並回覆。整理企劃書時，我們可能使用 AI 工具協助，只會送出問卷答案，不會送出您的 Email。
 
