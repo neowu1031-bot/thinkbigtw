@@ -65,18 +65,29 @@ def get_conflict_files() -> list[str]:
 # Resolvers
 # ---------------------------------------------------------------------------
 
-def resolve_sitemap(ours: str, theirs: str) -> str:
-    """Keep ours; add <url> blocks from theirs whose <loc> is not in ours."""
+def resolve_sitemap(ours: str, theirs: str, ancestor: str | None = None) -> str:
+    """Keep ours; add <url> blocks from theirs whose <loc> is not in ours.
+
+    Locs that were present in the ancestor but absent from ours have been
+    intentionally removed by main (e.g. noindex/retired pages like /briefing/).
+    Those are never re-added, even if theirs still contains them.
+    """
     ours_locs = set(re.findall(r'<loc>(.*?)</loc>', ours))
+
+    # Locs removed by main: existed in ancestor but not in ours.
+    ancestor_locs = set(re.findall(r'<loc>(.*?)</loc>', ancestor)) if ancestor else set()
 
     new_lines: list[str] = []
     for url_block in re.findall(r'<url>.*?</url>', theirs, re.DOTALL):
         loc_m = re.search(r'<loc>(.*?)</loc>', url_block)
-        if loc_m and loc_m.group(1) not in ours_locs:
-            block = url_block.strip()
-            if not block.startswith('  '):
-                block = '  ' + block
-            new_lines.append(block)
+        if loc_m:
+            loc = loc_m.group(1)
+            # Skip: already in ours, or removed by main (present in ancestor but not ours)
+            if loc not in ours_locs and loc not in ancestor_locs:
+                block = url_block.strip()
+                if not block.startswith('  '):
+                    block = '  ' + block
+                new_lines.append(block)
 
     if not new_lines:
         return ours
@@ -196,7 +207,8 @@ def main() -> int:
             continue
         else:
             if path in ('sitemap.xml', 'sitemap-qa.xml'):
-                content = resolve_sitemap(ours, theirs)
+                ancestor = git_show_staged(1, path)
+                content = resolve_sitemap(ours, theirs, ancestor)
             elif path in ('llms-full.txt', 'llms.txt'):
                 content = resolve_llms(ours, theirs)
             else:

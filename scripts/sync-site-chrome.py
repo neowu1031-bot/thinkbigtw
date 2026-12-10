@@ -18,7 +18,7 @@ WA_NUM=_j.loads((ROOT/'data/whatsapp.json').read_text())['number']
 WA_URL=f'https://wa.me/{WA_NUM}?text=Hi%20Think%20BIG%2C%20I%27d%20like%20to%20ask%20about%20your%20AI%20Agent%20services.'
 WA_SVG='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>'
 # ── English chrome ─────────────────────────────────────────────────────────────
-EN_LINKS=[('Enterprise (Chinese)','/enterprise/'),('AI Departments (Chinese)','/enterprise/departments/'),('SEO / AEO / GEO','/en/services/seo-geo/'),('Personal plans','/en/pricing/'),('Deployment Process (Chinese)','/enterprise/process/'),('Security (Chinese)','/trust/'),('Guides (Chinese)','/guides/'),('Portfolio','/portfolio/en/'),('News','/en/news/')]
+EN_LINKS=[('Enterprise','/en/enterprise/'),('AI Departments','/en/enterprise/departments/'),('SEO / AEO / GEO','/en/services/seo-geo/'),('Personal plans','/en/pricing/'),('Deployment Process','/en/enterprise/process/'),('Security (Chinese)','/trust/'),('Guides','/en/guides/'),('Portfolio','/portfolio/en/'),('News','/en/news/')]
 # English pages never show LINE (Chinese-only channel). Telegram is reserved in the layout until the support bot goes live.
 EN_IG_SVG=re.sub(r'<a href="https://lin\.ee/[^"]*"[^>]*>.*?</a>','',IG_SVG,count=1,flags=re.S)
 # English page relative-path prefix → corresponding Chinese page URL for 中文 toggle
@@ -60,12 +60,12 @@ def _zh_counterpart(rel):
  return None
 
 def get_en_dest(rel):
- """Chinese page -> its English counterpart; falls back to the English home page."""
- if rel=='index.html':return '/en/'
+ """Chinese page -> its English counterpart URL; None if no English version exists."""
+ if rel=='index.html':return '/en/' if (ROOT/'en/index.html').exists() else None
  if rel in ('privacy.html','terms.html'):return '/en/'+rel[:-5]+'/'
  if rel.startswith('portfolio/') and (ROOT/'portfolio/en/index.html').exists() and rel=='portfolio/index.html':return '/portfolio/en/'
  d=rel[:-10] if rel.endswith('index.html') else None
- if d is None:return '/en/'
+ if d is None:return None
  d=d.strip('/')
  if d=='services/ai-visibility':return '/en/services/seo-geo/'
  if (ROOT/d/'en/index.html').exists():return '/'+d+'/en/'
@@ -73,7 +73,7 @@ def get_en_dest(rel):
  if d.startswith('library/'):cands.append(d[len('library/'):])
  for c in cands:
   if (ROOT/'en'/c/'index.html').exists():return '/en/'+c+'/'
- return '/en/'
+ return None
 
 def chrome():
  nav_links=''.join(f'<a href="{url}"'+(' class="tb-info-start"' if name=='導入流程' else '')+f'>{name}</a>' for name,url in LINKS)
@@ -82,19 +82,23 @@ def chrome():
 <nav id="tb-nav" aria-label="主要導覽"><a class="tb-logo" href="/" aria-label="Think BIG 首頁">{LOGO}</a><div class="tb-links">{nav_links}</div><details class="tb-menu"><summary>選單</summary><div class="tb-links">{nav_links}</div></details></nav>
 <!-- TB:NAV:END -->'''
  footer=f'''<!-- TB:FOOTER:START -->
-<footer id="tb-footer"><div><a class="tb-f-logo" href="/" aria-label="Think BIG 首頁">{LOGO}</a><p>企業 AI Agent 導入與治理。<br>地端部署・流程整合・年度維運</p>{IG_SVG}</div><div class="tb-f-links">{footer_links}<a href="https://lin.ee/n5KW430" target="_blank" rel="noopener noreferrer">LINE 洽詢 ↗</a></div><div class="tb-copy"><span>© 2026 Think BIG・台灣<br>大想成業有限公司 Think BIG Make it Real CO., LTD.｜統一編號 62136066<br>營業所：臺中市南區五權南路 167 號地下一層之 6｜AI@thinkbigtw.com</span><div class="tb-legal"><a href="/about/">關於 Think BIG</a><a href="/guides/glossary/">術語表</a><a href="/privacy.html">隱私權政策</a><a href="/terms.html">服務條款</a><a href="/contact/">聯絡我們</a><a href="/faq/">常見問題</a><a href="/tbos/en/" lang="en">English</a></div></div></footer>
+<footer id="tb-footer"><div><a class="tb-f-logo" href="/" aria-label="Think BIG 首頁">{LOGO}</a><p>企業 AI Agent 導入與治理。<br>地端部署・流程整合・年度維運</p>{IG_SVG}</div><div class="tb-f-links">{footer_links}<a href="https://lin.ee/n5KW430" target="_blank" rel="noopener noreferrer">LINE 洽詢 ↗</a></div><div class="tb-copy"><span>© 2026 Think BIG・台灣<br>大想成業有限公司 Think BIG Make it Real CO., LTD.｜統一編號 62136066<br>營業所：臺中市南區五權南路 167 號地下一層之 6｜<a href="tel:+886908898903">0908-898-903</a>｜AI@thinkbigtw.com</span><div class="tb-legal"><a href="/about/">關於 Think BIG</a><a href="/guides/glossary/">術語表</a><a href="/privacy.html">隱私權政策</a><a href="#cookie-settings">Cookie 設定</a><a href="/terms.html">服務條款</a><a href="/contact/">聯絡我們</a><a href="/faq/">常見問題</a><a href="/tbos/en/" lang="en">English</a></div></div></footer>
 <!-- TB:FOOTER:END -->'''
  return nav,footer
 
+# The shipped English chrome has never shown a group divider (the old label carried
+# a "(Chinese)" suffix, so the match below never fired). Keep it that way when the
+# labels drop the suffix; set to a link name to turn the divider on deliberately.
+EN_DIVIDER_BEFORE=None
 def en_chrome(zh_url):
- nav_links=''.join(f'<a href="{url}"'+(' class="tb-info-start"' if name=='Deployment Process' else '')+f'>{name}</a>' for name,url in EN_LINKS)
- footer_links=''.join(('<i class="tb-f-break" aria-hidden="true"></i>' if name=='Deployment Process' else '')+f'<a href="{url}">{name}</a>' for name,url in EN_LINKS)
+ nav_links=''.join(f'<a href="{url}"'+(' class="tb-info-start"' if name==EN_DIVIDER_BEFORE else '')+f'>{name}</a>' for name,url in EN_LINKS)
+ footer_links=''.join(('<i class="tb-f-break" aria-hidden="true"></i>' if name==EN_DIVIDER_BEFORE else '')+f'<a href="{url}">{name}</a>' for name,url in EN_LINKS)
  zh=f'<a href="{zh_url}" lang="zh-Hant">中文</a>'
  nav=f'''<!-- TB:NAV:START -->
 <nav id="tb-nav" aria-label="Main navigation"><a class="tb-logo" href="/en/" aria-label="Think BIG home">{LOGO}</a><div class="tb-links">{nav_links}{zh}</div><details class="tb-menu"><summary>Menu</summary><div class="tb-links">{nav_links}{zh}</div></details></nav>
 <!-- TB:NAV:END -->'''
  footer=f'''<!-- TB:FOOTER:START -->
-<footer id="tb-footer"><div><a class="tb-f-logo" href="/en/" aria-label="Think BIG home">{LOGO}</a><p>Enterprise AI Agent Deployment &amp; Governance.<br>On-premises deployment &middot; Workflow integration &middot; Annual operations</p>{EN_IG_SVG[:-6]}<a href="{WA_URL}" target="_blank" rel="noopener noreferrer" aria-label="Think BIG on WhatsApp">{WA_SVG}</a></div></div><div class="tb-f-links">{footer_links}<a href="{WA_URL}" target="_blank" rel="noopener noreferrer">Think BIG on WhatsApp &#x2197;</a><!-- TB:TELEGRAM:RESERVED --></div><div class="tb-copy"><span>&copy; 2026 Think BIG &middot; Taiwan<br>Think BIG Make it Real CO., LTD.｜Unified Business No. 62136066<br>B1-6, No. 167, Wuquan S. Rd., South Dist., Taichung City 402011, Taiwan｜AI@thinkbigtw.com</span><div class="tb-legal"><a href="/en/about/">About Think BIG</a><a href="/guides/glossary/">Glossary (Chinese)</a><a href="/en/privacy/">Privacy Policy</a><a href="/en/terms/">Terms of Service</a><a href="/en/contact/">Contact Us</a><a href="/en/faq/">FAQ</a><a href="{zh_url}" lang="zh-Hant">中文</a></div></div></footer>
+<footer id="tb-footer"><div><a class="tb-f-logo" href="/en/" aria-label="Think BIG home">{LOGO}</a><p>Enterprise AI Agent Deployment &amp; Governance.<br>On-premises deployment &middot; Workflow integration &middot; Annual operations</p>{EN_IG_SVG[:-6]}<a href="{WA_URL}" target="_blank" rel="noopener noreferrer" aria-label="Think BIG on WhatsApp">{WA_SVG}</a></div></div><div class="tb-f-links">{footer_links}<a href="{WA_URL}" target="_blank" rel="noopener noreferrer">Think BIG on WhatsApp &#x2197;</a><!-- TB:TELEGRAM:RESERVED --></div><div class="tb-copy"><span>&copy; 2026 Think BIG &middot; Taiwan<br>Think BIG Make it Real CO., LTD.｜Unified Business No. 62136066<br>B1-6, No. 167, Wuquan S. Rd., South Dist., Taichung City 402011, Taiwan｜AI@thinkbigtw.com</span><div class="tb-legal"><a href="/en/about/">About Think BIG</a><a href="/en/guides/glossary/">Glossary</a><a href="/en/privacy/">Privacy Policy</a><a href="#cookie-settings">Cookie settings</a><a href="/en/terms/">Terms of Service</a><a href="/en/contact/">Contact Us</a><a href="/en/faq/">FAQ</a><a href="{zh_url}" lang="zh-Hant">中文</a></div></div></footer>
 <!-- TB:FOOTER:END -->'''
  return nav,footer
 
@@ -111,7 +115,7 @@ EN_PREFIXES=('en/','portfolio/en/')
 # keep their application layout. Brand image metadata is updated separately.
 for p in ROOT.rglob('*.html'):
  rel=p.relative_to(ROOT).as_posix()
- if rel.startswith(('meeting/','clawland/','tbos/','v2/','puig/')) or rel in ['og-image.html','google1d7d25342b26d0e8.html']:continue
+ if rel.startswith(('meeting/','clawland/','tbos/','v2/','puig/','bearsay/','start/')) or rel in ['og-image.html','google1d7d25342b26d0e8.html','index.html']:continue
  original=p.read_text()
  s=original
  if '<body' not in s:continue
@@ -121,6 +125,7 @@ for p in ROOT.rglob('*.html'):
  s=re.sub(r'\n?<!-- TB:FOOTER:START -->.*?<!-- TB:FOOTER:END -->\s*','',s,flags=re.S)
  s=re.sub(r'<footer\b[^>]*\bid="tb-footer".*?</footer>','',s,flags=re.S)
  is_english=any(rel.startswith(pre) for pre in EN_PREFIXES)
+ is_homepage=(rel=='index.html')
  if is_english:
   # Remove any legacy standalone English nav elements left in page body
   s=re.sub(r'<nav\b[^>]*\bid="tb-nav"[^>]*>.*?</nav>','',s,flags=re.S)
@@ -136,15 +141,21 @@ for p in ROOT.rglob('*.html'):
  else:
   # Chinese pages: standard chrome
   s=re.sub(r'<!-- TB:PERSONAL:START -->.*?<!-- TB:PERSONAL:END -->','',s,flags=re.S)
-  s=re.sub(r'(<body\b[^>]*>)',lambda m:m[1]+'\n'+nav,s,count=1)
-  s=s.replace('</body>',footer.replace('href="/tbos/en/" lang="en"','href="'+get_en_dest(rel)+'" lang="en"')+'\n</body>')
-  if rel.startswith(PERSONAL):
+  # Homepage uses a custom hand-coded nav; skip nav insertion to avoid a double nav bar.
+  if not is_homepage:
+   s=re.sub(r'(<body\b[^>]*>)',lambda m:m[1]+'\n'+nav,s,count=1)
+  en_dest=get_en_dest(rel)
+  _footer=footer.replace('href="/tbos/en/" lang="en"','href="'+en_dest+'" lang="en"') if en_dest else re.sub(r'<a href="/tbos/en/"[^>]*>English</a>','',footer)
+  s=s.replace('</body>',_footer+'\n</body>')
+  if not is_homepage and rel.startswith(PERSONAL):
    personal='<div class="tb-personal-context"><a href="/pricing/personal/">個人方案專區</a><span>個人 AI 助理與工作流程服務。</span></div>'
    s=s.replace('<!-- TB:NAV:END -->','<!-- TB:NAV:END --><!-- TB:PERSONAL:START -->'+personal+'<!-- TB:PERSONAL:END -->')
    if not has_style(s,'/assets/brand/personal.css'):s=s.replace('</head>','<link rel="stylesheet" href="/assets/brand/personal.css"></head>')
- if not has_style(s,'/assets/brand/chrome.css'):s=s.replace('</head>','<link rel="stylesheet" href="/assets/brand/chrome.css">\n</head>')
- if not has_style(s,'/assets/homesplit/apple.css'):s=s.replace('</head>','<link rel="stylesheet" href="/assets/homesplit/apple.css">\n</head>')
- if '/nav.js' not in s:s=s.replace('</body>','<script src="/nav.js" defer></script>\n</body>')
+ # Homepage has its own CSS/JS; shared chrome styles and nav.js are not applied to it.
+ if not is_homepage:
+  if not has_style(s,'/assets/brand/chrome.css'):s=s.replace('</head>','<link rel="stylesheet" href="/assets/brand/chrome.css">\n</head>')
+  if not has_style(s,'/assets/homesplit/apple.css'):s=s.replace('</head>','<link rel="stylesheet" href="/assets/homesplit/apple.css">\n</head>')
+  if '/nav.js' not in s:s=s.replace('</body>','<script src="/nav.js" defer></script>\n</body>')
  if s != original:
   changed.append(rel)
   if not CHECK:p.write_text(s)

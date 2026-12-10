@@ -1,0 +1,174 @@
+/* ─────────────────────────────────────────────────────────────
+   newspaper.css  —  global inner-page newspaper override layer
+   Loaded on all staged inner pages via <link> after site CSS.
+   Uses !important throughout to override inline page styles.
+   ───────────────────────────────────────────────────────────── */
+
+/* 1 ── Zero border-radius on all site components ── */
+.pp-btn, .pp-btn-ghost,
+.pp-assure, .pp-compare, .pp-intro, .pp-tag,
+.dp-card, .dp-card *,
+.pc-wrap, .pc-track, .pc-slide, .pc-slide img, .pc-slide video, .pc-dot, .pc-thumb,
+.home-button, .plan-card, .tb-tag, .plan-tag,
+.cta-btn, .track-tag, .track-btn,
+.ov-list li,
+.picker, .picker label,
+.lead-card, .door,
+.tb-line-dock,
+#tb-ai-launcher, #tb-ai-advisor,
+[class*="ask-ai"], [id*="ask-ai"],
+[class*="-card"], [class*="-panel"], [class*="-box"],
+[class*="badge"], [class*="pill"], [class*="chip"],
+[class*="tag"]:not(.np-label-tag),
+button:not(.np-int-cta), input, select, textarea,
+img, figure, video,
+.enterprise-subnav, .enterprise-subnav a,
+.local-consult,
+.tb-line-dock svg {
+  border-radius: 0 !important;
+}
+
+/* 2 ── CTA colors: primary → #B8477A, secondary → black thin border ── */
+/* Primary buttons */
+.pp-btn:not(.pp-btn-ghost),
+.cta-btn:not(.contact-btn):not([class*="ghost"]) {
+  background: #B8477A !important;
+  color: #fff !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+.pp-btn:not(.pp-btn-ghost):hover,
+.cta-btn:not(.contact-btn):hover {
+  background: #9e3a67 !important;
+}
+/* Ghost / secondary buttons */
+.pp-btn-ghost,
+.cta-btn.contact-btn {
+  background: transparent !important;
+  color: #111118 !important;
+  border: 1px solid #111118 !important;
+  box-shadow: none !important;
+}
+.pp-btn-ghost:hover, .cta-btn.contact-btn:hover {
+  background: #EAE9E5 !important;
+  color: #111118 !important;
+}
+/* Kill orange accent (#e8422a etc.) from site design system */
+.pc-dot[aria-current="true"] {
+  background: #B8477A !important;
+  border-color: #B8477A !important;
+}
+.pc-track:focus-visible { outline-color: #B8477A !important; }
+.pp-intro { border-left-color: #B8477A !important; }
+.dp-ico, .pp-links a { color: #B8477A !important; }
+a:not([class]) { color: #B8477A !important; }
+a:not([class]):hover { color: #9e3a67 !important; }
+
+/* 3 ── Body text: left-align, 68ch max-width ── */
+p, li, dd, blockquote,
+.tb-definition, .tb-definition-note,
+.dp-desc, .pp-desc {
+  text-align: left !important;
+  max-width: 68ch;
+}
+/* Preserve masthead center */
+.np-int-title, .np-int-topbar { text-align: unset !important; max-width: none; }
+
+/* 4 ── Cards → thin-border, no shadow ── */
+.dp-card, .pp-assure, .pp-compare,
+[class*="-card"], [class*="-panel"] {
+  box-shadow: none !important;
+  border: 1px solid #111118 !important;
+  background: #F5F4F0 !important;
+}
+
+/* 5 ── Images → thin black border ── */
+main img:not([alt*="Think BIG"]):not([class*="brand"]):not([width="20"]):not([width="22"]):not([width="18"]):not([height="20"]):not([height="22"]) {
+  border: 1px solid #111118 !important;
+  display: block;
+}
+figcaption, .caption {
+  font-size: 11px !important;
+  color: #5D5D6A !important;
+  font-family: 'Noto Sans TC', sans-serif !important;
+  margin-top: 4px !important;
+  text-align: left !important;
+}
+
+/* 6 ── Sub-nav → newspaper column label row ── */
+.enterprise-subnav {
+  background: #F5F4F0 !important;
+  border-top: 1px solid #111118 !important;
+  border-bottom: 1px solid #111118 !important;
+  box-shadow: none !important;
+  padding: 0 clamp(16px,3vw,40px) !important;
+  display: flex !important;
+  align-items: stretch !important;
+  min-height: 36px !important;
+  gap: 0 !important;
+}
+.enterprise-subnav > div {
+  display: flex !important;
+  flex: 1 !important;
+}
+.enterprise-subnav a {
+  padding: 0 14px !important;
+  display: flex !important;
+  align-items: center !important;
+  font-size: 12px !important;
+  font-family: 'Noto Sans TC', sans-serif !important;
+  color: #111118 !important;
+  text-decoration: none !important;
+  border: none !important;
+  border-right: 1px solid #D0CECC !important;
+  background: transparent !important;
+}
+.enterprise-subnav a:hover { background: #EAE9E5 !important; }
+.enterprise-subnav .local-title {
+  font-weight: 700 !important;
+  border-right: 1px solid #111118 !important;
+  letter-spacing: .01em !important;
+}
+.enterprise-subnav .local-consult {
+  margin-left: auto !important;
+  border-right: none !important;
+  border-left: 1px solid #111118 !important;
+  color: #B8477A !important;
+}
+.enterprise-subnav .local-consult:hover { color: #9e3a67 !important; }
+
+/* 7 ── LINE dock → square, thin border, paper bg (keep LINE green on icon) ── */
+.tb-line-dock {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  border: 1px solid #111118 !important;
+  background: #F5F4F0 !important;
+  color: #111118 !important;
+}
+/* Wrap the LINE icon in a small green square */
+.tb-line-dock svg {
+  background: #06C755 !important;
+  padding: 2px !important;
+  flex-shrink: 0 !important;
+}
+/* Text label next to icon stays black */
+.tb-line-dock span, .tb-line-dock em { color: #111118 !important; }
+
+/* 8 ── Mobile label bar: hide descriptive text, keep tag + number ── */
+@media(max-width:768px){
+  .np-int-label-bar > div > span:not(.np-label-tag){ display:none !important; }
+}
+
+/* 9 ── General polish ── */
+/* Remove all box-shadows from card-like elements */
+[class*="-card"], [class*="-panel"], .pp-assure, .pp-compare,
+.ov-list li, .door, .picker, .dp-card {
+  box-shadow: none !important;
+}
+/* Carousel navigation arrows */
+.pc-nav {
+  border: 1px solid #111118 !important;
+  background: #F5F4F0 !important;
+  color: #111118 !important;
+  box-shadow: none !important;
+}
