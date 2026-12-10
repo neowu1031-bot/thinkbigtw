@@ -35,7 +35,7 @@ const BRAND_PINK  = '#eea4bb';  // --brand（點綴色）
 const BRAND_PAPER = '#f7f6f2';  // --paper（body / footer 背景）
 
 // ── 外部連結（固定） ──────────────────────────────────────────────────────
-const SHOPEE_URL      = 'https://shopee.tw/shop/105010395';
+const LINE_OA_URL     = 'https://lin.ee/n5KW430';
 const PORTFOLIO_URL   = 'https://thinkbigtw.com/portfolio/';
 const CONTACT_URL     = 'https://thinkbigtw.com/contact/';
 const ENTERPRISE_URL  = 'https://thinkbigtw.com/enterprise/';
@@ -68,7 +68,7 @@ export const WELCOME_FLEX_BODY =
  * 未知網域回傳 null（由呼叫端記 log、不建立按鈕）。
  *
  * 優先序：/enterprise/start > /enterprise/ > /pricing/personal > /pricing/ >
- *          /portfolio/ > /contact/ > 其他 thinkbigtw.com > shopee.tw
+ *          /portfolio/ > /contact/ > 其他 thinkbigtw.com > lin.ee
  *
  * @param {string} url
  * @returns {string|null} 按鈕標籤
@@ -79,7 +79,7 @@ export function urlToLabel(url) {
     const host = u.hostname.toLowerCase().replace(/^www\./, '');
     const path = u.pathname;
 
-    if (host === 'shopee.tw') return '蝦皮賣場';
+    if (host === 'lin.ee') return 'LINE 洽詢';
 
     if (host === 'thinkbigtw.com') {
       if (path.startsWith('/book/'))            return '選擇預約時間';
@@ -110,7 +110,7 @@ export function urlToLabel(url) {
  *  4. 移除後行尾留有冒號的殘句（如「・企業 AI 導入：」）→ 整行清掉
  *  5. 連續空行壓成一行；去除首尾空行
  *
- * 已知掃描域名：thinkbigtw.com、shopee.tw、lin.ee
+ * 已知掃描域名：thinkbigtw.com、lin.ee
  * 其他域名：URL 從內文移除，但不加入 foundUrls（記 log）
  *
  * @param {string} text
@@ -120,7 +120,7 @@ export function stripUrls(text) {
   if (typeof text !== 'string') return { cleanText: String(text ?? ''), foundUrls: [] };
 
   const foundUrls = [];
-  const KNOWN_HOSTS = new Set(['thinkbigtw.com', 'shopee.tw', 'lin.ee']);
+  const KNOWN_HOSTS = new Set(['thinkbigtw.com', 'lin.ee']);
 
   /** 收集 URL：已知域名加入 foundUrls；其他記 log 不加入。 */
   function collectUrl(url) {
@@ -217,7 +217,7 @@ export function detectIntent(text) {
 
   const enterprisePattern = /企業|公司|組織|部門|導入|多人|跨部門|企業版|合作方案|評估|B2B/i;
   const portfolioPattern  = /案例|作品集|客戶案例|portfolio|實績/i;
-  const personalPattern   = /個人方案|個人版|個人計畫|蝦皮|購買|訂閱|月費|方案介紹|選購/;
+  const personalPattern   = /個人方案|個人版|個人計畫|購買|訂閱|月費|方案介紹|選購/;
 
   if (enterprisePattern.test(text)) return 'enterprise';
   if (portfolioPattern.test(text))  return 'portfolio';
@@ -276,7 +276,7 @@ export function buildButtons(intent) {
       return [makeUriButton('預約需求訪談', CONTACT_URL, true)];
     case 'personal':
       return [
-        makeUriButton('蝦皮賣場', SHOPEE_URL, true),
+        makeUriButton('LINE 詢問下單', LINE_OA_URL, true),
         makeMessageButton('人工客服', '人工客服'),
       ];
     case 'portfolio':

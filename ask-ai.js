@@ -8,7 +8,6 @@
   // 一鍵三連（SSOT 同開發信）
   const SOCIAL_LINKS = [
     { label: 'IG 追蹤', icon: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.6"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>', href: 'https://www.instagram.com/think_big_ai/?utm_source=site-chat' },
-    { label: '蝦皮賣場', icon: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4C5.4 4 4 5.4 4 7s1.4 3 3 3 3-1.4 3-3-1.4-3-3-3zm10 0c-1.6 0-3 1.4-3 3s1.4 3 3 3 3-1.4 3-3-1.4-3-3-3zM4 17c0-1.6 1.4-3 3-3h10c1.6 0 3 1.4 3 3v.5a.5.5 0 0 1-.5.5H4.5a.5.5 0 0 1-.5-.5V17z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>', href: 'https://shopee.tw/shop/105010395?utm_source=site-chat' },
     { label: 'LINE 聯繫', icon: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.4 1.3 4.6 3.4 6.1-.2.8-.7 2.9-.8 3.3 0 0 0 .1.1.1.1 0 .1 0 .2-.1l3.9-2.4C9.8 18.3 10.9 18.4 12 18.4c5.5 0 10-3.6 10-8s-4.5-7.4-10-7.4z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>', href: line },
   ];
   const css = document.createElement('link');

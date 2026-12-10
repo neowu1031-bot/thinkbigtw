@@ -558,8 +558,7 @@ test('T39: urlToLabel 路徑對應表', () => {
   assert.equal(urlToLabel('https://thinkbigtw.com/portfolio/'),          '導入案例');
   assert.equal(urlToLabel('https://thinkbigtw.com/contact/'),            '預約需求訪談');
   assert.equal(urlToLabel('https://thinkbigtw.com/'),                    '官網');
-  assert.equal(urlToLabel('https://shopee.tw/shop/105010395'),           '蝦皮賣場');
-  assert.equal(urlToLabel('https://lin.ee/abc123'),                       null);
+  assert.equal(urlToLabel('https://lin.ee/abc123'),                       'LINE 洽詢');
   assert.equal(urlToLabel('https://google.com/'),                         null);
 });
 
