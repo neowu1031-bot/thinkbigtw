@@ -60,12 +60,12 @@ def _zh_counterpart(rel):
  return None
 
 def get_en_dest(rel):
- """Chinese page -> its English counterpart; falls back to the English home page."""
- if rel=='index.html':return '/en/'
+ """Chinese page -> its English counterpart URL; None if no English version exists."""
+ if rel=='index.html':return '/en/' if (ROOT/'en/index.html').exists() else None
  if rel in ('privacy.html','terms.html'):return '/en/'+rel[:-5]+'/'
  if rel.startswith('portfolio/') and (ROOT/'portfolio/en/index.html').exists() and rel=='portfolio/index.html':return '/portfolio/en/'
  d=rel[:-10] if rel.endswith('index.html') else None
- if d is None:return '/en/'
+ if d is None:return None
  d=d.strip('/')
  if d=='services/ai-visibility':return '/en/services/seo-geo/'
  if (ROOT/d/'en/index.html').exists():return '/'+d+'/en/'
@@ -73,7 +73,7 @@ def get_en_dest(rel):
  if d.startswith('library/'):cands.append(d[len('library/'):])
  for c in cands:
   if (ROOT/'en'/c/'index.html').exists():return '/en/'+c+'/'
- return '/en/'
+ return None
 
 def chrome():
  nav_links=''.join(f'<a href="{url}"'+(' class="tb-info-start"' if name=='導入流程' else '')+f'>{name}</a>' for name,url in LINKS)
@@ -125,6 +125,7 @@ for p in ROOT.rglob('*.html'):
  s=re.sub(r'\n?<!-- TB:FOOTER:START -->.*?<!-- TB:FOOTER:END -->\s*','',s,flags=re.S)
  s=re.sub(r'<footer\b[^>]*\bid="tb-footer".*?</footer>','',s,flags=re.S)
  is_english=any(rel.startswith(pre) for pre in EN_PREFIXES)
+ is_homepage=(rel=='index.html')
  if is_english:
   # Remove any legacy standalone English nav elements left in page body
   s=re.sub(r'<nav\b[^>]*\bid="tb-nav"[^>]*>.*?</nav>','',s,flags=re.S)
@@ -140,15 +141,21 @@ for p in ROOT.rglob('*.html'):
  else:
   # Chinese pages: standard chrome
   s=re.sub(r'<!-- TB:PERSONAL:START -->.*?<!-- TB:PERSONAL:END -->','',s,flags=re.S)
-  s=re.sub(r'(<body\b[^>]*>)',lambda m:m[1]+'\n'+nav,s,count=1)
-  s=s.replace('</body>',footer.replace('href="/tbos/en/" lang="en"','href="'+get_en_dest(rel)+'" lang="en"')+'\n</body>')
-  if rel.startswith(PERSONAL):
+  # Homepage uses a custom hand-coded nav; skip nav insertion to avoid a double nav bar.
+  if not is_homepage:
+   s=re.sub(r'(<body\b[^>]*>)',lambda m:m[1]+'\n'+nav,s,count=1)
+  en_dest=get_en_dest(rel)
+  _footer=footer.replace('href="/tbos/en/" lang="en"','href="'+en_dest+'" lang="en"') if en_dest else re.sub(r'<a href="/tbos/en/"[^>]*>English</a>','',footer)
+  s=s.replace('</body>',_footer+'\n</body>')
+  if not is_homepage and rel.startswith(PERSONAL):
    personal='<div class="tb-personal-context"><a href="/pricing/personal/">個人方案專區</a><span>個人 AI 助理與工作流程服務。</span></div>'
    s=s.replace('<!-- TB:NAV:END -->','<!-- TB:NAV:END --><!-- TB:PERSONAL:START -->'+personal+'<!-- TB:PERSONAL:END -->')
    if not has_style(s,'/assets/brand/personal.css'):s=s.replace('</head>','<link rel="stylesheet" href="/assets/brand/personal.css"></head>')
- if not has_style(s,'/assets/brand/chrome.css'):s=s.replace('</head>','<link rel="stylesheet" href="/assets/brand/chrome.css">\n</head>')
- if not has_style(s,'/assets/homesplit/apple.css'):s=s.replace('</head>','<link rel="stylesheet" href="/assets/homesplit/apple.css">\n</head>')
- if '/nav.js' not in s:s=s.replace('</body>','<script src="/nav.js" defer></script>\n</body>')
+ # Homepage has its own CSS/JS; shared chrome styles and nav.js are not applied to it.
+ if not is_homepage:
+  if not has_style(s,'/assets/brand/chrome.css'):s=s.replace('</head>','<link rel="stylesheet" href="/assets/brand/chrome.css">\n</head>')
+  if not has_style(s,'/assets/homesplit/apple.css'):s=s.replace('</head>','<link rel="stylesheet" href="/assets/homesplit/apple.css">\n</head>')
+  if '/nav.js' not in s:s=s.replace('</body>','<script src="/nav.js" defer></script>\n</body>')
  if s != original:
   changed.append(rel)
   if not CHECK:p.write_text(s)
