@@ -20,6 +20,6 @@
 兩者擅長不同，可以一起用。要長時間運作又想費用可控，開源 AI Agent（OpenClaw 龍蝦、Hermes）可自選模型、依用量付費、24 小時常駐；大模型品牌推出的 AI Agent 很適合拿來協作。詳細介紹見 https://thinkbigtw.com/guides/ai-agents/
 
 ## 方案異動紀錄
-- 個人方案 2026-10-19 起改為本地大模型 AI Agent 搭建，11-09 起名稱同蝦皮；已購方案不受影響。
-- 入門方案 2026-09-29 停售；SUPERSOLO 已終止。現行個人方案見蝦皮賣場（https://shopee.tw/shop/105010395），年約分尊榮年約與旗艦年約；主力為企業本地大模型＋AI Agent。
+- 個人方案 2026-10-19 起改為本地大模型 AI Agent 搭建；已購方案不受影響。
+- 入門方案 2026-09-29 停售；SUPERSOLO 已終止。現行個人方案請加 LINE 洽詢下單，詳情見 /pricing/personal/；年約分尊榮年約與旗艦年約；主力為企業本地大模型＋AI Agent。
 - 協作會議室限雙 Agent 搭建（記憶互通），單 Agent 不含。

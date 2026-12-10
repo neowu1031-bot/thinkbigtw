@@ -15,4 +15,4 @@ AMD Ryzen AI Max 系列統一記憶體機：Ryzen AI Max+ 395 64GB（Windows）�
 Mac（Apple M 系列）、Windows／Linux＋NVIDIA 獨立顯卡、AMD Ryzen AI Max 統一記憶體機都可以評估。Mac 16GB 實測可用但較慢（一題約 25–35 秒）；其他級距為推估。請傳規格截圖，工程師評估本地或雲端；規格不足改雲端，同方案同價格。
 
 ### 要怎麼看電腦規格、傳什麼截圖？
-Mac：點蘋果選單 →「關於這台 Mac」截圖，再截硬碟剩餘空間。Windows：按 Ctrl＋Shift＋Esc →「效能」，CPU、記憶體、GPU 三頁各截一張，再截硬碟剩餘空間。透過蝦皮聊聊或 LINE 傳給我們。
+Mac：點蘋果選單 →「關於這台 Mac」截圖，再截硬碟剩餘空間。Windows：按 Ctrl＋Shift＋Esc →「效能」，CPU、記憶體、GPU 三頁各截一張，再截硬碟剩餘空間。透過 LINE 傳給我們（https://lin.ee/n5KW430）。

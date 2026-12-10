@@ -25,7 +25,7 @@ const BARE_NUMBER = /(?<![\d.\/:#A-Za-z-])(?:\d{1,3}(?:[,，]\d{3})+|\d{3,7})(?!
 // 官網公開定價白名單：僅匹配 NT$ 前綴、前後無額外數字或單位，合法報價不觸發 MONEY 防線。
 // 前面排除：英數字、$ ＄ . , ；後面排除：數字、千分位後接數字、萬千億百萬 kKMBbn + 英文大數詞 + 算式符號/per。
 const OFFICIAL_PRICE = /(?<![\w$＄.,，])NT\s?\$\s?(?:7[,，]?840|17[,，]?920|39[,，]?910|35[,，]?910|48[,，]?010|43[,，]?010|52[,，]?600)(?!\d|[,，.]\d|\s*(?:萬|千|億|百萬|[kKmMBb]\b|billion\b|million\b|thousand\b|bn\b|mn\b|per\b|[×xX*\/]))/gi;
-const ALLOWED_NUMBERS = /62136066|thinkbigtw\.com\S*|lin\.ee\/\S+|shopee\.tw\/\S+|https?:\/\/\S+/g;
+const ALLOWED_NUMBERS = /62136066|thinkbigtw\.com\S*|lin\.ee\/\S+|https?:\/\/\S+/g;
 
 export function quotesPrice(reply, latestUser = '') {
   const text = String(reply || '').replace(OFFICIAL_PRICE, ' ').replace(ALLOWED_NUMBERS, ' ');

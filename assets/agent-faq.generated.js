@@ -83,7 +83,7 @@ window.TB_AGENT_FAQ = [
   {
     "id": "12",
     "question": "要多少錢？",
-    "answer": "依產業現況評估，告訴我產業、有無官網、怎麼聯絡你，同事幫你評估。體檢由我們代做，蝦皮可下單：https://shopee.tw/product/105010395/49968751584"
+    "answer": "依產業現況評估，告訴我產業、有無官網、怎麼聯絡你，同事幫你評估。體檢由我們代做，請加 LINE 洽詢下單：https://lin.ee/n5KW430"
   },
   {
     "id": "12",
@@ -98,6 +98,6 @@ window.TB_AGENT_FAQ = [
   {
     "id": "22",
     "question": "要怎麼看電腦規格、傳什麼截圖？",
-    "answer": "Mac：點蘋果選單 →「關於這台 Mac」截圖，再截硬碟剩餘空間。Windows：按 Ctrl＋Shift＋Esc →「效能」，CPU、記憶體、GPU 三頁各截一張，再截硬碟剩餘空間。透過蝦皮聊聊或 LINE 傳給我們。"
+    "answer": "Mac：點蘋果選單 →「關於這台 Mac」截圖，再截硬碟剩餘空間。Windows：按 Ctrl＋Shift＋Esc →「效能」，CPU、記憶體、GPU 三頁各截一張，再截硬碟剩餘空間。透過 LINE 傳給我們（https://lin.ee/n5KW430）。"
   }
 ];
