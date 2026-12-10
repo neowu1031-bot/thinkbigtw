@@ -2,6 +2,7 @@ import { handleThinkBig } from './thinkbig.js';
 import { withAiBudget, laneForPath, LANE_CUSTOMER } from './ai-budget.js';
 export { AiBudget } from './ai-budget.js';
 import { handleLineWebhook, handleLinePushAnswer, handleLineScheduled } from './line-webhook.js';
+import { sendBookingReminders } from './booking.js';
 import { handleLineGroupPush } from './line-group.js';
 
 /**
@@ -2809,6 +2810,7 @@ Beta ${r.beta || '?'} / 52 週高 $${r.fiftyTwoWeekHigh || '?'} / 52 週低 $${r
   // P6: Cron Trigger — 每 10 分鐘掃描並清理閒置 LINE 對話
   async scheduled(event, env, ctx) {
     ctx.waitUntil(handleLineScheduled(env));
+    ctx.waitUntil(sendBookingReminders(env));
   },
 };
 

@@ -45,6 +45,7 @@ export function isBookableSlot(date, time, nowMs = Date.now()) {
   return slotStartMs(date, time) - nowMs >= MIN_NOTICE_MS;
 }
 
+const remindKey = (date, time) => `booking:remind:${date}T${time}`;
 const slotKey = (date, time) => `booking:slot:${date}T${time}`;
 const TOKEN_RE = /^[A-Za-z0-9_-]{16,64}$/;
 
@@ -160,9 +161,46 @@ export async function createBooking(body, env, writeInquiry, nowMs = Date.now(),
   if (data.token) await kv.delete('booking:token:' + data.token); // 代碼用過即失效（AEGIS L2）
   // 確認訊息：沿用 6D uidmap（keyHash → userId，7 天）推播，查不到就略過
   const pushTo = line?.keyHash ? await kv.get('uidmap:' + line.keyHash) : null;
+  if (line?.keyHash) {
+    // 提醒用：只存 keyHash 與稱呼，送出時才查 uidmap；時段過後一天自動刪除
+    try { await kv.put(remindKey(data.date, data.time), JSON.stringify({ keyHash: line.keyHash, name: data.name, when }), { expirationTtl: untilSlot }); } catch { /* 提醒失敗不影響預約 */ }
+  }
   if (pushTo) {
     await pushLineConfirm(env, pushTo,
       `${data.name} 你好～已收到你的預約 🙌\n時間：${when}\n我們會在這裡傳會議連結給你。評估全程免費、不先收任何費用喔！`);
   }
   return { status: 200, body: { accepted: true, when } };
+}
+
+// ── LINE 提醒（Cron 每 10 分鐘呼叫）：開始前約 24 小時、1 小時各一次，只推給從 LINE 連結過來的人 ──
+// 台灣時間 23:00–08:00 不推；uidmap 過期（7 天）查不到就略過，不重試。
+export async function sendBookingReminders(env, nowMs = Date.now()) {
+  const kv = env.LINE_KV;
+  if (!kv || !env.LINE_CHANNEL_ACCESS_TOKEN) return { sent: 0 };
+  const hourTw = new Date(nowMs + TPE_OFFSET_MS).getUTCHours();
+  if (hourTw < 8 || hourTw >= 23) return { sent: 0 };
+  let keys = [];
+  try { keys = (await kv.list({ prefix: 'booking:remind:', limit: 1000 })).keys; } catch { return { sent: 0 }; }
+  let sent = 0;
+  for (const { name: key } of keys) {
+    const m = /^booking:remind:(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})$/.exec(key);
+    if (!m) continue;
+    const diff = slotStartMs(m[1], m[2]) - nowMs;
+    if (diff <= 0 || diff > 24 * 3600 * 1000) continue;
+    const kind = diff <= 3600 * 1000 ? 'h1' : (diff > 23 * 3600 * 1000 ? 'd1' : null);
+    if (!kind) continue;
+    const doneKey = `booking:reminded:${m[1]}T${m[2]}:${kind}`;
+    let rec = null;
+    try { if (await kv.get(doneKey)) continue; rec = await kv.get(key, 'json'); } catch { continue; }
+    if (!rec?.keyHash) continue;
+    await kv.put(doneKey, '1', { expirationTtl: 3 * 86400 }); // 先標記再送，寧可漏送一次也不重複打擾
+    const uid = await kv.get('uidmap:' + rec.keyHash);
+    if (!uid) continue;
+    const text = kind === 'd1'
+      ? `${rec.name} 你好～提醒你明天有一場 30 分鐘免費評估：\n${rec.when}\n我們會在這裡傳會議連結給你。時間不方便的話直接回覆我們就好。`
+      : `${rec.name} 你好～你的 30 分鐘免費評估大約 1 小時後開始：\n${rec.when}\n會議連結會在這裡傳給你。`;
+    await pushLineConfirm(env, uid, text);
+    sent++;
+  }
+  return { sent };
 }

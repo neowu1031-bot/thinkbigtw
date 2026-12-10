@@ -97,10 +97,10 @@ function renderTool(step){
  }
  return body;
 }
+function stripEmoji(s){return s.replace(/\uD83C[\uDC00-\uDFFF]|\uD83D[\uDC00-\uDFFF]|\uD83E[\uDC00-\uDFFF]|[\u2600-\u27BF\u2B50\uFE0F]/g,'');}
 function replyForCards(reply,steps){
- const hasCard=Array.isArray(steps)&&steps.slice(0,3).some(step=>step&&typeof step.title==='string'&&typeof step.action==='string');
- // 卡片顯示在回覆上方；沒有卡片時移除指向符號。
- return reply.replace(/👇\uFE0F?/gu,hasCard?'👆':'').trim();
+ // 移除所有 emoji，官網不顯示任何符號圖示。
+ return stripEmoji(reply).trim();
 }
 function addSteps(steps){
  if(!Array.isArray(steps))return;
