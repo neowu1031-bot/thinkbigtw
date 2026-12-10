@@ -77,7 +77,6 @@ test('T1: 企業關鍵字 → enterprise', () => {
 
 test('T2: 個人方案關鍵字 → personal', () => {
   assert.equal(detectIntent('個人方案多少錢'), 'personal');
-  assert.equal(detectIntent('想去蝦皮買'), 'personal');
   assert.equal(detectIntent('訂閱月費怎麼算'), 'personal');
 });
 
@@ -105,15 +104,15 @@ test('T5: enterprise intent → 預約需求訪談 URI /contact/', () => {
   assert.equal(buttons[0].action.type, 'uri');
 });
 
-test('T6: personal intent → 蝦皮賣場 URI + 人工客服 message', () => {
+test('T6: personal intent → LINE 詢問下單 URI + 人工客服 message', () => {
   const buttons = buildButtons('personal');
   assert.equal(buttons.length, 2);
   const labels = buttons.map(b => b.action.label);
-  assert.ok(labels.includes('蝦皮賣場'));
+  assert.ok(labels.includes('LINE 詢問下單'), `labels: ${JSON.stringify(labels)}`);
   assert.ok(labels.includes('人工客服'));
-  const shopeeBtn = buttons.find(b => b.action.label === '蝦皮賣場');
-  assert.equal(shopeeBtn.action.type, 'uri');
-  assert.ok(shopeeBtn.action.uri.startsWith('https://'));
+  const lineBtn = buttons.find(b => b.action.label === 'LINE 詢問下單');
+  assert.equal(lineBtn.action.type, 'uri');
+  assert.ok(lineBtn.action.uri.includes('lin.ee/n5KW430'));
   const humanBtn = buttons.find(b => b.action.label === '人工客服');
   assert.equal(humanBtn.action.type, 'message');
   assert.equal(humanBtn.action.text, '人工客服');

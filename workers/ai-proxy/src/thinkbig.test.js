@@ -32,17 +32,17 @@ function msg(content) {
 test('Q1 雙 Agent 多少錢 → 選到 ch07（個人方案）', () => {
   const { selected, text } = selectKnowledge(msg('雙 Agent 多少錢？'));
   assert.ok(selected.includes('07'), `expected ch07, got ${selected}`);
-  // ch07 說依需求報價（remove-prices-1001 後不含具體金額）
-  assert.ok(text.includes('依需求報價') || text.includes('蝦皮'), '文字應含「依需求報價」或「蝦皮」');
-  assert.ok(text.includes('共存版'), '文字應含「共存版」');
+  // ch07 說依需求報價（remove-prices-1001 後不含具體金額）；蝦皮已移除，改 LINE 洽詢
+  assert.ok(text.includes('依需求報價') || text.includes('LINE 洽詢'), '文字應含「依需求報價」或「LINE 洽詢」');
+  assert.ok(text.includes('記憶互通'), '文字應含雙 Agent 方案說明（記憶互通）');
 });
 
 // ── Q2：共存版多少錢 ───────────────────────────────────────────────
 test('Q2 共存版多少錢 → 選到 ch07', () => {
   const { selected, text } = selectKnowledge(msg('共存版多少錢？'));
   assert.ok(selected.includes('07'), `expected ch07, got ${selected}`);
-  assert.ok(text.includes('共存版'), '文字應含「共存版」');
-  assert.ok(text.includes('依需求報價') || text.includes('蝦皮'), '文字應含依需求報價說明');
+  assert.ok(text.includes('記憶互通'), '文字應含雙 Agent 方案說明（記憶互通）');
+  assert.ok(text.includes('依需求報價') || text.includes('LINE 洽詢'), '文字應含依需求報價說明或 LINE 洽詢');
 });
 
 // ── Q3：共存版有沒有協作會議室 ──────────────────────────────────────
@@ -66,7 +66,7 @@ test('Q4 雙 Agent 包含什麼 → 選到 ch07，文字含協作會議室說明
 test('Q5 單 Agent 搭建多少錢 → 選到 ch07，文字含依需求報價說明', () => {
   const { selected, text } = selectKnowledge(msg('單 Agent 搭建多少錢？'));
   assert.ok(selected.includes('07'), `expected ch07, got ${selected}`);
-  assert.ok(text.includes('依需求報價') || text.includes('蝦皮'), '文字應含依需求報價或蝦皮說明');
+  assert.ok(text.includes('依需求報價') || text.includes('LINE 洽詢'), '文字應含依需求報價或 LINE 洽詢說明');
 });
 
 // ── Q6：企業方案多少錢 ─────────────────────────────────────────────
@@ -93,7 +93,7 @@ test('防退化：雙 Agent + 多少錢 同時出現時 ch07 排在 ch11 前', (
 test('ch07 文字同時有共存版和雙 Agent 兩個方案', () => {
   const { selected, text } = selectKnowledge(msg('個人方案有哪些？'));
   assert.ok(selected.includes('07'), `expected ch07, got ${selected}`);
-  assert.ok(text.includes('共存版'), '共存版說明應在 ch07');
+  assert.ok(text.includes('記憶互通'), '雙 Agent 方案說明（記憶互通）應在 ch07');
   assert.ok(text.includes('雙 Agent'), '雙 Agent 說明應在 ch07');
 });
 
@@ -169,7 +169,7 @@ test('Q16 主力路徑 selectKnowledgePrimary → 全本 KB 在預算內，返�
   assert.ok(r.estimatedTokens <= KB_FULL_LIMIT, `full KB ${r.estimatedTokens} should be ≤ ${KB_FULL_LIMIT}`);
   // 所有章節都在 text 中（以 ch06 的八層框架為代表）
   assert.ok(r.text.includes('八層') || r.text.includes('八道'), '全本 KB 應含八層資安框架');
-  assert.ok(r.text.includes('共存版') && r.text.includes('雙 Agent'), '全本 KB 應含個人方案說明');
+  assert.ok(r.text.includes('記憶互通') && r.text.includes('雙 Agent'), '全本 KB 應含個人方案說明（雙 Agent／記憶互通）');
 });
 
 // ── Q17：備援路徑行為不變——企業方案問題選到 ch11 ──────────────────────
