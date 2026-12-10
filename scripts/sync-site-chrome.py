@@ -60,12 +60,12 @@ def _zh_counterpart(rel):
  return None
 
 def get_en_dest(rel):
- """Chinese page -> its English counterpart; falls back to the English home page."""
- if rel=='index.html':return '/en/'
+ """Chinese page -> its English counterpart URL; None if no English version exists."""
+ if rel=='index.html':return '/en/' if (ROOT/'en/index.html').exists() else None
  if rel in ('privacy.html','terms.html'):return '/en/'+rel[:-5]+'/'
  if rel.startswith('portfolio/') and (ROOT/'portfolio/en/index.html').exists() and rel=='portfolio/index.html':return '/portfolio/en/'
  d=rel[:-10] if rel.endswith('index.html') else None
- if d is None:return '/en/'
+ if d is None:return None
  d=d.strip('/')
  if d=='services/ai-visibility':return '/en/services/seo-geo/'
  if (ROOT/d/'en/index.html').exists():return '/'+d+'/en/'
@@ -73,7 +73,7 @@ def get_en_dest(rel):
  if d.startswith('library/'):cands.append(d[len('library/'):])
  for c in cands:
   if (ROOT/'en'/c/'index.html').exists():return '/en/'+c+'/'
- return '/en/'
+ return None
 
 def chrome():
  nav_links=''.join(f'<a href="{url}"'+(' class="tb-info-start"' if name=='導入流程' else '')+f'>{name}</a>' for name,url in LINKS)
@@ -82,7 +82,7 @@ def chrome():
 <nav id="tb-nav" aria-label="主要導覽"><a class="tb-logo" href="/" aria-label="Think BIG 首頁">{LOGO}</a><div class="tb-links">{nav_links}</div><details class="tb-menu"><summary>選單</summary><div class="tb-links">{nav_links}</div></details></nav>
 <!-- TB:NAV:END -->'''
  footer=f'''<!-- TB:FOOTER:START -->
-<footer id="tb-footer"><div><a class="tb-f-logo" href="/" aria-label="Think BIG 首頁">{LOGO}</a><p>企業 AI Agent 導入與治理。<br>地端部署・流程整合・年度維運</p>{IG_SVG}</div><div class="tb-f-links">{footer_links}<a href="https://lin.ee/n5KW430" target="_blank" rel="noopener noreferrer">LINE 洽詢 ↗</a></div><div class="tb-copy"><span>© 2026 Think BIG・台灣<br>大想成業有限公司 Think BIG Make it Real CO., LTD.｜統一編號 62136066<br>營業所：臺中市南區五權南路 167 號地下一層之 6｜AI@thinkbigtw.com</span><div class="tb-legal"><a href="/about/">關於 Think BIG</a><a href="/guides/glossary/">術語表</a><a href="/privacy.html">隱私權政策</a><a href="#cookie-settings">Cookie 設定</a><a href="/terms.html">服務條款</a><a href="/contact/">聯絡我們</a><a href="/faq/">常見問題</a><a href="/tbos/en/" lang="en">English</a></div></div></footer>
+<footer id="tb-footer"><div><a class="tb-f-logo" href="/" aria-label="Think BIG 首頁">{LOGO}</a><p>企業 AI Agent 導入與治理。<br>地端部署・流程整合・年度維運</p>{IG_SVG}</div><div class="tb-f-links">{footer_links}<a href="https://lin.ee/n5KW430" target="_blank" rel="noopener noreferrer">LINE 洽詢 ↗</a></div><div class="tb-copy"><span>© 2026 Think BIG・台灣<br>大想成業有限公司 Think BIG Make it Real CO., LTD.｜統一編號 62136066<br>營業所：臺中市南區五權南路 167 號地下一層之 6｜<a href="tel:+886908898903">0908-898-903</a>｜AI@thinkbigtw.com</span><div class="tb-legal"><a href="/about/">關於 Think BIG</a><a href="/guides/glossary/">術語表</a><a href="/privacy.html">隱私權政策</a><a href="#cookie-settings">Cookie 設定</a><a href="/terms.html">服務條款</a><a href="/contact/">聯絡我們</a><a href="/faq/">常見問題</a><a href="/tbos/en/" lang="en">English</a></div></div></footer>
 <!-- TB:FOOTER:END -->'''
  return nav,footer
 
@@ -115,7 +115,7 @@ EN_PREFIXES=('en/','portfolio/en/')
 # keep their application layout. Brand image metadata is updated separately.
 for p in ROOT.rglob('*.html'):
  rel=p.relative_to(ROOT).as_posix()
- if rel.startswith(('meeting/','clawland/','tbos/','v2/','puig/','bearsay/','start/')) or rel in ['og-image.html','google1d7d25342b26d0e8.html']:continue
+ if rel.startswith(('meeting/','clawland/','tbos/','v2/','puig/','bearsay/','start/')) or rel in ['og-image.html','google1d7d25342b26d0e8.html','index.html']:continue
  original=p.read_text()
  s=original
  if '<body' not in s:continue
@@ -125,6 +125,7 @@ for p in ROOT.rglob('*.html'):
  s=re.sub(r'\n?<!-- TB:FOOTER:START -->.*?<!-- TB:FOOTER:END -->\s*','',s,flags=re.S)
  s=re.sub(r'<footer\b[^>]*\bid="tb-footer".*?</footer>','',s,flags=re.S)
  is_english=any(rel.startswith(pre) for pre in EN_PREFIXES)
+ is_homepage=(rel=='index.html')
  if is_english:
   # Remove any legacy standalone English nav elements left in page body
   s=re.sub(r'<nav\b[^>]*\bid="tb-nav"[^>]*>.*?</nav>','',s,flags=re.S)
@@ -140,15 +141,21 @@ for p in ROOT.rglob('*.html'):
  else:
   # Chinese pages: standard chrome
   s=re.sub(r'<!-- TB:PERSONAL:START -->.*?<!-- TB:PERSONAL:END -->','',s,flags=re.S)
-  s=re.sub(r'(<body\b[^>]*>)',lambda m:m[1]+'\n'+nav,s,count=1)
-  s=s.replace('</body>',footer.replace('href="/tbos/en/" lang="en"','href="'+get_en_dest(rel)+'" lang="en"')+'\n</body>')
-  if rel.startswith(PERSONAL):
+  # Homepage uses a custom hand-coded nav; skip nav insertion to avoid a double nav bar.
+  if not is_homepage:
+   s=re.sub(r'(<body\b[^>]*>)',lambda m:m[1]+'\n'+nav,s,count=1)
+  en_dest=get_en_dest(rel)
+  _footer=footer.replace('href="/tbos/en/" lang="en"','href="'+en_dest+'" lang="en"') if en_dest else re.sub(r'<a href="/tbos/en/"[^>]*>English</a>','',footer)
+  s=s.replace('</body>',_footer+'\n</body>')
+  if not is_homepage and rel.startswith(PERSONAL):
    personal='<div class="tb-personal-context"><a href="/pricing/personal/">個人方案專區</a><span>個人 AI 助理與工作流程服務。</span></div>'
    s=s.replace('<!-- TB:NAV:END -->','<!-- TB:NAV:END --><!-- TB:PERSONAL:START -->'+personal+'<!-- TB:PERSONAL:END -->')
    if not has_style(s,'/assets/brand/personal.css'):s=s.replace('</head>','<link rel="stylesheet" href="/assets/brand/personal.css"></head>')
- if not has_style(s,'/assets/brand/chrome.css'):s=s.replace('</head>','<link rel="stylesheet" href="/assets/brand/chrome.css">\n</head>')
- if not has_style(s,'/assets/homesplit/apple.css'):s=s.replace('</head>','<link rel="stylesheet" href="/assets/homesplit/apple.css">\n</head>')
- if '/nav.js' not in s:s=s.replace('</body>','<script src="/nav.js" defer></script>\n</body>')
+ # Homepage has its own CSS/JS; shared chrome styles and nav.js are not applied to it.
+ if not is_homepage:
+  if not has_style(s,'/assets/brand/chrome.css'):s=s.replace('</head>','<link rel="stylesheet" href="/assets/brand/chrome.css">\n</head>')
+  if not has_style(s,'/assets/homesplit/apple.css'):s=s.replace('</head>','<link rel="stylesheet" href="/assets/homesplit/apple.css">\n</head>')
+  if '/nav.js' not in s:s=s.replace('</body>','<script src="/nav.js" defer></script>\n</body>')
  if s != original:
   changed.append(rel)
   if not CHECK:p.write_text(s)
