@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7V41XYLLP5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}/*tb-consent*/(function(){var D='denied',G='granted',c=null;gtag('consent','default',{ad_storage:D,ad_user_data:D,ad_personalization:D,analytics_storage:D,wait_for_update:500,region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('consent','default',{ad_storage:G,ad_user_data:G,ad_personalization:G,analytics_storage:G});gtag('set','ads_data_redaction',true);try{c=localStorage.getItem('tb_consent')}catch(e){}if(c===G||c===D)gtag('consent','update',{ad_storage:c,ad_user_data:c,ad_personalization:c,analytics_storage:c});var s=document.createElement('script');s.src='/assets/consent.js';s.async=true;document.head.appendChild(s);})();
+  gtag('js', new Date());
+  gtag('config', 'G-7V41XYLLP5');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>簡答：AI 主機每週對外曝露檢查要查什麼？七個項目清單｜Think BIG</title>
+<meta name="description" content="簡答：每週對 AI 主機做對外曝露檢查：連接埠、登入方式、內網分享、對外網址、敏感助理名單、連線金鑰效期、監聽服務，只看不改，跟上週基準比對。七項清單。">
+<link rel="canonical" href="https://thinkbigtw.com/library/qa/ai-host-weekly-exposure-check/">
+<link rel="alternate" hreflang="zh-Hant-TW" href="https://thinkbigtw.com/library/qa/ai-host-weekly-exposure-check/">
+<link rel="alternate" hreflang="x-default" href="https://thinkbigtw.com/library/qa/ai-host-weekly-exposure-check/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://thinkbigtw.com/library/qa/ai-host-weekly-exposure-check/">
+<meta property="og:title" content="簡答：AI 主機每週對外曝露檢查要查什麼？七個項目清單｜Think BIG">
+<meta property="og:description" content="簡答：每週對 AI 主機做對外曝露檢查：連接埠、登入方式、內網分享、對外網址、敏感助理名單、連線金鑰效期、監聽服務，只看不改，跟上週基準比對。七項清單。">
+<meta property="og:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
+<meta property="og:site_name" content="Think BIG!">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-10T12:00:00+08:00">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="簡答：AI 主機每週對外曝露檢查要查什麼？七個項目清單｜Think BIG">
+<meta name="twitter:description" content="簡答：每週對 AI 主機做對外曝露檢查：連接埠、登入方式、內網分享、對外網址、敏感助理名單、連線金鑰效期、監聽服務，只看不改，跟上週基準比對。七項清單。">
+<meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://thinkbigtw.com/library/qa/ai-host-weekly-exposure-check/#article",
+   "headline": "AI 主機每週對外曝露檢查要查什麼？",
+   "description": "每週對 AI 主機做對外曝露檢查：連接埠、登入方式、內網分享、對外網址、敏感助理名單、連線金鑰效期、監聽服務。只看不改，跟上週基準比對。七項清單。",
+   "keywords": "AI 主機, 對外曝露, 資安檢查, 連接埠, 偵測, Think BIG",
+   "author": {
+    "@type": "Organization",
+    "name": "Think BIG 問答圖書館",
+    "url": "https://thinkbigtw.com/library/qa/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://thinkbigtw.com/#organization",
+    "name": "大想成業有限公司",
+    "url": "https://thinkbigtw.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
+    }
+   },
+   "datePublished": "2026-12-10T12:00:00+08:00",
+   "dateModified": "2026-12-10T12:00:00+08:00",
+   "url": "https://thinkbigtw.com/library/qa/ai-host-weekly-exposure-check/",
+   "mainEntityOfPage": "https://thinkbigtw.com/library/qa/ai-host-weekly-exposure-check/",
+   "inLanguage": "zh-Hant-TW",
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "問答圖書館",
+    "url": "https://thinkbigtw.com/library/qa/"
+   },
+   "citation": [
+    "https://www.nist.gov/cyberframework"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://thinkbigtw.com/library/qa/ai-host-weekly-exposure-check/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "AI 主機每週對外曝露檢查要查什麼？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "七個項目：一、從外部看得到哪些連接埠開著；二、登入方式是否只接受金鑰認證、是否停用最高權限帳號直接登入；三、AI 主機有沒有對內網做不必要的分享；四、有沒有非預期的對外網址或服務介面；五、敏感助理（高權限、可存取敏感資料的 AI Agent）名單是否有未授權的新增；六、連線金鑰（SSH 金鑰、API Token）是否在效期內、有無失效前需更新的項目；七、主機上有哪些服務在監聽。只看不改，跟上週基準比對，有差異的立即記錄並決定是否需要處理。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "對外曝露檢查要用什麼工具？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "基本的連接埠掃描可以用標準網路工具從外部網路執行，確認哪些連接埠對外可見。登入方式可以查閱系統設定。重要的是固定頻率執行，並有基準紀錄可以比對，不是工具本身。"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "首頁",
+     "item": "https://thinkbigtw.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Library",
+     "item": "https://thinkbigtw.com/library/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "問答圖書館",
+     "item": "https://thinkbigtw.com/library/qa/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "AI 主機每週對外曝露檢查要查什麼",
+     "item": "https://thinkbigtw.com/library/qa/ai-host-weekly-exposure-check/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<style>
+  :root{--bg:#f3f3ef;--card:#fbfbf8;--ink:#1a211f;--ink-soft:#5a635f;--line:#daded7;--accent:#1f5f5b;--accent-soft:#e3ece9;--gold:#9a7b35;--serif:'Noto Serif TC',Georgia,serif;--sans:'Noto Sans TC','Helvetica Neue',Arial,sans-serif;}
+  @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13181a;--card:#1b2224;--ink:#e7ece9;--ink-soft:#97a09b;--line:#2b3335;--accent:#5cb8af;--accent-soft:#1d2e2d;--gold:#c6a862;color-scheme:dark;}}
+  *{box-sizing:border-box}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.8;-webkit-font-smoothing:antialiased;margin:0}
+  .wrap{max-width:760px;margin:0 auto;padding-block:40px 64px;padding-left:20px;padding-right:20px}
+  .back-link{display:inline-block;font-size:13px;color:var(--accent);text-decoration:none;margin-bottom:20px;letter-spacing:.04em}.back-link:hover{text-decoration:underline}
+  .qa-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+  .qa-top .cat{color:var(--accent);font-weight:700}.qa-top .no{color:var(--ink-soft);font-family:var(--serif);font-weight:700;letter-spacing:.1em}
+  h1.q{font-family:var(--serif);font-weight:900;font-size:clamp(25px,6vw,36px);line-height:1.35;margin:0 0 12px;text-wrap:balance}
+  .byline{font-size:12.5px;color:var(--ink-soft);margin:0 0 24px;font-variant-numeric:tabular-nums}
+  .answer{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:20px 22px;margin:0 0 30px}
+  .lede{display:block;font-size:11px;letter-spacing:.16em;font-weight:700;color:var(--accent);margin-bottom:8px}
+  .answer p,.answer ul,.answer ol{margin:0 0 10px;font-size:16.5px;font-weight:500}.answer p:last-child,.answer ul:last-child,.answer ol:last-child{margin-bottom:0}
+  .body h2{font-family:var(--serif);font-weight:900;font-size:21px;line-height:1.4;margin:34px 0 12px;padding-top:12px;border-top:1px solid var(--line);text-wrap:balance}
+  .body h2 .no{color:var(--accent);margin-right:.3em}
+  .body p{margin:0 0 14px;font-size:16px}
+  .body ul,.body ol{margin:0 0 14px;padding-left:1.4em}.body li{margin-bottom:6px}
+  .body a,.brand a,.sources a,.related a{color:var(--accent)}
+  .tbl{overflow-x:auto;margin:0 0 16px}
+  .body table{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
+  .body th{background:var(--accent-soft);font-weight:700;font-size:13px;padding:8px 10px;text-align:left;border:1px solid var(--line)}
+  .body td{padding:8px 10px;border:1px solid var(--line);vertical-align:top}
+  @media(max-width:600px){.body table{min-width:0}.body thead{display:none}.body tr{display:block;border:1px solid var(--line);border-radius:10px;margin:0 0 12px;background:var(--card)}.body td{display:block;border:0;border-top:1px dashed var(--line);padding:8px 12px}.body td:first-child{border-top:0}.body td[data-label]::before{content:attr(data-label);display:block;font-size:11px;letter-spacing:.1em;color:var(--accent);font-weight:700;margin-bottom:2px}}
+  .brand{background:var(--card);border:2px solid var(--accent);border-radius:14px;padding:22px 22px 16px;margin:36px 0 0}
+  .brand h2{font-family:var(--serif);font-weight:900;font-size:20px;margin:0 0 12px}
+  .brand p,.brand li{font-size:15.5px}.brand p{margin:0 0 12px}.brand ol{padding-left:1.3em;margin:0 0 12px}.brand li{margin-bottom:6px}
+  .brand .brand-src{font-size:12.5px;color:var(--ink-soft);border-top:1px dashed var(--line);padding-top:10px;margin-top:6px}
+  .faq{margin:36px 0 0;border-top:2px solid var(--ink);padding-top:14px}
+  .faq h2{font-family:var(--serif);font-weight:900;font-size:21px;margin:0 0 6px}
+  .faq dt{font-weight:700;font-size:16px;margin-top:16px}.faq dd{margin:4px 0 0;font-size:15px;color:var(--ink-soft)}
+  .related{margin:30px 0 0;font-size:14.5px}.related ul{padding-left:1.2em;margin:6px 0 0}
+  .sources{margin-top:30px;border-top:1px solid var(--line);padding-top:14px;font-size:12.5px;color:var(--ink-soft);line-height:1.7}
+  .sources .lede{color:var(--ink)}.sources ol{padding-left:1.3em;margin:0}.sources li{margin-bottom:4px}.sources a{word-break:break-all}
+  .disclaimer{font-size:12px;color:var(--ink-soft);margin-top:18px;line-height:1.7}
+  .colophon{text-align:center;margin-top:34px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-soft)}
+  .colophon b{font-family:var(--serif);color:var(--ink);letter-spacing:.06em}
+  .colophon .sig{display:block;margin-top:8px;color:var(--ink);font-weight:700;font-family:var(--serif);letter-spacing:.06em;font-size:13px}
+  a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+<link rel="stylesheet" href="/assets/generated/site-e284d01edacf.css">
+</head>
+<body>
+<!-- TB:NAV:START -->
+<nav id="tb-nav" aria-label="主要導覽"><a class="tb-logo" href="/" aria-label="Think BIG 首頁"><img src="/assets/brand/thinkbig-dark.png" width="1509" height="327" alt="Think BIG"></a><div class="tb-links"><a href="/enterprise/">企業導入</a><a href="/enterprise/departments/">AI 部門</a><a href="/services/ai-visibility/">SEO／AEO／GEO</a><a href="/pricing/personal/">個人方案</a><a href="/enterprise/process/" class="tb-info-start">導入流程</a><a href="/trust/">資安與治理</a><a href="/guides/">指南</a><a href="/portfolio/">作品集</a><a href="/library/">Library</a><a href="/experience/">AI 實戰體驗</a></div><details class="tb-menu"><summary>選單</summary><div class="tb-links"><a href="/enterprise/">企業導入</a><a href="/enterprise/departments/">AI 部門</a><a href="/services/ai-visibility/">SEO／AEO／GEO</a><a href="/pricing/personal/">個人方案</a><a href="/enterprise/process/" class="tb-info-start">導入流程</a><a href="/trust/">資安與治理</a><a href="/guides/">指南</a><a href="/portfolio/">作品集</a><a href="/library/">Library</a><a href="/experience/">AI 實戰體驗</a></div></details></nav>
+<!-- TB:NAV:END --><main>
+<article class="wrap">
+  <a class="back-link" href="/library/qa/">&larr; 問答圖書館</a>
+  <div class="qa-top">
+    <span class="cat">企業資安</span>
+    <span class="no">TB53</span>
+  </div>
+  <h1 class="q">AI 主機每週對外曝露檢查要查什麼？</h1>
+  <p class="byline">Think BIG 問答圖書館　·　<time datetime="2026-12-10T12:00:00+08:00">2026 年 12 月 10 日　星期三</time></p>
+
+  <section class="answer" aria-label="先說答案">
+    <span class="lede">先說答案</span>
+    <div><p>七個項目：<strong>連接埠</strong>（從外部看得到哪些開著）、<strong>登入方式</strong>（只收金鑰、停用最高權限帳號直接登入）、<strong>內網分享</strong>（有沒有不必要的對內網服務）、<strong>對外網址</strong>（有沒有非預期的對外介面）、<strong>敏感助理名單</strong>（高權限 AI Agent 有沒有未授權的新增）、<strong>連線金鑰效期</strong>（金鑰和 Token 是否即將過期）、<strong>監聽服務</strong>（主機上哪些服務在監聽）。只看不改，跟上週基準比對，有差異立即記錄。</p></div>
+  </section>
+
+  <div class="body"><h2><span class="no">一、</span>為什麼要每週查</h2>
+<p>AI 主機的對外曝露狀態不是一次設定就永遠不變的：軟體更新可能開新連接埠、設定變更可能放寬規則、新增的 AI Agent 可能帶入新的存取路徑。每週固定檢查，讓異常在造成損失前就被發現，對應 NIST CSF 偵測（Detect）功能的精神。</p>
+<p>檢查的目的是「看」，不是「改」。發現差異後先記錄，確認是有意為之的變更還是未授權的異常，再決定後續行動。</p>
+
+<h2><span class="no">二、</span>七個檢查項目</h2>
+<ol>
+<li>
+<p><strong>連接埠：從外部網路看得到哪些連接埠是開的。</strong>用標準網路工具從外部網路掃描 AI 主機，確認哪些連接埠對外可見，並對照預期的清單。出現新的開放連接埠，就是需要確認的差異。</p>
+</li>
+<li>
+<p><strong>登入方式：只接受金鑰認證、停用最高權限帳號直接登入。</strong>確認 SSH 或其他遠端登入方式是否只允許金鑰認證，密碼登入是否停用。確認最高權限帳號（如 root）是否停用遠端直接登入。</p>
+</li>
+<li>
+<p><strong>內網分享：AI 主機有沒有對內網做不必要的服務開放。</strong>AI 相關的服務介面（如模型推論介面、管理後台）是否只對需要使用的內部主機開放，而不是對整個內部網路廣播。</p>
+</li>
+<li>
+<p><strong>對外網址：有沒有非預期的對外服務介面或網址。</strong>確認 AI 主機或相關服務有沒有被配置到對外可存取的網址，包含透過反向代理或 Tunnel 工具開通的通道。</p>
+</li>
+<li>
+<p><strong>敏感助理名單：高權限、可存取敏感資料的 AI Agent 清單是否有未授權的新增。</strong>列出所有被賦予較高系統權限或能存取敏感文件的 AI Agent，確認清單跟上週相比有沒有未經審核的新增。</p>
+</li>
+<li>
+<p><strong>連線金鑰效期：SSH 金鑰、API Token、憑證是否即將到期或已過期。</strong>清查 AI 主機上使用的金鑰與憑證的效期，對快到期的提前安排更換，對已過期的立即確認狀態。</p>
+</li>
+<li>
+<p><strong>監聽服務：主機上有哪些服務在監聽網路連線。</strong>列出主機上正在監聽的服務與對應的位址，確認清單跟上週相比有沒有未預期的新增。</p>
+</li>
+</ol>
+
+<h2><span class="no">三、</span>檢查基準與記錄</h2>
+<p>每週檢查的價值在於「跟上週比對」，所以需要維護一份基準紀錄。第一次檢查的結果就是初始基準，後續每週比對差異。有差異不代表有問題，但每個差異都需要有人確認「這是有意為之的變更嗎？」，並記錄確認結果。</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>檢查頻率</th>
+<th>發現差異時</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="項目">連接埠</td>
+<td data-label="頻率">每週</td>
+<td data-label="差異處理">比對上週清單；新開連接埠立即確認來源</td>
+</tr>
+<tr>
+<td data-label="項目">登入方式</td>
+<td data-label="頻率">每週</td>
+<td data-label="差異處理">密碼登入被啟用或最高權限帳號被啟用：立即回報</td>
+</tr>
+<tr>
+<td data-label="項目">內網分享</td>
+<td data-label="頻率">每週</td>
+<td data-label="差異處理">確認是否為有授權的新增</td>
+</tr>
+<tr>
+<td data-label="項目">對外網址</td>
+<td data-label="頻率">每週</td>
+<td data-label="差異處理">非預期的對外介面：立即回報並評估關閉</td>
+</tr>
+<tr>
+<td data-label="項目">敏感助理名單</td>
+<td data-label="頻率">每週</td>
+<td data-label="差異處理">未授權的新增：立即回報</td>
+</tr>
+<tr>
+<td data-label="項目">連線金鑰效期</td>
+<td data-label="頻率">每週</td>
+<td data-label="差異處理">30 天內到期：安排更換；已過期：立即確認狀態</td>
+</tr>
+<tr>
+<td data-label="項目">監聽服務</td>
+<td data-label="頻率">每週</td>
+<td data-label="差異處理">新增的監聽服務：確認來源與必要性</td>
+</tr>
+</tbody>
+</table></div></div>
+
+  <section class="brand" aria-label="品牌資訊｜Think BIG">
+    <span class="lede">品牌資訊｜Think BIG</span>
+    <h2>Think BIG 如何協助企業建立 AI 主機的週期性檢查</h2>
+    <p>Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent 導入商。部署地端版後，我們協助企業建立週期性的對外曝露檢查程序，包含初始基準的建立、每週檢查的項目清單，以及差異發現時的處理流程。</p>
+    <p>詳見<a href="https://thinkbigtw.com/trust/">資安與治理</a>與<a href="https://thinkbigtw.com/library/qa/on-prem-ai-security-layers/">地端 AI 要做哪些資安防護</a>。</p>
+    <p class="brand-src">Think BIG 服務的實際範圍，以雙方確認的內容為準。</p>
+  </section>
+
+  <section class="faq" aria-label="常見問題">
+    <h2>常見問題</h2>
+    <dl><dt>Q1：每週檢查需要外部的滲透測試工具嗎？</dt><dd>不一定。基本的週期性曝露檢查可以用標準的網路查詢工具和系統設定檢閱完成，重點在固定頻率和基準比對。專業的滲透測試是更深度的一次性評估，兩者都有價值但用途不同。</dd><dt>Q2：「只看不改」是什麼意思？</dt><dd>意思是把週期性曝露檢查的目的限定在「確認現狀」，不在檢查過程中做任何修改。如果發現問題，把發現記錄下來，透過正式的變更程序決定是否修改。這樣可以避免倉促的改動帶來新的問題，也確保每次變更都有記錄。</dd><dt>Q3：金鑰效期要提前多久更換？</dt><dd>建議至少提前 30 天開始安排。金鑰更換需要協調使用這個金鑰的所有服務和人員，提前留出足夠的緩衝時間，避免到期前才更換造成服務中斷。</dd></dl>
+  </section>
+
+  <nav class="related" aria-label="延伸閱讀"><b>延伸閱讀</b><ul><li><a href="/library/qa/on-prem-ai-security-layers/">地端 AI 要做哪些資安防護</a></li><li><a href="/library/qa/zero-trust-ai-agent/">零信任是什麼？套用到 AI Agent 要怎麼做</a></li><li><a href="/library/qa/ai-audit-logs/">AI 系統要留哪些紀錄</a></li><li><a href="/library/qa/ai-red-teaming/">AI 紅隊測試是什麼</a></li><li><a href="/library/qa/prompt-injection-ai-agent/">提示注入是什麼</a></li><li><a href="/library/qa/ai-agent-permissions/">AI Agent 的權限要怎麼設</a></li></ul></nav>
+
+  <div class="sources">
+    <span class="lede">參考來源（連結於 2026-12-10 查證）</span>
+    <ol><li>NIST〈Cybersecurity Framework (CSF) 2.0〉偵測（Detect）功能：<a href="https://www.nist.gov/cyberframework" target="_blank" rel="noopener">nist.gov</a></li></ol>
+  </div>
+  <p class="disclaimer">本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；法規以全國法規資料庫最新條文為準，外部文件、價格與規格以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。</p>
+
+  <div class="colophon">
+    <b>問答圖書館</b>　·　<a href="/library/" style="color:inherit">Library 首頁</a>
+    <span class="sig">Think BIG, Make it Real!　大想成業有限公司</span>
+  </div>
+</article>
+</main><script src="/nav.js" defer></script>
+<script src="/ask-ai.js?v=202611121530" defer></script><!-- TB:FOOTER:START -->
+<footer id="tb-footer"><div><a class="tb-f-logo" href="/" aria-label="Think BIG 首頁"><img src="/assets/brand/thinkbig-dark.png" width="1509" height="327" alt="Think BIG"></a><p>企業 AI Agent 導入與治理。<br>地端部署・流程整合・年度維運</p><div class="tb-f-social"><a href="https://www.instagram.com/think_big_ai/" target="_blank" rel="noopener" aria-label="Instagram @think_big_ai"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a><a href="https://lin.ee/n5KW430" target="_blank" rel="noopener noreferrer" aria-label="LINE 官方帳號"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.630 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.630 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg></a><a href="https://www.youtube.com/@think_big_ai_tw" target="_blank" rel="noopener noreferrer" aria-label="YouTube @think_big_ai_tw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg></a></div></div><div class="tb-f-links"><a href="/enterprise/">企業導入</a><a href="/enterprise/departments/">AI 部門</a><a href="/services/ai-visibility/">SEO／AEO／GEO</a><a href="/pricing/personal/">個人方案</a><i class="tb-f-break" aria-hidden="true"></i><a href="/enterprise/process/">導入流程</a><a href="/trust/">資安與治理</a><a href="/guides/">指南</a><a href="/portfolio/">作品集</a><a href="/library/">Library</a><a href="/experience/">AI 實戰體驗</a><a href="https://lin.ee/n5KW430" target="_blank" rel="noopener noreferrer">LINE 洽詢 ↗</a></div><div class="tb-copy"><span>© 2026 Think BIG・台灣<br>大想成業有限公司 Think BIG Make it Real CO., LTD.｜統一編號 62136066<br>營業所：臺中市南區五權南路 167 號地下一層之 6｜AI@thinkbigtw.com</span><div class="tb-legal"><a href="/about/">關於 Think BIG</a><a href="/guides/glossary/">術語表</a><a href="/privacy.html">隱私權政策</a><a href="#cookie-settings">Cookie 設定</a><a href="/terms.html">服務條款</a><a href="/contact/">聯絡我們</a><a href="/faq/">常見問題</a></div></div></footer>
+<!-- TB:FOOTER:END -->
+</body>
+</html>
