@@ -99,3 +99,31 @@ test('防灌滿：同 Email 只能一筆、每 IP 每天 3 筆、LINE 代碼用�
 test('稱呼擋掉方向控制與零寬字元', () => {
   assert.throws(() => validateBooking({ date: '2026-11-02', time: '09:00', name: 'A\u202eB', email: 'a@b.com', consent: true }, NOW));
 });
+
+test('LINE 提醒：24 小時與 1 小時各推一次、不重複、夜間不推、未連結 LINE 不存提醒', async () => {
+  const { sendBookingReminders } = await import('./booking.js');
+  const kv = kvStub(); const env = { LINE_KV: kv, LINE_CHANNEL_ACCESS_TOKEN: 'x' };
+  const pushes = []; const realFetch = globalThis.fetch;
+  globalThis.fetch = async (u, o) => { pushes.push(JSON.parse(o.body)); return { body: { cancel() {} } }; };
+  try {
+    await kv.put('uidmap:h1', 'U123');
+    const token = await createBookingToken(kv, 'h1', 'X');
+    assert.equal((await createBooking({ date: '2026-11-03', time: '09:00', name: 'A', email: 'a@b.com', token, consent: true }, env, okWrite([]), NOW, 'ip1')).status, 200);
+    assert.equal((await createBooking({ date: '2026-11-03', time: '09:30', name: 'B', email: 'b@b.com', consent: true }, env, okWrite([]), NOW, 'ip1')).status, 200);
+    assert.ok(kv._m.has('booking:remind:2026-11-03T09:00'));
+    assert.ok(!kv._m.has('booking:remind:2026-11-03T09:30'));
+    pushes.length = 0;
+    const at = s => Date.parse(s);
+    assert.equal((await sendBookingReminders(env, at('2026-11-02T10:00:00+08:00'))).sent, 0); // 23 小時整，邊界外
+    assert.equal((await sendBookingReminders(env, at('2026-11-02T09:05:00+08:00'))).sent, 1); // 約 24h
+    assert.equal((await sendBookingReminders(env, at('2026-11-02T09:15:00+08:00'))).sent, 0); // 不重複
+    assert.equal((await sendBookingReminders(env, at('2026-11-03T08:10:00+08:00'))).sent, 1); // 約 1h
+    assert.equal(pushes.length, 2);
+    assert.match(pushes[0].messages[0].text, /明天/);
+    assert.match(pushes[1].messages[0].text, /1 小時/);
+    const night = kvStub();
+    await night.put('booking:remind:2026-11-03T09:00', JSON.stringify({ keyHash: 'h1', name: 'A', when: 'w' }));
+    await night.put('uidmap:h1', 'U1');
+    assert.equal((await sendBookingReminders({ LINE_KV: night, LINE_CHANNEL_ACCESS_TOKEN: 'x' }, at('2026-11-02T23:30:00+08:00'))).sent, 0);
+  } finally { globalThis.fetch = realFetch; }
+});
