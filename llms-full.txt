@@ -36,7 +36,7 @@ Assess 評估定義、Build 架構建置、Validate 驗證交付、Operate 治�
 
 ## 聯絡 Think BIG
 
-電子郵件：AI@thinkbigtw.com ；[LINE 諮詢](https://lin.ee/n5KW430)。
+電子郵件：AI@thinkbigtw.com ；電話：0908-898-903 ；[LINE 諮詢](https://lin.ee/n5KW430)。
 
 [Instagram](https://www.instagram.com/think_big_ai/) · [Threads](https://www.threads.com/@think_big_ai) · [YouTube](https://www.youtube.com/@think_big_ai_tw)
 
@@ -78,7 +78,7 @@ NT$48,010（含稅；續約 NT$43,010）
 
 - 不包含： 硬體、雲端大模型用量費（選雲端時由服務商另計）。
 
-[到蝦皮下單](https://shopee.tw/product/105010395/47108617097)
+[先預約訪談](https://thinkbigtw.com/contact/)　[直接到蝦皮下單](https://shopee.tw/product/105010395/47108617097)
 
 ## 最多人用 AI 做的事
 
@@ -136,7 +136,7 @@ NT$48,010（含稅；續約 NT$43,010）
 
 - 遠端安裝＋教學影片＋安裝後 7 天技術諮詢；每週維護兩套系統。
 
-- 設備以 Apple 晶片 Mac 為主，其他設備可評估。
+- 支援 Apple M 系列 Mac、Windows／Linux＋NVIDIA 獨立顯卡、AMD Ryzen AI Max 統一記憶體機；規格不足可改搭雲端大模型，同方案、同價格。
 
 - 限制：電腦要開著、不能睡眠。報表排程與告警靠電腦在線才會運作。
 
@@ -152,7 +152,9 @@ NT$48,010（含稅；續約 NT$43,010）
 
 你想得到的、合法的，我們都會盡力幫你做到。超出方案範圍的需求，訪談時會先說明可行性與費用。
 
-[到蝦皮下單](https://shopee.tw/product/105010395/47108617097)
+旗艦年約建議先完成 30 分鐘免費訪談，確認設備與需求符合後再下單。
+
+[預約免費訪談](https://thinkbigtw.com/contact/)　[直接到蝦皮下單](https://shopee.tw/product/105010395/47108617097)
 
 ---
 
@@ -1056,6 +1058,7 @@ AI@thinkbigtw.com
 
 Think BIG（大想成業有限公司），統一編號 62136066。
 營業所：臺中市南區五權南路 167 號地下一層之 6
+電話：0908-898-903
 Email：AI@thinkbigtw.com
 總部位於台灣，服務範圍涵蓋全球。
 
@@ -1267,7 +1270,7 @@ NT$48,010 (renewal NT$43,010)
 
 - Not included: Hardware and cloud model usage fees (billed separately by the provider when you choose a cloud model).
 
-[Order on Shopee](https://shopee.tw/product/105010395/47108617097)
+[Book consultation first](https://thinkbigtw.com/en/contact/) [Order on Shopee](https://shopee.tw/product/105010395/47108617097)
 
 ## What people use AI for most
 
@@ -1325,7 +1328,7 @@ Everything in the Premier Annual and the Dual Agent can be set up to your needs 
 
 - Remote installation + tutorial videos + 7-day technical consultation after installation; both systems are maintained weekly.
 
-- Built mainly for Apple silicon Macs; other devices can be assessed.
+- Supported hardware: Apple M-series Mac, Windows/Linux + NVIDIA discrete GPU, AMD Ryzen AI Max unified-memory machines. If your hardware does not meet requirements, you can switch to a cloud model at the same plan price.
 
 - Limitation: your computer must stay on and not go to sleep. Report schedules and alerts only work while the computer is online.
 
@@ -1341,7 +1344,9 @@ During remote installation, the engineer may see data on your screen; we only in
 
 If it's legal and you can think of it, we'll do our best to build it. For anything beyond the plan's scope, we'll walk you through feasibility and cost during the consultation.
 
-[Order on Shopee](https://shopee.tw/product/105010395/47108617097)
+We recommend booking a free 30-minute consultation first to confirm your hardware and requirements before ordering.
+
+[Book a free consultation](https://thinkbigtw.com/en/contact/) [Order on Shopee](https://shopee.tw/product/105010395/47108617097)
 
 ---
 
@@ -2177,7 +2182,7 @@ Pricing
 
 ## How are enterprise projects priced?
 
-The Business plan starts from NT$52,600 (excl. tax; NT$55,230 incl. tax; hardware not included) and is quoted to your needs. Book a needs call for a quote. Payment methods and installments are as stated in your quote. AI model usage fees are paid by you directly to the model provider.
+The Enterprise plan starts from NT$52,600 (excl. tax; NT$55,230 incl. tax; hardware not included) and is quoted to your needs. Book a needs call for a quote. Payment methods and installments are as stated in your quote. AI model usage fees are paid by you directly to the model provider.
 
 Fixed-price services
 
@@ -3490,7 +3495,7 @@ Cloud or local AI models — your choice.
 Go local and your files stay on your own machines.
 
 [Cloud / Local LLM Personal plan from NT$7,840](https://thinkbigtw.com/en/single-agent/)
-[Cloud / Local LLM Business plan from NT$52,600 (excl. tax)](https://thinkbigtw.com/en/enterprise/)
+[Cloud / Local LLM Enterprise plan from NT$52,600 (excl. tax)](https://thinkbigtw.com/en/enterprise/)
 
 [Book a free 30-minute assessment →](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20to%20book%20a%20free%2030-minute%20assessment.)
 
@@ -3506,7 +3511,7 @@ Plans and pricing
 
 - [Cloud / Local LLM Flagship Annual NT$48,010 Solo operators handing several departments to AI](https://thinkbigtw.com/en/annual-flagship/)
 
-- [Cloud / Local LLM Business plan from NT$52,600(excl. tax) Companies with several users and a knowledge base](https://thinkbigtw.com/en/enterprise/)
+- [Cloud / Local LLM Enterprise plan from NT$52,600(excl. tax) Companies with several users and a knowledge base](https://thinkbigtw.com/en/enterprise/)
 
 Workflow integration
 Permissions and review
@@ -7540,7 +7545,7 @@ Plan
 Price
 Who it's for
 What's included
-[Business plan](https://thinkbigtw.com/en/enterprise/)
+[Enterprise plan](https://thinkbigtw.com/en/enterprise/)
 From NT$52,600
 Excl. tax; NT$55,230 incl. tax
 Companies with several users, data that must stay in-house, or a need for a contract and SLA
@@ -7570,7 +7575,7 @@ Dual-agent architecture, one year of maintenance, fault repair within 48 hours, 
 
 - AI model usage:  none for local models. With a cloud model, you apply for your own API key and pay the model provider for what you use. This is not included in the prices above.
 
-- Hardware:  not included in any plan. Personal plans run on your own computer; the On-Premises Business plan runs on equipment your company designates.
+- Hardware:  not included in any plan. Personal plans run on your own computer; the On-Premises Enterprise plan runs on equipment your company designates.
 
 - Add-ons:  skill packs and system check-and-repair are quoted to your needs. See [Plans and Pricing](https://thinkbigtw.com/en/pricing/).
 
@@ -7582,7 +7587,7 @@ Factor 01
 
 ### One person or the whole company
 
-When several people use it, we have to set up accounts and permissions, split work by department and turn company documents into a knowledge base. That is why the Business plan starts at NT$52,600 and is quoted to scope. Personal plans run on your own computer at a fixed price.
+When several people use it, we have to set up accounts and permissions, split work by department and turn company documents into a knowledge base. That is why the Enterprise plan starts at NT$52,600 and is quoted to scope. Personal plans run on your own computer at a fixed price.
 
 Factor 02
 
@@ -7606,13 +7611,13 @@ Factor 05
 
 ### Departments, data volume and systems to connect (business)
 
-A Business plan quote mostly depends on three things: how many department agents you need, how many company documents go into the knowledge base, and whether you need integration with existing systems or an SLA. A full RAG knowledge base is quoted as a project. Apple silicon Macs are the main platform; other devices can be assessed.
+An Enterprise plan quote mostly depends on three things: how many department agents you need, how many company documents go into the knowledge base, and whether you need integration with existing systems or an SLA. A full RAG knowledge base is quoted as a project. Apple silicon Macs are the main platform; other devices can be assessed.
 
 ## FAQ
 
 - Q1. How much does it cost for a company to adopt AI?
 
-The Business plan starts at NT$52,600 (excl. tax; NT$55,230 incl. tax), hardware not included, and includes an AI readiness check. You can choose Cloud-Assisted or On-Premises. The final price is quoted after a requirements interview.
+The Enterprise plan starts at NT$52,600 (excl. tax; NT$55,230 incl. tax), hardware not included, and includes an AI readiness check. You can choose Cloud-Assisted or On-Premises. The final price is quoted after a requirements interview.
 
 - Q2. What is the cheapest way to get an AI assistant set up?
 
@@ -7624,15 +7629,15 @@ Local models carry no usage fee. If you use a cloud model, you apply for your ow
 
 - Q4. Do I need to buy a new computer?
 
-Personal plans install on the computer you already have. Apple M-series Macs, Windows or Linux with an NVIDIA graphics card, and AMD Ryzen AI Max machines can all be assessed. If your computer is not powerful enough, we switch to a cloud model on the same plan at the same price. The Business plan does not include hardware; equipment needs are confirmed during the interview.
+Personal plans install on the computer you already have. Apple M-series Macs, Windows or Linux with an NVIDIA graphics card, and AMD Ryzen AI Max machines can all be assessed. If your computer is not powerful enough, we switch to a cloud model on the same plan at the same price. The Enterprise plan does not include hardware; equipment needs are confirmed during the interview.
 
 - Q5. Do I keep paying every year?
 
-Single and Dual Agent plans are paid once, with no monthly or annual fee. Annual plans can be renewed in the second year if you choose: Premier NT$35,910, Flagship NT$43,010. Business plan renewal in the second year is also optional and is never charged automatically.
+Single and Dual Agent plans are paid once, with no monthly or annual fee. Annual plans can be renewed in the second year if you choose: Premier NT$35,910, Flagship NT$43,010. Enterprise plan renewal in the second year is also optional and is never charged automatically.
 
 - Q6. What is the difference between personal and business plans?
 
-Personal plans are for one person, installed on their own computer, at a fixed price. The Business plan is for several users: we build a knowledge base from company documents, set up department roles and permissions, and run a security review. It works through a requirements interview and a contract.
+Personal plans are for one person, installed on their own computer, at a fixed price. The Enterprise plan is for several users: we build a knowledge base from company documents, set up department roles and permissions, and run a security review. It works through a requirements interview and a contract.
 
 - Q7. Do I get a refund if the installation fails?
 
@@ -7774,7 +7779,7 @@ Enterprise deployment
 
 ### Business use
 
-For companies with employees, multiple departments using AI at once, data that cannot leave the company, or a need for a contractual SLA. Requirements interview plus contract. The Business plan starts from NT$52,600 (excl. tax; NT$55,230 incl. tax; hardware not included), with the final quote based on your requirements.
+For companies with employees, multiple departments using AI at once, data that cannot leave the company, or a need for a contractual SLA. Requirements interview plus contract. The Enterprise plan starts from NT$52,600 (excl. tax; NT$55,230 incl. tax; hardware not included), with the final quote based on your requirements.
 
 From NT$52,600 (excl. tax)  · On-premises or cloud
 
@@ -7965,18 +7970,18 @@ Single Agent · 7-day technical consultation after installation
 
 ### Plan 1 | Single Agent
 
-Plan 1 is a local AI model + AI Agent setup service installed on your own computer. Includes OpenClaw or Hermes (your choice), a full personal skill pack + 1 custom helper, and 7-day tech support. Coding Agent integration is an optional add-on. Both individuals and businesses may use it for their own work; for shared use by several people, building a knowledge base from company data, or installing for third parties or reselling, please choose the Business plan. If your hardware doesn't meet requirements, switch to a cloud model at the same price.
+Plan 1 is a local AI model + AI Agent setup service installed on your own computer. Includes OpenClaw as the primary choice (Hermes is also available), a full personal skill pack + 1 custom helper, and 7-day tech support. Coding Agent integration is an optional add-on. Both individuals and businesses may use it for their own work; for shared use by several people, building a knowledge base from company data, or installing for third parties or reselling, please choose the Business plan. If your hardware doesn't meet requirements, switch to a cloud model at the same price.
 
 Who it's for: Anyone installing their first personal AI Agent on their own computer. Solves "I want an AI Agent but don't know how to install it, and don't want all my data on the cloud."
 
-Single Agent | OpenClaw
-Variant A · Full skill pack + custom helper
+Single Agent | OpenClaw (primary)
+Action-first · Full skill pack + custom helper
 NT$7,840
 Full personal skill pack + 1 custom helper; Coding Agent integration optional
 [Ask on WhatsApp →](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20to%20ask%20about%20the%20Single%20Agent%20%28OpenClaw%29.)
 
-Single Agent | Hermes
-Variant B · Cross-session persistent memory, gets smarter over time
+Single Agent | Hermes (alternative)
+Learning-first · Cross-session persistent memory, gets smarter over time
 NT$7,840
 Cross-session persistent memory + full personal skill pack; same price, choose one
 [Ask on WhatsApp →](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20to%20ask%20about%20the%20Single%20Agent%20%28Hermes%29.)
@@ -8025,7 +8030,7 @@ Hermes × OpenClaw × Claude Code multi-Agent architecture, multi-department cov
 
 [Buy on Shopee | Premier NT$39,910](https://shopee.tw/product/105010395/48258528741)[Buy on Shopee | Flagship NT$48,010](https://shopee.tw/product/105010395/47108617097)
 
-Neither tier is discounted. Process: place inquiry → requirements interview → remote installation → annual plan starts. Renewal is optional in subsequent years (Premier NT$35,910, Flagship NT$43,010) and includes weekly maintenance + 48-hour repair SLA.
+Process: place inquiry → requirements interview → remote installation → annual plan starts. Renewal is optional in subsequent years (Premier NT$35,910, Flagship NT$43,010) and includes weekly maintenance + 48-hour repair SLA.
 
 ## Plan comparison
 
@@ -39256,7 +39261,7 @@ NT$52,600 起（未稅） · 本地或雲端
 
 ### 個人使用
 
-一個人在用：個人工作、個人副業，或公司主管想先給自己裝一套。把 AI 模型裝在自己的電腦上，電腦規格不夠可改搭雲端大模型，同方案、同價格。
+一個人在用：一人公司、自由工作者、個人副業，或公司主管想先給自己裝一套。把 AI 模型裝在自己的電腦上，電腦規格不夠可改搭雲端大模型，同方案、同價格。
 
 NT$7,840 起 · 蝦皮賣場選購
 
@@ -39342,7 +39347,7 @@ URL: https://thinkbigtw.com/pricing/personal/
 
 Think BIG 個人方案：單 Agent 搭建 NT$7,840，雙 Agent NT$17,920，尊榮年約首年 NT$39,910，旗艦年約首年 NT$48,010。雲端版模型用量費另計。
 
-個人使用是給一個人在用的人：個人工作、個人副業，或想先給自己裝一套的主管。把 AI 模型和 AI Agent 裝在你自己的電腦上運算（Mac、Windows＋NVIDIA、AMD 統一記憶體機都可評估，看設備條件 ），再接到你的 LINE 官方帳號或 Telegram，由負責人 NEO 帶領 AI Agent 工程團隊遠端安裝。電腦規格不夠可改搭雲端大模型，同方案、同價格。依使用需求選擇：單 Agent 搭建含完整技能包＋7 天技術諮詢；雙 Agent 含協作會議室；年約含一年維運。遠端安裝＋教學影片＋安裝後 7 天技術諮詢。
+個人使用是給一個人在用的人：一人公司、自由工作者、個人副業，或想先給自己裝一套的主管。把 AI 模型和 AI Agent 裝在你自己的電腦上運算（Mac、Windows＋NVIDIA、AMD 統一記憶體機都可評估，看設備條件 ），再接到你的 LINE 官方帳號或 Telegram，由負責人 NEO 帶領 AI Agent 工程團隊遠端安裝。電腦規格不夠可改搭雲端大模型，同方案、同價格。依使用需求選擇：單 Agent 搭建含完整技能包＋7 天技術諮詢；雙 Agent 含協作會議室；年約含一年維運。遠端安裝＋教學影片＋安裝後 7 天技術諮詢。
 
 查看個人方案完整目錄 ↓
 
@@ -39376,19 +39381,19 @@ Think BIG 個人方案：單 Agent 搭建 NT$7,840，雙 Agent NT$17,920，尊�
 
 ### 個人方案 1｜單 Agent 搭建
 
-個人方案 1 是本地大模型 AI Agent 搭建服務，把 AI 模型和 AI Agent 一起裝在你的電腦上，含 OpenClaw 或 Hermes 擇一、完整個人技能包＋1 個客製小幫手、7 天技術諮詢（Coding Agent 串接為選配）。個人和企業都可以用在自己的工作上；多人共用、以公司資料建知識庫，或替第三方代裝、轉售，請選公司方案。電腦規格不夠改搭雲端大模型，同方案、同價格。
+個人方案 1 是本地大模型 AI Agent 搭建服務，把 AI 模型和 AI Agent 一起裝在你的電腦上，以 OpenClaw 為主（另可選 Hermes），含完整個人技能包＋1 個客製小幫手、7 天技術諮詢（Coding Agent 串接為選配）。個人和企業都可以用在自己的工作上；多人共用、以公司資料建知識庫，或替第三方代裝、轉售，請選公司方案。電腦規格不夠改搭雲端大模型，同方案、同價格。
 
 給誰：第一次要一個裝在自己電腦上的個人 AI 助理的人。解決的是「想用 AI Agent，但不會裝、也不想把資料都放雲端」。
 
-[單 Agent 搭建｜OpenClaw
-變體 A · 完整技能包＋客製小幫手
+[單 Agent 搭建｜OpenClaw（主推）
+執行型 · 完整技能包＋客製小幫手
 NT$7,840（含稅）
 完整個人技能包＋1 客製小幫手；Coding Agent 串接為選配
 前往蝦皮下單 →](https://shopee.tw/product/105010395/45107951008)
-[單 Agent 搭建｜Hermes
-變體 B · 跨對話持久記憶，越用越懂你
+[單 Agent 搭建｜Hermes（選配）
+學習型 · 跨對話持久記憶，越用越懂你
 NT$7,840（含稅）
-跨對話持久記憶＋完整個人技能包；同價，擇一即可
+跨對話持久記憶＋完整個人技能包；同價，可選 OpenClaw 或 Hermes
 前往蝦皮下單 →](https://shopee.tw/product/105010395/45107951008)
 
 [蝦皮購買｜單 Agent NT$7,840](https://shopee.tw/product/105010395/45107951008)
@@ -39446,7 +39451,7 @@ Hermes × OpenClaw × Claude Code 多 Agent 架構、多部門覆蓋、CRM／雲
 
 交付 遠端安裝＋教學影片＋安裝後 7 天技術諮詢 遠端安裝＋教學影片＋安裝後 7 天技術諮詢 先訪談、確認做得到再下單 → 遠端安裝＋教學影片 → 啟動年約
 
-AI Agent 組合 OpenClaw 或 Hermes 擇一 OpenClaw＋Hermes 雙 Agent 尊榮年約：單 Agent；旗艦年約：雙 Agent
+AI Agent 組合 以 OpenClaw 為主，另可選 Hermes OpenClaw＋Hermes 雙 Agent 尊榮年約：單 Agent；旗艦年約：雙 Agent
 
 技能數 完整個人技能包＋1 客製小幫手 依訪談 全客製／依訪談
 
@@ -39486,6 +39491,7 @@ CTA [蝦皮下單](https://shopee.tw/product/105010395/45107951008) [雙 Agent](
 個人服務・買家回饋
 
 ## 蝦皮賣場買家評價（選錄）
+此為舊方案時期評價，現行方案請以本頁為準
 
 擷取自蝦皮賣場，買家資訊已遮蔽，擷取日 2026/09/27
 
@@ -40535,11 +40541,11 @@ NT$7,840（含稅）
 
 ## 交付方式
 
-- OpenClaw 或 Hermes 擇一，同價；不確定選哪個，下單前可以先聊。
+- 以 OpenClaw 為主，另可選 Hermes；不確定選哪個，下單前可以先聊。
 
 - 遠端安裝＋教學影片＋安裝後 7 天技術諮詢。
 
-- 設備以 Apple 晶片 Mac 為主，其他設備可評估。
+- 支援 Apple M 系列 Mac、Windows／Linux＋NVIDIA 獨立顯卡、AMD Ryzen AI Max 統一記憶體機；規格不足可改搭雲端大模型，同方案、同價格。
 
 - 限制：電腦要開著、不能睡眠。提醒與每日摘要都靠電腦在線才會準時送出。
 
