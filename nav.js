@@ -299,10 +299,15 @@
     if (!el) return;
     try {
       var now = new Date();
+      var isEn = document.documentElement.lang === 'en';
       var eng = new Intl.DateTimeFormat('en-US', {timeZone:'Asia/Taipei', year:'numeric', month:'long', day:'numeric'}).format(now);
-      var parts = {};
-      new Intl.DateTimeFormat('en-US', {timeZone:'Asia/Taipei', year:'numeric', month:'numeric', day:'numeric'}).formatToParts(now).forEach(function(p){ parts[p.type] = p.value; });
-      el.textContent = eng + ' · 民國 ' + (Number(parts.year) - 1911) + ' 年 ' + parts.month + ' 月 ' + parts.day + ' 日';
+      if (isEn) {
+        el.textContent = eng + ' · Taiwan';
+      } else {
+        var parts = {};
+        new Intl.DateTimeFormat('en-US', {timeZone:'Asia/Taipei', year:'numeric', month:'numeric', day:'numeric'}).formatToParts(now).forEach(function(p){ parts[p.type] = p.value; });
+        el.textContent = eng + ' · 民國 ' + (Number(parts.year) - 1911) + ' 年 ' + parts.month + ' 月 ' + parts.day + ' 日';
+      }
     } catch (e) {}
   }
 
