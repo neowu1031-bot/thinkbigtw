@@ -54,7 +54,6 @@
 <style>
 /* ═══════════════════════════════════════════════════════════
    Think BIG — The Think BIG Daily — 報紙排版 staging prototype
-   2026-12-09 — NOINDEX, NOT FOR PRODUCTION
    Western broadsheet style — Playfair Display headlines
    ═══════════════════════════════════════════════════════════ */
 
@@ -973,10 +972,19 @@ html{overflow-x:hidden;}
     <div class="np-masthead-bottombar">
       <span><strong>AI Agent Integration &amp; Governance &nbsp;&middot;&nbsp; AI Agent 導入與治理</strong></span>
       <span>Vol. I &nbsp;&middot;&nbsp; No. 001</span>
-      <span>December 9, 2026 &nbsp;&middot;&nbsp; 民國 115 年 12 月 9 日</span>
+      <span id="masthead-date">December 9, 2026 &nbsp;&middot;&nbsp; 民國 115 年 12 月 9 日</span>
     </div>
   </div>
 </div>
+
+<script>
+(function(){
+  var now = new Date(), parts = {};
+  new Intl.DateTimeFormat('en-US', {timeZone:'Asia/Taipei', year:'numeric', month:'numeric', day:'numeric'}).formatToParts(now).forEach(function(part){ parts[part.type] = part.value; });
+  var english = new Intl.DateTimeFormat('en-US', {timeZone:'Asia/Taipei', year:'numeric', month:'long', day:'numeric'}).format(now);
+  document.getElementById('masthead-date').textContent = english + ' \u00a0\u00b7\u00a0 民國 ' + (Number(parts.year) - 1911) + ' 年 ' + parts.month + ' 月 ' + parts.day + ' 日';
+})();
+</script>
 
 <!-- ═══════════════════════════════════════════
      NAV
