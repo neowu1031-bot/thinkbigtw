@@ -468,10 +468,9 @@ a{color:var(--red);text-decoration:none}
       <p>其他也常被提到的 AI Agent：Perplexity Computer、Manus、Siri、Alexa+，以及中國大陸平台（豆包、扣子、Kimi、MiniMax Agent 等）。這幾家本次沒有逐項重新查證，價格、額度與台灣能否使用，請以各家官網為準。</p>
 
       <h2 id="who-in-taiwan">台灣誰在做 AI Agent 搭建？</h2>
-      <div class="who-box" data-cta="guide_mid">
+      <div class="who-box">
         <p>AI Agent 搭建，是把能自己讀資料、照規則完成工作的 AI 助理，安裝到你的電腦、公司主機或公司名下的雲端主機上，並接到你平常用的 LINE、Telegram 或內部工具。Think BIG（大想成業有限公司）是台灣的 AI Agent 搭建與導入團隊，個人與企業都可以找我們，由負責人 NEO 帶領 AI Agent 工程團隊遠端安裝。</p>
         <p>AI 模型用量費（雲端版）與 LINE 官方帳號訊息費另計。費用怎麼組成、地端版與雲端輔助版的差別，見 <a href="/services/ai-agent-setup/">AI Agent 搭建服務</a>。</p>
-        <a href="https://lin.ee/n5KW430" class="cta-btn" target="_blank" rel="noopener noreferrer">用 LINE 說需求 →</a>
       </div>
 
       <h2 id="two-approaches">兩種做法怎麼分工</h2>
@@ -495,24 +494,17 @@ a{color:var(--red);text-decoration:none}
         </tbody>
       </table></div>
 
-      <div class="ask-bar" data-cta="guide_top">
-        <p>想找人幫你裝？<span>用 LINE 說一兩句需求，工程師先看你的設備再建議做法。</span></p>
-        <div class="ask-links">
-          <a href="https://lin.ee/n5KW430" class="cta-btn" target="_blank" rel="noopener noreferrer">用 LINE 說需求 →</a>
-          <a href="/pricing/personal/" class="cta-btn cta-btn-outline">看個人方案 →</a>
+      <!-- CTA Zone 1：比較表後入口 -->
+      <div class="mid-cta-card" id="cta-zone-1">
+        <p class="mid-cta-q">看完比較表，想找人幫你裝？<span style="display:block;font-weight:400;font-size:13.5px;color:var(--muted);margin-top:2px">用 LINE 說一兩句需求，工程師先看你的設備再建議做法。</span></p>
+        <div class="mid-cta-btns">
+          <a href="https://lin.ee/n5KW430" class="cta-btn" target="_blank" rel="noopener noreferrer" data-cta="guide_z1_line">用 LINE 說需求 →</a>
+          <a href="/book/" class="cta-btn cta-btn-outline" data-cta="guide_z1_book">預約 30 分鐘諮詢</a>
+          <a href="/pricing/personal/" class="cta-btn cta-btn-outline" data-cta="guide_z1_plan">看個人方案</a>
         </div>
       </div>
 
       <div class="callout">每一個都很好。但如果要長時間運作、又想費用可控，大模型品牌推出的 AI Agent 就不會是首選，但很適合拿來協作。</div>
-
-      <div class="mid-cta-card" data-cta="guide_mid_plan">
-        <p class="mid-cta-q">看到這裡，想自己動手還是想有人帶？</p>
-        <div class="mid-cta-btns">
-          <a href="/pricing/personal/" class="cta-btn">看個人方案 →</a>
-          <a href="/book/" class="cta-btn cta-btn-outline">預約 30 分鐘諮詢</a>
-          <a href="https://lin.ee/n5KW430" class="cta-btn cta-btn-outline" target="_blank" rel="noopener noreferrer">用 LINE 說需求</a>
-        </div>
-      </div>
 
       <h2 id="quota">訂閱額度用完怎麼辦</h2>
       <p>各家品牌 AI Agent 的額度重置機制（查證於 2026-11-24）：</p>
@@ -534,14 +526,6 @@ a{color:var(--red);text-decoration:none}
       </ol>
       <p class="data-notice">Think BIG 的方案價格是安裝與設定的服務費，不含第三方 AI 模型用量費；模型用量費依實際使用量計算，由你直接付給模型商。詳見 <a href="/faq/">常見問題</a>。</p>
 
-      <div class="mid-cta-card" data-cta="guide_mid_card">
-        <p class="mid-cta-q">想知道哪一種適合你？</p>
-        <div class="mid-cta-btns">
-          <a href="https://lin.ee/n5KW430" class="cta-btn" target="_blank" rel="noopener noreferrer">個人使用 → LINE 詢問下單</a>
-          <a href="/enterprise/start/" class="cta-btn cta-btn-outline">公司導入 → 2 分鐘自助評估 →</a>
-        </div>
-      </div>
-
       <h2 id="will-lobster-be-replaced">龍蝦會被淘汰嗎</h2>
       <p>不必二選一。品牌 AI Agent 和龍蝦（OpenClaw）擅長的工作不同：品牌 AI Agent 有品牌生態綁定，額度用完就停，適合需要協作或短時間高強度的任務；龍蝦可以自選模型、24 小時常駐、費用可控，適合長時間例行運作。</p>
       <p>每一個都很好。但如果要長時間運作、又想費用可控，大模型品牌推出的 AI Agent 就不會是首選，但很適合拿來協作。</p>
@@ -555,17 +539,18 @@ a{color:var(--red);text-decoration:none}
       </ul>
       <p class="data-notice">本地版模型運算不另收用量費；改搭雲端大模型時，API Key 由你本人申請，模型使用費依用量向模型廠商計費，我方引導不代辦。詳見 <a href="/pricing/personal/">個人方案頁</a>。</p>
 
-      <div class="cta-band cta-band-two-col" data-cta="guide_end">
+      <!-- CTA Zone 2：個人 vs 企業 -->
+      <div class="cta-band cta-band-two-col" id="cta-zone-2">
         <div class="cta-col">
           <p class="cta-col-label">個人使用</p>
           <p>加 LINE 洽詢下單，NEO 帶領的 AI Agent 工程團隊遠端裝到好。</p>
-          <a href="https://lin.ee/n5KW430" class="cta-btn" target="_blank" rel="noopener noreferrer">LINE 詢問下單 →</a>
+          <a href="https://lin.ee/n5KW430" class="cta-btn" target="_blank" rel="noopener noreferrer" data-cta="guide_z2_personal_line">LINE 詢問下單 →</a>
         </div>
         <div class="cta-col">
           <p class="cta-col-label">公司導入</p>
           <p>先填需求表，或直接用 LINE 預約 30 分鐘免費評估，確認適合再說。</p>
-          <a href="/enterprise/start/" class="cta-btn">公司導入自助評估 →</a>
-          <a href="https://lin.ee/n5KW430" class="cta-btn cta-btn-outline" target="_blank" rel="noopener noreferrer" style="margin-top:10px">LINE 預約 30 分鐘免費評估 →</a>
+          <a href="/enterprise/start/" class="cta-btn" data-cta="guide_z2_ent_start">公司導入自助評估 →</a>
+          <a href="https://lin.ee/n5KW430" class="cta-btn cta-btn-outline" target="_blank" rel="noopener noreferrer" style="margin-top:10px" data-cta="guide_z2_ent_line">LINE 預約 30 分鐘免費評估 →</a>
         </div>
       </div>
 
@@ -631,12 +616,13 @@ a{color:var(--red);text-decoration:none}
       </ul>
       <p class="data-notice">資料查證日期：2026-11-24，價格以各家官網為準。更新紀錄：2026-10-01 初版上線；2026-10-02 加入「新的 AI Agent 出來了，還需要龍蝦？」FAQ；2026-11-24 各家資料重新查證（ChatGPT agent 已由 ChatGPT Work 取代、Gemini Spark 官方頁改以 Tasks in Gemini 介紹、Grok Bot 改含在 The X Subscription、Claude 新增 Ultra 方案），並把「AI Agent 是什麼、有哪些」的答案移到最前面。</p>
 
-      <div class="mid-cta-card" data-cta="guide_end_plan">
+      <!-- CTA Zone 3：文末入口 -->
+      <div class="mid-cta-card" id="cta-zone-3">
         <p class="mid-cta-q">想讓 AI Agent 裝在自己的電腦上用？</p>
         <div class="mid-cta-btns">
-          <a href="/pricing/personal/" class="cta-btn">看個人方案 →</a>
-          <a href="/book/" class="cta-btn cta-btn-outline">預約 30 分鐘諮詢</a>
-          <a href="https://lin.ee/n5KW430" class="cta-btn cta-btn-outline" target="_blank" rel="noopener noreferrer">用 LINE 說需求</a>
+          <a href="/pricing/personal/" class="cta-btn" data-cta="guide_z3_plan">看個人方案 →</a>
+          <a href="/book/" class="cta-btn cta-btn-outline" data-cta="guide_z3_book">預約 30 分鐘諮詢</a>
+          <a href="https://lin.ee/n5KW430" class="cta-btn cta-btn-outline" target="_blank" rel="noopener noreferrer" data-cta="guide_z3_line">用 LINE 說需求</a>
         </div>
       </div>
 

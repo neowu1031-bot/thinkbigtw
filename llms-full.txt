@@ -19339,8 +19339,6 @@ AI Agent 搭建，是把能自己讀資料、照規則完成工作的 AI 助理�
 
 AI 模型用量費（雲端版）與 LINE 官方帳號訊息費另計。費用怎麼組成、地端版與雲端輔助版的差別，見 [AI Agent 搭建服務](https://thinkbigtw.com/services/ai-agent-setup/)。
 
-[用 LINE 說需求 →](https://lin.ee/n5KW430)
-
 ## 兩種做法怎麼分工
 
 以下只比較「做法類型」，不比較優劣，不打分數。
@@ -19360,18 +19358,13 @@ AI 模型用量費（雲端版）與 LINE 官方帳號訊息費另計。費用�
 
 適合的工作 品牌生態協作（Gmail、Teams、WhatsApp）、短時間高強度任務 長時間常駐、例行排程、費用可控、需要自選模型
 
-想找人幫你裝？用 LINE 說一兩句需求，工程師先看你的設備再建議做法。
+看完比較表，想找人幫你裝？用 LINE 說一兩句需求，工程師先看你的設備再建議做法。
 
 [用 LINE 說需求 →](https://lin.ee/n5KW430)
-[看個人方案 →](https://thinkbigtw.com/pricing/personal/)
+[預約 30 分鐘諮詢](https://thinkbigtw.com/book/)
+[看個人方案](https://thinkbigtw.com/pricing/personal/)
 
 每一個都很好。但如果要長時間運作、又想費用可控，大模型品牌推出的 AI Agent 就不會是首選，但很適合拿來協作。
-
-看到這裡，想自己動手還是想有人帶？
-
-[看個人方案 →](https://thinkbigtw.com/pricing/personal/)
-[預約 30 分鐘諮詢](https://thinkbigtw.com/book/)
-[用 LINE 說需求](https://lin.ee/n5KW430)
 
 ## 訂閱額度用完怎麼辦
 
@@ -19400,11 +19393,6 @@ AI 模型用量費（雲端版）與 LINE 官方帳號訊息費另計。費用�
 - 常駐 AI Agent 加上 coding agent 協作 ：龍蝦（OpenClaw）常駐跑例行任務，Claude Code 或 Codex 用來做程式、自動化腳本，透過協作會議室溝通。
 
 Think BIG 的方案價格是安裝與設定的服務費，不含第三方 AI 模型用量費；模型用量費依實際使用量計算，由你直接付給模型商。詳見 [常見問題](https://thinkbigtw.com/faq/)。
-
-想知道哪一種適合你？
-
-[個人使用 → LINE 詢問下單](https://lin.ee/n5KW430)
-[公司導入 → 2 分鐘自助評估 →](https://thinkbigtw.com/enterprise/start/)
 
 ## 龍蝦會被淘汰嗎
 
