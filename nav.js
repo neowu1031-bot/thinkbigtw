@@ -74,13 +74,14 @@
 
     /* Desktop .tb-links (first direct child div) */
     var desktopLinks = nav.querySelector(':scope > div.tb-links');
-    if (desktopLinks) desktopLinks.appendChild(buildEnToggle(dest));
+    /* Skip injection if page already has a static EN link in the HTML */
+    if (desktopLinks && !desktopLinks.querySelector('a[lang="en"]')) desktopLinks.appendChild(buildEnToggle(dest));
 
     /* Mobile menu .tb-links inside <details> */
     var mobileMenu = nav.querySelector('details.tb-menu');
     if (mobileMenu) {
       var mobileLinks = mobileMenu.querySelector('.tb-links');
-      if (mobileLinks) mobileLinks.appendChild(buildEnToggle(dest));
+      if (mobileLinks && !mobileLinks.querySelector('a[lang="en"]')) mobileLinks.appendChild(buildEnToggle(dest));
     }
   }
   /* ─────────────────────────────────────────────────────────────────────── */
