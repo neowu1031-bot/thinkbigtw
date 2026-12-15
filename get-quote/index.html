@@ -597,7 +597,7 @@
       'consent_version=quote-v3-20261202',
       'consent_time=' + consentTime,
       '研討會特別方案來源：' + (webinarQualified ? '是（已勾選）' : '否（未勾選）'),
-      '取得報價申請（12/14 研討會頁' + (webinarQualified ? '－特別方案' : '') + '）'
+      '取得報價申請（研討會頁' + (webinarQualified ? '－特別方案' : '') + '）'
     ];
     if (items.length > 0) needParts.push('勾選項目：\n' + items.map(function(i){ return '- ' + i; }).join('\n'));
     if (industrySafe) needParts.push('產業：' + industrySafe);
