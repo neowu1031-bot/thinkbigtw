@@ -74,13 +74,14 @@
 
     /* Desktop .tb-links (first direct child div) */
     var desktopLinks = nav.querySelector(':scope > div.tb-links');
-    if (desktopLinks) desktopLinks.appendChild(buildEnToggle(dest));
+    /* Skip injection if page already has a static EN link in the HTML */
+    if (desktopLinks && !desktopLinks.querySelector('a[lang="en"]')) desktopLinks.appendChild(buildEnToggle(dest));
 
     /* Mobile menu .tb-links inside <details> */
     var mobileMenu = nav.querySelector('details.tb-menu');
     if (mobileMenu) {
       var mobileLinks = mobileMenu.querySelector('.tb-links');
-      if (mobileLinks) mobileLinks.appendChild(buildEnToggle(dest));
+      if (mobileLinks && !mobileLinks.querySelector('a[lang="en"]')) mobileLinks.appendChild(buildEnToggle(dest));
     }
   }
   /* ─────────────────────────────────────────────────────────────────────── */
@@ -163,6 +164,9 @@
     } else if (href.indexOf('t.me/') !== -1 || href.indexOf('telegram.me/') !== -1) {
       var h3 = a.closest('[data-cta]');
       tbEvent('click_telegram', { page_location: location.href, page_path: location.pathname, link_url: href, cta: h3 ? h3.getAttribute('data-cta') : 'inline' });
+    } else if (href.indexOf('shopee.tw') !== -1) {
+      var h4 = a.closest('[data-cta]');
+      tbEvent('shopee_click', { page_location: location.pathname, link_url: href, cta: h4 ? h4.getAttribute('data-cta') : 'inline' });
     }
   }, true);
 })();
@@ -291,33 +295,12 @@
     }
   }
 
-  /* ── Masthead date (inner pages) ─────────────────────────────────────── */
-  function updateMastheadDate() {
-    /* Homepage uses id="masthead-date" and its own inline script.
-       Inner pages use .np-int-topbar span:nth-child(2) with no id. */
-    var el = document.querySelector('.np-int-topbar span:nth-child(2)');
-    if (!el) return;
-    try {
-      var now = new Date();
-      var isEn = document.documentElement.lang === 'en';
-      var eng = new Intl.DateTimeFormat('en-US', {timeZone:'Asia/Taipei', year:'numeric', month:'long', day:'numeric'}).format(now);
-      if (isEn) {
-        el.textContent = eng + ' · Taiwan';
-      } else {
-        var parts = {};
-        new Intl.DateTimeFormat('en-US', {timeZone:'Asia/Taipei', year:'numeric', month:'numeric', day:'numeric'}).formatToParts(now).forEach(function(p){ parts[p.type] = p.value; });
-        el.textContent = eng + ' · 民國 ' + (Number(parts.year) - 1911) + ' 年 ' + parts.month + ' 月 ' + parts.day + ' 日';
-      }
-    } catch (e) {}
-  }
-
   function init() {
     var path = location.pathname.replace(/index\.html?$/, '');
     if (isOtherBrandPage(path)) return;
     addStyle();
     addLineDock();
     addBriefingEntry(path);
-    updateMastheadDate();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
