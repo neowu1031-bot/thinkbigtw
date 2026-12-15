@@ -48,10 +48,30 @@ revoke all on function public.submit_thinkbig_inquiry(uuid,text,text,text,text,t
 grant execute on function public.submit_thinkbig_inquiry(uuid,text,text,text,text,text,text) to service_role;
 commit;
 
--- REQUIRED retention job: enable pg_cron in the Supabase Dashboard, then run:
--- select cron.schedule('thinkbig-inquiries-retention', '*/15 * * * *',
---   $$delete from public.thinkbig_inquiries where consent_at <= now() - interval '2 years'$$);
+-- REQUIRED retention job (LEX 20261215 分類刪除；新增 source 標記要先送 LEX): enable pg_cron
+-- in the Supabase Dashboard, then run the cron.schedule call below ONCE manually.
+-- Before enabling, run the read-only probe at
+-- supabase/migrations/retention_probe_readonly.sql to check existing pg_cron schedules;
+-- cron.schedule with the same name replaces an existing schedule.
+-- DO NOT execute this file automatically — GM decides when to enable.
+--
+-- select cron.schedule('thinkbig-inquiries-retention', '*/15 * * * *', $$
+--   delete from public.thinkbig_inquiries
+--   where consent_at <= now() - interval '2 years'
+--      or (consent_at <= now() - interval '30 days'
+--          and (scale = 'line-group-accountant'
+--               or organization = 'source=line-group-accountant'
+--               or (scale like 'source=%'
+--                   and scale not like 'source=home-chat%'
+--                   and scale not in ('source=quick-form', 'source=en-quick-form'))))
+-- $$);
+--
+-- Classification (LEX 20261215):
+--   2 years: source=home-chat*, source=quick-form, source=en-quick-form, 預約評估,
+--            no source= prefix rows (AI consultant / full questionnaire / Telegram referrals)
+--   30 days: line-group-accountant, source=webinar-checklist, source=webinar-1211-quote,
+--            other unregistered source= values
+-- New source= values must be registered with LEX before data may be kept longer than 30 days.
 -- A privileged external scheduler can execute the same DELETE every 15 minutes instead.
--- Deletion is due at 2 years; job cadence can introduce up to 15 minutes of delay.
--- Verify the job's recent succeeded run before enabling the UI in production.
--- These settings do not purge any old thinkbig_cs_logs rows or provider backups.
+-- Deletion is due at the period above; job cadence can introduce up to 15 minutes of delay.
+-- These settings do not purge any thinkbig_cs_logs rows or provider backups.
