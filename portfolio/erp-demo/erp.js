@@ -16,7 +16,7 @@
   const uid = prefix => `${prefix}-${crypto.randomUUID()}`;
   const categories = [['paper','紙品','Paper'],['writing','書寫','Writing'],['filing','收納','Filing'],['tools','事務用品','Office tools']];
   const categoryName = key => { const c = categories.find(c => c[0] === key); return c ? c[en ? 2 : 1] : key; };
-  const modules = [['dashboard','首頁待辦','Overview'],['crm','客戶管理','CRM'],['attendance','員工出勤','Attendance'],['receivables','報價與收款','Quotes & payments'],['products','商品','Products'],['purchases','進貨單','Purchases'],['sales','出貨（銷貨）','Sales / shipping'],['inventory','庫存','Inventory'],['payables','應付帳款','Payables'],['aging','帳齡分析','Aging'],['statements','對帳單','Statements'],['checks','票據','Checks'],['contacts','客戶與供應商','Contacts'],['reports','報表','Reports']];
+  const modules = [['dashboard','首頁待辦','Overview'],['crm','客戶管理','CRM'],['attendance','員工出勤','Attendance'],['receivables','報價與收款','Quotes & payments'],['products','商品','Products'],['purchases','進貨單','Purchases'],['sales','出貨（銷貨）','Sales / shipping'],['inventory','庫存','Inventory'],['payables','應付帳款','Payables'],['aging','帳齡分析','Aging'],['statements','對帳單','Statements'],['checks','票據','Checks'],['loans','借出未還','Loans out'],['returns','退貨折讓','Returns & allowances'],['contacts','客戶與供應商','Contacts'],['reports','報表','Reports']];
   let view = 'dashboard', search = '', category = '', reportMonth = currentMonth();
   let editing = null, orderLines = [], lineSequence = 0;
   let state, lastSaved = null, volatile = false, corrupt = false;
@@ -169,7 +169,7 @@
     $('#module-nav').innerHTML = modules.map(([key,zh,english])=>button('navigate',t(zh,english),`data-view="${key}" ${key===view?'aria-current="page"':''}`)).join('');
     const title = modules.find(m=>m[0]===view);
     content.innerHTML = `<header class="module-head"><h2 id="module-title" tabindex="-1">${t(title[1],title[2])}</h2>${button('export',t('匯出 CSV','Export CSV'))}</header>`;
-    ({dashboard:renderDashboard,crm:()=>renderCRM(content),attendance:()=>renderAttendance(content),receivables:()=>renderReceivables(content),payables:()=>renderPayables(content),aging:()=>renderAging(content),statements:()=>renderStatements(content),checks:()=>renderChecks(content),products:renderProducts,purchases:renderOrder,sales:renderOrder,inventory:renderInventory,contacts:renderContacts,reports:renderReports})[view]();
+    ({dashboard:renderDashboard,crm:()=>renderCRM(content),attendance:()=>renderAttendance(content),receivables:()=>renderReceivables(content),payables:()=>renderPayables(content),aging:()=>renderAging(content),statements:()=>renderStatements(content),checks:()=>renderChecks(content),loans:()=>renderLoans(content),returns:()=>renderReturns(content),products:renderProducts,purchases:renderOrder,sales:renderOrder,inventory:renderInventory,contacts:renderContacts,reports:renderReports})[view]();
     if (pendingIntent) updatePreview();
     if (focus) $('#module-title').focus({preventScroll:true});
   }
@@ -512,7 +512,7 @@
   function renderAgentData(panel=$('#agent-data')) {
     if(!panel)return;
     if(panel.id==='agent-data')document.querySelectorAll('.ops-agent-nav button').forEach(b=>{if(b.dataset.view===agentView)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
-    if(panel.id==='agent-data' && agentView!=='inventory'){panel.innerHTML='';({dashboard:renderOverview,crm:renderCRM,attendance:renderAttendance,receivables:renderReceivables,payables:renderPayables,aging:renderAging,statements:renderStatements,checks:renderChecks})[agentView](panel);return;}
+    if(panel.id==='agent-data' && agentView!=='inventory'){panel.innerHTML='';({dashboard:renderOverview,crm:renderCRM,attendance:renderAttendance,receivables:renderReceivables,payables:renderPayables,aging:renderAging,statements:renderStatements,checks:renderChecks,loans:renderLoans,returns:renderReturns})[agentView](panel);return;}
     const products=activeProducts().slice().sort((a,b)=>Number(b.id===agentChange?.id)-Number(a.id===agentChange?.id));
     panel.innerHTML=`<header><span class="eyebrow">${panel.id==='agent-data'?t('03 · 看資料變化','03 · See what changed'):t('兩版同步 · 即時資料','SHARED LIVE RECORDS')}</span><h3>${t('現在的庫存','Stock right now')}</h3><p class="hint">${t('確認後同步更新；底色標出最近一次變動。','Updates after confirmation. Highlight shows the latest change.')}</p></header><div class="agent-stock-scroll" tabindex="0" role="region" aria-label="${t('商品庫存，可上下捲動','Product stock, scroll for more')}"><table><thead><tr><th>${t('商品','Product')}</th><th>${t('現有數量','On hand')}</th><th>${t('提醒','Status')}</th></tr></thead><tbody>${products.map(p=>`<tr data-product="${escape(p.id)}" class="${agentChange?.id===p.id?'agent-changed':''}"><td>${escape(name(p))}</td><td>${agentChange?.id===p.id&&agentChange.before!==p.stock?`<span class="agent-before">${agentChange.before} → </span>`:''}<strong>${p.stock}</strong></td><td>${p.stock<=p.safety?t('需補貨','Low stock'):t('充足','In stock')}</td></tr>`).join('')}</tbody></table></div><h3 class="agent-orders-heading">${t('最近單據','Recent orders')}</h3><div class="agent-orders">${state.orders.slice(-3).reverse().map(o=>`<article class="${agentChange?.orderId===o.id?'agent-changed':''}"><strong>${o.type==='purchase'?t('進貨單','Purchase order'):o.kind==='quote'?t('報價草稿','Quote draft'):t('出貨單','Sales order')}</strong><span>${statusName(o)}</span><small>${escape(o.id)}</small><p>${escape(o.lines.map(l=>name(l)+' × '+l.qty).join(', '))}</p></article>`).join('')||`<p>${t('還沒有單據。確認第一筆操作後會出現在這裡。','No orders yet. Confirm your first action to see it here.')}</p>`}</div>`;
   }
@@ -717,7 +717,7 @@
   });
 
   let agentView='inventory', customerId='C01', overdueOnly=false;
-  const agentViews=['dashboard','crm','attendance','receivables','payables','aging','statements','checks','inventory'];
+  const agentViews=['dashboard','crm','attendance','receivables','payables','aging','statements','checks','loans','returns','inventory'];
   const stages=()=>[['talk',t('洽談','Discussion')],['quote',t('報價','Quotation')],['won',t('成交','Won')],['lost',t('流失','Lost')]];
   function offsetDate(days){const d=new Date();d.setDate(d.getDate()+days);return dateKey(d);}
   function upgradeOperations(data){
@@ -782,23 +782,54 @@
   const buckets=()=>[['current',t('未到期','Not yet due')],['d30',t('逾期 1–30 天','1–30 days')],['d60',t('31–60 天','31–60 days')],['d90',t('61–90 天','61–90 days')],['d90plus',t('90 天以上','Over 90 days')]];
   function bucketOf(dueDate){const d=daysFrom(dueDate);return d<=0?'current':d<=30?'d30':d<=60?'d60':d<=90?'d90':'d90plus';}
   function upgradeFinance(data){
-    if(data.financeVersion===1)return;
-    // Seeded purchases: every fourth one is on 30-day terms and still unpaid.
-    for(const o of data.orders)if(o.type==='purchase'&&o.id.startsWith('PO-DEMO-')){const due=new Date(o.date+'T12:00:00');due.setDate(due.getDate()+30);o.dueDate=dateKey(due);o.paid=Number(o.id.split('-').at(-1))%4!==0;}
-    const s=id=>data.suppliers.some(p=>p.id===id),c=id=>data.customers.some(p=>p.id===id);
-    data.openItems=[['OB-AR-01','ar','C03',-100,-70,186000],['OB-AR-02','ar','C06',-135,-105,94500],['OB-AP-01','ap','S02',-125,-95,243000],['OB-AP-02','ap','S04',-96,-66,128000],['OB-AP-03','ap','S01',-70,-40,76000]].filter(r=>r[1]==='ar'?c(r[2]):s(r[2])).map(([id,kind,partyId,d,due,amount])=>({id,kind,partyId,date:offsetDate(d),dueDate:offsetDate(due),amount,paid:false}));
-    data.payments=[];
-    data.checks=[['CK-001','DM100231','received','C02',126000,-20,5,'open'],['CK-002','DM100245','received','C04',158000,-10,9,'open'],['CK-003','DM100198','received','C05',82000,-40,-2,'open'],['CK-004','DM100260','received','C07',210000,-5,45,'open'],['CK-005','DM100152','received','C01',63000,-60,-30,'cleared'],['CK-006','TB200081','issued','S03',185000,-15,9,'open'],['CK-007','TB200084','issued','S05',99000,-3,28,'open'],['CK-008','TB200077','issued','S01',112000,-50,-20,'cleared']].filter(r=>r[2]==='received'?c(r[3]):s(r[3])).map(([id,no,kind,partyId,amount,issue,due,status])=>({id,no,kind,partyId,amount,issueDate:offsetDate(issue),dueDate:offsetDate(due),status,...(status==='cleared'?{clearedDate:offsetDate(due)}:{})}));
-    data.financeVersion=1;
+    if(data.financeVersion===2)return;
+    if(data.financeVersion!==1){
+      // Seeded purchases: every fourth one is on 30-day terms and still unpaid.
+      for(const o of data.orders)if(o.type==='purchase'&&o.id.startsWith('PO-DEMO-')){const due=new Date(o.date+'T12:00:00');due.setDate(due.getDate()+30);o.dueDate=dateKey(due);o.paid=Number(o.id.split('-').at(-1))%4!==0;}
+      const s=id=>data.suppliers.some(p=>p.id===id),c=id=>data.customers.some(p=>p.id===id);
+      data.openItems=[['OB-AR-01','ar','C03',-100,-70,186000],['OB-AR-02','ar','C06',-135,-105,94500],['OB-AP-01','ap','S02',-125,-95,243000],['OB-AP-02','ap','S04',-96,-66,128000],['OB-AP-03','ap','S01',-70,-40,76000]].filter(r=>r[1]==='ar'?c(r[2]):s(r[2])).map(([id,kind,partyId,d,due,amount])=>({id,kind,partyId,date:offsetDate(d),dueDate:offsetDate(due),amount,paid:false}));
+      data.payments=[];
+      data.checks=[['CK-001','DM100231','received','C02',126000,-20,5,'open'],['CK-002','DM100245','received','C04',158000,-10,9,'open'],['CK-003','DM100198','received','C05',82000,-40,-2,'open'],['CK-004','DM100260','received','C07',210000,-5,45,'open'],['CK-005','DM100152','received','C01',63000,-60,-30,'cleared'],['CK-006','TB200081','issued','S03',185000,-15,9,'open'],['CK-007','TB200084','issued','S05',99000,-3,28,'open'],['CK-008','TB200077','issued','S01',112000,-50,-20,'cleared']].filter(r=>r[2]==='received'?c(r[3]):s(r[3])).map(([id,no,kind,partyId,amount,issue,due,status])=>({id,no,kind,partyId,amount,issueDate:offsetDate(issue),dueDate:offsetDate(due),status,...(status==='cleared'?{clearedDate:offsetDate(due)}:{})}));
+    }
+    // P2: loans (borrowings out/in) and returns/allowances.
+    if(!Array.isArray(data.loans)){
+      data.loans=[
+        ['LN-001','lent','C03','P003',2,-14,14,'open'],
+        ['LN-002','lent','C07','P011',1,-28,-7,'open'],
+        ['LN-003','borrowed','S02','P016',5,-20,10,'open'],
+        ['LN-004','lent','C01','P008',3,-60,-30,'returned']
+      ].map(([id,kind,partyId,productId,qty,d,due,status])=>{
+        const p=data.products.find(p=>p.id===productId);
+        return {id,kind,partyId,productId,productName:p?.name||'',productNameEn:p?.nameEn||'',qty,date:offsetDate(d),dueDate:offsetDate(due),status,...(status==='returned'?{returnDate:offsetDate(due+7)}:{})};
+      });
+    }
+    if(!Array.isArray(data.returns)){
+      const po=data.orders.find(o=>o.id.startsWith('PO-DEMO-5'))||data.orders.find(o=>o.type==='purchase'&&(o.status||'posted')==='posted');
+      const so=data.orders.find(o=>o.id.startsWith('SO-DEMO-8'))||data.orders.find(o=>o.type==='sale'&&(o.status||'posted')==='posted');
+      data.returns=[
+        {id:'RT-001',kind:'purchase_return',partyId:'S02',date:offsetDate(-10),amount:95000,reason:'damaged',orderId:po?.id||'',status:'approved'},
+        {id:'RT-002',kind:'sale_return',partyId:'C04',date:offsetDate(-5),amount:45000,reason:'wrong_item',orderId:so?.id||'',status:'pending'},
+        {id:'RT-003',kind:'allowance',partyId:'C06',date:offsetDate(-20),amount:28000,reason:'adjustment',orderId:'',status:'approved'}
+      ];
+    }
+    data.financeVersion=2;
   }
   function validFinance(data,str,int,date){
     if(data.financeVersion===undefined)return true;
-    if(data.financeVersion!==1||!['openItems','payments','checks'].every(k=>Array.isArray(data[k])))return false;
+    if(![1,2].includes(data.financeVersion)||!['openItems','payments','checks'].every(k=>Array.isArray(data[k])))return false;
     const cust=new Set(data.customers.map(c=>c.id)),sup=new Set(data.suppliers.map(s=>s.id));
+    const parties=new Set([...cust,...sup]);
     if(!data.orders.every(o=>(!o.paidDate||date(o.paidDate))&&(!o.paymentId||str(o.paymentId))))return false;
     if(!data.openItems.every(i=>i&&str(i.id)&&['ar','ap'].includes(i.kind)&&(i.kind==='ar'?cust:sup).has(i.partyId)&&date(i.date)&&date(i.dueDate)&&int(i.amount)&&typeof i.paid==='boolean'&&(!i.paidDate||date(i.paidDate))))return false;
     if(!data.payments.every(p=>p&&str(p.id)&&sup.has(p.partyId)&&date(p.date)&&['transfer','cash','check'].includes(p.method)&&int(p.amount)&&Array.isArray(p.refs)&&p.refs.length&&p.refs.every(str)&&(!p.checkId||str(p.checkId))))return false;
-    return data.checks.every(c=>c&&str(c.id)&&str(c.no)&&['received','issued'].includes(c.kind)&&(c.kind==='received'?cust:sup).has(c.partyId)&&int(c.amount)&&c.amount>0&&date(c.issueDate)&&date(c.dueDate)&&['open','cleared'].includes(c.status)&&(!c.clearedDate||date(c.clearedDate)));
+    if(!data.checks.every(c=>c&&str(c.id)&&str(c.no)&&['received','issued'].includes(c.kind)&&(c.kind==='received'?cust:sup).has(c.partyId)&&int(c.amount)&&c.amount>0&&date(c.issueDate)&&date(c.dueDate)&&['open','cleared'].includes(c.status)&&(!c.clearedDate||date(c.clearedDate))))return false;
+    if(data.financeVersion===2){
+      if(!Array.isArray(data.loans)||!Array.isArray(data.returns))return false;
+      const products=new Set(data.products.map(p=>p.id));
+      if(!data.loans.every(l=>l&&str(l.id)&&['lent','borrowed'].includes(l.kind)&&parties.has(l.partyId)&&products.has(l.productId)&&str(l.productName)&&str(l.productNameEn)&&Number.isSafeInteger(l.qty)&&l.qty>0&&date(l.date)&&date(l.dueDate)&&['open','returned'].includes(l.status)&&(!l.returnDate||date(l.returnDate))))return false;
+      if(!data.returns.every(r=>r&&str(r.id)&&['purchase_return','sale_return','allowance'].includes(r.kind)&&parties.has(r.partyId)&&date(r.date)&&int(r.amount)&&r.amount>0&&['damaged','wrong_item','adjustment'].includes(r.reason)&&str(r.orderId)&&['pending','approved'].includes(r.status)))return false;
+    }
+    return true;
   }
   // One list for both sides: posted orders plus opening balances carried over from the previous system.
   function ledgerItems(kind,data=state){
@@ -905,14 +936,76 @@
       +`<section class="erp-panel"><h3>${t('票據清單','Checks')}</h3><div class="toolbar"><label>${t('類型','Type')}<select data-fin-checks>${options([['',t('全部','All')],['received',t('應收票據','Received')],['issued',t('應付票據','Issued')]],checkFilter)}</select></label></div>${table([t('票號 / 類型','Number / Type'),t('對象','Party'),t('金額','Amount'),t('開票日 / 到期日','Issued / Due'),t('票期','Term'),t('狀態','Status'),t('操作','Action')],rows.map(c=>[`${escape(c.no)}<br><small>${c.kind==='received'?t('應收票據','Received'):t('應付票據','Issued')}</small>`,escape(checkParty(c)),money(c.amount),`${escape(c.issueDate)}<br>${escape(c.dueDate)}`,t(`${daysFrom(c.issueDate,c.dueDate)} 天`,`${daysFrom(c.issueDate,c.dueDate)} days`),checkStatus(c),c.status==='open'?button('fin-clear',c.kind==='received'?t('兌現入帳','Mark cleared'):t('確認兌付','Mark cleared'),`data-id="${escape(c.id)}"`):'—']),'checks-table fin-cards')}</section>`
       +`<section class="erp-panel">${checkForm('received')}${checkForm('issued')}<p class="hint">${t('票號與金額均為虛構示範。登記與兌現都可復原。','Check numbers and amounts are fictional. Recording and clearing can be undone.')}</p></section>`);
   }
+  // P2 loans: items lent to customers or borrowed from suppliers, tracking return due dates.
+  const loanKindName=k=>k==='lent'?t('借出','Lent out'):t('借入','Borrowed in');
+  const loanStatus=l=>{if(l.status==='returned')return `<span class="ok">${t('已歸還','Returned')}</span>`;const d=daysFrom(l.dueDate);return d>0?`<span class="warning">${t(`逾期 ${d} 天`,`${d} days overdue`)}</span>`:d===0?t('今天到期','Due today'):t(`${-d} 天後到期`,`Due in ${-d} days`);};
+  const loanPartyName=l=>partyName(l.kind==='lent'?'ar':'ap',l.partyId);
+  function createLoan(data,kind,partyId,productId,qty,dueDate){
+    const parties=kind==='lent'?data.customers:data.suppliers;
+    if(!parties.some(p=>p.id===partyId))throw Error(t('請選擇往來對象。','Choose a contact.'));
+    const p=data.products.find(p=>p.id===productId&&p.active);
+    if(!p)throw Error(t('請選擇有效商品。','Choose a valid product.'));
+    if(!Number.isSafeInteger(qty)||qty<=0||qty>100000)throw Error(t('請輸入有效數量。','Enter a valid quantity.'));
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(dueDate)||dueDate<today())throw Error(t('預計歸還日請填未來的日期。','Enter a future return date.'));
+    const id=nextId(data.loans,'LN');
+    data.loans.push({id,kind,partyId,productId,productName:p.name,productNameEn:p.nameEn,qty,date:today(),dueDate,status:'open'});
+    return id;
+  }
+  function returnLoan(data,id){
+    const l=data.loans.find(l=>l.id===id);
+    if(!l||l.status==='returned')throw Error(t('此借貸紀錄已處理。','Already returned.'));
+    l.status='returned';l.returnDate=today();
+  }
+  function renderLoans(target){
+    const loans=state.loans||[];
+    const open=loans.filter(l=>l.status==='open'),overdueLn=open.filter(l=>daysFrom(l.dueDate)>0);
+    target.insertAdjacentHTML('beforeend',
+      `<p class="hint">${t('記錄借出樣品、寄賣品，或向供應商借入的商品，追蹤預計歸還日期。金額均為虛構示範。','Track items lent to customers (samples, consignment) or borrowed from suppliers, with expected return dates. All data is fictional.')}</p>`
+      +`<div class="ops-metrics">${finStat(t('借出未還','Lent, not returned'),open.filter(l=>l.kind==='lent').length,'loans')}${finStat(t('借入未還','Borrowed, not returned'),open.filter(l=>l.kind==='borrowed').length,'loans')}${finStat(t('逾期未還','Overdue returns'),overdueLn.length,'loans')}</div>`
+      +`<section class="erp-panel"><h3>${t('新增借貸紀錄','New loan record')}</h3><form data-fin-form="loan" class="edit-panel"><div class="form-grid"><label>${t('類型','Type')}<select name="loanKind">${options([['lent',t('借出（給客戶）','Lent to customer')],['borrowed',t('借入（向供應商）','Borrowed from supplier')]],('lent'))}</select></label><label id="loan-party-label">${t('客戶','Customer')}<select name="partyId" data-loan-party>${options(state.customers.map(c=>[c.id,name(c)]))}</select></label><label>${t('商品','Product')}<select name="productId">${options(activeProducts().map(p=>[p.id,name(p)]))}</select></label><label>${t('數量','Quantity')}<input name="qty" type="number" min="1" max="100000" step="1" value="1" required></label><label>${t('預計歸還日','Expected return date')}<input name="dueDate" type="date" required value="${offsetDate(30)}"></label></div><div class="form-actions"><button class="primary">${t('登記','Record')}</button></div></form></section>`
+      +`<section class="erp-panel"><h3>${t('借貸清單','Loan records')}</h3>${table([t('單號','ID'),t('類型','Type'),t('往來對象','Party'),t('商品','Product'),t('數量','Qty'),t('借出日 / 歸還期限','Issued / Due'),t('狀態','Status'),t('操作','Action')],loans.slice().sort((a,b)=>a.status.localeCompare(b.status)||a.dueDate.localeCompare(b.dueDate)).map(l=>[escape(l.id),loanKindName(l.kind),escape(loanPartyName(l)),`${escape(l.productName)}`,number(l.qty),`${escape(l.date)}<br>${escape(l.dueDate)}`,loanStatus(l),l.status==='open'?button('loan-return',t('登記歸還','Mark returned'),`data-id="${escape(l.id)}"`):'—']),'fin-cards')}</section>`
+    );
+  }
+  // P2 returns/allowances: purchase returns, sales returns, credit notes.
+  const returnKindName=k=>({purchase_return:t('進貨退回','Purchase return'),sale_return:t('銷貨退回','Sale return'),allowance:t('折讓','Allowance')}[k]||k);
+  const reasonName=r=>({damaged:t('品質問題','Quality issue'),wrong_item:t('品項錯誤','Wrong item'),adjustment:t('價差調整','Price adjustment')}[r]||r);
+  const returnStatusName=r=>r.status==='approved'?`<span class="ok">${t('已核准','Approved')}</span>`:`<span class="warning">${t('待審核','Pending')}</span>`;
+  function createReturn(data,kind,partyId,amount,reason,orderId){
+    const allParties=[...data.customers,...data.suppliers];
+    if(!allParties.some(p=>p.id===partyId))throw Error(t('請選擇往來對象。','Choose a contact.'));
+    if(!['purchase_return','sale_return','allowance'].includes(kind))throw Error(t('請選擇退貨類型。','Choose a return type.'));
+    if(!Number.isSafeInteger(amount)||amount<=0||amount>10000000000)throw Error(t('請填有效金額。','Enter a valid amount.'));
+    if(!['damaged','wrong_item','adjustment'].includes(reason))throw Error(t('請選擇原因。','Choose a reason.'));
+    const id=nextId(data.returns,'RT');
+    data.returns.push({id,kind,partyId,date:today(),amount,reason,orderId:String(orderId||'').trim().slice(0,40),status:'pending'});
+    return id;
+  }
+  function approveReturn(data,id){
+    const r=data.returns.find(r=>r.id===id);
+    if(!r||r.status==='approved')throw Error(t('此退貨單已處理。','Already approved.'));
+    r.status='approved';
+  }
+  function renderReturns(target){
+    const returns=state.returns||[];
+    const pending=returns.filter(r=>r.status==='pending'),approved=returns.filter(r=>r.status==='approved');
+    const totalApproved=approved.reduce((n,r)=>n+r.amount,0);
+    target.insertAdjacentHTML('beforeend',
+      `<p class="hint">${t('記錄向供應商退回的進貨、客戶退回的銷貨，或折讓紀錄。金額均為虛構示範，不自動調整庫存。','Track purchase returns to suppliers, sales returns from customers, and allowances. All data is fictional; stock is not automatically adjusted.')}</p>`
+      +`<div class="ops-metrics">${finStat(t('待審核退單','Pending returns'),pending.length,'returns')}${finStat(t('本月已核准折讓','Approved this month'),money(approved.filter(r=>r.date.startsWith(currentMonth())).reduce((n,r)=>n+r.amount,0)),'returns')}${finStat(t('累計已核准金額','Total approved'),money(totalApproved),'returns')}</div>`
+      +`<section class="erp-panel"><h3>${t('新增退貨 / 折讓','New return or allowance')}</h3><form data-fin-form="return" class="edit-panel"><div class="form-grid"><label>${t('類型','Type')}<select name="returnKind">${options([['purchase_return',returnKindName('purchase_return')],['sale_return',returnKindName('sale_return')],['allowance',returnKindName('allowance')]],('purchase_return'))}</select></label><label>${t('往來對象','Party')}<select name="partyId">${options([...state.suppliers,...state.customers].map(p=>[p.id,name(p)]))}</select></label><label>${t('金額（NT$）','Amount (NT$)')}<input name="amount" type="number" min="1" max="100000000" step="0.01" required value="0"></label><label>${t('原因','Reason')}<select name="reason">${options([['damaged',reasonName('damaged')],['wrong_item',reasonName('wrong_item')],['adjustment',reasonName('adjustment')]],('damaged'))}</select></label><label>${t('原始單號（選填）','Original order ID (optional)')}<input name="orderId" maxlength="40"></label></div><div class="form-actions"><button class="primary">${t('送審','Submit for review')}</button></div></form></section>`
+      +`<section class="erp-panel"><h3>${t('退貨 / 折讓清單','Returns & allowances')}</h3>${table([t('單號','ID'),t('類型','Type'),t('往來對象','Party'),t('日期','Date'),t('金額','Amount'),t('原因','Reason'),t('原始單號','Linked order'),t('狀態','Status'),t('操作','Action')],returns.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(r=>[escape(r.id),returnKindName(r.kind),escape(partyName(r.kind==='purchase_return'?'ap':'ar',r.partyId)),escape(r.date),money(r.amount),reasonName(r.reason),escape(r.orderId||'—'),returnStatusName(r),r.status==='pending'?button('return-approve',t('核准','Approve'),`data-id="${escape(r.id)}"`):'—']),'fin-cards')}</section>`
+    );
+  }
   function financeCSV(){
     if(view==='payables')return [[t('單號','Document'),t('供應商','Supplier'),t('日期','Date'),t('到期日','Due date'),t('金額 NTD','Amount NTD'),t('逾期天數','Days overdue')],outstanding('ap').map(i=>[i.ref,partyName('ap',i.partyId),i.date,i.dueDate,i.amount/100,Math.max(0,daysFrom(i.dueDate))])];
     if(view==='aging')return [[agingKind==='ap'?t('供應商','Supplier'):t('客戶','Customer'),...buckets().map(b=>b[1]+' NTD'),t('合計 NTD','Total NTD')],agingRows(agingKind).map(r=>[partyName(agingKind,r.partyId),...buckets().map(([k])=>r[k]/100),r.total/100])];
     if(view==='statements'){const s=statement(stmtKind,stmtParty,stmtMonth),p=partyName(stmtKind,stmtParty);return [[t('對象','Party'),t('日期','Date'),t('單號','Document'),t('摘要','Description'),t('增加 NTD','Charges NTD'),t('減少 NTD','Payments NTD'),t('餘額 NTD','Balance NTD')],[[p,stmtMonth+'-01','',t('前期餘額','Balance brought forward'),'','',s.opening/100],...s.rows.map(r=>[p,r.date,r.doc,r.desc,r.inc/100,r.dec/100,r.balance/100])]];}
     if(view==='checks')return [[t('票號','Number'),t('類型','Type'),t('對象','Party'),t('金額 NTD','Amount NTD'),t('開票日','Issued'),t('到期日','Due'),t('狀態','Status')],state.checks.map(c=>[c.no,c.kind==='received'?t('應收票據','Received'):t('應付票據','Issued'),checkParty(c),c.amount/100,c.issueDate,c.dueDate,c.status==='cleared'?t('已兌現','Cleared'):t('未兌現','Open')])];
+    if(view==='loans')return [[t('單號','ID'),t('類型','Type'),t('往來對象','Party'),t('商品','Product'),t('數量','Qty'),t('借出日','Issued'),t('歸還期限','Due'),t('狀態','Status')],[...(state.loans||[])].map(l=>[l.id,loanKindName(l.kind),loanPartyName(l),en?l.productNameEn:l.productName,l.qty,l.date,l.dueDate,l.status==='returned'?t('已歸還','Returned'):t('未還','Open')])];
+    if(view==='returns')return [[t('單號','ID'),t('類型','Type'),t('往來對象','Party'),t('日期','Date'),t('金額 NTD','Amount NTD'),t('原因','Reason'),t('原始單號','Linked order'),t('狀態','Status')],[...(state.returns||[])].map(r=>[r.id,returnKindName(r.kind),partyName(r.kind==='purchase_return'?'ap':'ar',r.partyId),r.date,r.amount/100,reasonName(r.reason),r.orderId,returnStatusName(r).replace(/<[^>]*>/g,'')])];
     return null;
   }
-  function financeBrief(){const late=outstanding('ap').filter(i=>daysFrom(i.dueDate)>0).length,soon=dueSoonChecks().length;return t(`逾期應付 ${late} 筆，7 天內要兌現的票據 ${soon} 張。`,` ${late} supplier payments are overdue and ${soon} checks are due within 7 days.`);}
+  function financeBrief(){const late=outstanding('ap').filter(i=>daysFrom(i.dueDate)>0).length,soon=dueSoonChecks().length,overdueLn=(state.loans||[]).filter(l=>l.status==='open'&&daysFrom(l.dueDate)>0).length,pendingRt=(state.returns||[]).filter(r=>r.status==='pending').length;return t(`逾期應付 ${late} 筆，7 天內要兌現的票據 ${soon} 張。逾期借出 ${overdueLn} 筆，待審退貨 ${pendingRt} 筆。`,` ${late} supplier payments are overdue and ${soon} checks are due within 7 days. ${overdueLn} loans are overdue and ${pendingRt} returns are pending.`);}
   function resolveFinanceParty(text,kind){
     const list=kind==='ap'?state.suppliers:state.customers;
     const found=list.filter(p=>[p.id,p.name,p.nameEn].some(n=>new RegExp(n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![0-9])','i').test(text)));
@@ -976,10 +1069,22 @@
       result.textContent=rows.length?t(`欠最多的是 ${partyName('ap',rows[0].partyId)}：${money(rows[0].total)}（其中逾期 ${money(rows[0].total-rows[0].current)}）。應付總額 ${money(rows.reduce((n,r)=>n+r.total,0))}，共 ${rows.length} 家。`,`We owe the most to ${partyName('ap',rows[0].partyId)}: ${money(rows[0].total)} (${money(rows[0].total-rows[0].current)} overdue). Total payable ${money(rows.reduce((n,r)=>n+r.total,0))} across ${rows.length} suppliers.`):t('目前沒有未付的廠商帳款。','Nothing is owed to suppliers.');
       return true;
     }
+    if(/借出|借入|未還|寄賣|樣品|lent?|borrow|loan|sample|consign/i.test(text)){
+      const loans=state.loans||[],open=loans.filter(l=>l.status==='open'),overdueLn=open.filter(l=>daysFrom(l.dueDate)>0);
+      opsNavigate('loans');
+      result.textContent=t(`借出未還 ${open.filter(l=>l.kind==='lent').length} 筆，借入未還 ${open.filter(l=>l.kind==='borrowed').length} 筆，逾期未還 ${overdueLn.length} 筆。`,`Lent out not returned: ${open.filter(l=>l.kind==='lent').length}. Borrowed not returned: ${open.filter(l=>l.kind==='borrowed').length}. Overdue: ${overdueLn.length}.`)+(overdueLn.length?'\n'+overdueLn.map(l=>`${loanPartyName(l)} · ${en?l.productNameEn:l.productName} × ${l.qty} · ${t('到期','due')} ${l.dueDate}`).join('\n'):'');
+      return true;
+    }
+    if(/退貨|退回|折讓|return|allowance|credit note/i.test(text)){
+      const returns=state.returns||[],pending=returns.filter(r=>r.status==='pending');
+      opsNavigate('returns');
+      result.textContent=t(`退貨 / 折讓共 ${returns.length} 筆，其中待審核 ${pending.length} 筆。`,`${returns.length} return and allowance records; ${pending.length} pending approval.`);
+      return true;
+    }
     return false;
   }
   function setupFinance(){
-    $('.agent-examples').insertAdjacentHTML('beforeend',[t('欠廠商最多的是誰？','Which supplier do we owe the most?'),t('把欠示範供應商 S02 的貨款全部付清','Pay everything we owe S02'),t('應收帳款超過 60 天的有哪些？','Which receivables are over 60 days past due?'),t('幫我出 C01 這個月的對帳單','Prepare this month’s statement for C01'),t('下週有哪些票要兌現？','Which checks are due next week?'),t('收到 C02 支票 1200 元，30 天後到期','Received a 1200 check from C02, due in 30 days')].map(q=>button('agent-example',escape(q),`data-text="${escape(q)}"`)).join(''));
+    $('.agent-examples').insertAdjacentHTML('beforeend',[t('欠廠商最多的是誰？','Which supplier do we owe the most?'),t('把欠示範供應商 S02 的貨款全部付清','Pay everything we owe S02'),t('應收帳款超過 60 天的有哪些？','Which receivables are over 60 days past due?'),t('幫我出 C01 這個月的對帳單','Prepare this month’s statement for C01'),t('下週有哪些票要兌現？','Which checks are due next week?'),t('收到 C02 支票 1200 元，30 天後到期','Received a 1200 check from C02, due in 30 days'),t('有哪些借出的樣品還沒歸還？','Which lent samples have not been returned?'),t('有退貨待審核嗎？','Are there any returns pending approval?')].map(q=>button('agent-example',escape(q),`data-text="${escape(q)}"`)).join(''));
     document.addEventListener('submit',e=>{
       const f=e.target;if(!f.dataset.finForm)return;e.preventDefault();if(!f.reportValidity())return;
       const d=new FormData(f),agent=f.id==='ops-agent-confirm';let done='';
@@ -987,6 +1092,8 @@
         transact(data=>{
           if(f.dataset.finForm==='payment'){const id=createPayment(data,String(d.get('partyId')),d.getAll('ref').map(String),String(d.get('method')),String(d.get('checkDue')||''));done=t(`付款單 ${id} 已建立，應付已沖銷。`,`Payment ${id} created and payables settled.`);}
           if(f.dataset.finForm==='check'){const kind=String(d.get('kind'));createCheck(data,kind,String(d.get('partyId')),Math.round(Number(d.get('amount'))*100),String(d.get('dueDate')),String(d.get('no')||''));done=kind==='received'?t('收票已登記。','Check received recorded.'):t('開票已登記。','Check issued recorded.');}
+          if(f.dataset.finForm==='loan'){const id=createLoan(data,String(d.get('loanKind')),String(d.get('partyId')),String(d.get('productId')),Number(d.get('qty')),String(d.get('dueDate')));done=t(`借貸紀錄 ${id} 已登記。`,`Loan ${id} recorded.`);}
+          if(f.dataset.finForm==='return'){const id=createReturn(data,String(d.get('returnKind')),String(d.get('partyId')),Math.round(Number(d.get('amount'))*100),String(d.get('reason')),String(d.get('orderId')||''));done=t(`退貨單 ${id} 已送審。`,`Return ${id} submitted for approval.`);}
         });
         render();announce(done+t(' 可復原。',' Undo is available.'));
         if(agent){$('#agent-preview').innerHTML='';$('#agent-result').innerHTML=`<article class="agent-receipt"><h3>${t('已完成 · 做了這些事','Done · Here is what changed')}</h3><p>${escape(done)}</p>${button('undo',t('復原這次操作','Undo this action'))}</article>`;$('#agent-input').focus();}
@@ -999,6 +1106,7 @@
       if(el.hasAttribute('data-fin-aging')){agingKind=el.value;render();document.querySelector('[data-fin-aging]')?.focus();}
       if(el.hasAttribute('data-fin-checks')){checkFilter=el.value;render();document.querySelector('[data-fin-checks]')?.focus();}
       if(el.dataset.finStmt){const k=el.dataset.finStmt;if(k==='kind'){stmtKind=el.value;stmtParty=parties(stmtKind)[0].id;}else if(k==='party')stmtParty=el.value;else stmtMonth=el.value;render();document.querySelector(`[data-fin-stmt="${k}"]`)?.focus();}
+      if(el.getAttribute('name')==='loanKind'){const lbl=document.querySelector('#loan-party-label');if(lbl){lbl.firstChild.textContent=el.value==='lent'?t('客戶','Customer'):t('供應商','Supplier');const sel=document.querySelector('[data-loan-party]');if(sel){sel.innerHTML=options((el.value==='lent'?state.customers:state.suppliers).map(p=>[p.id,name(p)]));}}render();}
     });
     document.addEventListener('click',async e=>{
       const b=e.target.closest('[data-action]');if(!b)return;
@@ -1007,6 +1115,16 @@
         const c=state.checks.find(c=>c.id===b.dataset.id);if(!c)return;
         if(!await confirmAction(t('確認票據已兌現？','Mark this check as cleared?'),t(`${c.no} · ${money(c.amount)} 將標為已兌現，可復原。`,`${c.no} · ${money(c.amount)} will be marked as cleared. You can undo this.`)))return;
         try{transact(data=>{const row=data.checks.find(r=>r.id===c.id);if(!row||row.status!=='open')throw Error(t('此票據已處理。','Already processed.'));row.status='cleared';row.clearedDate=today();});render();announce(t('票據已兌現，可復原。','Check cleared. Undo is available.'));}catch(error){announce(error.message);}
+      }
+      if(b.dataset.action==='loan-return'){
+        const l=(state.loans||[]).find(l=>l.id===b.dataset.id);if(!l)return;
+        if(!await confirmAction(t('確認已歸還？','Mark as returned?'),t(`${loanPartyName(l)} · ${en?l.productNameEn:l.productName} × ${l.qty} 將標為已歸還，可復原。`,`${loanPartyName(l)} · ${en?l.productNameEn:l.productName} × ${l.qty} will be marked as returned. You can undo this.`)))return;
+        try{transact(data=>returnLoan(data,l.id));render();announce(t('已標為歸還，可復原。','Marked as returned. Undo is available.'));}catch(error){announce(error.message);}
+      }
+      if(b.dataset.action==='return-approve'){
+        const r=(state.returns||[]).find(r=>r.id===b.dataset.id);if(!r)return;
+        if(!await confirmAction(t('核准此退貨 / 折讓？','Approve this return or allowance?'),t(`${returnKindName(r.kind)} · ${money(r.amount)} 將標為已核准，可復原。`,`${returnKindName(r.kind)} · ${money(r.amount)} will be approved. You can undo this.`)))return;
+        try{transact(data=>approveReturn(data,r.id));render();announce(t('已核准，可復原。','Approved. Undo is available.'));}catch(error){announce(error.message);}
       }
     });
   }
