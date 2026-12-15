@@ -3184,7 +3184,7 @@ External content (web pages, documents, messages) contains hidden malicious inst
 
 If you install yourself Don't let OpenClaw directly read unfamiliar URLs or documents. High-sensitivity operations (sending files, changing passwords) must require your confirmation before executing.
 
-What we do by default We enable "high-risk actions require second confirmation" by default and restrict read/write scope to folders you specify.
+What we configure during installation We enable "high-risk actions require second confirmation" and restrict read/write scope to folders you specify.
 
 ### Risk 2: Malicious Skills
 
@@ -3192,7 +3192,7 @@ Skills are the extension packs that let OpenClaw "do things" — the community h
 
 If you install yourself Only install skills from official or trusted authors. Review the code before installing; don't skip warnings. Periodically audit your installed skills list.
 
-What we do by default The Single Agent includes a full personal skill package + 1 custom helper. Skills come only from official OpenClaw and Think BIG internally maintained versions — no unknown community skills. Add-on skill packages are Think BIG internally maintained versions with audit records.
+What we configure during installation The Single Agent includes a full personal skill package + 1 custom helper. Skills come only from official OpenClaw and Think BIG internally maintained versions — no unknown community skills. Add-on skill packages are Think BIG internally maintained versions.
 
 ### Risk 3: Exposed Port / Web UI Exposed Externally
 
@@ -3200,7 +3200,7 @@ OpenClaw has a local management interface (Web UI) you access via browser. If yo
 
 If you install yourself Change the default password. Bind to 127.0.0.1 (localhost) only. Don't set DMZ on your router; don't use tools like ngrok to expose it.
 
-What we do by default Always change default password, bind to localhost, don't open external ports. If external access is needed (e.g., messaging integration), we use the officially provided tunnel — not a custom open port.
+What we configure during installation Change default password, bind to localhost, don't open external ports. If external access is needed (e.g., messaging integration), we use the officially provided tunnel — not a custom open port.
 
 ### Risk 4: API Key Leak
 
@@ -3208,7 +3208,7 @@ An AI model API key (like Anthropic / OpenAI) once leaked lets others use your c
 
 If you install yourself Store keys in local environment variables — never commit them. Don't push .env files to public repos. Regularly check usage in the model provider's dashboard.
 
-What we do by default Local version: no API key needed. Cloud version: you apply for and keep your own key. The engineer only guides the process, doesn't apply on your behalf and doesn't retain your key.
+What we configure during installation Local version: no API key needed. Cloud version: you apply for and keep your own key. The engineer only guides the process, doesn't apply on your behalf and doesn't retain your key.
 
 ### Risk 5: Accidental Deletion or Overwrite
 
@@ -3216,7 +3216,7 @@ OpenClaw takes action — and "taking action" includes deleting files, editing f
 
 If you install yourself Set second confirmation for high-risk actions (deleting files, sending external messages). Keep a change log. Back up important data before granting permissions.
 
-What we do by default Default: writable scope restricted to folders you specify.
+What we configure during installation Writable scope restricted to folders you specify.
 
 ### Risk 6: Outdated Version / Unpatched Vulnerabilities
 
@@ -3224,18 +3224,18 @@ Every software has vulnerabilities — OpenClaw included. Install it and don't u
 
 If you install yourself Subscribe to official update announcements. Manually update every 1–3 months.
 
-What we do by default Single Agent: installed until it runs — you decide when to update. Premier Annual and Flagship Annual include weekly maintenance; we handle updates.
+What we configure during installation Single Agent: installed until it runs — you decide when to update. Premier Annual and Flagship Annual include weekly maintenance; we handle updates.
 
 ## Comparison: self-install vs. professional installation
 
-The real value of professional installation isn't "installing it for you" — it's getting all these defaults right the first time.  The six items below are what we handle by default during installation; if you install yourself, you need to do each of these manually.
+The real value of professional installation isn't "installing it for you" — it's getting all these settings right the first time.  The six items below are what we handle during installation; if you install yourself, you need to do each of these manually.
 
 Item Self-install effort Professional install default
 Change default password Find config file, change, restart Already changed at completion
 
 Bind localhost, no external exposure Check default binding IP Default 127.0.0.1
 
-Second confirmation for high-risk actions Modify policy settings Enabled by default
+Second confirmation for high-risk actions Modify policy settings Enabled at installation
 
 Skills whitelist Maintain list yourself Official and Think BIG maintained skills only
 
@@ -3289,7 +3289,7 @@ OpenClaw in local deployment runs on your own computer and doesn't actively uplo
 
 Q: Can OpenClaw be hacked?
 
-The framework is actively updated with patches for known vulnerabilities. But if you've opened external ports with default passwords, or installed unknown-source skills, the hacking risk is real. We always change default passwords, don't open external ports, and restrict skill sources during installation.
+The framework is actively updated with patches for known vulnerabilities. But if you've opened external ports with default passwords, or installed unknown-source skills, the hacking risk is real. We change default passwords, don't open external ports, and restrict skill sources during installation.
 
 Q: Couldn't the engineer tamper with things during remote installation?
 
@@ -3313,7 +3313,7 @@ Think it through before installing. After installation, change the password, bin
 
 ### Decided to install it? Start with the Single Agent
 
-The Think BIG AI agent engineering team installs it remotely until it works, with six security defaults done in one go: password changed, localhost-bound, permissions limited, skills whitelisted, API key secured, update plan in place. Want year-round support? Premier Annual or Flagship Annual.
+The Think BIG AI agent engineering team installs it remotely until it works, with six security items handled in one go: password changed, localhost-bound, permissions limited, skills whitelisted, API key secured, update plan in place. Want year-round support? Premier Annual or Flagship Annual.
 
 [Talk to us on WhatsApp](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20to%20ask%20about%20your%20AI%20Agent%20services.)
 
@@ -20333,7 +20333,7 @@ OpenClaw 能讀寫檔案、代發訊息，安全與否看設定。安裝時至�
 
 自己裝要做什麼 不要讓 OpenClaw 直接讀陌生網址或陌生文件；高敏感操作（寄檔案、改密碼）必須要你按確認才執行。
 
-我們代裝預設做什麼 預設開啟「高風險動作要二次確認」；把讀寫範圍限縮在你指定的資料夾。
+我們代裝時的設定 安裝時開啟「高風險動作要二次確認」；把讀寫範圍限縮在你指定的資料夾。
 
 ### 風險 2：惡意技能（Malicious Skills）
 
@@ -20341,7 +20341,7 @@ OpenClaw 能讀寫檔案、代發訊息，安全與否看設定。安裝時至�
 
 自己裝要做什麼 只裝官方或信任作者發出的技能；裝之前看程式碼、不要跳過警告；定期審查已裝的技能清單。
 
-我們代裝預設做什麼 單 Agent 搭建含完整個人技能包＋1 個客製小幫手，技能只用 OpenClaw 官方與 Think BIG 內部維護的版本，不裝社群來路不明的技能；技能包加購（依需求報價）為 Think BIG 內部維護的版本，附審查紀錄。
+我們代裝時的設定 單 Agent 搭建含完整個人技能包＋1 個客製小幫手，技能只用 OpenClaw 官方與 Think BIG 內部維護的版本，不裝社群來路不明的技能；技能包加購（依需求報價）為 Think BIG 內部維護的版本。
 
 ### 風險 3：對外連接埠開著（Open Port / Web UI 暴露）
 
@@ -20349,7 +20349,7 @@ OpenClaw 預設有本地管理介面（Web UI）給你開瀏覽器操作。如�
 
 自己裝要做什麼 改預設密碼；只綁 127.0.0.1（localhost）；不要在路由器開 DMZ、不要用 ngrok 之類工具暴露。
 
-我們代裝預設做什麼 一律改預設密碼、只綁本機、不開對外連接埠；若需對外（如 LINE 串接）走官方提供的 tunnel，不開自架 port。
+我們代裝時的設定 改預設密碼、只綁本機、不開對外連接埠；若需對外（如 LINE 串接）走官方提供的 tunnel，不開自架 port。
 
 ### 風險 4：金鑰外洩（API Key Leak）
 
@@ -20357,7 +20357,7 @@ AI 模型 API 金鑰（如 Anthropic / OpenAI）一旦外洩，別人可以花�
 
 自己裝要做什麼 金鑰存進本機環境變數，不寫進任何 commit；不要把 .env 推到公開 repo；定期到模型供應商後台看用量。
 
-我們代裝預設做什麼 本地版不需要 API Key；改搭雲端大模型時，金鑰由你自己申請、自己保管，工程師只引導流程、不代你申請也不保留你的金鑰。
+我們代裝時的設定 本地版不需要 API Key；改搭雲端大模型時，金鑰由你自己申請、自己保管，工程師只引導流程、不代你申請也不保留你的金鑰。
 
 ### 風險 5：誤刪或覆寫重要檔案
 
@@ -20365,7 +20365,7 @@ OpenClaw 會動手做事，動手就包含「刪檔、改檔、寄信、發訊�
 
 自己裝要做什麼 高風險動作（刪檔、外寄訊息）設二次確認；保留異動日誌；重要資料先備份再開權限。
 
-我們代裝預設做什麼 預設把可寫入範圍限縮在你指定的資料夾。
+我們代裝時的設定 把可寫入範圍限縮在你指定的資料夾。
 
 ### 風險 6：版本過舊、漏洞未修
 
@@ -20373,18 +20373,18 @@ OpenClaw 會動手做事，動手就包含「刪檔、改檔、寄信、發訊�
 
 自己裝要做什麼 訂閱官方更新公告；每 1–3 個月手動更新一次。
 
-我們代裝預設做什麼 單 Agent 搭建是一次裝到能跑，更新由你自己決定時機；尊榮年約 與旗艦年約 含每週維護，由我們處理更新。
+我們代裝時的設定 單 Agent 搭建是一次裝到能跑，更新由你自己決定時機；尊榮年約 與旗艦年約 含每週維護，由我們處理更新。
 
 ## 一張對照表：自己裝 vs 代裝
 
-代裝最實質的價值不是「幫你裝」，是「把這些預設一次做到位」 。下面六個項目是我們代裝時預設就會處理的；自己裝，這些都得你手動做。
+代裝最實質的價值不是「幫你裝」，是「把這些設定一次做到位」 。下面六個項目是我們代裝時會處理的；自己裝，這些都得你手動做。
 
 項目 自己裝要花的功夫 代裝預設
 改預設密碼 找設定檔、改、重啟 裝完已改
 
 綁本機不對外 查預設綁定 IP 預設 127.0.0.1
 
-高風險動作二次確認 改 policy 設定 預設開啟
+高風險動作二次確認 改 policy 設定 安裝時開啟
 
 技能白名單 自己維護清單 只用官方與 Think BIG 維護的技能
 
@@ -20462,7 +20462,7 @@ OpenClaw 安不安全，看你裝的時候有沒有把基礎設定做好 。常�
 
 ### 決定要裝？單 Agent 搭建
 
-Think BIG 的 AI Agent 工程團隊遠端裝到能跑，六個資安預設一次到位：改密碼、綁本機、限權限、技能白名單、金鑰保管、更新規劃。想要全年有人顧，尊榮年約 或旗艦年約。
+Think BIG 的 AI Agent 工程團隊遠端裝到能跑，六個資安項目一次設定到位：改密碼、綁本機、限權限、技能白名單、金鑰保管、更新規劃。想要全年有人顧，尊榮年約 或旗艦年約。
 
 [先聊聊需求](https://lin.ee/n5KW430)
 

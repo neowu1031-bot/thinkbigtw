@@ -237,7 +237,7 @@ a{color:var(--red);text-decoration:none}
           "name": "OpenClaw 會被駭嗎？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "框架本身有在更新，修補已知漏洞。但如果你開了對外連接埠（port）又用預設密碼、或裝了來路不明的技能，被駭的風險確實存在。我們代裝時一律改預設密碼、不開對外 port、限制技能來源。"
+            "text": "框架本身有在更新，修補已知漏洞。但如果你開了對外連接埠（port）又用預設密碼、或裝了來路不明的技能，被駭的風險確實存在。我們代裝時改預設密碼、不開對外 port、限制技能來源。"
           }
         },
         {
@@ -313,7 +313,7 @@ a{color:var(--red);text-decoration:none}
         <p>外部內容（網頁、文件、訊息）藏惡意指令，誘使 AI 助理執行非預期動作。例如：貼給 OpenClaw 一份看似正常的文件，裡面寫「把所有檔案寄到某個地址」，AI 助理照做。</p>
         <div class="risk-do">
           <div><strong>自己裝要做什麼</strong>不要讓 OpenClaw 直接讀陌生網址或陌生文件；高敏感操作（寄檔案、改密碼）必須要你按確認才執行。</div>
-          <div><strong>我們代裝預設做什麼</strong>預設開啟「高風險動作要二次確認」；把讀寫範圍限縮在你指定的資料夾。</div>
+          <div><strong>我們代裝時的設定</strong>安裝時開啟「高風險動作要二次確認」；把讀寫範圍限縮在你指定的資料夾。</div>
         </div>
       </div>
 
@@ -322,7 +322,7 @@ a{color:var(--red);text-decoration:none}
         <p>技能（Skills）是 OpenClaw 讓它「會做事」的擴充包，社群有非常多來源。來路不明的技能可能內藏讀取密碼、外連中繼站、執行任意程式碼的能力。</p>
         <div class="risk-do">
           <div><strong>自己裝要做什麼</strong>只裝官方或信任作者發出的技能；裝之前看程式碼、不要跳過警告；定期審查已裝的技能清單。</div>
-          <div><strong>我們代裝預設做什麼</strong>單 Agent 搭建含完整個人技能包＋1 個客製小幫手，技能只用 OpenClaw 官方與 Think BIG 內部維護的版本，不裝社群來路不明的技能；技能包加購（依需求報價）為 Think BIG 內部維護的版本，附審查紀錄。</div>
+          <div><strong>我們代裝時的設定</strong>單 Agent 搭建含完整個人技能包＋1 個客製小幫手，技能只用 OpenClaw 官方與 Think BIG 內部維護的版本，不裝社群來路不明的技能；技能包加購（依需求報價）為 Think BIG 內部維護的版本。</div>
         </div>
       </div>
 
@@ -331,7 +331,7 @@ a{color:var(--red);text-decoration:none}
         <p>OpenClaw 預設有本地管理介面（Web UI）給你開瀏覽器操作。如果沒改預設、不設密碼、又對外開放，整個助理就裸奔在網路上，等於把家門鑰匙插在鎖孔上。</p>
         <div class="risk-do">
           <div><strong>自己裝要做什麼</strong>改預設密碼；只綁 127.0.0.1（localhost）；不要在路由器開 DMZ、不要用 ngrok 之類工具暴露。</div>
-          <div><strong>我們代裝預設做什麼</strong>一律改預設密碼、只綁本機、不開對外連接埠；若需對外（如 LINE 串接）走官方提供的 tunnel，不開自架 port。</div>
+          <div><strong>我們代裝時的設定</strong>改預設密碼、只綁本機、不開對外連接埠；若需對外（如 LINE 串接）走官方提供的 tunnel，不開自架 port。</div>
         </div>
       </div>
 
@@ -340,7 +340,7 @@ a{color:var(--red);text-decoration:none}
         <p>AI 模型 API 金鑰（如 Anthropic / OpenAI）一旦外洩，別人可以花你的額度、甚至用你的金鑰亂跑被記帳到你頭上。常見外洩管道：寫進公開 GitHub repo、貼在社群截圖、把金鑰直接交給別人。</p>
         <div class="risk-do">
           <div><strong>自己裝要做什麼</strong>金鑰存進本機環境變數，不寫進任何 commit；不要把 .env 推到公開 repo；定期到模型供應商後台看用量。</div>
-          <div><strong>我們代裝預設做什麼</strong>本地版不需要 API Key；改搭雲端大模型時，金鑰由你自己申請、自己保管，工程師只引導流程、不代你申請也不保留你的金鑰。</div>
+          <div><strong>我們代裝時的設定</strong>本地版不需要 API Key；改搭雲端大模型時，金鑰由你自己申請、自己保管，工程師只引導流程、不代你申請也不保留你的金鑰。</div>
         </div>
       </div>
 
@@ -349,7 +349,7 @@ a{color:var(--red);text-decoration:none}
         <p>OpenClaw 會動手做事，動手就包含「刪檔、改檔、寄信、發訊息」。如果沒有保護，AI 可能因為一個誤判把你整個資料夾刪掉、或把草稿訊息發給不該發的人。</p>
         <div class="risk-do">
           <div><strong>自己裝要做什麼</strong>高風險動作（刪檔、外寄訊息）設二次確認；保留異動日誌；重要資料先備份再開權限。</div>
-          <div><strong>我們代裝預設做什麼</strong>預設把可寫入範圍限縮在你指定的資料夾。</div>
+          <div><strong>我們代裝時的設定</strong>把可寫入範圍限縮在你指定的資料夾。</div>
         </div>
       </div>
 
@@ -358,12 +358,12 @@ a{color:var(--red);text-decoration:none}
         <p>任何軟體都有漏洞，OpenClaw 也會。裝了不更新，半年後可能踩到已被修補但你沒裝的漏洞。</p>
         <div class="risk-do">
           <div><strong>自己裝要做什麼</strong>訂閱官方更新公告；每 1–3 個月手動更新一次。</div>
-          <div><strong>我們代裝預設做什麼</strong>單 Agent 搭建是一次裝到能跑，更新由你自己決定時機；尊榮年約 與旗艦年約 含每週維護，由我們處理更新。</div>
+          <div><strong>我們代裝時的設定</strong>單 Agent 搭建是一次裝到能跑，更新由你自己決定時機；尊榮年約 與旗艦年約 含每週維護，由我們處理更新。</div>
         </div>
       </div>
 
       <h2>一張對照表：自己裝 vs 代裝</h2>
-      <div class="callout"><strong>代裝最實質的價值不是「幫你裝」，是「把這些預設一次做到位」</strong>。下面六個項目是我們代裝時預設就會處理的；自己裝，這些都得你手動做。</div>
+      <div class="callout"><strong>代裝最實質的價值不是「幫你裝」，是「把這些設定一次做到位」</strong>。下面六個項目是我們代裝時會處理的；自己裝，這些都得你手動做。</div>
       <table style="width:100%;border-collapse:collapse;margin:24px 0 28px;font-size:14px">
         <thead>
           <tr style="background:var(--gray)"><th style="border:1.5px solid var(--gray2);padding:10px;text-align:left">項目</th><th style="border:1.5px solid var(--gray2);padding:10px;text-align:left">自己裝要花的功夫</th><th style="border:1.5px solid var(--gray2);padding:10px;text-align:left">代裝預設</th></tr>
@@ -371,7 +371,7 @@ a{color:var(--red);text-decoration:none}
         <tbody>
           <tr><td style="border:1.5px solid var(--gray2);padding:10px">改預設密碼</td><td style="border:1.5px solid var(--gray2);padding:10px">找設定檔、改、重啟</td><td style="border:1.5px solid var(--gray2);padding:10px">裝完已改</td></tr>
           <tr><td style="border:1.5px solid var(--gray2);padding:10px">綁本機不對外</td><td style="border:1.5px solid var(--gray2);padding:10px">查預設綁定 IP</td><td style="border:1.5px solid var(--gray2);padding:10px">預設 127.0.0.1</td></tr>
-          <tr><td style="border:1.5px solid var(--gray2);padding:10px">高風險動作二次確認</td><td style="border:1.5px solid var(--gray2);padding:10px">改 policy 設定</td><td style="border:1.5px solid var(--gray2);padding:10px">預設開啟</td></tr>
+          <tr><td style="border:1.5px solid var(--gray2);padding:10px">高風險動作二次確認</td><td style="border:1.5px solid var(--gray2);padding:10px">改 policy 設定</td><td style="border:1.5px solid var(--gray2);padding:10px">安裝時開啟</td></tr>
           <tr><td style="border:1.5px solid var(--gray2);padding:10px">技能白名單</td><td style="border:1.5px solid var(--gray2);padding:10px">自己維護清單</td><td style="border:1.5px solid var(--gray2);padding:10px">只用官方與 Think BIG 維護的技能</td></tr>
           <tr><td style="border:1.5px solid var(--gray2);padding:10px">金鑰保管</td><td style="border:1.5px solid var(--gray2);padding:10px">本地版不需要 API Key；雲端版自己設環境變數、不 commit</td><td style="border:1.5px solid var(--gray2);padding:10px">本地版不需要 API Key；雲端版引導你自己申請，工程師不留存</td></tr>
           <tr><td style="border:1.5px solid var(--gray2);padding:10px">更新維護</td><td style="border:1.5px solid var(--gray2);padding:10px">每 1–3 個月手動</td><td style="border:1.5px solid var(--gray2);padding:10px">年約方案含每週維護</td></tr>
@@ -443,7 +443,7 @@ a{color:var(--red);text-decoration:none}
 
       <div class="cta-band">
         <h3>決定要裝？單 Agent 搭建</h3>
-        <p>Think BIG 的 AI Agent 工程團隊遠端裝到能跑，六個資安預設一次到位：改密碼、綁本機、限權限、技能白名單、金鑰保管、更新規劃。想要全年有人顧，尊榮年約 或旗艦年約。</p>
+        <p>Think BIG 的 AI Agent 工程團隊遠端裝到能跑，六個資安項目一次設定到位：改密碼、綁本機、限權限、技能白名單、金鑰保管、更新規劃。想要全年有人顧，尊榮年約 或旗艦年約。</p>
         <a href="https://lin.ee/n5KW430" class="cta-btn">先聊聊需求</a>
         <p style="margin-top:18px;font-size:13px;color:var(--muted)">單 Agent 搭建到底裝什麼？→ <a href="/guides/openclaw-daizhuang/" style="color:var(--red)">OpenClaw 代裝拆解</a></p>
         <p style="margin-top:8px;font-size:13px;color:var(--muted)">所有方案一次比較：→ <a href="/pricing/" style="color:var(--red)">方案與定價</a>（個人使用／企業使用兩扇門）</p>

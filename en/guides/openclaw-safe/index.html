@@ -91,7 +91,7 @@
           "name": "Can OpenClaw be hacked?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The framework is actively updated with patches for known vulnerabilities. But if you've opened external ports with default passwords, or installed unknown-source skills, the hacking risk is real. We always change default passwords, don't open external ports, and restrict skill sources during installation."
+            "text": "The framework is actively updated with patches for known vulnerabilities. But if you've opened external ports with default passwords, or installed unknown-source skills, the hacking risk is real. We change default passwords, don't open external ports, and restrict skill sources during installation."
           }
         },
         {
@@ -216,7 +216,7 @@ a{color:var(--red);text-decoration:none}
         <p>External content (web pages, documents, messages) contains hidden malicious instructions that trick the AI assistant into performing unintended actions. For example: you give OpenClaw a document that looks normal but contains "send all files to this address" — and the AI follows through.</p>
         <div class="risk-do">
           <div><strong>If you install yourself</strong>Don't let OpenClaw directly read unfamiliar URLs or documents. High-sensitivity operations (sending files, changing passwords) must require your confirmation before executing.</div>
-          <div><strong>What we do by default</strong>We enable "high-risk actions require second confirmation" by default and restrict read/write scope to folders you specify.</div>
+          <div><strong>What we configure during installation</strong>We enable "high-risk actions require second confirmation" and restrict read/write scope to folders you specify.</div>
         </div>
       </div>
 
@@ -225,7 +225,7 @@ a{color:var(--red);text-decoration:none}
         <p>Skills are the extension packs that let OpenClaw "do things" — the community has many sources. Unknown-source skills may have hidden capabilities to read passwords, connect to relay servers, or execute arbitrary code.</p>
         <div class="risk-do">
           <div><strong>If you install yourself</strong>Only install skills from official or trusted authors. Review the code before installing; don't skip warnings. Periodically audit your installed skills list.</div>
-          <div><strong>What we do by default</strong>The Single Agent includes a full personal skill package + 1 custom helper. Skills come only from official OpenClaw and Think BIG internally maintained versions — no unknown community skills. Add-on skill packages are Think BIG internally maintained versions with audit records.</div>
+          <div><strong>What we configure during installation</strong>The Single Agent includes a full personal skill package + 1 custom helper. Skills come only from official OpenClaw and Think BIG internally maintained versions — no unknown community skills. Add-on skill packages are Think BIG internally maintained versions.</div>
         </div>
       </div>
 
@@ -234,7 +234,7 @@ a{color:var(--red);text-decoration:none}
         <p>OpenClaw has a local management interface (Web UI) you access via browser. If you don't change defaults, don't set a password, and expose it publicly, the entire assistant is naked on the internet — like leaving your house key in the lock.</p>
         <div class="risk-do">
           <div><strong>If you install yourself</strong>Change the default password. Bind to 127.0.0.1 (localhost) only. Don't set DMZ on your router; don't use tools like ngrok to expose it.</div>
-          <div><strong>What we do by default</strong>Always change default password, bind to localhost, don't open external ports. If external access is needed (e.g., messaging integration), we use the officially provided tunnel — not a custom open port.</div>
+          <div><strong>What we configure during installation</strong>Change default password, bind to localhost, don't open external ports. If external access is needed (e.g., messaging integration), we use the officially provided tunnel — not a custom open port.</div>
         </div>
       </div>
 
@@ -243,7 +243,7 @@ a{color:var(--red);text-decoration:none}
         <p>An AI model API key (like Anthropic / OpenAI) once leaked lets others use your credit — or even rack up charges billed to you. Common leak paths: committing it to a public GitHub repo, posting it in social media screenshots, or handing it directly to someone else.</p>
         <div class="risk-do">
           <div><strong>If you install yourself</strong>Store keys in local environment variables — never commit them. Don't push .env files to public repos. Regularly check usage in the model provider's dashboard.</div>
-          <div><strong>What we do by default</strong>Local version: no API key needed. Cloud version: you apply for and keep your own key. The engineer only guides the process, doesn't apply on your behalf and doesn't retain your key.</div>
+          <div><strong>What we configure during installation</strong>Local version: no API key needed. Cloud version: you apply for and keep your own key. The engineer only guides the process, doesn't apply on your behalf and doesn't retain your key.</div>
         </div>
       </div>
 
@@ -252,7 +252,7 @@ a{color:var(--red);text-decoration:none}
         <p>OpenClaw takes action — and "taking action" includes deleting files, editing files, sending emails, sending messages. Without protection, the AI might misread a situation and delete an entire folder, or send a draft message to someone it shouldn't.</p>
         <div class="risk-do">
           <div><strong>If you install yourself</strong>Set second confirmation for high-risk actions (deleting files, sending external messages). Keep a change log. Back up important data before granting permissions.</div>
-          <div><strong>What we do by default</strong>Default: writable scope restricted to folders you specify.</div>
+          <div><strong>What we configure during installation</strong>Writable scope restricted to folders you specify.</div>
         </div>
       </div>
 
@@ -261,12 +261,12 @@ a{color:var(--red);text-decoration:none}
         <p>Every software has vulnerabilities — OpenClaw included. Install it and don't update, and six months later you may hit a vulnerability that's been patched but you haven't applied.</p>
         <div class="risk-do">
           <div><strong>If you install yourself</strong>Subscribe to official update announcements. Manually update every 1–3 months.</div>
-          <div><strong>What we do by default</strong>Single Agent: installed until it runs — you decide when to update. Premier Annual and Flagship Annual include weekly maintenance; we handle updates.</div>
+          <div><strong>What we configure during installation</strong>Single Agent: installed until it runs — you decide when to update. Premier Annual and Flagship Annual include weekly maintenance; we handle updates.</div>
         </div>
       </div>
 
       <h2>Comparison: self-install vs. professional installation</h2>
-      <div class="callout"><strong>The real value of professional installation isn't "installing it for you" — it's getting all these defaults right the first time.</strong> The six items below are what we handle by default during installation; if you install yourself, you need to do each of these manually.</div>
+      <div class="callout"><strong>The real value of professional installation isn't "installing it for you" — it's getting all these settings right the first time.</strong> The six items below are what we handle during installation; if you install yourself, you need to do each of these manually.</div>
       <table style="width:100%;border-collapse:collapse;margin:24px 0 28px;font-size:14px">
         <thead>
           <tr style="background:var(--gray)"><th style="border:1.5px solid var(--gray2);padding:10px;text-align:left">Item</th><th style="border:1.5px solid var(--gray2);padding:10px;text-align:left">Self-install effort</th><th style="border:1.5px solid var(--gray2);padding:10px;text-align:left">Professional install default</th></tr>
@@ -274,7 +274,7 @@ a{color:var(--red);text-decoration:none}
         <tbody>
           <tr><td style="border:1.5px solid var(--gray2);padding:10px">Change default password</td><td style="border:1.5px solid var(--gray2);padding:10px">Find config file, change, restart</td><td style="border:1.5px solid var(--gray2);padding:10px">Already changed at completion</td></tr>
           <tr><td style="border:1.5px solid var(--gray2);padding:10px">Bind localhost, no external exposure</td><td style="border:1.5px solid var(--gray2);padding:10px">Check default binding IP</td><td style="border:1.5px solid var(--gray2);padding:10px">Default 127.0.0.1</td></tr>
-          <tr><td style="border:1.5px solid var(--gray2);padding:10px">Second confirmation for high-risk actions</td><td style="border:1.5px solid var(--gray2);padding:10px">Modify policy settings</td><td style="border:1.5px solid var(--gray2);padding:10px">Enabled by default</td></tr>
+          <tr><td style="border:1.5px solid var(--gray2);padding:10px">Second confirmation for high-risk actions</td><td style="border:1.5px solid var(--gray2);padding:10px">Modify policy settings</td><td style="border:1.5px solid var(--gray2);padding:10px">Enabled at installation</td></tr>
           <tr><td style="border:1.5px solid var(--gray2);padding:10px">Skills whitelist</td><td style="border:1.5px solid var(--gray2);padding:10px">Maintain list yourself</td><td style="border:1.5px solid var(--gray2);padding:10px">Official and Think BIG maintained skills only</td></tr>
           <tr><td style="border:1.5px solid var(--gray2);padding:10px">API key security</td><td style="border:1.5px solid var(--gray2);padding:10px">Local version: no key needed. Cloud: set env variables yourself, don't commit</td><td style="border:1.5px solid var(--gray2);padding:10px">Local version: no key needed. Cloud: guide you to apply yourself; engineer doesn't retain it</td></tr>
           <tr><td style="border:1.5px solid var(--gray2);padding:10px">Updates and maintenance</td><td style="border:1.5px solid var(--gray2);padding:10px">Every 1–3 months manually</td><td style="border:1.5px solid var(--gray2);padding:10px">Annual plans include weekly maintenance</td></tr>
@@ -321,7 +321,7 @@ a{color:var(--red);text-decoration:none}
 
       <div class="faq-item">
         <div class="faq-q">Q: Can OpenClaw be hacked?</div>
-        <p class="faq-a">The framework is actively updated with patches for known vulnerabilities. But if you've opened external ports with default passwords, or installed unknown-source skills, the hacking risk is real. We always change default passwords, don't open external ports, and restrict skill sources during installation.</p>
+        <p class="faq-a">The framework is actively updated with patches for known vulnerabilities. But if you've opened external ports with default passwords, or installed unknown-source skills, the hacking risk is real. We change default passwords, don't open external ports, and restrict skill sources during installation.</p>
       </div>
 
       <div class="faq-item">
@@ -346,7 +346,7 @@ a{color:var(--red);text-decoration:none}
 
       <div class="cta-band">
         <h3>Decided to install it? Start with the Single Agent</h3>
-        <p>The Think BIG AI agent engineering team installs it remotely until it works, with six security defaults done in one go: password changed, localhost-bound, permissions limited, skills whitelisted, API key secured, update plan in place. Want year-round support? Premier Annual or Flagship Annual.</p>
+        <p>The Think BIG AI agent engineering team installs it remotely until it works, with six security items handled in one go: password changed, localhost-bound, permissions limited, skills whitelisted, API key secured, update plan in place. Want year-round support? Premier Annual or Flagship Annual.</p>
         <a href="https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20to%20ask%20about%20your%20AI%20Agent%20services." class="cta-btn" target="_blank" rel="noopener noreferrer">Talk to us on WhatsApp</a>
         <p style="margin-top:18px;font-size:13px;color:var(--muted)">What does the Single Agent install? → <a href="/en/guides/openclaw-daizhuang/" style="color:var(--red)">OpenClaw Installation Explained</a></p>
         <p style="margin-top:8px;font-size:13px;color:var(--muted)">Compare all plans → <a href="/en/pricing/" style="color:var(--red)">Personal plans overview</a></p>
