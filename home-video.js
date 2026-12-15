@@ -1,6 +1,7 @@
 (function () {
   var video = document.querySelector('.home-video');
   if (!video) return;
+  var isEn = document.documentElement.lang === 'en';
 
   // Responsive source + poster selection (fallback for browsers where <source media> on video is unreliable)
   var isDesktop = window.matchMedia('(min-width:901px)').matches;
@@ -39,8 +40,8 @@
   function syncMuteBtn() {
     if (!muteBtn) return;
     var isMuted = video.muted;
-    muteBtn.textContent = isMuted ? '開聲音' : '靜音';
-    muteBtn.setAttribute('aria-label', isMuted ? '開啟聲音' : '關閉聲音');
+    muteBtn.textContent = isMuted ? (isEn ? 'Sound' : '開聲音') : (isEn ? 'Mute' : '靜音');
+    muteBtn.setAttribute('aria-label', isMuted ? (isEn ? 'Unmute' : '開啟聲音') : (isEn ? 'Mute' : '關閉聲音'));
   }
 
   function showSoundHint() {
@@ -110,8 +111,8 @@
     function syncPlayBtn() {
       var playing = !video.paused;
       playBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
-      playBtn.setAttribute('aria-label', playing ? '暫停影片' : '播放影片');
-      playBtn.textContent = playing ? '暫停' : '播放';
+      playBtn.setAttribute('aria-label', playing ? (isEn ? 'Pause video' : '暫停影片') : (isEn ? 'Play video' : '播放影片'));
+      playBtn.textContent = playing ? (isEn ? 'Pause' : '暫停') : (isEn ? 'Play' : '播放');
     }
     video.addEventListener('play', syncPlayBtn);
     video.addEventListener('pause', syncPlayBtn);
