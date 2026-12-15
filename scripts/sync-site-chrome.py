@@ -109,7 +109,7 @@ def has_style(raw, source):
  return any(source in bundles.get(href,[]) for href in re.findall(r'href=["\']([^"\']+)["\']',raw))
 
 # English page path prefixes (relative to ROOT)
-EN_PREFIXES=('en/','portfolio/en/')
+EN_PREFIXES=('en/','portfolio/en/','portfolio/erp-demo/en/','portfolio/ai-agent/en/','portfolio/ai-agent/deck/en/')
 
 # Operational tools, meeting/admin pages and historical English sales microsite
 # keep their application layout. Brand image metadata is updated separately.
