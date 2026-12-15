@@ -112,6 +112,16 @@ Think BIG 的服務由 TB FRAME（Assess／Build／Validate／Operate）串起�
 - [AI 或影片教的字音、詞語不確定，怎麼核對？用教育部辭典查](https://thinkbigtw.com/library/qa/check-pronunciation-with-moe-dictionary/)
 - [孩子每天用學習 App 可以多久？先看螢幕時間上限](https://thinkbigtw.com/library/qa/app-time-and-screen-time-for-kids/)
 - [學習 App 說「保證學會」「幾週見效」可信嗎？家長怎麼看廣告](https://thinkbigtw.com/library/qa/app-guarantee-claims-parents-check/)
+- [國語、華語、中文、普通話有什麼不同？](https://thinkbigtw.com/library/qa/guoyu-huayu-zhongwen-putonghua/)
+- [英文的「Taiwanese」指的是台語還是華語？](https://thinkbigtw.com/library/qa/taiwanese-taigi-or-mandarin/)
+- [台灣地名為什麼有不同的英文拼法？漢語拼音和威妥瑪拼音](https://thinkbigtw.com/library/qa/taiwan-place-name-romanization/)
+- [台灣的「民國年」怎麼換算成西元？](https://thinkbigtw.com/library/qa/minguo-year-conversion/)
+- [講價錢用「塊」還是「元」？兩個量詞差在哪](https://thinkbigtw.com/library/qa/kuai-vs-yuan-money/)
+- [華語量詞怎麼用？個、杯、張、本、隻等 8 個常用量詞](https://thinkbigtw.com/library/qa/mandarin-measure-words-basics/)
+- [在台灣怎麼稱呼別人？老闆、阿姨、先生、小姐的意思](https://thinkbigtw.com/library/qa/addressing-people-in-taiwan/)
+- [華語有幾個聲調？注音的調號怎麼標](https://thinkbigtw.com/library/qa/mandarin-tones-zhuyin-marks/)
+- [「一」「不」什麼時候要變調？規則與例詞](https://thinkbigtw.com/library/qa/yi-bu-tone-change/)
+- [「不好意思」「對不起」「抱歉」差在哪？華語道歉與客套話](https://thinkbigtw.com/library/qa/polite-phrases-sorry-excuse-me/)
 
 
 ## Q&A Library (Enterprise AI)
@@ -163,6 +173,16 @@ Think BIG 的服務由 TB FRAME（Assess／Build／Validate／Operate）串起�
 - [Unsure About a Pronunciation or Word Taught by AI or a Video? Check the Ministry of Education Dictionary](https://thinkbigtw.com/en/qa/check-pronunciation-with-moe-dictionary/)
 - [How Long Can a Child Use a Learning App Each Day? Start With Screen-Time Limits](https://thinkbigtw.com/en/qa/app-time-and-screen-time-for-kids/)
 - [Are 'Guaranteed to Learn' and 'Results in Weeks' Claims Credible? How Parents Can Read Learning App Ads](https://thinkbigtw.com/en/qa/app-guarantee-claims-parents-check/)
+- [Guoyu, Huayu, Zhongwen, Putonghua: What Is the Difference Between These Names for Mandarin?](https://thinkbigtw.com/en/qa/guoyu-huayu-zhongwen-putonghua/)
+- [Does "Taiwanese" Mean Taigi or Mandarin?](https://thinkbigtw.com/en/qa/taiwanese-taigi-or-mandarin/)
+- [Why Do Taiwan Place Names Have Different English Spellings? Hanyu Pinyin and Wade-Giles](https://thinkbigtw.com/en/qa/taiwan-place-name-romanization/)
+- [Why Is It Year 115 in Taiwan? How to Convert the Minguo Calendar](https://thinkbigtw.com/en/qa/minguo-year-conversion/)
+- [Kuai or Yuan? How to Say Prices in Taiwan Mandarin](https://thinkbigtw.com/en/qa/kuai-vs-yuan-money/)
+- [How Do Mandarin Measure Words Work? 8 Common Ones: 個, 杯, 張, 本, 隻 and More](https://thinkbigtw.com/en/qa/mandarin-measure-words-basics/)
+- [How Do You Address People in Taiwan? Laoban, Ayi, Xiansheng and Xiaojie](https://thinkbigtw.com/en/qa/addressing-people-in-taiwan/)
+- [How Many Tones Does Mandarin Have, and How Does Zhuyin Mark Them?](https://thinkbigtw.com/en/qa/mandarin-tones-zhuyin-marks/)
+- [When Do 一 (yi) and 不 (bu) Change Tone in Mandarin? Rules and Examples](https://thinkbigtw.com/en/qa/yi-bu-tone-change/)
+- [Bu Hao Yisi, Duibuqi or Baoqian? Saying Sorry and Excuse Me in Mandarin](https://thinkbigtw.com/en/qa/polite-phrases-sorry-excuse-me/)
 
 ## 政策與聯絡
 - [關於 Think BIG](https://thinkbigtw.com/about/)：大想成業有限公司，總部位於台灣、服務全球，統一編號 62136066；由負責人 NEO 領導，工程團隊為多個建立在頂級模型之上的 AI Agent，每次交付前經資安審查
