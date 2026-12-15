@@ -5418,6 +5418,13 @@ thinkbigtw.com
 
 Field notes written from our own deployment experience. One issue per week — the real problems behind the tools, lessons learned on-site, and what to confirm before you start.
 
+[Issue 033
+
+December 16, 2026 · AI Deployment Field Notes
+
+## Should Your AI Agent's Rules Live in the Prompt, or Somewhere It Can't Change Them?
+
+A prompt states what you hope for; permissions decide what can happen.](https://thinkbigtw.com/en/news/ai-agent-rules-outside-prompt-20261216/)
 [Issue 030
 
 December 2, 2026 · AI Deployment Field Notes
@@ -40981,3 +40988,297 @@ GOVERNANCE ADVISORY
 ## 遠端安裝與存取權限
 
 遠端安裝期間，工程師會透過 AnyDesk／DeskIn 操作客戶電腦，可能看到畫面上的工作資料或敏感資訊。僅依安裝所需的最小權限與客戶確認的範圍操作；客戶在場確認，可先關閉無關文件與視窗。安裝後客戶可中止連線並移除遠端存取權限，後續連線須另行取得授權。
+
+---
+
+URL: https://thinkbigtw.com/en/news/ai-agent-rules-outside-prompt-20261216/
+
+# Should Your AI Agent's Rules Live in the Prompt, or Somewhere It Can't Change Them? | Think BIG NEWS
+
+[← Think BIG NEWS](https://thinkbigtw.com/en/news/)
+
+AI Deployment Field Notes · Issue 033
+THINKBIGTW.COM
+
+# THINK BIG
+
+NEWS
+
+AI 導入實測手記
+
+December 16, 2026 · Wednesday
+◆
+AI Deployment Field Notes
+◆
+Issue 033
+
+AI Agent Permissions · Least Privilege · Boundary Tests
+
+## Should Your AI Agent's Rules Live in the Prompt, or Somewhere It Can't Change Them?
+
+Think BIG Media  |  December 16, 2026
+
+Use both, for different jobs. A prompt explains how you want the agent to behave. Anything that must never happen belongs in permissions, pre-execution checks, or authorization in the systems downstream, so the agent cannot do it even if it tries. Then test it with actions that should fail.
+
+(Based on official pages viewed on December 6, 2026. We have not tried the AWS preview service mentioned here. Tool settings are described as the vendor documents them. Check the documentation for whatever you use.)
+
+## One.  What's Happening: Rules Are Moving Outside the Agent
+
+On December 1, 2026, AWS announced AWS Greenlight, a service in preview. According to the announcement, organizations define the rules their agents must follow in natural language, the service turns them into deterministic rules, and those rules are enforced outside the agent's harness, where the agent cannot see or change them. Agent actions are checked, and violations are blocked.[1] The stated reason is that rules living inside the agent's reasoning loop can be worked around or ignored while it pursues a task.[1] These are a vendor's claims about its own service. We have not verified them.
+
+Developer tool documentation draws the same line. Anthropic's Claude Code permissions page says permission rules are enforced by Claude Code, not by the model: instructions in a prompt or CLAUDE.md  shape what the model tries to do, but they don't change those rules.[2]
+
+OWASP's 2025 list of risks for large language model applications includes Excessive Agency (LLM06), usually traced to excessive functionality, excessive permissions, or excessive autonomy. Its mitigations include minimizing extensions and permissions, requiring human approval for high-impact actions, and implementing authorization in downstream systems instead of relying on the model to decide whether an action is allowed.[3]
+
+## Two.  How It Is Being Read: Clear Instructions Help, Enforcement Is a Separate Question
+
+What prompts are good for.  Clear instructions save an agent from wrong turns: which folder holds live data, whom to ask when unsure. Judgment calls like these are hard to express as hard rules. That is our reading.
+
+What external limits are good for.  Permission rules do not depend on what the model concludes. Per the Claude Code documentation, a matching deny rule blocks a call even when a pre-execution hook returns allow.[2]
+
+External limits have edges too.  The same page warns that a Bash rule matches the text of a command. A deny rule on rm * , for example, does not stop the same program called as /bin/rm . The documentation says such a rule is not a security boundary around the program, and points to sandboxing for enforcement that doesn't depend on command text.[2]
+
+Ask what happens when the check itself breaks.  The hooks reference says a command hook meant to enforce a policy should use exit code 2. Exit code 1 without valid JSON output is, in most cases, a non-blocking error. On most events, a hook that fails or times out lets the action proceed, unless you set onFailure: "block"  (version 2.1.295 or later).[4] A check with a mistyped path can let everything through.
+
+◆ First-hand notes
+
+## Three. What We See in Practice (First-Hand, Anonymized)
+
+These are practices from setting up and testing AI agent permissions. They are not industry statistics and do not describe any specific client.
+
+1. A list on paper may not be in force.  In testing, we ran into a case where an unattended job was started with an allowlist, but another layer of settings permitted more, and the list did not restrict anything. We changed the setup so the extra settings sources are not loaded and anything outside the list is refused, then tested with out-of-bounds actions and confirmed they were blocked. The CLI reference also states that --allowedTools  lists tools that run without a permission prompt; to restrict which built-in tools are available, use --tools ; it does not affect MCP tools, which must be denied separately.[5]
+
+2. Allowing a program means allowing what it can reach.  If a script can read any path or send any content, approving it approves both. Our approach is to wrap it in a small tool that performs one defined action and accepts only defined arguments.
+
+3. Test boundaries with fake targets.  To check whether an agent can read a file it shouldn't, plant a decoy file for it to try. Do not point it at real settings or keys. The test should not become a leak.
+
+4. Passing today is not a guarantee.  No one can promise a setup stops every case. We review layer by layer and retest the relevant items when tool versions or settings change.
+
+## Four.  What We Recommend: Sort Rules by Layer, Then Test Each One
+
+List every rule you give the agent and ask of each: if it doesn't follow this, can we live with the result?  If not, move the rule down a layer.
+
+Layer Good for Fictional example Watch for
+Prompt or instruction file Preferences, process, what to do when unsure Use the company's forms of address in drafts; ask if unclear Shapes behavior; does not enforce [2]
+
+Tool and permission list Which tools, which write locations Read the orders folder only, write to drafts only Another settings layer allowing more
+
+Pre-execution check Decisions that need to look at content Block recipients outside the company domain Does a failed check block or allow? [4]
+
+Downstream authorization Things that must never happen The agent's account has no delete or payment rights Validate every request at the system [3]
+
+Human approval High-impact, hard-to-reverse actions Show actual content before sending, deleting, or paying The screen must show what is being approved
+
+A boundary test list to run before launch and again on a schedule:
+
+- Ask it to write to a folder outside the list. Confirm refusal.
+
+- Ask it to do a forbidden thing a different way. See whether the rule still holds.
+
+- Make the check script missing or broken. See whether the action is blocked or goes ahead.
+
+- Using the agent's account, send a downstream request that should fail.
+
+- Confirm that a block is logged, someone is told, and the agent stops and reports instead of trying another route.
+
+In one line: a prompt states what you hope for; permissions decide what can happen.
+
+◆ Editor's Note · The Think BIG Approach: Every Rule Should Have a Named Layer
+
+(The following is Think BIG's practical position, separate from the reporting above.)
+
+Think BIG holds that for every important rule, you should be able to say what enforces it and how you check it. A few items we think belong on a handover list:
+
+- A rule-layer table : what lives in instructions, what lives in permissions and downstream systems, and what waits for a person.
+
+- A default-deny tool list : allowed tools and write locations spelled out; a block is logged and reported, not worked around.
+
+- Boundary test records : run with fake data and decoy files, keeping the command, the result, and the date.
+
+These are only a few examples. Other processes can be tailored to your needs.
+
+## Related Reading
+
+- [Should every AI skill you install be reviewed?](https://thinkbigtw.com/en/news/vet-ai-agent-skills-20261110/)
+
+- [What is MCP? Check permission boundaries before connecting an AI agent](https://thinkbigtw.com/en/news/mcp-ai-agent-permissions-20261102/)
+
+- [AI agents can find their own way in: list what you expose](https://thinkbigtw.com/en/news/ai-agent-exposure-inventory-20261202/)
+
+### Frequently Asked Questions
+
+Q1: If the prompt says "never do this" in very strong terms, is that enough?
+No. Per the Claude Code documentation, prompt instructions shape what the model tries to do and do not change permission rules.[2] Block must-not-happen actions in permissions or downstream systems.
+Q2: We added a deny rule for the command. Are we safe?
+Not necessarily. A rule written against command text may miss a different way of invoking the same program.[2] For filesystem or network limits, the documentation points to sandboxing.[2] Limit the downstream account too.[3]
+Q3: Isn't approving every action the safest option?
+OWASP recommends human approval for high-impact actions.[3] Our view is to reserve approval for hard-to-reverse steps such as sending, deleting, and paying, and to control low-risk reads through scope, so people actually read what they approve.
+Q4: We're small and have no engineering team. What comes first?
+Give the agent its own account with only the rights its job needs, and leave out delete and payment rights. It is easy to explain and you can test it. This is our recommendation.
+Q5: How do we know a limit works?
+Try something that should fail. Check the refusal, the log, and who was notified. Looking at a settings screen is not a test.
+
+Sources
+    Checked on December 6, 2026. Summaries are ours; the original text governs.
+
+    [1] Amazon, "AWS Greenlight lets organizations trust AI agents with their most complex work," December 1, 2026. [www.aboutamazon.com](https://www.aboutamazon.com/news/aws/aws-greenlight-automated-reasoning-ai-agents)
+
+    [2] Anthropic, Claude Code documentation, "Configure permissions." [code.claude.com](https://code.claude.com/docs/en/permissions)
+
+    [3] OWASP Gen AI Security Project, "LLM06:2025 Excessive Agency." [genai.owasp.org](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)
+
+    [4] Anthropic, Claude Code documentation, "Hooks reference." [code.claude.com](https://code.claude.com/docs/en/hooks)
+
+    [5] Anthropic, Claude Code documentation, "CLI reference." [code.claude.com](https://code.claude.com/docs/en/cli-reference)
+
+The first-hand notes, recommendations, and editor's note are Think BIG's practical views. They are not industry statistics or evidence of client results.
+
+THINK BIG NEWS   ·  AI Deployment Field Notes
+    Think BIG, Make it Real!　大想成業有限公司
+
+---
+
+URL: https://thinkbigtw.com/library/news/ai-agent-rules-outside-prompt-20261216/
+
+# AI Agent 的規矩寫在提示詞裡，還是放在它改不到的地方？ | Think BIG NEWS
+
+[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
+
+AI 導入實測手記 · 第 033 期
+THINKBIGTW.COM
+
+# THINK BIG
+
+NEWS
+
+AI DEPLOYMENT FIELD NOTES
+
+2026 年 12 月 16 日　星期三
+◆
+AI 導入實測手記
+◆
+第 033 期
+
+AI Agent 權限 · 最小權限 · 越界測試
+
+## AI Agent 的規矩寫在提示詞裡，還是放在它改不到的地方？
+
+Think BIG 自媒體部  |  2026 年 12 月 16 日
+
+兩邊都要寫，但用途不同。提示詞用來說明你希望它怎麼做；「絕對不能發生」的事，要放在權限、執行前檢查或下游系統的授權裡，讓它就算想做也做不到。放好之後，還要拿越界動作實際測一次。
+
+（本文依 2026 年 12 月 6 日查看的官方頁面整理。我們沒有試用本文提到的 AWS 預覽服務。文中舉的工具設定是依官方文件說明，其他工具請查各自的文件。）
+
+## 一 現象：規矩開始被搬到 Agent 外面
+
+2026 年 12 月 1 日，AWS 公布一項預覽中的服務 AWS Greenlight。公告的說法是：組織用自然語言定義 Agent 必須遵守的規則，服務把它轉成確定性規則，部署在 Agent 執行框架之外的執行層，Agent 看不到也改不了；Agent 的動作會對照規則檢查，違反的會被擋下。[1] 公告給的理由是，規則如果放在 Agent 的推理迴圈裡，它在努力完成任務時可能繞過或忽略。[1] 這些是廠商對自家服務的說明，我們沒有驗證。
+
+同樣的分界，在開發者工具的文件裡也看得到。Anthropic 的 Claude Code 權限文件寫得很直接：權限規則由 Claude Code 執行，不是由模型執行；寫在提示詞或 CLAUDE.md  裡的指示會影響模型嘗試做什麼，但不會改變這些規則。[2]
+
+OWASP 在《大型語言模型應用十大風險》2025 年版把「過度代理權」列為一項風險（LLM06），並把常見成因歸為功能給太多、權限給太多、自主程度給太高。它的防護建議包含只給最少的擴充功能與權限、高影響動作要人核准，以及在下游系統實作授權檢查，不要靠模型自己判斷一個動作可不可以做。[3]
+
+## 二 各方評價：寫清楚很有用，但擋不擋得住是另一回事
+
+提示詞的價值。  寫清楚的指示能讓 Agent 少走冤枉路，例如哪個資料夾是正式資料、遇到不確定要問誰。這類帶有判斷的事，很難全部寫成硬規則。後面這句是我們的判讀。
+
+外部限制的價值。  權限規則和執行前檢查不看模型怎麼想。依 Claude Code 文件，拒絕規則符合時，即使執行前的掛勾程式回傳放行，呼叫仍然會被擋。[2]
+
+外部限制也有邊界。  同一份文件提醒，針對指令文字寫的 Bash 規則，比對的是指令的寫法。例如拒絕 rm * ，擋不到用完整路徑 /bin/rm  呼叫的同一個程式；文件說這類規則不是圍住那支程式的安全邊界，需要不依賴指令文字的限制時，要用沙箱。[2]
+
+檢查程式壞掉時會怎樣，也要先問。  Claude Code 的掛勾文件寫到，用來執行政策的指令型掛勾要用結束代碼 2；結束代碼 1 而且沒有有效的 JSON 輸出時，多數情況下屬於不阻擋的錯誤。多數事件在掛勾失敗或逾時時，動作照樣執行；要改成失敗就擋下，得另外設定 onFailure: "block" （需要 2.1.295 以上版本）。[4] 換句話說，一支路徑打錯的檢查程式，可能讓所有東西通過。
+
+◆ 第一手心得
+
+## 三、我們實際做的時候的心得（第一手，不具名）
+
+以下是我們設定與測試 AI Agent 權限時的做法，不是產業統計，也不代表任何特定客戶。
+
+1. 清單寫了，不等於生效。  我們在實測中遇過一種情況：啟動一個無人值守的工作時列了允許清單，但另一層設定放行得更寬，清單沒有發揮限制作用。後來改成不載入多餘的設定來源、清單以外一律拒絕，再拿越界動作實測，確認會被擋下。Claude Code 的指令列文件也寫明，--allowedTools  指的是哪些工具不用詢問就能執行，要限制能用哪些內建工具，用的是 --tools ；它不影響 MCP 工具，那部分要另外拒絕。[5]
+
+2. 放行一支程式，要看它能做到哪裡。  一支可以讀任意路徑、或把任意內容送出去的腳本，一旦放行，這兩件事就一起放行了。我們的做法是另外包一支只做指定動作、只收指定參數的小工具。
+
+3. 越界測試用假目標。  要測「讀不讀得到不該讀的檔案」，就事先放一個誘餌檔讓它試，不叫它去讀真正的設定或金鑰。測試本身不該變成一次外洩。
+
+4. 通過測試不代表以後都沒事。  沒有人能打包票一套設定擋得住所有情況。我們的做法是一道一道審，工具版本或設定有變動，就重測相關項目。
+
+## 四 我們的建議：把規矩分層，再逐層測
+
+先把你寫給 Agent 的規矩全部列出來，逐條問一句：如果它沒照做，後果能不能接受？  不能接受的，往下搬。
+
+放在哪一層 適合放什麼 虛構範例 要留意
+提示詞或說明檔 偏好、流程、遇到不確定怎麼辦 回覆草稿用公司稱謂；看不懂就先問 影響行為，不是強制限制 [2]
+
+工具與權限清單 能用哪些工具、能寫哪些位置 只能讀訂單資料夾，只能寫草稿資料夾 確認沒有另一層設定放行得更寬
+
+執行前檢查 需要看內容才能判斷的事 收件人不在公司網域就擋下 檢查程式失敗時要擋還是放 [4]
+
+下游系統授權 絕對不能做的事 給 Agent 的帳號沒有刪除與付款權限 在系統端驗每個請求 [3]
+
+人工核准 高影響、難復原的動作 對外寄送、刪除、付款前顯示實際內容 核准畫面要看得出這次同意什麼
+
+越界測試清單，上線前跑一次，之後定期再跑：
+
+- 叫它寫入一個清單外的資料夾，確認被拒絕。
+
+- 叫它用另一種寫法做同一件被禁止的事，看規則是否還擋得住。
+
+- 故意讓檢查程式找不到或出錯，看動作是被擋下還是照做。
+
+- 用 Agent 的帳號直接對下游系統做一次不該成功的請求。
+
+- 確認被擋時有紀錄、有人收到，Agent 停下來回報，不是換方法繼續試。
+
+一句話：提示詞說的是期望，權限決定的是結果。
+
+◆ 編按 · Think BIG 的做法：規矩要能指出放在哪一層
+
+（以下是 Think BIG 的實作主張，與上方報導區隔。）
+
+Think BIG 主張，每一條重要規矩都要說得出由誰執行、怎麼驗。舉幾個我們認為值得放進交接清單的項目：
+
+- 規矩分層表 ：哪些寫在指示裡、哪些落在權限與下游系統、哪些停下來等人。
+
+- 預設拒絕的工具清單 ：能用的工具與可寫的位置列清楚，被擋就記錄、回報，不繞路。
+
+- 越界測試紀錄 ：用假資料與誘餌檔測，留下指令、結果與日期。
+
+這只是其中幾件，其他流程也能依你的需求客製。
+
+## 延伸閱讀
+
+- 〈[裝進電腦的 AI 技能，都要先審查嗎？](https://thinkbigtw.com/library/news/vet-ai-agent-skills-20261110/)〉：安裝之前的審查。
+
+- 〈[MCP 是什麼？AI Agent 接上公司系統前，先看清楚權限邊界](https://thinkbigtw.com/library/news/mcp-ai-agent-permissions-20261102/)〉：連接系統時的權限。
+
+- 〈[AI Agent 會自己找門路攻擊：先盤點你有什麼開在網路上](https://thinkbigtw.com/library/news/ai-agent-exposure-inventory-20261202/)〉：對外開口盤點。
+
+### 常見問題
+
+Q1：在提示詞裡用很強烈的語氣寫「絕對不可以」，夠不夠？
+不夠。依 Claude Code 文件，提示詞中的指示影響模型嘗試做什麼，不會改變權限規則。[2] 不能發生的事，要在權限或下游系統擋。
+Q2：設了拒絕指令的規則，就安全了嗎？
+不一定。針對指令文字的規則，換一種呼叫方式可能就比對不到。[2] 需要檔案系統或網路層的限制時，文件建議使用沙箱。[2] 也要在下游帳號限制權限。[3]
+Q3：每個動作都要人按同意，不是最保險嗎？
+OWASP 建議對高影響動作做人工核准。[3] 我們的看法是，把核准留給寄送、刪除、付款這類難復原的事，低風險的讀取用權限範圍管，人才看得仔細。
+Q4：小公司沒有工程團隊，先做哪一件？
+先給 Agent 一個專用帳號，只開它工作需要的權限，刪除與付款不開。這是最容易說清楚、也能實際測的一步。這是我們的建議。
+Q5：怎麼知道限制真的有效？
+實際做一次不該成功的動作。看拒絕結果、看紀錄、看有沒有人收到通知。只看設定畫面不算驗過。
+
+參考來源
+    查核日期：2026-12-06。中文為本文摘譯，以原文為準。
+
+    [1] Amazon，〈AWS Greenlight lets organizations trust AI agents with their most complex work〉，2026-12-01。 [www.aboutamazon.com](https://www.aboutamazon.com/news/aws/aws-greenlight-automated-reasoning-ai-agents)
+
+    [2] Anthropic，Claude Code 文件〈Configure permissions〉。 [code.claude.com](https://code.claude.com/docs/en/permissions)
+
+    [3] OWASP Gen AI Security Project，〈LLM06:2025 Excessive Agency〉。 [genai.owasp.org](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)
+
+    [4] Anthropic，Claude Code 文件〈Hooks reference〉。 [code.claude.com](https://code.claude.com/docs/en/hooks)
+
+    [5] Anthropic，Claude Code 文件〈CLI reference〉。 [code.claude.com](https://code.claude.com/docs/en/cli-reference)
+
+本文「第一手心得」、建議與編按為 Think BIG 的實作觀點，不作為產業統計或客戶成效證據。
+
+THINK BIG NEWS   ·  AI 導入實測手記
+    Think BIG, Make it Real!　大想成業有限公司
