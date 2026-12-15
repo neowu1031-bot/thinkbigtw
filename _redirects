@@ -1,4 +1,6 @@
 /privacy/ /privacy.html 301
+/refund   /refund.html  301
+/refund/  /refund.html  301
 
 # i18n: /en/ sub-path aliases for existing English pages
 /en/portfolio/    /portfolio/en/    301
