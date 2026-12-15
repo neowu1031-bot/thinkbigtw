@@ -71,7 +71,15 @@ group by 1;
 -- ============================================================
 
 delete from public.thinkbig_inquiries
-where consent_at <= now() - interval '2 years';
+where consent_at <= now() - interval '2 years'
+  and contact in (
+    'test-31d@example.invalid',
+    'test-731d@example.invalid',
+    '+886000000031',
+    '+886000000731',
+    'test-line-31d',
+    'test-line-731d'
+  );
 
 -- ============================================================
 -- Step 4: Verify counts after deletion.
