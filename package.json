@@ -1,0 +1,10 @@
+{
+  "name": "thinkbigtw",
+  "private": true,
+  "scripts": {
+    "test:erp": "node scripts/test-erp-finance.cjs && node scripts/test-erp-p2.cjs"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0"
+  }
+}

@@ -11,7 +11,7 @@ const offset=days=>{const d=new Date();d.setDate(d.getDate()+days);return d.toLo
  const unpaid=(d,type,party)=>[...d.orders.filter(o=>o.type===type&&(o.status||'posted')==='posted'&&o.paid===false&&o.partyId===party).map(o=>o.total),...d.openItems.filter(i=>i.kind===(type==='purchase'?'ap':'ar')&&!i.paid&&i.partyId===party).map(i=>i.amount)].reduce((a,b)=>a+b,0);
  click('[data-action=tour-skip]');
  // Seed: opening balances, 30-day supplier terms and fictional checks.
- let d=data();assert.equal(d.financeVersion,1);assert.equal(d.openItems.length,5);assert.equal(d.checks.length,8);assert.equal(d.payments.length,0);
+ let d=data();assert.equal(d.financeVersion,2);assert.equal(d.openItems.length,5);assert.equal(d.checks.length,8);assert.equal(d.payments.length,0);
  assert.equal(d.orders.filter(o=>o.type==='purchase'&&o.paid===false).length,15);assert.equal(d.orders.length,120);checks+=6;
  for(const v of ['payables','aging','statements','checks']){nav(v);assert.ok(q('#erp-content').textContent.trim().length>200,v);assert.ok(q(`#module-nav [data-view=${v}][aria-current=page]`));checks+=2;}
  // Payables: manual payment slip settles every selected document, undo restores.
