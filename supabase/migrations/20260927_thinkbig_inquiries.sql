@@ -52,6 +52,6 @@ commit;
 -- select cron.schedule('thinkbig-inquiries-retention', '*/15 * * * *',
 --   $$delete from public.thinkbig_inquiries where consent_at <= now() - interval '2 years'$$);
 -- A privileged external scheduler can execute the same DELETE every 15 minutes instead.
--- Deletion is due at 30 days; job cadence can introduce up to 15 minutes of delay.
+-- Deletion is due at 2 years; job cadence can introduce up to 15 minutes of delay.
 -- Verify the job's recent succeeded run before enabling the UI in production.
 -- These settings do not purge any old thinkbig_cs_logs rows or provider backups.
