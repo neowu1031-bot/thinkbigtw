@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7V41XYLLP5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}/*tb-consent*/(function(){var D='denied',G='granted',c=null;gtag('consent','default',{ad_storage:D,ad_user_data:D,ad_personalization:D,analytics_storage:D,wait_for_update:500,region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('consent','default',{ad_storage:G,ad_user_data:G,ad_personalization:G,analytics_storage:G});gtag('set','ads_data_redaction',true);try{c=localStorage.getItem('tb_consent')}catch(e){}if(c===G||c===D)gtag('consent','update',{ad_storage:c,ad_user_data:c,ad_personalization:c,analytics_storage:c});var s=document.createElement('script');s.src='/assets/consent.js';s.async=true;document.head.appendChild(s);})();
+  gtag('js', new Date());
+  gtag('config', 'G-7V41XYLLP5');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Usage Alert Is Not a Stop-Loss: What Still Gets Through a Hard Spend Cap? | Think BIG NEWS</title>
+<meta name="description" content="An alerts-only budget does not stop your services. Even with a spend cap, the official documentation lists scope limits, enforcement delay, in-flight requests, persistent resources, and automatic reset. We walk through each and provide a checklist. We have not tested the spend cap feature.">
+<link rel="canonical" href="https://thinkbigtw.com/en/news/ai-spend-cap-gaps-20261217/">
+<link rel="alternate" hreflang="zh-Hant-TW" href="https://thinkbigtw.com/library/news/ai-spend-cap-gaps-20261217/">
+<link rel="alternate" hreflang="en" href="https://thinkbigtw.com/en/news/ai-spend-cap-gaps-20261217/">
+<link rel="alternate" hreflang="x-default" href="https://thinkbigtw.com/library/news/ai-spend-cap-gaps-20261217/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://thinkbigtw.com/en/news/ai-spend-cap-gaps-20261217/">
+<meta property="og:title" content="A Usage Alert Is Not a Stop-Loss: What Still Gets Through a Hard Spend Cap? | Think BIG NEWS">
+<meta property="og:description" content="An alert tells you money is being spent; a cap stops only the part it can reach.">
+<meta property="og:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
+<meta property="og:site_name" content="Think BIG!">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-17T20:00:00+08:00">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Gaps in a Spend Cap | Think BIG NEWS">
+<meta name="twitter:description" content="An alert tells you money is being spent; a cap stops only the part it can reach.">
+<meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://thinkbigtw.com/en/news/ai-spend-cap-gaps-20261217/#article",
+      "headline": "A Usage Alert Is Not a Stop-Loss: What Still Gets Through a Hard Spend Cap?",
+      "description": "An alerts-only budget does not stop your services. Even with a spend cap, the official documentation lists scope limits, enforcement delay, in-flight requests, persistent resources, and automatic reset. We walk through each and provide a checklist. We have not tested the spend cap feature.",
+      "keywords": "AI usage alerts, spend cap, budget alerts, runaway AI bill, stop-loss, AI agent cost control, small business cloud costs",
+      "author": {
+        "@type": "Organization",
+        "name": "Think BIG Media",
+        "url": "https://thinkbigtw.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://thinkbigtw.com/#organization",
+        "name": "Think BIG",
+        "url": "https://thinkbigtw.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
+        }
+      },
+      "datePublished": "2026-12-17T20:00:00+08:00",
+      "dateModified": "2026-12-17T20:00:00+08:00",
+      "url": "https://thinkbigtw.com/en/news/ai-spend-cap-gaps-20261217/",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@type": "Periodical",
+        "name": "Think BIG NEWS",
+        "url": "https://thinkbigtw.com/en/news/"
+      },
+      "citation": [
+        "https://docs.cloud.google.com/billing/docs/how-to/budgets",
+        "https://docs.cloud.google.com/billing/docs/how-to/budgets-spend-caps",
+        "https://docs.cloud.google.com/billing/docs/how-to/disable-billing-with-notifications",
+        "https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://thinkbigtw.com/en/news/ai-spend-cap-gaps-20261217/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "If I set a budget alert for AI spend, will it stop when I go over?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An alerts-only budget won't. Per Google Cloud's documentation, it doesn't automatically cap usage or spending."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "With a spend cap, can the bill still exceed it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Don't assume it can't. Enforcement isn't instant and overages are billed; in-flight requests finish, and persistent resources such as compute and storage keep billing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When does the service come back after a cap is enforced?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It lifts automatically at the start of the next budget period, or you can lift it manually. Services might take up to an hour to fully recover."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "After lifting it manually, does the cap still protect me?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Per the documentation, it won't trigger again for the rest of that period unless you edit the budget to increase the cap amount. Find the cause before lifting it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Isn't disabling billing by script the most thorough option?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The official tutorial warns that it shuts down all resources in the project and they might be irretrievably deleted. Because of reporting delays, following it doesn't guarantee you won't spend more than your budget."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://thinkbigtw.com/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Think BIG NEWS",
+          "item": "https://thinkbigtw.com/en/news/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Gaps in a Spend Cap",
+          "item": "https://thinkbigtw.com/en/news/ai-spend-cap-gaps-20261217/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root{--paper:#f5f1e6;--panel:#efe9db;--ink:#1c1915;--ink-soft:#575048;--rule:#c9bfa8;--accent:#9c2b1e;--accent-soft:#c6614f;--serif:Georgia,'Times New Roman',serif;--sans:'Helvetica Neue',Arial,sans-serif;}
+  @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#1a1815;--panel:#232019;--ink:#ece4d4;--ink-soft:#a79d8c;--rule:#433d31;--accent:#e08a5e;--accent-soft:#c6614f;color-scheme:dark;}}
+  *{box-sizing:border-box}body{background:var(--paper);color:var(--ink);font-family:var(--serif);line-height:1.72;-webkit-font-smoothing:antialiased;margin:0}
+  .sheet{max-width:860px;margin:0 auto;padding-block:24px 56px;padding-left:20px;padding-right:20px}
+  .back-link{display:inline-block;font-family:var(--sans);font-size:13px;color:var(--accent-soft);text-decoration:none;margin-bottom:20px;letter-spacing:.04em}.back-link:hover{text-decoration:underline}
+  .topbar{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);border-bottom:1px solid var(--rule);padding-bottom:8px}
+  .masthead{text-align:center;padding:14px 0 6px}.masthead h1{font-weight:900;font-size:clamp(38px,11vw,78px);line-height:.92;margin:0;letter-spacing:.02em}
+  .masthead .news{font-family:var(--serif);font-weight:900;font-size:clamp(19px,5.2vw,32px);letter-spacing:.4em;padding-left:.4em;margin-top:4px;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:16px}
+  .masthead .news::before,.masthead .news::after{content:"";height:2px;width:clamp(26px,12vw,70px);background:var(--accent)}
+  .masthead .zh{font-family:var(--sans);font-weight:700;font-size:clamp(12px,3vw,15px);letter-spacing:.5em;color:var(--accent);margin-top:12px;padding-left:.5em}
+  .rule-double{border:0;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);height:4px;margin:10px 0 0}
+  .dateline{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;font-family:var(--sans);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);margin:8px 0 22px}.dateline span{white-space:nowrap}.dateline .dot{color:var(--accent)}
+  .kicker{font-family:var(--sans);font-weight:700;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);text-align:center;margin-bottom:10px}
+  .headline{font-weight:900;font-size:clamp(28px,6.6vw,46px);line-height:1.12;text-align:center;margin:0 auto;max-width:18em}
+  .byline{text-align:center;font-family:var(--sans);font-size:12px;letter-spacing:.06em;color:var(--ink-soft);margin:16px 0 4px}
+  .deck{font-weight:700;font-size:clamp(17px,3.6vw,20px);line-height:1.6;max-width:40em;margin:14px auto 4px;text-align:center;color:var(--ink)}
+  .head-rule{border:0;border-top:1px solid var(--rule);margin:22px auto 24px;max-width:120px}
+  .body{columns:2;column-gap:40px;column-rule:1px solid var(--rule);font-size:16px}.body>*{break-inside:avoid-column}.body p{margin:0 0 15px}
+  .body h2{font-weight:900;font-size:19px;line-height:1.3;margin:4px 0 10px;column-span:all;border-top:2px solid var(--ink);padding-top:10px}.body h2 .no{color:var(--accent);font-family:var(--sans);margin-right:.5em}
+  .lead::first-letter{initial-letter:2.6;font-weight:900;color:var(--accent);margin-right:8px;-webkit-initial-letter:2.6}.body strong{font-weight:700}
+  .firsthand{background:var(--panel);border-left:4px solid var(--accent);padding:16px 18px;margin:0 0 15px;break-inside:avoid-column;column-span:all}.firsthand p{margin:0 0 12px}.firsthand p:last-child{margin:0}.firsthand .lede{font-family:var(--sans);font-weight:700;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:8px}
+  .houseview{column-span:all;margin:28px 0 0;border:2px solid var(--accent);padding:20px 22px}.houseview .lede{font-family:var(--sans);font-weight:700;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:8px}.houseview h2{font-weight:900;font-size:20px;margin:0 0 12px;border-top:0;padding-top:0;column-span:none}.houseview p{margin:0 0 12px;font-size:15.5px}.houseview p:last-child{margin:0;color:var(--ink-soft)}
+  .faq{column-span:all;margin:28px 0 0;border:2px solid var(--ink);padding:20px 22px;background:var(--panel)}.faq h3{font-family:var(--sans);font-weight:700;font-size:13px;letter-spacing:.2em;text-transform:uppercase;margin:0 0 14px;color:var(--accent)}.faq dt{font-weight:700;font-size:16px;margin-top:14px}.faq dt:first-of-type{margin-top:0}.faq dd{margin:4px 0 0;font-size:15px;color:var(--ink-soft);line-height:1.68}
+  .sources{margin-top:26px;border-top:1px solid var(--rule);padding-top:14px;font-family:var(--sans);font-size:11.5px;color:var(--ink-soft);line-height:1.7}.sources .lede{font-weight:700;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:6px;color:var(--ink)}.sources a{color:var(--accent-soft);word-break:break-all}
+  .disclaimer{font-size:12px;color:var(--ink-soft);font-style:italic;margin-top:18px;line-height:1.7}
+  .colophon{text-align:center;margin-top:34px;padding-top:18px;border-top:3px double var(--ink);font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}.colophon b{color:var(--accent);letter-spacing:.14em}.colophon .brand{display:block;margin-top:10px;color:var(--ink);font-weight:700;font-family:var(--serif);letter-spacing:.08em;text-transform:none;font-size:13px}
+  .data-table{width:100%;border-collapse:collapse;font-size:14.5px;margin:0 0 15px;column-span:all}.data-table th,.data-table td{padding:7px 10px;border:1px solid var(--rule);vertical-align:top}.data-table th{background:var(--panel);font-family:var(--sans);font-weight:700;font-size:12px;text-align:left}.data-table td{line-height:1.65}
+  @media(max-width:640px){.body{columns:1;column-rule:0}.body h2{column-span:none}}a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+<link rel="stylesheet" href="/assets/generated/site-e284d01edacf.css">
+</head>
+<body>
+<!-- TB:NAV:START -->
+<nav id="tb-nav" aria-label="Main navigation"><a class="tb-logo" href="/en/" aria-label="Think BIG home"><img src="/assets/brand/thinkbig-dark.png" width="1509" height="327" alt="Think BIG"></a><div class="tb-links"><a href="/en/enterprise/">Enterprise</a><a href="/en/enterprise/departments/">AI Departments</a><a href="/en/services/seo-geo/">SEO / AEO / GEO</a><a href="/en/pricing/">Personal plans</a><a href="/en/enterprise/process/">Deployment Process</a><a href="/trust/">Security (Chinese)</a><a href="/en/guides/">Guides</a><a href="/portfolio/en/">Portfolio</a><a href="/en/news/">News</a><a href="/library/news/ai-spend-cap-gaps-20261217/" lang="zh-Hant">中文</a></div><details class="tb-menu"><summary>Menu</summary><div class="tb-links"><a href="/en/enterprise/">Enterprise</a><a href="/en/enterprise/departments/">AI Departments</a><a href="/en/services/seo-geo/">SEO / AEO / GEO</a><a href="/en/pricing/">Personal plans</a><a href="/en/enterprise/process/">Deployment Process</a><a href="/trust/">Security (Chinese)</a><a href="/en/guides/">Guides</a><a href="/portfolio/en/">Portfolio</a><a href="/en/news/">News</a><a href="/library/news/ai-spend-cap-gaps-20261217/" lang="zh-Hant">中文</a></div></details></nav>
+<!-- TB:NAV:END --><main>
+<article class="sheet">
+  <a class="back-link" href="/en/news/">&larr; Think BIG NEWS</a>
+  <div class="topbar">
+    <span>AI Deployment Field Notes &middot; Issue 034</span>
+    <span>THINKBIGTW.COM</span>
+  </div>
+  <header class="masthead">
+    <h1>THINK BIG</h1>
+    <div class="news">NEWS</div>
+    <div class="zh">AI 導入實測手記</div>
+  </header>
+  <hr class="rule-double">
+  <div class="dateline">
+    <span>December 17, 2026 &middot; Thursday</span>
+    <span class="dot">&#9670;</span>
+    <span>AI Deployment Field Notes</span>
+    <span class="dot">&#9670;</span>
+    <span>Issue 034</span>
+  </div>
+  <p class="kicker">Usage Alerts &middot; Spend Caps &middot; Stop-Loss Checklist</p>
+  <h2 class="headline">A Usage Alert Is Not a Stop-Loss: What Still Gets Through a Hard Spend Cap?</h2>
+  <p class="byline">Think BIG Media &nbsp;|&nbsp; December 17, 2026</p>
+  <p class="deck">A budget that only sends alerts won't stop anything when you hit the amount. Where a spend cap is available, it can pause new usage automatically, but its scope is limited, enforcement isn't instant, requests already started will finish, and it lifts itself in the next period. After setting a cap, assign someone to each of those gaps.</p>
+  <hr class="head-rule">
+  <div class="body">
+<p style="column-span:all">(We use Google Cloud Billing's public documentation as the example, as viewed on December 6, 2026. We have not tested spend caps or followed the billing shutdown tutorial. Other providers have different rules.)</p>
+<h2><span class="no">One.</span> What's Happening: Alerts, Caps, and Cutting Off Billing Are Three Different Things</h2>
+<p>We previously covered stop conditions in <a href="/en/news/ai-agent-usage-limits-20261122/">Did your AI agent run all night?</a>: usage alerts, stopping new work, and cancelling actions already started need to be verified separately. This piece goes one layer further and asks how far a provider's hard cap actually reaches.</p>
+<p>Google Cloud's budget documentation states that an alerts-only budget doesn't automatically cap usage or spending. It also says the first notification may take several hours after you create a budget, and there is a delay between using resources and costs being reported to billing, so it recommends setting the budget below your available funds.[1]</p>
+<p>A spend cap budget is different. Email alerts go out when spend passes 50%, 80%, and 100% of the cap amount. When estimated usage costs exceed 100%, the cap is enforced and new usage of the specified service in that project is paused for the rest of the budget period, unless someone lifts it manually.[2]</p>
+<p>A third option is to have budget notifications trigger code that disables billing on the project. The official tutorial opens with a warning: this shuts down all resources, resources might be irretrievably deleted, and re-enabling billing requires manual configuration with no guarantee of service recovery.[3]</p>
+<h2><span class="no">Two.</span> How It Is Being Read: Stopping Versus Stopping the Right Thing</h2>
+<p><strong>The case for hard caps.</strong> An alert needs someone to see it, understand it, and act. A spend cap pauses the specified service by itself, and because it works from estimated costs, it triggers much faster than billing reports update.[2]</p>
+<p><strong>First reservation: stopping has a cost.</strong> While a cap is enforced, new usage of that service is blocked, and after lifting it, services might take up to an hour to fully recover.[2] If that service is receiving customer messages, a pause is an outage. That last point is our reading.</p>
+<p><strong>Second reservation: one limit is not enough.</strong> OWASP lists Unbounded Consumption (LLM10:2025) among the risks for large language model applications. Its mitigations include rate limiting and quotas, timeouts and throttling, resource monitoring, and limits on queued and total actions.[4] A billing-side cap is one layer. Your own code needs boundaries too.</p>
+<p><strong>Gaps in a Spend Cap [2]</strong></p>
+<table class="data-table">
+<thead><tr><th>Gap</th><th>What the documentation says</th><th>Ask yourself</th></tr></thead>
+<tbody>
+<tr><td>Eligible services</td><td>At the time of viewing, four API-based services were listed: Gemini API, Gemini Enterprise Agent Platform (formerly Vertex AI), Cloud Run, and Cloud Run functions</td><td>Is the thing I pay for on the list?</td></tr>
+<tr><td>Budget scope</td><td>One cap covers one eligible service in one project; folder, organization, label, multi-project, and multi-service budgets are out of scope, as are reseller accounts</td><td>Who covers the other projects and services?</td></tr>
+<tr><td>Subscriptions</td><td>Subscription-based costs are out of scope</td><td>Do we track subscriptions and usage separately?</td></tr>
+<tr><td>Timing</td><td>Faster than reports but not instant; overages are billed as normal</td><td>How much headroom do we leave?</td></tr>
+<tr><td>In-flight requests</td><td>Requests of that service already in progress run to completion and accrue charges</td><td>How many do we send at once, and how large can one be?</td></tr>
+<tr><td>Persistent resources</td><td>Ongoing fixed usage such as compute and storage is not paused and keeps billing</td><td>What costs money just by existing?</td></tr>
+<tr><td>Estimates</td><td>Enforcement uses gross estimated costs without savings or credits; actual details are typically available within a day, sometimes longer than 24 hours</td><td>Which number do we reconcile against?</td></tr>
+<tr><td>Period and reset</td><td>Monthly; enforced caps lift automatically at the next period, services resume, and the amount resets to zero</td><td>If the cause isn't fixed, will it happen again next month?</td></tr>
+<tr><td>After a manual lift</td><td>The cap won't trigger again that period unless you edit the budget to increase the amount</td><td>What protects the remaining days?</td></tr>
+</tbody>
+</table>
+<p>The last two are easy to miss. Lifting a cap restores the service. It does not fix the problem.</p>
+<section class="firsthand"><span class="lede">&#9670; First-hand notes</span><h2 style="column-span:none;border-top:0;padding-top:0;margin-top:0">Three. What We See in Practice (First-Hand, Anonymized)</h2>
+<p>These are our practices for managing AI agent usage, not industry statistics or any specific client. As noted above, they are not test results for the spend cap feature.</p>
+<p><strong>1. Find the usage nobody is watching.</strong> An always-on agent can call a model with no one messaging it, through scheduled jobs such as heartbeat checks and memory cleanup. List the schedules before talking about caps.</p>
+<p><strong>2. We use two lines.</strong> At the warning line, someone is told. At the stop line, non-urgent work stops, leaving room for what is necessary. The proportions depend on the work, and we don't suggest copying anyone else's numbers.</p>
+<p><strong>3. We suggest writing the restart conditions when you pause.</strong> Why it stopped, what must be fixed first, and who decides to restart. Otherwise an automatic reset, or someone switching it back on, brings the original problem with it.</p>
+</section>
+<h2><span class="no">Four.</span> What We Recommend: A Stop-Loss Gap Checklist</h2>
+<p>Fill in one row for every usage-billed service.</p>
+<table class="data-table">
+<thead><tr><th>Field</th><th>Question</th><th>Fictional example</th></tr></thead>
+<tbody>
+<tr><td>Alert or stop</td><td>What does the system do at the amount?</td><td>Only emails one administrator</td></tr>
+<tr><td>What stops</td><td>Which project and service; what is excluded</td><td>Covers model calls; storage billed separately</td></tr>
+<tr><td>Delay and overage</td><td>How far could it overshoot; what headroom?</td><td>Cap set below the amount we can absorb</td></tr>
+<tr><td>Work in progress</td><td>What happens to sent requests and queued tasks?</td><td>Separate stop switch for the queue</td></tr>
+<tr><td>Who is affected</td><td>Which features go down; what is the fallback?</td><td>Support inbox returns to manual handling</td></tr>
+<tr><td>Who can lift it</td><td>Who has permission; what is checked first?</td><td>Find the cause, then the owner approves</td></tr>
+<tr><td>Next period</td><td>Does it resume by itself?</td><td>Resumes on the first; schedule a month-end review</td></tr>
+<tr><td>Limits in your own code</td><td>Calls, retries, concurrency, total time</td><td>Stop and report after two retries per task</td></tr>
+</tbody>
+</table>
+<p>Then do three things:</p>
+<ol style="margin:0 0 15px;padding-left:1.4em">
+<li style="margin-bottom:6px"><strong>Confirm someone receives the alert.</strong> Check that recipients are still in the role and mail isn't landing in spam, and name a backup.</li>
+<li style="margin-bottom:6px"><strong>Test stopping at low risk.</strong> Trigger a limit in a test project or in your own code, and record what stopped and what didn't.</li>
+<li style="margin-bottom:6px"><strong>Don't make cutting off billing your first move.</strong> Read the official warning and confirm what you can afford to lose.[3]</li>
+</ol>
+<p>In one line: <strong>an alert tells you money is being spent; a cap stops only the part it can reach.</strong></p>
+<section class="houseview"><span class="lede">&#9670; Editor's Note · The Think BIG Approach: Say What Stops and What Doesn't</span>
+<p><em>(The following is Think BIG's practical position, separate from the reporting above.)</em></p>
+<p>Think BIG holds that the person responsible should be able to see the boundaries of usage control at a glance. A few items we think belong on a handover list:</p>
+<ul style="margin:0 0 15px;padding-left:1.4em">
+<li style="margin-bottom:6px"><strong>A usage source list</strong>: where schedules, retries, and message triggers are, and who owns them.</li>
+<li style="margin-bottom:6px"><strong>Warning and stop lines</strong>: when to notify, what to stop, and which necessary work continues.</li>
+<li style="margin-bottom:6px"><strong>Restart conditions</strong>: why it paused, what to check, and who approves.</li>
+</ul>
+<p>These are only a few examples. Other processes can be tailored to your needs.</p>
+</section>
+    <section class="faq">
+      <h3>Frequently Asked Questions</h3>
+      <dl>
+        <dt>Q1: If I set a budget alert for AI spend, will it stop when I go over?</dt>
+        <dd>An alerts-only budget won't. Per Google Cloud's documentation, it doesn't automatically cap usage or spending.[1]</dd>
+        <dt>Q2: With a spend cap, can the bill still exceed it?</dt>
+        <dd>Don't assume it can't. Enforcement isn't instant and overages are billed; in-flight requests finish, and persistent resources such as compute and storage keep billing.[2]</dd>
+        <dt>Q3: When does the service come back after a cap is enforced?</dt>
+        <dd>It lifts automatically at the start of the next budget period, or you can lift it manually. Services might take up to an hour to fully recover.[2]</dd>
+        <dt>Q4: After lifting it manually, does the cap still protect me?</dt>
+        <dd>Per the documentation, it won't trigger again for the rest of that period unless you edit the budget to increase the cap amount.[2] Find the cause before lifting it.</dd>
+        <dt>Q5: Isn't disabling billing by script the most thorough option?</dt>
+        <dd>The official tutorial warns that it shuts down all resources in the project and they might be irretrievably deleted. Because of reporting delays, following it doesn't guarantee you won't spend more than your budget.[3]</dd>
+      </dl>
+    </section>
+  </div>
+  <div class="sources">
+    <span class="lede">Sources</span>
+    Checked on December 6, 2026. Summaries are ours; the original text governs. Service lists and rules may change.<br>
+    [1] Google Cloud, "Create, edit, or delete budgets and budget alerts." <a href="https://docs.cloud.google.com/billing/docs/how-to/budgets" target="_blank" rel="noopener">docs.cloud.google.com</a><br>
+    [2] Google Cloud, "Manage spend cap budgets." <a href="https://docs.cloud.google.com/billing/docs/how-to/budgets-spend-caps" target="_blank" rel="noopener">docs.cloud.google.com</a><br>
+    [3] Google Cloud, "Disable billing usage with notifications." <a href="https://docs.cloud.google.com/billing/docs/how-to/disable-billing-with-notifications" target="_blank" rel="noopener">docs.cloud.google.com</a><br>
+    [4] OWASP Gen AI Security Project, "LLM10:2025 Unbounded Consumption." <a href="https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/" target="_blank" rel="noopener">genai.owasp.org</a>
+  </div>
+  <p class="disclaimer">The first-hand notes, recommendations, and editor's note are Think BIG's practical views. They are not industry statistics or evidence of client results.</p>
+  <div class="colophon">
+    <b>THINK BIG NEWS</b> &nbsp;&middot;&nbsp; AI Deployment Field Notes
+    <span class="brand">Think BIG, Make it Real!　大想成業有限公司</span>
+  </div>
+</article>
+</main><script src="/nav.js" defer></script><!-- TB:FOOTER:START -->
+<footer id="tb-footer"><div><a class="tb-f-logo" href="/en/" aria-label="Think BIG home"><img src="/assets/brand/thinkbig-dark.png" width="1509" height="327" alt="Think BIG"></a><p>Enterprise AI Agent Deployment &amp; Governance.<br>On-premises deployment &middot; Workflow integration &middot; Annual operations</p><div class="tb-f-social"><a href="https://www.instagram.com/think_big_ai/" target="_blank" rel="noopener" aria-label="Instagram @think_big_ai"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a><a href="https://www.youtube.com/@think_big_ai_tw" target="_blank" rel="noopener noreferrer" aria-label="YouTube @think_big_ai_tw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg></a><a href="https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20to%20ask%20about%20your%20AI%20Agent%20services." target="_blank" rel="noopener noreferrer" aria-label="Think BIG on WhatsApp"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a></div></div><div class="tb-f-links"><a href="/en/enterprise/">Enterprise</a><a href="/en/enterprise/departments/">AI Departments</a><a href="/en/services/seo-geo/">SEO / AEO / GEO</a><a href="/en/pricing/">Personal plans</a><a href="/en/enterprise/process/">Deployment Process</a><a href="/trust/">Security (Chinese)</a><a href="/en/guides/">Guides</a><a href="/portfolio/en/">Portfolio</a><a href="/en/news/">News</a><a href="https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20to%20ask%20about%20your%20AI%20Agent%20services." target="_blank" rel="noopener noreferrer">Think BIG on WhatsApp &#x2197;</a><!-- TB:TELEGRAM:RESERVED --></div><div class="tb-copy"><span>&copy; 2026 Think BIG &middot; Taiwan<br>Think BIG Make it Real CO., LTD.｜Unified Business No. 62136066<br>B1-6, No. 167, Wuquan S. Rd., South Dist., Taichung City 402011, Taiwan｜AI@thinkbigtw.com</span><div class="tb-legal"><a href="/en/about/">About Think BIG</a><a href="/en/guides/glossary/">Glossary</a><a href="/en/privacy/">Privacy Policy</a><a href="#cookie-settings">Cookie settings</a><a href="/en/terms/">Terms of Service</a><a href="/en/contact/">Contact Us</a><a href="/en/faq/">FAQ</a><a href="/library/news/ai-spend-cap-gaps-20261217/" lang="zh-Hant">中文</a></div></div></footer>
+<!-- TB:FOOTER:END -->
+</body>
+</html>

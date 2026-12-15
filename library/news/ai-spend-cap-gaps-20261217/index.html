@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7V41XYLLP5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}/*tb-consent*/(function(){var D='denied',G='granted',c=null;gtag('consent','default',{ad_storage:D,ad_user_data:D,ad_personalization:D,analytics_storage:D,wait_for_update:500,region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('consent','default',{ad_storage:G,ad_user_data:G,ad_personalization:G,analytics_storage:G});gtag('set','ads_data_redaction',true);try{c=localStorage.getItem('tb_consent')}catch(e){}if(c===G||c===D)gtag('consent','update',{ad_storage:c,ad_user_data:c,ad_personalization:c,analytics_storage:c});var s=document.createElement('script');s.src='/assets/consent.js';s.async=true;document.head.appendChild(s);})();
+  gtag('js', new Date());
+  gtag('config', 'G-7V41XYLLP5');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>用量通知不是停損：設了硬上限，還有哪些漏口？ | Think BIG NEWS</title>
+<meta name="description" content="只通知的預算不會自動停用服務。就算改用花費上限，官方文件仍列出範圍限制、執行延遲、進行中請求、持續性資源與自動解除等條件。本文逐一整理，並附一張可以照填的停損漏口自查表。本文沒有實測花費上限功能。">
+<link rel="canonical" href="https://thinkbigtw.com/library/news/ai-spend-cap-gaps-20261217/">
+<link rel="alternate" hreflang="zh-Hant-TW" href="https://thinkbigtw.com/library/news/ai-spend-cap-gaps-20261217/">
+<link rel="alternate" hreflang="en" href="https://thinkbigtw.com/en/news/ai-spend-cap-gaps-20261217/">
+<link rel="alternate" hreflang="x-default" href="https://thinkbigtw.com/library/news/ai-spend-cap-gaps-20261217/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://thinkbigtw.com/library/news/ai-spend-cap-gaps-20261217/">
+<meta property="og:title" content="用量通知不是停損：設了硬上限，還有哪些漏口？ | Think BIG NEWS">
+<meta property="og:description" content="通知告訴你正在花錢，上限只擋它管得到的那一段。">
+<meta property="og:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
+<meta property="og:site_name" content="Think BIG!">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-17T20:00:00+08:00">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="花費上限的漏口 | Think BIG NEWS">
+<meta name="twitter:description" content="通知告訴你正在花錢，上限只擋它管得到的那一段。">
+<meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://thinkbigtw.com/library/news/ai-spend-cap-gaps-20261217/#article",
+      "headline": "用量通知不是停損：設了硬上限，還有哪些漏口？",
+      "description": "只通知的預算不會自動停用服務。就算改用花費上限，官方文件仍列出範圍限制、執行延遲、進行中請求、持續性資源與自動解除等條件。本文逐一整理，並附一張可以照填的停損漏口自查表。本文沒有實測花費上限功能。",
+      "keywords": "AI 用量通知, 花費上限, 預算警示, AI 帳單暴增, 停損, AI Agent 成本控管, 中小企業雲端費用",
+      "author": {
+        "@type": "Organization",
+        "name": "Think BIG 自媒體部",
+        "url": "https://thinkbigtw.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://thinkbigtw.com/#organization",
+        "name": "大想成業有限公司",
+        "url": "https://thinkbigtw.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
+        }
+      },
+      "datePublished": "2026-12-17T20:00:00+08:00",
+      "dateModified": "2026-12-17T20:00:00+08:00",
+      "url": "https://thinkbigtw.com/library/news/ai-spend-cap-gaps-20261217/",
+      "inLanguage": "zh-Hant-TW",
+      "isPartOf": {
+        "@type": "Periodical",
+        "name": "Think BIG NEWS",
+        "url": "https://thinkbigtw.com/library/news/"
+      },
+      "citation": [
+        "https://docs.cloud.google.com/billing/docs/how-to/budgets",
+        "https://docs.cloud.google.com/billing/docs/how-to/budgets-spend-caps",
+        "https://docs.cloud.google.com/billing/docs/how-to/disable-billing-with-notifications",
+        "https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://thinkbigtw.com/library/news/ai-spend-cap-gaps-20261217/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "設了 AI 預算通知，花超過會自動停嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "只通知的預算不會。依 Google Cloud 文件，它不會自動限制用量或花費。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "改成花費上限，帳單就不會超過了嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不能這樣假設。文件寫明執行不是即時的，超出的費用照常計收；進行中的請求會處理完，儲存與運算等持續性資源繼續計費。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "上限啟動後，服務什麼時候回來？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "下一個預算週期開始時會自動解除，也可以手動解除；解除後最多可能要一小時才完全恢復。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "手動解除之後，上限還會保護我嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "依文件，手動解除後，本預算週期內不會再次觸發，除非你編輯預算調高上限金額。 解除前先查清楚觸發原因。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "直接寫程式停用帳單，是不是最徹底？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "官方教學警告這會關掉專案的所有資源，資源可能無法復原；而且費用回報有延遲，照做仍可能超過預算。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://thinkbigtw.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Think BIG NEWS",
+          "item": "https://thinkbigtw.com/library/news/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "花費上限的漏口",
+          "item": "https://thinkbigtw.com/library/news/ai-spend-cap-gaps-20261217/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root{--paper:#f5f1e6;--panel:#efe9db;--ink:#1c1915;--ink-soft:#575048;--rule:#c9bfa8;--accent:#9c2b1e;--accent-soft:#c6614f;--serif:'Noto Serif TC',Georgia,'Times New Roman',serif;--sans:'Noto Sans TC','Helvetica Neue',Arial,sans-serif;}
+  @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#1a1815;--panel:#232019;--ink:#ece4d4;--ink-soft:#a79d8c;--rule:#433d31;--accent:#e08a5e;--accent-soft:#c6614f;color-scheme:dark;}}
+  *{box-sizing:border-box}body{background:var(--paper);color:var(--ink);font-family:var(--serif);line-height:1.72;-webkit-font-smoothing:antialiased;margin:0}
+  .sheet{max-width:860px;margin:0 auto;padding-block:24px 56px;padding-left:20px;padding-right:20px}
+  .back-link{display:inline-block;font-family:var(--sans);font-size:13px;color:var(--accent-soft);text-decoration:none;margin-bottom:20px;letter-spacing:.04em}.back-link:hover{text-decoration:underline}
+  .topbar{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);border-bottom:1px solid var(--rule);padding-bottom:8px}
+  .masthead{text-align:center;padding:14px 0 6px}.masthead h1{font-weight:900;font-size:clamp(38px,11vw,78px);line-height:.92;margin:0;letter-spacing:.02em;text-wrap:balance}
+  .masthead .news{font-family:var(--serif);font-weight:900;font-size:clamp(19px,5.2vw,32px);letter-spacing:.4em;padding-left:.4em;margin-top:4px;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:16px}
+  .masthead .news::before,.masthead .news::after{content:"";height:2px;width:clamp(26px,12vw,70px);background:var(--accent)}
+  .masthead .en{font-family:var(--sans);font-weight:700;font-size:clamp(12px,3vw,15px);letter-spacing:.5em;color:var(--accent);margin-top:12px;padding-left:.5em}
+  .rule-double{border:0;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);height:4px;margin:10px 0 0}
+  .dateline{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;font-family:var(--sans);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);margin:8px 0 22px}.dateline span{white-space:nowrap}.dateline .dot{color:var(--accent)}
+  .kicker{font-family:var(--sans);font-weight:700;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);text-align:center;margin-bottom:10px}
+  .headline{font-weight:900;font-size:clamp(28px,6.6vw,46px);line-height:1.12;text-align:center;margin:0 auto;max-width:18em;text-wrap:balance}
+  .byline{text-align:center;font-family:var(--sans);font-size:12px;letter-spacing:.06em;color:var(--ink-soft);margin:16px 0 4px}
+  .deck{font-weight:700;font-size:clamp(17px,3.6vw,20px);line-height:1.6;max-width:40em;margin:14px auto 4px;text-align:center;color:var(--ink)}
+  .head-rule{border:0;border-top:1px solid var(--rule);margin:22px auto 24px;max-width:120px}
+  .body{columns:2;column-gap:40px;column-rule:1px solid var(--rule);font-size:16px}.body>*{break-inside:avoid-column}.body p{margin:0 0 15px}
+  .body h2{font-weight:900;font-size:19px;line-height:1.3;margin:4px 0 10px;column-span:all;border-top:2px solid var(--ink);padding-top:10px;text-wrap:balance}.body h2 .no{color:var(--accent);font-family:var(--sans);margin-right:.5em}
+  .lead::first-letter{initial-letter:2.6;font-weight:900;color:var(--accent);margin-right:8px;-webkit-initial-letter:2.6}.body strong{font-weight:700}
+  .firsthand{background:var(--panel);border-left:4px solid var(--accent);padding:16px 18px;margin:0 0 15px;break-inside:avoid-column;column-span:all}.firsthand p{margin:0 0 12px}.firsthand p:last-child{margin:0}.firsthand .lede{font-family:var(--sans);font-weight:700;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:8px}
+  .houseview{column-span:all;margin:28px 0 0;border:2px solid var(--accent);padding:20px 22px}.houseview .lede{font-family:var(--sans);font-weight:700;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:8px}.houseview h2{font-weight:900;font-size:20px;margin:0 0 12px;border-top:0;padding-top:0;column-span:none;text-wrap:balance}.houseview p{margin:0 0 12px;font-size:15.5px}.houseview p:last-child{margin:0;color:var(--ink-soft)}
+  .faq{column-span:all;margin:28px 0 0;border:2px solid var(--ink);padding:20px 22px;background:var(--panel)}.faq h3{font-family:var(--sans);font-weight:700;font-size:13px;letter-spacing:.2em;text-transform:uppercase;margin:0 0 14px;color:var(--accent)}.faq dt{font-weight:700;font-size:16px;margin-top:14px}.faq dt:first-of-type{margin-top:0}.faq dd{margin:4px 0 0;font-size:15px;color:var(--ink-soft);line-height:1.68}
+  .sources{margin-top:26px;border-top:1px solid var(--rule);padding-top:14px;font-family:var(--sans);font-size:11.5px;color:var(--ink-soft);line-height:1.7}.sources .lede{font-weight:700;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:6px;color:var(--ink)}.sources a{color:var(--accent-soft);word-break:break-all}
+  .disclaimer{font-size:12px;color:var(--ink-soft);font-style:italic;margin-top:18px;line-height:1.7}
+  .colophon{text-align:center;margin-top:34px;padding-top:18px;border-top:3px double var(--ink);font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}.colophon b{color:var(--accent);letter-spacing:.14em}.colophon .brand{display:block;margin-top:10px;color:var(--ink);font-weight:700;font-family:var(--serif);letter-spacing:.08em;text-transform:none;font-size:13px}
+  .data-table{width:100%;border-collapse:collapse;font-size:14.5px;margin:0 0 15px;column-span:all}.data-table th,.data-table td{padding:7px 10px;border:1px solid var(--rule);vertical-align:top}.data-table th{background:var(--panel);font-family:var(--sans);font-weight:700;font-size:12px;text-align:left}.data-table td{line-height:1.65}
+  @media(max-width:640px){.body{columns:1;column-rule:0}.body h2{column-span:none}}a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+<link rel="stylesheet" href="/assets/generated/site-e284d01edacf.css">
+</head>
+<body>
+<!-- TB:NAV:START -->
+<nav id="tb-nav" aria-label="主要導覽"><a class="tb-logo" href="/" aria-label="Think BIG 首頁"><img src="/assets/brand/thinkbig-dark.png" width="1509" height="327" alt="Think BIG"></a><div class="tb-links"><a href="/enterprise/">企業導入</a><a href="/enterprise/departments/">AI 部門</a><a href="/services/ai-visibility/">SEO／AEO／GEO</a><a href="/pricing/personal/">個人方案</a><a href="/enterprise/process/" class="tb-info-start">導入流程</a><a href="/trust/">資安與治理</a><a href="/guides/">指南</a><a href="/portfolio/">作品集</a><a href="/library/">Library</a><a href="/experience/">AI 實戰體驗</a><a href="/en/" lang="en">EN</a></div><details class="tb-menu"><summary>選單</summary><div class="tb-links"><a href="/enterprise/">企業導入</a><a href="/enterprise/departments/">AI 部門</a><a href="/services/ai-visibility/">SEO／AEO／GEO</a><a href="/pricing/personal/">個人方案</a><a href="/enterprise/process/" class="tb-info-start">導入流程</a><a href="/trust/">資安與治理</a><a href="/guides/">指南</a><a href="/portfolio/">作品集</a><a href="/library/">Library</a><a href="/experience/">AI 實戰體驗</a><a href="/en/" lang="en">EN</a></div></details></nav>
+<!-- TB:NAV:END --><main>
+<article class="sheet">
+  <a class="back-link" href="/library/news/">&larr; Think BIG NEWS</a>
+  <div class="topbar">
+    <span>AI 導入實測手記 &middot; 第 034 期</span>
+    <span>THINKBIGTW.COM</span>
+  </div>
+  <header class="masthead">
+    <h1>THINK BIG</h1>
+    <div class="news">NEWS</div>
+    <div class="en">AI DEPLOYMENT FIELD NOTES</div>
+  </header>
+  <hr class="rule-double">
+  <div class="dateline">
+    <span>2026 年 12 月 17 日　星期四</span>
+    <span class="dot">&#9670;</span>
+    <span>AI 導入實測手記</span>
+    <span class="dot">&#9670;</span>
+    <span>第 034 期</span>
+  </div>
+  <p class="kicker">用量通知 &middot; 花費上限 &middot; 停損自查</p>
+  <h2 class="headline">用量通知不是停損：設了硬上限，還有哪些漏口？</h2>
+  <p class="byline">Think BIG 自媒體部 &nbsp;|&nbsp; 2026 年 12 月 17 日</p>
+  <p class="deck">只會寄通知的預算，到了金額也不會幫你停。有「花費上限」可以用的服務，能自動暫停新用量，但它管的範圍有限、執行不是即時的、已經開始的請求會跑完，下個週期還會自動解除。設完上限，要把這些漏口一個一個補上負責人。</p>
+  <hr class="head-rule">
+  <div class="body">
+<p style="column-span:all">（本文以 Google Cloud Billing 的公開文件為例，依 2026 年 12 月 6 日查看的內容整理。我們沒有實測花費上限功能，也沒有照做停用帳單的教學。其他供應商的規則不同，請查各自的文件。）</p>
+<h2><span class="no">一</span>現象：通知、上限、斷帳單是三件事</h2>
+<p>上一次談停止條件時，我們寫過〈<a href="/library/news/ai-agent-usage-limits-20261122/">AI Agent 跑了一整晚沒停？</a>〉：用量通知、停止新工作與取消已開始的動作，要分別驗證。這一篇只往下追一層：供應商端的「硬上限」到底擋到哪裡。</p>
+<p>Google Cloud 的預算文件寫明，只通知的預算（alerts-only budget）不會自動限制用量或花費。同一份文件也說，建立預算後可能要數小時才收到第一封通知，使用資源與費用回報到帳務系統之間有延遲，因此建議把預算設得低於你實際可用的金額。[1]</p>
+<p>另一種是花費上限（spend cap budget）。依文件，花費超過預算的 50%、80%、100% 時會寄信；估算的使用費超過 100% 時啟動上限，指定服務在該專案的新用量會暫停到預算週期結束，除非有人手動解除。[2]</p>
+<p>還有第三種做法：用預算通知觸發程式，直接停用專案的帳單。官方教學開頭就警告：這會關掉專案裡的所有資源，資源可能無法復原；重新啟用帳單需要手動設定，服務也不一定能恢復。[3]</p>
+<h2><span class="no">二</span>各方評價：停得下來，和停得剛好</h2>
+<p><strong>支持用硬上限的理由。</strong> 通知需要有人看到、看懂、動手。花費上限會自動暫停指定服務，文件也說明它用估算成本來判斷，觸發比帳單報表快得多。[2]</p>
+<p><strong>保留的理由一：停下來本身有代價。</strong> 上限啟動時，該服務的新用量會被擋住，手動解除後最多可能要一小時才完全恢復。[2] 如果這個服務正在接客人的訊息，暫停就是中斷。後面這句是我們的判讀。</p>
+<p><strong>保留的理由二：限制要不只一道。</strong> OWASP 把不受控的資源消耗列為大型語言模型應用的風險（LLM10:2025），建議的防護包含請求速率限制與配額、逾時與節流、監控資源分配，以及限制排隊與整體動作數量。[4] 帳務端的上限是其中一層，程式自己也要有界線。</p>
+<p><strong>花費上限的漏口 [2]</strong></p>
+<table class="data-table">
+<thead><tr><th>漏口</th><th>文件寫的事</th><th>你要問的問題</th></tr></thead>
+<tbody>
+<tr><td>服務範圍</td><td>查閱時列出可用的是四項 API 型服務：Gemini API、Gemini Enterprise Agent Platform（原 Vertex AI）、Cloud Run、Cloud Run functions</td><td>我花錢的服務在清單上嗎</td></tr>
+<tr><td>設定範圍</td><td>一個上限只對一個專案裡的一項服務；資料夾、機構、標籤、多專案或多服務的預算不適用；經銷商帳戶不適用</td><td>其他專案、其他服務誰管</td></tr>
+<tr><td>訂閱費用</td><td>訂閱型費用不在範圍內</td><td>訂閱和用量費有沒有分開看</td></tr>
+<tr><td>執行時間</td><td>比帳單報表快，但不是即時；超出的費用照常計收</td><td>上限要不要預留緩衝</td></tr>
+<tr><td>進行中請求</td><td>該服務已送出的請求會處理完，照樣計費</td><td>一次同時送出多少、單筆可能多大</td></tr>
+<tr><td>持續性資源</td><td>儲存、運算這類持續性固定用量不會被暫停，繼續計費</td><td>哪些東西放著就在花錢</td></tr>
+<tr><td>估算方式</td><td>用定價估算的總成本判斷，不含折抵與優惠；實際帳務明細通常一天內出現，有時超過 24 小時</td><td>對帳時以哪個數字為準</td></tr>
+<tr><td>週期與解除</td><td>以月為週期；下個週期開始時自動解除，服務恢復、金額歸零</td><td>原因沒修好，下個月會不會又跑一次</td></tr>
+<tr><td>手動解除之後</td><td>本週期內不會再次觸發，除非編輯預算調高上限金額</td><td>解除後的剩餘天數靠什麼擋</td></tr>
+</tbody>
+</table>
+<p>最後兩項最容易被忽略。解除上限是讓服務恢復，不是把問題修好。</p>
+<section class="firsthand"><span class="lede">&#9670; 第一手心得</span><h2 style="column-span:none;border-top:0;padding-top:0;margin-top:0">三、我們實際做的時候的心得（第一手，不具名）</h2>
+<p>以下是我們管理 AI Agent 用量的做法，不是產業統計，也不代表任何特定客戶。如開頭所說，這些心得不是對上述花費上限功能的實測。</p>
+<p><strong>1. 先找沒人在看的用量。</strong> 常駐型 Agent 沒人傳訊息，心跳檢查、記憶整理這類排程仍會呼叫模型。談上限之前，先把排程列出來。</p>
+<p><strong>2. 我們分兩道線。</strong> 先到預警線，有人知道；再到停止線，非急件的工作停下來，留一段給必要的工作。比例要看工作性質，我們不建議照抄別人的數字。</p>
+<p><strong>3. 建議暫停的時候就寫下重開條件。</strong> 為什麼停、重開前要先修什麼、誰決定重開。否則自動恢復或有人順手打開時，原本的問題會跟著回來。</p>
+</section>
+<h2><span class="no">四</span>我們的建議：一張停損漏口自查表</h2>
+<p>每一個會按量計費的服務填一列。</p>
+<table class="data-table">
+<thead><tr><th>欄位</th><th>要回答的問題</th><th>虛構範例</th></tr></thead>
+<tbody>
+<tr><td>這是通知還是停止</td><td>到金額後系統會做什麼</td><td>只寄信給一位管理者</td></tr>
+<tr><td>停的範圍</td><td>哪個專案、哪項服務；哪些不在內</td><td>只涵蓋模型呼叫，儲存另計</td></tr>
+<tr><td>延遲與超出</td><td>最多可能超出多少，緩衝留多少</td><td>上限設在可承受金額以下</td></tr>
+<tr><td>進行中的工作</td><td>已送出的請求、排隊中的任務怎麼辦</td><td>佇列另設停止開關</td></tr>
+<tr><td>停了影響誰</td><td>哪些功能中斷，替代做法是什麼</td><td>客服改回人工收件</td></tr>
+<tr><td>誰能解除</td><td>解除權限在誰身上、解除前查什麼</td><td>先查觸發原因，再由負責人核准</td></tr>
+<tr><td>下期會怎樣</td><td>會不會自動恢復</td><td>月初自動恢復，排一次月底檢查</td></tr>
+<tr><td>自己程式的上限</td><td>次數、重試、並行、總時間有沒有限制</td><td>單一任務重試兩次後停下回報</td></tr>
+</tbody>
+</table>
+<p>填完後做三件事：</p>
+<ol style="margin:0 0 15px;padding-left:1.4em">
+<li style="margin-bottom:6px"><strong>確認通知有人收。</strong> 看收件人是不是還在職、信會不會進垃圾匣，指定代理人。</li>
+<li style="margin-bottom:6px"><strong>用低風險的方式測停止。</strong> 在測試專案或自己的程式上限上實際觸發一次，記下停了什麼、沒停什麼。</li>
+<li style="margin-bottom:6px"><strong>不要把斷帳單當第一招。</strong> 要用這種做法之前，先讀完官方警告，確認哪些資料丟得起。[3]</li>
+</ol>
+<p>一句話：<strong>通知告訴你正在花錢，上限只擋它管得到的那一段。</strong></p>
+<section class="houseview"><span class="lede">&#9670; 編按 · Think BIG 的做法：停損要寫清楚停了什麼、沒停什麼</span>
+<p><em>（以下是 Think BIG 的實作主張，與上方報導區隔。）</em></p>
+<p>Think BIG 主張，用量控管要能讓負責人一眼看懂邊界。舉幾個我們認為值得放進交接清單的項目：</p>
+<ul style="margin:0 0 15px;padding-left:1.4em">
+<li style="margin-bottom:6px"><strong>用量來源清單</strong>：排程、重試、訊息觸發各在哪裡，誰負責。</li>
+<li style="margin-bottom:6px"><strong>預警與停止兩道線</strong>：到哪裡通知、到哪裡停哪些工作、哪些必要工作保留。</li>
+<li style="margin-bottom:6px"><strong>重開條件</strong>：暫停原因、重開前的檢查項目與核准人。</li>
+</ul>
+<p>這只是其中幾件，其他流程也能依你的需求客製。</p>
+</section>
+    <section class="faq">
+      <h3>常見問題</h3>
+      <dl>
+        <dt>Q1：設了 AI 預算通知，花超過會自動停嗎？</dt>
+        <dd>只通知的預算不會。依 Google Cloud 文件，它不會自動限制用量或花費。[1]</dd>
+        <dt>Q2：改成花費上限，帳單就不會超過了嗎？</dt>
+        <dd>不能這樣假設。文件寫明執行不是即時的，超出的費用照常計收；進行中的請求會處理完，儲存與運算等持續性資源繼續計費。[2]</dd>
+        <dt>Q3：上限啟動後，服務什麼時候回來？</dt>
+        <dd>下一個預算週期開始時會自動解除，也可以手動解除；解除後最多可能要一小時才完全恢復。[2]</dd>
+        <dt>Q4：手動解除之後，上限還會保護我嗎？</dt>
+        <dd>依文件，手動解除後，本預算週期內不會再次觸發，除非你編輯預算調高上限金額。[2] 解除前先查清楚觸發原因。</dd>
+        <dt>Q5：直接寫程式停用帳單，是不是最徹底？</dt>
+        <dd>官方教學警告這會關掉專案的所有資源，資源可能無法復原；而且費用回報有延遲，照做仍可能超過預算。[3]</dd>
+      </dl>
+    </section>
+  </div>
+  <div class="sources">
+    <span class="lede">參考來源</span>
+    查核日期：2026-12-06。中文為本文摘譯，以原文為準；服務清單與規則可能變動。<br>
+    [1] Google Cloud，〈Create, edit, or delete budgets and budget alerts〉。 <a href="https://docs.cloud.google.com/billing/docs/how-to/budgets" target="_blank" rel="noopener">docs.cloud.google.com</a><br>
+    [2] Google Cloud，〈Manage spend cap budgets〉。 <a href="https://docs.cloud.google.com/billing/docs/how-to/budgets-spend-caps" target="_blank" rel="noopener">docs.cloud.google.com</a><br>
+    [3] Google Cloud，〈Disable billing usage with notifications〉。 <a href="https://docs.cloud.google.com/billing/docs/how-to/disable-billing-with-notifications" target="_blank" rel="noopener">docs.cloud.google.com</a><br>
+    [4] OWASP Gen AI Security Project，〈LLM10:2025 Unbounded Consumption〉。 <a href="https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/" target="_blank" rel="noopener">genai.owasp.org</a>
+  </div>
+  <p class="disclaimer">本文「第一手心得」、建議與編按為 Think BIG 的實作觀點，不作為產業統計或客戶成效證據。</p>
+  <div class="colophon">
+    <b>THINK BIG NEWS</b> &nbsp;&middot;&nbsp; AI 導入實測手記
+    <span class="brand">Think BIG, Make it Real!　大想成業有限公司</span>
+  </div>
+</article>
+</main><script src="/nav.js" defer></script><!-- TB:FOOTER:START -->
+<footer id="tb-footer"><div><a class="tb-f-logo" href="/" aria-label="Think BIG 首頁"><img src="/assets/brand/thinkbig-dark.png" width="1509" height="327" alt="Think BIG"></a><p>企業 AI Agent 導入與治理。<br>地端部署・流程整合・年度維運</p><div class="tb-f-social"><a href="https://www.instagram.com/think_big_ai/" target="_blank" rel="noopener" aria-label="Instagram @think_big_ai"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a><a href="https://lin.ee/n5KW430" target="_blank" rel="noopener noreferrer" aria-label="LINE 官方帳號"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg></a><a href="https://www.youtube.com/@think_big_ai_tw" target="_blank" rel="noopener noreferrer" aria-label="YouTube @think_big_ai_tw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg></a></div></div><div class="tb-f-links"><a href="/enterprise/">企業導入</a><a href="/enterprise/departments/">AI 部門</a><a href="/services/ai-visibility/">SEO／AEO／GEO</a><a href="/pricing/personal/">個人方案</a><i class="tb-f-break" aria-hidden="true"></i><a href="/enterprise/process/">導入流程</a><a href="/trust/">資安與治理</a><a href="/guides/">指南</a><a href="/portfolio/">作品集</a><a href="/library/">Library</a><a href="/experience/">AI 實戰體驗</a><a href="https://lin.ee/n5KW430" target="_blank" rel="noopener noreferrer">LINE 洽詢 ↗</a></div><div class="tb-copy"><span>© 2026 Think BIG・台灣<br>大想成業有限公司 Think BIG Make it Real CO., LTD.｜統一編號 62136066<br>營業所：臺中市南區五權南路 167 號地下一層之 6｜<a href="tel:+886908898903">0908-898-903</a>｜AI@thinkbigtw.com</span><div class="tb-legal"><a href="/about/">關於 Think BIG</a><a href="/guides/glossary/">術語表</a><a href="/privacy.html">隱私權政策</a><a href="#cookie-settings">Cookie 設定</a><a href="/terms.html">服務條款</a><a href="/contact/">聯絡我們</a><a href="/faq/">常見問題</a><a href="/en/news/ai-spend-cap-gaps-20261217/" lang="en">English</a></div></div></footer>
+<!-- TB:FOOTER:END -->
+</body>
+</html>

@@ -41282,3 +41282,321 @@ Q5：怎麼知道限制真的有效？
 
 THINK BIG NEWS   ·  AI 導入實測手記
     Think BIG, Make it Real!　大想成業有限公司
+
+URL: https://thinkbigtw.com/en/news/ai-spend-cap-gaps-20261217/
+
+# A Usage Alert Is Not a Stop-Loss: What Still Gets Through a Hard Spend Cap? | Think BIG NEWS
+
+[← Think BIG NEWS](https://thinkbigtw.com/en/news/)
+
+AI Deployment Field Notes · Issue 034
+THINKBIGTW.COM
+
+# THINK BIG
+
+NEWS
+
+AI 導入實測手記
+
+December 17, 2026 · Thursday
+◆
+AI Deployment Field Notes
+◆
+Issue 034
+
+Usage Alerts · Spend Caps · Stop-Loss Checklist
+
+## A Usage Alert Is Not a Stop-Loss: What Still Gets Through a Hard Spend Cap?
+
+Think BIG Media  |  December 17, 2026
+
+A budget that only sends alerts won't stop anything when you hit the amount. Where a spend cap is available, it can pause new usage automatically, but its scope is limited, enforcement isn't instant, requests already started will finish, and it lifts itself in the next period. After setting a cap, assign someone to each of those gaps.
+
+(We use Google Cloud Billing's public documentation as the example, as viewed on December 6, 2026. We have not tested spend caps or followed the billing shutdown tutorial. Other providers have different rules.)
+
+## One.  What's Happening: Alerts, Caps, and Cutting Off Billing Are Three Different Things
+
+We previously covered stop conditions in [Did your AI agent run all night?](https://thinkbigtw.com/en/news/ai-agent-usage-limits-20261122/): usage alerts, stopping new work, and cancelling actions already started need to be verified separately. This piece goes one layer further and asks how far a provider's hard cap actually reaches.
+
+Google Cloud's budget documentation states that an alerts-only budget doesn't automatically cap usage or spending. It also says the first notification may take several hours after you create a budget, and there is a delay between using resources and costs being reported to billing, so it recommends setting the budget below your available funds.[1]
+
+A spend cap budget is different. Email alerts go out when spend passes 50%, 80%, and 100% of the cap amount. When estimated usage costs exceed 100%, the cap is enforced and new usage of the specified service in that project is paused for the rest of the budget period, unless someone lifts it manually.[2]
+
+A third option is to have budget notifications trigger code that disables billing on the project. The official tutorial opens with a warning: this shuts down all resources, resources might be irretrievably deleted, and re-enabling billing requires manual configuration with no guarantee of service recovery.[3]
+
+## Two.  How It Is Being Read: Stopping Versus Stopping the Right Thing
+
+The case for hard caps.  An alert needs someone to see it, understand it, and act. A spend cap pauses the specified service by itself, and because it works from estimated costs, it triggers much faster than billing reports update.[2]
+
+First reservation: stopping has a cost.  While a cap is enforced, new usage of that service is blocked, and after lifting it, services might take up to an hour to fully recover.[2] If that service is receiving customer messages, a pause is an outage. That last point is our reading.
+
+Second reservation: one limit is not enough.  OWASP lists Unbounded Consumption (LLM10:2025) among the risks for large language model applications. Its mitigations include rate limiting and quotas, timeouts and throttling, resource monitoring, and limits on queued and total actions.[4] A billing-side cap is one layer. Your own code needs boundaries too.
+
+Gaps in a Spend Cap [2]
+
+Gap What the documentation says Ask yourself
+Eligible services At the time of viewing, four API-based services were listed: Gemini API, Gemini Enterprise Agent Platform (formerly Vertex AI), Cloud Run, and Cloud Run functions Is the thing I pay for on the list?
+
+Budget scope One cap covers one eligible service in one project; folder, organization, label, multi-project, and multi-service budgets are out of scope, as are reseller accounts Who covers the other projects and services?
+
+Subscriptions Subscription-based costs are out of scope Do we track subscriptions and usage separately?
+
+Timing Faster than reports but not instant; overages are billed as normal How much headroom do we leave?
+
+In-flight requests Requests of that service already in progress run to completion and accrue charges How many do we send at once, and how large can one be?
+
+Persistent resources Ongoing fixed usage such as compute and storage is not paused and keeps billing What costs money just by existing?
+
+Estimates Enforcement uses gross estimated costs without savings or credits; actual details are typically available within a day, sometimes longer than 24 hours Which number do we reconcile against?
+
+Period and reset Monthly; enforced caps lift automatically at the next period, services resume, and the amount resets to zero If the cause isn't fixed, will it happen again next month?
+
+After a manual lift The cap won't trigger again that period unless you edit the budget to increase the amount What protects the remaining days?
+
+The last two are easy to miss. Lifting a cap restores the service. It does not fix the problem.
+
+◆ First-hand notes
+
+## Three. What We See in Practice (First-Hand, Anonymized)
+
+These are our practices for managing AI agent usage, not industry statistics or any specific client. As noted above, they are not test results for the spend cap feature.
+
+1. Find the usage nobody is watching.  An always-on agent can call a model with no one messaging it, through scheduled jobs such as heartbeat checks and memory cleanup. List the schedules before talking about caps.
+
+2. We use two lines.  At the warning line, someone is told. At the stop line, non-urgent work stops, leaving room for what is necessary. The proportions depend on the work, and we don't suggest copying anyone else's numbers.
+
+3. We suggest writing the restart conditions when you pause.  Why it stopped, what must be fixed first, and who decides to restart. Otherwise an automatic reset, or someone switching it back on, brings the original problem with it.
+
+## Four.  What We Recommend: A Stop-Loss Gap Checklist
+
+Fill in one row for every usage-billed service.
+
+Field Question Fictional example
+Alert or stop What does the system do at the amount? Only emails one administrator
+
+What stops Which project and service; what is excluded Covers model calls; storage billed separately
+
+Delay and overage How far could it overshoot; what headroom? Cap set below the amount we can absorb
+
+Work in progress What happens to sent requests and queued tasks? Separate stop switch for the queue
+
+Who is affected Which features go down; what is the fallback? Support inbox returns to manual handling
+
+Who can lift it Who has permission; what is checked first? Find the cause, then the owner approves
+
+Next period Does it resume by itself? Resumes on the first; schedule a month-end review
+
+Limits in your own code Calls, retries, concurrency, total time Stop and report after two retries per task
+
+Then do three things:
+
+- Confirm someone receives the alert.  Check that recipients are still in the role and mail isn't landing in spam, and name a backup.
+
+- Test stopping at low risk.  Trigger a limit in a test project or in your own code, and record what stopped and what didn't.
+
+- Don't make cutting off billing your first move.  Read the official warning and confirm what you can afford to lose.[3]
+
+In one line: an alert tells you money is being spent; a cap stops only the part it can reach.
+
+◆ Editor's Note · The Think BIG Approach: Say What Stops and What Doesn't
+
+(The following is Think BIG's practical position, separate from the reporting above.)
+
+Think BIG holds that the person responsible should be able to see the boundaries of usage control at a glance. A few items we think belong on a handover list:
+
+- A usage source list : where schedules, retries, and message triggers are, and who owns them.
+
+- Warning and stop lines : when to notify, what to stop, and which necessary work continues.
+
+- Restart conditions : why it paused, what to check, and who approves.
+
+These are only a few examples. Other processes can be tailored to your needs.
+
+### Frequently Asked Questions
+
+Q1: If I set a budget alert for AI spend, will it stop when I go over?
+An alerts-only budget won't. Per Google Cloud's documentation, it doesn't automatically cap usage or spending.[1]
+Q2: With a spend cap, can the bill still exceed it?
+Don't assume it can't. Enforcement isn't instant and overages are billed; in-flight requests finish, and persistent resources such as compute and storage keep billing.[2]
+Q3: When does the service come back after a cap is enforced?
+It lifts automatically at the start of the next budget period, or you can lift it manually. Services might take up to an hour to fully recover.[2]
+Q4: After lifting it manually, does the cap still protect me?
+Per the documentation, it won't trigger again for the rest of that period unless you edit the budget to increase the cap amount.[2] Find the cause before lifting it.
+Q5: Isn't disabling billing by script the most thorough option?
+The official tutorial warns that it shuts down all resources in the project and they might be irretrievably deleted. Because of reporting delays, following it doesn't guarantee you won't spend more than your budget.[3]
+
+Sources
+    Checked on December 6, 2026. Summaries are ours; the original text governs. Service lists and rules may change.
+
+    [1] Google Cloud, "Create, edit, or delete budgets and budget alerts." [docs.cloud.google.com](https://docs.cloud.google.com/billing/docs/how-to/budgets)
+
+    [2] Google Cloud, "Manage spend cap budgets." [docs.cloud.google.com](https://docs.cloud.google.com/billing/docs/how-to/budgets-spend-caps)
+
+    [3] Google Cloud, "Disable billing usage with notifications." [docs.cloud.google.com](https://docs.cloud.google.com/billing/docs/how-to/disable-billing-with-notifications)
+
+    [4] OWASP Gen AI Security Project, "LLM10:2025 Unbounded Consumption." [genai.owasp.org](https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/)
+
+The first-hand notes, recommendations, and editor's note are Think BIG's practical views. They are not industry statistics or evidence of client results.
+
+THINK BIG NEWS   ·  AI Deployment Field Notes
+    Think BIG, Make it Real!　大想成業有限公司
+
+---
+
+URL: https://thinkbigtw.com/library/news/ai-spend-cap-gaps-20261217/
+
+# 用量通知不是停損：設了硬上限，還有哪些漏口？ | Think BIG NEWS
+
+[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
+
+AI 導入實測手記 · 第 034 期
+THINKBIGTW.COM
+
+# THINK BIG
+
+NEWS
+
+AI DEPLOYMENT FIELD NOTES
+
+2026 年 12 月 17 日　星期四
+◆
+AI 導入實測手記
+◆
+第 034 期
+
+用量通知 · 花費上限 · 停損自查
+
+## 用量通知不是停損：設了硬上限，還有哪些漏口？
+
+Think BIG 自媒體部  |  2026 年 12 月 17 日
+
+只會寄通知的預算，到了金額也不會幫你停。有「花費上限」可以用的服務，能自動暫停新用量，但它管的範圍有限、執行不是即時的、已經開始的請求會跑完，下個週期還會自動解除。設完上限，要把這些漏口一個一個補上負責人。
+
+（本文以 Google Cloud Billing 的公開文件為例，依 2026 年 12 月 6 日查看的內容整理。我們沒有實測花費上限功能，也沒有照做停用帳單的教學。其他供應商的規則不同，請查各自的文件。）
+
+## 一 現象：通知、上限、斷帳單是三件事
+
+上一次談停止條件時，我們寫過〈[AI Agent 跑了一整晚沒停？](https://thinkbigtw.com/library/news/ai-agent-usage-limits-20261122/)〉：用量通知、停止新工作與取消已開始的動作，要分別驗證。這一篇只往下追一層：供應商端的「硬上限」到底擋到哪裡。
+
+Google Cloud 的預算文件寫明，只通知的預算（alerts-only budget）不會自動限制用量或花費。同一份文件也說，建立預算後可能要數小時才收到第一封通知，使用資源與費用回報到帳務系統之間有延遲，因此建議把預算設得低於你實際可用的金額。[1]
+
+另一種是花費上限（spend cap budget）。依文件，花費超過預算的 50%、80%、100% 時會寄信；估算的使用費超過 100% 時啟動上限，指定服務在該專案的新用量會暫停到預算週期結束，除非有人手動解除。[2]
+
+還有第三種做法：用預算通知觸發程式，直接停用專案的帳單。官方教學開頭就警告：這會關掉專案裡的所有資源，資源可能無法復原；重新啟用帳單需要手動設定，服務也不一定能恢復。[3]
+
+## 二 各方評價：停得下來，和停得剛好
+
+支持用硬上限的理由。  通知需要有人看到、看懂、動手。花費上限會自動暫停指定服務，文件也說明它用估算成本來判斷，觸發比帳單報表快得多。[2]
+
+保留的理由一：停下來本身有代價。  上限啟動時，該服務的新用量會被擋住，手動解除後最多可能要一小時才完全恢復。[2] 如果這個服務正在接客人的訊息，暫停就是中斷。後面這句是我們的判讀。
+
+保留的理由二：限制要不只一道。  OWASP 把不受控的資源消耗列為大型語言模型應用的風險（LLM10:2025），建議的防護包含請求速率限制與配額、逾時與節流、監控資源分配，以及限制排隊與整體動作數量。[4] 帳務端的上限是其中一層，程式自己也要有界線。
+
+花費上限的漏口 [2]
+
+漏口 文件寫的事 你要問的問題
+服務範圍 查閱時列出可用的是四項 API 型服務：Gemini API、Gemini Enterprise Agent Platform（原 Vertex AI）、Cloud Run、Cloud Run functions 我花錢的服務在清單上嗎
+
+設定範圍 一個上限只對一個專案裡的一項服務；資料夾、機構、標籤、多專案或多服務的預算不適用；經銷商帳戶不適用 其他專案、其他服務誰管
+
+訂閱費用 訂閱型費用不在範圍內 訂閱和用量費有沒有分開看
+
+執行時間 比帳單報表快，但不是即時；超出的費用照常計收 上限要不要預留緩衝
+
+進行中請求 該服務已送出的請求會處理完，照樣計費 一次同時送出多少、單筆可能多大
+
+持續性資源 儲存、運算這類持續性固定用量不會被暫停，繼續計費 哪些東西放著就在花錢
+
+估算方式 用定價估算的總成本判斷，不含折抵與優惠；實際帳務明細通常一天內出現，有時超過 24 小時 對帳時以哪個數字為準
+
+週期與解除 以月為週期；下個週期開始時自動解除，服務恢復、金額歸零 原因沒修好，下個月會不會又跑一次
+
+手動解除之後 本週期內不會再次觸發，除非編輯預算調高上限金額 解除後的剩餘天數靠什麼擋
+
+最後兩項最容易被忽略。解除上限是讓服務恢復，不是把問題修好。
+
+◆ 第一手心得
+
+## 三、我們實際做的時候的心得（第一手，不具名）
+
+以下是我們管理 AI Agent 用量的做法，不是產業統計，也不代表任何特定客戶。如開頭所說，這些心得不是對上述花費上限功能的實測。
+
+1. 先找沒人在看的用量。  常駐型 Agent 沒人傳訊息，心跳檢查、記憶整理這類排程仍會呼叫模型。談上限之前，先把排程列出來。
+
+2. 我們分兩道線。  先到預警線，有人知道；再到停止線，非急件的工作停下來，留一段給必要的工作。比例要看工作性質，我們不建議照抄別人的數字。
+
+3. 建議暫停的時候就寫下重開條件。  為什麼停、重開前要先修什麼、誰決定重開。否則自動恢復或有人順手打開時，原本的問題會跟著回來。
+
+## 四 我們的建議：一張停損漏口自查表
+
+每一個會按量計費的服務填一列。
+
+欄位 要回答的問題 虛構範例
+這是通知還是停止 到金額後系統會做什麼 只寄信給一位管理者
+
+停的範圍 哪個專案、哪項服務；哪些不在內 只涵蓋模型呼叫，儲存另計
+
+延遲與超出 最多可能超出多少，緩衝留多少 上限設在可承受金額以下
+
+進行中的工作 已送出的請求、排隊中的任務怎麼辦 佇列另設停止開關
+
+停了影響誰 哪些功能中斷，替代做法是什麼 客服改回人工收件
+
+誰能解除 解除權限在誰身上、解除前查什麼 先查觸發原因，再由負責人核准
+
+下期會怎樣 會不會自動恢復 月初自動恢復，排一次月底檢查
+
+自己程式的上限 次數、重試、並行、總時間有沒有限制 單一任務重試兩次後停下回報
+
+填完後做三件事：
+
+- 確認通知有人收。  看收件人是不是還在職、信會不會進垃圾匣，指定代理人。
+
+- 用低風險的方式測停止。  在測試專案或自己的程式上限上實際觸發一次，記下停了什麼、沒停什麼。
+
+- 不要把斷帳單當第一招。  要用這種做法之前，先讀完官方警告，確認哪些資料丟得起。[3]
+
+一句話：通知告訴你正在花錢，上限只擋它管得到的那一段。
+
+◆ 編按 · Think BIG 的做法：停損要寫清楚停了什麼、沒停什麼
+
+（以下是 Think BIG 的實作主張，與上方報導區隔。）
+
+Think BIG 主張，用量控管要能讓負責人一眼看懂邊界。舉幾個我們認為值得放進交接清單的項目：
+
+- 用量來源清單 ：排程、重試、訊息觸發各在哪裡，誰負責。
+
+- 預警與停止兩道線 ：到哪裡通知、到哪裡停哪些工作、哪些必要工作保留。
+
+- 重開條件 ：暫停原因、重開前的檢查項目與核准人。
+
+這只是其中幾件，其他流程也能依你的需求客製。
+
+### 常見問題
+
+Q1：設了 AI 預算通知，花超過會自動停嗎？
+只通知的預算不會。依 Google Cloud 文件，它不會自動限制用量或花費。[1]
+Q2：改成花費上限，帳單就不會超過了嗎？
+不能這樣假設。文件寫明執行不是即時的，超出的費用照常計收；進行中的請求會處理完，儲存與運算等持續性資源繼續計費。[2]
+Q3：上限啟動後，服務什麼時候回來？
+下一個預算週期開始時會自動解除，也可以手動解除；解除後最多可能要一小時才完全恢復。[2]
+Q4：手動解除之後，上限還會保護我嗎？
+依文件，手動解除後，本預算週期內不會再次觸發，除非你編輯預算調高上限金額。[2] 解除前先查清楚觸發原因。
+Q5：直接寫程式停用帳單，是不是最徹底？
+官方教學警告這會關掉專案的所有資源，資源可能無法復原；而且費用回報有延遲，照做仍可能超過預算。[3]
+
+參考來源
+    查核日期：2026-12-06。中文為本文摘譯，以原文為準；服務清單與規則可能變動。
+
+    [1] Google Cloud，〈Create, edit, or delete budgets and budget alerts〉。 [docs.cloud.google.com](https://docs.cloud.google.com/billing/docs/how-to/budgets)
+
+    [2] Google Cloud，〈Manage spend cap budgets〉。 [docs.cloud.google.com](https://docs.cloud.google.com/billing/docs/how-to/budgets-spend-caps)
+
+    [3] Google Cloud，〈Disable billing usage with notifications〉。 [docs.cloud.google.com](https://docs.cloud.google.com/billing/docs/how-to/disable-billing-with-notifications)
+
+    [4] OWASP Gen AI Security Project，〈LLM10:2025 Unbounded Consumption〉。 [genai.owasp.org](https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/)
+
+本文「第一手心得」、建議與編按為 Think BIG 的實作觀點，不作為產業統計或客戶成效證據。
+
+THINK BIG NEWS   ·  AI 導入實測手記
+    Think BIG, Make it Real!　大想成業有限公司
