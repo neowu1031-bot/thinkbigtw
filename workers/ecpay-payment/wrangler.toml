@@ -1,0 +1,30 @@
+name = "thinkbig-ecpay-payment"
+main = "src/index.js"
+compatibility_date = "2024-09-23"
+
+# 金鑰全部走環境變數，不可硬碼
+# 正式金鑰由 NEO 申請綠界後，在 Cloudflare Dashboard → Workers → Settings → Variables 填入
+# 測試用綠界公開測試商店參數（MerchantID 2000132）可在 CI 環境直接設
+
+[vars]
+ECPAY_PAYMENT_URL = "https://payment-stage.ecpay.com.tw/Checkout/Index"
+# 正式環境改為：https://payment.ecpay.com.tw/Checkout/Index
+
+# Secrets（wrangler secret put 或 Dashboard 填入，不進 git）
+# ECPAY_MERCHANT_ID     → 綠界廠商編號
+# ECPAY_HASH_KEY        → 綠界 HashKey
+# ECPAY_HASH_IV         → 綠界 HashIV
+# AMEGO_APP_KEY         → 光貿 Amego APP Key（開票用，預留介面）
+# AMEGO_APP_SECRET      → 光貿 Amego APP Secret
+
+# KV namespace 用於冪等去重（同一筆通知不重複入帳）
+# 建立指令：wrangler kv:namespace create PAYMENT_IDEMPOTENCY
+# 建立後把下方 id 換成實際 namespace id
+[[kv_namespaces]]
+binding = "PAYMENT_IDEMPOTENCY"
+id = "PLACEHOLDER_KV_NAMESPACE_ID"
+preview_id = "PLACEHOLDER_KV_NAMESPACE_PREVIEW_ID"
+
+[dev]
+local_protocol = "http"
+port = 8788
