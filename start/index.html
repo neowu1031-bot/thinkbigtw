@@ -48,6 +48,7 @@ body{margin:0;background:#f5f4f0;color:#232426;font-family:-apple-system,BlinkMa
 .sv-other-wrap{margin:-12px 0 24px}
 .sv-other-input{width:100%;padding:10px 14px;border:1.5px solid #ccc;border-radius:8px;font-size:15px;font-family:inherit;color:#232426;background:#fff;resize:none}
 .sv-other-input:focus{outline:2px solid #232426;outline-offset:2px}
+.sv-other-hint{font-size:13px;color:#6b6c70;line-height:1.6;margin:6px 0 0}
 /* Email */
 .sv-email-field{margin:0 0 20px}
 .sv-email-field label{display:block;font-size:15px;font-weight:600;margin:0 0 8px}
@@ -138,7 +139,8 @@ body{margin:0;background:#f5f4f0;color:#232426;font-family:-apple-system,BlinkMa
     </ul>
     <div class="sv-other-wrap" id="sv-q2-other-wrap" style="display:none">
       <label for="sv-q2-other-input" class="sr-only">其他（請描述）</label>
-      <textarea id="sv-q2-other-input" class="sv-other-input" rows="2" maxlength="200" placeholder="例如：上週為了＿＿加班到很晚"></textarea>
+      <textarea id="sv-q2-other-input" class="sv-other-input" rows="2" maxlength="200" aria-describedby="sv-q2-other-hint" placeholder="例如：上週為了＿＿加班到很晚"></textarea>
+      <p class="sv-other-hint" id="sv-q2-other-hint">請不要寫人名、公司名或聯絡方式。</p>
     </div>
     <div class="sv-nav">
       <button type="button" class="sv-btn-back" id="sv-back-2">上一題</button>
@@ -213,7 +215,7 @@ body{margin:0;background:#f5f4f0;color:#232426;font-family:-apple-system,BlinkMa
     </div>
 
     <!-- LEX 個資告知（第 1 點，原文一字不改） -->
-    <p class="sv-lex-notice">大想成業有限公司蒐集問卷答案（身分、狀況、工具、人數、時程）與 Email，用來寄送企劃書與說明影片、邀您用 LINE 預約討論，並列入客戶名單後續聯繫，不對外出售。保存至您要求刪除，可來信 AI@thinkbigtw.com 查詢、更正、刪除或停止利用；未填 Email 無法寄送。詳見<a href="/privacy.html#home-interest">隱私權政策</a>。</p>
+    <p class="sv-lex-notice">大想成業有限公司蒐集問卷答案（身分、狀況、工具、人數、時程）與 Email，用來寄送企劃書與說明影片、邀您用 LINE 預約討論，並列入客戶名單後續聯繫，不對外出售。自送出日起保存 2 年；可來信 AI@thinkbigtw.com 查詢、閱覽、取得複本、更正、刪除或停止利用；未填 Email 無法寄送。詳見<a href="/privacy.html#home-interest">隱私權政策</a>。</p>
 
     <!-- 勾選框區 -->
     <div class="sv-consent-wrap">
