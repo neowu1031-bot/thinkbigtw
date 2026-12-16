@@ -1,5 +1,5 @@
 {
-  "name": "thinkbig-newebpay-subscription",
+  "name": "thinkbig-payment-subscription",
   "private": true,
   "type": "module",
   "scripts": {

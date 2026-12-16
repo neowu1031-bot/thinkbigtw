@@ -186,3 +186,22 @@ export async function decryptPeriodResult(periodHex, hashKey, hashIV) {
     raw: obj,
   };
 }
+
+export const TEST_ALTER_STATUS_URL = 'https://ccore.newebpay.com/MPG/period/AlterStatus';
+export const PROD_ALTER_STATUS_URL = 'https://core.newebpay.com/MPG/period/AlterStatus';
+
+/**
+ * 修改委託狀態（NPA-B051，Version 1.0）：終止委託。作廢後才收到成功授權時用。
+ * 回傳要 POST 的表單欄位；呼叫端送出後回應的 period 欄位用 decryptPeriodResult 解。
+ */
+export async function buildTerminateRequest({ merchantId, merOrderNo, periodNo, hashKey, hashIV, timestamp }) {
+  const params = {
+    RespondType: 'JSON',
+    Version: '1.0',
+    MerOrderNo: merOrderNo,
+    PeriodNo: periodNo,
+    AlterType: 'terminate',
+    TimeStamp: String(timestamp ?? Math.floor(Date.now() / 1000)),
+  };
+  return { MerchantID_: merchantId, PostData_: await aesEncryptHex(buildQuery(params), hashKey, hashIV) };
+}

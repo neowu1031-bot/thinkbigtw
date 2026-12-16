@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { buildQuery, aesEncryptHex, decryptPeriodResult, sanitizeProdDesc, buildPeriodParams, newMerOrderNo } from '../src/newebpay.js';
+import { buildQuery, aesEncryptHex, decryptPeriodResult, sanitizeProdDesc, buildPeriodParams, newMerOrderNo } from '../src/providers/newebpay.js';
 
 const KEY = 'IaWudQJsuOT994cpHRWzv7Ge67yC1cE3';
 const IV = 'C1dLm3nxZRVlmBSP';
