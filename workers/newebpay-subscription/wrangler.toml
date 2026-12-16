@@ -1,0 +1,34 @@
+# ThinkBIG 線上簽約＋藍新信用卡定期定額（測試版，未部署）
+name = "thinkbig-newebpay-subscription"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+# 只允許兩個值：測試 ccore（預設）或正式 core（另需 ALLOW_PRODUCTION="1"）
+NEWEBPAY_PERIOD_URL = "https://ccore.newebpay.com/MPG/period"
+ALLOW_PRODUCTION = "0"
+# 部署後的對外網址（ReturnURL / NotifyURL 用），部署時帶入
+PUBLIC_BASE_URL = ""
+# LEX 建議：乙方工商憑證加章後才發動扣款授權。設 "0" 則甲方簽完直接導向藍新。
+REQUIRE_PARTY_B_BEFORE_PAYMENT = "1"
+# 方案（金額由伺服器決定，客戶端改不了）。正式方案上線時替換；這是測試方案。
+PLANS_JSON = '{"test-monthly":{"name":"測試月費方案","amount":100,"periodType":"M","periodPoint":"05","periodTimes":12,"periodStartType":2}}'
+# TB 內部通知信箱（甲方簽完提醒加章），部署時帶入
+TB_NOTIFY_EMAIL = ""
+
+# Secrets（wrangler secret put，不進 git、不寫 log）：
+#   NEWEBPAY_MERCHANT_ID   藍新測試商店代號
+#   NEWEBPAY_HASH_KEY      32 字元
+#   NEWEBPAY_HASH_IV       16 字元
+#   OTP_PEPPER             OTP 雜湊用隨機字串
+#   ADMIN_TOKEN            /admin 與 /contract/audit 用 Bearer
+#   （之後）AMEGO_APP_KEY / AMEGO_APP_SECRET
+
+[[kv_namespaces]]
+binding = "SUBS"
+id = "PLACEHOLDER_KV_NAMESPACE_ID"
+
+[dev]
+ip = "127.0.0.1"
+port = 8789
+local_protocol = "http"
