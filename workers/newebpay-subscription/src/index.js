@@ -1,18 +1,14 @@
 /**
- * ThinkBIG 線上簽約＋藍新信用卡定期定額 Worker（測試版）
+ * ThinkBIG 藍新信用卡定期定額 Worker（測試版）
  *
- * 端點
- *   GET  /contract?plan=<plan>        合約頁（捲到底＋先勾同意電子締約才開表單）
- *   POST /contract/sign               送出甲方資料 → 建簽署紀錄 → 寄 Email OTP（JSON）
- *   POST /contract/verify             驗 OTP → 甲方簽署完成（JSON，回 next=pay|wait_party_b）
- *   GET  /pay/start?sign=<signId>     建立委託單，auto-submit 到藍新定期定額頁
- *   POST /newebpay/return             藍新首期授權後瀏覽器 Form POST（Period）→ 結果頁
- *   POST /newebpay/notify             藍新每期授權結果幕後 POST（Period）→ 記帳＋發票 stub
- *   GET  /contract/audit/<signId>     簽署證明頁（Bearer ADMIN_TOKEN）
- *   POST /admin/party-b-signed        乙方工商憑證加章完成回填（Bearer ADMIN_TOKEN）
+ * 簽約由 online-sign（thinkbigtw-sign）負責；本 Worker 只做扣款：
+ *   POST /subscriptions/create   online-sign 封存完成後呼叫（HMAC 簽章，見 intake.js）→ 回一次性 pay_url
+ *   GET  /pay/start?t=<token>    建立委託（NPA-B05），auto-submit 到藍新定期定額頁
+ *   POST /newebpay/return        藍新首期授權後瀏覽器 Form POST（Period）→ 結果頁
+ *   POST /newebpay/notify        藍新每期授權結果幕後 POST（Period）→ 記帳＋發票 stub
  *   GET  /health
  *
- * 機密一律從 env 讀（wrangler secret），本檔不寫 log 印出任何機密、OTP、卡號、個資。
+ * 機密一律從 env 讀（wrangler secret），不寫 log 印出任何機密、token、卡號、email。
  */
 
 import {
@@ -24,10 +20,11 @@ import {
   decryptPeriodResult,
   newMerOrderNo,
 } from './newebpay.js';
-import { CONTRACT_TEXT, sha256Hex, esc, validateSignForm, newSignRecord, addEvent, renderContractPage, renderAuditPage } from './contract.js';
-import { emailOtp, smsOtp } from './signing.js';
+import { sha256Hex, verifyIntakeSignature, validateIntake, newPayToken, PAY_TOKEN_TTL_S } from './intake.js';
 import { kvOutboxMailer } from './mailer.js';
 import { amegoProvider } from './invoice.js';
+
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 const MAX_BODY = 32 * 1024;
 
@@ -76,19 +73,8 @@ export function loadConfig(env) {
     hashIV: env.NEWEBPAY_HASH_IV || '',
     baseUrl: (env.PUBLIC_BASE_URL || '').replace(/\/+$/, ''),
     plans,
-    pepper: env.OTP_PEPPER || '',
-    adminToken: env.ADMIN_TOKEN || '',
-    requirePartyB: env.REQUIRE_PARTY_B_BEFORE_PAYMENT !== '0',
-    tbNotifyEmail: env.TB_NOTIFY_EMAIL || '',
+    linkSecret: env.SIGN_LINK_SECRET || '',
   };
-}
-
-async function readJson(req) {
-  const len = Number(req.headers.get('content-length') || '0');
-  if (len > MAX_BODY) throw new Error('too_large');
-  const t = await req.text();
-  if (t.length > MAX_BODY) throw new Error('too_large');
-  return JSON.parse(t);
 }
 
 /** 藍新會用 x-www-form-urlencoded 或 multipart（手冊 FAQ），兩種都收。 */
@@ -99,16 +85,6 @@ async function readPeriodField(req) {
     return String(fd.get('Period') || fd.get('period') || '');
   }
   return '';
-}
-
-function bearerOk(req, token) {
-  if (!token) return false;
-  const h = req.headers.get('authorization') || '';
-  const got = h.startsWith('Bearer ') ? h.slice(7) : '';
-  if (got.length !== token.length) return false;
-  let d = 0;
-  for (let i = 0; i < got.length; i++) d |= got.charCodeAt(i) ^ token.charCodeAt(i);
-  return d === 0;
 }
 
 const getJson = async (kv, key) => {
@@ -129,7 +105,9 @@ export async function recordCharge(kv, { order, r }) {
     tradeNo: r.tradeNo,
     merOrderNo: order.merOrderNo,
     periodNo: r.periodNo || order.periodNo || null,
-    signId: order.signId,
+    subscriptionId: order.subscriptionId,
+    signRecordId: order.subscriptionId,
+    orderNo: order.orderNo,
     plan: order.plan,
     amount: r.amount,
     currency: 'TWD',
@@ -189,11 +167,13 @@ export async function handlePeriod(env, deps, periodHex, source) {
     order.status = 'authorized';
     order.authorizedAt = evBase.at;
     await putJson(kv, `order:${order.merOrderNo}`, order);
-    const rec = await getJson(kv, `sign:${order.signId}`);
-    if (rec && rec.status !== 'payment_authorized') {
-      rec.status = 'payment_authorized';
-      addEvent(rec, { type: 'payment_authorized', detail: `${order.merOrderNo} ${r.periodNo}` });
-      await putJson(kv, `sign:${rec.id}`, rec);
+    const sub = await getJson(kv, `sub:${order.subscriptionId}`);
+    if (sub && sub.status !== 'authorized') {
+      sub.status = 'authorized';
+      sub.authorizedAt = evBase.at;
+      sub.merOrderNo = order.merOrderNo;
+      sub.periodNo = r.periodNo;
+      await putJson(kv, `sub:${sub.recordId}`, sub);
     }
   }
 
@@ -233,49 +213,88 @@ export async function handlePeriod(env, deps, periodHex, source) {
   return { code: 'OK', r, order, entry };
 }
 
+async function createSubscription(req, env) {
+  const cfg = loadConfig(env);
+  const len = Number(req.headers.get('content-length') || '0');
+  if (len > MAX_BODY) return json({ error: 'too_large' }, 413);
+  const raw = await req.text();
+  if (raw.length > MAX_BODY) return json({ error: 'too_large' }, 413);
+  const sig = await verifyIntakeSignature(cfg.linkSecret, req.headers, raw);
+  if (sig !== 'ok') {
+    logEvt('intake_reject', { code: sig });
+    return json({ error: sig }, sig === 'not_configured' ? 503 : 401);
+  }
+  let body;
+  try {
+    body = JSON.parse(raw);
+  } catch {
+    return json({ error: 'bad_json' }, 400);
+  }
+  const v = validateIntake(body, cfg.plans);
+  if (!v.ok) return json({ errors: v.errors }, 422);
+  const d = v.data;
+  const kv = env.SUBS;
+  let sub = await getJson(kv, `sub:${d.recordId}`);
+  if (sub) {
+    if (sub.status === 'authorized') return json({ error: 'already_authorized' }, 409);
+    // 同一份封存紀錄重送：核心欄位必須一致，避免被拿來改金額
+    for (const k of ['receipt', 'contractSha256', 'orderNo', 'amount', 'payerEmail']) {
+      if (sub[k] !== d[k]) return json({ error: 'conflict', field: k }, 409);
+    }
+    if (sub.payTokenHash) await kv.delete(`paytok:${sub.payTokenHash}`);
+  } else {
+    sub = { ...d, status: 'pending', createdAt: new Date().toISOString(), env: cfg.isProduction ? 'production' : 'test' };
+  }
+  const token = newPayToken();
+  sub.payTokenHash = await sha256Hex(token);
+  const expiresAt = new Date(Date.now() + PAY_TOKEN_TTL_S * 1000).toISOString();
+  await putJson(kv, `paytok:${sub.payTokenHash}`, { recordId: d.recordId }, { expirationTtl: PAY_TOKEN_TTL_S });
+  await putJson(kv, `sub:${d.recordId}`, sub);
+  logEvt('subscription_created', { orderNo: d.orderNo });
+  return json({ subscription_id: d.recordId, pay_url: `${cfg.baseUrl}/pay/start?t=${token}`, expires_at: expiresAt });
+}
+
 async function startPayment(env, url) {
   const cfg = loadConfig(env);
   const kv = env.SUBS;
-  const signId = url.searchParams.get('sign') || '';
-  if (!/^[0-9a-f-]{36}$/.test(signId)) return new Response('bad request', { status: 400 });
+  const token = url.searchParams.get('t') || '';
+  if (!/^[0-9a-f]{64}$/.test(token)) return new Response('bad request', { status: 400 });
   if (!cfg.urlAllowed) return new Response('payment endpoint not allowed', { status: 503 });
   if (!cfg.merchantId || !cfg.hashKey || !cfg.hashIV || !cfg.baseUrl) return new Response('payment not configured', { status: 503 });
-  const rec = await getJson(kv, `sign:${signId}`);
-  if (!rec) return new Response('not found', { status: 404 });
-  const okStatus = cfg.requirePartyB ? ['party_b_signed'] : ['party_a_signed', 'party_b_signed'];
-  if (!okStatus.includes(rec.status)) return new Response('contract not ready for payment', { status: 409 });
-  const plan = cfg.plans[rec.plan];
-  if (!plan) return new Response('plan not found', { status: 409 });
+  const tok = await getJson(kv, `paytok:${await sha256Hex(token)}`);
+  if (!tok) return new Response('link expired', { status: 410 });
+  const sub = await getJson(kv, `sub:${tok.recordId}`);
+  if (!sub) return new Response('not found', { status: 404 });
+  if (sub.status === 'authorized') return new Response('already authorized', { status: 409 });
 
   const merOrderNo = newMerOrderNo();
   const order = {
     merOrderNo,
-    signId,
-    plan: rec.plan,
-    planName: plan.name,
-    amount: plan.amount,
-    payerEmail: rec.partyA.email,
+    subscriptionId: sub.recordId,
+    orderNo: sub.orderNo,
+    plan: sub.plan,
+    planName: sub.prodDesc,
+    amount: sub.amount,
+    payerEmail: sub.payerEmail,
     env: cfg.isProduction ? 'production' : 'test',
     status: 'pending',
     createdAt: new Date().toISOString(),
     periodNo: null,
   };
   await putJson(kv, `order:${merOrderNo}`, order);
-  addEvent(rec, { type: 'payment_redirect', detail: merOrderNo });
-  await putJson(kv, `sign:${signId}`, rec);
 
   const params = buildPeriodParams({
     merOrderNo,
-    prodDesc: plan.name,
-    periodAmt: plan.amount,
-    periodType: plan.periodType || 'M',
-    periodPoint: plan.periodPoint || String(new Date().getUTCDate()).padStart(2, '0'),
-    periodStartType: plan.periodStartType ?? 2,
-    periodTimes: plan.periodTimes,
-    payerEmail: rec.partyA.email,
+    prodDesc: sub.prodDesc,
+    periodAmt: sub.amount,
+    periodType: sub.period.type,
+    periodPoint: sub.period.point,
+    periodStartType: sub.period.startType,
+    periodTimes: sub.period.times,
+    payerEmail: sub.payerEmail,
     returnURL: `${cfg.baseUrl}/newebpay/return`,
     notifyURL: `${cfg.baseUrl}/newebpay/notify`,
-    backURL: `${cfg.baseUrl}/contract?plan=${encodeURIComponent(rec.plan)}`,
+    backURL: `${cfg.baseUrl}/pay/start?t=${token}`,
   });
   const postData = await encryptPeriodRequest(params, cfg.hashKey, cfg.hashIV);
   const nonce = newNonce();
@@ -295,129 +314,24 @@ export function createApp(depsOverride = {}) {
       const url = new URL(req.url);
       const p = url.pathname;
       const cfg = loadConfig(env);
-      const contractSha256 = await sha256Hex(CONTRACT_TEXT);
-      const ip = req.headers.get('cf-connecting-ip') || '';
-      const ua = (req.headers.get('user-agent') || '').slice(0, 300);
-
       try {
         if (req.method === 'GET' && p === '/health') return json({ ok: true, env: cfg.isProduction ? 'production' : 'test' });
-
-        if (req.method === 'GET' && p === '/contract') {
-          const plan = url.searchParams.get('plan') || '';
-          const planInfo = cfg.plans[plan];
-          if (!planInfo) return new Response('plan not found', { status: 404 });
-          const nonce = newNonce();
-          return html(renderContractPage({ plan, planInfo, contractSha256, nonce }), nonce);
-        }
-
-        if (req.method === 'POST' && p === '/contract/sign') {
-          if (!cfg.pepper) return json({ error: 'not_configured' }, 503);
-          let body;
-          try {
-            body = await readJson(req);
-          } catch {
-            return json({ error: 'bad_json' }, 400);
-          }
-          const v = validateSignForm(body, { contractSha256, plans: cfg.plans });
-          if (!v.ok) return json({ errors: v.errors }, 422);
-          if (v.data.method !== 'email_otp') return json({ error: 'method_not_available' }, 422);
-          const id = crypto.randomUUID();
-          const rec = newSignRecord({ id, data: v.data, contractSha256, ip, ua, now: new Date() });
-          const { otp, state } = await emailOtp.issue({ signId: id, pepper: cfg.pepper });
-          rec.otp = state;
-          addEvent(rec, { type: 'otp_sent', detail: 'email', ip, ua });
-          if (v.data.partyType === 'B2C') {
-            const sms = await smsOtp.issue({ signId: id });
-            addEvent(rec, { type: 'sms_otp', detail: sms.implemented === false ? 'not_implemented' : 'sent' });
-          }
-          await putJson(env.SUBS, `sign:${id}`, rec, { expirationTtl: 7 * 86400 }); // 未完成的簽署 7 天後自動清
-          await deps.mailer.send({
-            kind: 'otp',
-            to: v.data.email,
-            subject: '【ThinkBIG】線上簽約驗證碼',
-            text: `您的簽約驗證碼：${otp}（10 分鐘內有效）。ThinkBIG 不會以電話或訊息向您索取此驗證碼、完整卡號或安全碼。`,
-            ttlSeconds: 600,
-          });
-          return json({ signId: id });
-        }
-
-        if (req.method === 'POST' && p === '/contract/verify') {
-          let body;
-          try {
-            body = await readJson(req);
-          } catch {
-            return json({ error: 'bad_json' }, 400);
-          }
-          const signId = String(body.signId || '');
-          if (!/^[0-9a-f-]{36}$/.test(signId)) return json({ error: 'bad_request' }, 400);
-          const rec = await getJson(env.SUBS, `sign:${signId}`);
-          if (!rec) return json({ error: 'not_found' }, 404);
-          if (rec.status !== 'pending_otp') return json({ error: 'already_signed' }, 409);
-          const res = await emailOtp.verify({ signId, pepper: cfg.pepper, state: rec.otp, input: body.otp });
-          addEvent(rec, { type: res.ok ? 'otp_verified' : 'otp_failed', detail: `email ${res.reason} tries=${rec.otp?.tries ?? 0}`, ip, ua });
-          if (!res.ok) {
-            await putJson(env.SUBS, `sign:${signId}`, rec, { expirationTtl: 7 * 86400 });
-            return json({ error: res.reason }, res.reason === 'mismatch' || res.reason === 'format' ? 401 : 410);
-          }
-          rec.status = 'party_a_signed';
-          rec.partyASignedAt = new Date().toISOString();
-          addEvent(rec, { type: 'party_a_signed', ip, ua });
-          await putJson(env.SUBS, `sign:${signId}`, rec); // 簽成後永久保存（保存年限依合約，之後加清理排程）
-          if (cfg.tbNotifyEmail) {
-            await deps.mailer.send({ kind: 'tb_party_a_signed', to: cfg.tbNotifyEmail, subject: `【簽約】甲方已簽 ${signId}`, text: `請以工商憑證加章後回填 /admin/party-b-signed。signId=${signId}` });
-          }
-          if (cfg.requirePartyB) return json({ next: 'wait_party_b' });
-          return json({ next: 'pay', payUrl: `/pay/start?sign=${signId}` });
-        }
-
+        if (req.method === 'POST' && p === '/subscriptions/create') return createSubscription(req, env);
         if (req.method === 'GET' && p === '/pay/start') return startPayment(env, url);
-
         if (req.method === 'POST' && (p === '/newebpay/notify' || p === '/newebpay/return')) {
           const source = p.endsWith('notify') ? 'notify' : 'return';
           const period = await readPeriodField(req);
           const out = await handlePeriod(env, deps, period, source);
-          if (source === 'notify') {
-            const status = out.code === 'DECRYPT_FAILED' || out.code === 'MERCHANT_MISMATCH' ? 400 : 200;
-            return new Response(out.code, { status, headers: { 'content-type': 'text/plain' } });
-          }
+          const reject = out.code === 'DECRYPT_FAILED' || out.code === 'MERCHANT_MISMATCH';
+          if (source === 'notify') return new Response(out.code, { status: reject ? 400 : 200, headers: { 'content-type': 'text/plain' } });
           const nonce = newNonce();
           const good = out.code === 'OK' || out.code === 'DUPLICATE' || out.code === 'CREATED_NO_CHARGE';
           return html(
             `<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>授權結果</title></head><body><h1>${good ? '信用卡授權完成' : '信用卡授權未完成'}</h1><p>${good ? '扣款通知與電子發票會寄到您的 Email。' : '請稍後再試，或聯絡我們改用匯款。'}</p></body></html>`,
             nonce,
-            out.code === 'DECRYPT_FAILED' || out.code === 'MERCHANT_MISMATCH' ? 400 : 200,
+            reject ? 400 : 200,
           );
         }
-
-        if (req.method === 'GET' && p.startsWith('/contract/audit/')) {
-          if (!bearerOk(req, cfg.adminToken)) return new Response('unauthorized', { status: 401 });
-          const rec = await getJson(env.SUBS, `sign:${p.slice('/contract/audit/'.length)}`);
-          if (!rec) return new Response('not found', { status: 404 });
-          const nonce = newNonce();
-          return html(renderAuditPage(rec, nonce), nonce);
-        }
-
-        if (req.method === 'POST' && p === '/admin/party-b-signed') {
-          if (!bearerOk(req, cfg.adminToken)) return json({ error: 'unauthorized' }, 401);
-          const body = await readJson(req);
-          const rec = await getJson(env.SUBS, `sign:${String(body.signId || '')}`);
-          if (!rec) return json({ error: 'not_found' }, 404);
-          if (rec.status !== 'party_a_signed') return json({ error: 'bad_state', status: rec.status }, 409);
-          if (!/^[0-9a-f]{64}$/.test(String(body.pdfSha256 || ''))) return json({ error: 'pdfSha256' }, 422);
-          rec.status = 'party_b_signed';
-          rec.partyB = { signedAt: new Date().toISOString(), method: 'moeaca_cert', pdfSha256: body.pdfSha256 };
-          addEvent(rec, { type: 'party_b_signed', detail: `pdf ${body.pdfSha256}` });
-          await putJson(env.SUBS, `sign:${rec.id}`, rec);
-          const payUrl = `${cfg.baseUrl}/pay/start?sign=${rec.id}`;
-          await deps.mailer.send({
-            kind: 'contract_complete',
-            to: rec.partyA.email,
-            subject: '【ThinkBIG】合約簽署完成，請完成信用卡授權',
-            text: `合約已由雙方簽署完成，已簽署 PDF 與簽署證明另附。請於下列連結完成信用卡定期定額授權：${payUrl}`,
-          });
-          return json({ ok: true, payUrl });
-        }
-
         return new Response('not found', { status: 404 });
       } catch (e) {
         logEvt('unhandled', { path: p, name: e?.name || 'Error' });
