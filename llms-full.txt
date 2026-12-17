@@ -5418,6 +5418,13 @@ thinkbigtw.com
 
 Field notes written from our own deployment experience. One issue per week — the real problems behind the tools, lessons learned on-site, and what to confirm before you start.
 
+[Issue 034
+
+December 17, 2026 · AI Deployment Field Notes
+
+## A Usage Alert Is Not a Stop-Loss: What Still Gets Through a Hard Spend Cap?
+
+An alert tells you money is being spent; a cap stops only the part it can reach.](https://thinkbigtw.com/en/news/ai-spend-cap-gaps-20261217/)
 [Issue 033
 
 December 16, 2026 · AI Deployment Field Notes
@@ -41282,6 +41289,8 @@ Q5：怎麼知道限制真的有效？
 
 THINK BIG NEWS   ·  AI 導入實測手記
     Think BIG, Make it Real!　大想成業有限公司
+
+---
 
 URL: https://thinkbigtw.com/en/news/ai-spend-cap-gaps-20261217/
 
