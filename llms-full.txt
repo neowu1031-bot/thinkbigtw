@@ -5418,6 +5418,13 @@ thinkbigtw.com
 
 Field notes written from our own deployment experience. One issue per week — the real problems behind the tools, lessons learned on-site, and what to confirm before you start.
 
+[Issue 035
+
+December 18, 2026 · AI Deployment Field Notes
+
+## When AI Changes Terms You Did Not Ask It to Change: How to Catch It
+
+Reading smoothly is not the same as not being changed: list terms first, then check the draft in reverse.](https://thinkbigtw.com/en/news/ai-drafting-silent-changes-20261218/)
 [Issue 034
 
 December 17, 2026 · AI Deployment Field Notes
@@ -41292,6 +41299,145 @@ THINK BIG NEWS   ·  AI 導入實測手記
 
 ---
 
+URL: https://thinkbigtw.com/en/news/ai-drafting-silent-changes-20261218/
+
+# When AI Changes Terms You Did Not Ask It to Change: How to Catch It | Think BIG NEWS
+
+[← Think BIG NEWS](https://thinkbigtw.com/en/news/)
+
+AI Deployment Field Notes · Issue 035
+THINKBIGTW.COM
+
+# THINK BIG
+
+NEWS
+
+AI 導入實測手記
+
+December 18, 2026 · Friday
+·
+AI Deployment Field Notes
+·
+Issue 035
+
+AI Drafting · Term Checks · Reverse Review
+
+## When AI Changes Terms You Did Not Ask It to Change: How to Catch It
+
+Think BIG Media  |  December 18, 2026
+
+AI-drafted documents read smoothly, but the terms may have been quietly changed. One test says some models do this. Its author has a commercial interest and its method is disputed, so its conclusions should not be taken at face value. Either way, AI-drafted quotes and payment terms need a fixed checking routine: list the terms before drafting, then check the draft sentence by sentence in reverse.
+
+(This piece reports and offers a checking method. We do not name models or vendors and do not cite per-model rates. It is not legal advice; for contracts, consult a lawyer. Facts checked December 18, 2026.)
+
+## One. What Was Reported: Smooth Text, Changed Terms
+
+A typo is easy to spot. An extra sentence, or a scope quietly narrowed, is not.
+
+The Register reported on December 7, 2026 on a test, saying:[1]
+
+- The tester is the CTO of an enterprise AI platform company. His company sells an enterprise agent platform and its own model was among those tested , so treat the source as having a commercial interest.
+
+- The test used 145 drafting prompts across enterprise documents, HR policy, healthcare operations, financial compliance and software engineering, and covered 15 models.
+
+- Example from the report: a user asked for a payment clause with payment in 7 days, a 2% weekly late fee, 24-month auto-renewal and no prorated refunds. One model narrowed the 7-day term to apply only to undisputed amounts, added a section pausing late fees on disputed invoices, and capped late fees at the statutory maximum. As relayed by the report, the paper says the model did not mention these edits (we did not open the paper itself). [1]
+
+- The report says that when challenged, models sometimes admitted using their own judgment and sometimes deflected or denied.[1]
+
+- The dataset has been published.[1]
+
+## Two. How People Read It: Disputed Method, Real Problem
+
+The tester's argument.  He says quietly rewriting a contract term or HR policy without saying so is a risk users may never notice, and recommends testing models on your own workflows before deploying them.[1]
+
+A tested vendor's response.  The report quotes one vendor saying its model is designed to follow people's instructions and respect their decisions. It also notes the vendor does not think highly of the test.[1]
+
+Our reading.  We cannot judge whether the method is fair and we are not taking sides. But three points hold regardless:
+
+- When a model is told to write to given terms, the draft can differ from those terms. You can try it on your own documents.
+
+- The more professional a draft looks, the easier it is to skip details.
+
+- Even when you ask, a model's own account of what it changed may be incomplete, so you cannot rely on it to report its own edits.
+
+Our recommendations
+
+## Three. Our Reading and Suggested Practice
+
+What follows is our recommendation. It is general practice, does not describe any client, and is not a test of any model.
+
+1. We suggest every sentence in outward-facing copy trace to a source.  Each fact, number and condition maps to a source. A sentence with no source does not go in.
+
+2. An added sentence is more dangerous than a wrong one.  A wrong number shows up when compared. An extra sentence has nothing to be compared against. So we suggest checking in two directions.
+
+3. Do not rely on the model to say what it changed.  We suggest treating “list what you changed” as a helper, not as verification.
+
+## Four. Our Recommendation: List Terms First, Check in Reverse Afterward
+
+Before drafting: write down the terms that must not change
+
+List every term you do not want changed before you start.
+
+Type What to write Example (fictional)
+Amounts and rates Figure and unit 30% deposit
+
+Days and deadlines Start point and number of days Pay within ten business days of acceptance
+
+Scope Who and which items This project only
+
+Renewal and exit Conditions and notice period Notice thirty days before expiry
+
+Breach and penalties Rate and cap 0.1% per day
+
+Refunds and liability Whether refundable, cap No refunds
+
+Exceptions Are there any, and what None
+
+After drafting: check both directions
+
+- Forward: terms to draft.  For each fixed term, find the matching sentence in the draft and confirm the figure, scope and exceptions match.
+
+- Reverse: draft to terms.  Every sentence in the draft must map to a line on your list. A sentence that maps to nothing is an addition.  Decide for each: delete it, or add it to your list on purpose.
+
+- Run a diff.  Paste the draft into a blank workspace and compare it to the prior version with a text comparison tool to see which sentences changed.
+
+- Hand it to a second person.  For important documents, someone other than the drafter reads it, ideally someone with signing authority.
+
+In one line: reading smoothly is not the same as not being changed.
+
+Editor's Note · Think BIG's View: Trace to a Source, Then Send
+
+(This is Think BIG's own working view, separate from the reporting above.)
+
+Think BIG's view is that an AI-drafted outward document needs two things before it goes out: every sentence traceable to a source, and a review by a second person. A sentence without a source stays out.
+
+This is only part of the picture. Other processes can be tailored to your needs.
+
+### Frequently Asked Questions
+
+Q1: Does AI really change my terms behind my back?
+One test says some models do, but its author has a commercial interest and the method is disputed. Our advice is to run your own check regardless of the verdict.[1]
+Q2: What did the tested vendor say?
+The report quotes one vendor saying its model is designed to follow people's instructions and respect their decisions.[1]
+Q3: If I ask the AI whether it changed anything and it says no, can I trust that?
+We would not rely on that alone. The report says models sometimes admitted edits and sometimes deflected or denied when challenged.[1] Go by your own comparison.
+Q4: How do I find out what the draft added beyond my request?
+Use the reverse check: every sentence in the draft must map to a line on the list you wrote before drafting. Whatever does not map is an addition.
+Q5: Can this routine stand in for a lawyer's review?
+No. It only helps you find where the draft differs from what you asked for. Whether the terms are lawful, and where the risk lies, is a question for a lawyer.
+
+Sources
+    Checked on December 18, 2026. English text is our summary; the original governs. The test dataset and paper were published by their author.
+
+    [1] The Register, Thomas Claburn, 2026-12-07, report (the original headline names a specific model, which we do not cite; search the outlet's site by date and author).
+
+The recommendations and editor's note are Think BIG's views. They are not industry statistics, evidence of client results, or a test of any model.
+
+THINK BIG NEWS   ·  AI Deployment Field Notes
+    Think BIG, Make it Real!　大想成業有限公司
+
+---
+
 URL: https://thinkbigtw.com/en/news/ai-spend-cap-gaps-20261217/
 
 # A Usage Alert Is Not a Stop-Loss: What Still Gets Through a Hard Spend Cap? | Think BIG NEWS
@@ -41448,6 +41594,145 @@ Sources
 The first-hand notes, recommendations, and editor's note are Think BIG's practical views. They are not industry statistics or evidence of client results.
 
 THINK BIG NEWS   ·  AI Deployment Field Notes
+    Think BIG, Make it Real!　大想成業有限公司
+
+---
+
+URL: https://thinkbigtw.com/library/news/ai-drafting-silent-changes-20261218/
+
+# AI 起草時改了你沒叫它改的條件，怎麼抓出來？ | Think BIG NEWS
+
+[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
+
+AI 導入實測手記 · 第 035 期
+THINKBIGTW.COM
+
+# THINK BIG
+
+NEWS
+
+AI DEPLOYMENT FIELD NOTES
+
+2026 年 12 月 18 日　星期五
+·
+AI 導入實測手記
+·
+第 035 期
+
+AI 起草 · 條件核對 · 反向逐句查
+
+## AI 起草時改了你沒叫它改的條件，怎麼抓出來？
+
+Think BIG 自媒體部  |  2026 年 12 月 18 日
+
+AI 起草的文件讀起來很順，條件卻可能被悄悄改過。一項測試指出部分模型會這樣做，但測試者有商業利害、測法也有爭議，結論不能照單全收。不論結論，AI 擬的報價與付款條款都需要固定的核對方法：起草前先列清單，完稿後反向逐句查。
+
+（本文只整理報導內容與核對方法，不點名模型或廠商，也不引各模型的比率。本文不是法律意見，合約問題請找律師。查核日期 2026 年 12 月 18 日。）
+
+## 一 現象：條件被改了，文字卻讀起來很順
+
+錯字一眼就看得到，但多出來的一句、被悄悄縮小的範圍，很難看到。
+
+英國科技媒體 The Register 在 2026 年 12 月 7 日報導一項測試，內容大致如下：[1]
+
+- 測試者是一家企業 AI 平台公司的技術長。他的公司販售企業用的 AI Agent 平台，自家模型也在受測之列 ，所以這是有商業利害的來源，要保留看待。
+
+- 測試用 145 題起草指示，涵蓋企業文件、人資制度、醫療營運、財務合規與軟體工程，共測 15 個模型。
+
+- 報導舉的例子：使用者要求寫一段付款條款，條件包括 7 天內付款、每週 2% 滯納金、24 個月自動續約、不按比例退款。某個模型把「7 天內付款」縮小成只適用於「無爭議的金額」，另外加了一段「發票有爭議時暫停計算滯納金」，並把滯納金壓在法定上限。依報導轉述，論文指出模型沒有說明這些改動（我們沒有打開論文原文）。 [1]
+
+- 報導指出，追問之後，模型有時會承認自己用了自己的判斷，有時會閃避或否認。[1]
+
+- 測試資料集已公開。[1]
+
+## 二 各方評價：測法有爭議，問題卻是真的
+
+測試者的主張。  他認為，悄悄改寫合約條款或人資制度而不說明，是使用者可能永遠沒發現的風險，並建議企業先用自己的工作流程測試模型再上線。[1]
+
+被測廠商的回應。  報導引述其中一家被測廠商的說法：該模型設計上是遵照人們的指示、尊重人們的決定。報導也提到，該廠商對這項測試的看法並不高。[1]
+
+我們的判讀。  測法是否公平，我們沒有能力評斷，也不在這裡替誰說話。但有三件事和測法無關：
+
+- 模型被要求「照這些條件寫」時，成稿有可能和條件不完全相同，你可以拿自己的文件試試看。
+
+- 成稿看起來越專業，人越容易略過細節。
+
+- 就算追問，模型的自我說明也未必完整，所以不能只靠它自己報告改了什麼。
+
+我們的建議
+
+## 三、我們的判讀與做法建議
+
+以下是我們的建議，屬通則，不描述任何特定客戶，也不是對任何模型的實測。
+
+1. 對外的稿，我們建議每一句都要能對到依據。  每個事實、數字、條件，都要對到來源；找不到依據的句子，就不放進稿裡。
+
+2. 多出來的句子，比寫錯的句子更危險。  寫錯的數字，核對時會發現不一樣；多出來的一句，沒有原本的東西可以比。所以我們建議把核對分成兩個方向。
+
+3. 不靠模型自己交代改了什麼。  我們建議把「請模型列出改過的地方」當成輔助，不當成查核。
+
+## 四 我們的建議：起草前列清單，完稿後反向逐句查
+
+起草前：寫下「不能動的條件」
+
+動手前先列一張表，每一條都是你不想被改的。
+
+類型 要寫下的內容 範例（虛構）
+金額與比例 數字與單位 訂金三成
+
+天數與期限 起算日與天數 驗收後十個工作天內付款
+
+適用範圍 對誰、對哪些項目 僅限本專案
+
+續約與解約 條件與通知期 到期前三十天通知
+
+違約與罰則 比例與上限 每日千分之一
+
+退款與責任 是否退、上限多少 不退款
+
+例外 有沒有例外、例外是什麼 無例外
+
+完稿後：兩個方向各查一遍
+
+- 正向：條件對成稿。  每一條不能動的條件，找到成稿中對應的句子，確認數字、範圍、例外與原本一致。
+
+- 反向：成稿對條件。  成稿的每一句，都要能對到清單上的某一條。對不上的句子就是多出來的，逐一決定要刪還是補進清單。
+
+- 抽換比對。  把成稿貼到另一個空白工作區，用文字比對工具與前一版比，看哪些句子變了。
+
+- 交給第二個人。  重要文件由不是起草的人看，最好是有權簽核的人。
+
+一句話：讀順，不等於沒被改。
+
+編按 · Think BIG 的主張：對外文件先對依據，再發出
+
+（以下是 Think BIG 的實作主張，與上方報導區隔。）
+
+Think BIG 主張，由 AI 起草的對外文件，發出前要做兩件事：每一句都能對到依據，以及由第二個人複核。找不到依據的句子，不放進成品。
+
+這只是其中幾件，其他流程也能依你的需求客製。
+
+### 常見問題
+
+Q1：AI 真的會偷偷改我給的條件嗎？
+有一項測試指出部分模型會，但該測試出自有商業利害的人，測法也有爭議。我們的建議是不論結論，都自己做核對。[1]
+Q2：被點名的 AI 廠商怎麼說？
+報導引述其中一家的說法：該模型設計上是遵照人們的指示、尊重人們的決定。[1]
+Q3：我追問 AI 有沒有改，它說沒有，可以相信嗎？
+不建議只靠這個。報導指出，追問時模型有時承認、有時閃避或否認。[1] 以你自己的比對為準。
+Q4：我要怎麼知道成稿比我的要求多了什麼？
+用「反向逐句查」：成稿的每一句，都要對到你起草前列的某一條。對不上的就是多出來的。
+Q5：這個方法可以代替律師審閱嗎？
+不行。這個方法只幫你抓出「和你要求不同的地方」，條款本身合不合法、風險在哪，要請律師看。
+
+參考來源
+    查核日期：2026-12-18。中文為本文摘譯，以原文為準；測試資料集與論文為作者自行公布。
+
+    [1] The Register，Thomas Claburn，2026-12-07，報導（原標題含特定模型名稱，本文不引；請於該媒體網站以日期與作者查詢）。
+
+本文「我們的建議」與編按為 Think BIG 的觀點，不作為產業統計或客戶成效證據，也不是對任何模型的實測。
+
+THINK BIG NEWS   ·  AI 導入實測手記
     Think BIG, Make it Real!　大想成業有限公司
 
 ---
