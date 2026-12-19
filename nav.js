@@ -190,7 +190,7 @@
 
   /* Pages that are not Think BIG AI services (other brands, tools, demos). */
   var SKIP_PREFIX = ['/gift/', '/print/', '/book/', '/meeting/', '/tbos/', '/v2/', '/erp/', '/portfolio/erp-demo/'];
-  var OTHER_BRAND = /童話有你|熊好學|Tale ?With ?You|BearSay/i;
+  var OTHER_BRAND = /熊好學|BearSay/i;
 
   function isOtherBrandPage(path) {
     for (var i = 0; i < SKIP_PREFIX.length; i++) if (path.indexOf(SKIP_PREFIX[i]) === 0) return true;
