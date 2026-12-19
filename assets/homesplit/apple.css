@@ -99,7 +99,7 @@ body:has(>#tb-nav) .tb-hero-copy>:is(h1,p,.eyebrow,.track-tag,.art-meta-tag,.her
 }
 body:has(>#tb-nav) .tb-hero-copy h1{
   width:100%;font-size:clamp(36px,4.5vw,64px);line-height:1.2;
-  font-weight:600;letter-spacing:-.04em;margin-block:0;text-wrap:balance;
+  font-weight:600;letter-spacing:-.04em;margin-block:0;text-wrap:balance;text-align:center;
 }
 body:has(>#tb-nav) .tb-hero-copy>:is(.eyebrow,.track-tag,.art-meta-tag,.hero-badge){
   font-family:var(--tb-system);font-size:12px;line-height:1.6;letter-spacing:.12em;margin-block:0 24px;
