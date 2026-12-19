@@ -135,8 +135,10 @@
    "name": "Premier Annual Plan",
    "description": "Single AI Agent annual subscription with one full year of maintenance, 48-hour fault repair SLA, and weekly upkeep.",
    "url": "https://thinkbigtw.com/en/annual-pro/",
+   "image": "https://thinkbigtw.com/assets/products/annual-pro-01.webp",
    "brand": {
-    "@id": "https://thinkbigtw.com/#organization"
+    "@type": "Brand",
+    "name": "Think BIG"
    },
    "offers": {
     "@type": "Offer",
@@ -152,6 +154,23 @@
     "url": "https://thinkbigtw.com/en/annual-pro/",
     "seller": {
      "@id": "https://thinkbigtw.com/#organization"
+    },
+    "hasMerchantReturnPolicy": {
+     "@type": "MerchantReturnPolicy",
+     "applicableCountry": "TW",
+     "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"
+    },
+    "shippingDetails": {
+     "@type": "OfferShippingDetails",
+     "shippingRate": {
+      "@type": "MonetaryAmount",
+      "value": 0,
+      "currency": "TWD"
+     },
+     "shippingDestination": {
+      "@type": "DefinedRegion",
+      "addressCountry": "TW"
+     }
     }
    }
   }

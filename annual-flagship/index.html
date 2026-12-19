@@ -135,8 +135,10 @@
    "name": "旗艦年約（雙 Agent）",
    "description": "個人 AI 助理旗艦一年維護方案。每天的報表自己出，一整年有人幫你顧兩套系統。每週維護、故障 48 小時內修復。",
    "url": "https://thinkbigtw.com/annual-flagship/",
+   "image": "https://thinkbigtw.com/assets/products/annual-flagship-01.webp",
    "brand": {
-    "@id": "https://thinkbigtw.com/#organization"
+    "@type": "Brand",
+    "name": "Think BIG"
    },
    "offers": {
     "@type": "Offer",
@@ -152,6 +154,23 @@
     "url": "https://thinkbigtw.com/annual-flagship/",
     "seller": {
      "@id": "https://thinkbigtw.com/#organization"
+    },
+    "hasMerchantReturnPolicy": {
+     "@type": "MerchantReturnPolicy",
+     "applicableCountry": "TW",
+     "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"
+    },
+    "shippingDetails": {
+     "@type": "OfferShippingDetails",
+     "shippingRate": {
+      "@type": "MonetaryAmount",
+      "value": 0,
+      "currency": "TWD"
+     },
+     "shippingDestination": {
+      "@type": "DefinedRegion",
+      "addressCountry": "TW"
+     }
     }
    }
   },
