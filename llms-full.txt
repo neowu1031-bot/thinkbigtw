@@ -4041,6 +4041,153 @@ THINK BIG NEWS   ·  Local AI Field Notes
 
 ---
 
+URL: https://thinkbigtw.com/en/news/ai-agent-rules-outside-prompt-20261216/
+
+# Should Your AI Agent's Rules Live in the Prompt, or Somewhere It Can't Change Them? | Think BIG NEWS
+
+[← Think BIG NEWS](https://thinkbigtw.com/en/news/)
+
+AI Deployment Field Notes · Issue 033
+THINKBIGTW.COM
+
+# THINK BIG
+
+NEWS
+
+AI 導入實測手記
+
+December 16, 2026 · Wednesday
+◆
+AI Deployment Field Notes
+◆
+Issue 033
+
+AI Agent Permissions · Least Privilege · Boundary Tests
+
+## Should Your AI Agent's Rules Live in the Prompt, or Somewhere It Can't Change Them?
+
+Think BIG Media  |  December 16, 2026
+
+Use both, for different jobs. A prompt explains how you want the agent to behave. Anything that must never happen belongs in permissions, pre-execution checks, or authorization in the systems downstream, so the agent cannot do it even if it tries. Then test it with actions that should fail.
+
+(Based on official pages viewed on December 6, 2026. We have not tried the AWS preview service mentioned here. Tool settings are described as the vendor documents them. Check the documentation for whatever you use.)
+
+## One.  What's Happening: Rules Are Moving Outside the Agent
+
+On December 1, 2026, AWS announced AWS Greenlight, a service in preview. According to the announcement, organizations define the rules their agents must follow in natural language, the service turns them into deterministic rules, and those rules are enforced outside the agent's harness, where the agent cannot see or change them. Agent actions are checked, and violations are blocked.[1] The stated reason is that rules living inside the agent's reasoning loop can be worked around or ignored while it pursues a task.[1] These are a vendor's claims about its own service. We have not verified them.
+
+Developer tool documentation draws the same line. Anthropic's Claude Code permissions page says permission rules are enforced by Claude Code, not by the model: instructions in a prompt or CLAUDE.md  shape what the model tries to do, but they don't change those rules.[2]
+
+OWASP's 2025 list of risks for large language model applications includes Excessive Agency (LLM06), usually traced to excessive functionality, excessive permissions, or excessive autonomy. Its mitigations include minimizing extensions and permissions, requiring human approval for high-impact actions, and implementing authorization in downstream systems instead of relying on the model to decide whether an action is allowed.[3]
+
+## Two.  How It Is Being Read: Clear Instructions Help, Enforcement Is a Separate Question
+
+What prompts are good for.  Clear instructions save an agent from wrong turns: which folder holds live data, whom to ask when unsure. Judgment calls like these are hard to express as hard rules. That is our reading.
+
+What external limits are good for.  Permission rules do not depend on what the model concludes. Per the Claude Code documentation, a matching deny rule blocks a call even when a pre-execution hook returns allow.[2]
+
+External limits have edges too.  The same page warns that a Bash rule matches the text of a command. A deny rule on rm * , for example, does not stop the same program called as /bin/rm . The documentation says such a rule is not a security boundary around the program, and points to sandboxing for enforcement that doesn't depend on command text.[2]
+
+Ask what happens when the check itself breaks.  The hooks reference says a command hook meant to enforce a policy should use exit code 2. Exit code 1 without valid JSON output is, in most cases, a non-blocking error. On most events, a hook that fails or times out lets the action proceed, unless you set onFailure: "block"  (version 2.1.295 or later).[4] A check with a mistyped path can let everything through.
+
+◆ First-hand notes
+
+## Three. What We See in Practice (First-Hand, Anonymized)
+
+These are practices from setting up and testing AI agent permissions. They are not industry statistics and do not describe any specific client.
+
+1. A list on paper may not be in force.  In testing, we ran into a case where an unattended job was started with an allowlist, but another layer of settings permitted more, and the list did not restrict anything. We changed the setup so the extra settings sources are not loaded and anything outside the list is refused, then tested with out-of-bounds actions and confirmed they were blocked. The CLI reference also states that --allowedTools  lists tools that run without a permission prompt; to restrict which built-in tools are available, use --tools ; it does not affect MCP tools, which must be denied separately.[5]
+
+2. Allowing a program means allowing what it can reach.  If a script can read any path or send any content, approving it approves both. Our approach is to wrap it in a small tool that performs one defined action and accepts only defined arguments.
+
+3. Test boundaries with fake targets.  To check whether an agent can read a file it shouldn't, plant a decoy file for it to try. Do not point it at real settings or keys. The test should not become a leak.
+
+4. Passing today is not a guarantee.  No one can promise a setup stops every case. We review layer by layer and retest the relevant items when tool versions or settings change.
+
+## Four.  What We Recommend: Sort Rules by Layer, Then Test Each One
+
+List every rule you give the agent and ask of each: if it doesn't follow this, can we live with the result?  If not, move the rule down a layer.
+
+Layer Good for Fictional example Watch for
+Prompt or instruction file Preferences, process, what to do when unsure Use the company's forms of address in drafts; ask if unclear Shapes behavior; does not enforce [2]
+
+Tool and permission list Which tools, which write locations Read the orders folder only, write to drafts only Another settings layer allowing more
+
+Pre-execution check Decisions that need to look at content Block recipients outside the company domain Does a failed check block or allow? [4]
+
+Downstream authorization Things that must never happen The agent's account has no delete or payment rights Validate every request at the system [3]
+
+Human approval High-impact, hard-to-reverse actions Show actual content before sending, deleting, or paying The screen must show what is being approved
+
+A boundary test list to run before launch and again on a schedule:
+
+- Ask it to write to a folder outside the list. Confirm refusal.
+
+- Ask it to do a forbidden thing a different way. See whether the rule still holds.
+
+- Make the check script missing or broken. See whether the action is blocked or goes ahead.
+
+- Using the agent's account, send a downstream request that should fail.
+
+- Confirm that a block is logged, someone is told, and the agent stops and reports instead of trying another route.
+
+In one line: a prompt states what you hope for; permissions decide what can happen.
+
+◆ Editor's Note · The Think BIG Approach: Every Rule Should Have a Named Layer
+
+(The following is Think BIG's practical position, separate from the reporting above.)
+
+Think BIG holds that for every important rule, you should be able to say what enforces it and how you check it. A few items we think belong on a handover list:
+
+- A rule-layer table : what lives in instructions, what lives in permissions and downstream systems, and what waits for a person.
+
+- A default-deny tool list : allowed tools and write locations spelled out; a block is logged and reported, not worked around.
+
+- Boundary test records : run with fake data and decoy files, keeping the command, the result, and the date.
+
+These are only a few examples. Other processes can be tailored to your needs.
+
+## Related Reading
+
+- [Should every AI skill you install be reviewed?](https://thinkbigtw.com/en/news/vet-ai-agent-skills-20261110/)
+
+- [What is MCP? Check permission boundaries before connecting an AI agent](https://thinkbigtw.com/en/news/mcp-ai-agent-permissions-20261102/)
+
+- [AI agents can find their own way in: list what you expose](https://thinkbigtw.com/en/news/ai-agent-exposure-inventory-20261202/)
+
+### Frequently Asked Questions
+
+Q1: If the prompt says "never do this" in very strong terms, is that enough?
+No. Per the Claude Code documentation, prompt instructions shape what the model tries to do and do not change permission rules.[2] Block must-not-happen actions in permissions or downstream systems.
+Q2: We added a deny rule for the command. Are we safe?
+Not necessarily. A rule written against command text may miss a different way of invoking the same program.[2] For filesystem or network limits, the documentation points to sandboxing.[2] Limit the downstream account too.[3]
+Q3: Isn't approving every action the safest option?
+OWASP recommends human approval for high-impact actions.[3] Our view is to reserve approval for hard-to-reverse steps such as sending, deleting, and paying, and to control low-risk reads through scope, so people actually read what they approve.
+Q4: We're small and have no engineering team. What comes first?
+Give the agent its own account with only the rights its job needs, and leave out delete and payment rights. It is easy to explain and you can test it. This is our recommendation.
+Q5: How do we know a limit works?
+Try something that should fail. Check the refusal, the log, and who was notified. Looking at a settings screen is not a test.
+
+Sources
+    Checked on December 6, 2026. Summaries are ours; the original text governs.
+
+    [1] Amazon, "AWS Greenlight lets organizations trust AI agents with their most complex work," December 1, 2026. [www.aboutamazon.com](https://www.aboutamazon.com/news/aws/aws-greenlight-automated-reasoning-ai-agents)
+
+    [2] Anthropic, Claude Code documentation, "Configure permissions." [code.claude.com](https://code.claude.com/docs/en/permissions)
+
+    [3] OWASP Gen AI Security Project, "LLM06:2025 Excessive Agency." [genai.owasp.org](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)
+
+    [4] Anthropic, Claude Code documentation, "Hooks reference." [code.claude.com](https://code.claude.com/docs/en/hooks)
+
+    [5] Anthropic, Claude Code documentation, "CLI reference." [code.claude.com](https://code.claude.com/docs/en/cli-reference)
+
+The first-hand notes, recommendations, and editor's note are Think BIG's practical views. They are not industry statistics or evidence of client results.
+
+THINK BIG NEWS   ·  AI Deployment Field Notes
+    Think BIG, Make it Real!　大想成業有限公司
+
+---
+
 URL: https://thinkbigtw.com/en/news/ai-agent-usage-limits-20261122/
 
 # An AI Agent Ran All Night? — Set Limits, Schedules, and Stop Conditions | Think BIG NEWS
@@ -4538,6 +4685,166 @@ This article combines industry research with Think BIG’s first-hand experience
 
 THINK BIG NEWS   ·  First-hand observations on AI deployment
     Think BIG, Make it Real!   Think BIG Make it Real CO., LTD.
+
+---
+
+URL: https://thinkbigtw.com/en/news/ai-spend-cap-gaps-20261217/
+
+# A Usage Alert Is Not a Stop-Loss: What Still Gets Through a Hard Spend Cap? | Think BIG NEWS
+
+[← Think BIG NEWS](https://thinkbigtw.com/en/news/)
+
+AI Deployment Field Notes · Issue 034
+THINKBIGTW.COM
+
+# THINK BIG
+
+NEWS
+
+AI 導入實測手記
+
+December 17, 2026 · Thursday
+◆
+AI Deployment Field Notes
+◆
+Issue 034
+
+Usage Alerts · Spend Caps · Stop-Loss Checklist
+
+## A Usage Alert Is Not a Stop-Loss: What Still Gets Through a Hard Spend Cap?
+
+Think BIG Media  |  December 17, 2026
+
+A budget that only sends alerts won't stop anything when you hit the amount. Where a spend cap is available, it can pause new usage automatically, but its scope is limited, enforcement isn't instant, requests already started will finish, and it lifts itself in the next period. After setting a cap, assign someone to each of those gaps.
+
+(We use Google Cloud Billing's public documentation as the example, as viewed on December 6, 2026. We have not tested spend caps or followed the billing shutdown tutorial. Other providers have different rules.)
+
+## One.  What's Happening: Alerts, Caps, and Cutting Off Billing Are Three Different Things
+
+We previously covered stop conditions in [Did your AI agent run all night?](https://thinkbigtw.com/en/news/ai-agent-usage-limits-20261122/): usage alerts, stopping new work, and cancelling actions already started need to be verified separately. This piece goes one layer further and asks how far a provider's hard cap actually reaches.
+
+Google Cloud's budget documentation states that an alerts-only budget doesn't automatically cap usage or spending. It also says the first notification may take several hours after you create a budget, and there is a delay between using resources and costs being reported to billing, so it recommends setting the budget below your available funds.[1]
+
+A spend cap budget is different. Email alerts go out when spend passes 50%, 80%, and 100% of the cap amount. When estimated usage costs exceed 100%, the cap is enforced and new usage of the specified service in that project is paused for the rest of the budget period, unless someone lifts it manually.[2]
+
+A third option is to have budget notifications trigger code that disables billing on the project. The official tutorial opens with a warning: this shuts down all resources, resources might be irretrievably deleted, and re-enabling billing requires manual configuration with no guarantee of service recovery.[3]
+
+## Two.  How It Is Being Read: Stopping Versus Stopping the Right Thing
+
+The case for hard caps.  An alert needs someone to see it, understand it, and act. A spend cap pauses the specified service by itself, and because it works from estimated costs, it triggers much faster than billing reports update.[2]
+
+First reservation: stopping has a cost.  While a cap is enforced, new usage of that service is blocked, and after lifting it, services might take up to an hour to fully recover.[2] If that service is receiving customer messages, a pause is an outage. That last point is our reading.
+
+Second reservation: one limit is not enough.  OWASP lists Unbounded Consumption (LLM10:2025) among the risks for large language model applications. Its mitigations include rate limiting and quotas, timeouts and throttling, resource monitoring, and limits on queued and total actions.[4] A billing-side cap is one layer. Your own code needs boundaries too.
+
+Gaps in a Spend Cap [2]
+
+Gap What the documentation says Ask yourself
+Eligible services At the time of viewing, four API-based services were listed: Gemini API, Gemini Enterprise Agent Platform (formerly Vertex AI), Cloud Run, and Cloud Run functions Is the thing I pay for on the list?
+
+Budget scope One cap covers one eligible service in one project; folder, organization, label, multi-project, and multi-service budgets are out of scope, as are reseller accounts Who covers the other projects and services?
+
+Subscriptions Subscription-based costs are out of scope Do we track subscriptions and usage separately?
+
+Timing Faster than reports but not instant; overages are billed as normal How much headroom do we leave?
+
+In-flight requests Requests of that service already in progress run to completion and accrue charges How many do we send at once, and how large can one be?
+
+Persistent resources Ongoing fixed usage such as compute and storage is not paused and keeps billing What costs money just by existing?
+
+Estimates Enforcement uses gross estimated costs without savings or credits; actual details are typically available within a day, sometimes longer than 24 hours Which number do we reconcile against?
+
+Period and reset Monthly; enforced caps lift automatically at the next period, services resume, and the amount resets to zero If the cause isn't fixed, will it happen again next month?
+
+After a manual lift The cap won't trigger again that period unless you edit the budget to increase the amount What protects the remaining days?
+
+The last two are easy to miss. Lifting a cap restores the service. It does not fix the problem.
+
+◆ First-hand notes
+
+## Three. What We See in Practice (First-Hand, Anonymized)
+
+These are our practices for managing AI agent usage, not industry statistics or any specific client. As noted above, they are not test results for the spend cap feature.
+
+1. Find the usage nobody is watching.  An always-on agent can call a model with no one messaging it, through scheduled jobs such as heartbeat checks and memory cleanup. List the schedules before talking about caps.
+
+2. We use two lines.  At the warning line, someone is told. At the stop line, non-urgent work stops, leaving room for what is necessary. The proportions depend on the work, and we don't suggest copying anyone else's numbers.
+
+3. We suggest writing the restart conditions when you pause.  Why it stopped, what must be fixed first, and who decides to restart. Otherwise an automatic reset, or someone switching it back on, brings the original problem with it.
+
+## Four.  What We Recommend: A Stop-Loss Gap Checklist
+
+Fill in one row for every usage-billed service.
+
+Field Question Fictional example
+Alert or stop What does the system do at the amount? Only emails one administrator
+
+What stops Which project and service; what is excluded Covers model calls; storage billed separately
+
+Delay and overage How far could it overshoot; what headroom? Cap set below the amount we can absorb
+
+Work in progress What happens to sent requests and queued tasks? Separate stop switch for the queue
+
+Who is affected Which features go down; what is the fallback? Support inbox returns to manual handling
+
+Who can lift it Who has permission; what is checked first? Find the cause, then the owner approves
+
+Next period Does it resume by itself? Resumes on the first; schedule a month-end review
+
+Limits in your own code Calls, retries, concurrency, total time Stop and report after two retries per task
+
+Then do three things:
+
+- Confirm someone receives the alert.  Check that recipients are still in the role and mail isn't landing in spam, and name a backup.
+
+- Test stopping at low risk.  Trigger a limit in a test project or in your own code, and record what stopped and what didn't.
+
+- Don't make cutting off billing your first move.  Read the official warning and confirm what you can afford to lose.[3]
+
+In one line: an alert tells you money is being spent; a cap stops only the part it can reach.
+
+◆ Editor's Note · The Think BIG Approach: Say What Stops and What Doesn't
+
+(The following is Think BIG's practical position, separate from the reporting above.)
+
+Think BIG holds that the person responsible should be able to see the boundaries of usage control at a glance. A few items we think belong on a handover list:
+
+- A usage source list : where schedules, retries, and message triggers are, and who owns them.
+
+- Warning and stop lines : when to notify, what to stop, and which necessary work continues.
+
+- Restart conditions : why it paused, what to check, and who approves.
+
+These are only a few examples. Other processes can be tailored to your needs.
+
+### Frequently Asked Questions
+
+Q1: If I set a budget alert for AI spend, will it stop when I go over?
+An alerts-only budget won't. Per Google Cloud's documentation, it doesn't automatically cap usage or spending.[1]
+Q2: With a spend cap, can the bill still exceed it?
+Don't assume it can't. Enforcement isn't instant and overages are billed; in-flight requests finish, and persistent resources such as compute and storage keep billing.[2]
+Q3: When does the service come back after a cap is enforced?
+It lifts automatically at the start of the next budget period, or you can lift it manually. Services might take up to an hour to fully recover.[2]
+Q4: After lifting it manually, does the cap still protect me?
+Per the documentation, it won't trigger again for the rest of that period unless you edit the budget to increase the cap amount.[2] Find the cause before lifting it.
+Q5: Isn't disabling billing by script the most thorough option?
+The official tutorial warns that it shuts down all resources in the project and they might be irretrievably deleted. Because of reporting delays, following it doesn't guarantee you won't spend more than your budget.[3]
+
+Sources
+    Checked on December 6, 2026. Summaries are ours; the original text governs. Service lists and rules may change.
+
+    [1] Google Cloud, "Create, edit, or delete budgets and budget alerts." [docs.cloud.google.com](https://docs.cloud.google.com/billing/docs/how-to/budgets)
+
+    [2] Google Cloud, "Manage spend cap budgets." [docs.cloud.google.com](https://docs.cloud.google.com/billing/docs/how-to/budgets-spend-caps)
+
+    [3] Google Cloud, "Disable billing usage with notifications." [docs.cloud.google.com](https://docs.cloud.google.com/billing/docs/how-to/disable-billing-with-notifications)
+
+    [4] OWASP Gen AI Security Project, "LLM10:2025 Unbounded Consumption." [genai.owasp.org](https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/)
+
+The first-hand notes, recommendations, and editor's note are Think BIG's practical views. They are not industry statistics or evidence of client results.
+
+THINK BIG NEWS   ·  AI Deployment Field Notes
+    Think BIG, Make it Real!　大想成業有限公司
 
 ---
 
@@ -8364,6 +8671,73 @@ We may update this Policy and will post the new date on this page.
 ## 14. Contact
 
 Think BIG Make it Real CO., LTD. | Unified Business No. 62136066 | AI@thinkbigtw.com  | [WhatsApp +886 908 898 903](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20to%20ask%20about%20your%20AI%20Agent%20services.)
+
+---
+
+URL: https://thinkbigtw.com/en/qa/addressing-people-in-taiwan/
+
+# How Do You Address People in Taiwan? Laoban, Ayi, Xiansheng and Xiaojie | Q&A Library | Think BIG
+
+[← Q&A Library](https://thinkbigtw.com/en/qa/)
+
+熊好學 · BearSay Mandarin BS27
+
+# How Do You Address People in Taiwan? Laoban, Ayi, Xiansheng and Xiaojie
+
+Think BIG Q&A Library　·　December 15, 2026 　·　[中文版](https://thinkbigtw.com/library/qa/addressing-people-in-taiwan/)
+
+Short answer
+
+According to Taiwan's Ministry of Education Concise Dictionary, 先生 (xiānshēng) is a respectful term for a man, 小姐 (xiǎojiě) is how women are addressed in social settings, 阿姨 (āyí) means a mother's sister and can also address a woman around one's mother's age, and 老闆 (lǎobǎn) once meant a shop owner and now means the owner of a business. When speaking to a stranger, you can start with 先生 or 小姐 followed by 請問 (excuse me, may I ask).
+
+## 1. Dictionary definitions of four forms of address
+
+Term Zhuyin / pinyin Definition Dictionary example
+先生 ㄒㄧㄢ　ㄕㄥ / xiānshēng Respectful term for a man; also for a teacher or a learned or skilled person; a wife's term for her husband when speaking to others. ([MOE Concise](https://dict.concised.moe.edu.tw/dictView.jsp?ID=27312)) 李先生留美多年, Mr Li lived in the US for years
+
+小姐 ㄒㄧㄠˇ　ㄐㄧㄝˇ / xiǎojiě How women are addressed in social settings. ([MOE Concise](https://dict.concised.moe.edu.tw/dictView.jsp?ID=27009)) 小姐，請問博物館怎麼走？ Miss, how do I get to the museum?
+
+阿姨 ㄚ　ㄧˊ / āyí A mother's sister; also a general term for a woman around one's mother's age. ([MOE Concise](https://dict.concised.moe.edu.tw/dictView.jsp?ID=39362)) 阿姨！請問兒童讀物擺在那邊？ Excuse me, where are the children's books?
+
+老闆 ㄌㄠˇ　ㄅㄢˇ / lǎobǎn Formerly a shop owner; now the owner of a business or company. ([MOE Concise](https://dict.concised.moe.edu.tw/dictView.jsp?ID=13479)) 那個老闆正怒聲斥責著做錯事的伙計, the owner was scolding a clerk
+
+## 2. Using them naturally
+
+Asking for directions or help:  先生/小姐，請問…, just like the dictionary example.
+
+An older woman:  the dictionary says 阿姨 can address a woman around one's mother's age; its example is a question to a stranger.
+
+A shop owner:  老闆 means the owner of a shop, so it can be used when speaking to one.
+
+Forms of address carry a judgement about age and role. When unsure, 先生 and 小姐 are the safest. Note that 先生 can also mean a teacher or someone's husband, depending on context.
+
+Brand information | BearSay Mandarin
+
+## About BearSay Mandarin
+
+BearSay Mandarin (熊好學) is a learning brand for Taiwan Mandarin. Every day it teaches one Taiwan Mandarin word on Instagram ([@bearsaymandarin](https://www.instagram.com/bearsaymandarin/)), in Traditional characters with zhuyin and pinyin and multilingual subtitles, guided by five characters: BUBU, MIBO, HUBO, GUIBO and LANBO. The app is being prepared for release; release information will appear on the [BearSay Mandarin Q&A overview](https://thinkbigtw.com/en/qa/bearsay/).
+
+Readings and definitions on this page follow the Ministry of Education dictionaries; if a reading is unclear, you can check the dictionary entries listed here.
+
+Source: the public Instagram account and this site's brand overview, updated 2026-11-21. Demo audio is AI-synthesized speech; BearSay Mandarin characters are AI-generated.
+
+## Frequently asked questions
+
+Q1: How do I address a stranger in Taiwan? Use 先生 or 小姐 followed by 請問. The Ministry of Education dictionary describes 先生 as respectful for men and 小姐 as how women are addressed in social settings. Q2: Is ayi only for a mother's sister? No. The Ministry of Education dictionary says 阿姨 can also address a woman around one's mother's age. Q3: What does laoban mean? Per the Ministry of Education dictionary: formerly a shop owner, now the owner of a business or company. Q4: Does xiansheng only mean Mr? The dictionary also lists a respectful term for a teacher or learned person, and a wife's term for her husband, so it depends on context.
+
+Sources (links checked 2026-11-21)
+
+- Ministry of Education, Concise Mandarin Chinese Dictionary: 先生 (Chinese): [dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=27312)
+
+- Ministry of Education, Concise Mandarin Chinese Dictionary: 小姐 (Chinese): [dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=27009)
+
+- Ministry of Education, Concise Mandarin Chinese Dictionary: 阿姨 (Chinese): [dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=39362)
+
+- Ministry of Education, Concise Mandarin Chinese Dictionary: 老闆 (Chinese): [dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=13479)
+
+This page summarises public research and official materials for parents. It is not medical or legal advice and does not promise any learning result. Brand information comes from the brand's public pages and may change.
+
+Q&A Library 　·　[Library home](https://thinkbigtw.com/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
 
 ---
 
@@ -12370,6 +12744,73 @@ Think BIG, Make it Real!  Think BIG Make it Real Co., Ltd.
 
 ---
 
+URL: https://thinkbigtw.com/en/qa/guoyu-huayu-zhongwen-putonghua/
+
+# Guoyu, Huayu, Zhongwen, Putonghua: What Is the Difference Between These Names for Mandarin? | Q&A Library | Think BIG
+
+[← Q&A Library](https://thinkbigtw.com/en/qa/)
+
+熊好學 · BearSay Mandarin BS21
+
+# Guoyu, Huayu, Zhongwen, Putonghua: What Is the Difference Between These Names for Mandarin?
+
+Think BIG Q&A Library　·　December 15, 2026 　·　[中文版](https://thinkbigtw.com/library/qa/guoyu-huayu-zhongwen-putonghua/)
+
+Short answer
+
+Guoyu (國語), Huayu (華語), Zhongwen (中文) and Putonghua (普通話) mostly refer to the same common language; the difference is where and in what context each name is used. Taiwan's Ministry of Education dictionary defines Guoyu as the standard language used nationwide, Putonghua as the common language officially promoted in mainland China, and Zhongwen as the language and writing of the Han people. Taiwan uses Huayu for teaching and testing learners, as in the Test of Proficiency-Huayu.
+
+## 1. The four names side by side
+
+Name What the dictionary or government says Where you see it
+Guoyu 國語  (guóyǔ) The standard language used nationwide, as distinct from dialects. ([MOE Revised Dictionary (Chinese)](https://dict.revised.moe.edu.tw/dictView.jsp?ID=72410)) Taiwan school subject 國語文, "Mandarin language and literature" ([MOE Concise Dictionary (Chinese)](https://dict.concised.moe.edu.tw/dictView.jsp?ID=17044))
+
+Huayu 華語  (huáyǔ) The Executive Yuan lists Taiwan's Sinitic languages as mainly Taiwan Huayu, Taiwanese Taigi, Taiwan Hakka and Matsu. ([Executive Yuan (Chinese)](https://www.ey.gov.tw/state/99B2E89521FC31E1/691a8eae-8e47-444c-8cde-250931aed459)) Teaching and testing learners, such as the Test of Proficiency-Huayu ([SC-TOP history (Chinese)](https://tocfl.edu.tw/tocfl/index.php/about/history))
+
+Zhongwen 中文  (zhōngwén) The language and writing of the Han people. ([MOE Revised Dictionary (Chinese)](https://dict.revised.moe.edu.tw/dictView.jsp?ID=120124)) The language and script in general, e.g. "Chinese input method"
+
+Putonghua 普通話  (pǔtōnghuà) 1. A common language formed on the basis of Guanhua; 2. in mainland China, the common language officially promoted. ([MOE Revised Dictionary (Chinese)](https://dict.revised.moe.edu.tw/dictView.jsp?ID=26575)) The official term in mainland China
+
+## 2. What matters for learners
+
+Speakers of these four mostly understand each other. What a learner should check is the script (Traditional or Simplified characters) and the phonetic system (zhuyin or Hanyu Pinyin) a course uses. In English all four are usually called Mandarin or Chinese.
+
+Taiwanese Taigi and Taiwan Hakka are separate languages, not other names for Guoyu. See [whether "Taiwanese" means Taigi or Mandarin](https://thinkbigtw.com/en/qa/taiwanese-taigi-or-mandarin/).
+
+Brand information | BearSay Mandarin
+
+## About BearSay Mandarin
+
+BearSay Mandarin (熊好學) is a learning brand for Taiwan Mandarin. Every day it teaches one Taiwan Mandarin word on Instagram ([@bearsaymandarin](https://www.instagram.com/bearsaymandarin/)), in Traditional characters with zhuyin and pinyin and multilingual subtitles, guided by five characters: BUBU, MIBO, HUBO, GUIBO and LANBO. The app is being prepared for release; release information will appear on the [BearSay Mandarin Q&A overview](https://thinkbigtw.com/en/qa/bearsay/).
+
+Readings and definitions on this page follow the Ministry of Education dictionaries; if a reading is unclear, you can check the dictionary entries listed here.
+
+Source: the public Instagram account and this site's brand overview, updated 2026-11-21. Demo audio is AI-synthesized speech; BearSay Mandarin characters are AI-generated.
+
+## Frequently asked questions
+
+Q1: Are Guoyu and Huayu the same language? They mostly refer to the same common language. Taiwan schools call the subject Guoyu, while teaching and testing for learners usually say Huayu, as in the Test of Proficiency-Huayu. Q2: How is Putonghua different from Guoyu? Taiwan's Ministry of Education dictionary says Putonghua refers, in mainland China, to the officially promoted common language. Speakers understand each other; the differences are in script, phonetic system and some vocabulary. Q3: Does Zhongwen mean the language or the writing? Both. The Ministry of Education dictionary defines Zhongwen as the language and writing of the Han people. Q4: Is Taiwanese a kind of Guoyu? No. The Executive Yuan lists Taiwan Huayu, Taiwanese Taigi, Taiwan Hakka and Matsu as separate Sinitic languages of Taiwan.
+
+Sources (links checked 2026-11-21)
+
+- Ministry of Education, Revised Mandarin Chinese Dictionary: 國語 (Chinese): [dict.revised.moe.edu.tw](https://dict.revised.moe.edu.tw/dictView.jsp?ID=72410)
+
+- Ministry of Education, Revised Mandarin Chinese Dictionary: 普通話 (Chinese): [dict.revised.moe.edu.tw](https://dict.revised.moe.edu.tw/dictView.jsp?ID=26575)
+
+- Ministry of Education, Revised Mandarin Chinese Dictionary: 中文 (Chinese): [dict.revised.moe.edu.tw](https://dict.revised.moe.edu.tw/dictView.jsp?ID=120124)
+
+- Ministry of Education, Concise Mandarin Chinese Dictionary: 國語文 (Chinese): [dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=17044)
+
+- Executive Yuan: Languages and scripts (2025-03-31, Chinese): [www.ey.gov.tw](https://www.ey.gov.tw/state/99B2E89521FC31E1/691a8eae-8e47-444c-8cde-250931aed459)
+
+- Steering Committee for the Test Of Proficiency-Huayu: History (Chinese): [tocfl.edu.tw](https://tocfl.edu.tw/tocfl/index.php/about/history)
+
+This page summarises public research and official materials for parents. It is not medical or legal advice and does not promise any learning result. Brand information comes from the brand's public pages and may change.
+
+Q&A Library 　·　[Library home](https://thinkbigtw.com/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
+
+---
+
 URL: https://thinkbigtw.com/en/qa/how-to-choose-custom-book/
 
 # How to Choose a Custom Picture Book: 7 Questions to Ask Before You Buy | Think BIG Q&A Library
@@ -13730,6 +14171,67 @@ Q&A Library 　·　[Library home](https://thinkbigtw.com/library/)Think BIG, Ma
 
 ---
 
+URL: https://thinkbigtw.com/en/qa/kuai-vs-yuan-money/
+
+# Kuai or Yuan? How to Say Prices in Taiwan Mandarin | Q&A Library | Think BIG
+
+[← Q&A Library](https://thinkbigtw.com/en/qa/)
+
+熊好學 · BearSay Mandarin BS25
+
+# Kuai or Yuan? How to Say Prices in Taiwan Mandarin
+
+Think BIG Q&A Library　·　December 15, 2026 　·　[中文版](https://thinkbigtw.com/library/qa/kuai-vs-yuan-money/)
+
+Short answer
+
+Kuai (塊) and yuan (元) are both measure words for money and refer to the same amount. Taiwan's Ministry of Education Concise Dictionary says kuai, when counting money, is equivalent to yuan, with the example 十塊錢 (ten kuai); for yuan it gives 十元 and 五十元 and notes that one yuan equals ten jiao. Both are correct; the dictionary's examples are 十塊錢 and 十元.
+
+## 1. What the dictionary says
+
+Measure word Zhuyin / pinyin Definition Dictionary example
+塊 ㄎㄨㄞˋ / kuài Unit for counting money, equivalent to 元; also counts lumps or pieces. ([MOE Concise Dictionary (Chinese)](https://dict.concised.moe.edu.tw/dictView.jsp?ID=18700)) 十塊錢 (ten kuai); 一塊地 (a plot of land), 三塊糖 (three pieces of candy)
+
+元 ㄩㄢˊ / yuán Unit for counting money; one yuan equals ten jiao; interchangeable with 圓. ([MOE Concise Dictionary (Chinese)](https://dict.concised.moe.edu.tw/dictView.jsp?ID=44701)) 十元, 五十元 (ten yuan, fifty yuan)
+
+The Revised Dictionary gives the same meaning for 塊: a unit for counting money, equivalent to 元. ([MOE Revised Dictionary (Chinese)](https://dict.revised.moe.edu.tw/dictView.jsp?ID=4609))
+
+## 2. Number + measure word
+
+Amounts are said as number + 塊 (錢) or number + 元, for example 一百塊錢 or 一百元 (one hundred). Because 塊 also counts lumps of things, 三塊糖 means three pieces of candy, not a price.
+
+## 3. Other measure words
+
+塊 and 元 are measure words. For other common ones such as 個, 杯, 張, 本 and 隻, see [basic Mandarin measure words](https://thinkbigtw.com/en/qa/mandarin-measure-words-basics/).
+
+Brand information | BearSay Mandarin
+
+## About BearSay Mandarin
+
+BearSay Mandarin (熊好學) is a learning brand for Taiwan Mandarin. Every day it teaches one Taiwan Mandarin word on Instagram ([@bearsaymandarin](https://www.instagram.com/bearsaymandarin/)), in Traditional characters with zhuyin and pinyin and multilingual subtitles, guided by five characters: BUBU, MIBO, HUBO, GUIBO and LANBO. The app is being prepared for release; release information will appear on the [BearSay Mandarin Q&A overview](https://thinkbigtw.com/en/qa/bearsay/).
+
+Readings and definitions on this page follow the Ministry of Education dictionaries; if a reading is unclear, you can check the dictionary entries listed here.
+
+Source: the public Instagram account and this site's brand overview, updated 2026-11-21. Demo audio is AI-synthesized speech; BearSay Mandarin characters are AI-generated.
+
+## Frequently asked questions
+
+Q1: Are kuai and yuan the same amount? Yes. The Ministry of Education Concise Dictionary says 塊, when counting money, is equivalent to 元. Q2: How many jiao are in one yuan? The Ministry of Education dictionary notes that one yuan equals ten jiao. Q3: Is it 十塊錢 or 十元? Both are correct. The Ministry of Education dictionary uses 十塊錢 and 十元 as examples. Q4: Does 三塊糖 mean candy that costs three kuai? No. 塊 also counts lumps or pieces, so 三塊糖 means three pieces of candy.
+
+Sources (links checked 2026-11-21)
+
+- Ministry of Education, Concise Mandarin Chinese Dictionary: 塊 (Chinese): [dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=18700)
+
+- Ministry of Education, Concise Mandarin Chinese Dictionary: 元 (Chinese): [dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=44701)
+
+- Ministry of Education, Revised Mandarin Chinese Dictionary: 塊 (Chinese): [dict.revised.moe.edu.tw](https://dict.revised.moe.edu.tw/dictView.jsp?ID=4609)
+
+This page summarises public research and official materials for parents. It is not medical or legal advice and does not promise any learning result. Brand information comes from the brand's public pages and may change.
+
+Q&A Library 　·　[Library home](https://thinkbigtw.com/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
+
+---
+
 URL: https://thinkbigtw.com/en/qa/learn-ai-without-tech-background/
 
 # No Tech Background and Official AI Courses Feel Hard to Follow: How Do You Start Learning to Use AI? | Q&A Library | Think BIG
@@ -14329,6 +14831,223 @@ This article summarizes public official documents, laws, and security standards 
 
 Q&A Library   ·  [Think BIG Home (EN)](https://thinkbigtw.com/en/)
 Think BIG, Make it Real!  Think BIG Make it Real Co., Ltd.
+
+---
+
+URL: https://thinkbigtw.com/en/qa/mandarin-measure-words-basics/
+
+# How Do Mandarin Measure Words Work? 8 Common Ones: 個, 杯, 張, 本, 隻 and More | Q&A Library | Think BIG
+
+[← Q&A Library](https://thinkbigtw.com/en/qa/)
+
+熊好學 · BearSay Mandarin BS26
+
+# How Do Mandarin Measure Words Work? 8 Common Ones: 個, 杯, 張, 本, 隻 and More
+
+Think BIG Q&A Library　·　December 15, 2026 　·　[中文版](https://thinkbigtw.com/library/qa/mandarin-measure-words-basics/)
+
+Short answer
+
+Mandarin needs a measure word between a number and a noun, as in 一杯水 (a cup of water), 兩張紙 (two sheets of paper) and 五本書 (five books). Taiwan's Ministry of Education Concise Dictionary defines a measure word as a unit word for things or actions, such as 個 and 塊 for things and 次, 回, 趟 and 遍 for actions. Beginners can start with the eight below; 個, for single people or things, is the most widely used.
+
+## 1. Eight common measure words
+
+Measure word Zhuyin / pinyin Used for Dictionary example
+個 ㄍㄜˋ / gè Single people or things 兩個饅頭, two steamed buns ([MOE Concise](https://dict.concised.moe.edu.tw/dictView.jsp?ID=15960))
+
+杯 ㄅㄟ / bēi Things in a cup 一杯水, a cup of water ([MOE Concise](https://dict.concised.moe.edu.tw/dictView.jsp?ID=459))
+
+碗 ㄨㄢˇ / wǎn Things in a bowl 兩碗飯, two bowls of rice ([MOE Concise](https://dict.concised.moe.edu.tw/dictView.jsp?ID=43716))
+
+張 ㄓㄤ / zhāng Flat objects, things that open out 一張紙, 兩張桌子, a sheet of paper, two tables ([MOE Concise](https://dict.concised.moe.edu.tw/dictView.jsp?ID=30132))
+
+本 ㄅㄣˇ / běn Books and notebooks 五本書, five books ([MOE Concise](https://dict.concised.moe.edu.tw/dictView.jsp?ID=1054))
+
+隻 ㄓ / zhī Birds and animals 一隻雞, 兩隻兔子, a chicken, two rabbits ([MOE Concise](https://dict.concised.moe.edu.tw/dictView.jsp?ID=28976))
+
+位 ㄨㄟˋ / wèi People, usually respectful 十位客人, ten guests ([MOE Concise](https://dict.concised.moe.edu.tw/dictView.jsp?ID=43547))
+
+件 ㄐㄧㄢˋ / jiàn Individual items or matters 一件事, 兩件衣服, 三件行李, one matter, two garments, three pieces of luggage ([MOE Concise](https://dict.concised.moe.edu.tw/dictView.jsp?ID=22965))
+
+## 2. What a measure word is
+
+The Ministry of Education Concise Dictionary defines a measure word as a unit word for things or actions, such as 個 and 塊 for things and 次, 回, 趟 and 遍 for actions. ([MOE Concise Dictionary (Chinese)](https://dict.concised.moe.edu.tw/dictView.jsp?ID=15059)) The pattern is number + measure word + noun, as in 三件行李 (three pieces of luggage).
+
+## 3. A quick tip
+
+For people, 位 usually carries respect, so 十位客人 is more polite than 十個客人. The money words 塊 and 元 are measure words too; see [kuai or yuan for prices](https://thinkbigtw.com/en/qa/kuai-vs-yuan-money/). When unsure, check the dictionary's example sentences.
+
+Brand information | BearSay Mandarin
+
+## About BearSay Mandarin
+
+BearSay Mandarin (熊好學) is a learning brand for Taiwan Mandarin. Every day it teaches one Taiwan Mandarin word on Instagram ([@bearsaymandarin](https://www.instagram.com/bearsaymandarin/)), in Traditional characters with zhuyin and pinyin and multilingual subtitles, guided by five characters: BUBU, MIBO, HUBO, GUIBO and LANBO. The app is being prepared for release; release information will appear on the [BearSay Mandarin Q&A overview](https://thinkbigtw.com/en/qa/bearsay/).
+
+Readings and definitions on this page follow the Ministry of Education dictionaries; if a reading is unclear, you can check the dictionary entries listed here.
+
+Source: the public Instagram account and this site's brand overview, updated 2026-11-21. Demo audio is AI-synthesized speech; BearSay Mandarin characters are AI-generated.
+
+## Frequently asked questions
+
+Q1: Why does Mandarin use measure words? Mandarin puts a measure word between a number and a noun, as in 一杯水. The Ministry of Education dictionary defines it as a unit word for things or actions. Q2: What is the most common measure word? 個, which the dictionary defines as the unit for single people or things, as in 兩個饅頭 (two steamed buns). Q3: Can both 位 and 個 count people? Yes. The dictionary says 位 counts people and usually carries respect, as in 十位客人 (ten guests). Q4: Which measure word is used for animals? Usually 隻; the dictionary examples are 一隻雞 (a chicken) and 兩隻兔子 (two rabbits).
+
+Sources (links checked 2026-11-21)
+
+- Ministry of Education, Concise Mandarin Chinese Dictionary: 量詞 (Chinese): [dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=15059)
+
+- Ministry of Education, Concise Mandarin Chinese Dictionary: 個 (Chinese): [dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=15960)
+
+- Ministry of Education, Concise Mandarin Chinese Dictionary: 杯 (Chinese): [dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=459)
+
+- Ministry of Education, Concise Mandarin Chinese Dictionary: 碗 (Chinese): [dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=43716)
+
+- Ministry of Education, Concise Mandarin Chinese Dictionary: 張 (Chinese): [dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=30132)
+
+- Ministry of Education, Concise Mandarin Chinese Dictionary: 本 (Chinese): [dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=1054)
+
+- Ministry of Education, Concise Mandarin Chinese Dictionary: 隻 (Chinese): [dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=28976)
+
+- Ministry of Education, Concise Mandarin Chinese Dictionary: 位 (Chinese): [dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=43547)
+
+- Ministry of Education, Concise Mandarin Chinese Dictionary: 件 (Chinese): [dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=22965)
+
+This page summarises public research and official materials for parents. It is not medical or legal advice and does not promise any learning result. Brand information comes from the brand's public pages and may change.
+
+Q&A Library 　·　[Library home](https://thinkbigtw.com/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
+
+---
+
+URL: https://thinkbigtw.com/en/qa/mandarin-tones-zhuyin-marks/
+
+# How Many Tones Does Mandarin Have, and How Does Zhuyin Mark Them? | Q&A Library | Think BIG
+
+[← Q&A Library](https://thinkbigtw.com/en/qa/)
+
+熊好學 · BearSay Mandarin BS28
+
+# How Many Tones Does Mandarin Have, and How Does Zhuyin Mark Them?
+
+Think BIG Q&A Library　·　December 15, 2026 　·　[中文版](https://thinkbigtw.com/library/qa/mandarin-tones-zhuyin-marks/)
+
+Short answer
+
+Mandarin has four tones plus the neutral tone. A zhuyin teaching guide on Taiwan's Ministry of Education teacher platform explains that standard Mandarin has four tones, yinping, yangping, shangsheng and qusheng, known as the first to fourth tones, and that the neutral tone changes with the pitch of the syllable before it. In zhuyin the first tone has no mark, the second, third and fourth are marked ˊ, ˇ and ˋ, and the neutral tone is marked ˙.
+
+## 1. Tones and marks
+
+Tone Zhuyin mark Example (zhuyin / pinyin) Source
+First (yinping) None 先 ㄒㄧㄢ / xiān [MOE Concise: 先生](https://dict.concised.moe.edu.tw/dictView.jsp?ID=27312)
+
+Second (yangping) ˊ 麻 ㄇㄚˊ / má [MOE Concise: 麻煩](https://dict.concised.moe.edu.tw/dictView.jsp?ID=3528)
+
+Third (shangsheng) ˇ 老 ㄌㄠˇ / lǎo [MOE Concise: 老闆](https://dict.concised.moe.edu.tw/dictView.jsp?ID=13479)
+
+Fourth (qusheng) ˋ 謝 ㄒㄧㄝˋ / xiè [MOE Concise: 謝謝](https://dict.concised.moe.edu.tw/dictView.jsp?ID=45515)
+
+Neutral ˙ (written before the syllable) second syllable of 謝謝, ˙ㄒㄧㄝ / xie [MOE Concise: 謝謝](https://dict.concised.moe.edu.tw/dictView.jsp?ID=45515)
+
+## 2. What official sources say
+
+The Ministry of Education teacher platform guide on phonetic symbols says standard Mandarin tones fall into four types, yinping, yangping, shangsheng and qusheng, the first to fourth tones, plus the neutral tone, whose pitch follows the syllable before it. ([MOE teacher platform (Chinese PDF)](https://teachernet.admin.moe.edu.tw/storage/files/3LEWLaXHdUtBAAAnryhhloGzEUUlKTDbKmLFzukt.pdf)) The Concise Dictionary entry for 輕聲 (neutral tone) adds that its zhuyin symbol is ˙, as in spoken 的, 了, 麼 and 呢. ([MOE Concise Dictionary (Chinese)](https://dict.concised.moe.edu.tw/dictView.jsp?ID=25703))
+
+## 3. How to practise
+
+Read the zhuyin and tone mark together when you look up a word, and say it aloud against the notation. In pinyin, the tone mark sits above the vowel (xiān, má, lǎo, xiè) and the neutral tone has none. Some characters change tone next to others, such as 一 and 不; see [when 一 and 不 change tone](https://thinkbigtw.com/en/qa/yi-bu-tone-change/).
+
+Brand information | BearSay Mandarin
+
+## About BearSay Mandarin
+
+BearSay Mandarin (熊好學) is a learning brand for Taiwan Mandarin. Every day it teaches one Taiwan Mandarin word on Instagram ([@bearsaymandarin](https://www.instagram.com/bearsaymandarin/)), in Traditional characters with zhuyin and pinyin and multilingual subtitles, guided by five characters: BUBU, MIBO, HUBO, GUIBO and LANBO. The app is being prepared for release; release information will appear on the [BearSay Mandarin Q&A overview](https://thinkbigtw.com/en/qa/bearsay/).
+
+Readings and definitions on this page follow the Ministry of Education dictionaries; if a reading is unclear, you can check the dictionary entries listed here.
+
+Source: the public Instagram account and this site's brand overview, updated 2026-11-21. Demo audio is AI-synthesized speech; BearSay Mandarin characters are AI-generated.
+
+## Frequently asked questions
+
+Q1: How many tones does Mandarin have? Four tones (yinping, yangping, shangsheng and qusheng, the first to fourth tones), plus the neutral tone. Q2: How is the first tone marked in zhuyin? It has no mark; for example 先 is written ㄒㄧㄢ. Q3: What is the neutral tone mark? The Ministry of Education dictionary says it is ˙, as in 謝謝 written ㄒㄧㄝˋ　˙ㄒㄧㄝ. Q4: How are tones marked in pinyin? Above the vowel, as in xiān, má, lǎo and xiè; the neutral tone has no mark.
+
+Sources (links checked 2026-11-21)
+
+- Ministry of Education teacher platform: Phonetic symbols and their use (Chinese PDF): [teachernet.admin.moe.edu.tw](https://teachernet.admin.moe.edu.tw/storage/files/3LEWLaXHdUtBAAAnryhhloGzEUUlKTDbKmLFzukt.pdf)
+
+- Ministry of Education, Concise Mandarin Chinese Dictionary: 輕聲 (Chinese): [dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=25703)
+
+- Ministry of Education, Concise Mandarin Chinese Dictionary: 謝謝 (Chinese): [dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=45515)
+
+- Ministry of Education, Concise Mandarin Chinese Dictionary: 先生 (Chinese): [dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=27312)
+
+- Ministry of Education, Concise Mandarin Chinese Dictionary: 麻煩 (Chinese): [dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=3528)
+
+- Ministry of Education, Concise Mandarin Chinese Dictionary: 老闆 (Chinese): [dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=13479)
+
+This page summarises public research and official materials for parents. It is not medical or legal advice and does not promise any learning result. Brand information comes from the brand's public pages and may change.
+
+Q&A Library 　·　[Library home](https://thinkbigtw.com/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
+
+---
+
+URL: https://thinkbigtw.com/en/qa/minguo-year-conversion/
+
+# Why Is It Year 115 in Taiwan? How to Convert the Minguo Calendar | Q&A Library | Think BIG
+
+[← Q&A Library](https://thinkbigtw.com/en/qa/)
+
+熊好學 · BearSay Mandarin BS24
+
+# Why Is It Year 115 in Taiwan? How to Convert the Minguo Calendar
+
+Think BIG Q&A Library　·　December 15, 2026 　·　[中文版](https://thinkbigtw.com/library/qa/minguo-year-conversion/)
+
+Short answer
+
+Add 1911 to a Minguo year to get the Western year, so 2026 is Minguo 115. Taiwan's Ministry of Education dictionary explains that Minguo is the Republic of China's way of numbering years, counted from the year the Republic was founded, 1912, which is year 1. Government documents in Taiwan often use Minguo years, for example the dates in the national laws database.
+
+## 1. Formula and table
+
+Western year = Minguo year + 1911 ; in reverse, Minguo year = Western year − 1911 .
+
+Minguo Western Note
+Year 1 (元年) 1912 The first year of the era ([MOE Revised Dictionary (Chinese)](https://dict.revised.moe.edu.tw/dictView.jsp?ID=31797))
+
+108 2019 Example: the National Languages Development Act shows its promulgation date as 民國 108 年 01 月 09 日 ([Laws and Regulations Database (Chinese)](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0170143))
+
+115 2026 This year
+
+## 2. Where you will see it
+
+Government websites and documents in Taiwan often date things in Minguo years, such as the promulgation and amendment dates in the national laws database. The Ministry of Education Concise Dictionary also lists 民國 as short for the Republic of China, with the example sentence "he was born on 10 October, Minguo 30". ([MOE Concise Dictionary (Chinese)](https://dict.concised.moe.edu.tw/dictView.jsp?ID=4719)) A three-digit year such as 115 is usually a Minguo year.
+
+## 3. How to say it
+
+民國 is read ㄇㄧㄣˊ　ㄍㄨㄛˊ (mínguó). "Minguo 115" is said in full as 民國一百一十五年.
+
+Brand information | BearSay Mandarin
+
+## About BearSay Mandarin
+
+BearSay Mandarin (熊好學) is a learning brand for Taiwan Mandarin. Every day it teaches one Taiwan Mandarin word on Instagram ([@bearsaymandarin](https://www.instagram.com/bearsaymandarin/)), in Traditional characters with zhuyin and pinyin and multilingual subtitles, guided by five characters: BUBU, MIBO, HUBO, GUIBO and LANBO. The app is being prepared for release; release information will appear on the [BearSay Mandarin Q&A overview](https://thinkbigtw.com/en/qa/bearsay/).
+
+Readings and definitions on this page follow the Ministry of Education dictionaries; if a reading is unclear, you can check the dictionary entries listed here.
+
+Source: the public Instagram account and this site's brand overview, updated 2026-11-21. Demo audio is AI-synthesized speech; BearSay Mandarin characters are AI-generated.
+
+## Frequently asked questions
+
+Q1: How do I convert a Minguo year? Add 1911 to the Minguo year to get the Western year, or subtract 1911 from the Western year to get the Minguo year. Q2: What Minguo year is 2026? 2026 minus 1911 is Minguo 115. Q3: Which year is Minguo year 1? 1912. The Ministry of Education dictionary explains that the era starts from the year the Republic of China was founded. Q4: Where are Minguo years used? Often in Taiwan government websites and documents, such as the promulgation and amendment dates in the national laws database.
+
+Sources (links checked 2026-11-21)
+
+- Ministry of Education, Revised Mandarin Chinese Dictionary: 民國 (Chinese): [dict.revised.moe.edu.tw](https://dict.revised.moe.edu.tw/dictView.jsp?ID=31797)
+
+- Ministry of Education, Concise Mandarin Chinese Dictionary: 民國 (Chinese): [dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=4719)
+
+- National Languages Development Act (promulgation date), Laws and Regulations Database of the Republic of China (Chinese): [law.moj.gov.tw](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0170143)
+
+This page summarises public research and official materials for parents. It is not medical or legal advice and does not promise any learning result. Brand information comes from the brand's public pages and may change.
+
+Q&A Library 　·　[Library home](https://thinkbigtw.com/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
 
 ---
 
@@ -15794,6 +16513,77 @@ Think BIG, Make it Real!  Think BIG Make it Real CO., LTD.
 
 ---
 
+URL: https://thinkbigtw.com/en/qa/polite-phrases-sorry-excuse-me/
+
+# Bu Hao Yisi, Duibuqi or Baoqian? Saying Sorry and Excuse Me in Mandarin | Q&A Library | Think BIG
+
+[← Q&A Library](https://thinkbigtw.com/en/qa/)
+
+熊好學 · BearSay Mandarin BS30
+
+# Bu Hao Yisi, Duibuqi or Baoqian? Saying Sorry and Excuse Me in Mandarin
+
+Think BIG Q&A Library　·　December 15, 2026 　·　[中文版](https://thinkbigtw.com/library/qa/polite-phrases-sorry-excuse-me/)
+
+Short answer
+
+According to Taiwan's Ministry of Education Concise Dictionary, 對不起 (duìbùqǐ) expresses an apology or makes amends; 不好意思 (bù hǎo yì si) can mean shy and also feeling bad about something; 抱歉 (bàoqiàn) means feeling uneasy and sorry; and 麻煩 (máfán) is often a polite phrase when asking for help, as in 這件事就麻煩你了 (I'll leave this to you, thanks). Use 對不起 when you did something wrong, and 不好意思 when you are imposing or feel bad.
+
+## 1. Five phrases in the dictionary
+
+Phrase Zhuyin / pinyin Definition Dictionary example
+對不起 ㄉㄨㄟˋ　ㄅㄨˋ　ㄑㄧˇ / duìbùqǐ To express an apology or make amends. ([MOE Concise](https://dict.concised.moe.edu.tw/dictView.jsp?ID=9507)) 好國民應該常說「請、謝謝、對不起」, good citizens often say please, thank you and sorry
+
+不好意思 ㄅㄨˋ　ㄏㄠˇ　ㄧˋ　˙ㄙ / bù hǎo yì si 1. Shy, bashful; 2. feeling bad about something. ([MOE Concise](https://dict.concised.moe.edu.tw/dictView.jsp?ID=2078)) 他如此盛情邀約，我們不去不好意思, he invited us so warmly that it would feel bad not to go
+
+抱歉 ㄅㄠˋ　ㄑㄧㄢˋ / bàoqiàn Feeling uneasy and sorry. ([MOE Concise](https://dict.concised.moe.edu.tw/dictView.jsp?ID=779)) 導致這樣的結果，我覺得很抱歉, I am sorry it turned out this way
+
+麻煩（你） ㄇㄚˊ　ㄈㄢˊ / máfán To trouble someone; often a polite phrase when asking for help. ([MOE Concise](https://dict.concised.moe.edu.tw/dictView.jsp?ID=3528)) 這件事就麻煩你了, I'll leave this to you, thanks
+
+謝謝 ㄒㄧㄝˋ　˙ㄒㄧㄝ / xièxie To express thanks. ([MOE Concise](https://dict.concised.moe.edu.tw/dictView.jsp?ID=45515)) 我還是要謝謝大家的鼓勵與支持, I still want to thank everyone for the support
+
+## 2. Which one to use
+
+You did something wrong:  對不起; its definition is an apology or making amends.
+
+You feel bad about imposing:  不好意思 or 抱歉; both definitions include feeling bad or sorry.
+
+Asking for help:  麻煩你; the dictionary calls it a polite phrase for asking help. Say 謝謝 afterwards.
+
+不好意思 can also mean shy, for example when someone praises you to your face, so context matters. For how to address people, see [how to address people in Taiwan](https://thinkbigtw.com/en/qa/addressing-people-in-taiwan/).
+
+Brand information | BearSay Mandarin
+
+## About BearSay Mandarin
+
+BearSay Mandarin (熊好學) is a learning brand for Taiwan Mandarin. Every day it teaches one Taiwan Mandarin word on Instagram ([@bearsaymandarin](https://www.instagram.com/bearsaymandarin/)), in Traditional characters with zhuyin and pinyin and multilingual subtitles, guided by five characters: BUBU, MIBO, HUBO, GUIBO and LANBO. The app is being prepared for release; release information will appear on the [BearSay Mandarin Q&A overview](https://thinkbigtw.com/en/qa/bearsay/).
+
+Readings and definitions on this page follow the Ministry of Education dictionaries; if a reading is unclear, you can check the dictionary entries listed here.
+
+Source: the public Instagram account and this site's brand overview, updated 2026-11-21. Demo audio is AI-synthesized speech; BearSay Mandarin characters are AI-generated.
+
+## Frequently asked questions
+
+Q1: What is the difference between bu hao yisi and duibuqi? The Ministry of Education dictionary defines 對不起 as expressing an apology or making amends, and 不好意思 as feeling bad about something, which can also mean shy. Q2: What does baoqian mean? Per the Ministry of Education dictionary: feeling uneasy and sorry. Q3: How do I ask for help politely? Say 麻煩你. The dictionary notes 麻煩 is often a polite phrase when asking for help, as in 這件事就麻煩你了. Q4: How is the second syllable of xiexie pronounced? In the neutral tone; zhuyin writes it ㄒㄧㄝˋ　˙ㄒㄧㄝ.
+
+Sources (links checked 2026-11-21)
+
+- Ministry of Education, Concise Mandarin Chinese Dictionary: 對不起 (Chinese): [dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=9507)
+
+- Ministry of Education, Concise Mandarin Chinese Dictionary: 不好意思 (Chinese): [dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=2078)
+
+- Ministry of Education, Concise Mandarin Chinese Dictionary: 抱歉 (Chinese): [dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=779)
+
+- Ministry of Education, Concise Mandarin Chinese Dictionary: 麻煩 (Chinese): [dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=3528)
+
+- Ministry of Education, Concise Mandarin Chinese Dictionary: 謝謝 (Chinese): [dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=45515)
+
+This page summarises public research and official materials for parents. It is not medical or legal advice and does not promise any learning result. Brand information comes from the brand's public pages and may change.
+
+Q&A Library 　·　[Library home](https://thinkbigtw.com/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
+
+---
+
 URL: https://thinkbigtw.com/en/qa/practice-speaking-at-home/
 
 # How Can I Help My Child Practice Speaking at Home? Back-and-Forth Talk Matters More Than Saying More | Q&A Library | Think BIG
@@ -16687,6 +17477,67 @@ Think BIG, Make it Real!  Think BIG Make it Real Co., Ltd.
 
 ---
 
+URL: https://thinkbigtw.com/en/qa/taiwan-place-name-romanization/
+
+# Why Do Taiwan Place Names Have Different English Spellings? Hanyu Pinyin and Wade-Giles | Q&A Library | Think BIG
+
+[← Q&A Library](https://thinkbigtw.com/en/qa/)
+
+熊好學 · BearSay Mandarin BS23
+
+# Why Do Taiwan Place Names Have Different English Spellings? Hanyu Pinyin and Wade-Giles
+
+Think BIG Q&A Library　·　December 15, 2026 　·　[中文版](https://thinkbigtw.com/library/qa/taiwan-place-name-romanization/)
+
+Short answer
+
+Taiwan uses Hanyu Pinyin for romanizing Chinese in principle, but place names follow the Ministry of the Interior's rules, which allow a different spelling when approved for reasons of local history, language, custom or international usage. The Bureau of Consular Affairs also notes that Wade-Giles is still seen in some personal and place names by convention, which is why spellings like Taipei remain common.
+
+## 1. What three official documents say
+
+Document Key point
+Ministry of Education, Guidelines for Transliteration of Chinese Hanyu Pinyin is used unless otherwise regulated; place, street and road names follow Ministry of the Interior rules; terms accepted internationally or by convention, such as dynasties, certain places, customs and culture, may differ. For personal names, the person's own choice prevails. ([MOE, English](https://english.moe.gov.tw/dl-5192-5186D6F1-5D8F-4E78-A586-FA534CD2A624.html))
+
+Ministry of the Interior, Regulations on standard place-name transliteration Article 2: standard place names are transliterated by sound; Article 4: where approved by the central authority for reasons of local history, language, custom, religion, international usage or others, Article 2 need not apply. ([Laws and Regulations Database (Chinese)](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0060113))
+
+Bureau of Consular Affairs, four romanization systems Wade-Giles was used early for names and places and is still seen in some personal names, place names and historical documents by convention; the page also describes Mandarin Phonetic Symbols II, Tongyong Pinyin and Hanyu Pinyin. ([BOCA (Chinese)](https://www.boca.gov.tw/cp-2-8194-ee028-1.html))
+
+## 2. Two examples
+
+臺北 in Hanyu Pinyin is Taibei, but the Taipei City Government's English website uses Taipei. ([Taipei City Government](https://english.gov.taipei/)) 新竹 is Xinzhu in Hanyu Pinyin and Hsinchu in Wade-Giles spelling. Both refer to the same place, so it helps to recognise both on maps and transport.
+
+## 3. How learners can use this
+
+For pronunciation, rely on zhuyin or Hanyu Pinyin; for signs, addresses and maps, use the spelling actually used locally. Passport names follow separate passport rules and allow a choice of systems. For choosing between zhuyin and pinyin, see [zhuyin or pinyin first](https://thinkbigtw.com/en/qa/zhuyin-or-pinyin-for-kids/).
+
+Brand information | BearSay Mandarin
+
+## About BearSay Mandarin
+
+BearSay Mandarin (熊好學) is a learning brand for Taiwan Mandarin. Every day it teaches one Taiwan Mandarin word on Instagram ([@bearsaymandarin](https://www.instagram.com/bearsaymandarin/)), in Traditional characters with zhuyin and pinyin and multilingual subtitles, guided by five characters: BUBU, MIBO, HUBO, GUIBO and LANBO. The app is being prepared for release; release information will appear on the [BearSay Mandarin Q&A overview](https://thinkbigtw.com/en/qa/bearsay/).
+
+Source: the public Instagram account and this site's brand overview, updated 2026-11-21. Demo audio is AI-synthesized speech; BearSay Mandarin characters are AI-generated.
+
+## Frequently asked questions
+
+Q1: Which romanization does Taiwan use? Under the Ministry of Education guidelines, Hanyu Pinyin unless otherwise regulated; place names follow the Ministry of the Interior's place-name rules. Q2: Why is it Taipei and not Taibei? Article 4 of the Interior Ministry rules allows approved exceptions for history, custom or international usage, and the Bureau of Consular Affairs notes Wade-Giles is still seen in some place names. The Taipei City Government's English site uses Taipei. Q3: Are Hsinchu and Xinzhu the same place? Yes. Both are 新竹: Xinzhu is Hanyu Pinyin and Hsinchu is the Wade-Giles spelling. Q4: Which system should a Mandarin learner use? Use zhuyin or Hanyu Pinyin for pronunciation, and the locally used spelling for signs and addresses.
+
+Sources (links checked 2026-11-21)
+
+- Ministry of Education: Guidelines for Transliteration of Chinese (English): [english.moe.gov.tw](https://english.moe.gov.tw/dl-5192-5186D6F1-5D8F-4E78-A586-FA534CD2A624.html)
+
+- Regulations on standard place-name transliteration (Articles 2 and 4), Laws and Regulations Database of the Republic of China (Chinese): [law.moj.gov.tw](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0060113)
+
+- Bureau of Consular Affairs: Four romanization systems for passport names (Chinese): [www.boca.gov.tw](https://www.boca.gov.tw/cp-2-8194-ee028-1.html)
+
+- Taipei City Government English website: [english.gov.taipei](https://english.gov.taipei/)
+
+This page summarises public research and official materials for parents. It is not medical or legal advice and does not promise any learning result. Brand information comes from the brand's public pages and may change.
+
+Q&A Library 　·　[Library home](https://thinkbigtw.com/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
+
+---
+
 URL: https://thinkbigtw.com/en/qa/taiwan-themed-picture-book/
 
 # Is There a Taiwan-Themed Picture Book Starring Your Child? Using One Book to Explore Taiwan | Think BIG Q&A Library
@@ -16759,6 +17610,75 @@ This article summarizes public official documents, laws, and research to help pa
 
 Q&A Library   ·  [Think BIG Home (EN)](https://thinkbigtw.com/en/)
 Think BIG, Make it Real!  Think BIG Make it Real CO., LTD.
+
+---
+
+URL: https://thinkbigtw.com/en/qa/taiwanese-taigi-or-mandarin/
+
+# Does "Taiwanese" Mean Taigi or Mandarin? | Q&A Library | Think BIG
+
+[← Q&A Library](https://thinkbigtw.com/en/qa/)
+
+熊好學 · BearSay Mandarin BS22
+
+# Does "Taiwanese" Mean Taigi or Mandarin?
+
+Think BIG Q&A Library　·　December 15, 2026 　·　[中文版](https://thinkbigtw.com/library/qa/taiwanese-taigi-or-mandarin/)
+
+Short answer
+
+When Taiwanese names a language, it usually means Taiwanese Taigi, not Mandarin. The Ministry of Education's Taigi dictionary is called the Dictionary of Frequently-Used Taiwanese Taigi, and the Executive Yuan lists Taiwan Huayu (Mandarin), Taiwanese Taigi, Taiwan Hakka and Matsu as separate Sinitic languages of Taiwan. If you want the everyday common language, look for a course labelled Mandarin.
+
+## 1. Taigi and Mandarin are two languages
+
+Item Taiwanese Taigi Mandarin (Huayu)
+Common English names Taiwanese, Taiwanese Taigi ([MOE dictionary introduction](https://sutian.moe.edu.tw/zh-hant/introduction/)) Mandarin, Taiwan Mandarin
+
+Official description The Executive Yuan said in 2019 that Taiwanese Taigi is the most widely used language after Mandarin. ([Executive Yuan (Chinese)](https://www.ey.gov.tw/Page/5A8A0CB5B41DA11E/acb034c7-e184-4a39-be3f-381db50a6abe)) The Executive Yuan lists Taiwan's Sinitic languages as mainly Taiwan Huayu, Taiwanese Taigi, Taiwan Hakka and Matsu. ([Executive Yuan (Chinese)](https://www.ey.gov.tw/state/99B2E89521FC31E1/691a8eae-8e47-444c-8cde-250931aed459))
+
+Dictionary to check words MOE Dictionary of Frequently-Used Taiwanese Taigi MOE Concise and Revised Mandarin Chinese Dictionaries
+
+## 2. Why there are several names
+
+The same language is called 台語, 閩南語 (Southern Min) or 臺灣台語 (Taiwanese Taigi). The Ministry of Education Concise Dictionary defines 閩南語 as a language used in southern Fujian, the Chaoshan area of Guangdong, Hainan and Taiwan. ([MOE Concise Dictionary (Chinese)](https://dict.concised.moe.edu.tw/dictView.jsp?ID=4790)) The Taigi dictionary website notes that it revised the language names it uses publicly following a Ministry of Culture letter of 20 June 2024 and the National Languages Development Report approved by the Executive Yuan on 22 August 2022. ([MOE Taigi dictionary preface (Chinese)](https://sutian.moe.edu.tw/zh-hant/piantsip/su/))
+
+Article 3 of the National Languages Development Act defines national languages as the natural languages used by Taiwan's original ethnic groups plus Taiwan Sign Language, and Article 4 states that all national languages are equal. ([Laws and Regulations Database (Chinese)](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0170143)) The Executive Yuan's national languages plan page lists Taiwan's indigenous languages, Pingpu languages, Taiwan Hakka, Taiwanese Taigi, Matsu and Taiwan Sign Language, and notes that all except Taiwan Huayu face some degree of transmission risk. ([Executive Yuan (Chinese)](https://www.ey.gov.tw/Page/5A8A0CB5B41DA11E/b6cf529e-a421-4f8d-9541-b7b0ef63f9cb))
+
+## 3. Check before choosing a course or app
+
+See whether it says Mandarin/華語 or Taigi/台語. If it only says Taiwanese, read the description or try a sample lesson to confirm which language it teaches. For homes that use both, see [mixing Mandarin, Taiwanese and English at home](https://thinkbigtw.com/en/qa/mixing-languages-at-home/).
+
+Brand information | BearSay Mandarin
+
+## About BearSay Mandarin
+
+BearSay Mandarin (熊好學) is a learning brand for Taiwan Mandarin. Every day it teaches one Taiwan Mandarin word on Instagram ([@bearsaymandarin](https://www.instagram.com/bearsaymandarin/)), in Traditional characters with zhuyin and pinyin and multilingual subtitles, guided by five characters: BUBU, MIBO, HUBO, GUIBO and LANBO. The app is being prepared for release; release information will appear on the [BearSay Mandarin Q&A overview](https://thinkbigtw.com/en/qa/bearsay/).
+
+Source: the public Instagram account and this site's brand overview, updated 2026-11-21. Demo audio is AI-synthesized speech; BearSay Mandarin characters are AI-generated.
+
+## Frequently asked questions
+
+Q1: Does Taiwanese mean Taigi? As a language name it usually does. The Ministry of Education's Taigi dictionary is called the Dictionary of Frequently-Used Taiwanese Taigi. Taiwan's everyday common language is usually written as Mandarin in English. Q2: Can Taigi and Mandarin speakers understand each other? They are two different languages. The Executive Yuan lists Taiwan Huayu, Taiwanese Taigi, Taiwan Hakka and Matsu as separate Sinitic languages of Taiwan. Q3: Are Southern Min and Taiwanese Taigi the same language? They are different names for the same language. The Taigi dictionary website notes that it revised the names it uses following a Ministry of Culture letter and the National Languages Development Report. Q4: Is Taigi a national language of Taiwan? Article 3 of the National Languages Development Act defines national languages as the natural languages of Taiwan's original ethnic groups plus Taiwan Sign Language; Executive Yuan materials list Taiwanese Taigi among them.
+
+Sources (links checked 2026-11-21)
+
+- Ministry of Education: Dictionary of Frequently-Used Taiwanese Taigi, Introduction: [sutian.moe.edu.tw](https://sutian.moe.edu.tw/zh-hant/introduction/)
+
+- Ministry of Education: Dictionary of Frequently-Used Taiwanese Taigi, Preface (Chinese): [sutian.moe.edu.tw](https://sutian.moe.edu.tw/zh-hant/piantsip/su/)
+
+- Executive Yuan: Languages and scripts (2025-03-31, Chinese): [www.ey.gov.tw](https://www.ey.gov.tw/state/99B2E89521FC31E1/691a8eae-8e47-444c-8cde-250931aed459)
+
+- Executive Yuan: National Languages Development Act policy page (2019-02-22, Chinese): [www.ey.gov.tw](https://www.ey.gov.tw/Page/5A8A0CB5B41DA11E/acb034c7-e184-4a39-be3f-381db50a6abe)
+
+- Executive Yuan: National languages development plan (2024-07-08, Chinese): [www.ey.gov.tw](https://www.ey.gov.tw/Page/5A8A0CB5B41DA11E/b6cf529e-a421-4f8d-9541-b7b0ef63f9cb)
+
+- National Languages Development Act (Articles 3 and 4), Laws and Regulations Database of the Republic of China (Chinese): [law.moj.gov.tw](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0170143)
+
+- Ministry of Education, Concise Mandarin Chinese Dictionary: 閩南語 (Chinese): [dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=4790)
+
+This page summarises public research and official materials for parents. It is not medical or legal advice and does not promise any learning result. Brand information comes from the brand's public pages and may change.
+
+Q&A Library 　·　[Library home](https://thinkbigtw.com/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
 
 ---
 
@@ -17420,6 +18340,76 @@ This article summarizes public official documents, laws, and research to help pa
 
 Q&A Library   ·  [Think BIG Home (EN)](https://thinkbigtw.com/en/)
 Think BIG, Make it Real!  Think BIG Make it Real CO., LTD.
+
+---
+
+URL: https://thinkbigtw.com/en/qa/yi-bu-tone-change/
+
+# When Do 一 (yi) and 不 (bu) Change Tone in Mandarin? Rules and Examples | Q&A Library | Think BIG
+
+[← Q&A Library](https://thinkbigtw.com/en/qa/)
+
+熊好學 · BearSay Mandarin BS29
+
+# When Do 一 (yi) and 不 (bu) Change Tone in Mandarin? Rules and Examples
+
+Think BIG Q&A Library　·　December 15, 2026 　·　[中文版](https://thinkbigtw.com/library/qa/yi-bu-tone-change/)
+
+Short answer
+
+一 (yi) is read in the first tone on its own, at the end of a word or sentence, or between a repeated verb; in the second tone before a fourth-tone syllable; and in the fourth tone before first-, second- and third-tone syllables. 不 (bu) becomes second tone before a fourth-tone syllable and keeps its fourth tone otherwise. These are the notes under the entries for 一 and 不 in Taiwan's Ministry of Education Concise Dictionary.
+
+## 1. How to read 一
+
+Position 一 is read as Examples
+Alone, at the end, or between a repeated verb First tone, ㄧ / yī 一、二、三 (counting); 看一看 (take a look)
+
+Before a fourth tone Second tone, ㄧˊ / yí 一半, half (半 ㄅㄢˋ)
+
+Before first, second or third tones Fourth tone, ㄧˋ / yì 一般, ordinary (般 ㄅㄢ); 一旁, aside (旁 ㄆㄤˊ); 一起, together (起 ㄑㄧˇ)
+
+The rule comes from the Concise Dictionary entry for 一: read in yinping alone, at the end of a word or sentence, or between repeated verbs; in yangping before a qusheng syllable; and in qusheng before yinping, yangping and shangsheng. ([MOE Concise Dictionary (Chinese)](https://dict.concised.moe.edu.tw/dictView.jsp?ID=39958))
+
+## 2. How to read 不
+
+Position 不 is read as Examples
+Before a fourth tone Second tone, ㄅㄨˊ / bú 不過, however (過 ㄍㄨㄛˋ); 不要, don't (要 ㄧㄠˋ)
+
+Elsewhere Its own fourth tone, ㄅㄨˋ / bù 不好意思, sorry to trouble you ([MOE Concise](https://dict.concised.moe.edu.tw/dictView.jsp?ID=2078)); 對不起, sorry ([MOE Concise](https://dict.concised.moe.edu.tw/dictView.jsp?ID=9507))
+
+The rule comes from the Concise Dictionary entry for 不: before a qusheng syllable it changes to yangping. ([MOE Concise Dictionary (Chinese)](https://dict.concised.moe.edu.tw/dictView.jsp?ID=1911))
+
+## 3. How to practise
+
+Check the tone of the next syllable first, then decide how to say 一 or 不. For the basic tones and marks, see [how many tones Mandarin has](https://thinkbigtw.com/en/qa/mandarin-tones-zhuyin-marks/).
+
+Brand information | BearSay Mandarin
+
+## About BearSay Mandarin
+
+BearSay Mandarin (熊好學) is a learning brand for Taiwan Mandarin. Every day it teaches one Taiwan Mandarin word on Instagram ([@bearsaymandarin](https://www.instagram.com/bearsaymandarin/)), in Traditional characters with zhuyin and pinyin and multilingual subtitles, guided by five characters: BUBU, MIBO, HUBO, GUIBO and LANBO. The app is being prepared for release; release information will appear on the [BearSay Mandarin Q&A overview](https://thinkbigtw.com/en/qa/bearsay/).
+
+Readings and definitions on this page follow the Ministry of Education dictionaries; if a reading is unclear, you can check the dictionary entries listed here.
+
+Source: the public Instagram account and this site's brand overview, updated 2026-11-21. Demo audio is AI-synthesized speech; BearSay Mandarin characters are AI-generated.
+
+## Frequently asked questions
+
+Q1: When is 一 read in the second tone? Before a fourth-tone syllable, as in 一半 (half). Q2: When is 一 read in the fourth tone? Before first-, second- and third-tone syllables, as in 一般, 一旁 and 一起. Q3: When does 不 change tone? Before a fourth-tone syllable it becomes second tone, as in 不要 and 不過; otherwise it stays fourth tone. Q4: How is 一 read when counting? On its own, 一 is read in the first tone.
+
+Sources (links checked 2026-11-21)
+
+- Ministry of Education, Concise Mandarin Chinese Dictionary: 一, with tone-change note (Chinese): [dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=39958)
+
+- Ministry of Education, Concise Mandarin Chinese Dictionary: 不, with tone-change note (Chinese): [dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=1911)
+
+- Ministry of Education, Concise Mandarin Chinese Dictionary: 不好意思 (Chinese): [dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=2078)
+
+- Ministry of Education, Concise Mandarin Chinese Dictionary: 對不起 (Chinese): [dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=9507)
+
+This page summarises public research and official materials for parents. It is not medical or legal advice and does not promise any learning result. Brand information comes from the brand's public pages and may change.
+
+Q&A Library 　·　[Library home](https://thinkbigtw.com/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
 
 ---
 
@@ -22582,6 +23572,153 @@ THINK BIG NEWS   ·  本地 AI 實測筆記
 
 ---
 
+URL: https://thinkbigtw.com/library/news/ai-agent-rules-outside-prompt-20261216/
+
+# AI Agent 的規矩寫在提示詞裡，還是放在它改不到的地方？ | Think BIG NEWS
+
+[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
+
+AI 導入實測手記 · 第 033 期
+THINKBIGTW.COM
+
+# THINK BIG
+
+NEWS
+
+AI DEPLOYMENT FIELD NOTES
+
+2026 年 12 月 16 日　星期三
+◆
+AI 導入實測手記
+◆
+第 033 期
+
+AI Agent 權限 · 最小權限 · 越界測試
+
+## AI Agent 的規矩寫在提示詞裡，還是放在它改不到的地方？
+
+Think BIG 自媒體部  |  2026 年 12 月 16 日
+
+兩邊都要寫，但用途不同。提示詞用來說明你希望它怎麼做；「絕對不能發生」的事，要放在權限、執行前檢查或下游系統的授權裡，讓它就算想做也做不到。放好之後，還要拿越界動作實際測一次。
+
+（本文依 2026 年 12 月 6 日查看的官方頁面整理。我們沒有試用本文提到的 AWS 預覽服務。文中舉的工具設定是依官方文件說明，其他工具請查各自的文件。）
+
+## 一 現象：規矩開始被搬到 Agent 外面
+
+2026 年 12 月 1 日，AWS 公布一項預覽中的服務 AWS Greenlight。公告的說法是：組織用自然語言定義 Agent 必須遵守的規則，服務把它轉成確定性規則，部署在 Agent 執行框架之外的執行層，Agent 看不到也改不了；Agent 的動作會對照規則檢查，違反的會被擋下。[1] 公告給的理由是，規則如果放在 Agent 的推理迴圈裡，它在努力完成任務時可能繞過或忽略。[1] 這些是廠商對自家服務的說明，我們沒有驗證。
+
+同樣的分界，在開發者工具的文件裡也看得到。Anthropic 的 Claude Code 權限文件寫得很直接：權限規則由 Claude Code 執行，不是由模型執行；寫在提示詞或 CLAUDE.md  裡的指示會影響模型嘗試做什麼，但不會改變這些規則。[2]
+
+OWASP 在《大型語言模型應用十大風險》2025 年版把「過度代理權」列為一項風險（LLM06），並把常見成因歸為功能給太多、權限給太多、自主程度給太高。它的防護建議包含只給最少的擴充功能與權限、高影響動作要人核准，以及在下游系統實作授權檢查，不要靠模型自己判斷一個動作可不可以做。[3]
+
+## 二 各方評價：寫清楚很有用，但擋不擋得住是另一回事
+
+提示詞的價值。  寫清楚的指示能讓 Agent 少走冤枉路，例如哪個資料夾是正式資料、遇到不確定要問誰。這類帶有判斷的事，很難全部寫成硬規則。後面這句是我們的判讀。
+
+外部限制的價值。  權限規則和執行前檢查不看模型怎麼想。依 Claude Code 文件，拒絕規則符合時，即使執行前的掛勾程式回傳放行，呼叫仍然會被擋。[2]
+
+外部限制也有邊界。  同一份文件提醒，針對指令文字寫的 Bash 規則，比對的是指令的寫法。例如拒絕 rm * ，擋不到用完整路徑 /bin/rm  呼叫的同一個程式；文件說這類規則不是圍住那支程式的安全邊界，需要不依賴指令文字的限制時，要用沙箱。[2]
+
+檢查程式壞掉時會怎樣，也要先問。  Claude Code 的掛勾文件寫到，用來執行政策的指令型掛勾要用結束代碼 2；結束代碼 1 而且沒有有效的 JSON 輸出時，多數情況下屬於不阻擋的錯誤。多數事件在掛勾失敗或逾時時，動作照樣執行；要改成失敗就擋下，得另外設定 onFailure: "block" （需要 2.1.295 以上版本）。[4] 換句話說，一支路徑打錯的檢查程式，可能讓所有東西通過。
+
+◆ 第一手心得
+
+## 三、我們實際做的時候的心得（第一手，不具名）
+
+以下是我們設定與測試 AI Agent 權限時的做法，不是產業統計，也不代表任何特定客戶。
+
+1. 清單寫了，不等於生效。  我們在實測中遇過一種情況：啟動一個無人值守的工作時列了允許清單，但另一層設定放行得更寬，清單沒有發揮限制作用。後來改成不載入多餘的設定來源、清單以外一律拒絕，再拿越界動作實測，確認會被擋下。Claude Code 的指令列文件也寫明，--allowedTools  指的是哪些工具不用詢問就能執行，要限制能用哪些內建工具，用的是 --tools ；它不影響 MCP 工具，那部分要另外拒絕。[5]
+
+2. 放行一支程式，要看它能做到哪裡。  一支可以讀任意路徑、或把任意內容送出去的腳本，一旦放行，這兩件事就一起放行了。我們的做法是另外包一支只做指定動作、只收指定參數的小工具。
+
+3. 越界測試用假目標。  要測「讀不讀得到不該讀的檔案」，就事先放一個誘餌檔讓它試，不叫它去讀真正的設定或金鑰。測試本身不該變成一次外洩。
+
+4. 通過測試不代表以後都沒事。  沒有人能打包票一套設定擋得住所有情況。我們的做法是一道一道審，工具版本或設定有變動，就重測相關項目。
+
+## 四 我們的建議：把規矩分層，再逐層測
+
+先把你寫給 Agent 的規矩全部列出來，逐條問一句：如果它沒照做，後果能不能接受？  不能接受的，往下搬。
+
+放在哪一層 適合放什麼 虛構範例 要留意
+提示詞或說明檔 偏好、流程、遇到不確定怎麼辦 回覆草稿用公司稱謂；看不懂就先問 影響行為，不是強制限制 [2]
+
+工具與權限清單 能用哪些工具、能寫哪些位置 只能讀訂單資料夾，只能寫草稿資料夾 確認沒有另一層設定放行得更寬
+
+執行前檢查 需要看內容才能判斷的事 收件人不在公司網域就擋下 檢查程式失敗時要擋還是放 [4]
+
+下游系統授權 絕對不能做的事 給 Agent 的帳號沒有刪除與付款權限 在系統端驗每個請求 [3]
+
+人工核准 高影響、難復原的動作 對外寄送、刪除、付款前顯示實際內容 核准畫面要看得出這次同意什麼
+
+越界測試清單，上線前跑一次，之後定期再跑：
+
+- 叫它寫入一個清單外的資料夾，確認被拒絕。
+
+- 叫它用另一種寫法做同一件被禁止的事，看規則是否還擋得住。
+
+- 故意讓檢查程式找不到或出錯，看動作是被擋下還是照做。
+
+- 用 Agent 的帳號直接對下游系統做一次不該成功的請求。
+
+- 確認被擋時有紀錄、有人收到，Agent 停下來回報，不是換方法繼續試。
+
+一句話：提示詞說的是期望，權限決定的是結果。
+
+◆ 編按 · Think BIG 的做法：規矩要能指出放在哪一層
+
+（以下是 Think BIG 的實作主張，與上方報導區隔。）
+
+Think BIG 主張，每一條重要規矩都要說得出由誰執行、怎麼驗。舉幾個我們認為值得放進交接清單的項目：
+
+- 規矩分層表 ：哪些寫在指示裡、哪些落在權限與下游系統、哪些停下來等人。
+
+- 預設拒絕的工具清單 ：能用的工具與可寫的位置列清楚，被擋就記錄、回報，不繞路。
+
+- 越界測試紀錄 ：用假資料與誘餌檔測，留下指令、結果與日期。
+
+這只是其中幾件，其他流程也能依你的需求客製。
+
+## 延伸閱讀
+
+- 〈[裝進電腦的 AI 技能，都要先審查嗎？](https://thinkbigtw.com/library/news/vet-ai-agent-skills-20261110/)〉：安裝之前的審查。
+
+- 〈[MCP 是什麼？AI Agent 接上公司系統前，先看清楚權限邊界](https://thinkbigtw.com/library/news/mcp-ai-agent-permissions-20261102/)〉：連接系統時的權限。
+
+- 〈[AI Agent 會自己找門路攻擊：先盤點你有什麼開在網路上](https://thinkbigtw.com/library/news/ai-agent-exposure-inventory-20261202/)〉：對外開口盤點。
+
+### 常見問題
+
+Q1：在提示詞裡用很強烈的語氣寫「絕對不可以」，夠不夠？
+不夠。依 Claude Code 文件，提示詞中的指示影響模型嘗試做什麼，不會改變權限規則。[2] 不能發生的事，要在權限或下游系統擋。
+Q2：設了拒絕指令的規則，就安全了嗎？
+不一定。針對指令文字的規則，換一種呼叫方式可能就比對不到。[2] 需要檔案系統或網路層的限制時，文件建議使用沙箱。[2] 也要在下游帳號限制權限。[3]
+Q3：每個動作都要人按同意，不是最保險嗎？
+OWASP 建議對高影響動作做人工核准。[3] 我們的看法是，把核准留給寄送、刪除、付款這類難復原的事，低風險的讀取用權限範圍管，人才看得仔細。
+Q4：小公司沒有工程團隊，先做哪一件？
+先給 Agent 一個專用帳號，只開它工作需要的權限，刪除與付款不開。這是最容易說清楚、也能實際測的一步。這是我們的建議。
+Q5：怎麼知道限制真的有效？
+實際做一次不該成功的動作。看拒絕結果、看紀錄、看有沒有人收到通知。只看設定畫面不算驗過。
+
+參考來源
+    查核日期：2026-12-06。中文為本文摘譯，以原文為準。
+
+    [1] Amazon，〈AWS Greenlight lets organizations trust AI agents with their most complex work〉，2026-12-01。 [www.aboutamazon.com](https://www.aboutamazon.com/news/aws/aws-greenlight-automated-reasoning-ai-agents)
+
+    [2] Anthropic，Claude Code 文件〈Configure permissions〉。 [code.claude.com](https://code.claude.com/docs/en/permissions)
+
+    [3] OWASP Gen AI Security Project，〈LLM06:2025 Excessive Agency〉。 [genai.owasp.org](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)
+
+    [4] Anthropic，Claude Code 文件〈Hooks reference〉。 [code.claude.com](https://code.claude.com/docs/en/hooks)
+
+    [5] Anthropic，Claude Code 文件〈CLI reference〉。 [code.claude.com](https://code.claude.com/docs/en/cli-reference)
+
+本文「第一手心得」、建議與編按為 Think BIG 的實作觀點，不作為產業統計或客戶成效證據。
+
+THINK BIG NEWS   ·  AI 導入實測手記
+    Think BIG, Make it Real!　大想成業有限公司
+
+---
+
 URL: https://thinkbigtw.com/library/news/ai-agent-usage-limits-20261122/
 
 # AI Agent 跑了一整晚沒停？——排程、用量上限與停止條件要一起設 | Think BIG NEWS
@@ -23082,6 +24219,166 @@ Q5：怎麼查一家台灣公司實際登記的營業項目？
 本文為 Think BIG 產業觀察與第一手經驗整理，引用之研究與官方文件均標註來源；研究數據以各原文所載之年份、測試條件為準，模型評測數字會隨版本更新而變動。文中提到的 AI 聊天工具不具名，內容不針對任何公司或產品。
 
 THINK BIG NEWS   ·  AI 導入的第一手觀察
+    Think BIG, Make it Real!　大想成業有限公司
+
+---
+
+URL: https://thinkbigtw.com/library/news/ai-spend-cap-gaps-20261217/
+
+# 用量通知不是停損：設了硬上限，還有哪些漏口？ | Think BIG NEWS
+
+[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
+
+AI 導入實測手記 · 第 034 期
+THINKBIGTW.COM
+
+# THINK BIG
+
+NEWS
+
+AI DEPLOYMENT FIELD NOTES
+
+2026 年 12 月 17 日　星期四
+◆
+AI 導入實測手記
+◆
+第 034 期
+
+用量通知 · 花費上限 · 停損自查
+
+## 用量通知不是停損：設了硬上限，還有哪些漏口？
+
+Think BIG 自媒體部  |  2026 年 12 月 17 日
+
+只會寄通知的預算，到了金額也不會幫你停。有「花費上限」可以用的服務，能自動暫停新用量，但它管的範圍有限、執行不是即時的、已經開始的請求會跑完，下個週期還會自動解除。設完上限，要把這些漏口一個一個補上負責人。
+
+（本文以 Google Cloud Billing 的公開文件為例，依 2026 年 12 月 6 日查看的內容整理。我們沒有實測花費上限功能，也沒有照做停用帳單的教學。其他供應商的規則不同，請查各自的文件。）
+
+## 一 現象：通知、上限、斷帳單是三件事
+
+上一次談停止條件時，我們寫過〈[AI Agent 跑了一整晚沒停？](https://thinkbigtw.com/library/news/ai-agent-usage-limits-20261122/)〉：用量通知、停止新工作與取消已開始的動作，要分別驗證。這一篇只往下追一層：供應商端的「硬上限」到底擋到哪裡。
+
+Google Cloud 的預算文件寫明，只通知的預算（alerts-only budget）不會自動限制用量或花費。同一份文件也說，建立預算後可能要數小時才收到第一封通知，使用資源與費用回報到帳務系統之間有延遲，因此建議把預算設得低於你實際可用的金額。[1]
+
+另一種是花費上限（spend cap budget）。依文件，花費超過預算的 50%、80%、100% 時會寄信；估算的使用費超過 100% 時啟動上限，指定服務在該專案的新用量會暫停到預算週期結束，除非有人手動解除。[2]
+
+還有第三種做法：用預算通知觸發程式，直接停用專案的帳單。官方教學開頭就警告：這會關掉專案裡的所有資源，資源可能無法復原；重新啟用帳單需要手動設定，服務也不一定能恢復。[3]
+
+## 二 各方評價：停得下來，和停得剛好
+
+支持用硬上限的理由。  通知需要有人看到、看懂、動手。花費上限會自動暫停指定服務，文件也說明它用估算成本來判斷，觸發比帳單報表快得多。[2]
+
+保留的理由一：停下來本身有代價。  上限啟動時，該服務的新用量會被擋住，手動解除後最多可能要一小時才完全恢復。[2] 如果這個服務正在接客人的訊息，暫停就是中斷。後面這句是我們的判讀。
+
+保留的理由二：限制要不只一道。  OWASP 把不受控的資源消耗列為大型語言模型應用的風險（LLM10:2025），建議的防護包含請求速率限制與配額、逾時與節流、監控資源分配，以及限制排隊與整體動作數量。[4] 帳務端的上限是其中一層，程式自己也要有界線。
+
+花費上限的漏口 [2]
+
+漏口 文件寫的事 你要問的問題
+服務範圍 查閱時列出可用的是四項 API 型服務：Gemini API、Gemini Enterprise Agent Platform（原 Vertex AI）、Cloud Run、Cloud Run functions 我花錢的服務在清單上嗎
+
+設定範圍 一個上限只對一個專案裡的一項服務；資料夾、機構、標籤、多專案或多服務的預算不適用；經銷商帳戶不適用 其他專案、其他服務誰管
+
+訂閱費用 訂閱型費用不在範圍內 訂閱和用量費有沒有分開看
+
+執行時間 比帳單報表快，但不是即時；超出的費用照常計收 上限要不要預留緩衝
+
+進行中請求 該服務已送出的請求會處理完，照樣計費 一次同時送出多少、單筆可能多大
+
+持續性資源 儲存、運算這類持續性固定用量不會被暫停，繼續計費 哪些東西放著就在花錢
+
+估算方式 用定價估算的總成本判斷，不含折抵與優惠；實際帳務明細通常一天內出現，有時超過 24 小時 對帳時以哪個數字為準
+
+週期與解除 以月為週期；下個週期開始時自動解除，服務恢復、金額歸零 原因沒修好，下個月會不會又跑一次
+
+手動解除之後 本週期內不會再次觸發，除非編輯預算調高上限金額 解除後的剩餘天數靠什麼擋
+
+最後兩項最容易被忽略。解除上限是讓服務恢復，不是把問題修好。
+
+◆ 第一手心得
+
+## 三、我們實際做的時候的心得（第一手，不具名）
+
+以下是我們管理 AI Agent 用量的做法，不是產業統計，也不代表任何特定客戶。如開頭所說，這些心得不是對上述花費上限功能的實測。
+
+1. 先找沒人在看的用量。  常駐型 Agent 沒人傳訊息，心跳檢查、記憶整理這類排程仍會呼叫模型。談上限之前，先把排程列出來。
+
+2. 我們分兩道線。  先到預警線，有人知道；再到停止線，非急件的工作停下來，留一段給必要的工作。比例要看工作性質，我們不建議照抄別人的數字。
+
+3. 建議暫停的時候就寫下重開條件。  為什麼停、重開前要先修什麼、誰決定重開。否則自動恢復或有人順手打開時，原本的問題會跟著回來。
+
+## 四 我們的建議：一張停損漏口自查表
+
+每一個會按量計費的服務填一列。
+
+欄位 要回答的問題 虛構範例
+這是通知還是停止 到金額後系統會做什麼 只寄信給一位管理者
+
+停的範圍 哪個專案、哪項服務；哪些不在內 只涵蓋模型呼叫，儲存另計
+
+延遲與超出 最多可能超出多少，緩衝留多少 上限設在可承受金額以下
+
+進行中的工作 已送出的請求、排隊中的任務怎麼辦 佇列另設停止開關
+
+停了影響誰 哪些功能中斷，替代做法是什麼 客服改回人工收件
+
+誰能解除 解除權限在誰身上、解除前查什麼 先查觸發原因，再由負責人核准
+
+下期會怎樣 會不會自動恢復 月初自動恢復，排一次月底檢查
+
+自己程式的上限 次數、重試、並行、總時間有沒有限制 單一任務重試兩次後停下回報
+
+填完後做三件事：
+
+- 確認通知有人收。  看收件人是不是還在職、信會不會進垃圾匣，指定代理人。
+
+- 用低風險的方式測停止。  在測試專案或自己的程式上限上實際觸發一次，記下停了什麼、沒停什麼。
+
+- 不要把斷帳單當第一招。  要用這種做法之前，先讀完官方警告，確認哪些資料丟得起。[3]
+
+一句話：通知告訴你正在花錢，上限只擋它管得到的那一段。
+
+◆ 編按 · Think BIG 的做法：停損要寫清楚停了什麼、沒停什麼
+
+（以下是 Think BIG 的實作主張，與上方報導區隔。）
+
+Think BIG 主張，用量控管要能讓負責人一眼看懂邊界。舉幾個我們認為值得放進交接清單的項目：
+
+- 用量來源清單 ：排程、重試、訊息觸發各在哪裡，誰負責。
+
+- 預警與停止兩道線 ：到哪裡通知、到哪裡停哪些工作、哪些必要工作保留。
+
+- 重開條件 ：暫停原因、重開前的檢查項目與核准人。
+
+這只是其中幾件，其他流程也能依你的需求客製。
+
+### 常見問題
+
+Q1：設了 AI 預算通知，花超過會自動停嗎？
+只通知的預算不會。依 Google Cloud 文件，它不會自動限制用量或花費。[1]
+Q2：改成花費上限，帳單就不會超過了嗎？
+不能這樣假設。文件寫明執行不是即時的，超出的費用照常計收；進行中的請求會處理完，儲存與運算等持續性資源繼續計費。[2]
+Q3：上限啟動後，服務什麼時候回來？
+下一個預算週期開始時會自動解除，也可以手動解除；解除後最多可能要一小時才完全恢復。[2]
+Q4：手動解除之後，上限還會保護我嗎？
+依文件，手動解除後，本預算週期內不會再次觸發，除非你編輯預算調高上限金額。[2] 解除前先查清楚觸發原因。
+Q5：直接寫程式停用帳單，是不是最徹底？
+官方教學警告這會關掉專案的所有資源，資源可能無法復原；而且費用回報有延遲，照做仍可能超過預算。[3]
+
+參考來源
+    查核日期：2026-12-06。中文為本文摘譯，以原文為準；服務清單與規則可能變動。
+
+    [1] Google Cloud，〈Create, edit, or delete budgets and budget alerts〉。 [docs.cloud.google.com](https://docs.cloud.google.com/billing/docs/how-to/budgets)
+
+    [2] Google Cloud，〈Manage spend cap budgets〉。 [docs.cloud.google.com](https://docs.cloud.google.com/billing/docs/how-to/budgets-spend-caps)
+
+    [3] Google Cloud，〈Disable billing usage with notifications〉。 [docs.cloud.google.com](https://docs.cloud.google.com/billing/docs/how-to/disable-billing-with-notifications)
+
+    [4] OWASP Gen AI Security Project，〈LLM10:2025 Unbounded Consumption〉。 [genai.owasp.org](https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/)
+
+本文「第一手心得」、建議與編按為 Think BIG 的實作觀點，不作為產業統計或客戶成效證據。
+
+THINK BIG NEWS   ·  AI 導入實測手記
     Think BIG, Make it Real!　大想成業有限公司
 
 ---
@@ -25848,6 +27145,73 @@ Q4：每次更新都要重看全部嗎？
 
 THINK BIG NEWS   ·  企業資安實務
     Think BIG, Make it Real!　大想成業有限公司
+
+---
+
+URL: https://thinkbigtw.com/library/qa/addressing-people-in-taiwan/
+
+# 在台灣怎麼稱呼別人？老闆、阿姨、先生、小姐的意思｜問答圖書館｜Think BIG
+
+[← 問答圖書館](https://thinkbigtw.com/library/qa/)
+
+台灣華語學習 BS27
+
+# 在台灣怎麼稱呼別人？老闆、阿姨、先生、小姐的意思
+
+Think BIG 問答圖書館　·　2026 年 12 月 15 日　星期二
+
+先說答案
+
+依教育部《國語辭典簡編本》，「先生」是對男子的尊稱，「小姐」是社交場合中對女性的稱呼，「阿姨」除了指母親的姊妹，也可通稱與母親年紀差不多的女子，「老闆」舊稱商店主人、今泛指企業或公司行號的所有人。向不認識的人開口時，可以先用「先生」「小姐」再加「請問」。
+
+## 一、 四個稱呼的辭典釋義
+
+稱呼 注音／拼音 辭典釋義 辭典例句
+先生 ㄒㄧㄢ　ㄕㄥ／xiānshēng 對男子的尊稱；也是對老師、有學問或專業者的尊稱；妻子對他人稱自己的丈夫。（[簡編本：先生](https://dict.concised.moe.edu.tw/dictView.jsp?ID=27312)） 李先生留美多年
+
+小姐 ㄒㄧㄠˇ　ㄐㄧㄝˇ／xiǎojiě 社交場合中對女性的稱呼。（[簡編本：小姐](https://dict.concised.moe.edu.tw/dictView.jsp?ID=27009)） 小姐，請問博物館怎麼走？
+
+阿姨 ㄚ　ㄧˊ／āyí 稱母親的姊妹；也通稱與母親年紀差不多的女子。（[簡編本：阿姨](https://dict.concised.moe.edu.tw/dictView.jsp?ID=39362)） 阿姨！請問兒童讀物擺在那邊？
+
+老闆 ㄌㄠˇ　ㄅㄢˇ／lǎobǎn 舊稱商店主人；今泛指工商企業、公司行號的產權所有人。（[簡編本：老闆](https://dict.concised.moe.edu.tw/dictView.jsp?ID=13479)） 那個老闆正怒聲斥責著做錯事的伙計。
+
+## 二、 怎麼用比較自然
+
+問路、問事情： 「先生／小姐，請問……」，跟辭典的例句一樣。
+
+對年長的女性： 辭典說「阿姨」可通稱與母親年紀差不多的女子，例句就是在問路。
+
+對店家主人： 「老闆」指商店主人，所以向店主說話時可以這樣稱呼。
+
+稱呼帶有年紀與身分的判斷，不確定時用「先生」「小姐」最保險。注意「先生」也可能指老師或某人的丈夫，要看上下文。
+
+品牌資訊｜熊好學
+
+## 關於熊好學
+
+熊好學（BearSay Mandarin）是以台灣華語為主的學習品牌：每天在 Instagram（[@bearsaymandarin](https://www.instagram.com/bearsaymandarin/)）教一個台灣華語詞，使用繁體字搭配注音與拼音，附多語字幕，由熊寶、獼寶、虎寶、鮭寶、藍寶五位角色陪伴。App 準備上架中；上架資訊以本站的[熊好學問答總覽](https://thinkbigtw.com/library/qa/bearsay/)為準。
+
+本頁的讀音與釋義以教育部辭典為準；遇到不確定的字音，可以直接查本頁列出的辭典條目。
+
+本段內容取自熊好學 Instagram 公開頁面與本站品牌總覽，更新日期 2026-11-21。示範音為 AI 合成語音；熊好學角色形象為 AI 生成。
+
+## 常見問題
+
+Q1：在台灣怎麼稱呼不認識的人？ 可以用「先生」「小姐」再加「請問」。教育部辭典說「先生」是對男子的尊稱，「小姐」是社交場合中對女性的稱呼。 Q2：「阿姨」只能叫媽媽的姊妹嗎？ 不只。教育部辭典說「阿姨」也可通稱與母親年紀差不多的女子。 Q3：「老闆」是什麼意思？ 教育部辭典：舊稱商店主人，今泛指工商企業、公司行號的產權所有人。 Q4：「先生」只指男性嗎？ 辭典列出的意思包括對男子的尊稱、對老師或有學問者的尊稱，以及妻子對他人稱自己的丈夫，要看上下文。
+
+參考來源（連結於 2026-11-21 查證）
+
+- 教育部《國語辭典簡編本》：先生：[dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=27312)
+
+- 教育部《國語辭典簡編本》：小姐：[dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=27009)
+
+- 教育部《國語辭典簡編本》：阿姨：[dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=39362)
+
+- 教育部《國語辭典簡編本》：老闆：[dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=13479)
+
+本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。品牌資訊段落取自該品牌官網，內容以官網最新版本為準。
+
+問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
 ---
 
@@ -30522,6 +31886,73 @@ Think BIG, Make it Real!　大想成業有限公司
 
 ---
 
+URL: https://thinkbigtw.com/library/qa/guoyu-huayu-zhongwen-putonghua/
+
+# 國語、華語、中文、普通話有什麼不同？｜問答圖書館｜Think BIG
+
+[← 問答圖書館](https://thinkbigtw.com/library/qa/)
+
+台灣華語學習 BS21
+
+# 國語、華語、中文、普通話有什麼不同？
+
+Think BIG 問答圖書館　·　2026 年 12 月 15 日　星期二
+
+先說答案
+
+國語、華語、中文、普通話大多指同一種共通語，差別在使用的地方與場合。教育部《重編國語辭典修訂本》把「國語」釋為全國統一使用的標準語，「普通話」在大陸地區指官方推行的共通語，「中文」是漢族的語言及文字；台灣對外教學與檢定多用「華語」，例如華語文能力測驗。
+
+## 一、 四個名稱對照
+
+名稱 辭典或官方怎麼說 常見場合
+國語 （ㄍㄨㄛˊ　ㄩˇ） 全國統一使用的標準語，有別於方言。（[重編國語辭典：國語](https://dict.revised.moe.edu.tw/dictView.jsp?ID=72410)） 台灣學校的「國語文」課程（[國語辭典簡編本：國語文](https://dict.concised.moe.edu.tw/dictView.jsp?ID=17044)）
+
+華語 行政院國情簡介列出台灣的漢語系統主要有臺灣華語、臺灣台語、臺灣客語、馬祖語等。（[行政院：語言文字](https://www.ey.gov.tw/state/99B2E89521FC31E1/691a8eae-8e47-444c-8cde-250931aed459)） 對外華語教學與檢定，例如「華語文能力測驗」，英文名稱為 Test of Proficiency-Huayu（[國家華語測驗推動工作委員會](https://tocfl.edu.tw/tocfl/index.php/about/history)）
+
+中文 （ㄓㄨㄥ　ㄨㄣˊ） 漢族的語言及文字。（[重編國語辭典：中文](https://dict.revised.moe.edu.tw/dictView.jsp?ID=120124)） 泛稱語言與文字，例如「中文輸入法」
+
+普通話 （ㄆㄨˇ　ㄊㄨㄥ　ㄏㄨㄚˋ） 1. 各方言區以官話為基礎所自然形成的共通語言；2. 大陸地區指官方推行的共通語。（[重編國語辭典：普通話](https://dict.revised.moe.edu.tw/dictView.jsp?ID=26575)） 大陸地區的正式說法
+
+## 二、 學的時候要注意什麼
+
+這四個名稱大多指同一種共通語，彼此可以溝通；學習者真正要看的是課程用哪一套字體（繁體字或簡體字）與標音方式（注音或漢語拼音）。英文多半統稱 Mandarin 或 Chinese。
+
+另要分清楚：臺灣台語、臺灣客語是不同的語言，不是「國語」的別名。兩者的差別見[「Taiwanese」指的是台語還是華語](https://thinkbigtw.com/library/qa/taiwanese-taigi-or-mandarin/)。
+
+品牌資訊｜熊好學
+
+## 關於熊好學
+
+熊好學（BearSay Mandarin）是以台灣華語為主的學習品牌：每天在 Instagram（[@bearsaymandarin](https://www.instagram.com/bearsaymandarin/)）教一個台灣華語詞，使用繁體字搭配注音與拼音，附多語字幕，由熊寶、獼寶、虎寶、鮭寶、藍寶五位角色陪伴。App 準備上架中；上架資訊以本站的[熊好學問答總覽](https://thinkbigtw.com/library/qa/bearsay/)為準。
+
+本頁的讀音與釋義以教育部辭典為準；遇到不確定的字音，可以直接查本頁列出的辭典條目。
+
+本段內容取自熊好學 Instagram 公開頁面與本站品牌總覽，更新日期 2026-11-21。示範音為 AI 合成語音；熊好學角色形象為 AI 生成。
+
+## 常見問題
+
+Q1：國語和華語是同一種語言嗎？ 大多指同一種共通語。台灣學校課程稱「國語文」，對外教學與檢定多稱「華語」，例如華語文能力測驗（Test of Proficiency-Huayu）。 Q2：普通話和國語差在哪？ 教育部《重編國語辭典修訂本》說明，「普通話」在大陸地區指官方推行的共通語。兩邊溝通大致沒問題，差在字體、標音與部分用詞。 Q3：「中文」是指語言還是文字？ 兩者都是。教育部辭典把「中文」釋為漢族的語言及文字。 Q4：台語是國語的一種嗎？ 不是。行政院國情簡介把臺灣華語、臺灣台語、臺灣客語、馬祖語並列為台灣的漢語系統，是不同的語言。
+
+參考來源（連結於 2026-11-21 查證）
+
+- 教育部《重編國語辭典修訂本》：國語：[dict.revised.moe.edu.tw](https://dict.revised.moe.edu.tw/dictView.jsp?ID=72410)
+
+- 教育部《重編國語辭典修訂本》：普通話：[dict.revised.moe.edu.tw](https://dict.revised.moe.edu.tw/dictView.jsp?ID=26575)
+
+- 教育部《重編國語辭典修訂本》：中文：[dict.revised.moe.edu.tw](https://dict.revised.moe.edu.tw/dictView.jsp?ID=120124)
+
+- 教育部《國語辭典簡編本》：國語文：[dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=17044)
+
+- 行政院全球資訊網：國情簡介〈語言文字〉（114/03/31）：[www.ey.gov.tw](https://www.ey.gov.tw/state/99B2E89521FC31E1/691a8eae-8e47-444c-8cde-250931aed459)
+
+- 國家華語測驗推動工作委員會：歷史沿革：[tocfl.edu.tw](https://tocfl.edu.tw/tocfl/index.php/about/history)
+
+本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。品牌資訊段落取自該品牌官網，內容以官網最新版本為準。
+
+問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
+
+---
+
 URL: https://thinkbigtw.com/library/qa/home-bookshelf-for-kids/
 
 # 在家怎麼安排孩子的小書櫃？封面朝外、放低一點可以嗎？｜問答圖書館｜Think BIG
@@ -32893,6 +34324,67 @@ Q1：每次都要讀完一本嗎？ 不用。AAP 建議孩子失去興趣時不�
 
 ---
 
+URL: https://thinkbigtw.com/library/qa/kuai-vs-yuan-money/
+
+# 講價錢用「塊」還是「元」？兩個量詞差在哪｜問答圖書館｜Think BIG
+
+[← 問答圖書館](https://thinkbigtw.com/library/qa/)
+
+台灣華語學習 BS25
+
+# 講價錢用「塊」還是「元」？兩個量詞差在哪
+
+Think BIG 問答圖書館　·　2026 年 12 月 15 日　星期二
+
+先說答案
+
+「塊」和「元」都是計算錢幣的量詞，指的是同一個金額。教育部《國語辭典簡編本》說「塊」計算錢幣時相當於「元」，例句是「十塊錢」；「元」的例句是「十元」「五十元」，並註明一元等於十角。兩種說法都可以用，辭典的例句分別是「十塊錢」和「十元」。
+
+## 一、 辭典怎麼說
+
+量詞 注音／拼音 辭典釋義 辭典例句
+塊 ㄎㄨㄞˋ／kuài 計算錢幣的單位，相當於「元」；也可計算塊狀或片狀東西。（[國語辭典簡編本：塊](https://dict.concised.moe.edu.tw/dictView.jsp?ID=18700)） 十塊錢；一塊地、三塊糖
+
+元 ㄩㄢˊ／yuán 計算錢幣的單位，一元等於十角，通「圓」。（[國語辭典簡編本：元](https://dict.concised.moe.edu.tw/dictView.jsp?ID=44701)） 十元、五十元
+
+《重編國語辭典修訂本》對「塊」也有相同說明：計算錢幣的單位，相當於「元」。（[重編國語辭典：塊](https://dict.revised.moe.edu.tw/dictView.jsp?ID=4609)）
+
+## 二、 數字＋量詞的說法
+
+金額的說法是「數字＋塊（錢）」或「數字＋元」，例如「一百塊錢」「一百元」。「塊」還可以用在糖、土地等塊狀東西，所以句子裡看到「三塊糖」時，指的是數量，不是價錢。
+
+## 三、 其他量詞
+
+「塊」「元」屬於量詞。更多常用量詞（個、杯、張、本、隻），見[華語量詞怎麼用](https://thinkbigtw.com/library/qa/mandarin-measure-words-basics/)。
+
+品牌資訊｜熊好學
+
+## 關於熊好學
+
+熊好學（BearSay Mandarin）是以台灣華語為主的學習品牌：每天在 Instagram（[@bearsaymandarin](https://www.instagram.com/bearsaymandarin/)）教一個台灣華語詞，使用繁體字搭配注音與拼音，附多語字幕，由熊寶、獼寶、虎寶、鮭寶、藍寶五位角色陪伴。App 準備上架中；上架資訊以本站的[熊好學問答總覽](https://thinkbigtw.com/library/qa/bearsay/)為準。
+
+本頁的讀音與釋義以教育部辭典為準；遇到不確定的字音，可以直接查本頁列出的辭典條目。
+
+本段內容取自熊好學 Instagram 公開頁面與本站品牌總覽，更新日期 2026-11-21。示範音為 AI 合成語音；熊好學角色形象為 AI 生成。
+
+## 常見問題
+
+Q1：「塊」和「元」金額一樣嗎？ 一樣。教育部《國語辭典簡編本》說「塊」計算錢幣時相當於「元」。 Q2：一元等於多少角？ 教育部辭典註明一元等於十角。 Q3：「十塊錢」和「十元」哪個對？ 兩個都對。教育部辭典分別以「十塊錢」「十元」為例句。 Q4：「三塊糖」是三塊錢的糖嗎？ 不是。「塊」也計算塊狀或片狀東西，「三塊糖」是三顆塊狀的糖。
+
+參考來源（連結於 2026-11-21 查證）
+
+- 教育部《國語辭典簡編本》：塊：[dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=18700)
+
+- 教育部《國語辭典簡編本》：元：[dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=44701)
+
+- 教育部《重編國語辭典修訂本》：塊：[dict.revised.moe.edu.tw](https://dict.revised.moe.edu.tw/dictView.jsp?ID=4609)
+
+本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。品牌資訊段落取自該品牌官網，內容以官網最新版本為準。
+
+問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
+
+---
+
 URL: https://thinkbigtw.com/library/qa/learn-ai-without-tech-background/
 
 # 完全不懂技術，AI 線上課程看不太懂，要怎麼開始學會用 AI？｜問答圖書館｜Think BIG
@@ -33573,6 +35065,223 @@ Q1：PDF 都需要 OCR 嗎？ 不需要一概如此。先看是否有可擷取�
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
 Think BIG, Make it Real!　大想成業有限公司
+
+---
+
+URL: https://thinkbigtw.com/library/qa/mandarin-measure-words-basics/
+
+# 華語量詞怎麼用？個、杯、張、本、隻等 8 個常用量詞｜問答圖書館｜Think BIG
+
+[← 問答圖書館](https://thinkbigtw.com/library/qa/)
+
+台灣華語學習 BS26
+
+# 華語量詞怎麼用？個、杯、張、本、隻等 8 個常用量詞
+
+Think BIG 問答圖書館　·　2026 年 12 月 15 日　星期二
+
+先說答案
+
+華語在數字和名詞中間要加量詞，例如「一杯水」「兩張紙」「五本書」。教育部《國語辭典簡編本》把量詞釋為表示事物或動作的單位詞，例如事物單位的個、塊，動作單位的次、回、趟、遍。初學可以先記下面 8 個常用量詞，「個」用來計算單獨的人或物，用途最廣。
+
+## 一、 8 個常用量詞
+
+量詞 注音／拼音 用在 辭典例句
+個 ㄍㄜˋ／gè 單獨的人或物 兩個饅頭（[簡編本：個](https://dict.concised.moe.edu.tw/dictView.jsp?ID=15960)）
+
+杯 ㄅㄟ／bēi 杯裝的東西 一杯水（[簡編本：杯](https://dict.concised.moe.edu.tw/dictView.jsp?ID=459)）
+
+碗 ㄨㄢˇ／wǎn 碗裝的東西 兩碗飯（[簡編本：碗](https://dict.concised.moe.edu.tw/dictView.jsp?ID=43716)）
+
+張 ㄓㄤ／zhāng 平面物品、可張開的東西 一張紙、兩張桌子（[簡編本：張](https://dict.concised.moe.edu.tw/dictView.jsp?ID=30132)）
+
+本 ㄅㄣˇ／běn 書籍、簿冊 五本書（[簡編本：本](https://dict.concised.moe.edu.tw/dictView.jsp?ID=1054)）
+
+隻 ㄓ／zhī 飛禽走獸等動物 一隻雞、兩隻兔子（[簡編本：隻](https://dict.concised.moe.edu.tw/dictView.jsp?ID=28976)）
+
+位 ㄨㄟˋ／wèi 人數，多含敬意 十位客人、五位老師（[簡編本：位](https://dict.concised.moe.edu.tw/dictView.jsp?ID=43547)）
+
+件 ㄐㄧㄢˋ／jiàn 個體事物 一件事、兩件衣服、三件行李（[簡編本：件](https://dict.concised.moe.edu.tw/dictView.jsp?ID=22965)）
+
+## 二、 量詞是什麼
+
+教育部《國語辭典簡編本》：量詞是「表示事物或動作的單位詞」，像表示事物單位的個、塊，與表示動作單位的次、回、趟、遍。（[簡編本：量詞](https://dict.concised.moe.edu.tw/dictView.jsp?ID=15059)）句型是「數字＋量詞＋名詞」，例如「三件行李」。
+
+## 三、 小提醒
+
+同樣說人，「位」多含敬意，所以「十位客人」比「十個客人」客氣。講價錢用的「塊」「元」也是量詞，見[講價錢用塊還是元](https://thinkbigtw.com/library/qa/kuai-vs-yuan-money/)。不確定時，可直接查辭典的例句。
+
+品牌資訊｜熊好學
+
+## 關於熊好學
+
+熊好學（BearSay Mandarin）是以台灣華語為主的學習品牌：每天在 Instagram（[@bearsaymandarin](https://www.instagram.com/bearsaymandarin/)）教一個台灣華語詞，使用繁體字搭配注音與拼音，附多語字幕，由熊寶、獼寶、虎寶、鮭寶、藍寶五位角色陪伴。App 準備上架中；上架資訊以本站的[熊好學問答總覽](https://thinkbigtw.com/library/qa/bearsay/)為準。
+
+本頁的讀音與釋義以教育部辭典為準；遇到不確定的字音，可以直接查本頁列出的辭典條目。
+
+本段內容取自熊好學 Instagram 公開頁面與本站品牌總覽，更新日期 2026-11-21。示範音為 AI 合成語音；熊好學角色形象為 AI 生成。
+
+## 常見問題
+
+Q1：華語為什麼要用量詞？ 華語在數字和名詞之間要加量詞，例如「一杯水」。教育部辭典把量詞釋為表示事物或動作的單位詞。 Q2：最常用的量詞是哪一個？ 「個」，辭典釋為計算單獨的人或物的單位，例如「兩個饅頭」。 Q3：「位」和「個」都可以算人嗎？ 可以。辭典說明「位」計算人數，多含敬意，例如「十位客人」。 Q4：動物用什麼量詞？ 常用「隻」，辭典例句是「一隻雞」「兩隻兔子」。
+
+參考來源（連結於 2026-11-21 查證）
+
+- 教育部《國語辭典簡編本》：量詞：[dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=15059)
+
+- 教育部《國語辭典簡編本》：個：[dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=15960)
+
+- 教育部《國語辭典簡編本》：杯：[dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=459)
+
+- 教育部《國語辭典簡編本》：碗：[dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=43716)
+
+- 教育部《國語辭典簡編本》：張：[dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=30132)
+
+- 教育部《國語辭典簡編本》：本：[dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=1054)
+
+- 教育部《國語辭典簡編本》：隻：[dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=28976)
+
+- 教育部《國語辭典簡編本》：位：[dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=43547)
+
+- 教育部《國語辭典簡編本》：件：[dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=22965)
+
+本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。品牌資訊段落取自該品牌官網，內容以官網最新版本為準。
+
+問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
+
+---
+
+URL: https://thinkbigtw.com/library/qa/mandarin-tones-zhuyin-marks/
+
+# 華語有幾個聲調？注音的調號怎麼標｜問答圖書館｜Think BIG
+
+[← 問答圖書館](https://thinkbigtw.com/library/qa/)
+
+台灣華語學習 BS28
+
+# 華語有幾個聲調？注音的調號怎麼標
+
+Think BIG 問答圖書館　·　2026 年 12 月 15 日　星期二
+
+先說答案
+
+華語有四個聲調，另外還有輕聲。教育部教師專業發展平台的注音教材說明，標準國語的聲調分為陰平、陽平、上聲、去聲，也就是第一到第四聲；輕聲是本身調值隨前一個音的高低變化。注音的寫法是第一聲不標調號，第二、三、四聲分別標 ˊ、ˇ、ˋ，輕聲標「˙」。
+
+## 一、 聲調與調號對照
+
+聲調 注音調號 例字（注音／拼音） 出處
+第一聲（陰平） 不標 先 ㄒㄧㄢ／xiān [簡編本：先生](https://dict.concised.moe.edu.tw/dictView.jsp?ID=27312)
+
+第二聲（陽平） ˊ 麻 ㄇㄚˊ／má [簡編本：麻煩](https://dict.concised.moe.edu.tw/dictView.jsp?ID=3528)
+
+第三聲（上聲） ˇ 老 ㄌㄠˇ／lǎo [簡編本：老闆](https://dict.concised.moe.edu.tw/dictView.jsp?ID=13479)
+
+第四聲（去聲） ˋ 謝 ㄒㄧㄝˋ／xiè [簡編本：謝謝](https://dict.concised.moe.edu.tw/dictView.jsp?ID=45515)
+
+輕聲 ˙（寫在注音前面） 謝謝的第二個字 ˙ㄒㄧㄝ／xie [簡編本：謝謝](https://dict.concised.moe.edu.tw/dictView.jsp?ID=45515)
+
+## 二、 官方怎麼說
+
+教育部教師專業發展平台的〈標音符號與運用〉寫到：標準國語的聲調分為四類「陰平、陽平、上聲、去聲」，也就是第一聲到第四聲；另外還有「輕聲」，本身調值隨前音高低變化。（[教育部教師專業發展平台](https://teachernet.admin.moe.edu.tw/storage/files/3LEWLaXHdUtBAAAnryhhloGzEUUlKTDbKmLFzukt.pdf)）教育部《國語辭典簡編本》的「輕聲」條也說明：在國語注音符號中，輕聲的符號為「˙」，例如口語中的「的、了、麼、呢」。（[簡編本：輕聲](https://dict.concised.moe.edu.tw/dictView.jsp?ID=25703)）
+
+## 三、 練習方法
+
+查辭典時把注音和調號一起看，對照標音唸出來；拼音的調號標在母音上方（xiān、má、lǎo、xiè），輕聲不標。有些字和別的字連在一起時讀音會變，例如「一」「不」，見[「一」「不」什麼時候變調](https://thinkbigtw.com/library/qa/yi-bu-tone-change/)。
+
+品牌資訊｜熊好學
+
+## 關於熊好學
+
+熊好學（BearSay Mandarin）是以台灣華語為主的學習品牌：每天在 Instagram（[@bearsaymandarin](https://www.instagram.com/bearsaymandarin/)）教一個台灣華語詞，使用繁體字搭配注音與拼音，附多語字幕，由熊寶、獼寶、虎寶、鮭寶、藍寶五位角色陪伴。App 準備上架中；上架資訊以本站的[熊好學問答總覽](https://thinkbigtw.com/library/qa/bearsay/)為準。
+
+本頁的讀音與釋義以教育部辭典為準；遇到不確定的字音，可以直接查本頁列出的辭典條目。
+
+本段內容取自熊好學 Instagram 公開頁面與本站品牌總覽，更新日期 2026-11-21。示範音為 AI 合成語音；熊好學角色形象為 AI 生成。
+
+## 常見問題
+
+Q1：華語有幾個聲調？ 四個聲調（陰平、陽平、上聲、去聲，也就是第一到第四聲），另外還有輕聲。 Q2：第一聲在注音裡怎麼標？ 第一聲不標調號，例如「先」寫成 ㄒㄧㄢ。 Q3：輕聲的符號是什麼？ 教育部辭典說明，輕聲的符號是「˙」，例如「謝謝」寫成 ㄒㄧㄝˋ　˙ㄒㄧㄝ。 Q4：拼音的聲調怎麼標？ 調號標在母音上方，例如 xiān、má、lǎo、xiè；輕聲不標。
+
+參考來源（連結於 2026-11-21 查證）
+
+- 教育部教師專業發展平台：〈標音符號與運用〉（PDF）：[teachernet.admin.moe.edu.tw](https://teachernet.admin.moe.edu.tw/storage/files/3LEWLaXHdUtBAAAnryhhloGzEUUlKTDbKmLFzukt.pdf)
+
+- 教育部《國語辭典簡編本》：輕聲：[dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=25703)
+
+- 教育部《國語辭典簡編本》：謝謝：[dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=45515)
+
+- 教育部《國語辭典簡編本》：先生：[dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=27312)
+
+- 教育部《國語辭典簡編本》：麻煩：[dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=3528)
+
+- 教育部《國語辭典簡編本》：老闆：[dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=13479)
+
+本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。品牌資訊段落取自該品牌官網，內容以官網最新版本為準。
+
+問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
+
+---
+
+URL: https://thinkbigtw.com/library/qa/minguo-year-conversion/
+
+# 台灣的「民國年」怎麼換算成西元？｜問答圖書館｜Think BIG
+
+[← 問答圖書館](https://thinkbigtw.com/library/qa/)
+
+台灣華語學習 BS24
+
+# 台灣的「民國年」怎麼換算成西元？
+
+Think BIG 問答圖書館　·　2026 年 12 月 15 日　星期二
+
+先說答案
+
+民國年加 1911 就是西元年，所以 2026 年是民國 115 年。教育部《重編國語辭典修訂本》說明，「民國」是中華民國記載年代的方法，以中華民國創建之年為紀元開始，那一年是西元 1912 年，也就是民國元年。台灣的政府文件常見民國紀年，例如全國法規資料庫的法規日期。
+
+## 一、 換算公式與對照
+
+西元年 ＝ 民國年 ＋ 1911 ；反過來，民國年 ＝ 西元年 － 1911 。
+
+民國 西元 說明
+元年 1912 紀元開始的那一年（[重編國語辭典：民國](https://dict.revised.moe.edu.tw/dictView.jsp?ID=31797)）
+
+108 年 2019 例：《國家語言發展法》公布日期標示為「民國 108 年 01 月 09 日」（[全國法規資料庫](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0170143)）
+
+115 年 2026 今年
+
+## 二、 在哪裡會看到
+
+台灣的政府網站與文件常用民國紀年標示日期，例如全國法規資料庫的「公布日期」「修正日期」。教育部《國語辭典簡編本》也收「民國」為中華民國的簡稱，例句是「他生於民國三十年十月十日」。（[國語辭典簡編本：民國](https://dict.concised.moe.edu.tw/dictView.jsp?ID=4719)）看到只寫三位數年份的日期，例如「115 年」，多半就是民國年。
+
+## 三、 怎麼唸
+
+「民國」唸 ㄇㄧㄣˊ　ㄍㄨㄛˊ（mínguó）。「民國一百一十五年」是常見的完整唸法。
+
+品牌資訊｜熊好學
+
+## 關於熊好學
+
+熊好學（BearSay Mandarin）是以台灣華語為主的學習品牌：每天在 Instagram（[@bearsaymandarin](https://www.instagram.com/bearsaymandarin/)）教一個台灣華語詞，使用繁體字搭配注音與拼音，附多語字幕，由熊寶、獼寶、虎寶、鮭寶、藍寶五位角色陪伴。App 準備上架中；上架資訊以本站的[熊好學問答總覽](https://thinkbigtw.com/library/qa/bearsay/)為準。
+
+本頁的讀音與釋義以教育部辭典為準；遇到不確定的字音，可以直接查本頁列出的辭典條目。
+
+本段內容取自熊好學 Instagram 公開頁面與本站品牌總覽，更新日期 2026-11-21。示範音為 AI 合成語音；熊好學角色形象為 AI 生成。
+
+## 常見問題
+
+Q1：民國年怎麼換算成西元？ 民國年加 1911 就是西元年；西元年減 1911 就是民國年。 Q2：2026 年是民國幾年？ 2026 減 1911，是民國 115 年。 Q3：民國元年是哪一年？ 西元 1912 年。教育部辭典說明民國紀年以中華民國創建之年為紀元開始。 Q4：哪些地方會用民國年？ 台灣的政府網站與文件常用，例如全國法規資料庫的法規公布與修正日期。
+
+參考來源（連結於 2026-11-21 查證）
+
+- 教育部《重編國語辭典修訂本》：民國：[dict.revised.moe.edu.tw](https://dict.revised.moe.edu.tw/dictView.jsp?ID=31797)
+
+- 教育部《國語辭典簡編本》：民國：[dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=4719)
+
+- 國家語言發展法（公布日期欄位）｜全國法規資料庫：[law.moj.gov.tw](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0170143)
+
+本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。品牌資訊段落取自該品牌官網，內容以官網最新版本為準。
+
+問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
 ---
 
@@ -35418,6 +37127,77 @@ Q1：0–3 歲的寶寶適合什麼樣的繪本？ 依教育部閱讀起步走�
 
 ---
 
+URL: https://thinkbigtw.com/library/qa/polite-phrases-sorry-excuse-me/
+
+# 「不好意思」「對不起」「抱歉」差在哪？華語道歉與客套話｜問答圖書館｜Think BIG
+
+[← 問答圖書館](https://thinkbigtw.com/library/qa/)
+
+台灣華語學習 BS30
+
+# 「不好意思」「對不起」「抱歉」差在哪？華語道歉與客套話
+
+Think BIG 問答圖書館　·　2026 年 12 月 15 日　星期二
+
+先說答案
+
+依教育部《國語辭典簡編本》，「對不起」是向人表示歉意或賠罪；「不好意思」除了害羞，也表示過意不去；「抱歉」是內心不安、感到過意不去；「麻煩」常用於請人幫忙的客套話，例如「這件事就麻煩你了」。真的做錯事時用「對不起」，要打擾別人或覺得過意不去時，可以說「不好意思」。
+
+## 一、 五個說法的辭典釋義
+
+說法 注音／拼音 辭典釋義 辭典例句
+對不起 ㄉㄨㄟˋ　ㄅㄨˋ　ㄑㄧˇ／duìbùqǐ 向人表示歉意或賠罪。（[簡編本：對不起](https://dict.concised.moe.edu.tw/dictView.jsp?ID=9507)） 好國民應該常說「請、謝謝、對不起」。
+
+不好意思 ㄅㄨˋ　ㄏㄠˇ　ㄧˋ　˙ㄙ／bù hǎo yì si 1. 羞澀、害羞；2. 表示過意不去。（[簡編本：不好意思](https://dict.concised.moe.edu.tw/dictView.jsp?ID=2078)） 他如此盛情邀約，我們不去不好意思。
+
+抱歉 ㄅㄠˋ　ㄑㄧㄢˋ／bàoqiàn 內心不安，感到過意不去。（[簡編本：抱歉](https://dict.concised.moe.edu.tw/dictView.jsp?ID=779)） 導致這樣的結果，我覺得很抱歉！
+
+麻煩（你） ㄇㄚˊ　ㄈㄢˊ／máfán 使人費心或增加負擔，常用於請人幫忙的客套話。（[簡編本：麻煩](https://dict.concised.moe.edu.tw/dictView.jsp?ID=3528)） 這件事就麻煩你了。
+
+謝謝 ㄒㄧㄝˋ　˙ㄒㄧㄝ／xièxie 表示感激與謝意。（[簡編本：謝謝](https://dict.concised.moe.edu.tw/dictView.jsp?ID=45515)） 我還是要謝謝大家的鼓勵與支持。
+
+## 二、 怎麼選
+
+做錯事、要賠罪： 「對不起」，辭典釋義就是表示歉意或賠罪。
+
+覺得過意不去： 「不好意思」或「抱歉」，兩者的辭典釋義都有「過意不去」。
+
+請人幫忙： 「麻煩你」，辭典說明這是請人幫忙的客套話；幫完再說「謝謝」。
+
+「不好意思」還有「害羞」的意思，例如被當面稱讚時，要看上下文。稱呼對方的方式，見[在台灣怎麼稱呼別人](https://thinkbigtw.com/library/qa/addressing-people-in-taiwan/)。
+
+品牌資訊｜熊好學
+
+## 關於熊好學
+
+熊好學（BearSay Mandarin）是以台灣華語為主的學習品牌：每天在 Instagram（[@bearsaymandarin](https://www.instagram.com/bearsaymandarin/)）教一個台灣華語詞，使用繁體字搭配注音與拼音，附多語字幕，由熊寶、獼寶、虎寶、鮭寶、藍寶五位角色陪伴。App 準備上架中；上架資訊以本站的[熊好學問答總覽](https://thinkbigtw.com/library/qa/bearsay/)為準。
+
+本頁的讀音與釋義以教育部辭典為準；遇到不確定的字音，可以直接查本頁列出的辭典條目。
+
+本段內容取自熊好學 Instagram 公開頁面與本站品牌總覽，更新日期 2026-11-21。示範音為 AI 合成語音；熊好學角色形象為 AI 生成。
+
+## 常見問題
+
+Q1：「不好意思」和「對不起」差在哪？ 教育部辭典釋「對不起」為向人表示歉意或賠罪；「不好意思」是表示過意不去，也有害羞的意思。 Q2：「抱歉」是什麼意思？ 教育部辭典：內心不安，感到過意不去。 Q3：請人幫忙怎麼說比較客氣？ 可以說「麻煩你」。教育部辭典說明「麻煩」常用於請人幫忙的客套話，例如「這件事就麻煩你了」。 Q4：「謝謝」的第二個字怎麼唸？ 唸輕聲，注音寫成 ㄒㄧㄝˋ　˙ㄒㄧㄝ。
+
+參考來源（連結於 2026-11-21 查證）
+
+- 教育部《國語辭典簡編本》：對不起：[dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=9507)
+
+- 教育部《國語辭典簡編本》：不好意思：[dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=2078)
+
+- 教育部《國語辭典簡編本》：抱歉：[dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=779)
+
+- 教育部《國語辭典簡編本》：麻煩：[dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=3528)
+
+- 教育部《國語辭典簡編本》：謝謝：[dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=45515)
+
+本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。品牌資訊段落取自該品牌官網，內容以官網最新版本為準。
+
+問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
+
+---
+
 URL: https://thinkbigtw.com/library/qa/potty-training-picture-books/
 
 # 如廁訓練什麼時候開始？繪本可以怎麼幫？｜問答圖書館｜Think BIG
@@ -36878,6 +38658,67 @@ Q1：石虎是台灣特有種嗎？ 不是。石虎也分布於台灣以外地�
 
 ---
 
+URL: https://thinkbigtw.com/library/qa/taiwan-place-name-romanization/
+
+# 台灣地名為什麼有不同的英文拼法？漢語拼音和威妥瑪拼音｜問答圖書館｜Think BIG
+
+[← 問答圖書館](https://thinkbigtw.com/library/qa/)
+
+台灣華語學習 BS23
+
+# 台灣地名為什麼有不同的英文拼法？漢語拼音和威妥瑪拼音
+
+Think BIG 問答圖書館　·　2026 年 12 月 15 日　星期二
+
+先說答案
+
+台灣的中文譯音原則上以漢語拼音為準，但地名另依內政部《標準地名譯寫準則》，因當地歷史、語言、風俗習慣或國際慣用等原因，經中央主管機關核定可以不照一般規則譯寫。外交部領事事務局也說明，威妥瑪拼音依使用習慣仍見於部分人名與地名，所以 Taipei 這類拼法仍很常見。
+
+## 一、 三份官方文件怎麼說
+
+文件 重點
+教育部〈中文譯音使用原則〉 除另有規定外，以漢語拼音為準；地名、街路名依內政部的規定譯寫；歷史朝代、部分地名、傳統習俗與文化名詞等國際通用或約定俗成者，可以不照漢語拼音。人名尊重當事人的選擇。（[教育部英文版](https://english.moe.gov.tw/dl-5192-5186D6F1-5D8F-4E78-A586-FA534CD2A624.html)）
+
+內政部《標準地名譯寫準則》 第 2 條：標準地名以音譯為原則；第 4 條：因當地歷史、語言、風俗習慣、宗教信仰、國際慣用或其他特殊原因，經中央主管機關核定者，不受第 2 條限制。（[全國法規資料庫](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0060113)）
+
+外交部領事事務局〈4 種拼音方式介紹〉 威妥瑪拼音早期用於人名、地名的音譯，現今在台灣依個人及特定社群的使用習慣，仍見於部分人名、地名及歷史文獻；另介紹國語注音符號第二式、通用拼音、漢語拼音。（[領事事務局](https://www.boca.gov.tw/cp-2-8194-ee028-1.html)）
+
+## 二、 看兩個例子
+
+「臺北」照漢語拼音拼成 Taibei，但臺北市政府的英文網站寫 Taipei。（[Taipei City Government](https://english.gov.taipei/)）「新竹」照漢語拼音是 Xinzhu，照威妥瑪拼音的寫法則是 Hsinchu。兩種拼法指的是同一個地方，搭車、看地圖時可以兩種都認得。
+
+## 三、 學習者怎麼用
+
+學發音時，以注音或漢語拼音為準；看路牌、地址與地圖時，以當地實際使用的英文拼法為準。護照姓名的英譯另依護照條例施行細則，可以選擇不同拼音方式。孩子先學注音還是拼音，另見[先學注音還是拼音](https://thinkbigtw.com/library/qa/zhuyin-or-pinyin-for-kids/)。
+
+品牌資訊｜熊好學
+
+## 關於熊好學
+
+熊好學（BearSay Mandarin）是以台灣華語為主的學習品牌：每天在 Instagram（[@bearsaymandarin](https://www.instagram.com/bearsaymandarin/)）教一個台灣華語詞，使用繁體字搭配注音與拼音，附多語字幕，由熊寶、獼寶、虎寶、鮭寶、藍寶五位角色陪伴。App 準備上架中；上架資訊以本站的[熊好學問答總覽](https://thinkbigtw.com/library/qa/bearsay/)為準。
+
+本段內容取自熊好學 Instagram 公開頁面與本站品牌總覽，更新日期 2026-11-21。示範音為 AI 合成語音；熊好學角色形象為 AI 生成。
+
+## 常見問題
+
+Q1：台灣用哪一種拼音？ 依教育部〈中文譯音使用原則〉，除另有規定外以漢語拼音為準；地名另依內政部《標準地名譯寫準則》。 Q2：為什麼是 Taipei，不是 Taibei？ 內政部準則第 4 條允許地名因歷史、習慣或國際慣用等原因，經核定不照一般規則譯寫；外交部領事事務局也說明威妥瑪拼音依習慣仍見於部分地名。臺北市政府英文網站使用 Taipei。 Q3：Hsinchu 和 Xinzhu 是同一個地方嗎？ 是。兩者都是「新竹」：Xinzhu 是漢語拼音，Hsinchu 是威妥瑪拼音的寫法。 Q4：學華語要學哪一種拼音？ 學發音以注音或漢語拼音為準；看路牌與地址時，以當地實際使用的拼法為準。
+
+參考來源（連結於 2026-11-21 查證）
+
+- 教育部：Guidelines for Transliteration of Chinese（中文譯音使用原則，英文版）：[english.moe.gov.tw](https://english.moe.gov.tw/dl-5192-5186D6F1-5D8F-4E78-A586-FA534CD2A624.html)
+
+- 標準地名譯寫準則（第 2、4 條）｜全國法規資料庫：[law.moj.gov.tw](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0060113)
+
+- 外交部領事事務局：「護照外文姓名中譯英系統」4 種拼音方式介紹：[www.boca.gov.tw](https://www.boca.gov.tw/cp-2-8194-ee028-1.html)
+
+- 臺北市政府英文網站（Taipei City Government）：[english.gov.taipei](https://english.gov.taipei/)
+
+本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。品牌資訊段落取自該品牌官網，內容以官網最新版本為準。
+
+問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
+
+---
+
 URL: https://thinkbigtw.com/library/qa/taiwan-themed-picture-book/
 
 # 有沒有以台灣為主題、孩子當主角的繪本？用一本書帶孩子認識台灣｜問答圖書館｜Think BIG
@@ -36943,6 +38784,75 @@ Q1：有沒有以台灣為主題、孩子當主角的繪本？ 有。童話有�
 - 童話有你 台灣環島：[talewithyoutw.com](https://talewithyoutw.com/themes/taiwan-island.html)
 
 - 童話有你 台灣過節趣：[talewithyoutw.com](https://talewithyoutw.com/themes/taiwan-festivals.html)
+
+本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。品牌資訊段落取自該品牌官網，內容以官網最新版本為準。
+
+問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
+
+---
+
+URL: https://thinkbigtw.com/library/qa/taiwanese-taigi-or-mandarin/
+
+# 英文的「Taiwanese」指的是台語還是華語？｜問答圖書館｜Think BIG
+
+[← 問答圖書館](https://thinkbigtw.com/library/qa/)
+
+台灣華語學習 BS22
+
+# 英文的「Taiwanese」指的是台語還是華語？
+
+Think BIG 問答圖書館　·　2026 年 12 月 15 日　星期二
+
+先說答案
+
+英文的 Taiwanese 指語言時，多半是臺灣台語，不是華語。教育部《臺灣台語常用詞辭典》的英文名稱是 Dictionary of Frequently-Used Taiwanese Taigi；行政院資料把臺灣華語、臺灣台語、臺灣客語、馬祖語並列為台灣的漢語系統。想學台灣日常共通語的人，要找標示 Mandarin（華語）的課程。
+
+## 一、 台語、華語是兩種語言
+
+項目 臺灣台語 華語
+常見英文 Taiwanese、Taiwanese Taigi（[教育部辭典英文介紹](https://sutian.moe.edu.tw/zh-hant/introduction/)） Mandarin、Taiwan Mandarin
+
+官方說明 行政院 2019 年說明：臺灣台語是僅次於華語、使用率和人數最多的語言。（[行政院重要政策](https://www.ey.gov.tw/Page/5A8A0CB5B41DA11E/acb034c7-e184-4a39-be3f-381db50a6abe)） 行政院國情簡介：台灣的漢語系統主要為臺灣華語、臺灣台語、臺灣客語、馬祖語等。（[行政院：語言文字](https://www.ey.gov.tw/state/99B2E89521FC31E1/691a8eae-8e47-444c-8cde-250931aed459)）
+
+查詞工具 教育部《臺灣台語常用詞辭典》 教育部《國語辭典簡編本》《重編國語辭典修訂本》
+
+## 二、 名稱為什麼有好幾種
+
+同一個語言常見「台語」「閩南語」「臺灣台語」等名稱。教育部《國語辭典簡編本》把「閩南語」釋為使用於福建南部、廣東潮汕、海南島及臺灣等地的語言。（[國語辭典簡編本：閩南語](https://dict.concised.moe.edu.tw/dictView.jsp?ID=4790)）教育部台語辭典網站註明，依文化部 113 年 6 月 20 日函及行政院 111 年 8 月 22 日核定的「國家語言發展報告」，網站已配合修正對外使用的國家語言名稱。（[臺灣台語常用詞辭典：序](https://sutian.moe.edu.tw/zh-hant/piantsip/su/)）
+
+《國家語言發展法》第 3 條把國家語言定為「臺灣各固有族群使用之自然語言及臺灣手語」，第 4 條規定國家語言一律平等。（[全國法規資料庫](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0170143)）行政院的國家語言整體發展方案頁面，列出的國家語言包括臺灣原住民族語言、臺灣平埔族群語言、臺灣客語、臺灣台語、馬祖語、臺灣手語，並提到除臺灣華語外皆面臨不同程度的傳承危機。（[行政院重要政策](https://www.ey.gov.tw/Page/5A8A0CB5B41DA11E/b6cf529e-a421-4f8d-9541-b7b0ef63f9cb)）
+
+## 三、 選課或 App 前先看清楚
+
+看課程或 App 標示的是 Mandarin／華語，還是 Taigi／台語。英文只寫 Taiwanese 時，最好再看說明或試聽，確認教的是哪一種。家裡同時說華語與台語的情況，另見[家裡華語、台語、英語混著講會不會搞混](https://thinkbigtw.com/library/qa/mixing-languages-at-home/)。
+
+品牌資訊｜熊好學
+
+## 關於熊好學
+
+熊好學（BearSay Mandarin）是以台灣華語為主的學習品牌：每天在 Instagram（[@bearsaymandarin](https://www.instagram.com/bearsaymandarin/)）教一個台灣華語詞，使用繁體字搭配注音與拼音，附多語字幕，由熊寶、獼寶、虎寶、鮭寶、藍寶五位角色陪伴。App 準備上架中；上架資訊以本站的[熊好學問答總覽](https://thinkbigtw.com/library/qa/bearsay/)為準。
+
+本段內容取自熊好學 Instagram 公開頁面與本站品牌總覽，更新日期 2026-11-21。示範音為 AI 合成語音；熊好學角色形象為 AI 生成。
+
+## 常見問題
+
+Q1：英文的 Taiwanese 是指台語嗎？ 指語言時多半是臺灣台語。教育部台語辭典的英文名稱是 Dictionary of Frequently-Used Taiwanese Taigi。台灣日常的共通語在英文通常寫 Mandarin。 Q2：台語和華語可以互通嗎？ 是兩種不同的語言。行政院國情簡介把臺灣華語、臺灣台語、臺灣客語、馬祖語並列為台灣的漢語系統。 Q3：「閩南語」和「臺灣台語」是同一種語言嗎？ 是同一個語言的不同名稱。教育部台語辭典網站註明，已依文化部函與行政院核定的「國家語言發展報告」修正對外使用的語言名稱。 Q4：台語是國家語言嗎？ 《國家語言發展法》第 3 條把國家語言定為臺灣各固有族群使用的自然語言及臺灣手語；行政院資料亦將臺灣台語列為國家語言之一。
+
+參考來源（連結於 2026-11-21 查證）
+
+- 教育部《臺灣台語常用詞辭典》：英文介紹（Dictionary of Frequently-Used Taiwanese Taigi）：[sutian.moe.edu.tw](https://sutian.moe.edu.tw/zh-hant/introduction/)
+
+- 教育部《臺灣台語常用詞辭典》：序（含國家語言名稱修正說明）：[sutian.moe.edu.tw](https://sutian.moe.edu.tw/zh-hant/piantsip/su/)
+
+- 行政院全球資訊網：國情簡介〈語言文字〉（114/03/31）：[www.ey.gov.tw](https://www.ey.gov.tw/state/99B2E89521FC31E1/691a8eae-8e47-444c-8cde-250931aed459)
+
+- 行政院全球資訊網：《國家語言發展法》重要政策（108-02-22）：[www.ey.gov.tw](https://www.ey.gov.tw/Page/5A8A0CB5B41DA11E/acb034c7-e184-4a39-be3f-381db50a6abe)
+
+- 行政院全球資訊網：國家語言整體發展方案（113-07-08）：[www.ey.gov.tw](https://www.ey.gov.tw/Page/5A8A0CB5B41DA11E/b6cf529e-a421-4f8d-9541-b7b0ef63f9cb)
+
+- 國家語言發展法（第 3、4 條）｜全國法規資料庫：[law.moj.gov.tw](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0170143)
+
+- 教育部《國語辭典簡編本》：閩南語：[dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=4790)
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。品牌資訊段落取自該品牌官網，內容以官網最新版本為準。
 
@@ -37670,6 +39580,76 @@ Q1：孩子要先會認字才能看地圖嗎？ 這裡的活動可以先由大�
 - AAP｜陪孩子享受朗讀：[www.healthychildren.org](https://www.healthychildren.org/English/ages-stages/gradeschool/school/Pages/Help-Your-Child-Enjoy-Reading-Aloud-Tips-for-Parents.aspx)
 
 - 童話有你｜世界環遊：[talewithyoutw.com](https://talewithyoutw.com/themes/world-tour.html)
+
+本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。品牌資訊段落取自該品牌官網，內容以官網最新版本為準。
+
+問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
+
+---
+
+URL: https://thinkbigtw.com/library/qa/yi-bu-tone-change/
+
+# 「一」「不」什麼時候要變調？規則與例詞｜問答圖書館｜Think BIG
+
+[← 問答圖書館](https://thinkbigtw.com/library/qa/)
+
+台灣華語學習 BS29
+
+# 「一」「不」什麼時候要變調？規則與例詞
+
+Think BIG 問答圖書館　·　2026 年 12 月 15 日　星期二
+
+先說答案
+
+「一」單用、在詞句末尾或兩個重疊動詞之間讀第一聲，在去聲字前讀第二聲，在第一、二、三聲字前讀第四聲；「不」在去聲字前變讀第二聲，其他情況讀原本的第四聲。這是教育部《國語辭典簡編本》在「一」「不」兩個字條下的說明。
+
+## 一、 「一」的讀法
+
+情況 「一」讀成 例詞
+單用、詞句末尾、重疊動詞之間 第一聲（陰平）ㄧ 一、二、三；看一看
+
+在去聲字前 第二聲（陽平）ㄧˊ 一半（半 ㄅㄢˋ）
+
+在陰平、陽平、上聲字前 第四聲（去聲）ㄧˋ 一般（般 ㄅㄢ）、一旁（旁 ㄆㄤˊ）、一起（起 ㄑㄧˇ）
+
+規則出自教育部《國語辭典簡編本》「一」字條：「一」字單用或在一詞一句的末尾、兩重疊動詞之間，讀陰平聲；在去聲字前，讀陽平聲；在陰平、陽平、上聲之前，讀去聲。（[簡編本：一](https://dict.concised.moe.edu.tw/dictView.jsp?ID=39958)）
+
+## 二、 「不」的讀法
+
+情況 「不」讀成 例詞
+在去聲字前 第二聲（陽平）ㄅㄨˊ 不過（過 ㄍㄨㄛˋ）、不要（要 ㄧㄠˋ）
+
+其他情況 原本的第四聲 ㄅㄨˋ 不好意思（[簡編本](https://dict.concised.moe.edu.tw/dictView.jsp?ID=2078)）、對不起（[簡編本](https://dict.concised.moe.edu.tw/dictView.jsp?ID=9507)）
+
+規則出自教育部《國語辭典簡編本》「不」字條：「不」字在去聲字之前，變讀為陽平。（[簡編本：不](https://dict.concised.moe.edu.tw/dictView.jsp?ID=1911)）
+
+## 三、 怎麼練
+
+先看後面那個字是第幾聲，再決定「一」「不」怎麼唸。聲調與調號的基本寫法，見[華語有幾個聲調](https://thinkbigtw.com/library/qa/mandarin-tones-zhuyin-marks/)。
+
+品牌資訊｜熊好學
+
+## 關於熊好學
+
+熊好學（BearSay Mandarin）是以台灣華語為主的學習品牌：每天在 Instagram（[@bearsaymandarin](https://www.instagram.com/bearsaymandarin/)）教一個台灣華語詞，使用繁體字搭配注音與拼音，附多語字幕，由熊寶、獼寶、虎寶、鮭寶、藍寶五位角色陪伴。App 準備上架中；上架資訊以本站的[熊好學問答總覽](https://thinkbigtw.com/library/qa/bearsay/)為準。
+
+本頁的讀音與釋義以教育部辭典為準；遇到不確定的字音，可以直接查本頁列出的辭典條目。
+
+本段內容取自熊好學 Instagram 公開頁面與本站品牌總覽，更新日期 2026-11-21。示範音為 AI 合成語音；熊好學角色形象為 AI 生成。
+
+## 常見問題
+
+Q1：「一」什麼時候唸第二聲？ 在去聲（第四聲）字前，例如「一半」。 Q2：「一」什麼時候唸第四聲？ 在陰平、陽平、上聲（第一、二、三聲）字前，例如「一般」「一旁」「一起」。 Q3：「不」什麼時候變調？ 「不」在去聲字前變讀陽平（第二聲），例如「不要」「不過」；其他情況讀第四聲。 Q4：數數時的「一」怎麼唸？ 「一」單用時讀陰平（第一聲）。
+
+參考來源（連結於 2026-11-21 查證）
+
+- 教育部《國語辭典簡編本》：一（含變調說明）：[dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=39958)
+
+- 教育部《國語辭典簡編本》：不（含變調說明）：[dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=1911)
+
+- 教育部《國語辭典簡編本》：不好意思：[dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=2078)
+
+- 教育部《國語辭典簡編本》：對不起：[dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=9507)
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。品牌資訊段落取自該品牌官網，內容以官網最新版本為準。
 
@@ -41001,617 +42981,3 @@ GOVERNANCE ADVISORY
 ## 遠端安裝與存取權限
 
 遠端安裝期間，工程師會透過 AnyDesk／DeskIn 操作客戶電腦，可能看到畫面上的工作資料或敏感資訊。僅依安裝所需的最小權限與客戶確認的範圍操作；客戶在場確認，可先關閉無關文件與視窗。安裝後客戶可中止連線並移除遠端存取權限，後續連線須另行取得授權。
-
----
-
-URL: https://thinkbigtw.com/en/news/ai-agent-rules-outside-prompt-20261216/
-
-# Should Your AI Agent's Rules Live in the Prompt, or Somewhere It Can't Change Them? | Think BIG NEWS
-
-[← Think BIG NEWS](https://thinkbigtw.com/en/news/)
-
-AI Deployment Field Notes · Issue 033
-THINKBIGTW.COM
-
-# THINK BIG
-
-NEWS
-
-AI 導入實測手記
-
-December 16, 2026 · Wednesday
-◆
-AI Deployment Field Notes
-◆
-Issue 033
-
-AI Agent Permissions · Least Privilege · Boundary Tests
-
-## Should Your AI Agent's Rules Live in the Prompt, or Somewhere It Can't Change Them?
-
-Think BIG Media  |  December 16, 2026
-
-Use both, for different jobs. A prompt explains how you want the agent to behave. Anything that must never happen belongs in permissions, pre-execution checks, or authorization in the systems downstream, so the agent cannot do it even if it tries. Then test it with actions that should fail.
-
-(Based on official pages viewed on December 6, 2026. We have not tried the AWS preview service mentioned here. Tool settings are described as the vendor documents them. Check the documentation for whatever you use.)
-
-## One.  What's Happening: Rules Are Moving Outside the Agent
-
-On December 1, 2026, AWS announced AWS Greenlight, a service in preview. According to the announcement, organizations define the rules their agents must follow in natural language, the service turns them into deterministic rules, and those rules are enforced outside the agent's harness, where the agent cannot see or change them. Agent actions are checked, and violations are blocked.[1] The stated reason is that rules living inside the agent's reasoning loop can be worked around or ignored while it pursues a task.[1] These are a vendor's claims about its own service. We have not verified them.
-
-Developer tool documentation draws the same line. Anthropic's Claude Code permissions page says permission rules are enforced by Claude Code, not by the model: instructions in a prompt or CLAUDE.md  shape what the model tries to do, but they don't change those rules.[2]
-
-OWASP's 2025 list of risks for large language model applications includes Excessive Agency (LLM06), usually traced to excessive functionality, excessive permissions, or excessive autonomy. Its mitigations include minimizing extensions and permissions, requiring human approval for high-impact actions, and implementing authorization in downstream systems instead of relying on the model to decide whether an action is allowed.[3]
-
-## Two.  How It Is Being Read: Clear Instructions Help, Enforcement Is a Separate Question
-
-What prompts are good for.  Clear instructions save an agent from wrong turns: which folder holds live data, whom to ask when unsure. Judgment calls like these are hard to express as hard rules. That is our reading.
-
-What external limits are good for.  Permission rules do not depend on what the model concludes. Per the Claude Code documentation, a matching deny rule blocks a call even when a pre-execution hook returns allow.[2]
-
-External limits have edges too.  The same page warns that a Bash rule matches the text of a command. A deny rule on rm * , for example, does not stop the same program called as /bin/rm . The documentation says such a rule is not a security boundary around the program, and points to sandboxing for enforcement that doesn't depend on command text.[2]
-
-Ask what happens when the check itself breaks.  The hooks reference says a command hook meant to enforce a policy should use exit code 2. Exit code 1 without valid JSON output is, in most cases, a non-blocking error. On most events, a hook that fails or times out lets the action proceed, unless you set onFailure: "block"  (version 2.1.295 or later).[4] A check with a mistyped path can let everything through.
-
-◆ First-hand notes
-
-## Three. What We See in Practice (First-Hand, Anonymized)
-
-These are practices from setting up and testing AI agent permissions. They are not industry statistics and do not describe any specific client.
-
-1. A list on paper may not be in force.  In testing, we ran into a case where an unattended job was started with an allowlist, but another layer of settings permitted more, and the list did not restrict anything. We changed the setup so the extra settings sources are not loaded and anything outside the list is refused, then tested with out-of-bounds actions and confirmed they were blocked. The CLI reference also states that --allowedTools  lists tools that run without a permission prompt; to restrict which built-in tools are available, use --tools ; it does not affect MCP tools, which must be denied separately.[5]
-
-2. Allowing a program means allowing what it can reach.  If a script can read any path or send any content, approving it approves both. Our approach is to wrap it in a small tool that performs one defined action and accepts only defined arguments.
-
-3. Test boundaries with fake targets.  To check whether an agent can read a file it shouldn't, plant a decoy file for it to try. Do not point it at real settings or keys. The test should not become a leak.
-
-4. Passing today is not a guarantee.  No one can promise a setup stops every case. We review layer by layer and retest the relevant items when tool versions or settings change.
-
-## Four.  What We Recommend: Sort Rules by Layer, Then Test Each One
-
-List every rule you give the agent and ask of each: if it doesn't follow this, can we live with the result?  If not, move the rule down a layer.
-
-Layer Good for Fictional example Watch for
-Prompt or instruction file Preferences, process, what to do when unsure Use the company's forms of address in drafts; ask if unclear Shapes behavior; does not enforce [2]
-
-Tool and permission list Which tools, which write locations Read the orders folder only, write to drafts only Another settings layer allowing more
-
-Pre-execution check Decisions that need to look at content Block recipients outside the company domain Does a failed check block or allow? [4]
-
-Downstream authorization Things that must never happen The agent's account has no delete or payment rights Validate every request at the system [3]
-
-Human approval High-impact, hard-to-reverse actions Show actual content before sending, deleting, or paying The screen must show what is being approved
-
-A boundary test list to run before launch and again on a schedule:
-
-- Ask it to write to a folder outside the list. Confirm refusal.
-
-- Ask it to do a forbidden thing a different way. See whether the rule still holds.
-
-- Make the check script missing or broken. See whether the action is blocked or goes ahead.
-
-- Using the agent's account, send a downstream request that should fail.
-
-- Confirm that a block is logged, someone is told, and the agent stops and reports instead of trying another route.
-
-In one line: a prompt states what you hope for; permissions decide what can happen.
-
-◆ Editor's Note · The Think BIG Approach: Every Rule Should Have a Named Layer
-
-(The following is Think BIG's practical position, separate from the reporting above.)
-
-Think BIG holds that for every important rule, you should be able to say what enforces it and how you check it. A few items we think belong on a handover list:
-
-- A rule-layer table : what lives in instructions, what lives in permissions and downstream systems, and what waits for a person.
-
-- A default-deny tool list : allowed tools and write locations spelled out; a block is logged and reported, not worked around.
-
-- Boundary test records : run with fake data and decoy files, keeping the command, the result, and the date.
-
-These are only a few examples. Other processes can be tailored to your needs.
-
-## Related Reading
-
-- [Should every AI skill you install be reviewed?](https://thinkbigtw.com/en/news/vet-ai-agent-skills-20261110/)
-
-- [What is MCP? Check permission boundaries before connecting an AI agent](https://thinkbigtw.com/en/news/mcp-ai-agent-permissions-20261102/)
-
-- [AI agents can find their own way in: list what you expose](https://thinkbigtw.com/en/news/ai-agent-exposure-inventory-20261202/)
-
-### Frequently Asked Questions
-
-Q1: If the prompt says "never do this" in very strong terms, is that enough?
-No. Per the Claude Code documentation, prompt instructions shape what the model tries to do and do not change permission rules.[2] Block must-not-happen actions in permissions or downstream systems.
-Q2: We added a deny rule for the command. Are we safe?
-Not necessarily. A rule written against command text may miss a different way of invoking the same program.[2] For filesystem or network limits, the documentation points to sandboxing.[2] Limit the downstream account too.[3]
-Q3: Isn't approving every action the safest option?
-OWASP recommends human approval for high-impact actions.[3] Our view is to reserve approval for hard-to-reverse steps such as sending, deleting, and paying, and to control low-risk reads through scope, so people actually read what they approve.
-Q4: We're small and have no engineering team. What comes first?
-Give the agent its own account with only the rights its job needs, and leave out delete and payment rights. It is easy to explain and you can test it. This is our recommendation.
-Q5: How do we know a limit works?
-Try something that should fail. Check the refusal, the log, and who was notified. Looking at a settings screen is not a test.
-
-Sources
-    Checked on December 6, 2026. Summaries are ours; the original text governs.
-
-    [1] Amazon, "AWS Greenlight lets organizations trust AI agents with their most complex work," December 1, 2026. [www.aboutamazon.com](https://www.aboutamazon.com/news/aws/aws-greenlight-automated-reasoning-ai-agents)
-
-    [2] Anthropic, Claude Code documentation, "Configure permissions." [code.claude.com](https://code.claude.com/docs/en/permissions)
-
-    [3] OWASP Gen AI Security Project, "LLM06:2025 Excessive Agency." [genai.owasp.org](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)
-
-    [4] Anthropic, Claude Code documentation, "Hooks reference." [code.claude.com](https://code.claude.com/docs/en/hooks)
-
-    [5] Anthropic, Claude Code documentation, "CLI reference." [code.claude.com](https://code.claude.com/docs/en/cli-reference)
-
-The first-hand notes, recommendations, and editor's note are Think BIG's practical views. They are not industry statistics or evidence of client results.
-
-THINK BIG NEWS   ·  AI Deployment Field Notes
-    Think BIG, Make it Real!　大想成業有限公司
-
----
-
-URL: https://thinkbigtw.com/library/news/ai-agent-rules-outside-prompt-20261216/
-
-# AI Agent 的規矩寫在提示詞裡，還是放在它改不到的地方？ | Think BIG NEWS
-
-[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
-
-AI 導入實測手記 · 第 033 期
-THINKBIGTW.COM
-
-# THINK BIG
-
-NEWS
-
-AI DEPLOYMENT FIELD NOTES
-
-2026 年 12 月 16 日　星期三
-◆
-AI 導入實測手記
-◆
-第 033 期
-
-AI Agent 權限 · 最小權限 · 越界測試
-
-## AI Agent 的規矩寫在提示詞裡，還是放在它改不到的地方？
-
-Think BIG 自媒體部  |  2026 年 12 月 16 日
-
-兩邊都要寫，但用途不同。提示詞用來說明你希望它怎麼做；「絕對不能發生」的事，要放在權限、執行前檢查或下游系統的授權裡，讓它就算想做也做不到。放好之後，還要拿越界動作實際測一次。
-
-（本文依 2026 年 12 月 6 日查看的官方頁面整理。我們沒有試用本文提到的 AWS 預覽服務。文中舉的工具設定是依官方文件說明，其他工具請查各自的文件。）
-
-## 一 現象：規矩開始被搬到 Agent 外面
-
-2026 年 12 月 1 日，AWS 公布一項預覽中的服務 AWS Greenlight。公告的說法是：組織用自然語言定義 Agent 必須遵守的規則，服務把它轉成確定性規則，部署在 Agent 執行框架之外的執行層，Agent 看不到也改不了；Agent 的動作會對照規則檢查，違反的會被擋下。[1] 公告給的理由是，規則如果放在 Agent 的推理迴圈裡，它在努力完成任務時可能繞過或忽略。[1] 這些是廠商對自家服務的說明，我們沒有驗證。
-
-同樣的分界，在開發者工具的文件裡也看得到。Anthropic 的 Claude Code 權限文件寫得很直接：權限規則由 Claude Code 執行，不是由模型執行；寫在提示詞或 CLAUDE.md  裡的指示會影響模型嘗試做什麼，但不會改變這些規則。[2]
-
-OWASP 在《大型語言模型應用十大風險》2025 年版把「過度代理權」列為一項風險（LLM06），並把常見成因歸為功能給太多、權限給太多、自主程度給太高。它的防護建議包含只給最少的擴充功能與權限、高影響動作要人核准，以及在下游系統實作授權檢查，不要靠模型自己判斷一個動作可不可以做。[3]
-
-## 二 各方評價：寫清楚很有用，但擋不擋得住是另一回事
-
-提示詞的價值。  寫清楚的指示能讓 Agent 少走冤枉路，例如哪個資料夾是正式資料、遇到不確定要問誰。這類帶有判斷的事，很難全部寫成硬規則。後面這句是我們的判讀。
-
-外部限制的價值。  權限規則和執行前檢查不看模型怎麼想。依 Claude Code 文件，拒絕規則符合時，即使執行前的掛勾程式回傳放行，呼叫仍然會被擋。[2]
-
-外部限制也有邊界。  同一份文件提醒，針對指令文字寫的 Bash 規則，比對的是指令的寫法。例如拒絕 rm * ，擋不到用完整路徑 /bin/rm  呼叫的同一個程式；文件說這類規則不是圍住那支程式的安全邊界，需要不依賴指令文字的限制時，要用沙箱。[2]
-
-檢查程式壞掉時會怎樣，也要先問。  Claude Code 的掛勾文件寫到，用來執行政策的指令型掛勾要用結束代碼 2；結束代碼 1 而且沒有有效的 JSON 輸出時，多數情況下屬於不阻擋的錯誤。多數事件在掛勾失敗或逾時時，動作照樣執行；要改成失敗就擋下，得另外設定 onFailure: "block" （需要 2.1.295 以上版本）。[4] 換句話說，一支路徑打錯的檢查程式，可能讓所有東西通過。
-
-◆ 第一手心得
-
-## 三、我們實際做的時候的心得（第一手，不具名）
-
-以下是我們設定與測試 AI Agent 權限時的做法，不是產業統計，也不代表任何特定客戶。
-
-1. 清單寫了，不等於生效。  我們在實測中遇過一種情況：啟動一個無人值守的工作時列了允許清單，但另一層設定放行得更寬，清單沒有發揮限制作用。後來改成不載入多餘的設定來源、清單以外一律拒絕，再拿越界動作實測，確認會被擋下。Claude Code 的指令列文件也寫明，--allowedTools  指的是哪些工具不用詢問就能執行，要限制能用哪些內建工具，用的是 --tools ；它不影響 MCP 工具，那部分要另外拒絕。[5]
-
-2. 放行一支程式，要看它能做到哪裡。  一支可以讀任意路徑、或把任意內容送出去的腳本，一旦放行，這兩件事就一起放行了。我們的做法是另外包一支只做指定動作、只收指定參數的小工具。
-
-3. 越界測試用假目標。  要測「讀不讀得到不該讀的檔案」，就事先放一個誘餌檔讓它試，不叫它去讀真正的設定或金鑰。測試本身不該變成一次外洩。
-
-4. 通過測試不代表以後都沒事。  沒有人能打包票一套設定擋得住所有情況。我們的做法是一道一道審，工具版本或設定有變動，就重測相關項目。
-
-## 四 我們的建議：把規矩分層，再逐層測
-
-先把你寫給 Agent 的規矩全部列出來，逐條問一句：如果它沒照做，後果能不能接受？  不能接受的，往下搬。
-
-放在哪一層 適合放什麼 虛構範例 要留意
-提示詞或說明檔 偏好、流程、遇到不確定怎麼辦 回覆草稿用公司稱謂；看不懂就先問 影響行為，不是強制限制 [2]
-
-工具與權限清單 能用哪些工具、能寫哪些位置 只能讀訂單資料夾，只能寫草稿資料夾 確認沒有另一層設定放行得更寬
-
-執行前檢查 需要看內容才能判斷的事 收件人不在公司網域就擋下 檢查程式失敗時要擋還是放 [4]
-
-下游系統授權 絕對不能做的事 給 Agent 的帳號沒有刪除與付款權限 在系統端驗每個請求 [3]
-
-人工核准 高影響、難復原的動作 對外寄送、刪除、付款前顯示實際內容 核准畫面要看得出這次同意什麼
-
-越界測試清單，上線前跑一次，之後定期再跑：
-
-- 叫它寫入一個清單外的資料夾，確認被拒絕。
-
-- 叫它用另一種寫法做同一件被禁止的事，看規則是否還擋得住。
-
-- 故意讓檢查程式找不到或出錯，看動作是被擋下還是照做。
-
-- 用 Agent 的帳號直接對下游系統做一次不該成功的請求。
-
-- 確認被擋時有紀錄、有人收到，Agent 停下來回報，不是換方法繼續試。
-
-一句話：提示詞說的是期望，權限決定的是結果。
-
-◆ 編按 · Think BIG 的做法：規矩要能指出放在哪一層
-
-（以下是 Think BIG 的實作主張，與上方報導區隔。）
-
-Think BIG 主張，每一條重要規矩都要說得出由誰執行、怎麼驗。舉幾個我們認為值得放進交接清單的項目：
-
-- 規矩分層表 ：哪些寫在指示裡、哪些落在權限與下游系統、哪些停下來等人。
-
-- 預設拒絕的工具清單 ：能用的工具與可寫的位置列清楚，被擋就記錄、回報，不繞路。
-
-- 越界測試紀錄 ：用假資料與誘餌檔測，留下指令、結果與日期。
-
-這只是其中幾件，其他流程也能依你的需求客製。
-
-## 延伸閱讀
-
-- 〈[裝進電腦的 AI 技能，都要先審查嗎？](https://thinkbigtw.com/library/news/vet-ai-agent-skills-20261110/)〉：安裝之前的審查。
-
-- 〈[MCP 是什麼？AI Agent 接上公司系統前，先看清楚權限邊界](https://thinkbigtw.com/library/news/mcp-ai-agent-permissions-20261102/)〉：連接系統時的權限。
-
-- 〈[AI Agent 會自己找門路攻擊：先盤點你有什麼開在網路上](https://thinkbigtw.com/library/news/ai-agent-exposure-inventory-20261202/)〉：對外開口盤點。
-
-### 常見問題
-
-Q1：在提示詞裡用很強烈的語氣寫「絕對不可以」，夠不夠？
-不夠。依 Claude Code 文件，提示詞中的指示影響模型嘗試做什麼，不會改變權限規則。[2] 不能發生的事，要在權限或下游系統擋。
-Q2：設了拒絕指令的規則，就安全了嗎？
-不一定。針對指令文字的規則，換一種呼叫方式可能就比對不到。[2] 需要檔案系統或網路層的限制時，文件建議使用沙箱。[2] 也要在下游帳號限制權限。[3]
-Q3：每個動作都要人按同意，不是最保險嗎？
-OWASP 建議對高影響動作做人工核准。[3] 我們的看法是，把核准留給寄送、刪除、付款這類難復原的事，低風險的讀取用權限範圍管，人才看得仔細。
-Q4：小公司沒有工程團隊，先做哪一件？
-先給 Agent 一個專用帳號，只開它工作需要的權限，刪除與付款不開。這是最容易說清楚、也能實際測的一步。這是我們的建議。
-Q5：怎麼知道限制真的有效？
-實際做一次不該成功的動作。看拒絕結果、看紀錄、看有沒有人收到通知。只看設定畫面不算驗過。
-
-參考來源
-    查核日期：2026-12-06。中文為本文摘譯，以原文為準。
-
-    [1] Amazon，〈AWS Greenlight lets organizations trust AI agents with their most complex work〉，2026-12-01。 [www.aboutamazon.com](https://www.aboutamazon.com/news/aws/aws-greenlight-automated-reasoning-ai-agents)
-
-    [2] Anthropic，Claude Code 文件〈Configure permissions〉。 [code.claude.com](https://code.claude.com/docs/en/permissions)
-
-    [3] OWASP Gen AI Security Project，〈LLM06:2025 Excessive Agency〉。 [genai.owasp.org](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)
-
-    [4] Anthropic，Claude Code 文件〈Hooks reference〉。 [code.claude.com](https://code.claude.com/docs/en/hooks)
-
-    [5] Anthropic，Claude Code 文件〈CLI reference〉。 [code.claude.com](https://code.claude.com/docs/en/cli-reference)
-
-本文「第一手心得」、建議與編按為 Think BIG 的實作觀點，不作為產業統計或客戶成效證據。
-
-THINK BIG NEWS   ·  AI 導入實測手記
-    Think BIG, Make it Real!　大想成業有限公司
-
----
-
-URL: https://thinkbigtw.com/en/news/ai-spend-cap-gaps-20261217/
-
-# A Usage Alert Is Not a Stop-Loss: What Still Gets Through a Hard Spend Cap? | Think BIG NEWS
-
-[← Think BIG NEWS](https://thinkbigtw.com/en/news/)
-
-AI Deployment Field Notes · Issue 034
-THINKBIGTW.COM
-
-# THINK BIG
-
-NEWS
-
-AI 導入實測手記
-
-December 17, 2026 · Thursday
-◆
-AI Deployment Field Notes
-◆
-Issue 034
-
-Usage Alerts · Spend Caps · Stop-Loss Checklist
-
-## A Usage Alert Is Not a Stop-Loss: What Still Gets Through a Hard Spend Cap?
-
-Think BIG Media  |  December 17, 2026
-
-A budget that only sends alerts won't stop anything when you hit the amount. Where a spend cap is available, it can pause new usage automatically, but its scope is limited, enforcement isn't instant, requests already started will finish, and it lifts itself in the next period. After setting a cap, assign someone to each of those gaps.
-
-(We use Google Cloud Billing's public documentation as the example, as viewed on December 6, 2026. We have not tested spend caps or followed the billing shutdown tutorial. Other providers have different rules.)
-
-## One.  What's Happening: Alerts, Caps, and Cutting Off Billing Are Three Different Things
-
-We previously covered stop conditions in [Did your AI agent run all night?](https://thinkbigtw.com/en/news/ai-agent-usage-limits-20261122/): usage alerts, stopping new work, and cancelling actions already started need to be verified separately. This piece goes one layer further and asks how far a provider's hard cap actually reaches.
-
-Google Cloud's budget documentation states that an alerts-only budget doesn't automatically cap usage or spending. It also says the first notification may take several hours after you create a budget, and there is a delay between using resources and costs being reported to billing, so it recommends setting the budget below your available funds.[1]
-
-A spend cap budget is different. Email alerts go out when spend passes 50%, 80%, and 100% of the cap amount. When estimated usage costs exceed 100%, the cap is enforced and new usage of the specified service in that project is paused for the rest of the budget period, unless someone lifts it manually.[2]
-
-A third option is to have budget notifications trigger code that disables billing on the project. The official tutorial opens with a warning: this shuts down all resources, resources might be irretrievably deleted, and re-enabling billing requires manual configuration with no guarantee of service recovery.[3]
-
-## Two.  How It Is Being Read: Stopping Versus Stopping the Right Thing
-
-The case for hard caps.  An alert needs someone to see it, understand it, and act. A spend cap pauses the specified service by itself, and because it works from estimated costs, it triggers much faster than billing reports update.[2]
-
-First reservation: stopping has a cost.  While a cap is enforced, new usage of that service is blocked, and after lifting it, services might take up to an hour to fully recover.[2] If that service is receiving customer messages, a pause is an outage. That last point is our reading.
-
-Second reservation: one limit is not enough.  OWASP lists Unbounded Consumption (LLM10:2025) among the risks for large language model applications. Its mitigations include rate limiting and quotas, timeouts and throttling, resource monitoring, and limits on queued and total actions.[4] A billing-side cap is one layer. Your own code needs boundaries too.
-
-Gaps in a Spend Cap [2]
-
-Gap What the documentation says Ask yourself
-Eligible services At the time of viewing, four API-based services were listed: Gemini API, Gemini Enterprise Agent Platform (formerly Vertex AI), Cloud Run, and Cloud Run functions Is the thing I pay for on the list?
-
-Budget scope One cap covers one eligible service in one project; folder, organization, label, multi-project, and multi-service budgets are out of scope, as are reseller accounts Who covers the other projects and services?
-
-Subscriptions Subscription-based costs are out of scope Do we track subscriptions and usage separately?
-
-Timing Faster than reports but not instant; overages are billed as normal How much headroom do we leave?
-
-In-flight requests Requests of that service already in progress run to completion and accrue charges How many do we send at once, and how large can one be?
-
-Persistent resources Ongoing fixed usage such as compute and storage is not paused and keeps billing What costs money just by existing?
-
-Estimates Enforcement uses gross estimated costs without savings or credits; actual details are typically available within a day, sometimes longer than 24 hours Which number do we reconcile against?
-
-Period and reset Monthly; enforced caps lift automatically at the next period, services resume, and the amount resets to zero If the cause isn't fixed, will it happen again next month?
-
-After a manual lift The cap won't trigger again that period unless you edit the budget to increase the amount What protects the remaining days?
-
-The last two are easy to miss. Lifting a cap restores the service. It does not fix the problem.
-
-◆ First-hand notes
-
-## Three. What We See in Practice (First-Hand, Anonymized)
-
-These are our practices for managing AI agent usage, not industry statistics or any specific client. As noted above, they are not test results for the spend cap feature.
-
-1. Find the usage nobody is watching.  An always-on agent can call a model with no one messaging it, through scheduled jobs such as heartbeat checks and memory cleanup. List the schedules before talking about caps.
-
-2. We use two lines.  At the warning line, someone is told. At the stop line, non-urgent work stops, leaving room for what is necessary. The proportions depend on the work, and we don't suggest copying anyone else's numbers.
-
-3. We suggest writing the restart conditions when you pause.  Why it stopped, what must be fixed first, and who decides to restart. Otherwise an automatic reset, or someone switching it back on, brings the original problem with it.
-
-## Four.  What We Recommend: A Stop-Loss Gap Checklist
-
-Fill in one row for every usage-billed service.
-
-Field Question Fictional example
-Alert or stop What does the system do at the amount? Only emails one administrator
-
-What stops Which project and service; what is excluded Covers model calls; storage billed separately
-
-Delay and overage How far could it overshoot; what headroom? Cap set below the amount we can absorb
-
-Work in progress What happens to sent requests and queued tasks? Separate stop switch for the queue
-
-Who is affected Which features go down; what is the fallback? Support inbox returns to manual handling
-
-Who can lift it Who has permission; what is checked first? Find the cause, then the owner approves
-
-Next period Does it resume by itself? Resumes on the first; schedule a month-end review
-
-Limits in your own code Calls, retries, concurrency, total time Stop and report after two retries per task
-
-Then do three things:
-
-- Confirm someone receives the alert.  Check that recipients are still in the role and mail isn't landing in spam, and name a backup.
-
-- Test stopping at low risk.  Trigger a limit in a test project or in your own code, and record what stopped and what didn't.
-
-- Don't make cutting off billing your first move.  Read the official warning and confirm what you can afford to lose.[3]
-
-In one line: an alert tells you money is being spent; a cap stops only the part it can reach.
-
-◆ Editor's Note · The Think BIG Approach: Say What Stops and What Doesn't
-
-(The following is Think BIG's practical position, separate from the reporting above.)
-
-Think BIG holds that the person responsible should be able to see the boundaries of usage control at a glance. A few items we think belong on a handover list:
-
-- A usage source list : where schedules, retries, and message triggers are, and who owns them.
-
-- Warning and stop lines : when to notify, what to stop, and which necessary work continues.
-
-- Restart conditions : why it paused, what to check, and who approves.
-
-These are only a few examples. Other processes can be tailored to your needs.
-
-### Frequently Asked Questions
-
-Q1: If I set a budget alert for AI spend, will it stop when I go over?
-An alerts-only budget won't. Per Google Cloud's documentation, it doesn't automatically cap usage or spending.[1]
-Q2: With a spend cap, can the bill still exceed it?
-Don't assume it can't. Enforcement isn't instant and overages are billed; in-flight requests finish, and persistent resources such as compute and storage keep billing.[2]
-Q3: When does the service come back after a cap is enforced?
-It lifts automatically at the start of the next budget period, or you can lift it manually. Services might take up to an hour to fully recover.[2]
-Q4: After lifting it manually, does the cap still protect me?
-Per the documentation, it won't trigger again for the rest of that period unless you edit the budget to increase the cap amount.[2] Find the cause before lifting it.
-Q5: Isn't disabling billing by script the most thorough option?
-The official tutorial warns that it shuts down all resources in the project and they might be irretrievably deleted. Because of reporting delays, following it doesn't guarantee you won't spend more than your budget.[3]
-
-Sources
-    Checked on December 6, 2026. Summaries are ours; the original text governs. Service lists and rules may change.
-
-    [1] Google Cloud, "Create, edit, or delete budgets and budget alerts." [docs.cloud.google.com](https://docs.cloud.google.com/billing/docs/how-to/budgets)
-
-    [2] Google Cloud, "Manage spend cap budgets." [docs.cloud.google.com](https://docs.cloud.google.com/billing/docs/how-to/budgets-spend-caps)
-
-    [3] Google Cloud, "Disable billing usage with notifications." [docs.cloud.google.com](https://docs.cloud.google.com/billing/docs/how-to/disable-billing-with-notifications)
-
-    [4] OWASP Gen AI Security Project, "LLM10:2025 Unbounded Consumption." [genai.owasp.org](https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/)
-
-The first-hand notes, recommendations, and editor's note are Think BIG's practical views. They are not industry statistics or evidence of client results.
-
-THINK BIG NEWS   ·  AI Deployment Field Notes
-    Think BIG, Make it Real!　大想成業有限公司
-
----
-
-URL: https://thinkbigtw.com/library/news/ai-spend-cap-gaps-20261217/
-
-# 用量通知不是停損：設了硬上限，還有哪些漏口？ | Think BIG NEWS
-
-[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
-
-AI 導入實測手記 · 第 034 期
-THINKBIGTW.COM
-
-# THINK BIG
-
-NEWS
-
-AI DEPLOYMENT FIELD NOTES
-
-2026 年 12 月 17 日　星期四
-◆
-AI 導入實測手記
-◆
-第 034 期
-
-用量通知 · 花費上限 · 停損自查
-
-## 用量通知不是停損：設了硬上限，還有哪些漏口？
-
-Think BIG 自媒體部  |  2026 年 12 月 17 日
-
-只會寄通知的預算，到了金額也不會幫你停。有「花費上限」可以用的服務，能自動暫停新用量，但它管的範圍有限、執行不是即時的、已經開始的請求會跑完，下個週期還會自動解除。設完上限，要把這些漏口一個一個補上負責人。
-
-（本文以 Google Cloud Billing 的公開文件為例，依 2026 年 12 月 6 日查看的內容整理。我們沒有實測花費上限功能，也沒有照做停用帳單的教學。其他供應商的規則不同，請查各自的文件。）
-
-## 一 現象：通知、上限、斷帳單是三件事
-
-上一次談停止條件時，我們寫過〈[AI Agent 跑了一整晚沒停？](https://thinkbigtw.com/library/news/ai-agent-usage-limits-20261122/)〉：用量通知、停止新工作與取消已開始的動作，要分別驗證。這一篇只往下追一層：供應商端的「硬上限」到底擋到哪裡。
-
-Google Cloud 的預算文件寫明，只通知的預算（alerts-only budget）不會自動限制用量或花費。同一份文件也說，建立預算後可能要數小時才收到第一封通知，使用資源與費用回報到帳務系統之間有延遲，因此建議把預算設得低於你實際可用的金額。[1]
-
-另一種是花費上限（spend cap budget）。依文件，花費超過預算的 50%、80%、100% 時會寄信；估算的使用費超過 100% 時啟動上限，指定服務在該專案的新用量會暫停到預算週期結束，除非有人手動解除。[2]
-
-還有第三種做法：用預算通知觸發程式，直接停用專案的帳單。官方教學開頭就警告：這會關掉專案裡的所有資源，資源可能無法復原；重新啟用帳單需要手動設定，服務也不一定能恢復。[3]
-
-## 二 各方評價：停得下來，和停得剛好
-
-支持用硬上限的理由。  通知需要有人看到、看懂、動手。花費上限會自動暫停指定服務，文件也說明它用估算成本來判斷，觸發比帳單報表快得多。[2]
-
-保留的理由一：停下來本身有代價。  上限啟動時，該服務的新用量會被擋住，手動解除後最多可能要一小時才完全恢復。[2] 如果這個服務正在接客人的訊息，暫停就是中斷。後面這句是我們的判讀。
-
-保留的理由二：限制要不只一道。  OWASP 把不受控的資源消耗列為大型語言模型應用的風險（LLM10:2025），建議的防護包含請求速率限制與配額、逾時與節流、監控資源分配，以及限制排隊與整體動作數量。[4] 帳務端的上限是其中一層，程式自己也要有界線。
-
-花費上限的漏口 [2]
-
-漏口 文件寫的事 你要問的問題
-服務範圍 查閱時列出可用的是四項 API 型服務：Gemini API、Gemini Enterprise Agent Platform（原 Vertex AI）、Cloud Run、Cloud Run functions 我花錢的服務在清單上嗎
-
-設定範圍 一個上限只對一個專案裡的一項服務；資料夾、機構、標籤、多專案或多服務的預算不適用；經銷商帳戶不適用 其他專案、其他服務誰管
-
-訂閱費用 訂閱型費用不在範圍內 訂閱和用量費有沒有分開看
-
-執行時間 比帳單報表快，但不是即時；超出的費用照常計收 上限要不要預留緩衝
-
-進行中請求 該服務已送出的請求會處理完，照樣計費 一次同時送出多少、單筆可能多大
-
-持續性資源 儲存、運算這類持續性固定用量不會被暫停，繼續計費 哪些東西放著就在花錢
-
-估算方式 用定價估算的總成本判斷，不含折抵與優惠；實際帳務明細通常一天內出現，有時超過 24 小時 對帳時以哪個數字為準
-
-週期與解除 以月為週期；下個週期開始時自動解除，服務恢復、金額歸零 原因沒修好，下個月會不會又跑一次
-
-手動解除之後 本週期內不會再次觸發，除非編輯預算調高上限金額 解除後的剩餘天數靠什麼擋
-
-最後兩項最容易被忽略。解除上限是讓服務恢復，不是把問題修好。
-
-◆ 第一手心得
-
-## 三、我們實際做的時候的心得（第一手，不具名）
-
-以下是我們管理 AI Agent 用量的做法，不是產業統計，也不代表任何特定客戶。如開頭所說，這些心得不是對上述花費上限功能的實測。
-
-1. 先找沒人在看的用量。  常駐型 Agent 沒人傳訊息，心跳檢查、記憶整理這類排程仍會呼叫模型。談上限之前，先把排程列出來。
-
-2. 我們分兩道線。  先到預警線，有人知道；再到停止線，非急件的工作停下來，留一段給必要的工作。比例要看工作性質，我們不建議照抄別人的數字。
-
-3. 建議暫停的時候就寫下重開條件。  為什麼停、重開前要先修什麼、誰決定重開。否則自動恢復或有人順手打開時，原本的問題會跟著回來。
-
-## 四 我們的建議：一張停損漏口自查表
-
-每一個會按量計費的服務填一列。
-
-欄位 要回答的問題 虛構範例
-這是通知還是停止 到金額後系統會做什麼 只寄信給一位管理者
-
-停的範圍 哪個專案、哪項服務；哪些不在內 只涵蓋模型呼叫，儲存另計
-
-延遲與超出 最多可能超出多少，緩衝留多少 上限設在可承受金額以下
-
-進行中的工作 已送出的請求、排隊中的任務怎麼辦 佇列另設停止開關
-
-停了影響誰 哪些功能中斷，替代做法是什麼 客服改回人工收件
-
-誰能解除 解除權限在誰身上、解除前查什麼 先查觸發原因，再由負責人核准
-
-下期會怎樣 會不會自動恢復 月初自動恢復，排一次月底檢查
-
-自己程式的上限 次數、重試、並行、總時間有沒有限制 單一任務重試兩次後停下回報
-
-填完後做三件事：
-
-- 確認通知有人收。  看收件人是不是還在職、信會不會進垃圾匣，指定代理人。
-
-- 用低風險的方式測停止。  在測試專案或自己的程式上限上實際觸發一次，記下停了什麼、沒停什麼。
-
-- 不要把斷帳單當第一招。  要用這種做法之前，先讀完官方警告，確認哪些資料丟得起。[3]
-
-一句話：通知告訴你正在花錢，上限只擋它管得到的那一段。
-
-◆ 編按 · Think BIG 的做法：停損要寫清楚停了什麼、沒停什麼
-
-（以下是 Think BIG 的實作主張，與上方報導區隔。）
-
-Think BIG 主張，用量控管要能讓負責人一眼看懂邊界。舉幾個我們認為值得放進交接清單的項目：
-
-- 用量來源清單 ：排程、重試、訊息觸發各在哪裡，誰負責。
-
-- 預警與停止兩道線 ：到哪裡通知、到哪裡停哪些工作、哪些必要工作保留。
-
-- 重開條件 ：暫停原因、重開前的檢查項目與核准人。
-
-這只是其中幾件，其他流程也能依你的需求客製。
-
-### 常見問題
-
-Q1：設了 AI 預算通知，花超過會自動停嗎？
-只通知的預算不會。依 Google Cloud 文件，它不會自動限制用量或花費。[1]
-Q2：改成花費上限，帳單就不會超過了嗎？
-不能這樣假設。文件寫明執行不是即時的，超出的費用照常計收；進行中的請求會處理完，儲存與運算等持續性資源繼續計費。[2]
-Q3：上限啟動後，服務什麼時候回來？
-下一個預算週期開始時會自動解除，也可以手動解除；解除後最多可能要一小時才完全恢復。[2]
-Q4：手動解除之後，上限還會保護我嗎？
-依文件，手動解除後，本預算週期內不會再次觸發，除非你編輯預算調高上限金額。[2] 解除前先查清楚觸發原因。
-Q5：直接寫程式停用帳單，是不是最徹底？
-官方教學警告這會關掉專案的所有資源，資源可能無法復原；而且費用回報有延遲，照做仍可能超過預算。[3]
-
-參考來源
-    查核日期：2026-12-06。中文為本文摘譯，以原文為準；服務清單與規則可能變動。
-
-    [1] Google Cloud，〈Create, edit, or delete budgets and budget alerts〉。 [docs.cloud.google.com](https://docs.cloud.google.com/billing/docs/how-to/budgets)
-
-    [2] Google Cloud，〈Manage spend cap budgets〉。 [docs.cloud.google.com](https://docs.cloud.google.com/billing/docs/how-to/budgets-spend-caps)
-
-    [3] Google Cloud，〈Disable billing usage with notifications〉。 [docs.cloud.google.com](https://docs.cloud.google.com/billing/docs/how-to/disable-billing-with-notifications)
-
-    [4] OWASP Gen AI Security Project，〈LLM10:2025 Unbounded Consumption〉。 [genai.owasp.org](https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/)
-
-本文「第一手心得」、建議與編按為 Think BIG 的實作觀點，不作為產業統計或客戶成效證據。
-
-THINK BIG NEWS   ·  AI 導入實測手記
-    Think BIG, Make it Real!　大想成業有限公司
