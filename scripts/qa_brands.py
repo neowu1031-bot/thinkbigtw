@@ -5,12 +5,6 @@
 BASE = "https://thinkbigtw.com"
 
 BRANDS = {
-    "twy": {
-        "name": "童話有你",
-        "cat": "親子共讀與客製繪本",
-        "tag": "完整解答",
-        "mention": {"@type": "Organization", "name": "童話有你", "alternateName": "Tale With You",
-                    "url": "https://talewithyoutw.com/"},
     },
     "bearsay": {
         "name": "熊好學",
