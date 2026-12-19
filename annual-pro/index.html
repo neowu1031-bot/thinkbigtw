@@ -135,8 +135,10 @@
    "name": "尊榮年約（單 Agent）",
    "description": "個人 AI 助理一年維護方案。一整年有人幫你顧著，壞了先修、你不用盯。每週檢查、故障 48 小時內修復。",
    "url": "https://thinkbigtw.com/annual-pro/",
+   "image": "https://thinkbigtw.com/assets/products/annual-pro-01.webp",
    "brand": {
-    "@id": "https://thinkbigtw.com/#organization"
+    "@type": "Brand",
+    "name": "Think BIG"
    },
    "offers": {
     "@type": "Offer",
@@ -152,6 +154,23 @@
     "url": "https://thinkbigtw.com/annual-pro/",
     "seller": {
      "@id": "https://thinkbigtw.com/#organization"
+    },
+    "hasMerchantReturnPolicy": {
+     "@type": "MerchantReturnPolicy",
+     "applicableCountry": "TW",
+     "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"
+    },
+    "shippingDetails": {
+     "@type": "OfferShippingDetails",
+     "shippingRate": {
+      "@type": "MonetaryAmount",
+      "value": 0,
+      "currency": "TWD"
+     },
+     "shippingDestination": {
+      "@type": "DefinedRegion",
+      "addressCountry": "TW"
+     }
     }
    }
   },
