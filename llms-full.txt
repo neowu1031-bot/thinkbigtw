@@ -9669,9 +9669,9 @@ The Basic Act establishes principles; matters concerning specific sectors are ha
 
 1. Is "AI-generated" clearly disclosed?  Does the book or website state clearly that the illustrations are AI-generated? Clear disclosure means that when the child grows up and revisits the book, they will also know how the illustrations were made.
 
-2. To whom are the child's photos given?  AI picture books must pass the photos to an AI service for processing. For the full list of questions about photo use, training, and deletion, see [How to protect privacy when making a custom picture book with your child's photos?](https://thinkbigtw.com/en/qa/photo-privacy-custom-book/)
+2. To whom are the child's photos given?  AI picture books must pass the photos to an AI service for processing. For the full list of questions about photo use, training, and deletion, see How to protect privacy when making a custom picture book with your child's photos?
 
-3. Can you see a preview before printing?  AI-generated images may contain detail errors, such as incorrect finger counts, garbled background text, or a face that looks different on one page. Being able to see a preview and confirm before printing prevents errors from becoming a printed book. Custom products generally do not qualify for the seven-day inspection period (see [Can custom picture books be returned?](https://thinkbigtw.com/en/qa/custom-book-return-policy/)), so "see before printing" is especially important.
+3. Can you see a preview before printing?  AI-generated images may contain detail errors, such as incorrect finger counts, garbled background text, or a face that looks different on one page. Being able to see a preview and confirm before printing prevents errors from becoming a printed book. Custom products generally do not qualify for the seven-day inspection period (see Can custom picture books be returned?), so "see before printing" is especially important.
 
 4. Does a person check every page?  Completion of AI generation does not equal completion of the book. Ask clearly whether a person has reviewed each page: whether the character is the same child on every page, whether the content is appropriate for children, and whether the text is correct.
 
@@ -9683,7 +9683,7 @@ Not necessarily. AI draws illustrations by referencing the photo; it will try to
 
 ## FAQ
 
-Q1: Are AI-generated picture book illustrations safe? AI-generated illustrations are not inherently dangerous; what matters is how the provider uses them: whether AI generation is disclosed, how the child's photos are used and deleted, whether a preview can be seen before printing, whether a person checks every page, and whether the sample characters on the website are real children. Q2: Does Taiwan require AI-generated content to be labeled? Article 4 of the Basic Act on Artificial Intelligence lists "transparency and explainability" as a principle, requiring appropriate disclosure or labeling of AI outputs. The Basic Act establishes principles; specific practices for each sector are handled by the competent authorities in charge of those sectors. Q3: Can AI illustrations contain errors? Yes. AI-generated images may contain incorrect finger counts, garbled background text, or a face that looks different on one page, which is why it is important to see a preview before printing and have a person check every page. Q4: Does  label its illustrations as AI-generated? Yes.  states that all characters in books and videos are AI-generated, and the book carries a statement that all character images are generated using AI technology; the sample characters on the website are also all AI-generated and are not real people.
+Q1: Are AI-generated picture book illustrations safe? AI-generated illustrations are not inherently dangerous; what matters is how the provider uses them: whether AI generation is disclosed, how the child's photos are used and deleted, whether a preview can be seen before printing, whether a person checks every page, and whether the sample characters on the website are real children. Q2: Does Taiwan require AI-generated content to be labeled? Article 4 of the Basic Act on Artificial Intelligence lists "transparency and explainability" as a principle, requiring appropriate disclosure or labeling of AI outputs. The Basic Act establishes principles; specific practices for each sector are handled by the competent authorities in charge of those sectors. Q3: Can AI illustrations contain errors? Yes. AI-generated images may contain incorrect finger counts, garbled background text, or a face that looks different on one page, which is why it is important to see a preview before printing and have a person check every page.
 
 Sources (checked 2026-10-11)
 
@@ -12022,7 +12022,7 @@ When choosing the topic, you can ask the parents to share a few theme names for 
 
 ## 2. Before appearing in the book together, clarify the three roles
 
-Using  as an example, the Privacy Policy states that only the child's parents or guardians may place orders and upload photos; adults who appear in the book must be adults and give their own consent. Therefore, the gift-giver, the parent placing the order, and the adult in the photos can be different people; just because someone wants to give a gift does not mean the confirmations from the other people can be skipped.
+Some custom picture book providers' privacy policies state that only the child's parents or guardians may place orders and upload photos; adults who appear in the book must be adults who have given their own consent. Therefore, the gift-giver, the parent placing the order, and the adult in the photos can be different people; just because someone wants to give a gift does not mean the confirmations from the other people can be skipped.
 
 Role Recommended confirmation first Grandparent giving the gift Explain the theme you would like, and whether you are willing to appear in the book; don't send the child's photos yet.
 
@@ -12036,13 +12036,13 @@ This is a division of tasks organized based on the brand's publicly available po
 
 It is recommended to confirm the name, nickname, and dedication during the preview, and have the adults who appear in the book view their own illustrations together. For anything you would like to adjust, consolidate it and pass it to the parent placing the order. Don't ask the child to say the illustration looks like them, and don't expect a specific reaction when unwrapping the gift; you can put the book away and invite the child to read it together when they are ready.
 
-If you are planning to take a shared-reading photo as a keepsake, first discuss with the parents whether the photos will stay within the family, be shared with relatives, or be shared publicly; this is another thing to confirm. For details about appearing in the book, see [Notes on adults appearing in a custom picture book](https://thinkbigtw.com/en/qa/parents-in-custom-book/); once the gift date is confirmed, check the [production and shipping schedule](https://thinkbigtw.com/en/qa/custom-book-lead-time/).
+If you are planning to take a shared-reading photo as a keepsake, first discuss with the parents whether the photos will stay within the family, be shared with relatives, or be shared publicly; this is another thing to confirm. For details about appearing in the book, see Notes on adults appearing in a custom picture book; once the gift date is confirmed, check the production and shipping schedule.
 
 If the family doesn't live together, you can first schedule a call, have the child decide which page to look at, and have the grandparent read a section or share a memory. This is a suggestion for arranging shared reading; there is no need to record every conversation; when wanting to keep a memory, first explain who will hear the recording and let the participating family members choose whether they want to keep it.
 
 ## FAQ
 
-Q1: What is a natural way to write the dedication? You can write one small thing you've done together with the child, then add one thing you'd like to say to them; there is no need to write it as a growth requirement. Q2: Can I use a photo of the grandparent from a family group chat? It is recommended to first explain the purpose to the person in the photo and obtain their consent, then confirm whether the photo is suitable, rather than directly forwarding a group chat photo. Q3: Does the grandparent need to appear in the book? No. You can just write a dedication, choose a theme together, or arrange shared reading time; the gifting approach is left for the family to choose. Q4: Can a grandparent directly upload the child's photos for a  order? According to the brand's Privacy Policy, only the child's parents or guardians may place orders and upload photos; general gift-givers should have the parents lead the order.
+Q1: What is a natural way to write the dedication? You can write one small thing you've done together with the child, then add one thing you'd like to say to them; there is no need to write it as a growth requirement. Q2: Can I use a photo of the grandparent from a family group chat? It is recommended to first explain the purpose to the person in the photo and obtain their consent, then confirm whether the photo is suitable, rather than directly forwarding a group chat photo. Q3: Does the grandparent need to appear in the book? No. You can just write a dedication, choose a theme together, or arrange shared reading time; the gifting approach is left for the family to choose.
 
 Sources (checked 2026-10-26)
 
@@ -16114,13 +16114,13 @@ You can start by reviewing recent albums, selecting content that no longer needs
 
 If you are submitting photos to a provider to make a book, see the separate collection notification. The Personal Data Protection Act Article 8 covers the period, territory, recipients, and methods of data use; Article 3 covers rights to inquire, correct, stop use, and request deletion. ([Laws and Regulations Database](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050021)) Submitting to a production service and sharing publicly are different uses and cannot be equated.
 
-For specific questions, see [privacy questions before making a custom book](https://thinkbigtw.com/en/qa/photo-privacy-custom-book/); if what you're sharing includes photos of both adults and children, you can also refer to [consent and handling of adults' photos](https://thinkbigtw.com/en/qa/parents-in-custom-book/).
+For specific questions, see privacy questions before making a custom book; if what you're sharing includes photos of both adults and children, you can also refer to consent and handling of adults' photos.
 
 When family members disagree, it is also fine to hold off on posting and discuss the specific photo together first.
 
 ## FAQ
 
-Q1: Is a private group chat safe enough for sharing? It is still recommended to confirm the members and forwarding agreement. Even private sharing requires considering the child's feelings and identifiable information. Q2: If the child says they don't want a photo shared publicly, what should I do? Their wishes can be respected — keep it for yourself or choose different content; there is no need to make sharing a condition of their cooperation in taking photos. Q3: If I've shared a lot of photos before, can I sort through them now? You can start by reviewing recent content, deleting posts you no longer need to keep public, then discuss future sharing practices with family members. Q4: Will  post order photos on the website? Under the Privacy Policy, order photos are not used on the website as samples; without separate written consent, customers' books are not displayed either.
+Q1: Is a private group chat safe enough for sharing? It is still recommended to confirm the members and forwarding agreement. Even private sharing requires considering the child's feelings and identifiable information. Q2: If the child says they don't want a photo shared publicly, what should I do? Their wishes can be respected — keep it for yourself or choose different content; there is no need to make sharing a condition of their cooperation in taking photos. Q3: If I've shared a lot of photos before, can I sort through them now? You can start by reviewing recent content, deleting posts you no longer need to keep public, then discuss future sharing practices with family members.
 
 Sources (checked 2026-10-26)
 
@@ -16468,11 +16468,11 @@ Think BIG Q&A Library  ·  2026-10-14
 
 The short answer
 
-Yes. Custom picture books where the child is the main character already include Taiwan-themed options — for example, 's "Taiwan Island Tour" places the child (in their own likeness) in book pages featuring Taipei, Keelung, Jiufen, Hualien, Kenting, Alishan, and Penghu; the "Taiwan Festivals" theme follows a year of festivals. To help children truly remember these places, the most effective approach is to connect the book pages with maps and real outings.
+Yes. Taiwan-themed picture books that feature the child as the main character are available. To help children truly remember these places, the most effective approach is to connect the book pages with maps and real outings.
 
 ## 1. Why put the child "in" Taiwan's scenery
 
-Children engage more with content that relates to themselves. Research has found that 3-year-old children learn new words faster in book passages where they are the main character (see [Do books where the child is the main character really help with reading?](https://thinkbigtw.com/en/qa/personalized-book-research/)). Place names, vehicles, and local specialties placed in the context of "I took the train to Hualien" are easier to remember than on a list in a textbook.
+Children engage more with content that relates to themselves. Research has found that 3-year-old children learn new words faster in book passages where they are the main character (see Do books where the child is the main character really help with reading?). Place names, vehicles, and local specialties placed in the context of "I took the train to Hualien" are easier to remember than on a list in a textbook.
 
 Taiwan-themed books have another advantage: the places in the book might be somewhere you can actually visit the next weekend. When the book and the real world connect, the child will keep coming back to it.
 
@@ -16496,7 +16496,7 @@ Knowing Taiwan means not just "where to go" but also "how people live." New Year
 
 ## FAQ
 
-Q1: Is there a Taiwan-themed picture book where the child is the main character? Yes. 's "Taiwan Island Tour" theme places the child (in their own likeness) in book pages featuring Taipei, Keelung, Jiufen, Hualien, Kenting, Alishan, and Penghu; the "Taiwan Festivals" theme follows a year of festivals from New Year's Eve reunion dinner to Winter Solstice tangyuan. Q2: How can a book be used to introduce Taiwan's geography to children? Get a map of Taiwan; each time you read about a stop, place a small sticker on the map; ask only one question per stop and add one real fact; bring the book on actual outings and photograph the same angle as the book page. Q3: When was Kenting National Park established? According to the Executive Yuan national profile, Kenting National Park was established by proclamation in Year 71 of the Republic of China (1982) and is Taiwan's first national park; its management office was established in Year 73. Q4: Can the Alishan Forest Railway's full route be ridden now? Yes. According to material from the Forestry and Nature Conservation Agency, the Alishan Forest Railway restored full-line service on 6 July 2024, after 15 years out of service following Typhoon Morakot.
+Q2: How can a book be used to introduce Taiwan's geography to children? Get a map of Taiwan; each time you read about a stop, place a small sticker on the map; ask only one question per stop and add one real fact; bring the book on actual outings and photograph the same angle as the book page. Q3: When was Kenting National Park established? According to the Executive Yuan national profile, Kenting National Park was established by proclamation in Year 71 of the Republic of China (1982) and is Taiwan's first national park; its management office was established in Year 73. Q4: Can the Alishan Forest Railway's full route be ridden now? Yes. According to material from the Forestry and Nature Conservation Agency, the Alishan Forest Railway restored full-line service on 6 July 2024, after 15 years out of service following Typhoon Morakot.
 
 Sources (checked 2026-10-11)
 
@@ -17486,13 +17486,13 @@ Since school will systematically teach Zhuyin over ten weeks, the focus at home 
 
 3. Not too many characters per page.  Children just starting to read on their own are less likely to give up if each page has one or two sentences.
 
-4. Content the child cares about.  Dinosaurs, vehicles, their own name, places they've been — these all beat "books they should read" at getting a child to pick them up willingly. Research also found that children learn new words faster in passages where they themselves are the main character (see [Do books where the child is the main character really help with reading?](https://thinkbigtw.com/en/qa/personalized-book-research/)).
+4. Content the child cares about.  Dinosaurs, vehicles, their own name, places they've been — these all beat "books they should read" at getting a child to pick them up willingly. Research also found that children learn new words faster in passages where they themselves are the main character (see Do books where the child is the main character really help with reading?).
 
 5. Suited to reading aloud.  Books with rhythmic sentences that can be repeated are easy for parents to read and easy for children to read along with.
 
 ## FAQ
 
-Q1: At what age do children start learning Zhuyin? Children in Taiwan formally learn Zhuyin in Grade 1 of elementary school. Under the 12-year national curriculum's Chinese language guidelines, Zhuyin instruction is implemented in the first ten weeks of Grade 1, using the comprehensive teaching method, with blending using the direct blending method. Q2: How should a Zhuyin picture book be chosen? Check five points: the whole text has Zhuyin, the Zhuyin and tones are clear and easy to read, not too many characters per page, the content is a topic the child cares about, and the sentences are suited to reading aloud. Q3: Does a child need to learn Zhuyin before starting elementary school? School will systematically teach Zhuyin in the first ten weeks of Grade 1. The focus at home before enrollment is letting the child become accustomed to seeing Zhuyin beside characters and hearing many sounds — parents can track along characters while reading aloud, with no need to rush children into writing. Q4: Is there a custom picture book in Chinese with Zhuyin? Yes. In 's custom picture books, every Chinese character has Zhuyin alongside it so the child can read it themselves; English is optional — each page has one rhyming English short phrase, not a word-for-word translation. The main character is illustrated based on the child's photos.
+Q1: At what age do children start learning Zhuyin? Children in Taiwan formally learn Zhuyin in Grade 1 of elementary school. Under the 12-year national curriculum's Chinese language guidelines, Zhuyin instruction is implemented in the first ten weeks of Grade 1, using the comprehensive teaching method, with blending using the direct blending method. Q2: How should a Zhuyin picture book be chosen? Check five points: the whole text has Zhuyin, the Zhuyin and tones are clear and easy to read, not too many characters per page, the content is a topic the child cares about, and the sentences are suited to reading aloud. Q3: Does a child need to learn Zhuyin before starting elementary school? School will systematically teach Zhuyin in the first ten weeks of Grade 1. The focus at home before enrollment is letting the child become accustomed to seeing Zhuyin beside characters and hearing many sounds — parents can track along characters while reading aloud, with no need to rush children into writing.
 
 Sources (checked 2026-10-11)
 
@@ -27228,9 +27228,9 @@ AI 生成的插畫本身不等於危險，家長要看的是業者怎麼用：�
 
 1. 有沒有清楚標示「AI 生成」。 書上、網站上是不是寫明插畫由 AI 生成。標示清楚，孩子長大翻到這本書時，也知道書裡的圖是怎麼來的。
 
-2. 孩子的照片交給了誰。 AI 繪本一定要把照片交給 AI 服務處理。照片用途、會不會拿去訓練、什麼時候刪除，詳細的問法見[用孩子的照片做客製繪本，隱私怎麼保護？](https://thinkbigtw.com/library/qa/photo-privacy-custom-book/)。
+2. 孩子的照片交給了誰。 AI 繪本一定要把照片交給 AI 服務處理。照片用途、會不會拿去訓練、什麼時候刪除，詳細的問法見用孩子的照片做客製繪本，隱私怎麼保護？。
 
-3. 印之前能不能先看。 AI 生成的圖可能有細節上的錯誤，例如手指數目不對、背景文字亂碼、臉在某一頁不像。能先看預覽、確認後才印，錯誤才不會變成印好的書。客製商品通常不適用七天鑑賞期（見[客製繪本可以退貨嗎？](https://thinkbigtw.com/library/qa/custom-book-return-policy/)），所以「先看再印」特別重要。
+3. 印之前能不能先看。 AI 生成的圖可能有細節上的錯誤，例如手指數目不對、背景文字亂碼、臉在某一頁不像。能先看預覽、確認後才印，錯誤才不會變成印好的書。客製商品通常不適用七天鑑賞期（見客製繪本可以退貨嗎？），所以「先看再印」特別重要。
 
 4. 有沒有人逐頁檢查。 AI 畫完不等於完成。問清楚每一頁有沒有人看過：主角是不是同一個孩子、畫面有沒有不適合孩子的內容、字有沒有錯。
 
@@ -29965,15 +29965,35 @@ Think BIG 問答圖書館　·　2026 年 11 月 6 日　星期五
 
 ## 二、 一起入鏡前，把三個角色分清楚
 
-[](https://www.instagram.com/think_big_ai/)[](https://lin.ee/n5KW430)[](https://www.youtube.com/@think_big_ai_tw)
+部分業者的隱私權政策寫明只接受孩子的父母或監護人下單及上傳照片；入鏡的大人則必須成年並由本人同意。因此送禮者、下單家長、照片中的大人，可以是不同人，不能因為有人想送禮，就省略其他人的確認。
 
-[企業導入](https://thinkbigtw.com/enterprise/)[AI 部門](https://thinkbigtw.com/enterprise/departments/)[SEO／AEO／GEO](https://thinkbigtw.com/services/ai-visibility/)[個人方案](https://thinkbigtw.com/pricing/personal/) [導入流程](https://thinkbigtw.com/enterprise/process/)[資安與治理](https://thinkbigtw.com/trust/)[指南](https://thinkbigtw.com/guides/)[作品集](https://thinkbigtw.com/portfolio/)[Library](https://thinkbigtw.com/library/)[AI 實戰體驗](https://thinkbigtw.com/experience/)[LINE 洽詢 ↗](https://lin.ee/n5KW430)
+角色 建議先確認 送禮的祖父母 說明想送哪種主題、是否願意入鏡，先不要傳孩子照片。
 
-© 2026 Think BIG・台灣
-大想成業有限公司 Think BIG Make it Real CO., LTD.｜統一編號 62136066
-營業所：臺中市南區五權南路 167 號地下一層之 6｜0908-898-903 ｜AI@thinkbigtw.com
+下單的父母或監護人 閱讀照片使用說明，選擇正式傳送管道，統一回覆預覽。
 
-[關於 Think BIG](https://thinkbigtw.com/about/)[術語表](https://thinkbigtw.com/guides/glossary/)[隱私權政策](https://thinkbigtw.com/privacy.html)Cookie 設定 [服務條款](https://thinkbigtw.com/terms.html)[聯絡我們](https://thinkbigtw.com/contact/)[常見問題](https://thinkbigtw.com/faq/)[English](https://thinkbigtw.com/en/qa/gift-from-grandparents/)
+入鏡的每一位大人 看過用途與處理方式，願意再提供自己的單人照。
+
+這是依品牌公開政策整理的分工建議。若祖父母本身具有監護人身分，仍應依業者的核對程序處理；若只是一般送禮者，就請孩子的父母或監護人主導照片與訂單。其他品牌是否接受代訂，須另外詢問。
+
+## 三、 讓書留得下來，也讓孩子保有選擇
+
+建議在預覽時確認名字、稱呼與獻詞，並由入鏡大人一起看自己的插畫。有想調整的地方，先彙整再交給下單家長。不要要求孩子說畫得像，也不用期待他拆禮物時給出特定反應；可以把書放好，等他願意時再邀請一起讀。
+
+若準備拍共讀照留念，先和家長談好照片會留在家中、傳給親友，還是公開分享；這是另一件要確認的事。入鏡細節可參考大人一起畫進繪本的注意事項；送禮日期已確定時，再核對製作與配送的時間安排。
+
+若家人不住在一起，可以先約一段通話時間，請孩子決定要翻哪頁，祖父母念一段或聊自己的回憶即可。這是共讀安排的提案，不需要錄下每次對話；想留念時，再先說明誰會聽到錄音，讓參與的家人選擇是否留下。
+
+## 常見問題
+
+Q1：獻詞要寫什麼才自然？ 可寫一件和孩子一起做過的小事，再留一句想對他說的話，不必寫成成長要求。 Q2：可以從家族群組拿祖父母的照片嗎？ 建議先向照片中的本人說明用途並取得同意，再確認照片是否適合，不直接轉交群組照片。 Q3：祖父母需要畫進書裡嗎？ 不用。可以只寫獻詞、一起選題，或安排共讀時間，把送禮方式留給家人選擇。
+
+參考來源（連結於 2026-10-26 查證）
+
+- AAP｜送書並留下親友訊息的建議：[www.healthychildren.org](https://www.healthychildren.org/English/ages-stages/gradeschool/school/Pages/10-Tips-to-Help-Your-Child-Fall-in-Love-with-Reading.aspx)
+
+本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。
+
+問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
 ---
 
@@ -32225,7 +32245,7 @@ AAP 的[朗讀建議](https://www.healthychildren.org/English/ages-stages/grades
 
 建議家長記下具體變化，例如「今天自己拿來一本書」「願意指圖給我看」，避免拿來和別的孩子比較。若對聽力、視力或整體發展有疑問，不只用讀書表現判斷；孩子狀況特殊請諮詢小兒科醫師。
 
-想了解研究能說到哪裡，可看[孩子當主角的書與閱讀研究](https://thinkbigtw.com/library/qa/personalized-book-research/)；已找到喜歡的書，再參考[對話式共讀的問法](https://thinkbigtw.com/library/qa/dialogic-reading-at-home/)。
+想了解研究能說到哪裡，可看孩子當主角的書與閱讀研究；已找到喜歡的書，再參考[對話式共讀的問法](https://thinkbigtw.com/library/qa/dialogic-reading-at-home/)。
 
 ## 常見問題
 
@@ -35614,7 +35634,7 @@ Think BIG 問答圖書館　·　2026 年 11 月 7 日　星期六
 
 如果是把照片交給業者做書，另看蒐集告知。《個人資料保護法》第 8 條列有資料利用的期間、地區、對象及方式；第 3 條列有查詢、更正、停止利用與刪除等權利（[全國法規資料庫](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050021)）。提供給製作服務與公開分享是不同用途，不能直接畫上等號。
 
-細項可看[做客製繪本前的隱私提問](https://thinkbigtw.com/library/qa/photo-privacy-custom-book/)；若分享的是大人與孩子的合照，也可參考[大人照片的同意與處理](https://thinkbigtw.com/library/qa/parents-in-custom-book/)。
+細項可看做客製繪本前的隱私提問；若分享的是大人與孩子的合照，也可參考大人照片的同意與處理。
 
 家人意見不同時，也可以先不發布，等大家看過同一張照片再談。
 
@@ -36146,15 +36166,45 @@ Think BIG 問答圖書館　·　2026 年 10 月 14 日　星期三
 
 先說答案
 
-[](https://www.instagram.com/think_big_ai/)[](https://lin.ee/n5KW430)[](https://www.youtube.com/@think_big_ai_tw)
+有台灣主題的繪本。用書頁和地圖連起來讀，讓孩子真的記住這些地方，是最有效的做法。
 
-[企業導入](https://thinkbigtw.com/enterprise/)[AI 部門](https://thinkbigtw.com/enterprise/departments/)[SEO／AEO／GEO](https://thinkbigtw.com/services/ai-visibility/)[個人方案](https://thinkbigtw.com/pricing/personal/) [導入流程](https://thinkbigtw.com/enterprise/process/)[資安與治理](https://thinkbigtw.com/trust/)[指南](https://thinkbigtw.com/guides/)[作品集](https://thinkbigtw.com/portfolio/)[Library](https://thinkbigtw.com/library/)[AI 實戰體驗](https://thinkbigtw.com/experience/)[LINE 洽詢 ↗](https://lin.ee/n5KW430)
+## 一、 為什麼讓孩子「站在」台灣的風景裡
 
-© 2026 Think BIG・台灣
-大想成業有限公司 Think BIG Make it Real CO., LTD.｜統一編號 62136066
-營業所：臺中市南區五權南路 167 號地下一層之 6｜0908-898-903 ｜AI@thinkbigtw.com
+孩子對「跟自己有關」的內容特別投入。研究發現，3 歲孩子在以自己為主角的書頁裡學新詞學得比較快（見孩子當主角的書，對閱讀真的有幫助嗎？）。地名、交通工具、特產這些詞，放在「我搭火車去花蓮」的情境裡，比放在課本的地名表裡更容易記住。
 
-[關於 Think BIG](https://thinkbigtw.com/about/)[術語表](https://thinkbigtw.com/guides/glossary/)[隱私權政策](https://thinkbigtw.com/privacy.html)Cookie 設定 [服務條款](https://thinkbigtw.com/terms.html)[聯絡我們](https://thinkbigtw.com/contact/)[常見問題](https://thinkbigtw.com/faq/)[English](https://thinkbigtw.com/en/qa/taiwan-themed-picture-book/)
+台灣主題還有一個好處：書裡的地方，週末就有機會真的去。書和真實世界接得上，孩子會一直回來翻。
+
+## 二、 在家就能做的「環島共讀地圖」
+
+1. 準備一張台灣地圖。 全開的、或印一張 A4 都可以。讀到哪一站，就讓孩子在地圖上貼一張小貼紙。
+
+2. 每一站只問一個問題。 「我們怎麼去澎湖？」（搭船）、「去九份要坐什麼？」不用一次講很多，一站一個問題就好。
+
+3. 每一站補一個真的知識。 用政府公開的資料當素材，孩子問「真的嗎？」也答得出來。例如：
+
+- 墾丁 ：民國 71 年公告成立，是台灣第一座國家公園，73 年成立管理處。之後陸續有玉山、陽明山、太魯閣等國家公園。（[行政院國情簡介](https://www.ey.gov.tw/state/4447F4A951A1EC45/dc08391a-c57c-4cf7-af9a-cc0d9e4ebb1c)）
+
+- 阿里山 ：阿里山林業鐵路在莫拉克風災後停駛多年，睽違 15 年，在 2024 年 7 月 6 日恢復全線通車；阿里山車站海拔 2,216 公尺。（[農業部林業及自然保育署](https://www.forest.gov.tw/MagazineFile/7277)）
+
+4. 真的出門時，把書帶著。 到了書裡出現過的地方，找一個跟書頁差不多的角度拍照。回家把照片放在書旁邊，孩子會很有成就感。
+
+## 三、 從地理到節慶
+
+認識台灣除了「去哪裡」，還有「怎麼過日子」。除夕圍爐、元宵提燈、端午划龍舟、中秋賞月，這些節日每年都會遇到，適合在節日前一週拿出來讀，讀完就真的過一次。
+
+## 常見問題
+
+Q2：用繪本帶孩子認識台灣，可以怎麼讀？ 準備一張台灣地圖，讀到哪一站就貼一張貼紙；每一站只問一個問題，並補一個真實知識；真的出遊時把書帶著，找跟書頁相同的角度拍照。 Q3：墾丁國家公園是什麼時候成立的？ 依行政院國情簡介，墾丁國家公園在民國 71 年公告成立，是台灣第一座國家公園，並在民國 73 年成立管理處。 Q4：阿里山林業鐵路現在可以搭到阿里山嗎？ 可以。依農業部林業及自然保育署的資料，阿里山林業鐵路在莫拉克風災後睽違 15 年，於 2024 年 7 月 6 日恢復全線通車。
+
+參考來源（連結於 2026-10-11 查證）
+
+- 行政院 國情簡介：國家公園：[www.ey.gov.tw](https://www.ey.gov.tw/state/4447F4A951A1EC45/dc08391a-c57c-4cf7-af9a-cc0d9e4ebb1c)
+
+- 農業部林業及自然保育署 阿里山林業鐵路及文化資產管理處〈驛圓復駛：一圓全線通車之夢〉（2024 年 8 月）：[www.forest.gov.tw](https://www.forest.gov.tw/MagazineFile/7277)
+
+本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。
+
+問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
 ---
 
@@ -37185,7 +37235,7 @@ Think BIG 問答圖書館　·　2026 年 10 月 15 日　星期四
 
 3. 一頁的字不要太多。 剛開始自己讀的孩子，一頁一兩句比較不會放棄。
 
-4. 內容是孩子在乎的。 恐龍、交通工具、自己的名字、自己去過的地方，都比「應該讀的書」更能讓孩子主動翻開。研究也發現，孩子在以自己為主角的段落學新詞學得比較快（見[孩子當主角的書，對閱讀真的有幫助嗎？](https://thinkbigtw.com/library/qa/personalized-book-research/)）。
+4. 內容是孩子在乎的。 恐龍、交通工具、自己的名字、自己去過的地方，都比「應該讀的書」更能讓孩子主動翻開。研究也發現，孩子在以自己為主角的段落學新詞學得比較快（見孩子當主角的書，對閱讀真的有幫助嗎？）。
 
 5. 適合大聲唸。 句子有節奏、可以重複的書，爸媽唸起來順，孩子也容易跟著唸。
 
