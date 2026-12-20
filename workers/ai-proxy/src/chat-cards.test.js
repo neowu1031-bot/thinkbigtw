@@ -35,11 +35,11 @@ test('未知工具與不合法欄位不洩漏原始資料，HTML 僅作文字',(
  assert.match(card.textContent,/<img src=x onerror=alert\(1\)>/);
  assert.doesNotMatch(card.textContent,/private|hidden|\[object Object\]/);
 });
-test('沒有卡片時移除向下指引，有卡片時指向上方',()=>{
- const replySource=source.slice(source.indexOf('function replyForCards('),source.indexOf('function addSteps('));
+test('有無卡片都移除 emoji，保留回覆文字',()=>{
+ const replySource=source.slice(source.indexOf('function stripEmoji('),source.indexOf('function addSteps('));
  const clean=vm.runInNewContext(replySource+';replyForCards');
  assert.equal(clean('擬好了 👇',[]),'擬好了');
- assert.equal(clean('擬好了 👇',[{title:'腳本',action:'整理'}]),'擬好了 👆');
+ assert.equal(clean('擬好了 👇',[{title:'腳本',action:'整理'}]),'擬好了');
  assert.equal(clean('擬好了 👇',[{title:'腳本'}]),'擬好了');
 });
 test('草稿、腳本與清單卡片預設展開',()=>{
