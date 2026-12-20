@@ -7854,7 +7854,7 @@ Cost breakdown
 
 # How much does it cost to set up an AI assistant?
 
-Personal plans from NT$7,840 (fixed price). Enterprise plans are quoted to scope.  Local models carry no usage fee. If you use a cloud model, usage is billed by the model provider based on what you use.
+Personal plans from NT$7,840 (fixed price). Enterprise plans are quoted to scope.  Cost depends on departments, integrations, data volume, maintenance and training. Local models carry no usage fee; cloud model usage is billed by the model provider based on what you use.
 
 [Talk to us about your setup](https://thinkbigtw.com/en/contact/?from=cost)
 [See personal plans](https://thinkbigtw.com/en/pricing/personal/)
@@ -38483,7 +38483,7 @@ URL: https://thinkbigtw.com/pricing/ai-assistant-cost/
 
 # AI 助理費用怎麼算？
 
-個人方案 NT$7,840 起；企業方案依範圍報價。 費用由部門數、串接系統、資料量、維護方式與教育訓練決定。本地大模型不另收用量費；改用雲端大模型時，用量費依實際使用向模型廠商支付。
+個人方案 NT$7,840 起；企業方案依範圍報價。  費用由部門數、串接系統、資料量、維護方式與教育訓練決定。本地大模型不另收用量費；改用雲端大模型時，用量費依實際使用向模型廠商支付。
 
 [預約 30 分鐘免費評估](https://thinkbigtw.com/book/?from=cost)
 [看個人方案](https://thinkbigtw.com/pricing/personal/)
