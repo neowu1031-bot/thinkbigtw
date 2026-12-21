@@ -1,0 +1,41 @@
+# ThinkBIG 同頁付款 Worker（測試版，未部署）：綠界站內付 2.0 定期定額（主）＋藍新彈窗（備案）
+# 部署時以 route 掛在與 online-sign 相同網域的 /pay/*（online-sign 為 /sign/*），讓合約頁同源嵌入。
+name = "thinkbig-payment-subscription"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+# 綠界環境：stage（預設，ecpg-stage）／prod（另需 ALLOW_PRODUCTION="1"）
+ECPAY_ENV = "stage"
+# 藍新只允許 ccore（測試）或 core（正式，另需 ALLOW_PRODUCTION="1"）
+NEWEBPAY_PERIOD_URL = "https://ccore.newebpay.com/MPG/period"
+ALLOW_PRODUCTION = "0"
+# 對外網址（ReturnURL／OrderResultURL／PeriodReturnURL 用），部署時帶入
+PUBLIC_BASE_URL = ""
+# 付款期限（小時），簽署封存起算；逾時作廢
+PAYMENT_WINDOW_HOURS = "24"
+# 方案金額對照（選填）：online-sign 傳來的 plan 若在這裡，amount 必須相同
+PLANS_JSON = '{}'
+# online-sign 收付款結果的網址、TB 內部通知信箱，部署時帶入
+ONLINE_SIGN_CALLBACK_URL = ""
+TB_NOTIFY_EMAIL = ""
+
+# Secrets（wrangler secret put，不進 git、不寫 log）：
+#   ECPAY_MERCHANT_ID / ECPAY_HASH_KEY（16）/ ECPAY_HASH_IV（16）
+#   NEWEBPAY_MERCHANT_ID / NEWEBPAY_HASH_KEY（32）/ NEWEBPAY_HASH_IV（16）
+#   SIGN_LINK_SECRET   與 online-sign 共用的 HMAC 金鑰（雙向）
+#   ADMIN_TOKEN        /pay/api/admin/*（寄信佇列 drain）
+#   （之後）AMEGO_APP_KEY / AMEGO_APP_SECRET
+
+[[durable_objects.bindings]]
+name = "PAYMENTS"
+class_name = "PaymentDO"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["PaymentDO"]
+
+[dev]
+ip = "127.0.0.1"
+port = 8789
+local_protocol = "http"
