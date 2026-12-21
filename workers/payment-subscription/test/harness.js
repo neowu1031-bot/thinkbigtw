@@ -9,8 +9,8 @@ import { aesEncryptHex } from '../src/providers/newebpay.js';
 export const BASE = 'http://127.0.0.1:8789';
 export const MOCK = 'http://127.0.0.1:8790';
 export const CB_URL = 'http://127.0.0.1:8791/sign/api/payment-result';
-// 綠界官方公開測試商店（模擬 3D）：developers.ecpay.com.tw/22696
-export const EC = { MID: '3002607', KEY: 'pwFHCqoQZGmho4w6', IV: 'EkRm7iFT261dpevs' };
+// 本機 mock 專用虛構憑證，不使用綠界公開測試商店。
+export const EC = { MID: 'mock-merchant', KEY: 'mock-key-0000000', IV: 'mock-iv-00000000' };
 // 藍新手冊 NDNP-1.0.4 範例值
 export const NW = { MID: 'TEK1682407426', KEY: 'IaWudQJsuOT994cpHRWzv7Ge67yC1cE3', IV: 'C1dLm3nxZRVlmBSP' };
 export const LINK_SECRET = 'test-link-secret-not-real';

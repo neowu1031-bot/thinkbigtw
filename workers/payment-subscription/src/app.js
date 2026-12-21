@@ -91,7 +91,7 @@ export function loadConfig(env) {
     tbNotifyEmail: env.TB_NOTIFY_EMAIL || '',
     windowMs: Math.max(1, Number(env.PAYMENT_WINDOW_HOURS || 24)) * 3600 * 1000,
     allowDemo: env.ALLOW_DEMO === '1',
-    ecpay: { hosts: ecHosts, env: ecEnv, merchantId: env.ECPAY_MERCHANT_ID || '', hashKey: env.ECPAY_HASH_KEY || '', hashIV: env.ECPAY_HASH_IV || '' },
+    ecpay: { hosts: ecHosts, env: ecEnv, ...ecpay.loadCredentials(env) },
     newebpay: {
       periodUrl: nwpUrl,
       alterUrl: nwpProd ? nwp.PROD_ALTER_STATUS_URL : nwp.TEST_ALTER_STATUS_URL,

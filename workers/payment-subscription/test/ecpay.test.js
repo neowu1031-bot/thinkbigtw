@@ -2,6 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { encryptData, decryptData, buildTokenData, newMerchantTradeNo, normalizeResult } from '../src/providers/ecpay.js';
+import { loadConfig } from '../src/app.js';
 import { sha256Hex } from '../src/intake.js';
 import { BASE, MOCK, EC, ADMIN, makeHarness, sessionBody, createSession, req, postJson, keys, toThreeD } from './harness.js';
 
@@ -25,7 +26,7 @@ test('KAT：綠界官方 AES 範例（/22842）加密與解密逐字相同', asy
 test('GetTokenbyTrade Data 欄位（一般特店版 /22752）與範圍檢查', () => {
   const no = newMerchantTradeNo();
   assert.match(no, /^TB\d{12}[0-9a-f]{6}$/);
-  const d = buildTokenData({ merchantId: '3002607', merchantTradeNo: no, amount: 1200, period: { type: 'M', frequency: 1, times: 12 }, itemName: '年約月費', tradeDesc: 'x', returnURL: 'r', orderResultURL: 'o', periodReturnURL: 'p', email: 'a@b.cc' });
+  const d = buildTokenData({ merchantId: EC.MID, merchantTradeNo: no, amount: 1200, period: { type: 'M', frequency: 1, times: 12 }, itemName: '年約月費', tradeDesc: 'x', returnURL: 'r', orderResultURL: 'o', periodReturnURL: 'p', email: 'a@b.cc' });
   assert.equal(d.PaymentUIType, 0);
   assert.equal(d.RememberCard, 0);
   assert.equal(d.OrderInfo.TotalAmount, 1200);
@@ -242,4 +243,26 @@ test('embed.js 可解析、不含機密；寄信佇列 drain 需要 ADMIN_TOKEN'
   assert.equal((await req(h, '/pay/api/admin/outbox/drain', { method: 'POST' })).status, 401);
   assert.equal((await req(h, '/pay/api/admin/outbox/drain', { method: 'POST', headers: { authorization: `Bearer ${ADMIN}` } })).status, 200);
   assert.equal((await req(h, `/pay/demo/contract?s=${'a'.repeat(64)}`)).status, 404, '未開 ALLOW_DEMO 不提供示範頁');
+});
+
+
+test('prod：三個 Worker secrets 任一缺值立即報錯，且不洩漏值', () => {
+  const env = { ECPAY_ENV: 'prod', ALLOW_PRODUCTION: '1', ECPAY_MERCHANT_ID: 'fake-prod-merchant', ECPAY_HASH_KEY: 'p'.repeat(16), ECPAY_HASH_IV: 'i'.repeat(16) };
+  for (const name of ['ECPAY_MERCHANT_ID', 'ECPAY_HASH_KEY', 'ECPAY_HASH_IV']) {
+    for (const value of [undefined, '', '   ']) {
+      assert.throws(() => loadConfig({ ...env, [name]: value }), {
+        code: 'MISSING_PROD_SECRET', message: `正式環境缺少 Worker secret：${name}`,
+      });
+    }
+  }
+  const { ecpay } = loadConfig(env);
+  assert.equal(ecpay.merchantId, env.ECPAY_MERCHANT_ID);
+  assert.equal(ecpay.hashKey, env.ECPAY_HASH_KEY);
+  assert.equal(ecpay.hashIV, env.ECPAY_HASH_IV);
+  assert.equal(ecpay.hosts.ecpg, 'https://ecpg.ecpay.com.tw');
+  assert.equal(ecpay.hosts.ecpayment, 'https://ecpayment.ecpay.com.tw');
+  assert.equal(ecpay.hosts.sdk, 'https://ecpg.ecpay.com.tw/Scripts/sdk-1.0.0.js');
+  assert.equal(ecpay.hosts.serverType, 'Prod');
+  assert.equal(loadConfig({ ...env, ALLOW_PRODUCTION: '0' }).ecpay.hosts, null);
+  assert.equal(loadConfig({ ECPAY_ENV: 'stage' }).ecpay.hashKey, undefined);
 });

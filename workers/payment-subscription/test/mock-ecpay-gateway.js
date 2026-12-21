@@ -1,5 +1,5 @@
 // 模擬綠界站內付 2.0（只供測試）：照官方文件的外層 {MerchantID,RqHeader/RpHeader,TransCode,Data} 與 AES Data 格式回應。
-// 用綠界公開測試商店 3002607 的金鑰（developers.ecpay.com.tw/22696）。不連任何外部網路。
+// 憑證由呼叫端注入，本機使用虛構值。不連任何外部網路。
 import { encryptData, decryptData, taipeiDateTime } from '../src/providers/ecpay.js';
 
 export function createMockGateway({ merchantId, hashKey, hashIV, base, deliver }) {

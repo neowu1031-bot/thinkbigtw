@@ -6,7 +6,7 @@ import { hmacHex } from '../src/intake.js';
 const WORKER = 'http://127.0.0.1:8789';
 const callbacks = [];
 const gw = createMockGateway({
-  merchantId: '3002607', hashKey: 'pwFHCqoQZGmho4w6', hashIV: 'EkRm7iFT261dpevs', base: 'http://127.0.0.1:8790',
+  merchantId: 'mock-merchant', hashKey: 'mock-key-0000000', hashIV: 'mock-iv-00000000', base: 'http://127.0.0.1:8790',
   deliver: (url, init) => {
     if (!String(url).startsWith(WORKER + '/')) throw new Error('deliver only to local worker');
     return fetch(url, init);

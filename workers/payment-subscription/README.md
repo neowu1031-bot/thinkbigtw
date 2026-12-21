@@ -56,6 +56,21 @@ cd workers/payment-subscription && npm test     # node --test，零依賴，不�
 - `test/newebpay-popup.test.js`、`test/newebpay.test.js`：藍新彈窗流程，以及手冊 KAT
 - 本機實跑（只綁 127.0.0.1）：`node tools/mock-ecpay-server.mjs`（模擬綠界，127.0.0.1:8790）＋ `wrangler dev --local --ip 127.0.0.1 --port 8789`（測試值放在 `.dev.vars`，不進 git）。示範頁為 `/pay/demo/contract?s=<id>`，需設定 `ALLOW_DEMO=1`。
 
+## 切正式環境步驟
+
+1. NEO 先確認綠界正式商店已開通「站內付 2.0＋信用卡定期定額」。用 macOS「鑰匙圈存取」建立三筆一般密碼，帳號都填 `thinkbig`：名稱分別為 `thinkbig-ecpay-merchant-id`、`thinkbig-ecpay-hashkey`、`thinkbig-ecpay-hashiv`，密碼欄依序放正式 MerchantID、HashKey、HashIV。不要把值貼到聊天、程式碼、`.dev.vars` 或 repo。
+2. 確認終端機已安裝並登入既有的 Wrangler，Cloudflare 帳號及目標 Worker `thinkbig-payment-subscription` 正確。由 NEO 本人在 repo 根目錄執行 `bash scripts/push-ecpay-secrets.sh`。腳本將鑰匙圈內容直接經管線送到三個同名 Worker secrets：`ECPAY_MERCHANT_ID`、`ECPAY_HASH_KEY`、`ECPAY_HASH_IV`；不印值、不寫檔，全部成功才顯示「三把已設定」。失敗會停止，前面成功的項目不會回復，可排除問題後重跑。`secret put` 會更新遠端 Worker secrets，請在核准的切換時段執行；本次交付不執行此腳本。
+3. 準備切換時，把此目錄 `wrangler.toml` 的 `ECPAY_ENV` 改成 `"prod"`、`ALLOW_PRODUCTION` 改成 `"1"`，補好 `PUBLIC_BASE_URL`、online-sign 回呼網址與既有必要 secrets。三個綠界值只能放 Worker secrets，不能放 `[vars]`。程式在 prod 缺任一值（含空白）會立即報錯，不會改用測試商店或預設值。目前檔案仍維持 stage，沒有切換或部署。
+4. 先跑本目錄的 `npm test`；部署與正式刷卡驗收另經 NEO 核准後執行。本次僅提交程式，沒有 merge、部署或調整 PR draft。公開測試商店及其金鑰只用於 `ECPAY_ENV=stage`；本機 mock 改用虛構憑證（見 `test/harness.js`），不連綠界。
+
+正式網址於 2026-12-21 依綠界官方文件核對：
+
+- [GetTokenbyTrade](https://developers.ecpay.com.tw/22752/)：`https://ecpg.ecpay.com.tw/Merchant/GetTokenbyTrade`
+- [CreatePayment](https://developers.ecpay.com.tw/22762/)：`https://ecpg.ecpay.com.tw/Merchant/CreatePayment`
+- [停止定期定額](https://developers.ecpay.com.tw/32512/)：`https://ecpayment.ecpay.com.tw/1.0.0/Cashier/CreditCardPeriodAction`
+- [請款／退款](https://developers.ecpay.com.tw/22797/)：`https://ecpayment.ecpay.com.tw/1.0.0/Credit/DoAction`（官方註明 stage 不支援真實授權的請款／退款）
+- [前端 SDK](https://developers.ecpay.com.tw/22708/)：`https://ecpg.ecpay.com.tw/Scripts/sdk-1.0.0.js`
+
 ## 第三方套件（AEGIS D4）
 
 - Worker 執行期與測試：**零依賴**（只用 Web Crypto 與 `node:test`）

@@ -13,6 +13,7 @@ import { createApp } from './app.js';
 export class PaymentDO extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env);
+    // env 包含 Cloudflare Worker secrets；createApp 在 prod 缺憑證時立即報錯。
     this.app = createApp({ store: ctx.storage, env });
   }
   async fetch(req) {

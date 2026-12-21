@@ -20,6 +20,7 @@
 const te = new TextEncoder();
 const td = new TextDecoder();
 
+// 正式網址核對（2026-12-21）：https://developers.ecpay.com.tw/22752/、22762/、22797/、32512/；SDK：22708/。
 export const ECPAY_HOSTS = {
   stage: { ecpg: 'https://ecpg-stage.ecpay.com.tw', ecpayment: 'https://ecpayment-stage.ecpay.com.tw', sdk: 'https://ecpg-stage.ecpay.com.tw/Scripts/sdk-1.0.0.js', serverType: 'Stage' },
   prod: { ecpg: 'https://ecpg.ecpay.com.tw', ecpayment: 'https://ecpayment.ecpay.com.tw', sdk: 'https://ecpg.ecpay.com.tw/Scripts/sdk-1.0.0.js', serverType: 'Prod' },
@@ -30,6 +31,23 @@ export class EcpayError extends Error {
     super(message);
     this.code = code;
   }
+}
+
+/** Worker secrets 唯一來源；正式環境在初始化時拒絕缺值，不套用預設憑證。 */
+export function loadCredentials(env) {
+  const credentials = {
+    merchantId: env.ECPAY_MERCHANT_ID,
+    hashKey: env.ECPAY_HASH_KEY,
+    hashIV: env.ECPAY_HASH_IV,
+  };
+  if (env.ECPAY_ENV === 'prod') {
+    for (const name of ['ECPAY_MERCHANT_ID', 'ECPAY_HASH_KEY', 'ECPAY_HASH_IV']) {
+      if (typeof env[name] !== 'string' || !env[name].trim()) {
+        throw new EcpayError('MISSING_PROD_SECRET', `正式環境缺少 Worker secret：${name}`);
+      }
+    }
+  }
+  return credentials;
 }
 
 function b64encode(buf) {
