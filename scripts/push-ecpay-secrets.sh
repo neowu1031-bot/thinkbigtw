@@ -5,10 +5,16 @@ set -euo pipefail
 ulimit -c 0
 trap 'printf "%s\n" "設定失敗；請確認鑰匙圈、Wrangler 登入與 Worker 權限後重試。" >&2' ERR
 
+account_id="${CLOUDFLARE_ACCOUNT_ID:-}"
+if [[ -z "${account_id//[[:space:]]/}" ]]; then
+  printf '%s\n' '請先 export CLOUDFLARE_ACCOUNT_ID=...' >&2
+  exit 1
+fi
+export CLOUDFLARE_ACCOUNT_ID
+
 repo_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$repo_dir/workers/payment-subscription"
 command -v security >/dev/null
-command -v wrangler >/dev/null
 
 # 禁止 debug 日誌落地：/dev/null 不是目錄，任何 .log 建立都會失敗。
 export WRANGLER_LOG=none
@@ -18,6 +24,28 @@ export WRANGLER_SEND_METRICS=false
 export WRANGLER_SEND_ERROR_REPORTS=false
 unset CLOUDFLARE_ENV
 
+if command -v wrangler >/dev/null 2>&1; then
+  wrangler_cmd=(wrangler)
+elif command -v npx >/dev/null 2>&1 && npx --no-install wrangler --version >/dev/null 2>&1; then
+  wrangler_cmd=(npx --no-install wrangler)
+else
+  printf '%s\n' '找不到 Wrangler；請安裝 wrangler 或確認 npx --no-install wrangler 可用。' >&2
+  exit 1
+fi
+
+# 僅讀取部署資訊；確認既有 Worker 後才允許任何鑰匙圈操作。
+# 部分 CLI 回報不存在時仍可能成功結束，亦拒絕空白或無部署的結果。
+if ! deployments="$("${wrangler_cmd[@]}" deployments list --name thinkbig-payment-subscription --config wrangler.toml --env "" 2>&1)"; then
+  printf '%s\n' 'Worker 還沒部署，先部署再設金鑰' >&2
+  exit 1
+fi
+if [[ -z "${deployments//[[:space:]]/}" ]] ||
+  printf '%s\n' "$deployments" | LC_ALL=C grep -Eiq 'not[[:space:]]+found|does[[:space:]]+not[[:space:]]+exist|no[[:space:]]+deployments|不存在'; then
+  printf '%s\n' 'Worker 還沒部署，先部署再設金鑰' >&2
+  exit 1
+fi
+unset deployments
+
 services=(thinkbig-ecpay-merchant-id thinkbig-ecpay-hashkey thinkbig-ecpay-hashiv)
 secrets=(ECPAY_MERCHANT_ID ECPAY_HASH_KEY ECPAY_HASH_IV)
 # 先確認三筆項目存在；不取出或輸出密碼。
@@ -26,6 +54,6 @@ for service in "${services[@]}"; do
 done
 for i in 0 1 2; do
   security find-generic-password -a thinkbig -s "${services[$i]}" -w 2>/dev/null |
-    wrangler secret put "${secrets[$i]}" --config wrangler.toml --name thinkbig-payment-subscription --env "" >/dev/null 2>&1
+    "${wrangler_cmd[@]}" secret put "${secrets[$i]}" --config wrangler.toml --name thinkbig-payment-subscription --env "" >/dev/null 2>&1
 done
 printf '%s\n' '三把已設定'
