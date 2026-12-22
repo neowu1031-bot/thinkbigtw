@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<!-- Google tag (gtag.js) -->
+<script>if(new URLSearchParams(location.search).has('tb_qa')||navigator.webdriver)window['ga-disable-G-7V41XYLLP5']=true;</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7V41XYLLP5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}/*tb-consent*/(function(){var D='denied',G='granted',c=null;gtag('consent','default',{ad_storage:D,ad_user_data:D,ad_personalization:D,analytics_storage:D,wait_for_update:500,region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('consent','default',{ad_storage:G,ad_user_data:G,ad_personalization:G,analytics_storage:G});gtag('set','ads_data_redaction',true);try{c=localStorage.getItem('tb_consent')}catch(e){}if(c===G||c===D)gtag('consent','update',{ad_storage:c,ad_user_data:c,ad_personalization:c,analytics_storage:c});var s=document.createElement('script');s.src='/assets/consent.js';s.async=true;document.head.appendChild(s);})();
+  gtag('js', new Date());
+  gtag('config', 'G-7V41XYLLP5');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>台灣公司導入 Claude Team：怎麼買、發票怎麼開、部門 AI 助理怎麼建｜Think BIG</title>
+<meta name="description" content="台灣公司想用 Claude Team？可以在 Claude 官網線上購買，也可以向官方或其經銷商購買。本文整理購買與發票設定、用 Projects 與連接器為各部門建 AI 助理的方法，以及管理員要先設好的事。">
+<link rel="canonical" href="https://thinkbigtw.com/guides/claude-team-setup/">
+<link rel="alternate" hreflang="zh-Hant-TW" href="https://thinkbigtw.com/guides/claude-team-setup/">
+<link rel="alternate" hreflang="x-default" href="https://thinkbigtw.com/guides/claude-team-setup/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://thinkbigtw.com/guides/claude-team-setup/">
+<meta property="og:title" content="台灣公司導入 Claude Team：怎麼買、發票、部門助理怎麼建">
+<meta property="og:description" content="官網線上購買、發票設定、Projects 與連接器、管理員設定，依 Anthropic 官方說明整理，查詢日 2026-12-22。">
+<meta property="og:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
+<meta property="og:site_name" content="Think BIG!">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="台灣公司導入 Claude Team：怎麼買、發票、部門助理怎麼建">
+<meta name="twitter:description" content="官網線上購買、發票設定、Projects 與連接器、管理員設定，依 Anthropic 官方說明整理，查詢日 2026-12-22。">
+<meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
+<script type="application/ld+json">[
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "台灣公司導入 Claude Team：怎麼買、發票怎麼開、部門 AI 助理怎麼建",
+    "description": "台灣公司想用 Claude Team？可以在 Claude 官網線上購買，也可以向官方或其經銷商購買。本文整理購買與發票設定、用 Projects 與連接器為各部門建 AI 助理的方法，以及管理員要先設好的事。",
+    "datePublished": "2026-12-22",
+    "dateModified": "2026-12-22",
+    "inLanguage": "zh-Hant-TW",
+    "mainEntityOfPage": "https://thinkbigtw.com/guides/claude-team-setup/",
+    "author": {"@type": "Organization", "name": "Think BIG", "url": "https://thinkbigtw.com/"},
+    "publisher": {"@type": "Organization", "name": "Think BIG", "url": "https://thinkbigtw.com/"}
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "首頁", "item": "https://thinkbigtw.com/"},
+      {"@type": "ListItem", "position": 2, "name": "指南", "item": "https://thinkbigtw.com/guides/"},
+      {"@type": "ListItem", "position": 3, "name": "台灣公司導入 Claude Team", "item": "https://thinkbigtw.com/guides/claude-team-setup/"}
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type": "Question", "name": "Claude 在台灣要跟誰買？", "acceptedAnswer": {"@type": "Answer", "text": "可以在 Claude 官網線上購買，也可以向官方或其經銷商購買。Think BIG 不是代理商或經銷商，不轉售席位，提供的是 Claude 的導入建置服務。"}},
+      {"@type": "Question", "name": "Claude Team 的發票在哪裡下載？", "acceptedAnswer": {"@type": "Answer", "text": "組織擁有者可以在「組織設定 > 計費」的發票區塊下載，發票也會寄到組織的計費電子郵件。"}},
+      {"@type": "Question", "name": "Claude Team 會拿公司資料訓練模型嗎？", "acceptedAnswer": {"@type": "Answer", "text": "依 Anthropic 官方說明（2026-12-22 查詢），預設不會；例外是加入 Development Partner Program、使用者主動送出回饋或明確選擇加入訓練。條款可能變更，以公司與 Anthropic 簽署的條款為準。"}},
+      {"@type": "Question", "name": "一個部門要建幾個 Claude 專案？", "acceptedAnswer": {"@type": "Answer", "text": "建議先一個部門一個專案，用經典版建立才能分享給部門成員，指令與知識檔只放該部門用得到的內容；用一段時間後再依實際使用情況拆分。"}}
+    ]
+  }
+]</script>
+<link rel="icon" href="/favicon.ico" sizes="32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/generated/site-43d922300c73.css">
+</head>
+<body class="homesplit editorial">
+<!-- TB:NAV:START -->
+<nav id="tb-nav" aria-label="主要導覽"><a class="tb-logo" href="/" aria-label="Think BIG 首頁"><img src="/assets/brand/thinkbig-dark.png" width="1509" height="327" alt="Think BIG"></a><div class="tb-links"><a href="/enterprise/">企業導入</a><a href="/enterprise/departments/">AI 部門</a><a href="/services/ai-visibility/">SEO／AEO／GEO</a><a href="/pricing/personal/">個人方案</a><a href="/enterprise/process/" class="tb-info-start">導入流程</a><a href="/trust/">資安與治理</a><a href="/guides/">指南</a><a href="/portfolio/">作品集</a><a href="/library/">Library</a><a href="/experience/">AI 實戰體驗</a><a href="/en/" lang="en">EN</a></div><details class="tb-menu"><summary>選單</summary><div class="tb-links"><a href="/enterprise/">企業導入</a><a href="/enterprise/departments/">AI 部門</a><a href="/services/ai-visibility/">SEO／AEO／GEO</a><a href="/pricing/personal/">個人方案</a><a href="/enterprise/process/" class="tb-info-start">導入流程</a><a href="/trust/">資安與治理</a><a href="/guides/">指南</a><a href="/portfolio/">作品集</a><a href="/library/">Library</a><a href="/experience/">AI 實戰體驗</a><a href="/en/" lang="en">EN</a></div></details></nav>
+<!-- TB:NAV:END --><a class="skip-link" href="#main">跳到主要內容</a>
+<main id="main">
+<div class="wrap article-layout">
+<article>
+<h1 id="台灣公司導入-claude-team-怎麼買-發票怎麼開-部門-ai-助理怎麼建">台灣公司導入 Claude Team：怎麼買、發票怎麼開、部門 AI 助理怎麼建</h1>
+<p>台灣公司要用 Claude Team，可以直接在 Claude 官網線上購買，也可以向官方或其經銷商購買；買好席位之後，再用 Projects（專案）與連接器替每個部門建專屬的 AI 助理。Think BIG 不是 Anthropic 的代理商或經銷商，不轉售席位；我們提供的是 Claude 的導入建置服務，席位向官方或其經銷商購買，建置由 Think BIG 負責。</p>
+<p>我們的看法：多數公司卡住的不是「去哪裡買」，而是買了之後沒有人把每個部門的指令、知識檔與權限設好。以下依 Anthropic 官方說明整理，查詢日 2026-12-22，處理前請以官方頁面為準。</p>
+<h2 id="claude-team-在台灣怎麼買">Claude Team 在台灣怎麼買？</h2>
+<p>Claude Team 是 Anthropic 給團隊使用的付費方案，在官方支援地區提供，台灣列在 Anthropic 的<a href="https://www.anthropic.com/supported-countries" rel="noopener">支援國家與地區名單</a>上。依官方說明，Team 方案最少 2 位成員、最多 150 個席位（<a href="https://support.claude.com/en/articles/9266767-what-is-the-team-plan" rel="noopener">What is the Team plan</a>）。購買管道有兩種：</p>
+<ul>
+<li><strong>Claude 官網線上購買</strong>：用公司信用卡在官網開通，管理員在組織設定裡管理席位與帳單。官方提供一個 AI 購買代理，可以先問清楚方案差異再結帳；需要人工處理的採購會轉給銷售團隊（<a href="https://support.claude.com/zh-TW/articles/15281435" rel="noopener">取得選擇與購買方案的協助</a>）。</li>
+<li><strong>向官方或其經銷商購買</strong>：需要走採購流程或簽合約的公司，可以洽 Anthropic 銷售團隊或其經銷商。</li>
+</ul>
+<p>不論哪一種，席位費都由公司直接付給 Anthropic 或其經銷商。</p>
+<h2 id="think-big-是-claude-的代理商嗎">Think BIG 是 Claude 的代理商嗎？</h2>
+<p>不是。Think BIG 是獨立服務商，提供 Claude 的導入建置服務，不代售、不轉售席位，也不代收席位費。我們做的是：盤點部門需求、規劃 Projects 與知識檔、設定連接器與權限、跑測試題、交付教學影片與使用說明，之後每月持續調整。</p>
+<h2 id="發票怎麼設">發票怎麼設？</h2>
+<p>依 Anthropic 說明中心，線上購買的 Team 方案發票有幾種：每個計費週期開始時的訂閱發票、週期中途加席位的按比例發票、購買使用額度的收據，以及退款時的貸項通知單（<a href="https://support.claude.com/zh-TW/articles/16607668-了解您的-team-方案發票" rel="noopener">了解您的 Team 方案發票</a>）。</p>
+<ul>
+<li><strong>在哪裡下載</strong>：組織擁有者到「組織設定 > 計費」的發票區塊下載；發票也會寄到組織的計費電子郵件。</li>
+<li><strong>發票抬頭</strong>：以公司名義購買、要用和付款方式不同的名稱時，組織擁有者要在新增或更新付款方式時勾選使用不同的發票名稱，再填入公司名稱。</li>
+</ul>
+<h2 id="部門-ai-助理用-projects-怎麼規劃">部門 AI 助理用 Projects 怎麼規劃？</h2>
+<p>Projects 是 Claude 裡自成一格的工作區，每個專案有自己的對話紀錄與知識庫，可以上傳文件、寫好專案指令（<a href="https://support.claude.com/en/articles/9517075-what-are-projects" rel="noopener">What are projects</a>）。一個部門一個專案，是最直接的規劃方式：</p>
+<table><thead><tr>
+<th>部門</th>
+<th>專案指令寫什麼</th>
+<th>知識檔放什麼</th>
+</tr></thead><tbody>
+<tr>
+<td>業務</td>
+<td>報價說明的語氣與格式、哪些問題要轉主管</td>
+<td>產品規格、常見問答、公開價目</td>
+</tr>
+<tr>
+<td>客服</td>
+<td>回覆範本、退換貨規則、要轉人工的情況</td>
+<td>客服手冊、常見問答</td>
+</tr>
+<tr>
+<td>行政</td>
+<td>公告與會議紀錄格式</td>
+<td>內部規章、表單說明</td>
+</tr>
+</tbody></table>
+<p>其他部門與流程也能依你的需求客製。知識檔只放資料分級表上可以上雲的資料。</p>
+<p><strong>部門共用要用經典版專案。</strong> 依官方說明，經典版（classic）專案可以分享給組織內其他成員，擁有者也可以關閉專案分享；Projects 正分階段推出新版（beta），Team 與 Enterprise 方案由擁有者決定是否開啟，但新版專案目前不能分享給其他成員（<a href="https://support.claude.com/en/articles/9517075-what-are-projects" rel="noopener">What are projects</a>，2026-12-22 查詢）。要讓整個部門共用同一個專案，就用經典版建立。</p>
+<h2 id="連接器怎麼開-誰授權">連接器怎麼開、誰授權？</h2>
+<p>Claude Team 可以連接 Google 雲端硬碟、Gmail、Google 日曆、GitHub、Microsoft 365、Slack 等工作工具，直接搜尋既有文件，不用手動上傳（<a href="https://support.claude.com/en/articles/9266767-what-is-the-team-plan" rel="noopener">What is the Team plan</a>）。依官方連接器說明（<a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities" rel="noopener">Use connectors</a>，2026-12-22 查詢）：</p>
+<ul>
+<li><strong>誰啟用</strong>：組織的擁有者要先替組織啟用連接器，成員才能使用。</li>
+<li><strong>誰授權</strong>：啟用之後，每位成員通常還要各自登入授權才能用；Team 與 Enterprise 方案也可以由組織授權一次，成員第一次登入時自動取得存取。使用共用憑證的連接器，能讀到的範圍就是那組憑證能讀到的範圍。</li>
+<li><strong>怎麼撤銷</strong>：成員可以在連接器頁面中斷連線；管理員可以在「組織設定 > 連接器」移除整個連接器；也可以到該服務自己的設定裡收回 Claude 的存取權。</li>
+</ul>
+<p>我們的建議：組織層級授權只用在範圍清楚的共用資料，授權由公司擁有者本人操作與保管，外部服務商不持有這些憑證。</p>
+<h2 id="管理員要先設好哪些事">管理員要先設好哪些事？</h2>
+<p>依官方說明，Team 方案包含集中管理帳單與存取、SSO 與網域驗證、依角色設定權限，以及支出上限（<a href="https://support.claude.com/en/articles/9266767-what-is-the-team-plan" rel="noopener">What is the Team plan</a>）。開通後建議先做：</p>
+<ul>
+<li>驗證公司網域、開啟 SSO。</li>
+<li>設定支出上限，避免使用額度超出預算。</li>
+<li>規定公司資料只在 Team 工作區處理，不用個人帳號。</li>
+<li>用經典版建立部門專案，只分享給該部門成員。</li>
+<li>離職帳號當天收回。</li>
+</ul>
+<h2 id="claude-team-會拿公司資料訓練嗎">Claude Team 會拿公司資料訓練嗎？</h2>
+<p>依 Anthropic 官方說明（2026-12-22 查詢），預設不會把你的對話與程式工作階段用於訓練模型；例外是公司選擇加入 Development Partner Program，或使用者主動送出回饋（例如按讚、倒讚）或明確選擇加入訓練（<a href="https://privacy.claude.com/en/articles/7996885-is-my-data-used-for-model-training" rel="noopener">Is my data used for model training</a>）。條款可能變更，以公司與 Anthropic 簽署的條款為準。</p>
+<h2 id="員工不會設定怎麼辦">員工不會設定怎麼辦？</h2>
+<p>可以交給 Think BIG 代操作。做法是公司在自己的 Claude Team 工作區，用公司網域為 Think BIG 指定的一位執行人員開一個具名帳號；依 Anthropic 說明，每個席位只能指派給一位具名個人、只有本人可以登入，所以這個帳號不會在 Think BIG 內部共用，也不能拿員工的帳號代用。席位費由公司直接支付，公司隨時可以停用；Think BIG 用這個帳號建好部門專案、知識檔結構與測試；需要擁有者權限的組織設定（啟用連接器、專案分享規則、組織授權），由公司擁有者本人操作，Think BIG 在視訊中指引。測試一律用去識別的範例資料，不使用任何員工的個人帳號；作業中若接觸到個人資料，依合約的委託處理條款辦理。</p>
+<p>做完你會拿到：每個部門的專案設定說明、20 題測試結果（答對與否與回答秒數）、每部門一支逐項功能的教學影片與一份使用說明；3 個部門以上另含一次現場教學，2 個部門線上版為線上教學。費用依部門數與人數報價。</p>
+<h2 id="常見問題">常見問題</h2>
+<h3 id="claude-在台灣要跟誰買">Claude 在台灣要跟誰買？</h3>
+<p>可以在 Claude 官網線上購買，也可以向官方或其經銷商購買。Think BIG 不是代理商或經銷商，不轉售席位，提供的是 Claude 的導入建置服務。</p>
+<h3 id="claude-team-的發票在哪裡下載">Claude Team 的發票在哪裡下載？</h3>
+<p>組織擁有者可以在「組織設定 > 計費」的發票區塊下載，發票也會寄到組織的計費電子郵件。</p>
+<h3 id="claude-team-會拿公司資料訓練模型嗎">Claude Team 會拿公司資料訓練模型嗎？</h3>
+<p>依 Anthropic 官方說明（2026-12-22 查詢），預設不會；例外是加入 Development Partner Program、使用者主動送出回饋或明確選擇加入訓練。條款可能變更，以公司與 Anthropic 簽署的條款為準。</p>
+<h3 id="一個部門要建幾個-claude-專案">一個部門要建幾個 Claude 專案？</h3>
+<p>建議先一個部門一個專案，用經典版建立才能分享給部門成員，指令與知識檔只放該部門用得到的內容；用一段時間後再依實際使用情況拆分。</p>
+<h2 id="想把-claude-在公司裡建好">想把 Claude 在公司裡建好？</h2>
+<p>告訴我們公司有幾個部門、多少人、現在用哪些工作工具，Think BIG 會依部門數與人數提出建置建議與報價。</p>
+<p><a href="https://thinkbigtw.com/contact/?utm_source=guide&utm_medium=article&utm_campaign=cloud_ai_team_claude" rel="noopener">預約諮詢</a></p>
+<p>延伸閱讀：<a href="https://thinkbigtw.com/guides/cloud-ai-team/" rel="noopener">公司導入雲端 AI 團隊：ChatGPT、Claude、Gemini、Copilot 怎麼選、怎麼建</a></p>
+<h2 id="資料來源-查詢日-2026-12-22">資料來源（查詢日 2026-12-22）</h2>
+<ul>
+<li>What is the Team plan：https://support.claude.com/en/articles/9266767-what-is-the-team-plan</li>
+<li>Supported countries and regions：https://www.anthropic.com/supported-countries</li>
+<li>Use connectors to extend Claude's capabilities：https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities</li>
+<li>了解您的 Team 方案發票：https://support.claude.com/zh-TW/articles/16607668</li>
+<li>Add or update your Team plan's tax or VAT ID：https://support.claude.com/en/articles/9927624-add-or-update-your-team-plan-s-tax-or-vat-id</li>
+<li>取得選擇與購買方案的協助：https://support.claude.com/zh-TW/articles/15281435</li>
+<li>What are projects：https://support.claude.com/en/articles/9517075-what-are-projects</li>
+<li>Is my data used for model training：https://privacy.claude.com/en/articles/7996885-is-my-data-used-for-model-training</li>
+</ul>
+<p>---</p>
+<p>Claude 為 Anthropic 之商標；Google 雲端硬碟、Gmail 為 Google LLC 之商標；Microsoft 365 為 Microsoft Corporation 之商標；GitHub 為 GitHub, Inc. 之商標；Slack 為 Slack Technologies, LLC 之商標。Think BIG 為獨立服務商，非上述公司之官方合作夥伴或經銷商，與上述公司無合作、贊助或背書關係。</p>
+<p class="note">Think BIG 編輯部 · 2026-12-22</p>
+</article>
+</div>
+</main>
+<script defer src="/nav.js"></script>
+<script defer src="/ask-ai.js?v=202609280928"></script>
+<script defer src="/assets/homesplit/interactions.js?v=20260927v8"></script><!-- TB:FOOTER:START -->
+<footer id="tb-footer"><div><a class="tb-f-logo" href="/" aria-label="Think BIG 首頁"><img src="/assets/brand/thinkbig-dark.png" width="1509" height="327" alt="Think BIG"></a><p>企業 AI Agent 導入與治理。<br>地端部署・流程整合・年度維運</p><div class="tb-f-social"><a href="https://www.instagram.com/think_big_ai/" target="_blank" rel="noopener" aria-label="Instagram @think_big_ai"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a><a href="https://lin.ee/n5KW430" target="_blank" rel="noopener noreferrer" aria-label="LINE 官方帳號"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg></a><a href="https://www.youtube.com/@think_big_ai_tw" target="_blank" rel="noopener noreferrer" aria-label="YouTube @think_big_ai_tw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg></a></div></div><div class="tb-f-links"><a href="/enterprise/">企業導入</a><a href="/enterprise/departments/">AI 部門</a><a href="/services/ai-visibility/">SEO／AEO／GEO</a><a href="/pricing/personal/">個人方案</a><i class="tb-f-break" aria-hidden="true"></i><a href="/enterprise/process/">導入流程</a><a href="/trust/">資安與治理</a><a href="/guides/">指南</a><a href="/portfolio/">作品集</a><a href="/library/">Library</a><a href="/experience/">AI 實戰體驗</a><a href="/book/">我想了解，請與我聯絡</a><a href="https://lin.ee/n5KW430" target="_blank" rel="noopener noreferrer">LINE 洽詢 ↗</a></div><div class="tb-copy"><span>© 2026 Think BIG・台灣<br>大想成業有限公司 Think BIG Make it Real CO., LTD.｜統一編號 62136066<br>營業所：臺中市南區五權南路 167 號地下一層之 6｜<a href="tel:+886908898903">0908-898-903</a>｜AI@thinkbigtw.com</span><div class="tb-legal"><a href="/about/">關於 Think BIG</a><a href="/guides/glossary/">術語表</a><a href="/privacy.html">隱私權政策</a><a href="#cookie-settings">Cookie 設定</a><a href="/terms.html">服務條款</a><a href="/refund.html">退款政策</a><a href="/contact/">聯絡我們</a><a href="/faq/">常見問題</a></div></div></footer>
+<!-- TB:FOOTER:END -->
+</body>
+</html>
