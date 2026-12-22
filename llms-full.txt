@@ -40452,7 +40452,7 @@ Three working rules:
 
 - Assume a person picks up.  Decide in advance who answers once the AI hands off, and how fast.
 
-For how to actively attack-test a public-facing AI, see our Q&A entry on AI red teaming; this piece only covers the pre-launch question set.
+For how to actively attack-test a public-facing AI, see our Q&A entry on [AI red teaming](https://thinkbigtw.com/en/qa/ai-red-teaming/); this piece only covers the pre-launch question set.
 
 Editor's note · How Think BIG works: ask the "must not answer" questions before launch
 
@@ -40460,7 +40460,7 @@ Editor's note · How Think BIG works: ask the "must not answer" questions before
 
 Think BIG's position is that a customer-facing AI should have a "must not answer" test set before launch, rerun on every model or settings change, with failures written back into the rules and a fixed handoff to a person.
 
-If you want a pre-launch "must not answer" test set for your own customer-facing AI, talk to us at thinkbigtw.com/en/contact (https://thinkbigtw.com/en/contact/?src=news039-en).
+If you want a pre-launch "must not answer" test set for your own customer-facing AI, talk to us at [thinkbigtw.com/en/contact](https://thinkbigtw.com/en/contact/?src=news039-en).
 
 ### Frequently Asked Questions
 
@@ -40579,7 +40579,7 @@ Think BIG 自媒體部  |  2026 年 12 月 22 日
 
 - 預設有人接手。  被導向真人之後，由誰在多久內回，要事先排好。
 
-關於「對外窗口該怎麼主動攻擊測試」，可另見本站問答〈AI 紅隊測試是什麼〉；這篇只談上線前的題組。
+關於「對外窗口該怎麼主動攻擊測試」，可另見本站問答〈[AI 紅隊測試是什麼](https://thinkbigtw.com/library/qa/ai-red-teaming/)〉；這篇只談上線前的題組。
 
 編按 · Think BIG 的做法：上線前先問「不該答」的題
 
@@ -40587,7 +40587,7 @@ Think BIG 自媒體部  |  2026 年 12 月 22 日
 
 Think BIG 主張，對外 AI 窗口在上線前要有一份「不該答」題組，每次換模型或改設定重跑，守不住的題補進規則，並預留固定的轉真人出口。
 
-想替自己的對外 AI 窗口排一份上線前的「不該答」題組，可以到 Think BIG 聯絡頁（https://thinkbigtw.com/contact/?src=news039）跟我們談。
+想替自己的對外 AI 窗口排一份上線前的「不該答」題組，可以到 [Think BIG 聯絡頁](https://thinkbigtw.com/contact/?src=news039) 跟我們談。
 
 ### 常見問題
 
