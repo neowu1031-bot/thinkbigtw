@@ -377,6 +377,11 @@ h1{font-size:clamp(1.9rem,3.5vw,2.8rem)!important;line-height:1.2!important;}
     if(inquiryVal)need=('想了解：'+inquiryVal.slice(0,120)+(need?'\n'+need:''));
     if(!need)need='（未填）';
 
+    // FORGE 12/22：留下進站來源（src／from／utm_*）。只收英數與 _ . -、每個最多 40 字，訪客自由文字進不來；scale 照舊固定。
+    try{var qs=new URLSearchParams(location.search),srcParts=[];
+      ['src','from','utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k){var v=(qs.get(k)||'').trim();if(/^[A-Za-z0-9_.-]{1,40}$/.test(v))srcParts.push(k+'='+v)});
+      if(srcParts.length)need+='\n來源頁：'+srcParts.join('｜');}catch(err){}
+
     // build organization (channel + handle)
     var orgParts=[];
     var channelLabels={line:'LINE',telegram:'Telegram',whatsapp:'WhatsApp',email:'只用 Email'};
