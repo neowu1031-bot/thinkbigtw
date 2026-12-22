@@ -549,11 +549,9 @@
       name: (org || '朋友').slice(0, 80),
       organization: org.slice(0, 120),
       need: needParts.join('\n').slice(0, 1200),
-      scale: 'source=webinar-1211-quote',
+      scale: dataPlacement ? 'source=webinar-1211-quote;data=' + dataPlacement : 'source=webinar-1211-quote',
       contactMethod: 'email',
-      contact: email,
-      /* 資料放置偏好：只傳給 CRM，不送進 AI 工具 */
-      dataPlacement: dataPlacement || ''
+      contact: email
     };
 
     btn.disabled = true; say(T.sending, '');

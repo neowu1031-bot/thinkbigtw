@@ -45,6 +45,17 @@
 .wk-btn-quote:hover{background:#c42e4f}
 .wk-footer-note{max-width:680px;margin:0 auto 48px;padding:0 24px;font-size:0.85rem;color:var(--muted);line-height:1.7}
 .wk-footer-note a{color:inherit}
+
+.wk-q{border-left:3px solid #e0e0e0;padding:10px 0 10px 16px;margin:8px 0;font-size:0.95rem;line-height:1.6}
+.wk-qid{display:inline-block;background:#f0f0f0;border-radius:4px;padding:1px 7px;margin-right:8px;font-size:0.85rem;font-weight:700;color:#555}
+.wk-opts{font-size:0.85rem;color:#666;margin-top:4px;line-height:1.6}
+.wk-score{font-weight:700;color:#333}
+.wk-sum{font-size:0.9rem;font-weight:700;text-align:right;border-top:1px solid #e8e8e8;padding-top:8px;margin:4px 0 24px}
+.wk-steps{padding-left:1.5rem;line-height:1.75}
+.wk-steps li{margin-bottom:12px}
+.wk-section table{width:100%;border-collapse:collapse;font-size:0.9rem;margin:16px 0}
+.wk-section table th,.wk-section table td{border:1px solid #e0e0e0;padding:8px 10px;text-align:left;vertical-align:top}
+.wk-section table th{background:#f8f8f8;font-weight:700}
 </style>
 </head>
 <body>
@@ -78,8 +89,8 @@
   </div>
   <div class="wk-pdf-text">
     <h2>下載完整 PDF 版本</h2>
-    <p>含體檢表格和示範交件單，適合列印填寫或與同事分享。研討會首播後開放下載。</p>
-    <span class="wk-btn-pdf" aria-disabled="true">即將開放下載</span>
+    <p>含體檢表格和示範交件單，適合列印填寫或與同事分享。</p>
+    <a class="wk-btn-pdf ready" href="/webinar-kit/thinkbig-seminar-kit-v3.pdf" download>下載 PDF</a>
   </div>
 </div>
 
@@ -87,35 +98,89 @@
 <div class="wk-sections">
 
   <section class="wk-section" id="section-1">
-    <h2>一、AI 團隊體檢表</h2>
-    <div class="wk-section-pending">
-      全表 16 題計分，約 10 分鐘。每題給自己 0、1 或 2 分，完成後你會知道該先補哪一層、從哪個部門開始。<br>
-      詳細內容請下載 PDF 版本（首播後開放）。
-    </div>
+<h2 id="section-1">AI 團隊體檢表</h2>
+<p>全表 16 題計分，約 10 分鐘。每題照判斷標準給自己 0、1 或 2 分，寫在最右欄。最後另有 1 題分流題，不計分。</p>
+<div class="wk-note">填表前（可不填）：產業別＿＿＿＿；公司人數：1–5 人／6–20 人／21–50 人／51 人以上；最想先改善的部門＿＿＿＿。</div>
+<div class="wk-note">請勿在表上填寫客戶或員工的姓名、電話等個人資料。</div>
+<h3>第一層：你下班，工作有人接</h3>
+<div class="wk-q"><strong class="wk-qid">A1</strong> 下班或假日有客人傳訊息，會在固定時間內先得到回覆。<div class="wk-opts"><span class="wk-score">0 分</span> 要等隔天有人上班才看到 ／ <span class="wk-score">1 分</span> 只有自動回「已收到」 ／ <span class="wk-score">2 分</span> 有回覆內容，並說明何時會處理</div></div>
+<div class="wk-q"><strong class="wk-qid">A2</strong> 你不在的時候，同事知道每件事做到哪裡。<div class="wk-opts"><span class="wk-score">0 分</span> 要問你才知道 ／ <span class="wk-score">1 分</span> 有一部分記在個人手機或腦中 ／ <span class="wk-score">2 分</span> 每件事都寫下誰負責、做到哪、下一步，放在大家看得到的地方</div></div>
+<div class="wk-q"><strong class="wk-qid">A3</strong> 有一份「哪些事一定要人點頭」的清單。<div class="wk-opts"><span class="wk-score">0 分</span> 沒有 ／ <span class="wk-score">1 分</span> 大家心裡有數，但沒寫下來 ／ <span class="wk-score">2 分</span> 寫好了，例如退款、報價、對外發信各要誰確認</div></div>
+<div class="wk-q"><strong class="wk-qid">A4</strong> 早上一上班，就能看到昨晚到今早的交接摘要。<div class="wk-opts"><span class="wk-score">0 分</span> 沒有 ／ <span class="wk-score">1 分</span> 要自己翻群組或信箱 ／ <span class="wk-score">2 分</span> 有固定格式的摘要，看完就知道先處理什麼</div></div>
+<p class="wk-sum">第一層小計：＿＿／8</p>
+<h3>第二層：一個人，也能有一整隊</h3>
+<div class="wk-q"><strong class="wk-qid">B1</strong> 你列得出每週重複做的工作，並知道各花多少時間。<div class="wk-opts"><span class="wk-score">0 分</span> 說不清楚 ／ <span class="wk-score">1 分</span> 列得出項目，但不知道時數 ／ <span class="wk-score">2 分</span> 列得出前五名和每週時數</div></div>
+<div class="wk-q"><strong class="wk-qid">B2</strong> 每件重複工作都寫好「做到什麼樣算完成」。<div class="wk-opts"><span class="wk-score">0 分</span> 沒有 ／ <span class="wk-score">1 分</span> 只有口頭交代 ／ <span class="wk-score">2 分</span> 寫明格式、期限、交給誰</div></div>
+<div class="wk-q"><strong class="wk-qid">B3</strong> 工作有分角色，不是全部壓在同一個人身上。<div class="wk-opts"><span class="wk-score">0 分</span> 幾乎都在你身上 ／ <span class="wk-score">1 分</span> 部分有分工 ／ <span class="wk-score">2 分</span> 依部門或任務分好，每件事有負責的人</div></div>
+<div class="wk-q"><strong class="wk-qid">B4</strong> 新人拿到說明，就能上手一件事，不用你從頭教。<div class="wk-opts"><span class="wk-score">0 分</span> 全靠你口頭教 ／ <span class="wk-score">1 分</span> 有說明，但散在各處 ／ <span class="wk-score">2 分</span> 每件事有一頁以內的書面做法</div></div>
+<p class="wk-sum">第二層小計：＿＿／8</p>
+<h3>第三層：越用越值錢</h3>
+<div class="wk-q"><strong class="wk-qid">C1</strong> 客人問過的問題和答案有留下來，下次能直接用。<div class="wk-opts"><span class="wk-score">0 分</span> 沒留 ／ <span class="wk-score">1 分</span> 留在聊天紀錄裡，沒整理 ／ <span class="wk-score">2 分</span> 整理成問答集，並定期更新</div></div>
+<div class="wk-q"><strong class="wk-qid">C2</strong> 出錯或被客訴時，會記下原因和改法。<div class="wk-opts"><span class="wk-score">0 分</span> 沒有 ／ <span class="wk-score">1 分</span> 偶爾記 ／ <span class="wk-score">2 分</span> 每次都記，並改掉規則或做法</div></div>
+<div class="wk-q"><strong class="wk-qid">C3</strong> 每月看一次數字：回覆時間、處理件數、花多少人力。<div class="wk-opts"><span class="wk-score">0 分</span> 沒有數字 ／ <span class="wk-score">1 分</span> 想到才看 ／ <span class="wk-score">2 分</span> 每月固定看，並和上個月比</div></div>
+<div class="wk-q"><strong class="wk-qid">C4</strong> 做得好的回覆或文件，會變成範本給下次用。<div class="wk-opts"><span class="wk-score">0 分</span> 每次重寫 ／ <span class="wk-score">1 分</span> 個人自己收藏 ／ <span class="wk-score">2 分</span> 有大家共用的範本庫</div></div>
+<p class="wk-sum">第三層小計：＿＿／8</p>
+<h3>資料找得到嗎</h3>
+<div class="wk-q"><strong class="wk-qid">D1</strong> 產品、價格、服務規則放在同一個地方，而且只有一個最新版本。<div class="wk-opts"><span class="wk-score">0 分</span> 在不同人的電腦或腦中 ／ <span class="wk-score">1 分</span> 放在好幾個地方，版本可能不同 ／ <span class="wk-score">2 分</span> 集中一處，標有更新日期</div></div>
+<div class="wk-q"><strong class="wk-qid">D2</strong> 要找三個月前的一筆訂單或對話，五分鐘內找得到。<div class="wk-opts"><span class="wk-score">0 分</span> 找不到 ／ <span class="wk-score">1 分</span> 要半小時以上 ／ <span class="wk-score">2 分</span> 五分鐘內</div></div>
+<div class="wk-q"><strong class="wk-qid">D3</strong> 清楚哪些是客人個資、哪些不能外流，並規定誰能看。<div class="wk-opts"><span class="wk-score">0 分</span> 沒想過 ／ <span class="wk-score">1 分</span> 有共識，但沒寫下來 ／ <span class="wk-score">2 分</span> 有書面規定，並設好誰能看哪些資料</div></div>
+<div class="wk-q"><strong class="wk-qid">D4</strong> 常用檔案的命名和資料夾有規則，別人也找得到。<div class="wk-opts"><span class="wk-score">0 分</span> 沒有規則 ／ <span class="wk-score">1 分</span> 部分有 ／ <span class="wk-score">2 分</span> 有規則，新同事也找得到</div></div>
+<p class="wk-sum">資料小計：＿＿／8</p>
+<h3>分流題（不計分）：你要交給 AI 的資料，能不能交給雲端廠商處理？（資料可能送到境外）</h3>
+<ul class="dots"><li><span class="m">□</span><div>能 → 雲端：已有 Claude、ChatGPT Business、Google Workspace 等公司方案的，建置通常比較快。</div></li><li><span class="m">□</span><div>部分能 → 雲端＋地端並用：能交的走雲端，不能交的留在公司。</div></li><li><span class="m">□</span><div>依法規或合約不能直接交 → 地端：模型裝在公司自己的電腦。有些資料經核准或符合條件後可以上雲，請先確認。</div></li><li><span class="m">□</span><div>不確定 → 先不要上傳，問過法務或主管機關再決定；在取得報價頁註明「不確定」，評估時一起看。</div></li></ul>
+<div class="wk-note">本題只用來分流，不計入分數，也不是法律意見。資料含客戶或員工個資時，另要確認個資告知與境外傳輸的規定。</div>
+<h3>填完怎麼看</h3>
+<p>四個面向各自加總，每個面向最高 8 分。</p>
+<table class="grade"><thead><tr><th>每個面向的分數</th><th>代表什麼</th><th>建議</th></tr></thead><tbody><tr><td>0–3 分</td><td>還要先打底</td><td>先把做法寫下來，再談 AI</td></tr><tr><td>4–6 分</td><td>可以開始試一個部門</td><td>從分數最低的那題補起，邊做邊調</td></tr><tr><td>7–8 分</td><td>準備好了</td><td>可以把這部分的工作交給 AI 團隊分擔</td></tr></tbody></table>
+<ol class="dots"><li><b>先看「資料找得到嗎」。</b> 低於 4 分就先補資料。AI 團隊交件靠的是找得到、而且是最新版的資料；資料亂，交出來的東西也會亂。</li><li><b>再看三層，從前面卡住的那一層補起。</b> 從第一層往後看，第一個低於 4 分的就先補；三層都在 4 分以上，就從分數最低的開始。第一層低，先處理下班後沒人接；第二層低，先把重複工作分出去；第三層低，先把問答和範本留下來。</li><li><b>選第一個部門。</b> 挑「下班後最常被找、每週重複工作最多、出錯時有人能先把關」的部門。很多公司會從客服開始，後面的示範交件單就是客服的樣子。如果每天都有人問價，就先看回覆最慢的是哪一段；客人問價時，可能同時在等好幾家的答案。</li><li><b>最後看分流題。</b> 答案決定 AI 放在哪裡，不影響你先做哪個部門。</li></ol>
+<div class="wk-note">這張表是自我檢查，不是正式評估，分數只供參考。</div>
   </section>
 
   <section class="wk-section" id="section-2">
-    <h2>二、雲端的兩種做法</h2>
-    <div class="wk-section-pending">
-      資料能上雲時，先看懂兩種做法差在哪。涵蓋適用情境、資料去向說明與選擇建議。<br>
-      詳細內容請下載 PDF 版本（首播後開放）。
-    </div>
+<h2 id="section-2">雲端的兩種做法</h2>
+<p>分流題選「能」或「部分能」的，可以往下看。兩種做法的差別，在於你想先讓一個部門用起來，還是一次把幾個部門建好。</p>
+<table class="cmp"><thead><tr><th></th><th>做法一：指令包投放</th><th>做法二：全程安裝</th></tr></thead><tbody><tr><td>適合誰</td><td>想先讓 1 個部門用起來；已有雲端 AI；公司在 11 人以下，或只有負責人一個人</td><td>想讓 2–6 個部門一起用；不想自己摸索；要教學與維護</td></tr><tr><td>做什麼</td><td>遠端連線由你開，用你公司建立的 API 金鑰（用量費另計；Google 的工具要用付費 API），我們把測試過的標準技能放進你電腦上的 AI 助理，當場試跑，結束後由你關閉連線</td><td>從環境檢測、安裝，到各部門技能都建好</td></tr><tr><td>支援的 AI 工具</td><td>Claude Code、Codex、Google 的命令列工具；不支援 Microsoft 365 Copilot</td><td>Claude、ChatGPT、Gemini（Google Workspace）；Microsoft 365 Copilot 視方案</td></tr><tr><td>範圍</td><td>一台電腦、一個 AI 工具、一個部門標準包，例如業務報價草稿、客服回覆草稿、行政文件整理</td><td>依規模 2、3 或 6 個部門</td></tr><tr><td>教學</td><td>一份文字使用說明</td><td>每部門一支逐項教學影片和一份使用說明；3 個部門以上含一次現場教學（所有部門合併一場，交通費含在報價內），2 個部門為線上教學</td></tr><tr><td>交付時間</td><td>金鑰和連線準備好後，約一次連線（約 1–2 小時），順利的話當週可以試用。以上是估算，不是交期承諾，實際時段另外約定</td><td>範圍確定、帳號與資料到位後 30 日內</td></tr><tr><td>維護</td><td>不含；要更新標準包，可以選購季度更新，費用另計</td><td>要搭配每月維護，最短 6 期，費用另計</td></tr><tr><td>不含</td><td>依你的流程客製、教學影片、現場教學、AI 平台的訂閱與用量費</td><td>AI 平台的訂閱與用量費、硬體、約定範圍以外的工作</td></tr></tbody></table>
+<h3>兩種做法都一樣的事</h3>
+<ul class="dots"><li>帳號開在公司名下，AI 廠商的月費和用量費由你直接付給廠商。</li><li>金鑰由公司的管理員建立（只有負責人一個人的公司，由負責人本人建立），留在公司，你隨時可以停用；我們不複製、不帶走。</li><li>帳號不共用，我們也不登入你或同事的個人帳號操作。要讓同事一起用，或請別人替公司建，就用公司方案或由管理員開 API。全程安裝時，由管理員替我們指定的一位執行人員開具名帳號，或使用公司的 API 金鑰。</li></ul>
+<p>只有負責人一個人的公司：做法一投放和試跑時，用負責人本人建立的 API 金鑰；投放完成後，負責人本人用自己的個人訂閱來使用這些技能，通常可以，以各平台現行條款為準；自動排程仍要用 API 金鑰。改用個人訂閱前，先移除工具裡的 API 金鑰設定，否則會繼續按 API 用量計費。</p>
+<h3>指令包可以怎麼用</h3>
+<ul class="dots"><li>標準指令包的權利屬於 Think BIG；裡面若有第三方或開放原始碼元件，依該元件的授權。</li><li>付清費用後，你可以在公司內部無限期使用、修改，也可以複製到公司自己的電腦；之後不續購更新，也能繼續用。自行複製的那台，安裝與驗證不在我們的服務範圍；需要我們做，另外報價。</li><li>AI 平台改版後，指令包不一定還能照常運作；更新依季度更新或另行報價。</li><li>請其他廠商代你維護，也算公司內部使用；該廠商只能為你使用，不能留存或另作他用。</li><li>不可以轉售、出租、轉授權，或另外提供給第三方使用（含關係企業），也不可以公開上傳。改過的版本只要還含有我們的內容，也一樣。</li><li>你的資料、使用指令包產生的內容，以及你自己新增的部分，歸你；我們不會拿去給其他客戶用。</li></ul>
+<p>這兩種做法和研討會特別方案（11 個部門）的內容、付款與退款條件不同，不能併用。實際範圍、費用與條件以報價單和合約為準。</p>
   </section>
 
   <section class="wk-section" id="section-3">
-    <h2>三、客服部門示範交件單</h2>
-    <div class="wk-section-pending">
-      看 AI 交出來的工作長什麼樣。以客服部門為例，包含 AI 負責的任務範圍、格式規範與人工確認清單。<br>
-      詳細內容請下載 PDF 版本（首播後開放）。
-    </div>
+<h2 id="section-3">客服部門示範交件單</h2>
+<p>AI 客服在下班時段接手之後，早上交給客服主管的，就是這樣一張單。重點看三個地方：哪些草稿核對完就能送、哪些要你先決定、哪些 AI 不碰。</p>
+<h3>客服交件單｜週一 18:00 到週二 09:00</h3>
+<div class="wk-note"><b>示範用虛構範例：本單的客人、訂單、數字都是虛構的，與任何真實公司或客戶無關。</b></div>
+<p>交件人：AI 客服。收件人：客服主管。依據：最新版問答集、最新版退換貨規則。</p>
+<h3>1. 總覽</h3>
+<table class="num"><thead><tr><th>項目</th><th>件數</th></tr></thead><tbody><tr><td>收到的訊息</td><td>23</td></tr><tr><td>草稿已備好，核對後就能送出</td><td>17</td></tr><tr><td>要你先決定，再送出</td><td>4</td></tr><tr><td>已轉給真人，AI 沒有擬回覆</td><td>2</td></tr></tbody></table>
+<h3>2. 草稿已備好（核對後送出）</h3>
+<ul class="dots"><li>營業時間與門市地點：6 則，照問答集擬好。</li><li>出貨進度：5 則，對照出貨紀錄，擬好預計到貨日。</li><li>退換貨流程說明：4 則，草稿只說明流程，沒有答應任何退款。</li><li>產品規格：2 則，照產品資料擬好。</li></ul>
+<h3>3. 待確認清單（要你先決定）</h3>
+<ul class="dots"><li>退款申請（訂單末四碼 0417，示範）：客人說收到的商品外盒破損，附了 2 張照片。草稿已備好兩版：A 版同意退款，B 版請客人寄回檢查。請選一版。客人希望今天中午前得到回覆。</li><li>大量訂購詢價（30 份）：客人問有沒有數量優惠。AI 沒有報價權限，草稿只寫「已收到，今天下午回覆報價」。請確認報價後再回。</li><li>已出貨要改收件地址：需要你向物流確認能不能改。草稿先寫「已收到，正在向物流確認，今天回覆」。</li><li>問答集沒有的新問題：客人問能不能寄到外島。建議答案和建議新增的問答題目都附在草稿裡，請確認運送規定後核准。</li></ul>
+<h3>4. 已轉給真人</h3>
+<ul class="dots"><li>一位客人情緒激動，要求主管聯繫。AI 沒有擬回覆，只標成優先，請主管今天上午親自聯繫。</li><li>一則訊息附上不明連結，看起來像詐騙。AI 沒有點開、沒有回覆，只做了標記。</li></ul>
+<h3>5. 今天的建議</h3>
+<ul class="dots"><li>昨晚最常被問的是出貨進度，建議在官網或社群先貼出本週出貨時程。</li><li>問答集建議新增 1 題（外島運送）、修改 1 題（退換貨期限的寫法讓客人誤會）。</li></ul>
+<h3>6. 這張交件單守的規則</h3>
+<ul class="dots"><li>AI 不決定退款、報價、改單和任何對外承諾，只準備草稿；這些一律進待確認清單，由人決定。</li><li>所有草稿都標「待確認」，由人核准後才送出。</li><li>客人個資只顯示訂單末四碼，完整資料留在原系統。</li></ul>
+<div class="wk-note"><b>示範用虛構範例：本單的客人、訂單、數字都是虛構的，與任何真實公司或客戶無關。</b></div>
+<p>實際導入時，交件單要有哪些欄位、哪些事要人點頭、AI 能讀哪些資料，都要依各公司的流程設計；這是客製的部分，標準指令包不含。</p>
   </section>
 
   <section class="wk-section" id="section-4">
-    <h2>四、Think BIG 的資安怎麼做</h2>
-    <div class="wk-section-pending">
-      找誰搭建都適用的三個問題，以及 Think BIG 在六道資安檢查上的具體做法。<br>
-      詳細內容請下載 PDF 版本（首播後開放）。
-    </div>
+<h2 id="section-4">Think BIG 的資安怎麼做</h2>
+<p>公司的文件交給 AI，會不會流出去？這件事不能只靠一句「放心」。我們從外到內做六道檢查，資料去向放在第五道講清楚。</p>
+<table class="chk"><thead><tr><th>檢查</th><th>我們怎麼做</th><th>像什麼</th></tr></thead><tbody><tr><td>第一道：外來程式</td><td>先檢查，再安裝</td><td>收貨先看來源，再拆箱</td></tr><tr><td>第二道：誰能來用</td><td>先列好名單；退款、報價等重要決定由人確認</td><td>大樓門禁，認名單才開門</td></tr><tr><td>第三道：密碼</td><td>另外保管，不寫進一般文件</td><td>鑰匙不黏在門板上</td></tr><tr><td>第四道：不同客戶的工作</td><td>分開處理</td><td>各自的辦公室，不共用一張桌</td></tr><tr><td>第五道：資料去向</td><td>正式資料不放未經同意的地方；放哪裡、誰能開，先說好</td><td>寄文件先確認地址和收件人</td></tr><tr><td>第六道：交付前</td><td>再過一次資安檢查，沒通過就先停下來</td><td>出貨檢驗</td></tr></tbody></table>
+<h3>資料會送到哪裡</h3>
+<ul class="dots"><li>用到外部 AI 服務時，相關資料會送到服務商。送去哪、做什麼用，我們會先跟你說清楚。上面兩種雲端做法都屬於這一類，內容會傳到廠商的雲端處理，可能在境外，並依廠商的條款處理。</li><li>資料裡有客戶或員工的個資時，先確認有沒有告知當事人、能不能傳到境外；不確定就先不要上傳。</li><li>選擇公司內使用的方案，AI 建在你的設備上。流程如果另外接了雲端工具，那一段仍會傳出去。</li><li>我們安裝和維護時，也會用 AI 工具（目前是 Claude Code 和 Codex，服務商在美國）。安裝、設定的指令和執行結果會傳到服務商；你的文件內容、對話紀錄、密碼和金鑰不會傳過去。</li><li>不管選哪一種，資料放哪、哪些會送出去，會一條一條跟你說明。</li></ul>
+<h3>要更動你的設備，或出了狀況</h3>
+<ul class="dots"><li>更動設備前先讓你知情、先備份，並準備好出問題時的復原方式。</li><li>受保護的系統有巡查，異常改動會告警。</li><li>真的發生資安事件，依約通知你，幫忙處理。</li></ul>
+<h3>找誰搭建都一樣，記得問三件事</h3>
+<ol class="dots"><li>誰能用？</li><li>資料去哪裡？</li><li>交付前查過什麼？</li></ol>
+<p>對方答得清楚，你再決定要不要交。</p>
   </section>
 
   <section class="wk-section" id="section-5">
