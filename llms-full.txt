@@ -2105,7 +2105,7 @@ ENTERPRISE AI SELF-ASSESSMENT
 # Find the right plan
 for your business.
 
-12 questions, around 3 minutes. The questionnaire automatically suggests whether Starter, Standard or Complete best fits your situation. When you are done, request a consultation and we will follow up with a formal quotation.
+12 questions, around 3 minutes. This questionnaire helps determine the right on-premises knowledge-base tier (Starter, Standard or Complete) for your situation. For cloud delivery options, see the [Cloud AI Team](https://thinkbigtw.com/en/enterprise/cloud-ai-team/) page. When you are done, request a consultation and we will follow up with a formal quotation.
 
 QUICK REQUEST — JUST LEAVE YOUR DETAILS
 
@@ -2125,7 +2125,7 @@ SELF-ASSESSMENT QUESTIONNAIRE
 
 ## Complete the questionnaire to find the best plan
 
-12 questions, around 3 minutes. Any single answer that exceeds the Starter ceiling automatically steps up to the next tier.
+12 questions, around 3 minutes. This questionnaire determines the right on-premises knowledge-base tier (Starter, Standard or Complete). Any single answer that exceeds the Starter ceiling automatically steps up to the next tier.
 
 Recommended tier
 
@@ -2231,7 +2231,7 @@ Pricing
 
 ## How are enterprise projects priced?
 
-Enterprise plans are priced to your needs (hardware not included). Book a needs call for a quote; we send your quote after the call. Payment methods are as stated in your quote. AI model usage fees are paid by you directly to the model provider.
+Enterprise plans are priced to your needs (hardware not included). Four delivery options: on-premises deployment, [Cloud AI Team](https://thinkbigtw.com/en/enterprise/cloud-ai-team/) for 3+ departments, Cloud AI Team 2-department online edition, and Cloud Command Pack. On-premises deployment has three knowledge-base tiers: Starter, Standard, and Complete. Training videos and training formats vary by delivery option. Book a needs call for a quote; we send your quote after the call. AI model usage fees are paid by you directly to the model provider.
 
 Fixed-price services
 
@@ -18959,7 +18959,7 @@ SELF-SERVICE ASSESSMENT / 自助評估
 # 公司導入 AI，
 依需求報價。
 
-12 題問卷，自動判斷入門、標準或完整哪種方案適合你的公司。填完即可預約訪談，由顧問確認需求後報價。
+12 題問卷，判斷地端知識庫適合哪個規模（入門、標準或完整）。填完即可預約訪談，由顧問確認需求後報價。若考慮[雲端 AI 團隊](https://thinkbigtw.com/enterprise/cloud-ai-team/)方案，直接前往該頁。
 
 QUICK REQUEST / 只留聯絡方式
 
@@ -19194,9 +19194,9 @@ THINK BIG
 
 ## 企業如何報價？
 
-企業方案依需求報價（不含硬體），三種方案（入門／標準／完整）都含建置、教學影片與第一年維護服務。費用與付款方式寫在報價單，送出需求後寄給你。第二年選配續約，由客戶決定是否續約，不自動扣款。AI 模型費用由客戶自備。請[預約需求訪談取得報價](https://thinkbigtw.com/contact/)。
+企業方案依需求報價（不含硬體）。四種做法：地端搭建、[雲端 AI 團隊](https://thinkbigtw.com/enterprise/cloud-ai-team/) 3 部門以上、雲端 AI 團隊 2 部門線上版、雲端指令包投放。地端搭建的知識庫規模分入門、標準、完整三級。教學影片與教學方式依做法而定。費用與付款方式寫在報價單，送出需求後寄給你。AI 模型費用由客戶自備。請[預約需求訪談取得報價](https://thinkbigtw.com/contact/)。
 
-[查看方案比較 ›](https://thinkbigtw.com/enterprise/#packages)
+[查看方案說明 ›](https://thinkbigtw.com/enterprise/#packages)
 
 個人方案
 
@@ -39414,7 +39414,7 @@ URL: https://thinkbigtw.com/pricing/enterprise/
 
 # 企業部署方式：地端版與雲端輔助版
 
-企業部署依資料處理政策、部門協作與維護責任選擇架構。雲端整合與地端配置均採需求評估及合約制，逐項確認資料流向、權限邊界、驗收與 SLA。
+企業部署依資料處理政策、部門協作與維護責任選擇架構。雲端整合與地端配置均採需求評估及合約制，逐項確認資料流向、權限邊界、驗收與 SLA。若考慮雲端方案，另見[雲端 AI 團隊](https://thinkbigtw.com/enterprise/cloud-ai-team/)頁面。
 
 公司方案　依需求訪談報價
 
@@ -39432,7 +39432,7 @@ Enterprise 1 · 雲端
 
 ### 雲端輔助版
 
-三種方案（入門／標準／完整）都可以選這兩種部署方式。
+地端搭建的知識庫規模分入門、標準、完整三級，三種規模均可選地端版。雲端方案（含每月維護）詳見[雲端 AI 團隊](https://thinkbigtw.com/enterprise/cloud-ai-team/)。
 
 以企業帳號與授權政策整合雲端模型 API，建立部門 AI Agent 的使用環境。傳送欄位、服務條款與存取角色於導入前確認，將分散使用納入管理範圍。
 
