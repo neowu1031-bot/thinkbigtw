@@ -1,0 +1,107 @@
+/* Seminar landing page — standalone stylesheet (chrome.css handles nav/footer) */
+*{box-sizing:border-box}
+html{scroll-padding-top:80px}
+body{margin:0;background:#f7f6f2;color:#191a1d;font-family:var(--tb-system,-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC",sans-serif);line-height:1.7}
+a{color:inherit}
+img{max-width:100%;height:auto}
+h1,h2,h3,p{margin-top:0}
+h1,h2,h3{line-height:1.3;letter-spacing:-.025em}
+p{max-width:70ch}
+a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #91344f;outline-offset:3px}
+.skip-link{position:fixed;top:8px;left:16px;z-index:200;padding:12px 20px;background:#fff;color:#191a1d;transform:translateY(-180%);text-decoration:none;border-radius:4px;font-weight:600}
+.skip-link:focus{transform:translateY(0)}
+
+/* Layout helpers */
+.seminar-wrap{width:min(1120px,calc(100% - 40px));margin-inline:auto}
+.seminar-section{padding-block:52px}
+
+/* ── Hero (video) ─── */
+.seminar-hero{background:#191a1d;color:#f7f6f2;padding-top:40px;padding-bottom:0}
+.seminar-kicker{color:#eea4bb;font-size:15px;letter-spacing:.03em;margin-bottom:14px}
+.seminar-hero h1{font-size:clamp(28px,4.5vw,56px);max-width:20ch;margin-bottom:0}
+
+/* Click-to-load video container */
+.seminar-video-wrap{margin-top:28px;position:relative}
+.seminar-video{aspect-ratio:16/9;background:#0d0e10;border-radius:6px;overflow:hidden;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.seminar-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:6px}
+.seminar-video-cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#0d0e10;border-radius:6px;cursor:pointer;border:0;width:100%;padding:24px;text-align:center}
+.seminar-video-cover .sv-title{color:#f7f6f2;font-size:clamp(16px,2.2vw,22px);font-weight:600;margin:0}
+.seminar-video-cover .sv-sub{color:#a09ba0;font-size:14px;margin:0}
+.sv-play{width:64px;height:64px;border-radius:50%;background:#eea4bb;display:flex;align-items:center;justify-content:center;flex:none;transition:background .15s,transform .15s}
+.seminar-video-cover:hover .sv-play{background:#f3bfd0;transform:scale(1.06)}
+.sv-play svg{fill:#191a1d;width:24px;height:24px;margin-left:4px}
+
+/* ── CTA band ─── */
+.seminar-cta-band{background:#191a1d;color:#f7f6f2;padding-block:36px 44px}
+.seminar-lead{font-size:clamp(18px,2.2vw,26px);margin-bottom:10px;max-width:none}
+.seminar-time{color:#a09ba0;font-size:14px;margin-bottom:28px}
+.button,.cta-primary{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 32px;background:#eea4bb;color:#191a1d;border:1px solid transparent;border-radius:6px;text-decoration:none;font-weight:700;font-size:17px;white-space:nowrap;transition:background .15s}
+.button:hover,.cta-primary:hover{background:#f3bfd0}
+
+/* ── Sections ─── */
+.seminar-section.bg-light{background:#eeeae6}
+h2.section-h2{font-size:clamp(24px,3vw,38px);margin-bottom:28px}
+
+/* takeaways */
+.takeaways{list-style:none;display:grid;gap:28px;margin:0;padding:0}
+.takeaways li{border-top:2px solid #c78ca0;padding-top:22px}
+.takeaways h3{font-size:20px;margin-bottom:8px}
+.takeaways p{color:#555157;margin-bottom:0}
+
+/* poster */
+.seminar-poster-img{display:block;width:100%;border-radius:8px;margin-top:0}
+
+/* ── Registration form ─── */
+.sr-form-wrap{max-width:620px}
+.sr-form{display:grid;gap:20px}
+.sr-field{display:flex;flex-direction:column;gap:7px}
+.sr-field label{font-size:15px;font-weight:650;color:#191a1d}
+.sr-field .opt{font-weight:400;font-size:13px;color:#777;margin-left:5px}
+.sr-field input[type="text"],
+.sr-field input[type="email"]{width:100%;min-height:48px;background:#f9f8f5;border:1px solid #aaa8a3;border-radius:5px;padding:10px 12px;font:inherit;color:#191a1d;font-size:15px}
+.sr-field input:focus{outline:3px solid #91344f;outline-offset:2px;border-color:#91344f}
+.sr-field input[aria-invalid="true"]{border-color:#c0392b;background:#fff5f5}
+.sr-radio-group{display:grid;gap:8px}
+.sr-radio-group label{display:flex;align-items:center;gap:10px;min-height:44px;border:1px solid #d7d3d3;border-radius:5px;padding:10px 14px;cursor:pointer;font-size:14px;background:#fff;transition:border-color .15s,background .15s}
+.sr-radio-group label:has(input:checked){border-color:#91344f;background:#f9eef3}
+.sr-radio-group input{flex:0 0 auto;width:17px;height:17px;accent-color:#91344f}
+.sr-checks{display:grid;gap:10px}
+.sr-check-label{display:flex;align-items:flex-start;gap:10px;min-height:44px;cursor:pointer;font-size:14px;line-height:1.6}
+.sr-check-label input[type="checkbox"]{flex:0 0 auto;width:17px;height:17px;margin-top:3px;accent-color:#91344f}
+.sr-privacy{background:#f2f0ec;border-radius:8px;padding:14px 16px;font-size:12.5px;line-height:1.85;color:#555157;margin-top:4px}
+.sr-privacy p{margin:0 0 5px}
+.sr-privacy p:last-child{margin:0}
+.sr-privacy a{color:#555157}
+.sr-submit{all:unset;display:inline-flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;min-height:52px;padding:14px 24px;border-radius:5px;background:#191a1d;color:#fff;font-size:16px;font-weight:700;cursor:pointer;transition:background .15s;letter-spacing:.01em}
+.sr-submit:hover{background:#35363a}
+.sr-submit:disabled{opacity:.55;cursor:not-allowed}
+.sr-status{font-size:13px;min-height:18px;color:#555157}
+.sr-status.error{color:#c0392b}
+.sr-success{background:#f9f8f5;border-radius:10px;padding:36px 24px;text-align:center;display:none}
+.sr-success.visible{display:block}
+.sr-success h3{font-size:20px;margin-bottom:10px}
+.sr-success p{color:#555157;font-size:15px;margin-bottom:0}
+
+/* ── FAQ ─── */
+.seminar-faq details{border-bottom:1px solid #d7d3d3;padding:16px 0}
+.seminar-faq summary{font-size:18px;font-weight:600;cursor:pointer;min-height:44px;align-content:center;list-style:none}
+.seminar-faq summary::-webkit-details-marker{display:none}
+.seminar-faq summary::after{content:"＋";float:right;font-size:20px;line-height:1}
+details[open] .seminar-faq summary::after,
+.seminar-faq details[open] summary::after{content:"－"}
+.seminar-faq details p{margin:14px 0 6px;color:#555157}
+
+/* ── Final CTA + Accupass note ─── */
+.seminar-final{background:#191a1d;color:#f7f6f2;padding-block:52px;text-align:center}
+.seminar-final h2{color:#f7f6f2;margin-bottom:16px}
+.seminar-accupass{font-size:13px;color:#a09ba0;margin-top:20px}
+.seminar-accupass a{color:#c8a0b4}
+
+/* Hosts removed (NEO: 不放 Ivy/Kai) */
+
+/* ── Responsive ─── */
+@media(min-width:600px){
+  .seminar-section{padding-block:72px}
+  .takeaways{grid-template-columns:repeat(3,1fr);gap:32px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

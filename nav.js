@@ -23,7 +23,8 @@
     '/library/news/local-llm-gpu-check-20261005/': '/en/news/local-llm-gpu-check-20261005/',
     '/services/ai-visibility/': '/en/services/seo-geo/',
     '/services/ai-agent-setup/': '/en/services/ai-agent-setup/',
-    '/briefing/': '/en/briefing/'
+    '/briefing/': '/en/briefing/',
+    '/seminar/': '/en/seminar/'
   };
 
   function getEnDest(path) {
@@ -304,4 +305,500 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
+})();
+
+/* ── Seminar announcement bar (2026-12-23 → 2027-02-28) ─────────────────── */
+(function () {
+  'use strict';
+  var EXPIRY = new Date('2027-03-01T00:00:00+08:00');
+  var DISMISSED_KEY = 'tbbar_dismissed';
+
+  if (new Date() >= EXPIRY) return;
+
+  /* Inject tb-intake-outbox.js once per page (also needed by popup) */
+  if (!document.getElementById('tb-intake-outbox-js')) {
+    var s = document.createElement('script');
+    s.id = 'tb-intake-outbox-js';
+    s.src = '/assets/tb-intake-outbox.js';
+    s.defer = true;
+    document.head.appendChild(s);
+  }
+
+  function isEnglish() {
+    return (document.documentElement.getAttribute('lang') || '').toLowerCase().indexOf('en') === 0;
+  }
+
+  function init() {
+    /* Skip on /seminar/ itself to avoid redundancy */
+    var path = location.pathname.replace(/index\.html?$/, '');
+    if (path === '/seminar/' || path === '/en/seminar/' || path.indexOf('/seminar/gift/') === 0) return;
+
+    /* Dismissed? */
+    try {
+      var val = localStorage.getItem(DISMISSED_KEY);
+      if (val && Date.now() < parseInt(val, 10)) return;
+    } catch (e) {}
+
+    var en = isEnglish();
+    var bar = document.createElement('div');
+    bar.id = 'tb-seminar-bar';
+    bar.setAttribute('role', 'banner');
+    bar.setAttribute('aria-label', en ? 'Seminar announcement' : '研討會公告');
+
+    var msg = document.createElement('p');
+    msg.innerHTML = en
+      ? '<strong>Free Online Seminar</strong>: The Real Divide in the AI Era &mdash; Wed 20:00 TWN, first session Dec 30'
+      : '<strong>免費線上研討會</strong>：AI 時代的真正分水嶺 &mdash; 每週三 20:00，首場 12/30';
+
+    var cta = document.createElement('a');
+    cta.href = en ? '/en/seminar/' : '/seminar/';
+    cta.textContent = en ? 'Register Free' : '免費報名';
+    cta.className = 'tb-bar-cta';
+
+    var close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'tb-bar-close';
+    close.setAttribute('aria-label', en ? 'Dismiss announcement' : '關閉公告');
+    close.textContent = '\u00d7';
+
+    bar.appendChild(msg);
+    bar.appendChild(cta);
+    bar.appendChild(close);
+
+    /* Inject style once */
+    if (!document.getElementById('tb-seminar-bar-css')) {
+      var s = document.createElement('style');
+      s.id = 'tb-seminar-bar-css';
+      s.textContent = [
+        '#tb-seminar-bar{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;',
+        'padding:9px 16px;background:#191a1d;color:#f7f6f2;font-size:13.5px;line-height:1.5;',
+        'position:sticky;top:0;z-index:49;}',
+        '#tb-seminar-bar p{margin:0;flex:1 1 auto;max-width:none;text-align:center;}',
+        'a.tb-bar-cta{display:inline-flex;align-items:center;white-space:nowrap;padding:5px 14px;',
+        'background:#eea4bb;color:#191a1d;border-radius:4px;text-decoration:none;font-weight:700;font-size:13px;',
+        'flex:0 0 auto;}',
+        'a.tb-bar-cta:hover{background:#f3bfd0;}',
+        'button.tb-bar-close{all:unset;flex:0 0 auto;cursor:pointer;padding:4px 8px;',
+        'color:#a09ba0;font-size:18px;line-height:1;opacity:.8;}',
+        'button.tb-bar-close:hover{opacity:1;}',
+        'button.tb-bar-close:focus-visible{outline:2px solid #eea4bb;outline-offset:2px;}',
+        '@media(max-width:480px){#tb-seminar-bar{gap:8px;}#tb-seminar-bar p{text-align:left;}}'
+      ].join('');
+      document.head.appendChild(s);
+    }
+
+    /* Insert before nav (or as first body child) */
+    var body = document.body;
+    var nav = document.getElementById('tb-nav');
+    if (nav && nav.parentNode === body) body.insertBefore(bar, nav);
+    else body.insertBefore(bar, body.firstChild);
+
+    close.addEventListener('click', function () {
+      bar.remove();
+      try { localStorage.setItem(DISMISSED_KEY, Date.now() + 7 * 24 * 60 * 60 * 1000); } catch (e) {}
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+/* ── Seminar popup modal (2026-12-23 → 2027-02-28) ──────────────────────── */
+(function () {
+  'use strict';
+  var EXPIRY = new Date('2027-03-01T00:00:00+08:00');
+  var DISMISSED_KEY = 'tbsm_dismissed';
+  var YT_ID = 'B9MdCIg39c4';
+
+  if (new Date() >= EXPIRY) return;
+
+  function uuid4() {
+    if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') return crypto.randomUUID();
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+      var r = Math.random() * 16 | 0, v = c === 'x' ? r : (r & 0x3 | 0x8);
+      return v.toString(16);
+    });
+  }
+
+  function nextSeminarDate() {
+    var now = new Date();
+    var tpe = new Date(now.getTime() + 8 * 3600 * 1000);
+    var d = tpe.getUTCDay(), h = tpe.getUTCHours();
+    var daysToWed;
+    if (d === 3 && h < 20) { daysToWed = 0; }
+    else { daysToWed = (3 - d + 7) % 7; if (daysToWed === 0) daysToWed = 7; }
+    var nextWed = new Date(tpe.getTime() + daysToWed * 24 * 3600 * 1000);
+    var s = nextWed.getUTCFullYear() + '' + String(nextWed.getUTCMonth() + 1).padStart(2, '0') + '' + String(nextWed.getUTCDate()).padStart(2, '0');
+    /* AEGIS D4 12/22: seminar_mail only mails real sessions (first 2026-12-30, last 2027-02-24); earlier dates -> first session, after last -> '' (closed) */
+    if (s < '20261230') s = '20261230';
+    if (s > '20270224') s = '';
+    return s;
+  }
+
+  function isEnglish() {
+    return (document.documentElement.getAttribute('lang') || '').toLowerCase().indexOf('en') === 0;
+  }
+
+  function shouldShow() {
+    var path = location.pathname.replace(/index\.html?$/, '');
+    if (path === '/seminar/' || path === '/en/seminar/' || path === '/book/' || path === '/book/en/' || path.indexOf('/seminar/gift/') === 0) return false;
+    try {
+      var val = localStorage.getItem(DISMISSED_KEY);
+      if (val && Date.now() < parseInt(val, 10)) return false;
+    } catch (e) {}
+    return true;
+  }
+
+  function dismiss(modal) {
+    modal.setAttribute('aria-hidden', 'true');
+    modal.style.display = 'none';
+    document.body.style.overflow = '';
+    try { localStorage.setItem(DISMISSED_KEY, Date.now() + 7 * 24 * 60 * 60 * 1000); } catch (e) {}
+    if (window.__tbsmPrevFocus) { window.__tbsmPrevFocus.focus(); window.__tbsmPrevFocus = null; }
+  }
+
+  function isMobileSearchRef() {
+    if (window.innerWidth >= 768) return false;
+    var ref = document.referrer || '';
+    return /google\.|bing\.|yahoo\.|duckduckgo\./.test(ref);
+  }
+
+  function injectStyles() {
+    if (document.getElementById('tb-seminar-modal-css')) return;
+    var s = document.createElement('style');
+    s.id = 'tb-seminar-modal-css';
+    s.textContent = [
+      '#tbsm-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:299;',
+      '-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);}',
+      '#tbsm-modal{position:fixed;z-index:300;background:#f7f6f2;overflow-y:auto;',
+      'display:flex;flex-direction:column;border-radius:10px;}',
+      /* Desktop */
+      '@media(min-width:768px){#tbsm-modal{top:50%;left:50%;transform:translate(-50%,-50%);',
+      'width:min(760px,calc(100vw - 48px));max-height:calc(100vh - 60px);}}',
+      /* Mobile */
+      '@media(max-width:767px){#tbsm-modal{bottom:0;left:0;right:0;border-radius:14px 14px 0 0;',
+      'max-height:92svh;}}',
+      '#tbsm-inner{display:flex;flex-direction:column;}',
+      '.tbsm-close-row{display:flex;justify-content:flex-end;padding:10px 12px 0;}',
+      '#tbsm-close{all:unset;cursor:pointer;width:40px;height:40px;display:flex;align-items:center;',
+      'justify-content:center;border-radius:50%;background:#eae7e4;color:#191a1d;font-size:22px;',
+      'line-height:1;flex:none;}',
+      '#tbsm-close:hover{background:#d7d3d3;}',
+      '#tbsm-close:focus-visible{outline:3px solid #91344f;outline-offset:2px;}',
+      '.tbsm-video-wrap{padding:0 16px;background:#191a1d;}',
+      '.tbsm-video{aspect-ratio:16/9;position:relative;overflow:hidden;}',
+      '.tbsm-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}',
+      '.tbsm-play-cover{position:absolute;inset:0;display:flex;flex-direction:column;',
+      'align-items:center;justify-content:center;gap:12px;cursor:pointer;border:0;',
+      'background:#0d0e10;width:100%;padding:20px;text-align:center;}',
+      '.tbsm-play-btn{width:56px;height:56px;border-radius:50%;background:#eea4bb;',
+      'display:flex;align-items:center;justify-content:center;flex:none;transition:background .15s;}',
+      '.tbsm-play-cover:hover .tbsm-play-btn{background:#f3bfd0;}',
+      '.tbsm-play-btn svg{fill:#191a1d;width:22px;height:22px;margin-left:3px;}',
+      '.tbsm-play-title{color:#f7f6f2;font-size:15px;font-weight:600;margin:0;',
+      'font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC",sans-serif;}',
+      '.tbsm-play-sub{color:#a09ba0;font-size:12px;margin:0;',
+      'font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC",sans-serif;}',
+      '.tbsm-form-wrap{padding:20px 20px 24px;',
+      'font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC",sans-serif;}',
+      '.tbsm-form-wrap h2{font-size:20px;font-weight:700;margin:0 0 4px;color:#191a1d;',
+      'letter-spacing:-.02em;}',
+      '.tbsm-form-wrap .tbsm-time{font-size:13px;color:#777;margin:0 0 16px;}',
+      '.tbsm-form{display:grid;gap:14px;}',
+      '.tbsm-field{display:flex;flex-direction:column;gap:5px;}',
+      '.tbsm-field label{font-size:13.5px;font-weight:650;color:#191a1d;}',
+      '.tbsm-field input[type="text"],.tbsm-field input[type="email"]{width:100%;',
+      'min-height:44px;background:#f9f8f5;border:1px solid #aaa8a3;border-radius:5px;',
+      'padding:8px 11px;font:inherit;color:#191a1d;font-size:14px;box-sizing:border-box;}',
+      '.tbsm-field input:focus-visible{outline:3px solid #91344f;outline-offset:2px;border-color:#91344f;}',
+      '.tbsm-field input[aria-invalid="true"]{border-color:#c0392b;}',
+      '.tbsm-radio{display:grid;gap:7px;}',
+      '.tbsm-radio label{display:flex;align-items:center;gap:9px;min-height:40px;',
+      'border:1px solid #d7d3d3;border-radius:5px;padding:8px 12px;cursor:pointer;',
+      'font-size:13.5px;background:#fff;transition:border-color .15s,background .15s;}',
+      '.tbsm-radio label:has(input:checked){border-color:#91344f;background:#f9eef3;}',
+      '.tbsm-radio input{flex:0 0 auto;width:16px;height:16px;accent-color:#91344f;}',
+      '.tbsm-checks{display:grid;gap:8px;}',
+      '.tbsm-check-lbl{display:flex;align-items:flex-start;gap:9px;min-height:38px;',
+      'cursor:pointer;font-size:13px;line-height:1.6;color:#191a1d;}',
+      '.tbsm-check-lbl input[type="checkbox"]{flex:0 0 auto;width:16px;height:16px;',
+      'margin-top:2px;accent-color:#91344f;}',
+      '.tbsm-privacy{font-size:11.5px;color:#888;line-height:1.75;margin-top:2px;}',
+      '.tbsm-privacy a{color:#888;}',
+      '.tbsm-submit-row{display:flex;flex-direction:column;gap:8px;}',
+      '.tbsm-submit{all:unset;display:inline-flex;align-items:center;justify-content:center;',
+      'width:100%;box-sizing:border-box;min-height:48px;padding:12px 20px;border-radius:5px;',
+      'background:#191a1d;color:#fff;font-size:15px;font-weight:700;cursor:pointer;',
+      'transition:background .15s;font-family:inherit;}',
+      '.tbsm-submit:hover{background:#35363a;}',
+      '.tbsm-submit:disabled{opacity:.55;cursor:not-allowed;}',
+      '.tbsm-status{font-size:12px;color:#c0392b;min-height:16px;}',
+      '.tbsm-success{text-align:center;padding:24px 16px;display:none;}',
+      '.tbsm-success.visible{display:block;}',
+      '.tbsm-success h3{font-size:18px;font-weight:700;margin:0 0 8px;color:#191a1d;}',
+      '.tbsm-success p{font-size:14px;color:#555157;margin:0;}'
+    ].join('');
+    document.head.appendChild(s);
+  }
+
+  function buildModal(en) {
+    var modal = document.createElement('div');
+    modal.id = 'tbsm-modal';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-labelledby', 'tbsm-title');
+    modal.tabIndex = -1;
+
+    var backdrop = document.createElement('div');
+    backdrop.id = 'tbsm-backdrop';
+
+    var inner = document.createElement('div');
+    inner.id = 'tbsm-inner';
+
+    /* Close button row */
+    var closeRow = document.createElement('div');
+    closeRow.className = 'tbsm-close-row';
+    var closeBtn = document.createElement('button');
+    closeBtn.id = 'tbsm-close';
+    closeBtn.type = 'button';
+    closeBtn.setAttribute('aria-label', en ? 'Close' : '關閉');
+    closeBtn.textContent = '\u00d7';
+    closeRow.appendChild(closeBtn);
+    inner.appendChild(closeRow);
+
+    /* Video section */
+    var videoWrap = document.createElement('div');
+    videoWrap.className = 'tbsm-video-wrap';
+    var videoCont = document.createElement('div');
+    videoCont.className = 'tbsm-video';
+    var playCover = document.createElement('button');
+    playCover.type = 'button';
+    playCover.className = 'tbsm-play-cover';
+    playCover.setAttribute('aria-label', en ? 'Play trailer' : '播放宣傳片');
+    playCover.innerHTML = [
+      '<div class="tbsm-play-btn" aria-hidden="true">',
+      '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7z"/></svg>',
+      '</div>',
+      '<p class="tbsm-play-title">' + (en ? 'The Real Divide in the AI Era' : 'AI 時代的真正分水嶺') + '</p>',
+      '<p class="tbsm-play-sub">' + (en ? 'Click to play (YouTube)' : '點擊播放宣傳片（YouTube）') + '</p>'
+    ].join('');
+    playCover.addEventListener('click', function () {
+      var frame = document.createElement('iframe');
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + YT_ID + '?autoplay=1&rel=0';
+      frame.title = en ? 'The Real Divide in the AI Era — Seminar Trailer' : 'AI 時代的真正分水嶺｜研討會宣傳片';
+      frame.allowFullscreen = true;
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture';
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      videoCont.replaceChildren(frame);
+      frame.focus();
+    }, { once: true });
+    videoCont.appendChild(playCover);
+    videoWrap.appendChild(videoCont);
+    inner.appendChild(videoWrap);
+
+    /* Form section */
+    var formWrap = document.createElement('div');
+    formWrap.className = 'tbsm-form-wrap';
+    var h2 = document.createElement('h2');
+    h2.id = 'tbsm-title';
+    h2.textContent = en ? 'Free Online Seminar' : '免費線上研討會';
+    var timeP = document.createElement('p');
+    timeP.className = 'tbsm-time';
+    timeP.textContent = en ? 'Every Wed 20:00 TWN · First session Dec 30, 2026 · YouTube Live' : '每週三 20:00 ｜ 首場 12/30 ｜ YouTube 首播';
+    formWrap.appendChild(h2);
+    formWrap.appendChild(timeP);
+
+    /* Success state */
+    var successDiv = document.createElement('div');
+    successDiv.className = 'tbsm-success';
+    successDiv.setAttribute('role', 'status');
+    successDiv.setAttribute('aria-live', 'polite');
+    successDiv.innerHTML = '<h3>' + (en ? 'You are registered' : '報名成功') + '</h3><p>' +
+      (en ? 'Your confirmation email will arrive within a few minutes. We will send the viewing link on the afternoon of your session and the attendee gift on the evening of the premiere. If you do not see them, please check your spam folder.'
+           : '報名確認信幾分鐘內會寄到你的 Email；開播當天下午寄觀看連結，首播當晚寄參加禮。沒收到請看一下垃圾郵件匣。') + '</p>';
+
+    /* Form */
+    var form = document.createElement('form');
+    form.id = 'tbsm-form';
+    form.setAttribute('novalidate', '');
+    form.setAttribute('autocomplete', 'on');
+
+    function field(id, labelText, inputType, inputAttrs) {
+      var d = document.createElement('div'); d.className = 'tbsm-field';
+      var lbl = document.createElement('label'); lbl.htmlFor = id; lbl.innerHTML = labelText;
+      var inp = document.createElement('input'); inp.type = inputType; inp.id = id;
+      Object.keys(inputAttrs).forEach(function (k) { inp[k] = inputAttrs[k]; });
+      d.appendChild(lbl); d.appendChild(inp); return d;
+    }
+
+    form.appendChild(field('tbsm-name', en ? 'Your name <span aria-hidden="true">*</span>' : '怎麼稱呼你 <span aria-hidden="true">*</span>', 'text', { name: 'sr_name', required: true, maxLength: 80, autocomplete: 'name', placeholder: en ? 'Your name' : '您的稱呼' }));
+    form.appendChild(field('tbsm-email', 'Email <span aria-hidden="true">*</span>', 'email', { name: 'sr_email', required: true, maxLength: 254, autocomplete: 'email', placeholder: 'example@company.com' }));
+
+    /* Session radio */
+    var sessionField = document.createElement('div'); sessionField.className = 'tbsm-field';
+    var sessionLbl = document.createElement('label'); sessionLbl.id = 'tbsm-session-lbl';
+    sessionLbl.innerHTML = (en ? 'Which session? ' : '場次選擇 ') + '<span aria-hidden="true">*</span>';
+    var radioGroup = document.createElement('div'); radioGroup.className = 'tbsm-radio';
+    radioGroup.setAttribute('role', 'radiogroup'); radioGroup.setAttribute('aria-labelledby', 'tbsm-session-lbl');
+    function radioOpt(val, labelTxt) {
+      var l = document.createElement('label');
+      var r = document.createElement('input'); r.type = 'radio'; r.name = 'sr_session'; r.value = val; if (val === '1230') r.required = true;
+      l.appendChild(r); l.appendChild(document.createTextNode(' ' + labelTxt)); return l;
+    }
+    radioGroup.appendChild(radioOpt('1230', en ? 'Dec 30 (Wed) 20:00 TWN — first session' : '12/30（三）首場 20:00'));
+    sessionField.appendChild(sessionLbl); sessionField.appendChild(radioGroup);
+    form.appendChild(sessionField);
+
+    /* Checkboxes */
+    var checksDiv = document.createElement('div'); checksDiv.className = 'tbsm-checks';
+    function checkOpt(id, labelTxt, req) {
+      var l = document.createElement('label'); l.className = 'tbsm-check-lbl';
+      var c = document.createElement('input'); c.type = 'checkbox'; c.id = id; c.name = id; if (req) c.required = true;
+      l.appendChild(c); l.appendChild(document.createTextNode(' ' + labelTxt)); return l;
+    }
+    /* AEGIS D4 12/22: same LEX wording as /seminar/ (consent_version seminar-v1-20261223) */
+    checksDiv.appendChild(checkOpt('tbsm-notify', (en ? 'I have read the personal data notice below and agree that Think BIG may send me the sign-up confirmation, viewing link and attendee-gift email for this seminar' : '我已閱讀下方個資告知，同意 Think BIG 寄送本場研討會的報名確認、觀看連結與參加禮信') + ' *', true));
+    checksDiv.appendChild(checkOpt('tbsm-tbinfo', en ? 'I am happy to receive future AI updates from Think BIG (AI adoption news, events and services; unsubscribe any time; optional)' : '願意收到 Think BIG 後續 AI 資訊（AI 導入資訊、活動與服務介紹，可隨時退訂；不勾選不影響報名）', false));
+    form.appendChild(checksDiv);
+
+    /* Privacy micro-notice */
+    var privDiv = document.createElement('p'); privDiv.className = 'tbsm-privacy';
+    privDiv.innerHTML = en
+      ? 'Personal data notice: Think BIG Co., Ltd. collects your name and email to send the emails for the session you sign up for (confirmation, viewing link, and an attendee-gift email whose video includes our AI build-out plans and attendee-only pricing, sent once per session); marketing only if you tick the second box. Data is deleted within 90 days after your session unless you opt in. Unsubscribe any time by replying &ldquo;unsubscribe&rdquo;. <a href="/en/privacy/#seminar">Full notice</a>.'
+      : '個資告知：大想成業有限公司（Think BIG）蒐集你的稱呼與 Email，用來寄送你報名那一場的報名確認、觀看連結與參加禮信（參加禮影片包含方案說明與研討會參加者限定價格，每場只寄一次）；只有勾選第二個框才會寄後續 AI 資訊。沒勾選者在該場結束後 90 天內刪除。回信寫「取消報名」即可停止。<a href="/privacy.html#seminar">完整個資告知</a>。';
+    form.appendChild(privDiv);
+
+    /* Submit + status */
+    var submitRow = document.createElement('div'); submitRow.className = 'tbsm-submit-row';
+    var submitBtn = document.createElement('button'); submitBtn.type = 'submit'; submitBtn.className = 'tbsm-submit';
+    submitBtn.textContent = en ? 'Register Free' : '免費報名';
+    var statusP = document.createElement('p'); statusP.className = 'tbsm-status'; statusP.setAttribute('role', 'status'); statusP.setAttribute('aria-live', 'polite');
+    submitRow.appendChild(submitBtn); submitRow.appendChild(statusP);
+    form.appendChild(submitRow);
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var nameEl = form.querySelector('#tbsm-name');
+      var emailEl = form.querySelector('#tbsm-email');
+      var sessionEl = form.querySelector('input[name="sr_session"]:checked');
+      var notifyEl = form.querySelector('#tbsm-notify');
+      var tbinfoEl = form.querySelector('#tbsm-tbinfo');
+
+      var name = nameEl.value.trim();
+      var email = emailEl.value.trim();
+
+      if (!name) { nameEl.setAttribute('aria-invalid', 'true'); nameEl.focus(); statusP.textContent = en ? 'Please enter your name' : '請填寫稱呼'; return; }
+      if (!email || !/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(email)) { emailEl.setAttribute('aria-invalid', 'true'); emailEl.focus(); statusP.textContent = en ? 'Please enter a valid email' : '請填寫正確的 Email'; return; }
+      if (!sessionEl) { statusP.textContent = en ? 'Please select a session' : '請選擇場次'; return; }
+      if (!notifyEl.checked) { notifyEl.focus(); statusP.textContent = en ? 'Please accept the reminder emails' : '請勾選同意接收通知信'; return; }
+
+      var sessDate = nextSeminarDate();
+      if (!sessDate) { statusP.textContent = en ? 'Registration for this series has closed' : '本系列研討會報名已截止'; return; }
+      submitBtn.disabled = true;
+      statusP.textContent = en ? 'Submitting…' : '送出中…';
+
+      var sess = sessionEl.value;
+      var sessLabel = sess === '1230' ? (en ? 'Dec 30 first session' : '首場：12/30') : (en ? 'later session' : '後續場次');
+      var needLines = [
+        'consent_version: seminar-v1-20261223',
+        'entry: popup'
+      ];
+      if (tbinfoEl && tbinfoEl.checked) needLines.push('\u540c\u610f\u884c\u92b7\u901a\u77e5\uff1a\u662f');
+      needLines.push('[' + (en ? 'Seminar ' : '\u7814\u8a0e\u6703') + sessLabel + ']');
+
+      var payload = {
+        id: uuid4(),
+        consent: true,
+        contactMethod: 'email',
+        name: name,
+        organization: '',
+        need: needLines.join('\n'),
+        scale: 'source=seminar-' + sessDate,
+        contact: email.toLowerCase()
+      };
+
+      if (typeof TBIntake === 'undefined') {
+        statusP.textContent = en ? 'Script not ready, please refresh' : '元件載入中，請重新整理再試';
+        submitBtn.disabled = false;
+        return;
+      }
+
+      TBIntake.submit(payload).then(function (r) {
+        if (r.accepted || r.queued) {
+          form.style.display = 'none';
+          successDiv.classList.add('visible');
+          successDiv.style.display = 'block';
+          if (typeof gtag === 'function') gtag('event', 'seminar_signup', { session: sess, source: 'popup' });
+          try { localStorage.setItem(DISMISSED_KEY, Date.now() + 60 * 24 * 60 * 60 * 1000); } catch (err) {}
+        } else {
+          statusP.textContent = r.message || (en ? 'Submission failed, please try again' : '送出失敗，請稍後重試');
+          submitBtn.disabled = false;
+        }
+      });
+    });
+
+    formWrap.appendChild(form);
+    formWrap.appendChild(successDiv);
+    inner.appendChild(formWrap);
+    modal.appendChild(inner);
+
+    return { modal: modal, backdrop: backdrop, closeBtn: closeBtn };
+  }
+
+  function showModal() {
+    if (!shouldShow()) return;
+    var en = isEnglish();
+    injectStyles();
+    var parts = buildModal(en);
+    var modal = parts.modal, backdrop = parts.backdrop, closeBtn = parts.closeBtn;
+
+    document.body.appendChild(backdrop);
+    document.body.appendChild(modal);
+    document.body.style.overflow = 'hidden';
+
+    /* Focus management */
+    window.__tbsmPrevFocus = document.activeElement;
+    requestAnimationFrame(function () { modal.focus(); });
+
+    /* Focus trap */
+    modal.addEventListener('keydown', function (e) {
+      if (e.key !== 'Tab') return;
+      var focusable = Array.from(modal.querySelectorAll('button,input,select,textarea,iframe,a[href],[tabindex]:not([tabindex="-1"])')).filter(function (el) { return !el.disabled && el.getClientRects().length > 0; });
+      var first = focusable[0], last = focusable[focusable.length - 1];
+      if (!first) return;
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+
+    /* ESC */
+    document.addEventListener('keydown', function onKeydown(e) {
+      if (e.key === 'Escape') { dismiss(modal); backdrop.remove(); document.removeEventListener('keydown', onKeydown); }
+    });
+
+    /* Close button */
+    closeBtn.addEventListener('click', function () { dismiss(modal); backdrop.remove(); });
+
+    /* Backdrop click */
+    backdrop.addEventListener('click', function () { dismiss(modal); backdrop.remove(); });
+  }
+
+  function setupTrigger() {
+    if (!shouldShow()) return;
+    if (isMobileSearchRef()) {
+      /* Mobile + search engine referrer: scroll 50% OR 20s */
+      var fired = false;
+      function fire() { if (!fired) { fired = true; showModal(); } }
+      var timer = setTimeout(fire, 20000);
+      window.addEventListener('scroll', function onScroll() {
+        var pct = (window.scrollY + window.innerHeight) / document.documentElement.scrollHeight;
+        if (pct >= 0.5) { clearTimeout(timer); window.removeEventListener('scroll', onScroll); fire(); }
+      }, { passive: true });
+    } else {
+      /* Regular: 1.5s delay */
+      setTimeout(showModal, 1500);
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setupTrigger);
+  else setupTrigger();
 })();

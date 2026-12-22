@@ -1441,6 +1441,120 @@ html{overflow-x:hidden;}
     </div>
   </section>
 
+  <!-- ── Seminar inline registration block (2026-12-23 → 2027-02-28) ──────── -->
+  <section class="np-section alt" aria-label="免費線上研討會報名" id="seminar-block"
+    style="display:none" data-seminar-expiry="2027-03-01T00:00:00+08:00">
+    <div class="np-container">
+      <div class="np-label-bar">
+        <span class="np-label-tag">Event</span>
+        <span class="np-label-sub">線上研討會 &nbsp;&middot;&nbsp; Free Online Seminar</span>
+      </div>
+      <div class="animate-in" style="transition-delay:.05s;max-width:720px;margin:0 auto">
+        <h2 style="font-family:'Playfair Display',Georgia,serif;font-size:clamp(1.5rem,3.5vw,2.2rem);font-weight:700;color:var(--tb-text);margin:0 0 .5rem">AI 時代的真正分水嶺</h2>
+        <p style="color:var(--tb-muted);margin:0 0 1.5rem;font-size:.95rem">免費線上研討會｜YouTube 首播｜每週三 20:00 開播</p>
+        <!-- Seminar home form -->
+        <form id="sm-home-form" novalidate aria-label="研討會報名">
+          <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-bottom:.75rem">
+            <div style="flex:1 1 160px">
+              <label for="sm-home-name" style="display:block;font-size:.8rem;font-weight:600;margin-bottom:4px;color:var(--tb-muted)">姓名 *</label>
+              <input id="sm-home-name" type="text" required autocomplete="name" placeholder="王小明"
+                style="width:100%;padding:9px 12px;border:1px solid var(--tb-border);border-radius:6px;font-size:.95rem;background:var(--tb-bg-card);color:var(--tb-text)">
+            </div>
+            <div style="flex:2 1 220px">
+              <label for="sm-home-email" style="display:block;font-size:.8rem;font-weight:600;margin-bottom:4px;color:var(--tb-muted)">Email *</label>
+              <input id="sm-home-email" type="email" required autocomplete="email" placeholder="you@example.com"
+                style="width:100%;padding:9px 12px;border:1px solid var(--tb-border);border-radius:6px;font-size:.95rem;background:var(--tb-bg-card);color:var(--tb-text)">
+            </div>
+            <div>
+              <button id="sm-home-submit" type="submit"
+                style="padding:10px 24px;background:var(--tb-pink,#e84393);color:#fff;border:none;border-radius:6px;font-size:.95rem;font-weight:700;cursor:pointer;white-space:nowrap">
+                免費報名
+              </button>
+            </div>
+          </div>
+          <div style="margin-bottom:.5rem;font-size:.82rem;color:var(--tb-muted)">
+            <label style="display:flex;align-items:flex-start;gap:6px;cursor:pointer">
+              <input type="checkbox" id="sm-home-consent-notify" required
+                style="margin-top:3px;flex-shrink:0;cursor:pointer">
+              <span>我已閱讀 <a href="/privacy.html#seminar" target="_blank" style="color:inherit;text-decoration:underline">個資告知</a>，同意 Think BIG 寄送本場研討會的報名確認、觀看連結與參加禮信 *</span>
+            </label>
+          </div>
+          <div style="margin-bottom:.75rem;font-size:.82rem;color:var(--tb-muted)">
+            <label style="display:flex;align-items:flex-start;gap:6px;cursor:pointer">
+              <input type="checkbox" id="sm-home-consent-tb"
+                style="margin-top:3px;flex-shrink:0;cursor:pointer">
+              <span>願意收到 Think BIG 後續 AI 資訊（AI 導入資訊、活動與服務介紹，可隨時退訂；不勾選不影響報名）</span>
+            </label>
+          </div>
+          <p id="sm-home-status" role="status" aria-live="polite" style="margin:0;font-size:.85rem;color:var(--tb-muted);min-height:1.2em"></p>
+        </form>
+        <div id="sm-home-success" role="status" aria-live="polite"
+          style="display:none;padding:20px;background:var(--tb-bg-card);border-radius:8px;text-align:center">
+          <p style="font-weight:700;margin:0 0 .4rem">報名成功</p>
+          <p style="margin:0;font-size:.9rem;color:var(--tb-muted)">報名確認信幾分鐘內會寄到你的 Email；開播當天下午寄觀看連結，首播當晚寄參加禮。沒收到請看一下垃圾郵件匣。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script>
+  (function(){
+    var block = document.getElementById('seminar-block');
+    if (!block) return;
+    var expiry = new Date(block.dataset.seminarExpiry);
+    if (new Date() >= expiry) return;
+    block.style.display = '';
+
+    function uuid4() {
+      if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') return crypto.randomUUID();
+      return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c){var r=Math.random()*16|0,v=c==='x'?r:(r&0x3|0x8);return v.toString(16);});
+    }
+    function nextSeminarDate() {
+      var now = new Date(), tpe = new Date(now.getTime() + 8 * 3600 * 1000);
+      var d = tpe.getUTCDay(), h = tpe.getUTCHours(), daysToWed;
+      if (d === 3 && h < 20) { daysToWed = 0; }
+      else { daysToWed = (3 - d + 7) % 7; if (daysToWed === 0) daysToWed = 7; }
+      var w = new Date(tpe.getTime() + daysToWed * 24 * 3600 * 1000);
+      var s = w.getUTCFullYear() + '' + String(w.getUTCMonth()+1).padStart(2,'0') + '' + String(w.getUTCDate()).padStart(2,'0');
+      /* AEGIS D4 12/22: seminar_mail only mails real sessions (first 2026-12-30, last 2027-02-24); earlier dates -> first session, after last -> '' (closed) */
+      if (s < '20261230') s = '20261230';
+      if (s > '20270224') s = '';
+      return s;
+    }
+
+    document.getElementById('sm-home-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var name = document.getElementById('sm-home-name').value.trim();
+      var email = document.getElementById('sm-home-email').value.trim();
+      var consentNotify = document.getElementById('sm-home-consent-notify').checked;
+      var consentTb = document.getElementById('sm-home-consent-tb').checked;
+      var statusP = document.getElementById('sm-home-status');
+      var submitBtn = document.getElementById('sm-home-submit');
+      if (!name) { statusP.textContent = '請填寫姓名'; return; }
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { statusP.textContent = '請填寫正確的 Email'; return; }
+      if (!consentNotify) { statusP.textContent = '請勾選同意條款才能完成報名'; return; }
+      var sessDate = nextSeminarDate();
+      if (!sessDate) { statusP.textContent = '本系列研討會報名已截止'; return; }
+      submitBtn.disabled = true;
+      statusP.textContent = '送出中…';
+      var needLines = ['consent_version: seminar-v1-20261223', 'entry: home'];
+      if (consentTb) needLines.push('\u540c\u610f\u884c\u92b7\u901a\u77e5\uff1a\u662f');
+      needLines.push('[\u7814\u8a0e\u6703\u9996\u573412/30]');
+      var payload = { id: uuid4(), consent: true, contactMethod: 'email', name: name, organization: '', need: needLines.join('\n'), scale: 'source=seminar-' + sessDate, contact: email.toLowerCase() };
+      if (typeof TBIntake === 'undefined') { statusP.textContent = '元件載入中，請重新整理再試'; submitBtn.disabled = false; return; }
+      TBIntake.submit(payload).then(function(r) {
+        if (r.accepted || r.queued) {
+          document.getElementById('sm-home-form').style.display = 'none';
+          document.getElementById('sm-home-success').style.display = 'block';
+          if (typeof gtag === 'function') gtag('event', 'seminar_signup', { source: 'home' });
+        } else {
+          statusP.textContent = r.message || '送出失敗，請稍後重試';
+          submitBtn.disabled = false;
+        }
+      });
+    });
+  })();
+  </script>
+
 </main>
 
 <!-- ═══════════════════════════════════════════
