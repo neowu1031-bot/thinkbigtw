@@ -646,7 +646,6 @@
       l.appendChild(r); l.appendChild(document.createTextNode(' ' + labelTxt)); return l;
     }
     radioGroup.appendChild(radioOpt('1230', en ? 'Dec 30 (Wed) 20:00 TWN — first session' : '12/30（三）首場 20:00'));
-    radioGroup.appendChild(radioOpt('later', en ? 'A later Wednesday, I will decide' : '之後的週三場，到時再決定'));
     sessionField.appendChild(sessionLbl); sessionField.appendChild(radioGroup);
     form.appendChild(sessionField);
 
