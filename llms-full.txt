@@ -8490,7 +8490,7 @@ URL: https://thinkbigtw.com/en/privacy/
 
 # Think BIG Privacy Policy
 
-Last updated: December 15, 2026
+Last updated: December 22, 2026
 
 [中文版](https://thinkbigtw.com/privacy.html)
 
@@ -8510,7 +8510,7 @@ Identity and contact: name, email, phone / WhatsApp handle, company name and bus
 
 To deliver the Services and support you; to reply to enquiries; to process payments and issue invoices; to send you information you asked for (you can opt out at any time); to measure website traffic and improve our services; and to meet legal obligations. Our legal basis under GDPR, where it applies, is mainly performance of a contract (Art. 6(1)(b)), plus legitimate interests for site analytics and security, and consent where we ask for it.
 
-Marketing and how to say no.  When we use your personal data for marketing, we give you a free way to refuse at the time of the first marketing message: reply "unsubscribe" to the email, or email AI@thinkbigtw.com with "unsubscribe" in the subject line; on our LINE official account you can block us at any time or tell us in writing. Within 2 business days of receiving your request we stop using your personal data for any marketing, on every channel, and add your contact detail to a do-not-contact list that we keep only so we do not contact you again. Contact details you give us through an enquiry, the quick request form, an event sign-up, the home page interest survey, our AI assistant or a comment in our YouTube live or premiere chat are used only to reply to that request or to send notices about that event, and are not added to marketing lists. The exception is website sign-ups made after the 2 December 2026 form update for our online seminar (originally scheduled session now postponed), requests made on our Get a Quote page, and planning guide requests submitted at /checklist/: when you submit these, we tell you that we will also email you about AI adoption, events and our services, and you can unsubscribe from any email at any time. To start receiving marketing again after unsubscribing, email AI@thinkbigtw.com from the email address you unsubscribed with. To prevent someone else from cancelling your unsubscribe, ticking a consent box again on one of our website forms does not cancel it.
+Marketing and how to say no.  When we use your personal data for marketing, we give you a free way to refuse at the time of the first marketing message: reply "unsubscribe" to the email, or email AI@thinkbigtw.com with "unsubscribe" in the subject line; on our LINE official account you can block us at any time or tell us in writing. Within 2 business days of receiving your request we stop using your personal data for any marketing, on every channel, and add your contact detail to a do-not-contact list that we keep only so we do not contact you again. Contact details you give us through an enquiry, the quick request form, an event sign-up, the home page interest survey, our AI assistant or a comment in our YouTube live or premiere chat are used only to reply to that request or to send notices about that event, and are not added to marketing lists. The exception is website sign-ups made after the 2 December 2026 form update for our online seminar (originally scheduled session now postponed), website sign-ups for the seminar series “AI 時代的真正分水嶺” where you also ticked the future-updates box, requests made on our Get a Quote page, and planning guide requests submitted at /checklist/: when you submit these, we tell you that we will also email you about AI adoption, events and our services, and you can unsubscribe from any email at any time. To start receiving marketing again after unsubscribing, email AI@thinkbigtw.com from the email address you unsubscribed with. To prevent someone else from cancelling your unsubscribe, ticking a consent box again on one of our website forms does not cancel it.
 
 Unsubscribe and restore records.  When you unsubscribe, or write to us asking to resume, we keep your email address or LINE identifier, the time and scope of the unsubscribe or restore (marketing only, or everything), and what it was based on (for example, the reference number of your email). We use this record only to make sure we do not send you what you have refused and, if needed, to show that we acted on your request. We do not use it for marketing or anything else, and it does not include your name, company or enquiry. So that your unsubscribe keeps working, we keep this record even after you ask us to delete your personal data, until 5 years after we stop sending any marketing at all.
 
@@ -8544,6 +8544,20 @@ Enquiry form submissions are processed with AI assistance; the AI service provid
 Booking a free 30-minute assessment.  Controller: Think BIG (Think BIG Make it Real CO., LTD.). When you choose a time on our booking page and enter your name, LINE display name and email address, the details are sent to our enquiry database. We use them only to arrange and hold the assessment, send you the meeting link, and follow up with you about your needs afterwards; booking does not add you to any marketing list. To prevent duplicate bookings, our system briefly keeps an irreversible hash of your email address, which is cleared automatically 1 day after your booked time. If you open the booking page from our LINE official account, the link code that matches your booking to your LINE account (including your LINE display name) is cleared automatically after 7 days. We keep your booking details for 2 years from the day you book, then delete them; encrypted archive copies may remain for up to 90 more days before they are also deleted. For access, correction or deletion, email AI@thinkbigtw.com  or contact us on our LINE official account; we will respond within 14 days.
 
 Planning guide request (/checklist/).  When you fill in your email address and name at /checklist/ and tick the consent box, Think BIG (Think BIG Make it Real CO., LTD.) will: ① email you the "AI Company Department Build Plan" (the document you requested); ② send you Think BIG AI-adoption news, event and service information by email afterwards (marketing). Purpose ② is disclosed before you submit; it takes effect when you tick consent and press Send. We keep your data until you unsubscribe or ask us to delete it. After you unsubscribe from marketing, we stop sending marketing emails and keep only your email address on a do-not-contact list; all other data is deleted within 14 days. After unsubscribing from marketing, ① (the guide) is still sent if delivery has not yet occurred; to stop that too, reply "unsubscribe all". Every email includes an unsubscribe option; unsubscribing is free, effective within 2 business days. Email is required; without it we cannot send the guide. Recipients and regions as described in Section 4 of this policy; we use an email service provider to send. Tracking pixels (e.g. Meta Pixel, loaded only with your consent) will not receive your email address. We use AI tools to process and respond; providers as listed in Section 4. For enquiries, corrections or deletion, contact AI@thinkbigtw.com ; we will respond within 14 days.
+
+Online seminar “AI 時代的真正分水嶺” (weekly on Wednesdays from 30 December 2026).  The data collector is Think BIG Co., Ltd. (大想成業有限公司, Taiwan Business ID 62136066). You can sign up in two ways: the form at /seminar/ (or /en/seminar/) on our website, or the ACCUPASS event page for each session.
+
+Website sign-ups:  we collect your name, email and chosen session (required); company and job title, and the question you most want answered (optional); and whether and when you ticked each of the two boxes, with the form version. We use them to (1) send the emails for the session you signed up for (see “Emails we send” below); (2) use the optional fields to prepare seminar Q&A and understand attendees’ needs; and (3) only if you also ticked “I am happy to receive future AI updates from Think BIG”, email you news about AI adoption, events and our services (marketing). Not ticking it does not affect your sign-up. Retention: if you did not tick that box, your sign-up data is deleted within 90 days after the session you signed up for. If you did, we keep it until you unsubscribe or ask us to delete it; after you unsubscribe we keep only your email address on our do-not-contact list and delete the rest within 14 days.
+
+ACCUPASS sign-ups:  when you sign up on ACCUPASS, ACCUPASS provides your registration data to the organiser as part of its sign-up process (indirect collection; the source is ACCUPASS). After exporting the list from the organiser dashboard we keep only your email address and session. Your name, mobile number and other fields are not added to our list, and the original export file is deleted once imported. We use your email only to send the viewing-link email and the attendee-gift email for that session, and never for other marketing. Your email is deleted 30 days after that session. ACCUPASS sends the sign-up confirmation and ticket, and handles your data under its own privacy policy.
+
+Emails we send:  (1) a sign-up confirmation (website sign-ups only, with a calendar file); (2) a viewing-link email on the afternoon of the session (with the YouTube premiere link and a calendar file); and (3) an attendee-gift email on the evening of the premiere (with the gift video, the seminar resource pack when available, the replay link and a link to book a consultation). The gift video includes an overview of Think BIG’s AI build-out plans and pricing available only to seminar attendees. It is part of the seminar content, is described on the sign-up page before you sign up, and is sent once per session. If you did not tick the future-updates box, you will not receive any further plan or offer emails from us. If you sign up for the same session through both channels with the same email, you get one copy. The emails are written in Traditional Chinese.
+
+To stop receiving emails:  reply to any seminar email with “取消報名” (cancel) or “unsubscribe”, or email AI@thinkbigtw.com  with “取消報名” and the code at the end of the email in the subject line. It is free, and within 2 business days we stop all emails for this seminar series and all marketing.
+
+Sending and unsubscribe records:  to avoid duplicate emails and emails to addresses that have unsubscribed or bounced, we keep a one-way coded version of your email address (not the address itself), the email type, the session and the time sent. Sending records are kept until 1 year after the last session in this series. Unsubscribe records are kept as stated in the retention table.
+
+Where and by whom your data is used: see Section 4. Cloudflare handles website delivery and email sending, Supabase stores sign-ups, and unsubscribe replies arrive in our Google Workspace mailbox. We may use AI tools (providers listed in Section 4) when preparing seminar Q&A from the optional question field, so please do not include confidential information or other people’s personal data. Advertising pixels (such as the Meta Pixel, loaded only with your consent) never receive your email address. To access, get a copy of, supplement, correct, stop the collection, processing or use of, or delete your data, email AI@thinkbigtw.com  or contact us on our LINE Official Account. We complete your request and reply within 14 days. Name, email and session are required for website sign-ups; without them we cannot register you.
 
 Home page interest survey and proposal.  Controller: Think BIG (Think BIG Make it Real CO., LTD.). When you press “I’m interested” on our home page and fill in the survey (currently available in Chinese only), we collect your answers about your role, the problems you often run into, the tools you use now, your team size and when you would like to start, together with your email address. The survey is sent through our website’s form service to our internal inbox and then saved to our internal client list (service providers are listed in Section 4).
 
@@ -8626,6 +8640,10 @@ Website enquiries, the full questionnaire, quick request forms, event sign-ups, 
 Bookings for a free 30-minute assessment (name, LINE display name, email address and chosen time) 2 years from the day you book, then deleted; encrypted archive copies are kept for at most 90 more days. You can ask us to delete them sooner (Section 6)
 
 Home page interest survey answers and email address 2 years from the day you send the survey, then deleted; encrypted archive copies are kept for at most 90 more days. You can ask us to delete them sooner (Section 6)
+
+Website sign-ups for the online seminar “AI 時代的真正分水嶺” Without the future-updates box ticked: deleted within 90 days after your session. With it ticked: kept until you unsubscribe or ask us to delete it; after you unsubscribe only your email stays on the do-not-contact list
+
+ACCUPASS sign-up emails for the same seminar Deleted 30 days after the session; sending records are kept only in one-way coded form until 1 year after the last session in the series
 
 Website and security service access logs (such as IP addresses) About 3 to 7 days, under Cloudflare’s log retention settings
 
@@ -19414,6 +19432,10 @@ AI 模型用量費（雲端版）與 LINE 官方帳號訊息費另計。費用�
 
 適合的工作 品牌生態協作（Gmail、Teams、WhatsApp）、短時間高強度任務 長時間常駐、例行排程、費用可控、需要自選模型
 
+想先弄懂 AI Agent 的分工邏輯？免費線上研討會：AI 時代的真正分水嶺。每週三 20:00，首場 12/30。
+
+[免費報名研討會 →](https://thinkbigtw.com/seminar/)
+
 看完比較表，想找人幫你裝？用 LINE 說一兩句需求，工程師先看你的設備再建議做法。
 
 [用 LINE 說需求 →](https://lin.ee/n5KW430)
@@ -19548,6 +19570,10 @@ Q：你們裝的 AI Agent 跟大品牌的有什麼不一樣？資安怎麼顧？
 [看個人方案 →](https://thinkbigtw.com/pricing/personal/)
 [預約 30 分鐘諮詢](https://thinkbigtw.com/book/)
 [用 LINE 說需求](https://lin.ee/n5KW430)
+
+還沒看夠？下週三來研討會，聽 AI 團隊如何分工。免費線上研討會：AI 時代的真正分水嶺。首場 2026/12/30 20:00。
+
+[免費報名研討會 →](https://thinkbigtw.com/seminar/)
 
 ---
 
@@ -20929,6 +20955,17 @@ Classifieds
 互動式 AI 情境演示，了解 AI Agent 如何在真實業務場景中運作。
 
 [探索體驗](https://thinkbigtw.com/experience/)
+
+Event
+線上研討會  ·  Free Online Seminar
+
+## AI 時代的真正分水嶺
+
+免費線上研討會｜YouTube 首播｜每週三 20:00 開播
+
+報名成功
+
+報名確認信幾分鐘內會寄到你的 Email；開播當天下午寄觀看連結，首播當晚寄參加禮。沒收到請看一下垃圾郵件匣。
 
 ---
 
@@ -26080,6 +26117,11 @@ Q1：在台灣怎麼稱呼不認識的人？ 可以用「先生」「小姐」�
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。品牌資訊段落取自該品牌官網，內容以官網最新版本為準。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
 ---
@@ -26137,6 +26179,11 @@ Q1：孩子問打針會痛嗎，怎麼回答？ 可坦白說可能有不舒服�
 - 教育部｜幼兒園教保活動課程大綱，情緒領域：[edu.law.moe.gov.tw](https://edu.law.moe.gov.tw/LawContent.aspx?id=GL001586)
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
@@ -26197,6 +26244,11 @@ Q1：怕黑是故意拖延嗎？ 不能只憑這句話判斷。可先問孩子�
 - AAP｜Sleep and Health：[www.healthychildren.org](https://www.healthychildren.org/English/healthy-living/sleep/Pages/Sleep-and-Mental-Health.aspx)
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
@@ -26302,6 +26354,11 @@ Q1：AI Agent 的驗收和一般系統驗收有什麼不同？ 除了確認功�
 - Think BIG〈RAG 知識問答〉（怎麼驗收 RAG 回答）：[thinkbigtw.com](https://thinkbigtw.com/enterprise/rag/)
 
 本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；法規以全國法規資料庫最新條文為準，外部文件、價格與規格以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
 Think BIG, Make it Real!　大想成業有限公司
@@ -26417,6 +26474,11 @@ Q1：什麼是 AI Agent 的「過度代理」？ OWASP LLM06:2025 指的是 AI �
 - OWASP GenAI Security Project〈LLM01:2025 Prompt Injection〉（最小權限、人工核准）：[genai.owasp.org](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
 
 本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；法規以全國法規資料庫最新條文為準，外部文件、價格與規格以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
 Think BIG, Make it Real!　大想成業有限公司
@@ -26545,6 +26607,11 @@ Q1：AI Agent 的資安審查和一般軟體的資安檢查有什麼不同？ �
 
 本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；法規以全國法規資料庫最新條文為準，外部文件、價格與規格以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
 Think BIG, Make it Real!　大想成業有限公司
 
@@ -26631,6 +26698,11 @@ Q1：只說「請附來源」可以嗎？ 可以作為要求，但還要確認�
 - Think BIG｜資安與治理 / Trust：[thinkbigtw.com](https://thinkbigtw.com/trust/)
 
 本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；法規以全國法規資料庫最新條文為準，外部文件、價格與規格以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
 Think BIG, Make it Real!　大想成業有限公司
@@ -26728,6 +26800,11 @@ Q1：OpenAI 的 API 金鑰外洩會怎樣？ 依 OpenAI 官方說明，外洩的
 - OWASP〈LLM07:2025 System Prompt Leakage〉（憑證不放系統提示）：[genai.owasp.org](https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/)
 
 本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；法規以全國法規資料庫最新條文為準，外部文件、價格與規格以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
 Think BIG, Make it Real!　大想成業有限公司
@@ -26831,6 +26908,11 @@ Q1：AI 系統要記錄什麼？ 至少記下誰、何時、從哪裡、做了�
 
 本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；法規以全國法規資料庫最新條文為準，外部文件、價格與規格以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
 Think BIG, Make it Real!　大想成業有限公司
 
@@ -26923,6 +27005,11 @@ Q1：刪掉敏感欄位就沒有偏見嗎？ 不能這樣推定。NIST 提醒資
 
 本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；法規以全國法規資料庫最新條文為準，外部文件、價格與規格以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
 Think BIG, Make it Real!　大想成業有限公司
 
@@ -27013,6 +27100,11 @@ Q1：寫「AI 回答僅供參考」就不用負責嗎？ 不能單靠這句判�
 
 本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；法規以全國法規資料庫最新條文為準，外部文件、價格與規格以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
 Think BIG, Make it Real!　大想成業有限公司
 
@@ -27102,6 +27194,11 @@ Q1：AI 說這段可以商用，可以相信嗎？ 仍要核對適用條款、�
 - Think BIG｜資安與治理 / Trust：[thinkbigtw.com](https://thinkbigtw.com/trust/)
 
 本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；法規以全國法規資料庫最新條文為準，外部文件、價格與規格以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
 Think BIG, Make it Real!　大想成業有限公司
@@ -27202,6 +27299,11 @@ Q1：每週檢查需要外部的滲透測試工具嗎？ 不一定。基本的�
 
 本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；法規以全國法規資料庫最新條文為準，外部文件、價格與規格以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
 Think BIG, Make it Real!　大想成業有限公司
 
@@ -27256,6 +27358,11 @@ Q1：AI 畫的繪本插畫安全嗎？ AI 生成插畫本身不等於危險，�
 - 人工智慧基本法（第 2、4、5 條，2026 年 1 月 14 日公布施行）｜全國法規資料庫：[law.moj.gov.tw](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0160093)
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
@@ -27372,6 +27479,11 @@ Q1：AI 系統出資安事件，第一步要做什麼？ 先停：暫停受影�
 
 本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；法規以全國法規資料庫最新條文為準，外部文件、價格與規格以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
 Think BIG, Make it Real!　大想成業有限公司
 
@@ -27455,6 +27567,11 @@ Q1：錄音通知跳出來就可以了嗎？ 通知只是其中一環，仍要�
 - Think BIG｜資安與治理 / Trust：[thinkbigtw.com](https://thinkbigtw.com/trust/)
 
 本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；法規以全國法規資料庫最新條文為準，外部文件、價格與規格以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
 Think BIG, Make it Real!　大想成業有限公司
@@ -27544,6 +27661,11 @@ Q1：只要用 AI 就沒有著作權嗎？ 依智慧局說明，仍須看人類�
 - Think BIG｜資安與治理：[thinkbigtw.com](https://thinkbigtw.com/trust/)
 
 本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；法規以全國法規資料庫最新條文為準，外部文件、價格與規格以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
 Think BIG, Make it Real!　大想成業有限公司
@@ -27648,6 +27770,11 @@ Q1：十題答完就代表合規嗎？ 不是。這是起步檢查表，適用�
 
 本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；法規以全國法規資料庫最新條文為準，外部文件、價格與規格以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
 Think BIG, Make it Real!　大想成業有限公司
 
@@ -27735,6 +27862,11 @@ Q1：紅隊測試和一般驗收差在哪？ 一般驗收確認工作是否完�
 - Think BIG｜資安與治理 / Trust：[thinkbigtw.com](https://thinkbigtw.com/trust/)
 
 本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；法規以全國法規資料庫最新條文為準，外部文件、價格與規格以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
 Think BIG, Make it Real!　大想成業有限公司
@@ -27824,6 +27956,11 @@ Q1：可以讓 AI 直接淘汰履歷嗎？ 不宜把模型排序直接當決定�
 
 本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；法規以全國法規資料庫最新條文為準，外部文件、價格與規格以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
 Think BIG, Make it Real!　大想成業有限公司
 
@@ -27902,6 +28039,11 @@ Q1：風險評估需要聘請外部顧問嗎？ 不一定。規模較小的企�
 
 本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；本文提及 ISO 27001 與 NIST CSF 是說明其方法論，不代表 Think BIG 持有相關認證。法規以全國法規資料庫最新條文為準，外部文件、價格與規格以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
 Think BIG, Make it Real!　大想成業有限公司
 
@@ -27967,6 +28109,11 @@ Q1：孩子用 AI 口說陪練安全嗎？ 要看服務如何處理孩子的聲�
 - 個人資料保護法（第 3、8 條）｜全國法規資料庫：[law.moj.gov.tw](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050021)
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。品牌資訊段落取自該品牌官網，內容以官網最新版本為準。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
@@ -28075,6 +28222,11 @@ Q1：導入 AI 服務前，合約要看哪些資料條款？ 至少 6 點：資�
 
 本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；法規以全國法規資料庫最新條文為準，外部文件、價格與規格以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
 Think BIG, Make it Real!　大想成業有限公司
 
@@ -28139,6 +28291,11 @@ Q1：AI 語音和真人對話有差嗎？ 本頁引用的研究沒有直接測�
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。品牌資訊段落取自該品牌官網，內容以官網最新版本為準。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
 ---
@@ -28199,6 +28356,11 @@ Q1：學習 App 說「保證學會」可信嗎？ 學習成效受孩子個別狀
 - 公平交易法（第 21 條）｜全國法規資料庫：[law.moj.gov.tw](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0150002)
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。品牌資訊段落取自該品牌官網，內容以官網最新版本為準。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
@@ -28262,6 +28424,11 @@ Q1：孩子每天用學習 App 可以多久？ 本頁引用的 WHO 2019 年指�
 - World Health Organization (2019). Guidelines on physical activity, sedentary behaviour and sleep for children under 5 years of age：[www.who.int](https://www.who.int/publications/i/item/9789241550536)
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。品牌資訊段落取自該品牌官網，內容以官網最新版本為準。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
@@ -28427,6 +28594,11 @@ Q1：熊好學是什麼？ 熊好學（BearSay Mandarin）是教台灣華語的�
 
 示範音為 AI 合成語音；熊好學角色形象為 AI 生成。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
 ---
@@ -28482,6 +28654,11 @@ Q1：睡前共讀要怎麼開始？ 可以從 4 步開始：定固定的就寢�
 - 教育部 閱讀起步走閱讀手冊（110 年，國立臺灣圖書館編著）：[wwwacc.ntl.edu.tw](https://wwwacc.ntl.edu.tw/public/Attachment/16715141325.pdf)
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
@@ -28552,6 +28729,11 @@ Q1：孩子同時學兩種語言會講話比較慢嗎？ Hoff 等人 2012 年比
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。品牌資訊段落取自該品牌官網，內容以官網最新版本為準。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
 ---
@@ -28620,6 +28802,11 @@ Q1：中英雙語繪本對孩子有幫助嗎？ 目前能確認的證據有限�
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
 ---
@@ -28675,6 +28862,11 @@ Q1：不抱長輩是不禮貌嗎？ 可以用揮手或說再見表達尊重，�
 - AAP｜Sexual Behaviors in Young Children：[www.healthychildren.org](https://www.healthychildren.org/English/ages-stages/preschool/Pages/Sexual-Behaviors-Young-Children.aspx)
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
@@ -28736,6 +28928,11 @@ Q1：孩子幾歲開始可以認識職業？ 幼兒園階段就可以從身邊�
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
 ---
@@ -28796,6 +28993,11 @@ Q1：AI 教的字音不確定怎麼辦？ 到教育部《重編國語辭典修�
 - 教育部《重編國語辭典修訂本》：[dict.revised.moe.edu.tw](https://dict.revised.moe.edu.tw/)
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。品牌資訊段落取自該品牌官網，內容以官網最新版本為準。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
@@ -28862,6 +29064,11 @@ Q1：孩子可以自己註冊學習 App 帳號嗎？ 較穩妥的做法是由家
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。品牌資訊段落取自該品牌官網，內容以官網最新版本為準。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
 ---
@@ -28924,6 +29131,11 @@ Q1：孩子的錄音算個人資料嗎？ 在美國，含兒童聲音的錄音�
 - 個人資料保護法（第 2、3、5 條）｜全國法規資料庫：[law.moj.gov.tw](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050021)
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。品牌資訊段落取自該品牌官網，內容以官網最新版本為準。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
@@ -29047,6 +29259,11 @@ Q1：雲端 AI 企業版的「不用於訓練」承諾可靠嗎？ 大型供應�
 
 本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；各供應商的條款與功能可能隨時變動，請以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
 Think BIG, Make it Real!　大想成業有限公司
 
@@ -29133,6 +29350,11 @@ Q1：會聊天的 Agent 都能控制電腦嗎？ 不會只因能聊天就取得�
 
 本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；法規以全國法規資料庫最新條文為準，外部文件、價格與規格以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
 Think BIG, Make it Real!　大想成業有限公司
 
@@ -29195,6 +29417,11 @@ Q1：孩子學華語每天要練多久？ 目前沒有可靠的研究規定孩�
 - Cepeda, Pashler, Vul, Wixted & Rohrer (2006). Distributed practice in verbal recall tasks: A review and quantitative synthesis. Psychological Bulletin, 132(3), 354–380：[doi.org](https://doi.org/10.1037/0033-2909.132.3.354)
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。品牌資訊段落取自該品牌官網，內容以官網最新版本為準。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
@@ -29288,6 +29515,11 @@ Q1：所有個資都只能放地端嗎？ 不能只憑本頁作這種法律判�
 - Think BIG｜地端 AI 與資料主權：[thinkbigtw.com](https://thinkbigtw.com/guides/local-ai-data/)
 
 本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；法規以全國法規資料庫最新條文為準，外部文件、價格與規格以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
 Think BIG, Make it Real!　大想成業有限公司
@@ -29393,6 +29625,11 @@ Q1：把檔案交給 AI 前，個資要怎麼處理？ 直接識別的資料（�
 
 本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；法規以全國法規資料庫最新條文為準，外部文件、價格與規格以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
 Think BIG, Make it Real!　大想成業有限公司
 
@@ -29469,6 +29706,11 @@ Q1：什麼是對話式共讀？ 對話式共讀是一種互動式的圖畫書�
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
 ---
@@ -29530,6 +29772,11 @@ Q1：台灣哪裡可以帶孩子看恐龍？ 台中的國立自然科學博物�
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
 ---
@@ -29589,6 +29836,11 @@ Q1：需要買數學繪本嗎？ 不必。願意一起看的故事頁面，也�
 - UNICEF｜How to introduce maths to your toddler：[www.unicef.org](https://www.unicef.org/parenting/child-development/how-introduce-maths-your-toddler)
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
@@ -29655,6 +29907,11 @@ Q1：研究是不是證明紙本永遠比較好？ 不是。研究採用的書�
 - AAP｜Tips to Help Your Child Enjoy Reading Aloud：[www.healthychildren.org](https://www.healthychildren.org/English/ages-stages/gradeschool/school/Pages/Help-Your-Child-Enjoy-Reading-Aloud-Tips-for-Parents.aspx)
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
@@ -29786,6 +30043,11 @@ Q1：員工用 ChatGPT 處理公司資料，會被拿去訓練嗎？ 看方案�
 
 本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；法規以全國法規資料庫最新條文為準，外部文件、價格與規格以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
 Think BIG, Make it Real!　大想成業有限公司
 
@@ -29857,6 +30119,11 @@ Q1：情緒繪本要怎麼讀？ 可以用 4 步：找表情（他現在是什�
 - American Academy of Pediatrics (2024). Literacy Promotion: An Essential Component of Primary Care Pediatric Practice: Policy Statement. Pediatrics, 154(6)：[pubmed.ncbi.nlm.nih.gov](https://pubmed.ncbi.nlm.nih.gov/39342414/)
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
@@ -29943,6 +30210,11 @@ Q1：想讓 AI 查新公告，要先微調嗎？ 可先評估文件檢索與更�
 
 本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；法規以全國法規資料庫最新條文為準，外部文件、價格與規格以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
 Think BIG, Make it Real!　大想成業有限公司
 
@@ -29999,6 +30271,11 @@ Q1：獻詞要寫什麼才自然？ 可寫一件和孩子一起做過的小事�
 - AAP｜送書並留下親友訊息的建議：[www.healthychildren.org](https://www.healthychildren.org/English/ages-stages/gradeschool/school/Pages/10-Tips-to-Help-Your-Child-Fall-in-Love-with-Reading.aspx)
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
@@ -30089,6 +30366,11 @@ Q1：AI PC 的 NPU 可以跑所有大模型嗎？ 不能這樣推定。模型格
 
 本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；法規以全國法規資料庫最新條文為準，外部文件、價格與規格以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
 Think BIG, Make it Real!　大想成業有限公司
 
@@ -30157,6 +30439,11 @@ Q1：國語和華語是同一種語言嗎？ 大多指同一種共通語。台�
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。品牌資訊段落取自該品牌官網，內容以官網最新版本為準。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
 ---
@@ -30214,6 +30501,11 @@ Q1：要買專門的兒童書櫃嗎？ 不用先買。可從家中現有的低�
 - 國立公共資訊圖書館｜親子兒童：[www.nlpi.edu.tw](https://www.nlpi.edu.tw/StaticPage/audience-children)
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
@@ -31738,6 +32030,11 @@ Q1：聊天越久，模型就被我訓練了嗎？ 不能這樣推定。對話�
 
 本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；法規以全國法規資料庫最新條文為準，外部文件、價格與規格以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
 Think BIG, Make it Real!　大想成業有限公司
 
@@ -31792,6 +32089,11 @@ Q1：Instagram 幾歲可以用？ 依 Instagram 說明中心，多數國家與�
 - Instagram 說明中心：使用 Instagram 的最低年齡（2026-11-12 查閱）：[help.instagram.com](https://help.instagram.com/517920941588885)
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。品牌資訊段落取自該品牌官網，內容以官網最新版本為準。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
@@ -31879,6 +32181,11 @@ Q1：本地模型和 ChatGPT 這類雲端模型差多少？ 要看任務，公�
 
 本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；法規以全國法規資料庫最新條文為準，外部文件、價格與規格以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
 Think BIG, Make it Real!　大想成業有限公司
 
@@ -31941,6 +32248,11 @@ Q1：需要立刻回答每個問題嗎？ 可以先回應，再說明何時一�
 - UNICEF｜How to introduce science to your toddler：[www.unicef.org](https://www.unicef.org/parenting/child-development/how-to-introduce-science-to-your-toddler)
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
@@ -32013,6 +32325,11 @@ Q1：孩子在 App 內亂買東西可以退嗎？ 可能可以，要看個案。
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。品牌資訊段落取自該品牌官網，內容以官網最新版本為準。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
 ---
@@ -32084,6 +32401,11 @@ Q1：幫孩子選語言學習 App，下載前要檢查什麼？ 檢查 5 件事�
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。品牌資訊段落取自該品牌官網，內容以官網最新版本為準。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
 ---
@@ -32143,6 +32465,11 @@ Q1：孩子編故事也算說謊嗎？ 先了解是在想像遊戲，還是在�
 - AAP｜Emotional Development in Preschoolers：[www.healthychildren.org](https://www.healthychildren.org/English/ages-stages/preschool/Pages/Emotional-Development-in-Preschoolers.aspx)
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
@@ -32206,6 +32533,11 @@ Q1：坐不住就是過動嗎？ 不是。不能只憑共讀時走動就診斷 A
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
 ---
@@ -32265,6 +32597,11 @@ Q1：每次都要讀完一本嗎？ 不用。AAP 建議孩子失去興趣時不�
 - AAP｜家庭閱讀安排：[www.healthychildren.org](https://www.healthychildren.org/English/ages-stages/gradeschool/school/Pages/10-Tips-to-Help-Your-Child-Fall-in-Love-with-Reading.aspx)
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
@@ -32326,6 +32663,11 @@ Q1：「塊」和「元」金額一樣嗎？ 一樣。教育部《國語辭典�
 - 教育部《重編國語辭典修訂本》：塊：[dict.revised.moe.edu.tw](https://dict.revised.moe.edu.tw/dictView.jsp?ID=4609)
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。品牌資訊段落取自該品牌官網，內容以官網最新版本為準。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
@@ -32434,6 +32776,11 @@ Q1：官方的 AI 線上課程適合完全新手嗎？ 有些課程寫明歡迎�
 
 本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；法規以全國法規資料庫最新條文為準，外部文件、價格與規格以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
 Think BIG, Make it Real!　大想成業有限公司
 
@@ -32508,6 +32855,11 @@ Q1：看影片學華語有沒有用？ 有一些，但取決於年齡與互動�
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。品牌資訊段落取自該品牌官網，內容以官網最新版本為準。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
 ---
@@ -32561,6 +32913,11 @@ Q1：沒有身分證也能辦借書證嗎？ 以北市圖為例，未滿 12 歲�
 - 臺北市立圖書館｜閱覽規定：[tpml.gov.taipei](https://tpml.gov.taipei/News_Content.aspx?n=B64082F5678B94B1&s=56BD927456FE5EF7&sms=D0034AF4F8239B65)
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
@@ -32664,6 +33021,11 @@ Q1：本地大模型的優點是什麼？ 最大的優點是資料去哪裡由�
 - Think BIG〈RAG 知識問答〉（地端部署不等於所有連線都在本機）：[thinkbigtw.com](https://thinkbigtw.com/enterprise/rag/)
 
 本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；法規以全國法規資料庫最新條文為準，外部文件、價格與規格以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
 Think BIG, Make it Real!　大想成業有限公司
@@ -32799,6 +33161,11 @@ Q1：跑本地大模型，CPU 重要還是顯示卡重要？ 先看顯示卡的�
 
 本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；法規以全國法規資料庫最新條文為準，外部文件、價格與規格以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
 Think BIG, Make it Real!　大想成業有限公司
 
@@ -32907,6 +33274,11 @@ Q1：本地大模型有什麼缺點？ 主要有 5 個：前期硬體成本；�
 
 本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；法規以全國法規資料庫最新條文為準，外部文件、價格與規格以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
 Think BIG, Make it Real!　大想成業有限公司
 
@@ -32999,6 +33371,11 @@ Q1：PDF 都需要 OCR 嗎？ 不需要一概如此。先看是否有可擷取�
 
 本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；法規以全國法規資料庫最新條文為準，外部文件、價格與規格以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
 Think BIG, Make it Real!　大想成業有限公司
 
@@ -33083,6 +33460,11 @@ Q1：華語為什麼要用量詞？ 華語在數字和名詞之間要加量詞�
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。品牌資訊段落取自該品牌官網，內容以官網最新版本為準。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
 ---
@@ -33154,6 +33536,11 @@ Q1：華語有幾個聲調？ 四個聲調（陰平、陽平、上聲、去聲�
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。品牌資訊段落取自該品牌官網，內容以官網最新版本為準。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
 ---
@@ -33216,6 +33603,11 @@ Q1：民國年怎麼換算成西元？ 民國年加 1911 就是西元年；西�
 - 國家語言發展法（公布日期欄位）｜全國法規資料庫：[law.moj.gov.tw](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0170143)
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。品牌資訊段落取自該品牌官網，內容以官網最新版本為準。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
@@ -33289,6 +33681,11 @@ Q1：家裡華語、台語、英語混著講，孩子會搞混嗎？ 目前沒�
 - Hoff et al. (2012). Dual language exposure and early bilingual development. Journal of Child Language, 39(1), 1–27：[doi.org](https://doi.org/10.1017/S0305000910000759)
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。品牌資訊段落取自該品牌官網，內容以官網最新版本為準。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
@@ -33379,6 +33776,11 @@ Q1：有上傳圖片按鈕就是多模態嗎？ 還要確認實際模型和前�
 
 本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；法規以全國法規資料庫最新條文為準，外部文件、價格與規格以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
 Think BIG, Make it Real!　大想成業有限公司
 
@@ -33442,6 +33844,11 @@ Q1：母語不夠多數人使用，也能拿來共讀嗎？ 可以。家長可�
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
 ---
@@ -33497,6 +33904,11 @@ Q1：什麼時候告訴大寶要有弟弟妹妹？ 美國兒科醫學會沒有�
 - U.S. National Library of Medicine, MedlinePlus: Preparing children for pregnancy and a new baby：[medlineplus.gov](https://medlineplus.gov/ency/patientinstructions/000635.htm)
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
@@ -33574,6 +33986,11 @@ Q1：我的華語不是母語，能陪孩子學華語嗎？ 可以陪。本頁�
 - 教育部 重編國語辭典修訂本：[dict.revised.moe.edu.tw](https://dict.revised.moe.edu.tw/)
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。品牌資訊段落取自該品牌官網，內容以官網最新版本為準。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
@@ -33665,6 +34082,11 @@ Q1：停用公司信箱就完成了嗎？ 還要檢查獨立 AI 帳號、既有�
 - Think BIG｜資安與治理 / Trust：[thinkbigtw.com](https://thinkbigtw.com/trust/)
 
 本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；法規以全國法規資料庫最新條文為準，外部文件、價格與規格以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
 Think BIG, Make it Real!　大想成業有限公司
@@ -33770,6 +34192,11 @@ Q1：Ollama 可以完全離線使用嗎？ 可以。模型下載到本機後，�
 
 本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；法規以全國法規資料庫最新條文為準，外部文件、價格與規格以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
 Think BIG, Make it Real!　大想成業有限公司
 
@@ -33866,6 +34293,11 @@ Q1：用 LINE 跟地端 AI 對話，LINE 看得到內容嗎？ 取決於整合�
 - Think BIG 指南〈地端 AI 與資料主權〉：[thinkbigtw.com](https://thinkbigtw.com/guides/local-ai-data/)
 
 本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；法規以全國法規資料庫最新條文為準，外部文件、價格與規格以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
 Think BIG, Make it Real!　大想成業有限公司
@@ -33964,6 +34396,11 @@ Q1：地端 AI 的「預防層」最容易漏掉的項目是什麼？ 出站流�
 
 本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；法規以全國法規資料庫最新條文為準，外部文件、價格與規格以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
 Think BIG, Make it Real!　大想成業有限公司
 
@@ -34051,6 +34488,11 @@ Q1：私有雲就是公司機房嗎？ 依 NIST SP 800-145（2011），私有雲
 - Think BIG｜地端 AI 與資料主權：[thinkbigtw.com](https://thinkbigtw.com/guides/local-ai-data/)
 
 本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；法規以全國法規資料庫最新條文為準，外部文件、價格與規格以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
 Think BIG, Make it Real!　大想成業有限公司
@@ -34154,6 +34596,11 @@ Q1：開源模型都可以免費商用嗎？ 不一定。能下載模型權重�
 
 本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；法規以全國法規資料庫最新條文為準，外部文件、價格與規格以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
 Think BIG, Make it Real!　大想成業有限公司
 
@@ -34241,6 +34688,11 @@ Q1：下載得到的模型就是開源嗎？ 不能只看能否下載。應按�
 - Think BIG｜資安與治理：[thinkbigtw.com](https://thinkbigtw.com/trust/)
 
 本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；法規以全國法規資料庫最新條文為準，外部文件、價格與規格以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
 Think BIG, Make it Real!　大想成業有限公司
@@ -34368,6 +34820,11 @@ Think BIG 的解讀：這個設計讓部署者能先確認基本功能，再依�
 
 本文依據 OpenClaw 官方公開資料整理，資料查閱日期為 2026-12-10。OpenClaw 仍在活躍開發中，功能與規格可能隨版本更新而變動；請以各原始出處最新版本為準。本文不構成購買或部署建議；Think BIG 服務的實際範圍，依雙方確認的內容而定。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
 Think BIG, Make it Real!　大想成業有限公司
 
@@ -34433,6 +34890,11 @@ Q1：海外家庭用台灣業者的 App，孩子資料會出境嗎？ 要看 App
 - Regulation (EU) 2016/679 (GDPR), Article 8｜EUR-Lex：[eur-lex.europa.eu](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。品牌資訊段落取自該品牌官網，內容以官網最新版本為準。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
@@ -34504,6 +34966,11 @@ Q1：海外的孩子在家學華語有哪些官方資源？ 僑務委員會的�
 - 教育部 重編國語辭典修訂本：[dict.revised.moe.edu.tw](https://dict.revised.moe.edu.tw/)
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。品牌資訊段落取自該品牌官網，內容以官網最新版本為準。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
@@ -34641,6 +35108,11 @@ Q1：OWASP LLM Top 10 是什麼？ OWASP Top 10 for LLM Applications 是國際�
 
 本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；法規以全國法規資料庫最新條文為準，外部文件、價格與規格以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
 Think BIG, Make it Real!　大想成業有限公司
 
@@ -34698,6 +35170,11 @@ Q1：0–3 歲的寶寶適合什麼樣的繪本？ 依教育部閱讀起步走�
 - American Academy of Pediatrics (2024). Literacy Promotion: An Essential Component of Primary Care Pediatric Practice: Policy Statement. Pediatrics, 154(6)：[pubmed.ncbi.nlm.nih.gov](https://pubmed.ncbi.nlm.nih.gov/39342414/)
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
@@ -34770,6 +35247,11 @@ Q1：「不好意思」和「對不起」差在哪？ 教育部辭典釋「對�
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。品牌資訊段落取自該品牌官網，內容以官網最新版本為準。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
 ---
@@ -34827,6 +35309,11 @@ Q1：幾歲開始才算剛好？ 先看身體訊號、理解指令、動作能�
 - AAP｜The Right Age to Potty Train：[www.healthychildren.org](https://www.healthychildren.org/English/ages-stages/toddler/toilet-training/Pages/The-Right-Age-to-Toilet-Train.aspx)
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
@@ -34898,6 +35385,11 @@ Q1：在家怎麼陪孩子練口說？ 讓孩子有來有往地說：問開放�
 - Romeo, Leonard, Robinson, West, Mackey, Rowe & Gabrieli (2018). Beyond the 30-million-word gap: Children's conversational exposure is associated with language-related brain function. Psychological Science, 29(5), 700–710：[doi.org](https://doi.org/10.1177/0956797617742725)
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。品牌資訊段落取自該品牌官網，內容以官網最新版本為準。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
@@ -34994,6 +35486,11 @@ Q1：什麼是間接提示注入？ AI 從網頁、檔案等外部來源讀進�
 - OWASP Top 10 for LLM Applications 2025 總覽：[genai.owasp.org](https://genai.owasp.org/llm-top-10/)
 
 本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；法規以全國法規資料庫最新條文為準，外部文件、價格與規格以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
 Think BIG, Make it Real!　大想成業有限公司
@@ -35092,6 +35589,11 @@ Q1：每次都要寫很長嗎？ 不用。簡單工作可以每段一句，複�
 
 本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；法規以全國法規資料庫最新條文為準，外部文件、價格與規格以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
 Think BIG, Make it Real!　大想成業有限公司
 
@@ -35181,6 +35683,11 @@ Q1：AI 知識庫可以依部門設定權限嗎？ 可以。做法是建索引�
 - Think BIG〈RAG 知識問答〉（權限在檢索時落實、常見失敗原因）：[thinkbigtw.com](https://thinkbigtw.com/enterprise/rag/)
 
 本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；法規以全國法規資料庫最新條文為準，外部文件、價格與規格以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
 Think BIG, Make it Real!　大想成業有限公司
@@ -35295,6 +35802,11 @@ Q1：用雲端模型查公司文件，會把整個知識庫送出去嗎？ 不�
 
 本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；法規以全國法規資料庫最新條文為準，外部文件、價格與規格以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
 Think BIG, Make it Real!　大想成業有限公司
 
@@ -35356,6 +35868,11 @@ Q1：不會變聲也能讀得好嗎？ 可以。用舒服的日常聲音讀，�
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
 ---
@@ -35415,6 +35932,11 @@ Q1：孩子一直選舊書，需要阻止嗎？ 可以繼續陪讀，AAP 的共�
 - AAP｜陪孩子享受朗讀：[www.healthychildren.org](https://www.healthychildren.org/English/ages-stages/gradeschool/school/Pages/Help-Your-Child-Enjoy-Reading-Aloud-Tips-for-Parents.aspx)
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
@@ -35481,6 +36003,11 @@ Q1：2 歲以下的孩子可以看螢幕嗎？ WHO 2019 年指引不建議 1 歲
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
 ---
@@ -35539,6 +36066,11 @@ Q1：讀過洗手故事，就算學會洗手嗎？ 先分開看。共讀可聊�
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
 ---
@@ -35596,6 +36128,11 @@ Q1：孩子在門口哭，就表示不適合幼兒園嗎？ 不能只依這一�
 - 教育部｜幼兒園教保活動課程大綱，情緒領域：[edu.law.moe.gov.tw](https://edu.law.moe.gov.tw/LawContent.aspx?id=GL001586)
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
@@ -35657,6 +36194,11 @@ Q1：私人群組就可以放心傳嗎？ 仍建議確認成員和轉傳約定�
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
 ---
@@ -35714,6 +36256,11 @@ Q1：每次吵架都要介入嗎？ 先看安全與孩子能否處理。幼兒�
 - AAP｜Sibling Relationships: How to Help Your Kids Build Healthy Bonds：[www.healthychildren.org](https://www.healthychildren.org/English/family-life/family-dynamics/Pages/sibling-synergy.aspx)
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
@@ -35804,6 +36351,11 @@ Q1：小模型有固定參數門檻嗎？ 本文不設通用門檻，以候選�
 
 本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；法規以全國法規資料庫最新條文為準，外部文件、價格與規格以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
 Think BIG, Make it Real!　大想成業有限公司
 
@@ -35866,6 +36418,11 @@ Q1：收涎通常什麼時候辦？ 內政部文化手冊將收涎列在出生�
 - 臺南市政府文化局｜延綿的餐桌：府城米食文化（節錄）：[publications.culture.tainan.gov.tw](https://publications.culture.tainan.gov.tw/index.php?did=1347&inter=publication&page=5)
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
@@ -35937,6 +36494,11 @@ Q1：台灣有哪些民俗節日？ 依紀念日及節日實施條例第 5 條�
 - 教育部 幼兒園教保活動課程大綱（105 年 12 月 1 日發布），社會領域：領域內涵與課程目標｜教育部主管法規共用系統：[edu.law.moe.gov.tw](https://edu.law.moe.gov.tw/LawContent.aspx?id=GL001586)
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
@@ -36029,6 +36591,11 @@ Q1：這份指引是所有企業都要直接遵守的法律嗎？ 本文不作�
 
 本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；法規以全國法規資料庫最新條文為準，外部文件、價格與規格以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
 Think BIG, Make it Real!　大想成業有限公司
 
@@ -36094,6 +36661,11 @@ Q1：石虎是台灣特有種嗎？ 不是。石虎也分布於台灣以外地�
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
 ---
@@ -36155,6 +36727,11 @@ Q1：台灣用哪一種拼音？ 依教育部〈中文譯音使用原則〉，�
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。品牌資訊段落取自該品牌官網，內容以官網最新版本為準。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
 ---
@@ -36210,6 +36787,11 @@ Q2：用繪本帶孩子認識台灣，可以怎麼讀？ 準備一張台灣地�
 - 農業部林業及自然保育署 阿里山林業鐵路及文化資產管理處〈驛圓復駛：一圓全線通車之夢〉（2024 年 8 月）：[www.forest.gov.tw](https://www.forest.gov.tw/MagazineFile/7277)
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
@@ -36280,6 +36862,11 @@ Q1：英文的 Taiwanese 是指台語嗎？ 指語言時多半是臺灣台語。
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。品牌資訊段落取自該品牌官網，內容以官網最新版本為準。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
 ---
@@ -36339,6 +36926,11 @@ Q1：可以只說寵物睡著了嗎？ 建議清楚說明死亡與身體停止�
 - AAP｜寵物離世時陪伴孩子：[www.healthychildren.org](https://www.healthychildren.org/English/healthy-living/emotional-wellness/Building-Resilience/Pages/when-a-pet-dies-how-to-help-your-child-cope.aspx)
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
@@ -36431,6 +37023,11 @@ Q1：寫得出繁體字就是台灣用語好嗎？ 不是同一項能力；還�
 
 本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；法規以全國法規資料庫最新條文為準，外部文件、價格與規格以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
 Think BIG, Make it Real!　大想成業有限公司
 
@@ -36489,6 +37086,11 @@ Q1：孩子只想讀車子的書，要換別的嗎？ 可以先陪他讀喜歡�
 - AAP｜把閱讀放進家庭生活的建議：[www.healthychildren.org](https://www.healthychildren.org/English/ages-stages/gradeschool/school/Pages/10-Tips-to-Help-Your-Child-Fall-in-Love-with-Reading.aspx)
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
@@ -36574,6 +37176,11 @@ Q1：聊天介面就是聊天機器人嗎？ 介面只能說明互動方式。�
 - Think BIG｜地端 AI 與資料主權：[thinkbigtw.com](https://thinkbigtw.com/guides/local-ai-data/)
 
 本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；法規以全國法規資料庫最新條文為準，外部文件、價格與規格以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
 Think BIG, Make it Real!　大想成業有限公司
@@ -36665,6 +37272,11 @@ Q1：向量資料庫就是 AI 模型嗎？ 不是。它負責保存與查詢資�
 
 本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；法規以全國法規資料庫最新條文為準，外部文件、價格與規格以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
 Think BIG, Make it Real!　大想成業有限公司
 
@@ -36752,6 +37364,11 @@ Q1：RAG 是把公司資料重新訓練進模型嗎？ 本文介紹的是回答�
 - Think BIG｜地端 AI 與資料主權：[thinkbigtw.com](https://thinkbigtw.com/guides/local-ai-data/)
 
 本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；法規以全國法規資料庫最新條文為準，外部文件、價格與規格以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
 Think BIG, Make it Real!　大想成業有限公司
@@ -36841,6 +37458,11 @@ Q1：一個中文字等於一個 token 嗎？ 不能這樣換算。應用實際�
 
 本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；法規以全國法規資料庫最新條文為準，外部文件、價格與規格以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
 Think BIG, Make it Real!　大想成業有限公司
 
@@ -36913,6 +37535,11 @@ Q1：孩子幾歲開始學第二語言最好？ 沒有單一的最佳年齡。Ha
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。品牌資訊段落取自該品牌官網，內容以官網最新版本為準。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
 ---
@@ -36970,6 +37597,11 @@ Q1：孩子要先會認字才能看地圖嗎？ 這裡的活動可以先由大�
 - AAP｜陪孩子享受朗讀：[www.healthychildren.org](https://www.healthychildren.org/English/ages-stages/gradeschool/school/Pages/Help-Your-Child-Enjoy-Reading-Aloud-Tips-for-Parents.aspx)
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
@@ -37040,6 +37672,11 @@ Q1：「一」什麼時候唸第二聲？ 在去聲（第四聲）字前，例�
 - 教育部《國語辭典簡編本》：對不起：[dict.concised.moe.edu.tw](https://dict.concised.moe.edu.tw/dictView.jsp?ID=9507)
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。品牌資訊段落取自該品牌官網，內容以官網最新版本為準。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
@@ -37132,6 +37769,11 @@ Q1：零信任就是一直輸入密碼嗎？ 不是。NIST 強調資源存取前
 
 本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；法規以全國法規資料庫最新條文為準，外部文件、價格與規格以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
 Think BIG, Make it Real!　大想成業有限公司
 
@@ -37202,6 +37844,11 @@ Q1：孩子學華語先學注音還是拼音？ 看孩子在哪裡學。在台�
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。品牌資訊段落取自該品牌官網，內容以官網最新版本為準。
 
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
+
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
 ---
@@ -37257,6 +37904,11 @@ Q1：孩子幾歲開始學注音？ 台灣的孩子在國小一年級正式學�
 - Kucirkova, Messer & Sheehy (2014). First Language, 34(3), 227–243：[doi.org](https://doi.org/10.1177/0142723714534221)
 
 本文整理公開的法規、研究與官方資料，供家長參考，不構成法律或醫療意見；法規以全國法規資料庫最新條文為準，研究內容以各原文為準。
+
+想先了解 AI Agent 的概念與工作流程？
+免費線上研討會：AI 時代的真正分水嶺｜每週三 20:00｜首場 12/30
+
+[免費報名研討會](https://thinkbigtw.com/seminar/)
 
 問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
 
@@ -39171,7 +39823,7 @@ URL: https://thinkbigtw.com/privacy.html
 
 # 隱私權政策
 
-更新日期：2026-12-15　[English version](https://thinkbigtw.com/en/privacy/)
+更新日期：2026-12-22　[English version](https://thinkbigtw.com/en/privacy/)
 
 大想成業有限公司(統一編號 62136066,以下稱「本公司」)重視您的隱私權。本政策說明本公司於 thinkbigtw.com 網站及所提供之各項服務(包括企業 AI 導入、個人 AI 助理等)中,如何蒐集、處理及利用您的個人資料。提供本公司服務所需的資料(例如聯絡方式、需求內容)為您的自由選擇;若不提供,本公司可能無法回覆您的詢問或提供相關服務,但仍可瀏覽本網站。請在提供資料前閱讀本政策;若有疑問,歡迎來信詢問。
 
@@ -39187,7 +39839,7 @@ URL: https://thinkbigtw.com/privacy.html
 
 契約履行與服務提供、客戶服務與聯繫、金流處理與電子發票開立、行銷訊息發送(拒絕方式見本節末段)、網站流量統計與服務改善,以及其他經營登記業務所必要之目的。
 
-行銷訊息與拒絕方式: 本公司以您的個人資料進行行銷時,會在第一次行銷的同時,免費提供您表示拒絕的方式:電子郵件可直接回覆「退訂」,或寄信至 AI@thinkbigtw.com 並於主旨註明「退訂」;LINE 官方帳號可隨時封鎖或來信表示拒絕。本公司收到後 2 個工作日內停止以您的個人資料進行任何行銷(不限於原本的管道),並將您的聯絡方式列入不再聯絡名單;該名單僅用於避免再次聯絡您。您透過詢問、快速需求表、說明會報名、AI 顧問或 YouTube 直播與首播聊天室留言提供的聯絡資料,只用於回覆該次需求或該活動的通知,不會因此被加入行銷名單;但線上研討會原訂場次(已取消改期)在 2026/12/02 改版後的官網報名、「取得報價」頁，以及 /checklist/ 索取規劃頁,在蒐集時已告知並取得您的同意,會寄送 AI 導入資訊、活動與服務介紹,詳見第十節。退訂後如果想恢復接收,請用您當初退訂的 Email 寄信到 AI@thinkbigtw.com 提出;為了避免別人代您解除退訂,在網站表單重新勾選同意不會解除退訂。退訂與恢復紀錄:您退訂或寫信要求恢復接收時,本公司會保存您的 Email 或 LINE 識別碼、退訂或恢復的時間與範圍(只退訂行銷資訊或全部退訂),以及處理依據(例如您來信的編號)。這份紀錄只用來確保不再寄送您已拒絕的資訊,以及在必要時證明本公司照您的要求處理,不會用於行銷或其他用途,也不保存您的稱呼、公司或需求內容。為了讓退訂持續有效,您要求刪除個人資料後,這份紀錄仍會保留,保存到本公司不再寄送任何行銷資訊之後 5 年。
+行銷訊息與拒絕方式: 本公司以您的個人資料進行行銷時,會在第一次行銷的同時,免費提供您表示拒絕的方式:電子郵件可直接回覆「退訂」,或寄信至 AI@thinkbigtw.com 並於主旨註明「退訂」;LINE 官方帳號可隨時封鎖或來信表示拒絕。本公司收到後 2 個工作日內停止以您的個人資料進行任何行銷(不限於原本的管道),並將您的聯絡方式列入不再聯絡名單;該名單僅用於避免再次聯絡您。您透過詢問、快速需求表、說明會報名、AI 顧問或 YouTube 直播與首播聊天室留言提供的聯絡資料,只用於回覆該次需求或該活動的通知,不會因此被加入行銷名單;但線上研討會原訂場次(已取消改期)在 2026/12/02 改版後的官網報名、「取得報價」頁，/checklist/ 索取規劃頁，以及本系列線上研討會（AI 時代的真正分水嶺）官網報名時另外勾選「願意收到 Think BIG 後續 AI 資訊」者,在蒐集時已告知並取得您的同意,會寄送 AI 導入資訊、活動與服務介紹,詳見第十節。退訂後如果想恢復接收,請用您當初退訂的 Email 寄信到 AI@thinkbigtw.com 提出;為了避免別人代您解除退訂,在網站表單重新勾選同意不會解除退訂。退訂與恢復紀錄:您退訂或寫信要求恢復接收時,本公司會保存您的 Email 或 LINE 識別碼、退訂或恢復的時間與範圍(只退訂行銷資訊或全部退訂),以及處理依據(例如您來信的編號)。這份紀錄只用來確保不再寄送您已拒絕的資訊,以及在必要時證明本公司照您的要求處理,不會用於行銷或其他用途,也不保存您的稱呼、公司或需求內容。為了讓退訂持續有效,您要求刪除個人資料後,這份紀錄仍會保留,保存到本公司不再寄送任何行銷資訊之後 5 年。
 
 ## 三、利用期間、地區、對象與方式
 
@@ -39237,6 +39889,10 @@ LINE 官方帳號暫存的對話脈絡 閒置約 30 分鐘後清除,最長不超
 線上研討會原訂場次(已取消改期)的官網報名資料,以及「取得報價」頁的聯絡資料 保存至您退訂或請求刪除為止;退訂後只把 Email 留在不再聯絡名單。2026/12/02 改版前的研討會報名資料另於 2027/06/17 前刪除(見第十節)
 
 /checklist/ 索取「AI 公司部門建置規劃」的 Email 與稱呼 保存至您退訂或請求刪除為止;退訂後只把 Email 留在不再聯絡名單(見第十節)
+
+線上研討會「AI 時代的真正分水嶺」官網報名資料 沒有勾選後續資訊者：報名的那一場結束後 90 天內刪除；有勾選者：保存到您退訂或要求刪除為止，退訂後只把 Email 留在不再聯絡名單（見第十節）
+
+線上研討會「AI 時代的真正分水嶺」ACCUPASS 報名者的 Email 該場研討會結束後 30 天刪除；寄送紀錄只存不可逆編碼，保存到本系列最後一場結束後 1 年（見第十節）
 
 網站與資安服務的存取紀錄(IP 位址等) 依 Cloudflare 服務的紀錄保存設定,約 3 至 7 天
 
@@ -39305,7 +39961,7 @@ tb_consent 本公司（瀏覽器 localStorage，非 Cookie） 記住您在 Cooki
 
 諮詢摘要先在目前瀏覽器分頁整理。您可以編修稱呼、公司／產業（可略）、想解決的問題、規模與單一聯絡方式及聯絡資料。這些欄位不送給 AI 模型；您預覽內容、勾選同意並按「確認送出」後，才傳送至本公司的諮詢資料庫，供顧問回覆本次需求。
 
-諮詢資料庫只保存上述摘要欄位、同意時間及內部隨機識別值，不保存 IP 或聊天逐字稿。您提供的聯絡資料與諮詢內容，自送出日起保存 2 年，期滿刪除（加密封存最多再 90 天），您也可以隨時要求提早刪除。如果之後與本公司進入報價、簽約或交易，報價、合約與收款紀錄依保存期間表「合約、報價單、驗收與收款紀錄」列保存。您可以隨時來信 AI@thinkbigtw.com ，或透過 LINE 官方帳號，請求查詢、更正或刪除您的資料，我們會在 14 天內處理完成並回覆。備份與基礎設施技術紀錄的保存另依服務供應方設定管理。本節各管道（AI 顧問、完整問卷、快速需求表、說明會報名表、首頁「我有興趣」問卷）取得的聯絡資料，只用於回覆您提出的需求、您報名的活動通知，或寄送您要求的企劃書與後續聯繫；除非您另外勾選同意，不會加入電子報或其他行銷名單；線上研討會原訂場次報名、「取得報價」頁，以及 /checklist/ 索取規劃頁，依下方各該段的說明處理。
+諮詢資料庫只保存上述摘要欄位、同意時間及內部隨機識別值，不保存 IP 或聊天逐字稿。您提供的聯絡資料與諮詢內容，自送出日起保存 2 年，期滿刪除（加密封存最多再 90 天），您也可以隨時要求提早刪除。如果之後與本公司進入報價、簽約或交易，報價、合約與收款紀錄依保存期間表「合約、報價單、驗收與收款紀錄」列保存。您可以隨時來信 AI@thinkbigtw.com ，或透過 LINE 官方帳號，請求查詢、更正或刪除您的資料，我們會在 14 天內處理完成並回覆。備份與基礎設施技術紀錄的保存另依服務供應方設定管理。本節各管道（AI 顧問、完整問卷、快速需求表、說明會報名表、首頁「我有興趣」問卷）取得的聯絡資料，只用於回覆您提出的需求、您報名的活動通知，或寄送您要求的企劃書與後續聯繫；除非您另外勾選同意，不會加入電子報或其他行銷名單；線上研討會原訂場次報名、本系列線上研討會（AI 時代的真正分水嶺）報名、「取得報價」頁，以及 /checklist/ 索取規劃頁，依下方各該段的說明處理。
 
 介面確認入庫成功後才顯示「已送出」。若未能確認收件，可重試同一份摘要或使用 LINE 聯繫。聊天與未送出的草稿不寫入瀏覽器持久儲存；關閉或重新整理分頁後即不保留。此詢問保存規則優先於本頁一般保存期間說明。網站仍保留 GA4 瀏覽統計。
 
@@ -39321,6 +39977,20 @@ tb_consent 本公司（瀏覽器 localStorage，非 Cookie） 記住您在 Cooki
 取得報價頁（/get-quote/）： 蒐集者：Think BIG（大想成業有限公司）。當您在取得報價頁勾選項目、填寫產業、稱呼或公司名稱與 Email 後，本公司用這些資料：①依您的選擇整理報價，寄到您留的 Email；②依您勾選的「我是看 Think BIG 研討會來的」或研討會連結，確認是否適用研討會特別方案；③就這份報價與您後續聯繫；④之後以 Email 寄送 Think BIG 的 AI 導入資訊、活動與服務介紹（行銷）；這個用途已在報價頁告知，送出報價申請即表示同意。每封信都附退訂方式（直接回覆「退訂」，或點信末連結），也可以寄信到 AI@thinkbigtw.com ，主旨寫「退訂」；退訂免費，2 個工作日內停止。退訂只停止行銷資訊，不影響這份報價的後續聯繫。若報價製作使用 AI 工具，只傳送您勾選的項目、產業、補充說明（送出前會以程式移除 Email 與電話號碼格式的內容；請勿在補充說明填寫姓名、LINE ID 或其他聯絡資料）、4 題評估分數、研討會特別方案來源，不傳送 Email；您的 Email 由本公司直接用於寄送報價，不進入 AI 服務處理。資料保存至您請求刪除為止；退訂後不再用於行銷，Email 列入不再聯絡名單；已開立的報價單依「保存期間表」保存。如需查詢、更正或刪除，請來信 AI@thinkbigtw.com ，我們會在 14 天內處理完成並回覆。
 
 AI 公司部門建置規劃索取（/checklist/）： 蒐集者：Think BIG（大想成業有限公司）。蒐集的資料：您在 /checklist/ 填寫的 Email 與稱呼。用途：① 以 Email 寄送「AI 公司部門建置規劃」（此次索取的資料）；② 之後以 Email 寄送 Think BIG 的 AI 導入資訊、活動與服務介紹（行銷）。以上用途已在填表頁告知，您勾選同意並送出後即生效。利用期間：保存到您退訂或要求刪除為止。退訂後，本公司停止寄送行銷資訊，只把您的 Email 留在不再聯絡名單，用來避免再寄給您；其他資料在 14 天內刪除。退訂方式：每封信都附退訂方式（直接回覆「退訂」，或點信末連結），也可以寄信到 AI@thinkbigtw.com ，主旨寫「退訂」；退訂免費，2 個工作日內停止。退訂行銷資訊後，① 的資料（規劃本身）仍會照寄；如果這些也不要，請回覆「全部退訂」。利用地區與對象依第三節，寄信會使用 Email 寄送服務商。廣告追蹤像素（例如 Meta Pixel，經您同意後才會載入）不會收到您的 Email。Email 是必填欄位，沒有提供就無法寄送規劃。本公司處理與回覆時會使用 AI 工具，服務商見第三節。如需查詢、閱覽、取得複本、補充或更正、停止利用或刪除，請來信 AI@thinkbigtw.com ，本公司會在 14 天內處理完成並回覆。
+
+線上研討會「AI 時代的真正分水嶺」（2026/12/30 起每週三場次）： 蒐集者：Think BIG（大想成業有限公司）。報名入口有兩個：官網 /seminar/ 報名表，以及各場次的 ACCUPASS 活動頁。
+
+官網報名： 蒐集的資料：稱呼、Email、場次（必填）；公司與職稱、最想解決的問題（選填）；兩個勾選框的勾選結果、勾選時間與報名表版本。用途：① 寄送您報名那一場的研討會信件（見下方「本公司寄的信」）；② 用選填欄位整理研討會問答、了解報名者需求；③ 只有您另外勾選「願意收到 Think BIG 後續 AI 資訊」，才會以 Email 寄送 AI 導入資訊、活動與服務介紹（行銷）；沒勾選不影響報名。保存期間：沒有勾選後續資訊者，報名資料在您報名的那一場結束後 90 天內刪除；有勾選者保存到您退訂或要求刪除為止，退訂後只把 Email 留在不再聯絡名單，其他報名資料在 14 天內刪除。
+
+ACCUPASS 報名： 您在 ACCUPASS 報名後，ACCUPASS 依報名流程把報名資料提供給主辦單位，屬於間接蒐集，資料來源是 ACCUPASS。本公司從主辦後台匯出名單後只保存 Email 與場次；姓名、手機等其他欄位不存進名單，原始匯出檔匯入後即刪除。用途只有寄送該場研討會的觀看連結信與參加禮信，不用於其他行銷。Email 在該場研討會結束後 30 天刪除。報名確認與票券由 ACCUPASS 寄送；ACCUPASS 平台如何處理您的資料，依 ACCUPASS 的隱私權政策。
+
+本公司寄的信： ① 報名確認信（只寄給官網報名者，附行事曆檔）；② 開播當天下午的觀看連結信（附 YouTube 首播連結與行事曆檔）；③ 首播當晚的參加禮信（附參加禮影片，有研討會資料包時一併附上，另附重播連結與預約諮詢連結）。參加禮影片的內容包含 Think BIG 協助企業建置 AI 的方案說明與研討會參加者限定價格，這是本場研討會內容的一部分，在報名頁已先告知，每場只寄一次；沒有勾選後續資訊的人，之後不會再收到本公司的方案或優惠信件。同一個 Email 在兩個入口都報名同一場，只寄一份。
+
+不想再收到： 直接回覆任一封研討會信件寫「取消報名」或「退訂」，或寄信到 AI@thinkbigtw.com ，主旨寫「取消報名」與信末代碼；免費，2 個工作日內停止寄送本系列研討會的所有信件，同時停止行銷資訊。
+
+寄送與退訂紀錄： 為了不重複寄送、不寄給已退訂或退信的地址，本公司保存 Email 經不可逆編碼後的代碼、信種、場次與寄送時間，不含 Email 原文；寄送紀錄保存到本系列最後一場結束後 1 年，退訂紀錄依保存期間表「退訂與恢復紀錄」列保存。
+
+利用地區與對象依第三節：網站傳輸與寄信使用 Cloudflare，報名資料庫使用 Supabase，退訂回信由本公司的 Google Workspace 信箱收取。選填的「最想解決的問題」在整理研討會問答時可能使用 AI 工具（服務商見第三節），請勿填寫機密或他人的個人資料。廣告追蹤像素（例如 Meta Pixel，經您同意後才會載入）不會收到您的 Email。如需查詢、閱覽、取得複本、補充或更正、停止蒐集處理或利用、刪除，請來信 AI@thinkbigtw.com  或透過 LINE 官方帳號提出，本公司會在 14 天內處理完成並回覆。稱呼、Email、場次為官網報名的必填欄位，沒有提供就無法完成報名。
 
 首頁「我有興趣」問卷與企劃書寄送： 您在官網首頁按「我有興趣」後填寫的問卷，包括身分、常遇到的狀況、目前使用的工具、團隊人數、希望何時開始，以及 Email，會經由本網站的表單服務傳送並存放於本公司內部收件匣（相關服務商見第三節），再存進本公司內部的客戶名單。
 
@@ -40611,3 +41281,119 @@ Q5：守不住怎麼辦？
 
 THINK BIG NEWS   ·  AI 導入實測手記
     Think BIG, Make it Real!　大想成業有限公司
+
+---
+
+URL: https://thinkbigtw.com/seminar/
+
+# AI 時代的真正分水嶺｜免費線上研討會｜Think BIG
+
+免費線上研討會｜YouTube 首播
+
+# AI 時代的真正分水嶺
+
+從使用 AI 工具，到擁有自己的 AI 團隊。
+
+每週三 20:00 ｜ 首場 2026/12/30 ｜ YouTube 直播，全程免費
+
+免費報名
+
+## 你會帶走什麼
+
+- ### 看懂工具與團隊的差別
+
+從單次問答走向角色分工，認識 AI 如何接住連續的工作，以及仍需要人判斷的地方。
+
+- ### 建立工作交接的概念
+
+用任務、資料、產出與覆核四個角度，看懂一件事如何在你與 AI 團隊之間流動。
+
+- ### 找到適合開始的流程
+
+辨識重複、規則清楚、可檢查成果的工作，思考自己的第一個應用方向。
+
+## 立即報名（免費）
+
+### 報名成功
+
+報名確認信幾分鐘內會寄到你的 Email；開播當天下午寄觀看連結，首播當晚寄參加禮。沒收到請看一下垃圾郵件匣。
+
+## 常見問題
+
+研討會是免費的嗎？
+
+是，完全免費。在上方填寫報名表或至 Accupass 完成報名即可，不需要付費。
+
+在哪裡觀看？
+
+透過 YouTube 直播收看，不需要安裝任何軟體。報名後會在開播前一天和當天收到觀看連結。
+
+會有重播嗎？
+
+首播結束後影片會留在 YouTube 頻道，可以之後補看。重播連結會附在首播當晚的參加禮信裡。
+
+## 準備好了就來
+
+每週三 20:00｜YouTube 首播｜首場 2026/12/30
+
+免費報名
+
+也可以在 [Accupass 報名首場（12/30）](https://www.accupass.com/go/thinkbig-ai-1230?utm_source=website&utm_medium=seminar_page&utm_campaign=seminar-1230)
+
+---
+
+URL: https://thinkbigtw.com/en/seminar/
+
+# The Real Divide in the AI Era | Free Online Seminar | Think BIG
+
+Free Online Seminar  |  YouTube Live
+
+# The Real Divide in the AI Era
+
+From using AI tools to having your own AI team.
+
+Every Wednesday 20:00 Taiwan time  |  First session Dec 30, 2026  |  YouTube Live — Free
+
+Register Free
+
+## What You Will Take Away
+
+- ### Understand the gap between tools and a team
+
+Move beyond one-shot Q&A to role-based collaboration. See how AI handles sequential work and where human judgment still matters.
+
+- ### Build a mental model for handoffs
+
+Use four lenses — task, data, output, review — to see how work flows between you and an AI team.
+
+- ### Find the right process to start with
+
+Identify repetitive, rule-based, verifiable work and think through your first real application.
+
+## Register (Free)
+
+### You are registered
+
+Your confirmation email will arrive within a few minutes. We will email the viewing link on the afternoon of your session and the attendee gift on the evening of the premiere. If you do not see them, please check your spam folder.
+
+## FAQ
+
+Is the seminar really free?
+
+Yes, completely free. Register with the form above or on Accupass. No payment required.
+
+Where do I watch?
+
+YouTube Live. No software to install. Registrants receive a viewing-link email on the afternoon of each session.
+
+Will there be a replay?
+
+Yes. The recording stays on the Think BIG YouTube channel after the premiere, and the replay link is included in the attendee-gift email.
+
+## Join us
+
+Every Wednesday 20:00 TWN  |  YouTube Live  |  First session Dec 30, 2026
+
+Register Free
+
+Or [register the Dec 30 session on Accupass](https://www.accupass.com/go/thinkbig-ai-1230?utm_source=website&utm_medium=seminar_page_en&utm_campaign=seminar-1230)

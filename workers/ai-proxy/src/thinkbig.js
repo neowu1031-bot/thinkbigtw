@@ -329,9 +329,53 @@ export async function writeInquiry(data, env) {
     return { ok: false, status: 503, body: { error: 'receipt_unconfirmed', fallback: LINE } };
   }
 }
-async function inquiry(body, env) {
+/* ── Seminar anti-abuse (C3 2026-12-22) ─────────────────────────────────────
+ * Applied when data.scale starts with 'source=seminar-'.
+ * Uses LINE_KV (already bound) under two key namespaces:
+ *   smrl_v1:{ipHash}             — IP rate limit, 3 per 10 min (TTL 600s)
+ *   smed_v1:{hash(email+scale)}  — email+session dedup (TTL 90 days)
+ * Note: KV put is non-atomic, so burst of 2 concurrent requests might both
+ * slip through — acceptable for abuse prevention (not an exact limit).
+ * Turnstile: add env.TURNSTILE_SECRET + sitekey in HTML to enable. */
+async function seminarAntiAbuse(data, ip, env) {
+  if (!env.LINE_KV) return null; /* KV not available → skip, fail open */
+  const isSeminar = data.scale.startsWith('source=seminar-');
+  if (!isSeminar) return null;
+
+  /* Hash helper: SHA-256 → 16-char hex prefix (enough entropy for a KV key) */
+  async function h(s) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+    return Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2,'0')).join('').slice(0, 32);
+  }
+
+  /* 1. Email + session dedup: same email + same scale = same session */
+  try {
+    const dedupKey = 'smed_v1:' + await h(data.contact + '|' + data.scale);
+    const existing = await env.LINE_KV.get(dedupKey);
+    if (existing) return json({ accepted: true }); /* Idempotent — silent dedup */
+    /* Mark as registered; 90 days TTL (seminar series runs ~2 months + retention buffer) */
+    await env.LINE_KV.put(dedupKey, '1', { expirationTtl: 7776000 });
+  } catch { /* KV error → fail open */ }
+
+  /* 2. Per-IP rate limit: 3 registrations per 10 minutes */
+  if (ip && ip !== 'unknown') {
+    try {
+      const ipKey = 'smrl_v1:' + await h(ip + '|seminar');
+      const countStr = await env.LINE_KV.get(ipKey);
+      const count = countStr ? parseInt(countStr, 10) : 0;
+      if (count >= 3) return json({ error: 'rate_limited' }, 429, { 'Retry-After': '600' });
+      await env.LINE_KV.put(ipKey, String(count + 1), { expirationTtl: 600 });
+    } catch { /* KV error → fail open */ }
+  }
+
+  return null; /* No block */
+}
+
+async function inquiry(body, env, ip) {
   let data;
   try { data = validateInquiry(body); } catch (error) { return json({ error: error.message }, 400); }
+  const abuseBlock = await seminarAntiAbuse(data, ip, env);
+  if (abuseBlock) return abuseBlock;
   const r = await writeInquiry(data, env);
   return json(r.body, r.status, r.extra || {});
 }
@@ -517,7 +561,7 @@ export async function handleThinkBig(request, env) {
       if (result.body.reply) result.body.reply = filterReply(result.body.reply, 'retail').slice(0,2400);
       return json(result.body, result.status);
     }
-    if (path === '/thinkbig-inquiry') return await inquiry(body, env);
+    if (path === '/thinkbig-inquiry') return await inquiry(body, env, request.headers.get('CF-Connecting-IP') || 'unknown');
     if (path === '/thinkbig-booking-slots') return json(await bookingSlots(env));
     if (path === '/thinkbig-booking') { const ipd = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('booking:' + (request.headers.get('CF-Connecting-IP') || 'unknown'))); const ipHash = Array.from(new Uint8Array(ipd), b => b.toString(16).padStart(2, '0')).join('').slice(0, 16); const r = await createBooking(body, env, d => writeInquiry(d, env), Date.now(), ipHash); return json(r.body, r.status); }
     if (path === '/thinkbig-end-chat') return await endChat(body, env);

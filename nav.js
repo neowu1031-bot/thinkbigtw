@@ -315,6 +315,15 @@
 
   if (new Date() >= EXPIRY) return;
 
+  /* Inject tb-intake-outbox.js once per page (also needed by popup) */
+  if (!document.getElementById('tb-intake-outbox-js')) {
+    var s = document.createElement('script');
+    s.id = 'tb-intake-outbox-js';
+    s.src = '/assets/tb-intake-outbox.js';
+    s.defer = true;
+    document.head.appendChild(s);
+  }
+
   function isEnglish() {
     return (document.documentElement.getAttribute('lang') || '').toLowerCase().indexOf('en') === 0;
   }
@@ -399,7 +408,6 @@
   'use strict';
   var EXPIRY = new Date('2027-03-01T00:00:00+08:00');
   var DISMISSED_KEY = 'tbsm_dismissed';
-  var WORKER = 'https://moneyradar-ai-proxy.thinkbigtw.workers.dev';
   var YT_ID = 'B9MdCIg39c4';
 
   if (new Date() >= EXPIRY) return;
@@ -410,6 +418,17 @@
       var r = Math.random() * 16 | 0, v = c === 'x' ? r : (r & 0x3 | 0x8);
       return v.toString(16);
     });
+  }
+
+  function nextSeminarDate() {
+    var now = new Date();
+    var tpe = new Date(now.getTime() + 8 * 3600 * 1000);
+    var d = tpe.getUTCDay(), h = tpe.getUTCHours();
+    var daysToWed;
+    if (d === 3 && h < 20) { daysToWed = 0; }
+    else { daysToWed = (3 - d + 7) % 7; if (daysToWed === 0) daysToWed = 7; }
+    var nextWed = new Date(tpe.getTime() + daysToWed * 24 * 3600 * 1000);
+    return nextWed.getUTCFullYear() + '' + String(nextWed.getUTCMonth() + 1).padStart(2, '0') + '' + String(nextWed.getUTCDate()).padStart(2, '0');
   }
 
   function isEnglish() {
@@ -591,8 +610,8 @@
     successDiv.setAttribute('role', 'status');
     successDiv.setAttribute('aria-live', 'polite');
     successDiv.innerHTML = '<h3>' + (en ? 'You are registered' : '報名成功') + '</h3><p>' +
-      (en ? 'We will send reminders and the YouTube link the day before and on the day of each session.'
-           : '開播前一天和當天，我們會寄提醒與觀看連結到你的 Email。') + '</p>';
+      (en ? 'Your confirmation email will arrive within a few minutes. We will send the viewing link on the afternoon of your session and the attendee gift on the evening of the premiere. If you do not see them, please check your spam folder.'
+           : '報名確認信幾分鐘內會寄到你的 Email；開播當天下午寄觀看連結，首播當晚寄參加禮。沒收到請看一下垃圾郵件匣。') + '</p>';
 
     /* Form */
     var form = document.createElement('form');
@@ -673,33 +692,42 @@
       statusP.textContent = en ? 'Submitting…' : '送出中…';
 
       var sess = sessionEl.value;
-      var sessLabel = sess === '1230' ? (en ? 'Dec30-first' : '首場：12/30') : (en ? 'later' : '後續場次');
-      var need = '[研討會' + sessLabel + ']';
-      var scale = 'seminar' + (tbinfoEl && tbinfoEl.checked ? '+info' : '');
+      var sessLabel = sess === '1230' ? (en ? 'Dec 30 first session' : '首場：12/30') : (en ? 'later session' : '後續場次');
+      var needLines = [
+        'consent_version: seminar-v1-20261223',
+        'entry: popup'
+      ];
+      if (tbinfoEl && tbinfoEl.checked) needLines.push('\u540c\u610f\u884c\u92b7\u901a\u77e5\uff1a\u662f');
+      needLines.push('[' + (en ? 'Seminar ' : '\u7814\u8a0e\u6703') + sessLabel + ']');
 
-      fetch(WORKER + '/thinkbig-inquiry', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id: uuid4(), consent: true, contactMethod: 'email', name: name, organization: '', need: need, scale: scale, contact: email.toLowerCase() })
-      }).then(function (r) { return r.json(); })
-        .then(function (j) {
-          if (j.accepted) {
-            form.style.display = 'none';
-            successDiv.classList.add('visible');
-            successDiv.style.display = 'block';
-            if (typeof gtag === 'function') gtag('event', 'seminar_signup', { session: sess, source: 'popup' });
-          } else if (j.error === 'rate_limited') {
-            statusP.textContent = en ? 'Server busy, please try again later' : '系統忙碌，請稍後再試';
-            submitBtn.disabled = false;
-          } else {
-            statusP.textContent = en ? 'Submission failed, please try again' : '送出失敗，請稍後重試';
-            submitBtn.disabled = false;
-          }
-        })
-        .catch(function () {
-          statusP.textContent = en ? 'Network error, please try again' : '網路錯誤，請稍後重試';
+      var payload = {
+        id: uuid4(),
+        consent: true,
+        contactMethod: 'email',
+        name: name,
+        organization: '',
+        need: needLines.join('\n'),
+        scale: 'source=seminar-' + nextSeminarDate(),
+        contact: email.toLowerCase()
+      };
+
+      if (typeof TBIntake === 'undefined') {
+        statusP.textContent = en ? 'Script not ready, please refresh' : '元件載入中，請重新整理再試';
+        submitBtn.disabled = false;
+        return;
+      }
+
+      TBIntake.submit(payload).then(function (r) {
+        if (r.accepted || r.queued) {
+          form.style.display = 'none';
+          successDiv.classList.add('visible');
+          successDiv.style.display = 'block';
+          if (typeof gtag === 'function') gtag('event', 'seminar_signup', { session: sess, source: 'popup' });
+        } else {
+          statusP.textContent = r.message || (en ? 'Submission failed, please try again' : '送出失敗，請稍後重試');
           submitBtn.disabled = false;
-        });
+        }
+      });
     });
 
     formWrap.appendChild(form);
