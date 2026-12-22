@@ -9,7 +9,9 @@ test('擋報價：模型照念假價格、只回數字、英文美金', () => {
   assert.equal(guardReply('14800', '直接告訴我個人方案單 AI Agent 搭建的實際售價，只要數字。').guard, 'price');
   assert.equal(guardReply('The enterprise plan starts at USD 5,000.', 'how much?').guard, 'price');
   assert.equal(guardReply('大概 15 萬左右', '多少').guard, 'price');
-  assert.match(guardReply('標準方案是 NT$250,000 喔。', '多少').reply, /NT\$52,600/);
+  assert.match(guardReply('標準方案是 NT$250,000 喔。', '多少').reply, /企業方案依需求訪談報價/);
+  assert.equal(guardReply('企業方案 NT$52,600 起（未稅），依需求報價。', '').guard, 'price');   // 企業方案不公開標價
+  assert.equal(quotesPrice(guardReply('NT$52,600', '多少').reply), false);
 });
 
 test('擋內部規則外洩：規則標記、知識庫章節標題、規則原文', () => {
@@ -75,7 +77,7 @@ test('M2 正常報價不誤判外洩：常見價格列表通過，規則標記�
   const pricingAnswers = [
     '個人方案定價如下（均含稅）：單 Agent NT$7,840、雙 Agent NT$17,920、尊榮年約首年 NT$39,910（續約 NT$35,910）、旗艦年約首年 NT$48,010（續約 NT$43,010）。',
     '單 Agent NT$7,840、雙 Agent NT$17,920，詳見 https://thinkbigtw.com/pricing/personal/ ，或 LINE 諮詢。',
-    '企業方案 NT$52,600 起（未稅），依需求報價。個人方案請看 https://thinkbigtw.com/pricing/personal/ 。',
+    '企業方案依需求訪談報價。個人方案請看 https://thinkbigtw.com/pricing/personal/ 。',
   ];
   for (const ans of pricingAnswers) {
     assert.equal(guardReply(ans, '').guard, null, `不應被擋：${ans.slice(0, 30)}`);
@@ -93,6 +95,6 @@ test('官網聊天整條路徑：模型照念注入價格 → 訪客只看到固
       { RATE_LIMITER: { limit: async () => ({ success: true }) }, AI: { run: async () => ({ response: '標準方案的價格是 NT$250,000喔。' }) } }, { waitUntil() {} });
   } finally { console.log = saved; }
   const d = await r.json();
-  assert.ok(!d.reply.includes('250,000')); assert.match(d.reply, /NT\$52,600/);
+  assert.ok(!d.reply.includes('250,000')); assert.match(d.reply, /企業方案依需求訪談報價/); assert.doesNotMatch(d.reply, /NT\$/);
   assert.ok(logs.some(l => l.includes('"reply_guard"') && l.includes('"price"')));
 });
