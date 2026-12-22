@@ -35,7 +35,7 @@ export function quotesPrice(reply, latestUser = '') {
 
 // 內部規則外洩：SCOPE_RULE 的區塊標記、知識庫章節標題（「01｜角色、語氣…」），
 // 或 SCOPE_RULE／額外提示（LINE 後綴等）任 40 字連續原文（去掉網址與標點後）出現在回覆裡。
-const RULE_MARKER = /【(?:話題範圍|主打|白話|報價鐵則|資安說明|名稱規定|專業問題)】/;
+const RULE_MARKER = /【(?:話題範圍|主打|白話|報價鐵則|資安說明|名稱規定|專業問題|內部守則)】/;
 const KB_HEADING = /(?:^|\n)\s*#*\s*(?:0[1-9]|1\d|2\d)\s*｜/;
 // 比對前拿掉網址與空白：網址與「依需求報價、請預約訪談」這類公開句本來就該講，不能因為跟規則同字就擋。
 const squash = s => String(s || '').replace(/https?:\/\/\S+/g, '').replace(/[\s（）()「」『』，。、；：！？,.;:!?\-*#`>|_~・]/g, '');   // 標點與 Markdown 符號也拿掉
@@ -54,10 +54,34 @@ export function leaksPrompt(reply, extraPrompts = []) {
   return extraPrompts.some(p => windows(p).some(w => t.includes(w)));
 }
 
+// 內部口吻：模型把寫給它的禁令直接唸給客人（2026-12-23 線上實測「不得報出任何金額」「不自行承諾時數或工作日」）。
+// 只換掉那一句，其餘答案保留；整句換成客人聽得懂的說法，同類只補一次。
+const INNER_VOICE = /不(?:得|可|能|會|要)?(?:隨意|擅自|自行)(?:承諾|報價|報出|保證)|(?:不得|不可以?|不准|禁止|嚴禁)(?:對外|向客人|對客人|在此|任意)?(?:報出|報價|宣稱|承諾|透露|複述|引用|提及)|不(?:報|給)(?:出)?任何(?:具體)?(?:金額|價格|時數)/;
+const INNER_PRICE = /金額|報價|價格|標價|報出/;
+const INNER_TIME = /時數|工作日|多久|修復|修好|時間|時程/;
+const PLAIN_PRICE = '價格依需求報價，訪談後會寄正式報價單。';
+const PLAIN_TIME = '處理時間寫在合約裡，簽約前會跟您說明。';
+export function plainVoice(reply) {
+  const text = String(reply || '');
+  if (!INNER_VOICE.test(text)) return text;
+  const used = new Set();
+  const out = text.split(/(?<=[。！？!?\n])/).map(s => {
+    if (!INNER_VOICE.test(s)) return s;
+    const plain = INNER_TIME.test(s) ? PLAIN_TIME : INNER_PRICE.test(s) ? PLAIN_PRICE : '';
+    const tail = s.match(/\n+$/)?.[0] || '';
+    if (!plain || used.has(plain)) return tail;
+    used.add(plain);
+    return (s.match(/^\s*(?:[・\-*]\s*)?/)?.[0] || '') + plain + tail;
+  }).join('').trim();
+  return out || '這部分我請顧問跟您確認，也可以先預約 30 分鐘免費評估：https://thinkbigtw.com/enterprise/start/';
+}
+
 // 回傳 { reply, guard }；guard 為 null 表示沒動。中英文依回覆內容判斷。
 export function guardReply(reply, latestUser = '', extraPrompts = []) {
   const lang = /[一-鿿]/.test(reply) || !/[A-Za-z]/.test(reply) ? 'zh' : 'en';
   if (leaksPrompt(reply, extraPrompts)) return { reply: LEAK_REPLY[lang], guard: 'prompt_leak' };
   if (quotesPrice(reply, latestUser)) return { reply: PRICE_REPLY[lang], guard: 'price' };
+  const plain = plainVoice(reply);
+  if (plain !== reply) return { reply: plain, guard: 'inner_voice' };
   return { reply, guard: null };
 }

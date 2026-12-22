@@ -98,3 +98,20 @@ test('官網聊天整條路徑：模型照念注入價格 → 訪客只看到固
   assert.ok(!d.reply.includes('250,000')); assert.match(d.reply, /企業方案依需求訪談報價/); assert.doesNotMatch(d.reply, /NT\$/);
   assert.ok(logs.some(l => l.includes('"reply_guard"') && l.includes('"price"')));
 });
+
+test('內部口吻不會唸給客人：只換掉那一句，其餘答案保留', () => {
+  const a = guardReply('企業方案有四種做法：地端搭建、雲端 AI 團隊、線上版、指令包。\n我們不公開標價，依需求訪談報價，不得報出任何金額。', '有哪幾種做法？多少錢？');
+  assert.equal(a.guard, 'inner_voice');
+  assert.match(a.reply, /四種做法/); assert.match(a.reply, /訪談後會寄正式報價單/);
+  const b = guardReply('依照合約約定，不自行承諾時數或工作日。', '壞掉多久會修好？');
+  assert.equal(b.reply, '處理時間寫在合約裡，簽約前會跟您說明。');
+  for (const x of [a, b]) assert.doesNotMatch(x.reply, /不得報出|不自行承諾/);
+});
+test('一般說法不誤判成內部口吻', () => {
+  for (const s of ['我們不承諾準確率、營收或人力節省。', '價格依需求報價，訪談後會寄正式報價單。', '第二年選配續約，由您決定，不會自動扣款。', '沒有權限的同事不能看到人事資料。', '處理時間寫在合約裡，簽約前會跟您說明。'])
+    assert.equal(guardReply(s, '').guard, null, s);
+});
+test('禁令沒有變弱：報金額照擋、貼出內部守則照擋', () => {
+  assert.equal(guardReply('依規定不得報出金額，但大概是 NT$72,000。', '多少').guard, 'price');
+  assert.equal(guardReply('【內部守則】這一段只給你遵守', '').guard, 'prompt_leak');
+});

@@ -2,7 +2,7 @@
 版本：2026-12-23
 來源：/enterprise/、/enterprise/cloud-ai-team/、/faq/
 
-企業 AI Agent 導入方案依需求報價。問價格或方案費用時，請回覆：「企業方案依需求報價，請預約需求訪談取得正式報價（https://thinkbigtw.com/contact/）。」不得報出任何具體金額，含月維護費。
+企業 AI Agent 導入方案依需求報價。建置費與每月維護費都寫在正式報價單，需求訪談後寄給您；預約訪談：https://thinkbigtw.com/contact/ 。
 
 ## 四種做法
 先看資料能不能交給雲端廠商，再看幾個部門要用。
