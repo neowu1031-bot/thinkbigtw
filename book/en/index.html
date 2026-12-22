@@ -3,7 +3,9 @@
 <title>I'd like to learn more — Think BIG</title><meta name="description" content="Leave your contact details and we'll get back to you within 4 hours. No spam lists, no cold calls.">
 <link rel="canonical" href="https://thinkbigtw.com/book/en/">
 <meta name="robots" content="noindex,follow">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-7V41XYLLP5"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-7V41XYLLP5');</script>
+<script>if(new URLSearchParams(location.search).has('tb_qa')||navigator.webdriver)window['ga-disable-G-7V41XYLLP5']=true;</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7V41XYLLP5"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}/*tb-consent*/(function(){var D='denied',G='granted',c=null;gtag('consent','default',{ad_storage:D,ad_user_data:D,ad_personalization:D,analytics_storage:D,wait_for_update:500,region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('consent','default',{ad_storage:G,ad_user_data:G,ad_personalization:G,analytics_storage:G});gtag('set','ads_data_redaction',true);try{c=localStorage.getItem('tb_consent')}catch(e){}if(c===G||c===D)gtag('consent','update',{ad_storage:c,ad_user_data:c,ad_personalization:c,analytics_storage:c});var s=document.createElement('script');s.src='/assets/consent.js';s.async=true;document.head.appendChild(s);})();gtag('js',new Date());gtag('config','G-7V41XYLLP5',{page_location:location.origin+location.pathname});</script>
 <link rel="icon" href="/favicon.ico" sizes="32x32 48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/generated/site-38f3dfda8781.css">
 <style>
@@ -83,8 +85,9 @@
 <div class="book-privacy">
 <p>We will only contact you through the channel you select. We will not add you to any marketing or newsletter list.</p>
 <p><strong>Privacy notice</strong> (Taiwan Personal Data Protection Act, Article 8): The data collector is Think BIG Co., Ltd. (Taiwan Business ID 62136066). The purpose is to respond to and handle this enquiry. We collect your name, email, preferred contact channel and handle, preferred contact times, and what you would like to know.</p>
-<p>Your data is kept until this enquiry is completed or you ask us to delete it. It is used in Taiwan and in the server locations of our processors Cloudflare (website delivery) and Supabase (database), only by us and these processors to contact you. We do not sell it or share it with any other third party.</p>
+<p>Your data is kept for 2 years from the date you submit it and then deleted; you may ask us to delete it earlier at any time (same as the website-enquiry row of the retention table in our <a href="/privacy.html">Privacy Policy</a>). It is used in Taiwan and in the server locations of our processors Cloudflare (website delivery) and Supabase (database), only by us and these processors to contact you. We do not sell it or share it with any other third party.</p>
 <p>You may ask to access, view, receive a copy of, supplement or correct, stop the processing or use of, or delete your data: email <a href="mailto:AI@thinkbigtw.com">AI@thinkbigtw.com</a> or message our <a href="https://lin.ee/n5KW430" target="_blank" rel="noopener">LINE Official Account</a>; we reply within 14 days. Name and email are required — without them we cannot reply to you. All other fields are optional. See our <a href="/privacy.html">Privacy Policy</a> for full details.</p>
+<label class="book-consent" style="display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.7"><input type="checkbox" id="book-consent" name="consent" required style="margin-top:5px;width:17px;height:17px"> I have read the privacy notice above and agree that Think BIG may collect and use my data to respond to this enquiry.</label>
 </div>
 
 <div>
@@ -93,7 +96,7 @@
 </div>
 
 </form>
-<div class="book-success" id="book-success" aria-live="polite" role="status">
+<div class="book-success" id="book-success" tabindex="-1" aria-live="polite" role="status">
 <h2>Received — we'll be in touch within 4 hours.</h2>
 <p>For urgent matters, reach us directly at <a href="mailto:AI@thinkbigtw.com">AI@thinkbigtw.com</a> or via our <a href="https://lin.ee/n5KW430" target="_blank" rel="noopener">LINE Official Account</a>.</p>
 </div>
@@ -153,6 +156,7 @@
     if (!nameVal) { setStatus('Please enter your name.', true); form.elements['name'].focus(); return; }
     if (!emailVal || !/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(emailVal)) { setStatus('Please enter a valid email address.', true); form.elements['email'].focus(); return; }
     if (!preferVal) { setStatus('Please select a preferred contact method.', true); form.querySelector('[name="prefer_method"]').focus(); return; }
+    if (!document.getElementById('book-consent').checked) { setStatus('Please tick the privacy consent box so we can reply to you.', true); document.getElementById('book-consent').focus(); return; }
 
     var organization = '';
     if (preferVal === 'email_only') { organization = 'Email only (EN)'; }
@@ -162,7 +166,9 @@
     var need = 'Available: ' + (slots.length ? slots.map(function(s){ return slotLabels[s] || s; }).join(', ') : 'not specified');
     if (timeNote) need += '. Note: ' + timeNote;
 
-    var scale = inquiryVal ? inquiryVal.slice(0, 120) : 'pending';
+    // AEGIS D4 20261222: scale is the source marker read by CRM/webinar_mail; keep it fixed and put visitor text in need.
+    if (inquiryVal) need = ('Wants to know: ' + inquiryVal.slice(0, 120) + '\n' + need);
+    var scale = 'source=book-contact-en';
 
     var payload = {
       id: crypto.randomUUID(), consent: true, contactMethod: 'email',
@@ -184,7 +190,8 @@
         var res = await fetch(ENDPOINT + '/thinkbig-inquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), signal: controller.signal });
         clearTimeout(timer);
         if (!res.ok) {
-          if (res.status === 429) { setStatus('Too many attempts. Please try again later or contact us via LINE.', true); return; }
+          if (res.status === 429) { submitBtn.disabled = false; setStatus('Too many attempts. Please try again later or contact us via LINE.', true); return; }
+          if ([400, 409].includes(res.status)) { submitBtn.disabled = false; setStatus('Some details could not be accepted. Please check and retry, or contact us at AI@thinkbigtw.com.', true); return; }
           throw new Error('server_' + res.status);
         }
         var result = await res.json();

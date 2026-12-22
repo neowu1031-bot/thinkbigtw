@@ -3,7 +3,9 @@
 <title>我想了解，請與我聯絡｜Think BIG</title><meta name="description" content="告訴我們你的基本資訊，4 小時內主動與你聯繫，不限聯絡方式，不加入廣告名單。">
 <link rel="canonical" href="https://thinkbigtw.com/book/">
 <meta name="robots" content="noindex,follow">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-7V41XYLLP5"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-7V41XYLLP5');</script>
+<script>if(new URLSearchParams(location.search).has('tb_qa')||navigator.webdriver)window['ga-disable-G-7V41XYLLP5']=true;</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7V41XYLLP5"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}/*tb-consent*/(function(){var D='denied',G='granted',c=null;gtag('consent','default',{ad_storage:D,ad_user_data:D,ad_personalization:D,analytics_storage:D,wait_for_update:500,region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('consent','default',{ad_storage:G,ad_user_data:G,ad_personalization:G,analytics_storage:G});gtag('set','ads_data_redaction',true);try{c=localStorage.getItem('tb_consent')}catch(e){}if(c===G||c===D)gtag('consent','update',{ad_storage:c,ad_user_data:c,ad_personalization:c,analytics_storage:c});var s=document.createElement('script');s.src='/assets/consent.js';s.async=true;document.head.appendChild(s);})();gtag('js',new Date());gtag('config','G-7V41XYLLP5',{page_location:location.origin+location.pathname});</script>
 <link rel="icon" href="/favicon.ico" sizes="32x32 48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/generated/site-ed7682925605.css">
 <style>
@@ -72,8 +74,9 @@
 <div class="book-privacy">
 <p>我們只用你選的方式聯絡你，不會把你加入任何廣告或電子報名單。</p>
 <p><strong>個資告知</strong>（個人資料保護法第 8 條）：蒐集者為大想成業有限公司（Think BIG）。目的是回覆並處理你這次的諮詢。蒐集的資料有：稱呼、Email、偏好聯絡管道與帳號、方便聯繫時段、你想了解的內容。</p>
-<p>資料保存到這次諮詢目的完成或你請求刪除為止。利用地區為台灣，以及受託處理者 Cloudflare（網站傳輸）、Supabase（資料庫）的伺服器所在地；只由本公司與上述受託處理者用於聯繫你，不出售、不提供其他第三人。</p>
+<p>資料自送出日起保存 2 年，期滿刪除；你也可以隨時要求提早刪除（與<a href="/privacy.html">隱私權政策</a>保存期間表「官網詢問」列相同）。利用地區為台灣，以及受託處理者 Cloudflare（網站傳輸）、Supabase（資料庫）的伺服器所在地；只由本公司與上述受託處理者用於聯繫你，不出售、不提供其他第三人。</p>
 <p>你可以請求查詢、閱覽、複製、補充或更正、停止處理或利用、刪除你的資料：寄信至 <a href="mailto:AI@thinkbigtw.com">AI@thinkbigtw.com</a> 或透過 <a href="https://lin.ee/n5KW430" target="_blank" rel="noopener">LINE 官方帳號</a>提出，14 天內回覆。稱呼與 Email 為必填，未提供就無法回覆你；其他欄位可不填。完整說明見<a href="/privacy.html">隱私權政策</a>。</p>
+<label class="book-consent" style="display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.7"><input type="checkbox" id="book-consent" name="consent" required style="margin-top:5px;width:17px;height:17px;accent-color:var(--rose)"> 我已閱讀上方個資告知，同意 Think BIG 為回覆這次諮詢蒐集與利用我的資料。</label>
 </div>
 
 <div class="book-actions">
@@ -82,7 +85,7 @@
 </div>
 
 </form>
-<div class="book-success" id="book-success" aria-live="polite" role="status">
+<div class="book-success" id="book-success" tabindex="-1" aria-live="polite" role="status">
 <h2>已收到，4 小時內主動聯繫你。</h2>
 <p>若有緊急需求，也可直接透過 <a href="https://lin.ee/n5KW430" target="_blank" rel="noopener">LINE 官方帳號</a>或 <a href="mailto:AI@thinkbigtw.com">AI@thinkbigtw.com</a> 聯繫。</p>
 </div>
@@ -165,6 +168,7 @@
     if (!nameVal) { setStatus('請填寫稱呼。', true); form.elements['name'].focus(); return; }
     if (!emailVal || !/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(emailVal)) { setStatus('Email 格式不正確，請重新確認。', true); form.elements['email'].focus(); return; }
     if (!preferVal) { setStatus('請選擇偏好聯絡管道。', true); form.querySelector('[name="prefer_method"]').focus(); return; }
+    if (!document.getElementById('book-consent').checked) { setStatus('請先勾選同意個資告知，我們才能回覆你。', true); document.getElementById('book-consent').focus(); return; }
 
     // Build organization field (contact preference)
     var organization = '';
@@ -181,7 +185,9 @@
     if (timeNote) need += '。備註：' + timeNote;
 
     // Build scale field (inquiry text)
-    var scale = inquiryVal ? inquiryVal.slice(0, 120) : '待確認';
+    // AEGIS D4 20261222：scale 是下游（CRM／webinar_mail）判斷來源的欄位，只放固定標記；訪客文字放 need，避免打出 source= 標記就進名單。
+    if (inquiryVal) need = ('想了解：' + inquiryVal.slice(0, 120) + '\n' + need);
+    var scale = 'source=book-contact';
 
     var payload = {
       id: crypto.randomUUID(),
@@ -213,8 +219,8 @@
         });
         clearTimeout(timer);
         if (!res.ok) {
-          if (res.status === 429) { setStatus('送出次數較多，請稍後再試，或' + fallbackLink(), true); return; }
-          if ([400, 409].includes(res.status)) { setStatus('送出資料有誤，請確認後重試，或' + fallbackLink(), true); return; }
+          if (res.status === 429) { submitBtn.disabled = false; setStatus('送出次數較多，請稍後再試，或' + fallbackLink(), true); return; }
+          if ([400, 409].includes(res.status)) { submitBtn.disabled = false; setStatus('送出資料有誤，請確認後重試，或' + fallbackLink(), true); return; }
           throw new Error('server_' + res.status);
         }
         var result = await res.json();
