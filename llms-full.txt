@@ -1840,19 +1840,67 @@ These are example features. What you get is decided after an interview and an as
 
 Business includes an AI readiness check: with your company's written consent, and after your company has informed its employees, we take stock of software usage time and file types on computers, without reading content or recording passwords, to find where AI is worth starting. Raw data is analyzed locally on your computers and never uploaded to the cloud; reports are aggregated by department with no individual names; employees may opt out.
 
-## What you receive
+## What each department receives
 
-- A tutorial video made for your setup, with narration : recorded around your actual configuration, showing you how to use it day to day.
+A system nobody knows how to use is no better than no system. So for every full build, training is written into the delivery list, and you sign off each item on that list. Start by checking whether your data can go to a cloud provider, then count how many departments will use it. That tells you which option fits.
 
-- A PDF user manual : step-by-step operation and common questions, with a "Follow us" page at the end (LINE, Instagram, Facebook, website).
+### On-premises build: a local model on your company's own computers
+
+- One tutorial video per department : recorded on your actual setup, showing one skill at a time, with measured response times.
+
+- One user guide per department : commands, examples and common questions.
+
+- One on-site training session : we agree on the length around your schedule. Travel is included in the quote and not charged separately; we only discuss extra cost if you reschedule at short notice or ask for an additional session.
+
+### [Cloud AI Team](https://thinkbigtw.com/enterprise/cloud-ai-team/): 3 or more departments (best for 12 or more people)
+
+- One tutorial video and one user guide per department : same content as above.
+
+- One online training session : all departments together; the 6-department plan can be split into two sessions. Online only; on-site training is not available for overseas clients.
+
+- Monthly maintenance : required, minimum 6 billing periods (6 months), with the fee listed in your quote.
+
+### [Cloud AI Team](https://thinkbigtw.com/enterprise/cloud-ai-team/): 2-department online plan (best for up to 11 people)
+
+- One tutorial video and one user guide per department : same content as above.
+
+- Online training : on-site training is not included and can be added as an option. Online only for overseas clients.
+
+- Monthly maintenance : required, minimum 6 billing periods (6 months), with the fee listed in your quote.
+
+### Cloud skill pack: standard skills only, to try one department first
+
+- One remote installation and test run : 1 computer, 1 AI tool and the standard skills for 1 department. Choose one AI tool: Claude Code, Codex or Google's command-line tool.
+
+- One written user guide and one test-run record : tutorial videos, online training, on-site training and customization to your workflow are not included.
+
+For all three cloud options, you pay AI platform subscriptions and usage fees directly to the platform; they are not part of our service fee. Claude Code is a trademark of Anthropic, Codex is a trademark of OpenAI, and Google is a trademark of Google LLC. Think BIG is an independent service provider and is not affiliated with, sponsored by or endorsed by these companies.
+
+## Cloud or on-premises? Start with your data
+
+Answer one question first: can the data you want AI to handle be given to a cloud provider? Your data may be sent outside Taiwan.
+
+- Yes : look at cloud first. You do not need to buy equipment to run a model; platform subscriptions and usage fees are separate.
+
+- No, because of regulations or a contract : on-premises fits. The model runs on your company's own computers. You provide the equipment, and we go over the specifications in the assessment.
+
+- Both kinds of data : use cloud and on-premises together. One initial review and one round of training cover both.
+
+- Not sure : do not upload it yet. Ask your legal team or the competent authority first.
+
+Who should check first : contractors on government projects whose contracts restrict where data is processed; healthcare providers with medical records; financial and insurance companies with customer data; and R&D teams bound by confidentiality agreements with their clients. These are examples and do not mean a whole industry cannot use the cloud; some data can be used there with approval or when conditions are met. If you confirm the data cannot go to the cloud, on-premises fits.
+
+Regulations for reference (checked 2026-12-23): Article 8 of Taiwan's [regulations on electronic medical records in medical institutions](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0020121) (text in Chinese); Articles 17 to 19 of the [Regulations Governing Internal Operating Systems and Procedures for the Outsourcing of Financial Institution Operation](https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=G0380200); and Articles 16 to 18 of the [Regulations Governing Internal Operating Systems and Procedures for the Outsourcing of Insurance Enterprise Operation](https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=G0390096). This section is not legal advice.
+
+Still not sure? [Book a free 30-minute assessment](https://thinkbigtw.com/en/enterprise/start/). We will sort your data by type with you, and you do not need to give us any files.
 
 ## How it is delivered
 
-- Remote installation + tutorial videos (operating manual included).
+- Mainly remote installation. Tutorial videos, user guides and training depend on the option you choose; see "What each department receives" above. Where on-site training is included, travel is included in the quote and not charged separately.
 
-- Built mainly for Apple silicon Macs; other devices can be assessed.
+- On-premises builds are mainly for Apple silicon Macs; other devices can be assessed.
 
-- Limitation: the host machine must stay on and not go to sleep; schedules, sentinels and push messages only work while the host is online.
+- On-premises limitation: the host machine must stay on and not go to sleep; schedules, sentinels and push messages only work while the host is online.
 
 - Scope and starting price are confirmed in a needs interview; you are welcome to book one first.
 
@@ -18567,19 +18615,67 @@ Think BIG 幫公司遠端安裝多部門 AI Agent：公司文件建知識庫，�
 
 企業方案包含 AI 導入健檢：經貴公司書面同意並由貴公司告知員工，盤點電腦上的軟體使用時間與檔案類型，不讀內容、不記錄密碼，找出 AI 最值得先做的事。原始資料只在貴公司電腦本地分析、不上傳雲端；報告以部門彙整、不列個人姓名；員工可選擇不參加。
 
-## 交付內容
+## 交付內容：每個部門會拿到什麼
 
-- 客戶專屬教學影片（含旁白） ：依你的實際設定錄製，教你日常怎麼用。
+裝好卻沒人會用，等於沒裝。所以整套搭建的方案，教學都寫進交付清單，照清單逐項驗收。先看資料能不能交給雲端廠商，再看有幾個部門要用，就知道你是哪一種。
 
-- PDF 使用手冊 ：操作步驟與常見問題，最後一頁附「追蹤我們」頁（LINE、Instagram、Facebook、官網）。
+### 地端搭建：本地大模型裝在公司自己的電腦
+
+- 每個部門一支教學影片 ：照你的實際設定錄，逐項技能示範，標出實測的回答時間。
+
+- 每個部門一份使用說明文件 ：指令、範例、常見問題。
+
+- 一次現場教學 ：時長依你方便安排的時間討論。交通費含在報價內，不另外收；只有你臨時改期或指定加場，才另外討論費用。
+
+### [雲端 AI 團隊](https://thinkbigtw.com/enterprise/cloud-ai-team/)：3 個部門以上（適合 12 人以上）
+
+- 每個部門一支教學影片、一份使用說明文件 ：內容同上。
+
+- 一次現場教學 ：所有部門合併一場；6 個部門的方案可以分兩場。交通費含在報價內，不另外收；只有你臨時改期或指定加場，才另外討論費用。
+
+- 每月維護 ：必須搭配，最短 6 期（6 個月），費用列在報價單。
+
+### [雲端 AI 團隊](https://thinkbigtw.com/enterprise/cloud-ai-team/)：2 個部門線上版（適合 11 人以下）
+
+- 每個部門一支教學影片、一份使用說明文件 ：內容同上。
+
+- 線上教學 ：不含現場教學，需要的話可以另外選購。
+
+- 每月維護 ：必須搭配，最短 6 期（6 個月），費用列在報價單。
+
+### 雲端指令包投放：只裝標準技能，先試一個部門
+
+- 一次遠端安裝與試跑 ：1 台電腦、1 個 AI 工具、1 個部門的標準技能。AI 工具從 Claude Code、Codex、Google 命令列工具裡選一個。
+
+- 一份文字使用說明、一份試跑紀錄 ：不含教學影片、線上教學和現場教學，也不含依公司流程客製。
+
+以上三種雲端做法，AI 平台的訂閱費與用量費都由你直接付給平台，不含在我們的服務費裡。Claude Code 為 Anthropic 之商標，Codex 為 OpenAI 之商標，Google 為 Google LLC 之商標；Think BIG 為獨立服務商，與上述公司無合作、贊助或背書關係。
+
+## 雲端還是地端，先看資料
+
+先回答一題：要交給 AI 的資料，能不能交給雲端廠商處理？資料可能會送到境外。
+
+- 可以 ：先看雲端，不用買跑模型的設備，平台訂閱與用量費另計。
+
+- 依規定或合約不能交 ：適合地端。模型在公司自己的電腦上運算，設備自備，規格在評估時一起看。
+
+- 兩種都有 ：雲端和地端並用，盤點和教學合併做一次。
+
+- 不確定 ：先不要上傳，問過法務或主管機關再決定。
+
+哪些單位要先查清楚 ：承接政府標案、合約限制資料處理地點的廠商；有病歷的醫療院所；有客戶資料的金融與保險業；和客戶簽了保密約定的研發單位。這些是舉例，不代表整個行業都不能用雲端，有些資料經核准或符合條件後可以。查過確定不能交的，就適合地端。
+
+法規可參考（查詢日 2026-12-23）：[醫療機構電子病歷製作及管理辦法第 8 條](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0020121)、[金融機構作業委託他人處理內部作業制度及程序辦法第 17 至 19 條](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0380200)、[保險業作業委託他人處理內部作業制度及程序辦法第 16 至 18 條](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0390096)。本段不是法律意見。
+
+還是分不出來，[預約 30 分鐘免費評估](https://thinkbigtw.com/enterprise/start/)，陪你按資料類型分一次，評估時不用給我們檔案。
 
 ## 交付方式
 
-- 遠端安裝＋教學影片（另附操作手冊）。
+- 以遠端安裝為主；教學影片、使用說明文件與教學方式，依你選的做法，見上方「交付內容」。有現場教學的，交通費含在報價內，不另外收。
 
-- 設備以 Apple 晶片 Mac 為主，其他設備可評估。
+- 地端搭建的設備以 Apple 晶片 Mac 為主，其他設備可評估。
 
-- 限制：主機要開著、不能睡眠，排程、哨兵與推播都靠主機在線才會運作。
+- 地端搭建的限制：主機要開著、不能睡眠，排程、哨兵與推播都靠主機在線才會運作。
 
 - 範圍與起價以需求訪談確認，歡迎先預約。
 
