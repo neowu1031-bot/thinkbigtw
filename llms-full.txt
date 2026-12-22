@@ -1876,6 +1876,8 @@ A system nobody knows how to use is no better than no system. So for every full 
 
 For all three cloud options, you pay AI platform subscriptions and usage fees directly to the platform; they are not part of our service fee. Claude Code is a trademark of Anthropic, Codex is a trademark of OpenAI, and Google is a trademark of Google LLC. Think BIG is an independent service provider and is not affiliated with, sponsored by or endorsed by these companies.
 
+If you are based in Taiwan and want on-site training, please indicate it in the [requirements form](https://thinkbigtw.com/en/enterprise/start/).
+
 ## Cloud or on-premises? Start with your data
 
 Answer one question first: can the data you want AI to handle be given to a cloud provider? Your data may be sent outside Taiwan.
@@ -2251,7 +2253,7 @@ Working hours
 
 ## What time zone do you work in?
 
-Taiwan Standard Time (UTC+8). Work is done remotely and in writing; we do not offer on-site visits, video or phone support.
+Taiwan Standard Time (UTC+8). Work is done remotely and in writing; we do not offer on-site visits, video or phone support, except for the online training session included in a plan.
 
 How we deliver
 

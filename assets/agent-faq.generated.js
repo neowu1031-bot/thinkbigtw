@@ -37,18 +37,28 @@ window.TB_AGENT_FAQ = [
   },
   {
     "id": "11",
-    "question": "企業方案多少錢？",
-    "answer": "企業方案依需求報價，請預約需求訪談（https://thinkbigtw.com/contact/）取得正式報價。三種方案（入門／標準／完整）均含客製教學影片與第一年維護服務。"
+    "question": "企業方案有哪些？",
+    "answer": "地端搭建、雲端 AI 團隊（3 部門以上/2 部門線上版）、雲端指令包投放，詳見 https://thinkbigtw.com/enterprise/"
   },
   {
     "id": "11",
-    "question": "續約怎麼算？",
-    "answer": "第二年選配續約費用依方案報價（含稅），客戶自決不自動扣款。"
+    "question": "有沒有現場教學？",
+    "answer": "地端搭建與雲端 AI 團隊 3 部門以上含一次現場教學。2 部門線上版含線上教學，不含現場（可另購）。雲端指令包不含教學。"
+  },
+  {
+    "id": "11",
+    "question": "交通費誰付？",
+    "answer": "現場教學的交通費含在報價內，不另外收。"
+  },
+  {
+    "id": "11",
+    "question": "海外能不能到場？",
+    "answer": "海外客戶只提供線上教學，不提供海外現場。在台灣境內的客戶如需現場教學，請在需求表或諮詢時註明。"
   },
   {
     "id": "11",
     "question": "可以先試用嗎？",
-    "answer": "無試用，建議先預約30分鐘免費評估確認需求（https://thinkbigtw.com/enterprise/start/）。"
+    "answer": "無試用；建議先預約 30 分鐘免費評估（https://thinkbigtw.com/enterprise/start/）。"
   },
   {
     "id": "12",
