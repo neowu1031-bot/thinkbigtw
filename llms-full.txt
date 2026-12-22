@@ -18852,6 +18852,294 @@ START WITH YOUR DOCUMENTS
 
 ---
 
+URL: https://thinkbigtw.com/enterprise/cloud-ai-team/
+
+# 雲端 AI 團隊建置｜用 ChatGPT、Claude、Gemini、Copilot 建部門 AI 助理｜Think BIG
+
+企業使用｜雲端
+
+# 雲端 AI 團隊建置
+
+用貴公司已經在付費的 ChatGPT、Claude、Gemini 或 Copilot，替每個部門建一支自己的 AI 助理
+
+你只要在公司的 AI 工作區，為 TB 指定的執行人員開一個具名帳號，其餘建置、設定、維運全由 TB 負責；你只負責提供資料和驗收。
+
+[預約諮詢，談談貴公司適合幾個部門](https://thinkbigtw.com/book/?src=cloud-ai-team&utm_source=site&utm_medium=landing&utm_campaign=cloud_ai_team)
+
+雲端 AI 團隊建置，是在貴公司既有的商用版雲端 AI 平台上，替每個部門建好一支懂部門工作、接得到部門資料的 AI 助理，並由 TB 負責建置、測試、教學與後續維運的服務。
+
+很多公司買了 AI 帳號，員工卻還是各問各的、每次從頭交代背景，用了半年也說不出省下多少時間。我們不同意「買了 AI 帳號就等於導入 AI」：帳號只是工具，要有一支懂部門工作、拿得到部門資料、人人都會用的 AI 助理，時間才省得下來。
+
+01　PLATFORMS
+
+## 支援哪幾家雲端 AI，各建出什麼
+
+每個案子選一家 當底座。席位和訂閱費由貴公司直接付給平台，TB 不轉售。只支援下列四家的商用版 ；員工個人的免費或個人付費帳號不在服務範圍內。
+
+貴公司使用的平台（需要的方案） 每個部門建出的 AI 助理 中方案的自動化串接
+ChatGPT Business  或 ChatGPT Enterprise 1 支 workspace agent（可接貴公司已啟用的 Google Drive、Slack、SharePoint 等應用程式），加 1 個部門專案（Projects）放常用資料與指令 workspace agents 搭配應用程式與排程
+
+Claude Team  或 Claude Enterprise 1 個部門共用專案（Projects：專案指令＋專案知識），搭配組織管理員啟用的連接器（例如 Google Drive、Gmail、Slack） 連接器
+
+Gemini （Google Workspace 商務版內含） 1 組 Gemini 技能（skills），從 Google Workspace Studio 分享給部門同仁，搭配共用雲端硬碟資料夾。現在仍可用 Gems，但 Google 已公告 Gems 逐步改為 skills，商用版最早 2027-03-01 起停用 Gems，TB 建置一律以 skills 為準 Google Workspace Studio
+
+Microsoft 365 Copilot Business （授權條件以微軟官方為準） 1 支用 Copilot Studio 建立的內部 agent Power Automate（依貴公司微軟授權而定）
+
+平台本身的費用要先知道
+
+- ChatGPT 的 workspace agents 先用方案內含的用量，超過後依 OpenAI 的 credits 計費，費用由貴公司付給 OpenAI。
+
+- Claude Enterprise 除了席位費，另依用量計費。
+
+- Copilot Studio 建的 agent，有 Microsoft 365 Copilot 授權的同仁在內部使用不另外計費；沒有授權的人使用或開放到外部，微軟另依用量計費。
+
+- 各平台價格以官方頁為準，TB 在報價時會把「平台訂閱」和「TB 服務費」分開列，讓你看得到總成本。
+
+公司同時用兩家平台，也可以加購第二家，報價時一起算。
+
+02　PLANS
+
+## 三種建置方案
+
+三種方案都包含
+
+- 平台盤點：看貴公司現有帳號、權限和資料放在哪裡
+
+- 資料分級表（貴公司簽核）：綠色可以上雲；黃色先去識別再上雲；紅色不上雲
+
+- 每個部門 1 支 AI 助理，每部門 20 題測試題實測後才交付
+
+- 每個部門 1 支逐技能教學影片（影片標出實測的回答時間）＋1 份使用說明
+
+價格依部門數與人數報價，不在網頁公開。 [預約諮詢](https://thinkbigtw.com/book/?src=cloud-ai-team&utm_source=site&utm_medium=landing&utm_campaign=cloud_ai_team)後，TB 依貴公司的部門與人數出報價單。
+
+Plan 01 · 線上
+
+### 2 部門線上版
+
+適合 11 人以下
+
+- 2 個部門的 AI 助理、教學影片、使用說明
+
+- 教學全程線上；想要現場教學可以另外選購
+
+可能省下多少（估算）： 以 10 人計，每月約省 77 小時，換算人力成本約 NT$22,600。保守情境（每人每天只省 15 分鐘）約 38 小時、NT$11,300。
+
+Plan 02 · 3 部門
+
+### 小方案
+
+3 個部門，適合 12–20 人
+
+- 3 個部門的 AI 助理、教學影片、使用說明
+
+- 1 次現場教學（所有部門併成一場），交通費含在報價內，不另外收；臨時改期或指定加場才另議
+
+- 部門不夠，可以加購到 5 個部門
+
+可能省下多少（估算）： 以 20 人計，每月約省 154 小時，換算人力成本約 NT$45,300。保守情境約 77 小時、NT$22,600。
+
+Plan 03 · 6 部門
+
+### 中方案
+
+6 個部門，適合 21–100 人
+
+- 小方案全部內容，部門擴到 6 個
+
+- 管理員治理設定：單一登入或兩步驟驗證、AI 助理只分享給該部門、連接器只開必要的資料夾、離職帳號當天收回等
+
+- 2 條自動化串接（例如表單送出後自動整理、分派、通知）
+
+可能省下多少（估算）： 以 50 人計，每月約省 385 小時，換算人力成本約 NT$113,200。保守情境約 193 小時、NT$56,600。
+
+以上數字怎麼算的： 估算；假設員工時薪成本 NT$294（月薪 NT$45,000 × 1.15 雇主負擔 ÷ 176 小時）、每人每天省 30 分鐘（保守情境 15 分鐘）、每月 22 個工作日、採用率 70%。換算的是人力時間成本，不等於帳上直接少付的錢；實際成效依貴公司使用情況而定，TB 不承諾節省金額或倍數。簽約前的 AI 問卷會先估貴公司每人每天大概省得下多少時間，省不到 20 分鐘，我們會直接建議你先不要做。
+
+03　MAINTENANCE
+
+## 每月維護｜讓 AI 助理 有人用、持續變好
+
+建置完最常見的狀況是：第一個月大家很新鮮，第三個月沒人在用。每月維護做的事：
+
+- 每月一份用量與席位使用率報表，看出哪個部門沒在用、卡在哪裡
+
+- 跟上平台改版，功能名稱或操作方式變了，依維護範圍調整；平台大改版、AI 助理要整支重建時，另外報價
+
+- 依用量調整 AI 助理的指令與資料（2 部門線上版每季 1 次，小方案每月 1 次，中方案每月 2 次）
+
+- 更新教學影片（小方案、中方案含，支數依合約；2 部門線上版不含）
+
+建置方案都搭配每月維護，最短 6 期（6 個月），按月付款，之後可以按月停止、下一期生效。分 2 部門線上版、小方案、中方案三種，報價時一起列。
+
+可能省下多少（估算）： 每月維護顧的是採用率。以 20 人、小方案為例，採用率維持在 70%，每月約省 154 小時；如果掉到 35%，就只剩約 77 小時，等於每月少省約 NT$22,600 的人力時間成本（假設同上）。
+
+04　MIGRATION
+
+## AI 助理 搬家包｜協助自訂 GPT 遷移
+
+“Custom GPTs are retiring across all ChatGPT plans.”
+
+OpenAI 官方 FAQ 寫明：自訂 GPT 將在所有 ChatGPT 方案退場。
+
+照官方 FAQ（2026-12-23 查詢）的說明，你需要知道的事實：
+
+退場時間 標準退場時間是 2026-12-11 太平洋時間上午 10 點（UTC 18:00），所有 ChatGPT 方案適用。
+
+延到 2027-02-28 的情況 只有 FedRAMP 工作區，以及申請延後並獲核准的 Enterprise 工作區；不是每個工作區都適用。
+
+12/11 之後的遷移 ChatGPT 介面上的遷移只開放給延後的客戶；Enterprise 工作區的管理員可以透過 ChatGPT Admin plugin 遷移到 2027-02-28，但這不會延長原本 GPT 的使用期限。
+
+不會自動帶過去的東西 自訂 actions 不會遷移，重建串接可能需要自訂 MCP server；原本選用的模型也不會帶過去。官方也提醒，重建的串接不應假設具備原本 action 的全部功能。
+
+補申請延後 官方 FAQ 說明，Enterprise 工作區在標準截止日之後仍可透過客戶團隊提出延後申請，要等核准並生效才算數。
+
+舊對話 退場後，原本跟自訂 GPT 的對話仍保留在聊天紀錄中。
+
+原文與最新日期以官方 FAQ 為準（官方可能更新）：[Custom GPT retirement and migration FAQ](https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq)
+
+### 搬家包有三種
+
+Pack A
+
+標準重建
+
+盤點原本的 GPT，在 ChatGPT 重建成 plugin 或專案（Projects），換新模型後重新跑 20 題測試，附 1 支短教學影片＋1 份使用說明。
+
+Pack B
+
+含串接重建
+
+標準重建，再加上把原本的自訂 actions 改用平台內建的應用程式或 MCP server 重建。
+
+Pack C
+
+跨平台搬家
+
+不留在 ChatGPT，改搬到 Claude（Projects）、Gemini（技能 skills）或 Microsoft 365 Copilot（Copilot Studio agent）。目的平台的席位由貴公司自行訂閱。
+
+先說清楚： 一般方案的工作區在 12/11 之後已經沒有介面上的遷移路徑，要靠貴公司自己保留的原始指令和知識檔來重建；這些資料都沒有留下來的話，TB 無法找回舊的 GPT，會改成依你的工作內容從頭建置並另外報價。
+
+可能省下多少（估算）： 省下的主要是外包工程費。以台灣 AI 顧問市場時薪 NT$3,000–10,000（PRO360 價格統計，2025-12-30 更新）估算，假設自己找人重建一支含串接的助理需要 4 小時，約 NT$12,000–40,000；另外省下員工自己摸索、逐題重測的時間。實際工時依串接數量而定，TB 不承諾節省金額。
+
+[預約諮詢搬家包](https://thinkbigtw.com/book/?src=cloud-ai-migrate&utm_source=site&utm_medium=landing&utm_campaign=cloud_ai_team)
+
+05　CLOUD OR LOCAL
+
+## 雲端還是本地？先回答一個問題
+
+「要交給 AI 處理的資料，能不能送到國外的雲端處理？」
+
+- 可以 ：選雲端 AI 團隊建置（本頁）。如果員工本來就在用這些平台，上手的阻力更小。
+
+- 依規定或合約不能交 （病歷、金融客戶個資、機密研發資料要先查清楚，有些經核准或符合條件後可以）：選本地大模型方案，資料留在公司自己的設備：[看企業方案](https://thinkbigtw.com/enterprise/?src=cloud-ai-team)
+
+- 兩種都有 ：混合，可以上雲的走雲端，不能上雲的走本地，盤點和教學合併只做一次。
+
+不確定自家資料屬於哪一種，諮詢時 TB 會陪你用資料分級表一份一份看。延伸閱讀：[上傳 AI 前怎麼去識別](https://thinkbigtw.com/library/qa/deidentify-before-ai/)、[四家雲端 AI 怎麼選](https://thinkbigtw.com/guides/cloud-ai-team/)、[Claude Team 導入](https://thinkbigtw.com/guides/claude-team-setup/)、[Gemini 部門助理](https://thinkbigtw.com/guides/gemini-workspace-setup/)、[自訂 GPT 退場後怎麼辦](https://thinkbigtw.com/guides/custom-gpt-retirement/)、[AI agent 入門指南](https://thinkbigtw.com/guides/ai-agents/)。
+
+06　PROCESS
+
+## 合作流程
+
+1
+
+預約諮詢＋AI 問卷 問卷只問部門、工作種類、文件的種類和數量，不收文件本身。
+
+2
+
+報價 依部門數與人數出報價單，平台訂閱和 TB 服務費分開列。
+
+3
+
+線上簽約 合約線上簽署；可以刷卡（用我們寄的付款連結），也可以匯到公司帳戶。
+
+4
+
+為 TB 開一個具名帳號 由貴公司管理員在自己的 AI 工作區，為 TB 指定的一位執行人員開立帳號。帳號屬於貴公司，席位費由貴公司支付，只給這位人員使用，隨時可停用。
+
+5
+
+資料分級 一起完成資料分級表，由貴公司簽核。
+
+6
+
+TB 建置與測試 建置、設定、每部門 20 題測試，全部由 TB 完成。
+
+7
+
+交付與教學 教學影片、使用說明、教學場次。
+
+8
+
+驗收，進入每月維護。
+
+貴公司要做的事只有四件：為 TB 執行人員開帳號、需要授權或管理設定時由管理員本人操作、提供資料、驗收。
+
+07　FAQ
+
+## 常見問題
+
+Q1：我們的資料會不會被拿去訓練 AI？
+
+依各平台 2026-12-23 官方說明，商用版預設不拿貴公司的資料訓練模型：
+
+- ChatGPT Business／Enterprise： 官方說明預設不使用其輸入與輸出訓練或改進模型。（[OpenAI 官方說明](https://openai.com/business-data/)）
+
+- Claude Team／Enterprise： 官方說明不使用對話訓練模型；例外是加入 Development Partner Program，使用者主動透過讚／倒讚回報的內容，或明確選擇加入訓練。（[Anthropic 官方說明](https://privacy.claude.com/en/articles/7996885-how-do-you-use-personal-data-in-model-training)）
+
+- Gemini（Google Workspace）： 官方說明未經許可，不會把內容用於網域以外的生成式 AI 模型訓練。（[Google 官方說明](https://support.google.com/a/answer/15706919)）
+
+- Microsoft 365 Copilot： 官方說明提示、回應和透過 Microsoft Graph 存取的資料不用於訓練基礎模型；網頁搜尋的查詢另有規則。微軟文件現在也稱它為 Microsoft Copilot。（[Microsoft 官方說明](https://learn.microsoft.com/en-us/copilot/plan/enterprise-data-protection)）
+
+這些說明只適用商用版；員工用個人免費或個人付費帳號處理公司資料不在此列，這也是管理員設定要先擋掉的漏洞。條款可能變更，以貴公司與平台簽署的條款為準。另外要知道：資料仍然存放在國外的雲端。
+
+Q2：TB 會不會拿我們的帳號密碼？
+
+不會。TB 只用兩種方式作業：一是貴公司為 TB 執行人員開立的具名帳號 ，帳號屬於貴公司、只給那一位人員使用；二是貴公司管理員自己建立並放在貴公司電腦上的組織 API 金鑰，TB 不複製、不帶走。TB 不使用任何員工的帳號，也不需要管理員帳號的密碼；管理設定由貴公司管理員本人操作，TB 在旁指引。帳號和金鑰隨時可以由貴公司停用，結案當天收回。
+
+Q3：資料會放在哪裡？會不會被搬到 TB 那邊？
+
+資料留在貴公司自己的 AI 工作區（貴公司的 ChatGPT、Claude、Gemini 或 Copilot 工作區），TB 不把資料搬到 TB 自己的系統。TB 只操作設定頁，測試一律用去識別的範例資料；貴公司的真實檔案由貴公司端直接上傳到自己的工作區，不經 TB 的 AI 讀取。我們建置和維護時會用 AI 工具（目前是 Claude Code 和 Codex，服務商在美國），安裝、設定的指令和執行結果會傳到服務商；你的文件內容、對話紀錄、密碼和金鑰不會傳過去。TB 作業時若接觸到個人資料，依合約附約的委託處理條款辦理（處理範圍、安全措施、事故通報、結案刪除）。資料分級表標成紅色的資料不放上雲端。
+
+Q4：我們公司沒有人懂 AI，做得起來嗎？
+
+做得起來。建置、設定、測試、維運都由 TB 負責，你只負責提供資料和驗收。員工要學的只有「怎麼問部門的 AI 助理」，教學影片和使用說明會一步一步帶。
+
+Q5：費用包含哪些？
+
+分兩塊：TB 服務費（建置＋每月維護，依部門數與人數報價），以及貴公司直接付給平台的費用（席位訂閱、TB 執行人員帳號的席位費、ChatGPT workspace agents 的 credits、Claude Enterprise 的用量）。報價單會分開列。信用卡付款不另外加收手續費。
+
+Q6：省時數字會寫進合約嗎？
+
+不會。省時數字是估算，驗收只看交付清單：AI 助理、測試題結果、教學影片、使用說明、教學場次。
+
+Q7：個資法的告知義務誰負責？
+
+貴公司是資料的蒐集者，對員工或顧客的告知、資料能不能傳到國外、對雲端廠商的監督，由貴公司負責。TB 交付時會附一份「自查提醒清單」協助檢查，但這不是法律意見。
+
+Q8：我們同時在用兩家平台，可以嗎？
+
+可以。每個案子選一家當底座，第二家另外加購，報價時一起列。
+
+Q9：我們的 GPT 已經在 12/11 退場了，還有救嗎？
+
+要看兩件事：貴公司的工作區是不是延後的 Enterprise 或 FedRAMP 工作區，以及有沒有保留原本的指令和知識檔。有保留就能重建；都沒有的話，TB 會依你的工作內容從頭建置。原本跟 GPT 的對話仍在聊天紀錄裡，可以拿來當重建的參考。
+
+## 讓 AI 開始替每個部門省時間
+
+先花 30 分鐘聊聊：貴公司有幾個部門、資料能不能上雲、適合哪一家平台。
+
+[預約諮詢](https://thinkbigtw.com/book/?src=cloud-ai-team&utm_source=site&utm_medium=landing&utm_campaign=cloud_ai_team)
+
+Think BIG! Make it real.
+
+本頁所引用之平台功能與條款，以 2026-12-23 查詢之官方頁面為準，各平台可能隨時更新。省時與人力成本數字均為估算，不構成任何承諾。
+ChatGPT、GPT 為 OpenAI 之商標；Claude 為 Anthropic 之商標；Gemini、Google Workspace 為 Google LLC 之商標；Microsoft 365 Copilot、Copilot Studio、Power Automate 為 Microsoft Corporation 之商標。Think BIG 為獨立服務商，與上述公司無合作、贊助或背書關係。
+
+[返回企業使用方案](https://thinkbigtw.com/pricing/enterprise/)　·　[企業 AI 導入總覽](https://thinkbigtw.com/enterprise/)
+
+---
+
 URL: https://thinkbigtw.com/enterprise/start/
 
 # 企業 AI 導入自助評估｜填問卷、看哪種方案適合｜Think BIG
@@ -19661,6 +19949,698 @@ Think BIG 編輯部 · 2026 年 9 月 26 日
 
 ---
 
+URL: https://thinkbigtw.com/guides/claude-team-setup/
+
+# 台灣公司導入 Claude Team：怎麼買、發票怎麼開、部門 AI 助理怎麼建
+
+台灣公司要用 Claude Team，可以直接在 Claude 官網線上購買，也可以向官方或其經銷商購買；買好席位之後，再用 Projects（專案）與連接器替每個部門建專屬的 AI 助理。Think BIG 不是 Anthropic 的代理商或經銷商，不轉售席位；我們提供的是 Claude 的導入建置服務，席位向官方或其經銷商購買，建置由 Think BIG 負責。
+
+我們的看法：多數公司卡住的不是「去哪裡買」，而是買了之後沒有人把每個部門的指令、知識檔與權限設好。以下依 Anthropic 官方說明整理，查詢日 2026-12-23，處理前請以官方頁面為準。
+
+## Claude Team 在台灣怎麼買？
+
+Claude Team 是 Anthropic 給團隊使用的付費方案，在官方支援地區提供，台灣列在 Anthropic 的[支援國家與地區名單](https://www.anthropic.com/legal/supported-regions)上。依官方說明，Team 方案最少 2 位成員、最多 150 個席位（[What is the Team plan](https://support.claude.com/en/articles/9266767-what-is-the-team-plan)）。購買管道有兩種：
+
+- Claude 官網線上購買 ：用公司信用卡在官網開通，管理員在組織設定裡管理席位與帳單。官方提供一個 AI 購買代理，可以先問清楚方案差異再結帳；需要人工處理的採購會轉給銷售團隊（[取得選擇與購買方案的協助](https://support.claude.com/zh-TW/articles/15281435)）。
+
+- 向官方或其經銷商購買 ：需要走採購流程或簽合約的公司，可以洽 Anthropic 銷售團隊或其經銷商。
+
+不論哪一種，席位費都由公司直接付給 Anthropic 或其經銷商。
+
+## Think BIG 是 Claude 的代理商嗎？
+
+不是。Think BIG 是獨立服務商，提供 Claude 的導入建置服務，不代售、不轉售席位，也不代收席位費。我們做的是：盤點部門需求、規劃 Projects 與知識檔、設定連接器與權限、跑測試題、交付教學影片與使用說明，之後每月維護。
+
+## 發票怎麼設？
+
+依 Anthropic 說明中心，線上購買的 Team 方案發票有幾種：每個計費週期開始時的訂閱發票、週期中途加席位的按比例發票、購買使用額度的收據，以及退款時的貸項通知單（[了解您的 Team 方案發票](https://support.claude.com/zh-TW/articles/16607668-了解您的-team-方案發票)）。
+
+- 在哪裡下載 ：組織擁有者到「組織設定 > 計費」的發票區塊下載；發票也會寄到組織的計費電子郵件。
+
+- 發票抬頭 ：以公司名義購買、要用和付款方式不同的名稱時，組織擁有者要在新增或更新付款方式時勾選使用不同的發票名稱，再填入公司名稱。
+
+## 部門 AI 助理用 Projects 怎麼規劃？
+
+Projects 是 Claude 裡自成一格的工作區，每個專案有自己的對話紀錄與知識庫，可以上傳文件、寫好專案指令（[What are projects](https://support.claude.com/en/articles/9517075-what-are-projects)）。一個部門一個專案，是最直接的規劃方式：
+
+部門
+專案指令寫什麼
+知識檔放什麼 業務
+報價說明的語氣與格式、哪些問題要轉主管
+產品規格、常見問答、公開價目
+
+客服
+回覆範本、退換貨規則、要轉人工的情況
+客服手冊、常見問答
+
+行政
+公告與會議紀錄格式
+內部規章、表單說明
+
+其他部門與流程也能依你的需求客製。知識檔只放資料分級表上可以上雲的資料。
+
+部門共用要用經典版專案。  依官方說明，經典版（classic）專案可以分享給組織內其他成員，擁有者也可以關閉專案分享；Projects 正分階段推出新版（beta），Team 與 Enterprise 方案由擁有者決定是否開啟，但新版專案目前不能分享給其他成員（[What are projects](https://support.claude.com/en/articles/9517075-what-are-projects)，2026-12-23 查詢）。要讓整個部門共用同一個專案，就用經典版建立。
+
+## 連接器怎麼開、誰授權？
+
+Claude Team 可以連接 Google 雲端硬碟、Gmail、Google 日曆、GitHub、Microsoft 365、Slack 等工作工具，直接搜尋既有文件，不用手動上傳（[What is the Team plan](https://support.claude.com/en/articles/9266767-what-is-the-team-plan)）。依官方連接器說明（[Use connectors](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities)，2026-12-23 查詢）：
+
+- 誰啟用 ：還沒啟用的連接器，要由組織的擁有者先替組織啟用，成員才能使用。不少新組織一開始就已啟用 Slack、Gmail、Google 日曆與 Google 雲端硬碟，開通後先到「組織設定 > 連接器」確認，不需要的就移除。
+
+- 誰授權 ：啟用之後，每位成員通常還要各自登入授權才能用；Team 與 Enterprise 方案也可以由組織授權一次，成員第一次登入時自動取得存取。使用共用憑證的連接器，能讀到的範圍就是那組憑證能讀到的範圍。
+
+- 怎麼撤銷 ：成員可以在連接器頁面中斷連線；管理員可以在「組織設定 > 連接器」移除整個連接器；也可以到該服務自己的設定裡收回 Claude 的存取權。
+
+我們的建議：組織層級授權只用在範圍清楚的共用資料，授權由公司擁有者本人操作與保管，外部服務商不持有這些憑證。
+
+## 管理員要先設好哪些事？
+
+依官方說明，Team 方案包含集中管理帳單與存取、SSO 與網域驗證、依角色設定權限，以及支出上限（[What is the Team plan](https://support.claude.com/en/articles/9266767-what-is-the-team-plan)）。開通後建議先做：
+
+- 驗證公司網域、開啟 SSO。
+
+- 設定支出上限，避免使用額度超出預算。
+
+- 規定公司資料只在 Team 工作區處理，不用個人帳號。
+
+- 用經典版建立部門專案，只分享給該部門成員。
+
+- 離職帳號當天收回。
+
+## Claude Team 會拿公司資料訓練嗎？
+
+依 Anthropic 官方說明（2026-12-23 查詢），預設不會把你的對話與程式工作階段用於訓練模型；例外是公司選擇加入 Development Partner Program，或使用者主動送出回饋（例如按讚、倒讚）或明確選擇加入訓練（[How do you use personal data in model training](https://privacy.claude.com/en/articles/7996885-how-do-you-use-personal-data-in-model-training)）。條款可能變更，以公司與 Anthropic 簽署的條款為準。
+
+## 員工不會設定怎麼辦？
+
+可以交給 Think BIG 代操作。做法是公司在自己的 Claude Team 工作區，用公司網域為 Think BIG 指定的一位執行人員開一個具名帳號；依 Anthropic 說明，每個席位只能指派給一位具名個人、只有本人可以登入，所以這個帳號不會在 Think BIG 內部共用，也不能拿員工的帳號代用。席位費由公司直接支付，公司隨時可以停用；Think BIG 用這個帳號建好部門專案、知識檔結構與測試；需要擁有者權限的組織設定（啟用連接器、專案分享規則、組織授權），由公司擁有者本人操作，Think BIG 在視訊中指引。測試一律用去識別的範例資料，不使用任何員工的個人帳號；作業中若接觸到個人資料，依合約的委託處理條款辦理。
+
+做完你會拿到：每個部門的專案設定說明、20 題測試結果（答對與否與回答秒數）、每部門一支逐項功能的教學影片與一份使用說明；3 個部門以上另含一次現場教學，2 個部門線上版為線上教學。費用依部門數與人數報價。
+
+## 常見問題
+
+### Claude 在台灣要跟誰買？
+
+可以在 Claude 官網線上購買，也可以向官方或其經銷商購買。Think BIG 不是代理商或經銷商，不轉售席位，提供的是 Claude 的導入建置服務。
+
+### Claude Team 的發票在哪裡下載？
+
+組織擁有者可以在「組織設定 > 計費」的發票區塊下載，發票也會寄到組織的計費電子郵件。
+
+### Claude Team 會拿公司資料訓練模型嗎？
+
+依 Anthropic 官方說明（2026-12-23 查詢），預設不會；例外是加入 Development Partner Program、使用者主動送出回饋或明確選擇加入訓練。條款可能變更，以公司與 Anthropic 簽署的條款為準。
+
+### 一個部門要建幾個 Claude 專案？
+
+建議先一個部門一個專案，用經典版建立才能分享給部門成員，指令與知識檔只放該部門用得到的內容；用一段時間後再依實際使用情況拆分。
+
+## 想把 Claude 在公司裡建好？
+
+告訴我們公司有幾個部門、多少人、現在用哪些工作工具，Think BIG 會依部門數與人數提出建置建議與報價。
+
+[預約諮詢](https://thinkbigtw.com/contact/?utm_source=guide&utm_medium=article&utm_campaign=cloud_ai_team_claude)
+
+方案內容：[雲端 AI 團隊建置](https://thinkbigtw.com/enterprise/cloud-ai-team/)
+
+延伸閱讀：[公司導入雲端 AI 團隊：ChatGPT、Claude、Gemini、Copilot 怎麼選、怎麼建](https://thinkbigtw.com/guides/cloud-ai-team/)
+
+## 資料來源（查詢日 2026-12-23）
+
+- What is the Team plan：https://support.claude.com/en/articles/9266767-what-is-the-team-plan
+
+- Supported countries and regions：https://www.anthropic.com/legal/supported-regions
+
+- Use connectors to extend Claude's capabilities：https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities
+
+- 了解您的 Team 方案發票：https://support.claude.com/zh-TW/articles/16607668
+
+- Add or update your Team plan's tax or VAT ID：https://support.claude.com/en/articles/9927624-add-or-update-your-team-plan-s-tax-or-vat-id
+
+- 取得選擇與購買方案的協助：https://support.claude.com/zh-TW/articles/15281435
+
+- What are projects：https://support.claude.com/en/articles/9517075-what-are-projects
+
+- How do you use personal data in model training：https://privacy.claude.com/en/articles/7996885-how-do-you-use-personal-data-in-model-training
+
+Claude 為 Anthropic 之商標；Google 雲端硬碟、Gmail 為 Google LLC 之商標；Microsoft 365 為 Microsoft Corporation 之商標；GitHub 為 GitHub, Inc. 之商標；Slack 為 Slack Technologies, LLC 之商標。Think BIG 為獨立服務商，非上述公司之官方合作夥伴或經銷商，與上述公司無合作、贊助或背書關係。
+
+Think BIG 編輯部 · 2026-12-23
+
+---
+
+URL: https://thinkbigtw.com/guides/cloud-ai-team/
+
+# 公司導入雲端 AI 團隊：ChatGPT、Claude、Gemini、Copilot 怎麼選、怎麼建
+
+公司買了 AI 席位卻沒人用好，問題通常不在選錯牌子，而在沒有替每個部門把 AI 設好。雲端 AI 團隊，是用公司訂閱的商用版 AI（ChatGPT Business、Claude Team、Gemini（Google Workspace）或 Microsoft 365 Copilot），替每個部門建一個專屬的 AI 助理：各自有部門的指令、知識檔與權限，員工打開就能用。選哪一家，先看兩件事：公司的資料能不能交給境外雲端廠商處理，以及公司現在主要用 Google 還是 Microsoft 的辦公工具。
+
+這篇整理怎麼選、怎麼建、誰來操作、資安要注意什麼，以及費用由哪幾塊組成。平台功能與條款依各家官方頁面，查詢日 2026-12-23。
+
+## 雲端 AI 團隊是什麼？
+
+雲端 AI 團隊是「公司的 AI」，不是「員工各自的 AI」。差別在三件事：
+
+員工各自用 AI
+雲端 AI 團隊 帳號
+個人免費或付費帳號
+公司統一管理的商用版工作區
+
+知識
+每個人自己貼資料
+每個部門有固定的指令與知識檔
+
+管理
+公司看不到誰在用、放了什麼
+管理員可以設權限、收回離職帳號
+
+一個部門的 AI 助理，通常包含：一段寫好的工作指令（這個部門要它做什麼、不做什麼）、一組知識檔（SOP、產品資料、常見問答）、可以使用的連接器，以及只開放給這個部門的權限。
+
+## 先回答一題：資料能不能交給境外雲端廠商處理？
+
+這一題決定公司該走雲端、本地，還是兩者混合。
+
+- 可以 ：一般行政、行銷素材、公開產品資料、內部 SOP。這類工作適合雲端，用的是目前能力最強、持續更新的模型，不用準備硬體。
+
+- 依規定或合約不能交 ：常見要先查清楚的有，契約限制資料處理位置的政府標案、醫療病歷、金融與保險客戶個資、律師與會計師的委任文件、研發配方與設計圖等營業秘密。有些經核准或符合條件後可以；查過確定不能交的，適合留在公司內的本地 AI。
+
+- 兩種都有 ：機密資料走本地，日常工作走雲端，用資料分級表把界線寫清楚。
+
+不確定的時候，先查契約與主管機關規定，再決定。本地 AI 的做法可參考[地端 AI 與資料主權](https://thinkbigtw.com/guides/local-ai-data/)。
+
+## ChatGPT、Claude、Gemini、Copilot 怎麼選？
+
+一家公司建議先選一家當底座，員工只要學一套。選法看公司現有的工具與工作型態：
+
+平台
+每個部門建出來的是
+流程自動化
+比較適合 ChatGPT Business／Enterprise
+外掛程式（plugin）、專案或 workspace agents，加上連接器
+workspace agents 搭配連接器
+員工已經習慣 ChatGPT、沒有綁定特定辦公套件
+
+Claude Team／Enterprise
+每個部門一個 Claude Project（指令＋知識檔），加上連接器
+連接器與 MCP
+以長文件閱讀、寫作、分析為主的團隊
+
+Gemini（Google Workspace）
+每個部門一組 Gemini 技能（skills），搭配共用雲端硬碟
+Workspace Studio
+已經在用 Gmail、Google 文件、Google 雲端硬碟
+
+Microsoft 365 Copilot
+用 Copilot Studio 建的部門 agent
+Power Automate
+已經在用 Outlook、Teams、SharePoint
+
+幾個實際的判斷點：
+
+- 已經在付 Google Workspace 或 Microsoft 365 ：先看現有方案包含哪些 AI 功能，通常延伸使用的轉換成本最低。
+
+- 用量計費要先看清楚 ：部分功能（例如 ChatGPT 的 workspace agents、Claude Enterprise）除了席位費，還會依用量計費，計算方式依方案不同（見 [ChatGPT Business 版本說明](https://help.openai.com/en/articles/11391654-chatgpt-business-release-notes)、[Claude 定價頁](https://claude.com/pricing)）。
+
+- 平台會改版 ：2026 年 12 月自訂 GPT 退場就是一例；Google 也已公告 Gems 將逐步改為 skills，商用版最早 2027-03-01 起不能再使用 Gems（[Google 官方說明](https://knowledge.workspace.google.com/admin/generative-ai/gemini-app/about-the-transition-to-skills)）。建好之後要有人持續跟進。詳見[自訂 GPT 退場後，公司原本的 GPT 怎麼辦？](https://thinkbigtw.com/guides/custom-gpt-retirement/)
+
+授權與席位向各平台官方或其經銷商購買，價格以官方定價頁為準：[ChatGPT](https://openai.com/business/pricing/)、[Claude](https://claude.com/pricing)、[Google Workspace](https://workspace.google.com/intl/zh-TW/pricing)、[Microsoft 365 Copilot](https://www.microsoft.com/en-us/microsoft-365/copilot/pricing)。
+
+## 每個部門的 AI 助理長什麼樣？
+
+以下是常見部門的用途範例，實際內容依公司工作流程調整：
+
+- 業務 ：依產品資料寫報價說明、整理客戶需求、準備拜訪重點。
+
+- 客服 ：依常見問答與退換貨規則草擬回覆，交由客服人員確認後送出。
+
+- 行政 ：整理會議紀錄、找內部規章、草擬公告。
+
+- 人資 ：依員工手冊回答制度問題、整理職缺說明。
+
+- 財務 ：整理報表說明、檢查單據欄位是否齊全。
+
+- 行銷 ：依品牌規範寫文案初稿、整理活動檢討。
+
+其他流程也能依你的需求客製。每個部門的知識檔裡，只放資料分級表上「可以上雲」的資料。
+
+## 建置怎麼進行？
+
+一個雲端 AI 團隊的建置，通常分成六步：
+
+- 盤點 ：用一份問卷了解有哪些部門、每天做哪些工作、有哪些文件類型。這一步不收文件本身。
+
+- 資料分級 ：把資料分成綠、黃、紅三類，由公司簽核。綠色可以上雲；黃色去識別後才上雲；紅色不上雲。
+
+- 部門設定稿 ：每個部門寫好指令、技能清單、知識檔資料夾結構、權限建議，以及 20 題測試題。
+
+- 建置與測試 ：在公司的工作區建好各部門助理，跑測試題，記錄答對與否和回答時間，依結果調整。
+
+- 交付 ：每個部門一支逐項功能的教學影片（標示平均回答時間）、一份使用說明；3 個部門以上另含一次現場教學，2 個部門線上版為線上教學。
+
+- 每月維護 ：每月看用量報表，跟進平台改版，調整指令與知識檔。
+
+## 員工不會設定怎麼辦？
+
+多數公司的情況是：買了席位，但沒有人有時間或經驗把它設好。這時可以交給外部服務商代操作，但做法要正確。
+
+不要把員工的帳號借給外包。  OpenAI 的服務協議明文不得在多個使用者之間共用帳號或登入憑證（[Services Agreement](https://openai.com/policies/services-agreement/)），Claude Team 的席位也綁定一位具名使用者（[席位說明](https://support.claude.com/en/articles/12004354-purchase-and-manage-seats-on-team-plans)）。正確做法有兩種，都由公司開立、付費、擁有：
+
+- 專用席位 ：公司在自己的工作區開一個指名給服務商執行人員的席位，只供這個人使用。
+
+- 組織 API 金鑰或服務帳號 ：由公司管理員建立，設用量上限，隨時可以撤銷。
+
+Think BIG 提供 ChatGPT、Claude、Gemini 與 Microsoft Copilot 的導入建置服務，預設由 Think BIG 代操作：公司只需要開立專用席位、由管理員輸入自己的密碼完成授權、提供範例資料與資料分級，最後驗收。建置與測試使用去識別的範例資料；授權範圍、紀錄留存與撤銷方式寫在書面合約裡，公司可以隨時停用席位。
+
+## 資安與個資要注意什麼？
+
+會不會被拿去訓練？  依各平台 2026-12-23 的官方說明，商用版預設不用公司資料訓練模型：
+
+- OpenAI：ChatGPT Business、Enterprise 等商用產品的業務資料，預設不用於訓練模型（[企業隱私說明](https://openai.com/enterprise-privacy/)）。
+
+- Anthropic：Claude 商用方案預設不用於訓練，但公司若加入 Development Partner Program 則另有規定（[官方說明](https://privacy.claude.com/en/articles/7996885-how-do-you-use-personal-data-in-model-training)）。
+
+- Google：Workspace 未經客戶事先許可或指示，不用客戶資料訓練模型（[Workspace 隱私中心](https://support.google.com/a/answer/15706919)）。
+
+- Microsoft：Microsoft 365 Copilot 的提示、回應與透過 Microsoft Graph 存取的資料，不用於訓練基礎模型；網頁搜尋查詢另有規則（[企業資料保護](https://learn.microsoft.com/en-us/copilot/plan/enterprise-data-protection)）。
+
+這些說明有三個前提：只限商用版，員工用個人免費或個人付費帳號不在此列；使用者主動送出的回饋可能另有規則；條款可能變更，以公司與平台簽署的條款為準。另外，資料仍存放在境外伺服器。
+
+管理員設定檢查表（摘要） ：
+
+- 強制 SSO 或兩步驟驗證。
+
+- 規定公司資料只能在商用版工作區處理，不用個人帳號。
+
+- 連接器只開必要的資料夾，部門助理只分享給該部門。
+
+- 設定資料保留期限，外部應用程式採白名單。
+
+- 離職帳號當天收回。
+
+個資法的責任歸屬 ：公司是個人資料的蒐集者，對員工與顧客的告知、境外傳輸是否受限制、對雲端廠商的監督，都由公司負責。代操作過程若會接觸到個人資料，雙方另簽委託處理條款，載明處理目的、範圍與安全措施。Think BIG 交付時附一份自查提醒清單，但這不是法律意見，必要時請洽律師。
+
+## 費用包含哪些？
+
+雲端 AI 團隊的費用分成四塊：
+
+項目
+付給誰
+怎麼算 平台訂閱
+平台官方或其經銷商
+依席位數，見各平台官方定價頁
+
+用量
+平台官方或其經銷商
+部分功能依用量計費，依方案不同
+
+建置
+Think BIG
+依部門數與人數報價
+
+每月維護
+Think BIG
+月費，依部門數與人數報價
+
+省下多少時間，可以這樣估 ：每月省下時數＝人數 × 每人每天省下的小時 × 每月工作日 × 採用率。把公司自己的數字代進去即可；導入前的問卷會一起估，導入後用每月用量報表實際驗證。這是估算，實際成效依公司使用情況而定，不作為承諾。
+
+## 常見問題
+
+### Think BIG 是 OpenAI、Anthropic、Google 或微軟的官方合作夥伴或經銷商嗎？
+
+不是。Think BIG 是獨立服務商，提供 ChatGPT、Claude、Gemini 與 Microsoft Copilot 的導入建置服務，不轉售席位。授權請向各平台官方或其經銷商購買，Think BIG 負責建置。
+
+### 公司已經在用 Google Workspace，該選哪一家？
+
+通常先看 Gemini。Gemini 已整合在 Gmail、Google 文件與雲端硬碟裡，每個部門可以用 Gemini 的技能（skills）建專屬助理，延伸使用的轉換成本最低。若公司以長文件分析為主，也可以評估 Claude Team。
+
+### 員工用個人帳號處理公司資料不行嗎？
+
+不建議。個人帳號不在公司管理範圍內，公司無法設權限、無法在離職時收回，也不適用商用版的資料保護條款。公司資料應只在商用版工作區處理。
+
+### 請 Think BIG 代操作，需要給員工的帳號密碼嗎？
+
+不需要，也不應該。公司在自己的工作區開立一個指名給 Think BIG 執行人員的專用席位，或建立組織 API 金鑰，席位與用量費用由公司直接支付，公司可以隨時停用。
+
+### 導入雲端 AI 團隊的費用怎麼算？
+
+分成四塊：平台訂閱與用量付給平台官方或其經銷商；建置與每月維護付給 Think BIG，依部門數與人數報價。
+
+### 商用版 AI 會不會拿公司資料去訓練？
+
+依各平台 2026-12-23 的官方說明，ChatGPT Business、Claude 商用方案、Gemini（Google Workspace）與 Microsoft 365 Copilot 預設不用公司資料訓練模型。這只限商用版；Claude 加入 Development Partner Program、使用者主動送出的回饋等情況另有規則；條款可能變更，以公司與平台簽署的條款為準。
+
+## 延伸閱讀
+
+- [自訂 GPT 退場後，公司原本的 GPT 怎麼辦？](https://thinkbigtw.com/guides/custom-gpt-retirement/)
+
+- [地端 AI 與資料主權](https://thinkbigtw.com/guides/local-ai-data/)
+
+- [AI 導入商評選](https://thinkbigtw.com/guides/choose-ai-partner/)
+
+- [AI Agent 驗收框架](https://thinkbigtw.com/guides/ai-acceptance/)
+
+## 想知道你的公司適合哪一家？
+
+三種方案的內容與合作流程，見[雲端 AI 團隊建置](https://thinkbigtw.com/enterprise/cloud-ai-team/)。告訴我們公司有幾個部門、多少人、現在用哪套辦公工具，Think BIG 會依部門數與人數提出建置建議與報價。
+
+[預約諮詢](https://thinkbigtw.com/contact/?utm_source=guide&utm_medium=article&utm_campaign=cloud_ai_team_pillar)
+
+## 資料來源（查詢日 2026-12-23）
+
+- OpenAI 企業隱私說明：https://openai.com/enterprise-privacy/
+
+- OpenAI 自訂 GPT 退場 FAQ：https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq
+
+- Anthropic，How do you use personal data in model training：https://privacy.claude.com/en/articles/7996885-how-do-you-use-personal-data-in-model-training
+
+- Google Workspace 生成式 AI 隱私中心：https://support.google.com/a/answer/15706919
+
+- Microsoft 365 Copilot 企業資料保護：https://learn.microsoft.com/en-us/copilot/plan/enterprise-data-protection
+
+- Google，About the transition from Gems to skills：https://knowledge.workspace.google.com/admin/generative-ai/gemini-app/about-the-transition-to-skills
+
+- OpenAI Services Agreement：https://openai.com/policies/services-agreement/
+
+- Claude 席位說明：https://support.claude.com/en/articles/12004354-purchase-and-manage-seats-on-team-plans
+
+- ChatGPT Business 版本說明：https://help.openai.com/en/articles/11391654-chatgpt-business-release-notes
+
+- 定價頁：https://openai.com/business/pricing/ ；https://claude.com/pricing ；https://workspace.google.com/intl/zh-TW/pricing ；https://www.microsoft.com/en-us/microsoft-365/copilot/pricing
+
+ChatGPT、GPT 為 OpenAI 之商標；Claude 為 Anthropic 之商標；Gemini、Google Workspace 為 Google LLC 之商標；Microsoft 365 Copilot、Copilot Studio、Power Automate 為 Microsoft Corporation 之商標。Think BIG 為獨立服務商，非上述公司之官方合作夥伴或經銷商，與上述公司無合作、贊助或背書關係。
+
+Think BIG 編輯部 · 2026-12-23
+
+---
+
+URL: https://thinkbigtw.com/guides/custom-gpt-retirement/
+
+# 自訂 GPT 退場後，公司原本的 GPT 怎麼辦？四種情況的遷移選項
+
+自訂 GPT 退場後，公司有四條路：Enterprise 工作區由管理員用 ChatGPT Admin 外掛程式遷移、已遷移的補齊設定、一般方案用自己保留的指令與知識檔重建，或趁機改用其他平台。標準退場時間是 2026 年 12 月 11 日太平洋時間上午 10 點，適用所有 ChatGPT 方案；FedRAMP 工作區與「延後申請已獲核准」的 Enterprise 工作區延到 2027 年 2 月 28 日。退場後沒有遷移的 GPT 已無法使用，舊對話仍留在聊天紀錄裡。
+
+我們的看法：退場是重新檢查這些助理還有沒有人在用的好時機。沒人用的，就不要花力氣搬。
+
+以下內容依 OpenAI 官方「Custom GPT retirement and migration FAQ」整理，查詢日 2026-12-23。官方頁面可能更新，處理前請以[官方 FAQ](https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq) 為準。
+
+## 自訂 GPT 現在是什麼狀態？
+
+依 OpenAI 官方 FAQ，自訂 GPT 的替代形式是「外掛程式（plugin）」：遷移時，GPT 的指令會變成外掛程式裡的一個技能（skill），連接的應用程式會加進外掛程式，知識檔會複製成外掛程式的參考檔，遷移的是最後一個已發布的版本。
+
+退場之後，官方 FAQ 寫明的狀態如下：
+
+- 沒有遷移的自訂 GPT 從側邊欄消失，連結會顯示 Not Found。
+
+- 12 月 11 日之後，介面上的遷移功能只開放給延後中的客戶。
+
+- 舊對話仍可在聊天紀錄中查看，不需要做任何事；但這不代表原本的 GPT 還能用。
+
+- 延後也不會恢復建立新 GPT 的資格。
+
+- Enterprise 工作區在標準截止日之後仍可透過客戶團隊提出延後申請，要等核准並生效才算數。
+
+- 外掛程式的可用性依帳號或工作區而定；帳號沒有開放外掛程式時，就無法遷移成外掛程式。
+
+## 你是哪一種情況？
+
+情況
+你可以做的事
+要注意 A. Enterprise 工作區（含延後中的 FedRAMP 工作區）
+工作區管理員可透過 ChatGPT Admin 外掛程式遷移，期限到 2027-02-28，不論工作區的退場日是哪天；延後中的工作區，建立者也可以在介面上遷移
+管理員遷移不會延長原 GPT 的使用期限；延後與否以工作區收到的通知為準
+
+B. 已經遷移成外掛程式
+補上沒有帶過去的設定，再重新測試
+自訂 actions、模型選擇、分享設定都要重新處理
+
+C. 非 Enterprise 方案、沒有遷移
+用你自己保留的指令與知識檔，重建成外掛程式、專案或其他平台的助理
+介面上已無遷移路徑，官方也沒有提供找回原 GPT 的方式
+
+D. 想趁機改用其他平台
+把指令與知識檔改建到 Claude、Gemini 或 Microsoft 365 Copilot
+要另外有目的平台的商用席位
+
+另外一種常見狀況：你用的是同事或外部作者做的 GPT。官方 FAQ 寫明，有權使用別人的 GPT，不代表有權遷移它；在 Enterprise 工作區，建立者或工作區管理員可以遷移。使用別人 GPT 的人，應參考建立者提供的替代方案。如果建立者是已離職的同事：Enterprise 工作區請管理員處理；其他方案就屬於情況 C，要用留下來的資料重建。
+
+## 遷移後哪些東西不會跟著過去？
+
+依官方 FAQ，以下項目不會透過遷移流程帶到外掛程式：
+
+- 自訂 actions ：GPT 呼叫外部系統的 actions 不會轉移。要改用外掛程式支援的應用程式或連接器重新接上；如果原本串的是公司內部系統，可能需要另外架設 MCP server。重建後的功能不一定和原本完全相同。
+
+- 模型選擇 ：原本指定的模型不會帶過去；Enterprise 工作區會套用 Enterprise 的預設值。
+
+- 草稿與未發布的修改 ：只遷移最後一個已發布版本。
+
+- 分享設定 ：公開分享與原本的使用對象不會帶過去。遷移後的外掛程式預設為私人，原本的使用者不會自動取得存取權，要重新分享給部門。
+
+- 語音 ：自訂 GPT 的語音功能已於 2026-12-11 結束。
+
+實務上最常被漏掉的是第 4 點：建立者自己測試正常，同事卻找不到。遷移完成後，請用一個一般成員的帳號確認看得到、用得了。
+
+## 沒有遷移的 GPT 怎麼重建？
+
+非 Enterprise 方案的 GPT 退場後，介面上已經沒有遷移路徑，重建要靠你手上還留著的東西：
+
+- 原本的指令文字 ：如果當初是複製貼上寫的，可以找找原始文件、內部 Wiki 或寄過的信。
+
+- 知識檔 ：上傳給 GPT 的 PDF、Word、試算表，通常原檔還在公司雲端硬碟。
+
+- 舊對話 ：退場後仍可在聊天紀錄查看，可以拿來當「原本會怎麼回答」的參考範例。
+
+如果指令和知識檔都沒有留下，就只能從頭整理需求重寫。這時建議趁機把用途寫清楚：這個助理給哪個部門用、要回答哪些問題、哪些資料不能放進去。
+
+重建的目的地有三種選擇：
+
+- 外掛程式 ：最接近原本 GPT 的形式，適合要分享給多人、需要串接應用程式的助理；前提是你的帳號有開放外掛程式。
+
+- ChatGPT 專案（Projects） ：適合以長期對話與檔案為主、不需要串接的工作。
+
+- 其他平台 ：見下一節。
+
+## 要不要改用 Claude、Gemini 或 Copilot？
+
+如果公司原本只是用 ChatGPT 個人帳號做 GPT，這次退場是重新決定「公司要用哪一套 AI」的時機。判斷方式很直接：
+
+- 公司已經在用 Google Workspace（Gmail、Google 文件）：可以考慮 Gemini 的技能（skills）。Google 已公告 Gems 將逐步改為 skills，商用版最早 2027-03-01 起不能再建立、編輯或使用 Gems（[Google 官方說明](https://knowledge.workspace.google.com/admin/generative-ai/gemini-app/about-the-transition-to-skills)，查詢日 2026-12-23），新建的助理建議直接用 skills，避免再搬一次。
+
+- 公司已經在用 Microsoft 365（Outlook、Teams、SharePoint）：可以考慮 Microsoft 365 Copilot 與 Copilot Studio。
+
+- 以長文件閱讀、寫作與分析為主：可以考慮 Claude Team 的 Projects。
+
+- 員工已經習慣 ChatGPT、指令與知識檔都在手上：留在 ChatGPT 重建，轉換成本最低。
+
+改用其他平台時，原本的指令要依新平台的寫法調整，知識檔要重新上傳，測試題要重跑一遍。四家的比較與選法，請見[公司導入雲端 AI 團隊：ChatGPT、Claude、Gemini、Copilot 怎麼選、怎麼建](https://thinkbigtw.com/guides/cloud-ai-team/)。
+
+## 重建後怎麼驗收？
+
+不管遷移、重建或改平台，都建議用同一套方法驗收：
+
+- 準備 20 題測試題 ：從舊對話裡挑這個助理最常被問的問題，加上幾題「應該拒答」的問題。
+
+- 記錄答對與否和回答時間 ：不用貼回答全文，只記對錯與秒數即可。
+
+- 用一般成員帳號測 ：確認分享設定正確，不是只有建立者看得到。
+
+- 重測串接功能 ：原本有 actions 的，逐一確認外部系統有收到正確資料。
+
+- 測試資料去識別 ：測試題不要放真實客戶姓名、電話、證號。
+
+更完整的驗收方法，可參考 [AI Agent 驗收框架](https://thinkbigtw.com/guides/ai-acceptance/)。
+
+## 常見問題
+
+### 自訂 GPT 退場後，舊對話還看得到嗎？
+
+看得到。依 OpenAI 官方 FAQ，退場後舊對話仍留在聊天紀錄中，不需要做任何事；但這不代表原本的 GPT 還能繼續使用。
+
+### 一般方案現在還能在介面上遷移自訂 GPT 嗎？
+
+不能。依官方 FAQ，2026-12-11 之後介面上的遷移只開放給延後中的客戶；Enterprise 工作區的管理員另可透過 ChatGPT Admin 外掛程式遷移到 2027-02-28。其他方案要用自己保留的指令與知識檔重建。
+
+### 自訂 actions 會跟著遷移到外掛程式嗎？
+
+不會。官方 FAQ 寫明 GPT 的自訂 actions 不會透過遷移流程轉移，需要用外掛程式支援的應用程式或連接器重新接上，重建後的功能不一定和原本完全相同。
+
+### 同事做的 GPT，我可以自己遷移嗎？
+
+不行。官方 FAQ 寫明，有權使用別人的 GPT，不代表有權遷移它；在 Enterprise 工作區，建立者或工作區管理員可以遷移。其他方案的建立者已離職時，只能用留下來的指令與知識檔重建。
+
+### 舊 GPT 的指令找不回來怎麼辦？
+
+Enterprise 工作區先請管理員確認能否用 ChatGPT Admin 外掛程式遷移。其他方案官方沒有提供找回原 GPT 的方式，可以從原始文件、內部 Wiki、寄過的信，以及仍可查看的舊對話整理出原本的用途與回答方式，再重新撰寫指令。
+
+## 需要有人幫公司處理？
+
+Think BIG 提供 ChatGPT、Claude、Gemini 與 Microsoft Copilot 的導入建置服務，包含自訂 GPT 的遷移後補設定、重建與改用其他平台。做完你會拿到：每支助理的設定說明、換模型後重跑的 20 題測試結果（答對與否與回答秒數）、一支教學影片與一份使用說明。其他流程也能依你的需求客製。做法是由公司開立一個 Think BIG 專用席位，費用由公司直接付給平台或其經銷商；Think BIG 用這個席位完成設定與測試，不使用任何員工的個人帳號，公司可以隨時停用。重建前需要公司保留的原指令與知識檔；費用依助理數量與是否需要重接 actions 報價。
+
+[預約諮詢，說明你的 GPT 狀況](https://thinkbigtw.com/contact/?utm_source=guide&utm_medium=article&utm_campaign=cloud_ai_team_gpt_migration)
+
+方案內容：[雲端 AI 團隊建置](https://thinkbigtw.com/enterprise/cloud-ai-team/)
+
+## 資料來源（查詢日 2026-12-23）
+
+- OpenAI，Custom GPT retirement and migration FAQ：https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq
+
+- Google，About the transition from Gems to skills：https://knowledge.workspace.google.com/admin/generative-ai/gemini-app/about-the-transition-to-skills
+
+ChatGPT、GPT 為 OpenAI 之商標；Claude 為 Anthropic 之商標；Gemini、Google Workspace 為 Google LLC 之商標；Microsoft 365 Copilot、Copilot Studio 為 Microsoft Corporation 之商標。Think BIG 為獨立服務商，非上述公司之官方合作夥伴或經銷商，與上述公司無合作、贊助或背書關係。
+
+Think BIG 編輯部 · 2026-12-23
+
+---
+
+URL: https://thinkbigtw.com/guides/gemini-workspace-setup/
+
+# Google Workspace 的 Gemini 怎麼建部門 AI 助理？Gems 改為 skills 的時程與做法
+
+已經在用 Google Workspace 的公司，現在替部門建 Gemini 助理，應該直接建成技能（skills），不要再新建 Gems。Google 已公告 Gems 會逐步改為 skills；Business 與 Enterprise 版最早從 2027 年 3 月 1 日起，使用者將不能再建立、編輯或使用 Gems。在那之前，現有的 Gems 仍可以用。
+
+以下依 Google 官方說明「About the transition from Gems to skills」整理（頁尾標示更新日 2026-12-17），查詢日 2026-12-23。官方表示會在自動轉換開始前至少 30 天公布完整細節，處理前請以[官方頁面](https://knowledge.workspace.google.com/admin/generative-ai/gemini-app/about-the-transition-to-skills)為準。
+
+## Gems 改為 skills，時程是什麼？
+
+依官方說明：
+
+- 2026-11-17 ：Gems 移到 Gemini app 的設定裡，所有使用者仍可建立、編輯與使用。
+
+- 最早 2027-03-01（Business 與 Enterprise 版） ：skills 全面接手，使用者不能再建立、編輯或使用 Gems，Gems 也會從 Gemini app 的設定中移除。
+
+- 最早 2027-06-01（Education 版） ：同樣改由 skills 接手。
+
+skills 的用法是在對話中輸入「/」或「@」加上技能名稱來呼叫，可以在 Gemini app、Google Workspace 應用程式中使用；Gemini Enterprise 需要另有 Gemini Enterprise 授權。
+
+## 舊的 Gems 會自動轉成 skills 嗎？
+
+會，但有範圍限制。依官方說明：
+
+- Gemini app 裡剩下的 Gems 會自動轉成「草稿」skills，保留名稱、說明、指令與上傳的檔案。
+
+- 轉好的 skills 是未啟用的草稿，建立者要逐一檢查並啟用，才能使用或分享。
+
+- 自動轉換只發生在 Gemini app 內 ，不會轉到 Google Workspace 或 Gemini Enterprise。
+
+- 在 Gemini app 建立的 skills，在 Google Workspace 或 Gemini Enterprise 裡用不到，要在各自的地方分別建立。
+
+所以公司要先決定：部門助理是在 Gemini app 裡用，還是要在 Gmail、Google 文件等 Workspace 應用程式裡用。如果是後者，重要的 Gems 要在 Google Workspace Studio 裡重建成 skills，官方也建議管理員請建立者這樣做。
+
+## Workspace Studio 的流程也要改
+
+依官方說明，2026-10-13 起已經不能用「Ask a Gem」步驟建立新的 Google Workspace Studio 流程；既有流程的擁有者，應在自動轉換開始前把「Ask a Gem」步驟改成「Ask Gemini」步驟。公司如果有用 Gems 串的自動化流程，這一項要列進待辦。
+
+公司現在可以先做的四件事 ：
+
+- 盤點公司現有的 Gems：誰建的、哪個部門在用、最近還有沒有人用。
+
+- 檢查 Workspace Studio 裡有沒有用到「Ask a Gem」的流程，改成「Ask Gemini」。
+
+- 決定部門助理要在 Gemini app 用，還是在 Gmail、Google 文件等 Workspace 應用程式裡用。
+
+- 還有人在用的 Gems，在對應的地方重建成 skills，逐一測試後啟用；沒人用的就不搬。
+
+## 哪些 Workspace 方案可以用 skills？
+
+依官方說明，在 Google Workspace 應用程式中使用 skills，適用 18 歲以上、使用 Business Starter、Standard、Plus，Enterprise Standard、Plus，Google AI Pro for Education 或 AI Expanded Access 加購的使用者。Gemini app 內的 skills 則適用所有 Workspace 版本。
+
+管理員要先在 Google Workspace Studio 與 Google Workspace 中開啟 skills。方案與價格請以 [Google Workspace 官方定價頁](https://workspace.google.com/intl/zh-TW/pricing)為準。
+
+## skills 可以分享給整個部門嗎？
+
+可以，但目前要透過 Google Workspace Studio。依官方說明：
+
+- 從 Google Workspace Studio 可以分享 skills 的副本，也可以把 skills 接到 Workspace Studio 的流程裡。
+
+- 在 Gemini app 裡分享 skills，官方列為「即將推出」。
+
+實務上的意思是：部門助理先在 Workspace Studio 建好，再分享副本給部門同仁；Gemini app 內的分享功能上線後，再依官方實際功能調整做法。交付前，由公司同仁用自己的帳號登入實測看不看得到、用不用得了，我們在旁確認。
+
+## 部門助理怎麼規劃？
+
+一個部門一組 skills，是最容易管理的規劃方式。要先知道一個限制：依官方說明，「在 Gemini app 讓 skills 直接連接雲端硬碟檔案」與「在 Workspace Studio 直接替 skills 附加檔案」目前都列為即將推出（2026-12-23 查詢）。所以現階段，部門要遵守的規則、格式與範例要直接寫進 skill 的指令裡；參考文件先整理到該部門的共用雲端硬碟資料夾；在 Workspace Studio 建的 skill，可以把檔案的雲端硬碟連結直接貼進指令，同仁也要有那些檔案的檢視權限（[官方說明](https://support.google.com/workspace-studio/answer/17307546)）。
+
+部門
+skill 做什麼
+指令裡要寫的規則
+先整理好的參考資料 業務
+寫報價說明、整理拜訪重點
+報價格式、語氣、哪些問題要轉主管
+產品規格、公開價目
+
+客服
+草擬回覆，交客服人員確認後送出
+回覆範本、退換貨規則摘要、要轉人工的情況
+客服手冊、常見問答
+
+行政
+整理會議紀錄、草擬公告
+紀錄與公告格式
+內部規章、表單說明
+
+其他部門與流程也能依你的需求客製。共用資料夾的權限只開給該部門，只放資料分級表上可以上雲的資料。
+
+一個可以照著改的客服 skill 指令範例 ：
+
+你是本公司客服部的回覆助理。依使用者貼上的顧客訊息，草擬一則繁體中文回覆，語氣親切、精簡，不超過 150 字。退換貨規則：〔　〕。遇到退款金額爭議、客訴升級、提到法律或媒體，不要草擬回覆，改寫「請轉主管處理」並說明原因。不要編造訂單狀態或承諾到貨日期。回覆最後一行列出你引用的規則。
+
+〔　〕裡請換成公司自己的規則。建立入口與操作步驟，請見 Google 官方的 [Workspace Studio skills 說明](https://support.google.com/workspace-studio/answer/17307546)。
+
+## Google Workspace Studio 能做什麼？
+
+Google Workspace Studio 是 Workspace 裡建立自動化流程的地方；依官方說明，可以從 Workspace Studio 分享 skills 副本，也可以把 skills 接進 Workspace Studio 的流程。哪些流程值得自動化，我們的建議是先從「每週重複、步驟固定、出錯代價低」的工作開始。
+
+## Workspace 的 Gemini 會拿公司資料訓練嗎？
+
+依 Google 官方說明（2026-12-23 查詢），使用者的提示屬於 Cloud Data Processing Addendum 下的客戶資料；Workspace 未經客戶事先許可或指示，不會用客戶資料訓練模型（[Generative AI in Google Workspace Privacy Hub](https://support.google.com/a/answer/15706919)）。這只限公司的 Workspace 帳號，員工用個人 Google 帳號不在此列；條款可能變更，以公司與 Google 簽署的條款為準。
+
+## 員工不會設定怎麼辦？
+
+可以交給 Think BIG 代操作。Think BIG 提供 Gemini 的導入建置服務：公司在自己的 Workspace，為 Think BIG 指定的一位執行人員開一個具名的使用者帳號（只給那一位人員使用，不多人共用），授權費由公司直接付給 Google 或其經銷商，公司隨時可以停用；Think BIG 用這個帳號建好各部門的 skills、共用資料夾結構與權限，測試一律用去識別的範例資料；需要管理員權限的設定（例如開啟 skills），由公司管理員本人操作，Think BIG 在視訊中指引。作業中若接觸到個人資料，依合約的委託處理條款辦理。現有 Gems 的轉換也一起處理：盤點哪些還有人在用、在 Workspace Studio 重建、逐一測試。
+
+做完你會拿到：每個部門的 skills 設定說明、20 題測試結果（答對與否與回答秒數）、每部門一支逐項功能的教學影片與一份使用說明；3 個部門以上另含一次現場教學，2 個部門線上版為線上教學。費用依部門數與人數報價。
+
+## 常見問題
+
+### Gemini 的 Gems 什麼時候不能用？
+
+依 Google 官方說明，Business 與 Enterprise 版最早從 2027-03-01 起，使用者不能再建立、編輯或使用 Gems，改用技能（skills）。在那之前現有 Gems 仍可使用。
+
+### 舊的 Gems 會自動轉成 skills 嗎？
+
+Gemini app 裡的 Gems 會自動轉成未啟用的草稿 skills，保留名稱、說明、指令與上傳檔案，建立者要檢查並啟用；但不會轉到 Google Workspace 或 Gemini Enterprise。
+
+### skills 可以分享給同事嗎？
+
+目前可以從 Google Workspace Studio 分享 skills 的副本；在 Gemini app 裡分享 skills，Google 官方列為即將推出。
+
+### Workspace 的 Gemini 會拿公司資料訓練嗎？
+
+依 Google 官方說明（2026-12-23 查詢），Workspace 未經客戶事先許可或指示，不會用客戶資料訓練模型。這只限公司的 Workspace 帳號，條款可能變更，以公司與 Google 簽署的條款為準。
+
+## 想把 Gemini 在公司裡建好？
+
+告訴我們公司有幾個部門、多少人、現在有沒有在用 Gems，Think BIG 會依部門數與人數提出建置建議與報價。
+
+[預約諮詢](https://thinkbigtw.com/contact/?utm_source=guide&utm_medium=article&utm_campaign=cloud_ai_team_gemini)
+
+方案內容：[雲端 AI 團隊建置](https://thinkbigtw.com/enterprise/cloud-ai-team/)
+
+延伸閱讀：[公司導入雲端 AI 團隊：ChatGPT、Claude、Gemini、Copilot 怎麼選、怎麼建](https://thinkbigtw.com/guides/cloud-ai-team/)
+
+## 資料來源（查詢日 2026-12-23）
+
+- Google，About the transition from Gems to skills：https://knowledge.workspace.google.com/admin/generative-ai/gemini-app/about-the-transition-to-skills
+
+- Google，Generative AI in Google Workspace Privacy Hub：https://support.google.com/a/answer/15706919
+
+- Google Workspace 定價：https://workspace.google.com/intl/zh-TW/pricing
+
+Gemini、Gems、Google Workspace、Google Workspace Studio、Gmail 為 Google LLC 之商標。Think BIG 為獨立服務商，非 Google 之官方合作夥伴或經銷商，與 Google 無合作、贊助或背書關係。
+
+Think BIG 編輯部 · 2026-12-23
+
+---
+
 URL: https://thinkbigtw.com/guides/glossary/
 
 # AI Agent 導入術語表｜Think BIG
@@ -19992,7 +20972,23 @@ Think BIG（大想成業有限公司）是總部位於台灣、服務全球的�
 
 以輸入條件、產物規格、例外處理與核准機制建立驗收框架，並將驗證紀錄納入後續變更管理。
 
-閱讀指南 ↗](https://thinkbigtw.com/guides/ai-acceptance/)
+閱讀指南 ↗](https://thinkbigtw.com/guides/ai-acceptance/)[## 公司導入雲端 AI 團隊：四家怎麼選、怎麼建
+
+ChatGPT、Claude、Gemini、Copilot 的選法、建置步驟、資安與費用結構。
+
+閱讀指南 ↗](https://thinkbigtw.com/guides/cloud-ai-team/)[## 台灣公司導入 Claude Team
+
+購買與發票設定、部門專案規劃，以及管理員要先設好的事。
+
+閱讀指南 ↗](https://thinkbigtw.com/guides/claude-team-setup/)[## Google Workspace 的 Gemini 部門助理
+
+Gems 改為 skills 的官方時程，以及用 skills 建部門助理的做法。
+
+閱讀指南 ↗](https://thinkbigtw.com/guides/gemini-workspace-setup/)[## 自訂 GPT 退場後怎麼辦
+
+四種情況的遷移、重建與改用其他平台選項。
+
+閱讀指南 ↗](https://thinkbigtw.com/guides/custom-gpt-retirement/)
 
 個人使用與安裝
 
