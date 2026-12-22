@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>研討會直播 | Think BIG</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/assets/brand/favicon.ico">
+<style>
+  /* VIDEO_ID: oRGDALS2Y6U */
+  :root { --video-id: "oRGDALS2Y6U"; }
+  body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #111; color: #fff; display: flex; align-items: center; justify-content: center; min-height: 100svh; text-align: center; padding: 1.5rem; box-sizing: border-box; }
+  .wrap { max-width: 480px; }
+  .logo { margin-bottom: 2rem; }
+  .logo img { height: 36px; filter: brightness(0) invert(1); }
+  p { font-size: 1.1rem; line-height: 1.6; color: #ccc; margin: 0 0 1.5rem; }
+  a.btn { display: inline-block; padding: 0.75rem 2rem; background: #fff; color: #111; border-radius: 6px; text-decoration: none; font-weight: 600; }
+  a.btn:hover { background: #eee; }
+</style>
+<script>
+  // Set VIDEO_ID here — only place to change when swapping streams
+  var VIDEO_ID = "oRGDALS2Y6U";
+  window.onload = function() {
+    var url = "https://www.youtube.com/watch?v=" + VIDEO_ID;
+    setTimeout(function() { window.location.href = url; }, 1800);
+    document.getElementById("yt-link").href = url;
+  };
+</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo"><a href="/"><img src="/assets/brand/thinkbig-dark.png" alt="Think BIG" width="302" height="65"></a></div>
+  <p>正在前往研討會直播…</p>
+  <a id="yt-link" class="btn" href="https://www.youtube.com/watch?v=oRGDALS2Y6U">手動前往 YouTube</a>
+</div>
+</body>
+</html>
