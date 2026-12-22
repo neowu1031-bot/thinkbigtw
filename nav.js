@@ -785,17 +785,17 @@
   function setupTrigger() {
     if (!shouldShow()) return;
     if (isMobileSearchRef()) {
-      /* Mobile + search engine referrer: scroll 50% OR 20s */
+      /* Mobile + search engine referrer: scroll 50% OR 5s (NEO 12/23) */
       var fired = false;
       function fire() { if (!fired) { fired = true; showModal(); } }
-      var timer = setTimeout(fire, 20000);
+      var timer = setTimeout(fire, 5000);
       window.addEventListener('scroll', function onScroll() {
         var pct = (window.scrollY + window.innerHeight) / document.documentElement.scrollHeight;
         if (pct >= 0.5) { clearTimeout(timer); window.removeEventListener('scroll', onScroll); fire(); }
       }, { passive: true });
     } else {
-      /* Regular: 1.5s delay */
-      setTimeout(showModal, 1500);
+      /* Regular: 5s delay (NEO 12/23) */
+      setTimeout(showModal, 5000);
     }
   }
 
