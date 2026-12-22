@@ -1850,21 +1850,21 @@ A system nobody knows how to use is no better than no system. So for every full 
 
 - One user guide per department : commands, examples and common questions.
 
-- One on-site training session : we agree on the length around your schedule. Travel is included in the quote and not charged separately; we only discuss extra cost if you reschedule at short notice or ask for an additional session.
+- One live online training session : we agree on the length around your schedule. Online only; on-site training is not available for overseas clients.
 
-### [Cloud AI Team](https://thinkbigtw.com/enterprise/cloud-ai-team/): 3 or more departments (best for 12 or more people)
+### [Cloud AI Team (page in Chinese)](https://thinkbigtw.com/enterprise/cloud-ai-team/): 3 or more departments (best for 12 or more people)
 
 - One tutorial video and one user guide per department : same content as above.
 
-- One online training session : all departments together; the 6-department plan can be split into two sessions. Online only; on-site training is not available for overseas clients.
+- One live online training session : all departments together; the 6-department plan can be split into two sessions. Online only; on-site training is not available for overseas clients.
 
 - Monthly maintenance : required, minimum 6 billing periods (6 months), with the fee listed in your quote.
 
-### [Cloud AI Team](https://thinkbigtw.com/enterprise/cloud-ai-team/): 2-department online plan (best for up to 11 people)
+### [Cloud AI Team (page in Chinese)](https://thinkbigtw.com/enterprise/cloud-ai-team/): 2-department online plan (best for up to 11 people)
 
 - One tutorial video and one user guide per department : same content as above.
 
-- Online training : on-site training is not included and can be added as an option. Online only for overseas clients.
+- Live online training : online only; on-site training is not available for overseas clients.
 
 - Monthly maintenance : required, minimum 6 billing periods (6 months), with the fee listed in your quote.
 
@@ -1872,7 +1872,7 @@ A system nobody knows how to use is no better than no system. So for every full 
 
 - One remote installation and test run : 1 computer, 1 AI tool and the standard skills for 1 department. Choose one AI tool: Claude Code, Codex or Google's command-line tool.
 
-- One written user guide and one test-run record : tutorial videos, online training, on-site training and customization to your workflow are not included.
+- One written user guide and one test-run record : tutorial videos, training sessions and customization to your workflow are not included.
 
 For all three cloud options, you pay AI platform subscriptions and usage fees directly to the platform; they are not part of our service fee. Claude Code is a trademark of Anthropic, Codex is a trademark of OpenAI, and Google is a trademark of Google LLC. Think BIG is an independent service provider and is not affiliated with, sponsored by or endorsed by these companies.
 
@@ -1896,7 +1896,7 @@ Still not sure? [Book a free 30-minute assessment](https://thinkbigtw.com/en/ent
 
 ## How it is delivered
 
-- Mainly remote installation. Tutorial videos, user guides and training depend on the option you choose; see "What each department receives" above. Where on-site training is included, travel is included in the quote and not charged separately.
+- Mainly remote installation. Tutorial videos, user guides and training depend on the option you choose; see "What each department receives" above. Training for overseas clients is online only, for both cloud and on-premises options.
 
 - On-premises builds are mainly for Apple silicon Macs; other devices can be assessed.
 
