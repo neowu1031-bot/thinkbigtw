@@ -19259,23 +19259,25 @@ Think BIG 編輯部 · 2026 年 9 月 26 日
 
 URL: https://thinkbigtw.com/guides/ai-agents/
 
-# AI Agent 有哪些？新的 AI Agent 出來了，還需要龍蝦嗎｜2026 各家一次看懂｜Think BIG
+# AI Agent 比較：2026 各家有哪些、怎麼計費｜Think BIG
 
 [Guides](https://thinkbigtw.com/guides/) / AI Agents
 
 AI Agent 總覽 · 2026
 
-# 新的 AI Agent 出來了，還需要龍蝦嗎？各家 AI Agent 一次看懂
+# AI Agent 比較：新的 AI Agent 出來了，還需要龍蝦嗎？各家一次看懂
 
 Think BIG 編輯部
 
 最近各大品牌密集推出常駐型 AI Agent。這篇整理 2026 年常見的 AI Agent 有哪些、各家怎麼計費、額度用完怎麼辦，以及龍蝦（OpenClaw）在長時間運作情境的定位。
 
-最後更新：2026-11-24｜資料查證：2026-11-24
+最後更新：2026-12-22｜資料查證：2026-11-24
 
 AI Agent 是什麼？ AI Agent 是依核准的資料、工具與操作範圍執行工作流程的 AI 助理；產物與重要操作仍需指定人員覆核。
 
 2026 年常見的 AI Agent 有哪些？ 大模型品牌推出的有 Claude（Anthropic）、ChatGPT Work 與 dots（OpenAI）、Tasks in Gemini（Google，原 Gemini Spark）、Grok Bot（xAI）、Muse（Meta）、Microsoft Copilot；開源、可自選模型的有龍蝦（OpenClaw）和 Hermes Agent。各家計費與台灣可用性見下方整理 （資料查證：2026-11-24）。
+
+AI Agent 怎麼比較？ 看四件事：怎麼計費（固定月費含額度，或依用量付給模型商）、額度用完怎麼辦、能不能 24 小時常駐、台灣能不能用。各家速覽表 把計費與台灣可用性並排列出，不打分數。
 
 新的 AI Agent 不會讓龍蝦（OpenClaw）失去用處，兩者適合的工作不同。每一個都很好。但如果要長時間運作、又想費用可控，大模型品牌推出的 AI Agent 就不會是首選，但很適合拿來協作。
 
@@ -19304,6 +19306,29 @@ AI Agent 是依核准的資料、工具與操作範圍執行工作流程的 AI �
 ## 2026 年常見的 AI Agent 有哪些
 
 資料查證日期：2026-11-24，價格以各家官網為準，原幣價格不自行換算台幣。標記說明：【官方】來自品牌官網、官方說明頁或官方新聞稿；官方沒有寫明的欄位標「未公開」，不自行推估。
+
+### 各家速覽表
+
+各家怎麼計費、台灣能不能用，先看這張表；細節與出處見下方各家條目。只列事實，不比優劣。
+
+AI Agent（推出者） 類型 怎麼計費（摘要） 台灣能不能用
+Claude（Anthropic） 訂閱 Free（有限制）；Pro US$20／月起 可以
+
+ChatGPT Work 與 dots（OpenAI） 訂閱 Plus US$20／月；Pro US$100～500／月；第一個 dot 含在 Pro 與 Business Premium ChatGPT 可以；dots 未公開
+
+Tasks in Gemini（Google） 訂閱 台灣需訂閱 Google AI Pro（US$19.99／月）或 AI Ultra 需訂閱（不在免費名單）
+
+Grok Bot（xAI） 訂閱 The X Subscription Premium US$30／月起含 Grok Bot 未公開
+
+Muse（Meta） 大部分功能免費＋訂閱 Power US$20／月、Maximum US$100／月（訂閱仍在有限測試） 台灣未列入上線地區
+
+Microsoft Copilot（個人版） 訂閱 Microsoft 365 Personal US$9.99／月起 有販售；agentic 功能開放狀況未公開
+
+龍蝦 OpenClaw 開源、自選模型 軟體免費；模型依用量付給模型商，或接本地模型 可以（自行安裝）
+
+Hermes Agent（Nous Research） 開源、自選模型 軟體免費（MIT 授權）；模型依用量付給模型商 可以（自行安裝）
+
+價格為原幣、未換算台幣，以各家官網為準（資料查證：2026-11-24）。
 
 ### 兩大類型
 
@@ -19494,6 +19519,8 @@ Think BIG（大想成業有限公司）是台灣的 AI Agent 安裝與導入服�
 
 - 年約方案 ：尊榮年約（單 Agent）或旗艦年約（雙 Agent）年維護陪跑，48 小時故障修復，次年可選配續約。
 
+- 公司導入 ：要接公司文件、分部門權限與操作紀錄，見[企業 AI Agent 導入](https://thinkbigtw.com/enterprise/)；安裝流程與費用組成見[AI Agent 搭建服務](https://thinkbigtw.com/services/ai-agent-setup/)。
+
 本地版模型運算不另收用量費；改搭雲端大模型時，API Key 由你本人申請，模型使用費依用量向模型廠商計費，我方引導不代辦。詳見 [個人方案頁](https://thinkbigtw.com/pricing/personal/)。
 
 個人使用
@@ -19514,6 +19541,10 @@ Think BIG（大想成業有限公司）是台灣的 AI Agent 安裝與導入服�
 Q：2026 年常見的 AI Agent 有哪些？
 
 分成兩類。大模型品牌推出、以訂閱方案使用的：Claude（Anthropic）、ChatGPT Work 與 dots（OpenAI）、Tasks in Gemini（Google，原 Gemini Spark）、Grok Bot（xAI）、Muse（Meta）、Microsoft Copilot。開源、可自選模型的：龍蝦（OpenClaw）、Hermes Agent。各家計費與台灣可用性見本頁「2026 年常見的 AI Agent 有哪些」（資料查證 2026-11-24）。
+
+Q：AI Agent 比較要看哪幾點？
+
+看四件事：怎麼計費（固定月費含額度，或依用量付給模型商）、額度用完怎麼辦、能不能 24 小時常駐、台灣能不能用。需要品牌生態協作的任務適合訂閱型；長時間常駐、費用要可控的工作適合可自選模型的開源 AI Agent。本頁有各家速覽表（資料查證 2026-11-24）。
 
 Q：新的 AI Agent 出來了，還需要龍蝦（OpenClaw）嗎？
 
@@ -19569,7 +19600,7 @@ Q：你們裝的 AI Agent 跟大品牌的有什麼不一樣？資安怎麼顧？
 
 - Hermes Agent：[hermes-agent.nousresearch.com](https://hermes-agent.nousresearch.com/)
 
-資料查證日期：2026-11-24，價格以各家官網為準。更新紀錄：2026-10-01 初版上線；2026-10-02 加入「新的 AI Agent 出來了，還需要龍蝦？」FAQ；2026-11-24 各家資料重新查證（ChatGPT agent 已由 ChatGPT Work 取代、Gemini Spark 官方頁改以 Tasks in Gemini 介紹、Grok Bot 改含在 The X Subscription、Claude 新增 Ultra 方案），並把「AI Agent 是什麼、有哪些」的答案移到最前面。
+資料查證日期：2026-11-24，價格以各家官網為準。更新紀錄：2026-10-01 初版上線；2026-10-02 加入「新的 AI Agent 出來了，還需要龍蝦？」FAQ；2026-11-24 各家資料重新查證（ChatGPT agent 已由 ChatGPT Work 取代、Gemini Spark 官方頁改以 Tasks in Gemini 介紹、Grok Bot 改含在 The X Subscription、Claude 新增 Ultra 方案），並把「AI Agent 是什麼、有哪些」的答案移到最前面；2026-12-22 新增各家速覽表與「AI Agent 比較要看哪幾點」問答（各家資料未重新查證，仍以 2026-11-24 為準）。
 
 想讓 AI Agent 裝在自己的電腦上用？
 
@@ -29535,7 +29566,7 @@ Think BIG, Make it Real!　大想成業有限公司
 
 URL: https://thinkbigtw.com/library/qa/deidentify-before-ai/
 
-# 把檔案交給 AI 前，個資要怎麼去識別化？｜問答圖書館｜Think BIG
+# AI 去識別化怎麼做？檔案交給 AI 前的個資處理 5 步驟｜Think BIG
 
 [← 問答圖書館](https://thinkbigtw.com/library/qa/)
 
@@ -29608,9 +29639,7 @@ Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent �
 
 - 權限在檢索那一步落實 ：權限須在檢索與取回內容時落實，不能只在提示詞寫「不要透露」。
 
-詳見[地端 AI 與資料主權](https://thinkbigtw.com/guides/local-ai-data/)與[RAG 知識問答說明](https://thinkbigtw.com/enterprise/rag/)。
-
-brand-src ：Think BIG 服務的實際範圍，以雙方確認的內容為準。
+詳見[地端 AI 與資料主權](https://thinkbigtw.com/guides/local-ai-data/)與[RAG 知識問答說明](https://thinkbigtw.com/enterprise/rag/)。想評估公司文件哪些能交給 AI 處理：[公司導入自助評估](https://thinkbigtw.com/enterprise/start/)，或看[企業 AI Agent 導入](https://thinkbigtw.com/enterprise/)。
 
 Think BIG 服務的實際範圍，以雙方確認的內容為準。
 
@@ -29926,7 +29955,7 @@ Q1：研究是不是證明紙本永遠比較好？ 不是。研究採用的書�
 
 URL: https://thinkbigtw.com/library/qa/employees-chatgpt-company-data/
 
-# 員工把公司資料貼進 ChatGPT，會有什麼風險？公司該怎麼管？｜問答圖書館｜Think BIG
+# 員工把公司資料貼進 ChatGPT 有什麼風險？公司怎麼管｜Think BIG
 
 [← 問答圖書館](https://thinkbigtw.com/library/qa/)
 
@@ -30022,9 +30051,7 @@ Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent �
 
 - 交付前資安審查 ：每一套系統交付前，程式與設定都先過一道資安審查，沒通過不交付。資安沒有人能打包票，我們做的是一道一道的審查。
 
-詳見[企業導入](https://thinkbigtw.com/enterprise/)與[資安與治理](https://thinkbigtw.com/trust/)。
-
-brand-src ：Think BIG 服務的實際範圍，以雙方確認的內容為準。
+詳見[企業導入](https://thinkbigtw.com/enterprise/)與[資安與治理](https://thinkbigtw.com/trust/)。想先盤點公司哪些資料能交給 AI、適合地端版還是雲端輔助版：[公司導入自助評估](https://thinkbigtw.com/enterprise/start/)。
 
 Think BIG 服務的實際範圍，以雙方確認的內容為準。
 
@@ -33041,7 +33068,7 @@ Think BIG, Make it Real!　大想成業有限公司
 
 URL: https://thinkbigtw.com/library/qa/local-llm-hardware-sizing/
 
-# 本地大模型硬體需求：顯示記憶體要多大？對照表＋4 步驟｜Think BIG
+# 本地 AI 模型硬體需求：VRAM 要多大？gpt-oss、Qwen3 對照｜Think BIG
 
 [← 問答圖書館](https://thinkbigtw.com/library/qa/)
 
@@ -33062,6 +33089,8 @@ Think BIG 問答圖書館　·　2026 年 10 月 19 日　星期一
 本地模型回答問題時，要把整個模型載入記憶體。放得進顯示卡的記憶體，就由 GPU 計算；放不下的部分，會被分到系統記憶體由 CPU 計算，速度明顯變慢。
 
 Ollama 的 ollama ps  指令可以直接看到分配結果：PROCESSOR 欄如果寫 100% GPU ，代表整個模型都在顯示卡上；寫成 48%/52% CPU/GPU  這種比例，代表模型只有一部分放進顯示卡（Ollama 官方 FAQ 的範例）。所以挑硬體的順序是：先決定要跑多大的模型，再算顯示記憶體夠不夠，最後才看其他規格。
+
+模型平常存在硬碟，要用的時候才載入記憶體。Ollama 官方 FAQ 寫明：模型預設在記憶體裡保留 5 分鐘後卸載，可用 keep_alive  參數或 OLLAMA_KEEP_ALIVE  環境變數調整；所以閒置一段時間後的第一個問題，會多花載入模型的時間。
 
 ## 二、 常見模型要多少空間
 
@@ -33133,13 +33162,11 @@ Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent �
 
 詳見[地端部署說明](https://thinkbigtw.com/enterprise-local/)與[企業導入](https://thinkbigtw.com/enterprise/)。
 
-brand-src ：Think BIG 服務的實際範圍，以雙方確認的內容為準。
-
 Think BIG 服務的實際範圍，以雙方確認的內容為準。
 
 ## 常見問題
 
-Q1：跑本地大模型，CPU 重要還是顯示卡重要？ 先看顯示卡的記憶體。模型能整個放進顯示記憶體時由 GPU 計算，放不下的部分會分到 CPU，速度明顯變慢。用 Ollama 的話，`ollama ps` 的 PROCESSOR 欄可以看到分配比例。 Q2：16GB 顯示記憶體可以跑什麼模型？ 以 Ollama 官方模型庫的大小來看，8B 級（約 5.2GB）和 14B 級（約 9.3GB）都放得進去；OpenAI 官方也寫明 gpt-oss-20b 可在 16GB 記憶體內執行。實際還要留空間給上下文。 Q3：公司很多人同時用，要多大的記憶體？ 要另外算。Ollama 官方 FAQ 寫明，所需記憶體會隨同時請求數乘上上下文長度增加；記憶體不夠時，新的請求會排隊等待。 Q4：本地模型的電腦可以直接開放到網路上嗎？ 不建議。Ollama 預設只綁定本機 127.0.0.1；需要讓公司內其他設備使用時，用防火牆只開放給指定設備，不要直接開放到網際網路。
+Q1：跑本地大模型，CPU 重要還是顯示卡重要？ 先看顯示卡的記憶體。模型能整個放進顯示記憶體時由 GPU 計算，放不下的部分會分到 CPU，速度明顯變慢。用 Ollama 的話，ollama ps 的 PROCESSOR 欄可以看到分配比例。 Q2：16GB 顯示記憶體可以跑什麼模型？ 以 Ollama 官方模型庫的大小來看，8B 級（約 5.2GB）和 14B 級（約 9.3GB）都放得進去；OpenAI 官方也寫明 gpt-oss-20b 可在 16GB 記憶體內執行。實際還要留空間給上下文。 Q3：公司很多人同時用，要多大的記憶體？ 要另外算。Ollama 官方 FAQ 寫明，所需記憶體會隨同時請求數乘上上下文長度增加；記憶體不夠時，新的請求會排隊等待。 Q4：本地模型的電腦可以直接開放到網路上嗎？ 不建議。Ollama 預設只綁定本機 127.0.0.1；需要讓公司內其他設備使用時，用防火牆只開放給指定設備，不要直接開放到網際網路。 Q5：大模型是要使用時才載入記憶體嗎？ 是。模型平常存在硬碟，收到請求時才載入記憶體。Ollama 官方 FAQ 寫明模型預設在記憶體裡保留 5 分鐘後卸載，可用 keep_alive 參數或 OLLAMA_KEEP_ALIVE 環境變數調整；閒置後的第一個問題會多花載入時間。
 
 免費設備檢查
 
