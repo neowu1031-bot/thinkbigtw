@@ -37,7 +37,7 @@ Think BIG 的服務由 TB FRAME（Assess／Build／Validate／Operate）串起�
 - [舊進銷存／會計軟體停止支援：先做這 7 件事保住你的資料](https://thinkbigtw.com/guides/legacy-erp-data-backup/)：備份、還原測試、版本與授權記錄、匯出 CSV 與 PDF；附商業會計法第 38 條與稅捐稽徵機關管理營利事業會計帳簿憑證辦法第 26、27、28-1 條保存年限出處
 
 ## 個人使用指南
-- [AI Agent 有哪些？各家一次看懂](https://thinkbigtw.com/guides/ai-agents/)：2026 年常見 AI Agent 的用途與計費方式；每一個都很好，但如果要長時間運作、又想費用可控，大模型品牌推出的 AI Agent 就不會是首選，但很適合拿來協作。
+- [AI Agent 比較：2026 各家有哪些、怎麼計費](https://thinkbigtw.com/guides/ai-agents/)：2026 年常見 AI Agent 的速覽比較表（計費方式、台灣能不能用）與各家用途；每一個都很好，但如果要長時間運作、又想費用可控，大模型品牌推出的 AI Agent 就不會是首選，但很適合拿來協作。
 - [AI Agent 工具選擇](https://thinkbigtw.com/guides/hermes-vs-openclaw/)：OpenClaw 和 Hermes 差在哪、個人方案對照
 - [OpenClaw 安全指南](https://thinkbigtw.com/guides/openclaw-safe/)：安裝前的風險與權限
 - [OpenClaw 代裝指南](https://thinkbigtw.com/guides/openclaw-daizhuang/)：代裝服務說明
@@ -60,7 +60,7 @@ Think BIG 的服務由 TB FRAME（Assess／Build／Validate／Operate）串起�
 - [熊好學｜BearSay Mandarin 問答總覽](https://thinkbigtw.com/library/qa/bearsay/)：台灣華語、注音、繁體字的學習問答與品牌資料（中文）
 - [BearSay Mandarin Q&A Overview (English)](https://thinkbigtw.com/en/qa/bearsay/)：Taiwan Mandarin, zhuyin and Traditional characters
 - [員工把公司資料貼進 ChatGPT，會有什麼風險？公司該怎麼管？](https://thinkbigtw.com/library/qa/employees-chatgpt-company-data/)
-- [公司要跑本地大模型，需要什麼硬體？顯示記憶體要多大？](https://thinkbigtw.com/library/qa/local-llm-hardware-sizing/)
+- [公司要跑本地大模型，需要什麼硬體？顯示記憶體要多大？](https://thinkbigtw.com/library/qa/local-llm-hardware-sizing/)：先看顯示記憶體（VRAM）不是 CPU；附 Qwen3、gpt-oss 檔案大小對照與多人同時使用的記憶體算法
 - [用 AI 查公司文件，雲端版跟地端版的資料各會送到哪裡？](https://thinkbigtw.com/library/qa/rag-data-flow-cloud-vs-local/)
 - [提示注入是什麼？AI Agent 讀到的文件或網頁，會不會反過來對它下指令？](https://thinkbigtw.com/library/qa/prompt-injection-ai-agent/)
 - [AI Agent 的權限要怎麼設？哪些動作一定要人核准？](https://thinkbigtw.com/library/qa/ai-agent-permissions/)
