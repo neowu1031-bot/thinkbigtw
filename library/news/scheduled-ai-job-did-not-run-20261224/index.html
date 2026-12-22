@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7V41XYLLP5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}/*tb-consent*/(function(){var D='denied',G='granted',c=null;gtag('consent','default',{ad_storage:D,ad_user_data:D,ad_personalization:D,analytics_storage:D,wait_for_update:500,region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('consent','default',{ad_storage:G,ad_user_data:G,ad_personalization:G,analytics_storage:G});gtag('set','ads_data_redaction',true);try{c=localStorage.getItem('tb_consent')}catch(e){}if(c===G||c===D)gtag('consent','update',{ad_storage:c,ad_user_data:c,ad_personalization:c,analytics_storage:c});var s=document.createElement('script');s.src='/assets/consent.js';s.async=true;document.head.appendChild(s);})();
+  gtag('js', new Date());
+  gtag('config', 'G-7V41XYLLP5');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>排程的 AI 工作沒跑，誰會發現？ | Think BIG NEWS</title>
+<meta name="description" content="多數人只替「出錯」設通知，沒替「根本沒跑」設通知。AI 每天自動做的日報、備份、發文、對帳，最怕靜悄悄停掉。本文根據兩份公開文件，整理「沒跑」怎麼發生、怎麼偵測，並附一張中小企業可用的排程查核表。">
+<link rel="canonical" href="https://thinkbigtw.com/library/news/scheduled-ai-job-did-not-run-20261224/">
+<link rel="alternate" hreflang="zh-Hant-TW" href="https://thinkbigtw.com/library/news/scheduled-ai-job-did-not-run-20261224/">
+<link rel="alternate" hreflang="en" href="https://thinkbigtw.com/en/news/scheduled-ai-job-did-not-run-20261224/">
+<link rel="alternate" hreflang="x-default" href="https://thinkbigtw.com/library/news/scheduled-ai-job-did-not-run-20261224/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://thinkbigtw.com/library/news/scheduled-ai-job-did-not-run-20261224/">
+<meta property="og:title" content="排程的 AI 工作沒跑，誰會發現？ | Think BIG NEWS">
+<meta property="og:description" content="沒有錯誤訊息，不代表沒有事。">
+<meta property="og:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
+<meta property="og:site_name" content="Think BIG!">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-24T20:00:00+08:00">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="排程的 AI 工作沒跑 | Think BIG NEWS">
+<meta name="twitter:description" content="沒有錯誤訊息，不代表沒有事。">
+<meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://thinkbigtw.com/library/news/scheduled-ai-job-did-not-run-20261224/#article",
+      "headline": "排程的 AI 工作沒跑，誰會發現？",
+      "description": "多數人只替「出錯」設通知，沒替「根本沒跑」設通知。AI 每天自動做的日報、備份、發文、對帳，最怕靜悄悄停掉。本文根據兩份公開文件，整理「沒跑」怎麼發生、怎麼偵測，並附一張中小企業可用的排程查核表。",
+      "keywords": "AI 排程監控, 排程沒跑, 自動化監控, 心跳監控, AI 自動化維運, 中小企業 AI 導入",
+      "author": {
+        "@type": "Organization",
+        "name": "Think BIG 自媒體部",
+        "url": "https://thinkbigtw.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://thinkbigtw.com/#organization",
+        "name": "大想成業有限公司",
+        "url": "https://thinkbigtw.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
+        }
+      },
+      "datePublished": "2026-12-24T20:00:00+08:00",
+      "dateModified": "2026-12-24T20:00:00+08:00",
+      "url": "https://thinkbigtw.com/library/news/scheduled-ai-job-did-not-run-20261224/",
+      "inLanguage": "zh-Hant-TW",
+      "isPartOf": {
+        "@type": "Periodical",
+        "name": "Think BIG NEWS",
+        "url": "https://thinkbigtw.com/library/news/"
+      },
+      "citation": [
+        "https://healthchecks.io/docs/monitoring_cron_jobs/",
+        "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://thinkbigtw.com/library/news/scheduled-ai-job-did-not-run-20261224/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "排程工作「沒跑」跟「跑失敗」有什麼不同？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "跑失敗通常會留下錯誤訊息，可以被通知。沒跑是根本沒有執行，沒有訊息，所以要靠「預期的成果沒出現」來發現。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "心跳監控是什麼？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "工作每次完成時送一個訊號給監控端，監控端在預期時間內沒收到就通知。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "為什麼要設寬限時間？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "工作晚幾分鐘是常態，寬限能避免一點延遲就誤報。超過寬限才算異常。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "我用的是別的排程平台，也會被自動停用嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不一定。文件寫的是 GitHub 公開儲存庫在 60 天沒有活動時的規則。你要查自己平台的說明。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "沒有技術人員，怎麼做？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "用最簡單的版本：每個自動工作指定一個人，在預期時間看一次成果在不在，沒有就補做。表格比工具重要。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://thinkbigtw.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Think BIG NEWS",
+          "item": "https://thinkbigtw.com/library/news/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "排程的 AI 工作沒跑",
+          "item": "https://thinkbigtw.com/library/news/scheduled-ai-job-did-not-run-20261224/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root{--paper:#f5f1e6;--panel:#efe9db;--ink:#1c1915;--ink-soft:#575048;--rule:#c9bfa8;--accent:#9c2b1e;--accent-soft:#c6614f;--serif:'Noto Serif TC',Georgia,'Times New Roman',serif;--sans:'Noto Sans TC','Helvetica Neue',Arial,sans-serif;}
+  @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#1a1815;--panel:#232019;--ink:#ece4d4;--ink-soft:#a79d8c;--rule:#433d31;--accent:#e08a5e;--accent-soft:#c6614f;color-scheme:dark;}}
+  *{box-sizing:border-box}body{background:var(--paper);color:var(--ink);font-family:var(--serif);line-height:1.72;-webkit-font-smoothing:antialiased;margin:0}
+  .sheet{max-width:860px;margin:0 auto;padding-block:24px 56px;padding-left:20px;padding-right:20px}
+  .back-link{display:inline-block;font-family:var(--sans);font-size:13px;color:var(--accent-soft);text-decoration:none;margin-bottom:20px;letter-spacing:.04em}.back-link:hover{text-decoration:underline}
+  .topbar{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);border-bottom:1px solid var(--rule);padding-bottom:8px}
+  .masthead{text-align:center;padding:14px 0 6px}.masthead h1{font-weight:900;font-size:clamp(38px,11vw,78px);line-height:.92;margin:0;letter-spacing:.02em;text-wrap:balance}
+  .masthead .news{font-family:var(--serif);font-weight:900;font-size:clamp(19px,5.2vw,32px);letter-spacing:.4em;padding-left:.4em;margin-top:4px;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:16px}
+  .masthead .news::before,.masthead .news::after{content:"";height:2px;width:clamp(26px,12vw,70px);background:var(--accent)}
+  .masthead .en{font-family:var(--sans);font-weight:700;font-size:clamp(12px,3vw,15px);letter-spacing:.5em;color:var(--accent);margin-top:12px;padding-left:.5em}
+  .rule-double{border:0;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);height:4px;margin:10px 0 0}
+  .dateline{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;font-family:var(--sans);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);margin:8px 0 22px}.dateline span{white-space:nowrap}.dateline .dot{color:var(--accent)}
+  .kicker{font-family:var(--sans);font-weight:700;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);text-align:center;margin-bottom:10px}
+  .headline{font-weight:900;font-size:clamp(28px,6.6vw,46px);line-height:1.12;text-align:center;margin:0 auto;max-width:18em;text-wrap:balance}
+  .byline{text-align:center;font-family:var(--sans);font-size:12px;letter-spacing:.06em;color:var(--ink-soft);margin:16px 0 4px}
+  .deck{font-weight:700;font-size:clamp(17px,3.6vw,20px);line-height:1.6;max-width:40em;margin:14px auto 4px;text-align:center;color:var(--ink)}
+  .head-rule{border:0;border-top:1px solid var(--rule);margin:22px auto 24px;max-width:120px}
+  .body{columns:2;column-gap:40px;column-rule:1px solid var(--rule);font-size:16px}.body>*{break-inside:avoid-column}.body p{margin:0 0 15px}
+  .body h2{font-weight:900;font-size:19px;line-height:1.3;margin:4px 0 10px;column-span:all;border-top:2px solid var(--ink);padding-top:10px;text-wrap:balance}.body h2 .no{color:var(--accent);font-family:var(--sans);margin-right:.5em}
+  .lead::first-letter{initial-letter:2.6;font-weight:900;color:var(--accent);margin-right:8px;-webkit-initial-letter:2.6}.body strong{font-weight:700}
+  .firsthand{background:var(--panel);border-left:4px solid var(--accent);padding:16px 18px;margin:0 0 15px;break-inside:avoid-column;column-span:all}.firsthand p{margin:0 0 12px}.firsthand p:last-child{margin:0}.firsthand .lede{font-family:var(--sans);font-weight:700;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:8px}
+  .houseview{column-span:all;margin:28px 0 0;border:2px solid var(--accent);padding:20px 22px}.houseview .lede{font-family:var(--sans);font-weight:700;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:8px}.houseview h2{font-weight:900;font-size:20px;margin:0 0 12px;border-top:0;padding-top:0;column-span:none;text-wrap:balance}.houseview p{margin:0 0 12px;font-size:15.5px}.houseview p:last-child{margin:0;color:var(--ink-soft)}
+  .faq{column-span:all;margin:28px 0 0;border:2px solid var(--ink);padding:20px 22px;background:var(--panel)}.faq h3{font-family:var(--sans);font-weight:700;font-size:13px;letter-spacing:.2em;text-transform:uppercase;margin:0 0 14px;color:var(--accent)}.faq dt{font-weight:700;font-size:16px;margin-top:14px}.faq dt:first-of-type{margin-top:0}.faq dd{margin:4px 0 0;font-size:15px;color:var(--ink-soft);line-height:1.68}
+  .sources{margin-top:26px;border-top:1px solid var(--rule);padding-top:14px;font-family:var(--sans);font-size:11.5px;color:var(--ink-soft);line-height:1.7}.sources .lede{font-weight:700;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:6px;color:var(--ink)}.sources a{color:var(--accent-soft);word-break:break-all}
+  .disclaimer{font-size:12px;color:var(--ink-soft);font-style:italic;margin-top:18px;line-height:1.7}
+  .colophon{text-align:center;margin-top:34px;padding-top:18px;border-top:3px double var(--ink);font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}.colophon b{color:var(--accent);letter-spacing:.14em}.colophon .brand{display:block;margin-top:10px;color:var(--ink);font-weight:700;font-family:var(--serif);letter-spacing:.08em;text-transform:none;font-size:13px}
+  .data-table{width:100%;border-collapse:collapse;font-size:14.5px;margin:0 0 15px;column-span:all}.data-table th,.data-table td{padding:7px 10px;border:1px solid var(--rule);vertical-align:top}.data-table th{background:var(--panel);font-family:var(--sans);font-weight:700;font-size:12px;text-align:left}.data-table td{line-height:1.65}
+  @media(max-width:640px){.body{columns:1;column-rule:0}.body h2{column-span:none}}a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+<link rel="stylesheet" href="/assets/generated/site-e284d01edacf.css">
+</head>
+<body>
+<!-- TB:NAV:START -->
+<nav id="tb-nav" aria-label="主要導覽"><a class="tb-logo" href="/" aria-label="Think BIG 首頁"><img src="/assets/brand/thinkbig-dark.png" width="1509" height="327" alt="Think BIG"></a><div class="tb-links"><a href="/enterprise/">企業導入</a><a href="/enterprise/departments/">AI 部門</a><a href="/services/ai-visibility/">SEO／AEO／GEO</a><a href="/pricing/personal/">個人方案</a><a href="/enterprise/process/" class="tb-info-start">導入流程</a><a href="/trust/">資安與治理</a><a href="/guides/">指南</a><a href="/portfolio/">作品集</a><a href="/library/">Library</a><a href="/experience/">AI 實戰體驗</a><a href="/en/" lang="en">EN</a></div><details class="tb-menu"><summary>選單</summary><div class="tb-links"><a href="/enterprise/">企業導入</a><a href="/enterprise/departments/">AI 部門</a><a href="/services/ai-visibility/">SEO／AEO／GEO</a><a href="/pricing/personal/">個人方案</a><a href="/enterprise/process/" class="tb-info-start">導入流程</a><a href="/trust/">資安與治理</a><a href="/guides/">指南</a><a href="/portfolio/">作品集</a><a href="/library/">Library</a><a href="/experience/">AI 實戰體驗</a><a href="/en/" lang="en">EN</a></div></details></nav>
+<!-- TB:NAV:END --><main>
+<article class="sheet">
+  <a class="back-link" href="/library/news/">&larr; Think BIG NEWS</a>
+  <div class="topbar">
+    <span>AI 導入實測手記 &middot; 第 040 期</span>
+    <span>THINKBIGTW.COM</span>
+  </div>
+  <header class="masthead">
+    <h1>THINK BIG</h1>
+    <div class="news">NEWS</div>
+    <div class="en">AI DEPLOYMENT FIELD NOTES</div>
+  </header>
+  <hr class="rule-double">
+  <div class="dateline">
+    <span>2026 年 12 月 24 日　星期四</span>
+    <span class="dot">&middot;</span>
+    <span>AI 導入實測手記</span>
+    <span class="dot">&middot;</span>
+    <span>第 040 期</span>
+  </div>
+  <p class="kicker">排程監控 &middot; 心跳監控 &middot; 成果查核</p>
+  <h2 class="headline">排程的 AI 工作沒跑，誰會發現？</h2>
+  <p class="byline">Think BIG 自媒體部 &nbsp;|&nbsp; 2026 年 12 月 24 日</p>
+  <p class="deck">多數人替自動化設的通知，只管「跑了但出錯」。真正難發現的是「根本沒跑」：沒有執行，就沒有錯誤訊息，也就沒有人被通知。AI 每天自動做的日報、備份、發文、對帳，最怕的就是靜悄悄停掉，幾天後才有人發現。本文根據兩份公開文件，整理「沒跑」怎麼發生、怎麼偵測。</p>
+  <hr class="head-rule">
+  <div class="body">
+<p style="column-span:all">（本文引用兩份技術文件：一份是排程監控服務的說明文件，一份是 GitHub Actions 的官方文件。兩份談的是一般排程工作，不是專為 AI 設計；我們把它們的原則套到「AI 自動做的例行工作」，套用的部分是我們的判讀。查核日期 2026 年 12 月 20 日。）</p>
+<h2><span class="no">一</span>現象：沒跑，不會有錯誤訊息</h2>
+<p>排程監控服務 Healthchecks 的文件說，常見的做法是「心跳監控」：工作每次完成時，向監控服務送一個請求（ping）；如果預期的時間內沒有收到，就通知你。[1]</p>
+<p>這個做法能抓到的情況，文件列了幾種：[1]</p>
+<ul style="margin:0 0 15px;padding-left:1.4em">
+<li style="margin-bottom:6px"><strong>整台機器故障</strong>：停電、硬體壞掉、網路斷線。</li>
+<li style="margin-bottom:6px"><strong>排程服務沒執行，或設定錯誤。</strong></li>
+<li style="margin-bottom:6px"><strong>工作有跑，但結束時回傳失敗。</strong></li>
+<li style="margin-bottom:6px"><strong>工作跑得比平常久很多。</strong></li>
+</ul>
+<p>為什麼要這樣做？因為只靠「出錯才通知」，上面前兩種都抓不到：機器掛了、排程沒啟動，程式根本沒有機會報錯。</p>
+<p>文件還有兩個實用的細節：[1]</p>
+<ul style="margin:0 0 15px;padding-left:1.4em">
+<li style="margin-bottom:6px"><strong>寬限時間（grace time）：</strong> 工作晚一點是常態，所以要設一段寬限，超過才算異常。</li>
+<li style="margin-bottom:6px"><strong>多種通知管道：</strong> 文件建議同時用幾種，例如某一條通知漏掉時，還有另一條。</li>
+</ul>
+<p>另一份來源是 GitHub 官方文件，講到排程本身也可能不準時：[2]</p>
+<ul style="margin:0 0 15px;padding-left:1.4em">
+<li style="margin-bottom:6px">排程事件在 GitHub Actions 負載高的時段可能延遲，文件特別提到每個整點開始是高負載時段。</li>
+<li style="margin-bottom:6px">負載夠高時，部分排隊中的工作可能被丟棄。</li>
+<li style="margin-bottom:6px">公開儲存庫如果 60 天沒有任何活動，排程工作流程會被自動停用。</li>
+</ul>
+<h2><span class="no">二</span>各方評價：這是老問題，AI 讓它更常出現</h2>
+<p><strong>一般維運的角度。</strong> 排程「沒跑」本來就是老問題，心跳監控是成熟做法。這兩份文件講的是一般排程，不是專為 AI 設計。</p>
+<p><strong>要注意的地方。</strong> 上述 60 天自動停用，文件寫的是公開儲存庫，不是所有排程平台都這樣；高負載造成延遲或丟棄，也是該平台的說明，別的環境機制不同。使用前要查你自己用的平台怎麼寫。</p>
+<p><strong>我們的判讀。</strong> AI 讓這個問題更常出現，原因有兩個：第一，AI 讓人更敢把例行工作交給排程（日報、整理來信、備份、發文）；第二，這些工作一旦停了，常常沒有人天天在看結果，所以停很久才被發現。</p>
+<section class="firsthand"><span class="lede">通則建議</span><h2 style="column-span:none;border-top:0;padding-top:0;margin-top:0">三、我們的心得（通則，不具名）</h2>
+<p>以下是我們整理的通則，為建議，不描述任何特定客戶、日期或系統。</p>
+<p><strong>1. 看「成果有沒有出現」，不要看「有沒有報錯」。</strong> 例如每天早上該有一份日報，到了時間沒看到，就算異常，不管執行端有沒有回報。</p>
+<p><strong>2. 檢查者不要是執行者。</strong> 執行端自己停了，就不會替自己報告。由另一個獨立的檢查去看成果在不在。</p>
+<p><strong>3. 檢查本身也要證明自己活著。</strong> 如果檢查只在「發現缺件」時才出聲，檢查壞了你也不會知道。定期留下「檢查有跑」的紀錄，沒有紀錄也算異常。</p>
+<p><strong>4. 發現缺件後要有人接手。</strong> 只通知不接手，等於沒做。要事先寫好：誰負責補、多久內補、補完怎麼回報。</p>
+</section>
+<h2><span class="no">四</span>我們的建議：一張排程查核表</h2>
+<p>每個自動做的例行工作填一列。表內工作為虛構示意。</p>
+<table class="data-table">
+<thead><tr><th>工作（虛構）</th><th>預期何時有成果</th><th>寬限</th><th>看哪裡的成果</th><th>缺件通知誰</th><th>誰接手、多久內</th></tr></thead>
+<tbody>
+<tr><td>每日備份</td><td>每天清晨前</td><td>1 小時</td><td>備份位置有新檔、大小不是零</td><td>負責人與備援人員</td><td>當天補做</td></tr>
+<tr><td>每日報表</td><td>每天上班前</td><td>30 分鐘</td><td>資料夾有當天報表</td><td>負責人</td><td>當天上午補出</td></tr>
+<tr><td>每週對外貼文素材</td><td>發文前一天</td><td>半天</td><td>待發區有素材</td><td>內容負責人</td><td>發文前補齊，來不及就標示跳過</td></tr>
+<tr><td>月底對帳</td><td>每月最後一個工作日</td><td>1 天</td><td>對帳檔與差異清單</td><td>財務負責人</td><td>隔日補做並記錄原因</td></tr>
+</tbody>
+</table>
+<p>做表時，遵守三個原則：</p>
+<ol style="margin:0 0 15px;padding-left:1.4em">
+<li style="margin-bottom:6px"><strong>寬限要比平常的誤差大，但別大到發現得太晚。</strong></li>
+<li style="margin-bottom:6px"><strong>通知至少兩條管道，且指定一個人認領。</strong> 兩條管道都沒人看，等於沒設。</li>
+<li style="margin-bottom:6px"><strong>定期檢查「自動停用」這類平台規則。</strong> 例如你用的平台，閒置多久會把排程關掉。</li>
+</ol>
+<p>一句話：<strong>沒有錯誤訊息，不代表沒有事。要替「沒發生」設通知。</strong></p>
+<section class="houseview"><span class="lede">編按 · Think BIG 的做法：用成果查核抓「沒跑」</span>
+<p><em>（以下是 Think BIG 的實作主張，與上方報導區隔。）</em></p>
+<p>Think BIG 主張，每個自動執行的 AI 工作都要有獨立的成果查核，由另一個角色確認成果在不在；缺件時有人接手，檢查本身也要留下運作紀錄。</p>
+<p>這只是其中幾件，其他流程也能依你的需求客製。</p>
+</section>
+    <section class="faq">
+      <h3>常見問題</h3>
+      <dl>
+        <dt>Q1：排程工作「沒跑」跟「跑失敗」有什麼不同？</dt>
+        <dd>跑失敗通常會留下錯誤訊息，可以被通知。沒跑是根本沒有執行，沒有訊息，所以要靠「預期的成果沒出現」來發現。[1]</dd>
+        <dt>Q2：心跳監控是什麼？</dt>
+        <dd>工作每次完成時送一個訊號給監控端，監控端在預期時間內沒收到就通知。[1]</dd>
+        <dt>Q3：為什麼要設寬限時間？</dt>
+        <dd>工作晚幾分鐘是常態，寬限能避免一點延遲就誤報。超過寬限才算異常。[1]</dd>
+        <dt>Q4：我用的是別的排程平台，也會被自動停用嗎？</dt>
+        <dd>不一定。文件寫的是 GitHub 公開儲存庫在 60 天沒有活動時的規則。你要查自己平台的說明。[2]</dd>
+        <dt>Q5：沒有技術人員，怎麼做？</dt>
+        <dd>用最簡單的版本：每個自動工作指定一個人，在預期時間看一次成果在不在，沒有就補做。表格比工具重要。</dd>
+      </dl>
+    </section>
+  </div>
+  <div class="sources">
+    <span class="lede">參考來源</span>
+    查核日期：2026-12-20。中文為本文摘譯，以原文為準。<br>
+    [1] Healthchecks.io，〈Monitoring Cron Jobs〉（文件）。 <a href="https://healthchecks.io/docs/monitoring_cron_jobs/" target="_blank" rel="noopener">healthchecks.io</a><br>
+    [2] GitHub Docs，〈Events that trigger workflows〉（官方文件，schedule 段）。 <a href="https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows" target="_blank" rel="noopener">docs.github.com</a>
+  </div>
+  <p class="disclaimer">本文「我們的心得」、建議與編按為 Think BIG 的實作觀點，不作為產業統計或客戶成效證據。</p>
+  <div class="colophon">
+    <b>THINK BIG NEWS</b> &nbsp;&middot;&nbsp; AI 導入實測手記
+    <span class="brand">Think BIG, Make it Real!　大想成業有限公司</span>
+  </div>
+</article>
+</main><script src="/nav.js" defer></script><!-- TB:FOOTER:START -->
+<footer id="tb-footer"><div><a class="tb-f-logo" href="/" aria-label="Think BIG 首頁"><img src="/assets/brand/thinkbig-dark.png" width="1509" height="327" alt="Think BIG"></a><p>企業 AI Agent 導入與治理。<br>地端部署・流程整合・年度維運</p><div class="tb-f-social"><a href="https://www.instagram.com/think_big_ai/" target="_blank" rel="noopener" aria-label="Instagram @think_big_ai"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a><a href="https://lin.ee/n5KW430" target="_blank" rel="noopener noreferrer" aria-label="LINE 官方帳號"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg></a><a href="https://www.youtube.com/@think_big_ai_tw" target="_blank" rel="noopener noreferrer" aria-label="YouTube @think_big_ai_tw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg></a></div></div><div class="tb-f-links"><a href="/enterprise/">企業導入</a><a href="/enterprise/departments/">AI 部門</a><a href="/services/ai-visibility/">SEO／AEO／GEO</a><a href="/pricing/personal/">個人方案</a><i class="tb-f-break" aria-hidden="true"></i><a href="/enterprise/process/">導入流程</a><a href="/trust/">資安與治理</a><a href="/guides/">指南</a><a href="/portfolio/">作品集</a><a href="/library/">Library</a><a href="/experience/">AI 實戰體驗</a><a href="https://lin.ee/n5KW430" target="_blank" rel="noopener noreferrer">LINE 洽詢 ↗</a></div><div class="tb-copy"><span>© 2026 Think BIG・台灣<br>大想成業有限公司 Think BIG Make it Real CO., LTD.｜統一編號 62136066<br>營業所：臺中市南區五權南路 167 號地下一層之 6｜<a href="tel:+886908898903">0908-898-903</a>｜AI@thinkbigtw.com</span><div class="tb-legal"><a href="/about/">關於 Think BIG</a><a href="/guides/glossary/">術語表</a><a href="/privacy.html">隱私權政策</a><a href="#cookie-settings">Cookie 設定</a><a href="/terms.html">服務條款</a><a href="/contact/">聯絡我們</a><a href="/faq/">常見問題</a><a href="/en/news/scheduled-ai-job-did-not-run-20261224/" lang="en">English</a></div></div></footer>
+<!-- TB:FOOTER:END -->
+</body>
+</html>
