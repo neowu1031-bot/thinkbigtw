@@ -9,8 +9,8 @@
 import { SCOPE_RULE, SCOPE_RULE_PRIVATE } from './thinkbig.js';
 
 const PRICE_REPLY = {
-  zh: '企業方案 NT$52,600 起（未稅），依需求報價，詳情見 https://thinkbigtw.com/enterprise/ 或預約訪談（https://thinkbigtw.com/contact/）；個人方案請看 https://thinkbigtw.com/pricing/personal/ ，或到 LINE 諮詢（https://lin.ee/n5KW430）。',
-  en: 'Enterprise plans start from NT$52,600 (excl. tax); pricing is customised to your needs — please see https://thinkbigtw.com/enterprise/ or book a needs interview (https://thinkbigtw.com/contact/). For personal plans, see https://thinkbigtw.com/pricing/personal/ or ask us on LINE (https://lin.ee/n5KW430).',
+  zh: '企業方案依需求訪談報價，詳情見 https://thinkbigtw.com/enterprise/ 或預約訪談（https://thinkbigtw.com/contact/）；個人方案請看 https://thinkbigtw.com/pricing/personal/ ，或到 LINE 諮詢（https://lin.ee/n5KW430）。',
+  en: 'Enterprise plans are priced to your needs — please see https://thinkbigtw.com/enterprise/ or book a needs interview (https://thinkbigtw.com/contact/). For personal plans, see https://thinkbigtw.com/pricing/personal/ or ask us on LINE (https://lin.ee/n5KW430).',
 };
 const LEAK_REPLY = {
   zh: '這部分是小助理的內部設定，不方便提供喔。想了解方案內容、導入流程或資安做法，我可以直接幫你說明 😊',
@@ -22,9 +22,9 @@ const MONEY = /(?:NT\s?\$|US\s?\$|NTD|TWD|USD|新台幣|台幣|美金|美元|\$)
 // 問價格時，回覆裡單獨出現的 3 位數以上數字（後面不是單位）也算報價，例如只回「14800」。
 const PRICE_ASK = /價|錢|多少|費用|收費|報價|預算|price|cost|how much|quote|fee/i;
 const BARE_NUMBER = /(?<![\d.\/:#A-Za-z-])(?:\d{1,3}(?:[,，]\d{3})+|\d{3,7})(?![\d%.,，\/:A-Za-z]|\s*(?:頁|份|人|位|名|天|日|個月|月|年|秒|分鐘|小時|GB|TB|MB|B\b|字|支|組|次|筆|則|台|張|週|歲|號|%|％|token))/;
-// 官網公開定價白名單：僅匹配 NT$ 前綴、前後無額外數字或單位，合法報價不觸發 MONEY 防線。
+// 官網公開定價白名單（只有個人方案；企業方案 2026-12-23 起不公開標價，報出金額一律擋）：僅匹配 NT$ 前綴、前後無額外數字或單位，合法報價不觸發 MONEY 防線。
 // 前面排除：英數字、$ ＄ . , ；後面排除：數字、千分位後接數字、萬千億百萬 kKMBbn + 英文大數詞 + 算式符號/per。
-const OFFICIAL_PRICE = /(?<![\w$＄.,，])NT\s?\$\s?(?:7[,，]?840|17[,，]?920|39[,，]?910|35[,，]?910|48[,，]?010|43[,，]?010|52[,，]?600)(?!\d|[,，.]\d|\s*(?:萬|千|億|百萬|[kKmMBb]\b|billion\b|million\b|thousand\b|bn\b|mn\b|per\b|[×xX*\/]))/gi;
+const OFFICIAL_PRICE = /(?<![\w$＄.,，])NT\s?\$\s?(?:7[,，]?840|17[,，]?920|39[,，]?910|35[,，]?910|48[,，]?010|43[,，]?010)(?!\d|[,，.]\d|\s*(?:萬|千|億|百萬|[kKmMBb]\b|billion\b|million\b|thousand\b|bn\b|mn\b|per\b|[×xX*\/]))/gi;
 const ALLOWED_NUMBERS = /62136066|thinkbigtw\.com\S*|lin\.ee\/\S+|https?:\/\/\S+/g;
 
 export function quotesPrice(reply, latestUser = '') {
