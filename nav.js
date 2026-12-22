@@ -331,7 +331,7 @@
   function init() {
     /* Skip on /seminar/ itself to avoid redundancy */
     var path = location.pathname.replace(/index\.html?$/, '');
-    if (path === '/seminar/' || path === '/en/seminar/') return;
+    if (path === '/seminar/' || path === '/en/seminar/' || path.indexOf('/seminar/gift/') === 0) return;
 
     /* Dismissed? */
     try {
@@ -428,7 +428,11 @@
     if (d === 3 && h < 20) { daysToWed = 0; }
     else { daysToWed = (3 - d + 7) % 7; if (daysToWed === 0) daysToWed = 7; }
     var nextWed = new Date(tpe.getTime() + daysToWed * 24 * 3600 * 1000);
-    return nextWed.getUTCFullYear() + '' + String(nextWed.getUTCMonth() + 1).padStart(2, '0') + '' + String(nextWed.getUTCDate()).padStart(2, '0');
+    var s = nextWed.getUTCFullYear() + '' + String(nextWed.getUTCMonth() + 1).padStart(2, '0') + '' + String(nextWed.getUTCDate()).padStart(2, '0');
+    /* AEGIS D4 12/22: seminar_mail only mails real sessions (first 2026-12-30, last 2027-02-24); earlier dates -> first session, after last -> '' (closed) */
+    if (s < '20261230') s = '20261230';
+    if (s > '20270224') s = '';
+    return s;
   }
 
   function isEnglish() {
@@ -437,7 +441,7 @@
 
   function shouldShow() {
     var path = location.pathname.replace(/index\.html?$/, '');
-    if (path === '/seminar/' || path === '/en/seminar/' || path === '/book/') return false;
+    if (path === '/seminar/' || path === '/en/seminar/' || path === '/book/' || path === '/book/en/' || path.indexOf('/seminar/gift/') === 0) return false;
     try {
       var val = localStorage.getItem(DISMISSED_KEY);
       if (val && Date.now() < parseInt(val, 10)) return false;
@@ -653,15 +657,16 @@
       var c = document.createElement('input'); c.type = 'checkbox'; c.id = id; c.name = id; if (req) c.required = true;
       l.appendChild(c); l.appendChild(document.createTextNode(' ' + labelTxt)); return l;
     }
-    checksDiv.appendChild(checkOpt('tbsm-notify', (en ? 'I agree to receive seminar reminders and replay links by email' : '同意接收本研討會通知信與重播連結') + ' *', true));
-    checksDiv.appendChild(checkOpt('tbsm-tbinfo', en ? 'I am happy to receive future AI updates from Think BIG' : '願意收到 Think BIG 後續 AI 資訊', false));
+    /* AEGIS D4 12/22: same LEX wording as /seminar/ (consent_version seminar-v1-20261223) */
+    checksDiv.appendChild(checkOpt('tbsm-notify', (en ? 'I have read the personal data notice below and agree that Think BIG may send me the sign-up confirmation, viewing link and attendee-gift email for this seminar' : '我已閱讀下方個資告知，同意 Think BIG 寄送本場研討會的報名確認、觀看連結與參加禮信') + ' *', true));
+    checksDiv.appendChild(checkOpt('tbsm-tbinfo', en ? 'I am happy to receive future AI updates from Think BIG (AI adoption news, events and services; unsubscribe any time; optional)' : '願意收到 Think BIG 後續 AI 資訊（AI 導入資訊、活動與服務介紹，可隨時退訂；不勾選不影響報名）', false));
     form.appendChild(checksDiv);
 
     /* Privacy micro-notice */
     var privDiv = document.createElement('p'); privDiv.className = 'tbsm-privacy';
     privDiv.innerHTML = en
-      ? 'Email used to send reminders only. <a href="/privacy.html">Privacy policy</a>.'
-      : '個資僅用於寄發研討會通知。<a href="/privacy.html">隱私政策</a>。';
+      ? 'Personal data notice: Think BIG Co., Ltd. collects your name and email to send the emails for the session you sign up for (confirmation, viewing link, and an attendee-gift email whose video includes our AI build-out plans and attendee-only pricing, sent once per session); marketing only if you tick the second box. Data is deleted within 90 days after your session unless you opt in. Unsubscribe any time by replying &ldquo;unsubscribe&rdquo;. <a href="/en/privacy/#seminar">Full notice</a>.'
+      : '個資告知：大想成業有限公司（Think BIG）蒐集你的稱呼與 Email，用來寄送你報名那一場的報名確認、觀看連結與參加禮信（參加禮影片包含方案說明與研討會參加者限定價格，每場只寄一次）；只有勾選第二個框才會寄後續 AI 資訊。沒勾選者在該場結束後 90 天內刪除。回信寫「取消報名」即可停止。<a href="/privacy.html#seminar">完整個資告知</a>。';
     form.appendChild(privDiv);
 
     /* Submit + status */
@@ -688,6 +693,8 @@
       if (!sessionEl) { statusP.textContent = en ? 'Please select a session' : '請選擇場次'; return; }
       if (!notifyEl.checked) { notifyEl.focus(); statusP.textContent = en ? 'Please accept the reminder emails' : '請勾選同意接收通知信'; return; }
 
+      var sessDate = nextSeminarDate();
+      if (!sessDate) { statusP.textContent = en ? 'Registration for this series has closed' : '本系列研討會報名已截止'; return; }
       submitBtn.disabled = true;
       statusP.textContent = en ? 'Submitting…' : '送出中…';
 
@@ -707,7 +714,7 @@
         name: name,
         organization: '',
         need: needLines.join('\n'),
-        scale: 'source=seminar-' + nextSeminarDate(),
+        scale: 'source=seminar-' + sessDate,
         contact: email.toLowerCase()
       };
 
@@ -723,6 +730,7 @@
           successDiv.classList.add('visible');
           successDiv.style.display = 'block';
           if (typeof gtag === 'function') gtag('event', 'seminar_signup', { session: sess, source: 'popup' });
+          try { localStorage.setItem(DISMISSED_KEY, Date.now() + 60 * 24 * 60 * 60 * 1000); } catch (err) {}
         } else {
           statusP.textContent = r.message || (en ? 'Submission failed, please try again' : '送出失敗，請稍後重試');
           submitBtn.disabled = false;
@@ -756,7 +764,7 @@
     /* Focus trap */
     modal.addEventListener('keydown', function (e) {
       if (e.key !== 'Tab') return;
-      var focusable = Array.from(modal.querySelectorAll('button,input,select,textarea,a[href],[tabindex]:not([tabindex="-1"])'));
+      var focusable = Array.from(modal.querySelectorAll('button,input,select,textarea,iframe,a[href],[tabindex]:not([tabindex="-1"])')).filter(function (el) { return !el.disabled && el.getClientRects().length > 0; });
       var first = focusable[0], last = focusable[focusable.length - 1];
       if (!first) return;
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }

@@ -8533,6 +8533,10 @@ _fbp Meta (our domain) Measures advertising performance About 3 months Not used 
 
 tb_consent Us (browser localStorage, not a cookie) Remembers whether you chose Accept or Decline Until you clear your browser's site data or choose again When you make a choice; it stays on your device and is not sent to us
 
+tb_intake_outbox_v1 Us (browser localStorage, not a cookie) When you submit a website form (seminar sign-up, /book/ contact form), a copy of that entry (name, email and the fields you filled in) is kept in your browser so it can be resent automatically if the connection fails Deleted as soon as it is delivered; undelivered entries are deleted after 7 days or 12 attempts When you submit those forms; it stays on your device and is only ever sent to our own form service
+
+tbbar_dismissed, tbsm_dismissed Us (browser localStorage, not a cookie) Remembers that you closed the seminar banner or sign-up window so it is not shown again 7 days (60 days after you sign up) When you close the banner or sign up; contains no personal data
+
 How to change your choice: select Cookie settings  (or add #cookie-settings to the page address) to reopen the choice box and press Accept or Decline again. You can also clear your browser's site data and choose again on your next visit. Declining analytics cookies does not affect your use of the site.
 
 ## 6. Our website AI assistant and enquiry summaries
@@ -39920,6 +39924,10 @@ _ga_7V41XYLLP5 Google（本網站網域） 保存工作階段狀態，用於流�
 _fbp Meta（本網站網域） 廣告成效衡量 約 3 個月 目前未使用；日後投放廣告並取得您的同意後才會啟用
 
 tb_consent 本公司（瀏覽器 localStorage，非 Cookie） 記住您在 Cookie 橫幅選擇「接受」或「拒絕」 直到您清除瀏覽器網站資料或重新選擇 您做出選擇時；僅存於您的裝置，不傳送給本公司
+
+tb_intake_outbox_v1 本公司（瀏覽器 localStorage，非 Cookie） 官網表單（研討會報名、/book/ 聯絡表單）送出時先在您的瀏覽器暫存這一筆內容（稱呼、Email、您填的欄位），網路不穩時自動補送 送出成功即刪除；未送成功者最多保存 7 天或重試 12 次後刪除 您送出上述表單時；只存在您的裝置，補送時只送到本公司的表單服務
+
+tbbar_dismissed、tbsm_dismissed 本公司（瀏覽器 localStorage，非 Cookie） 記住您已關閉研討會公告列或報名視窗，不再重複顯示 7 天（報名完成後 60 天） 您關閉公告或完成報名時；不含個人資料
 
 如何更改同意選擇：點選 Cookie 設定 （或在網址後加上 #cookie-settings）即可重新開啟選擇視窗，改按「接受」或「拒絕」；您也可以清除瀏覽器的網站資料，下次造訪時重新選擇。拒絕統計類 Cookie 不影響瀏覽本網站。
 

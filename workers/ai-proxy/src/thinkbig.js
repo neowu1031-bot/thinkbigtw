@@ -337,46 +337,40 @@ export async function writeInquiry(data, env) {
  * Note: KV put is non-atomic, so burst of 2 concurrent requests might both
  * slip through — acceptable for abuse prevention (not an exact limit).
  * Turnstile: add env.TURNSTILE_SECRET + sitekey in HTML to enable. */
-async function seminarAntiAbuse(data, ip, env) {
-  if (!env.LINE_KV) return null; /* KV not available → skip, fail open */
-  const isSeminar = data.scale.startsWith('source=seminar-');
-  if (!isSeminar) return null;
-
-  /* Hash helper: SHA-256 → 16-char hex prefix (enough entropy for a KV key) */
-  async function h(s) {
-    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
-    return Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2,'0')).join('').slice(0, 32);
-  }
-
-  /* 1. Email + session dedup: same email + same scale = same session */
+/* AEGIS D4 12/22: order is dedup check -> IP limit -> write -> mark dedup only after the RPC accepted.
+ * (r0 marked dedup before writing, so a 503/429 left the marker and the outbox retry got a fake
+ * {accepted:true} and the sign-up was lost.) KV keys hold only SHA-256 prefixes, never the email. */
+async function seminarHash(s) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, '0')).join('').slice(0, 32);
+}
+export async function seminarAntiAbuse(data, ip, env) {
+  if (!env.LINE_KV || !data.scale.startsWith('source=seminar-')) return { block: null, dedupKey: null };
+  let dedupKey = null;
   try {
-    const dedupKey = 'smed_v1:' + await h(data.contact + '|' + data.scale);
-    const existing = await env.LINE_KV.get(dedupKey);
-    if (existing) return json({ accepted: true }); /* Idempotent — silent dedup */
-    /* Mark as registered; 90 days TTL (seminar series runs ~2 months + retention buffer) */
-    await env.LINE_KV.put(dedupKey, '1', { expirationTtl: 7776000 });
-  } catch { /* KV error → fail open */ }
-
-  /* 2. Per-IP rate limit: 3 registrations per 10 minutes */
+    dedupKey = 'smed_v1:' + await seminarHash(data.contact + '|' + data.scale);
+    if (await env.LINE_KV.get(dedupKey)) return { block: json({ accepted: true }), dedupKey: null }; /* already registered */
+  } catch { dedupKey = null; /* KV error -> fail open (RATE_LIMITER + RPC limit still apply) */ }
   if (ip && ip !== 'unknown') {
     try {
-      const ipKey = 'smrl_v1:' + await h(ip + '|seminar');
-      const countStr = await env.LINE_KV.get(ipKey);
-      const count = countStr ? parseInt(countStr, 10) : 0;
-      if (count >= 3) return json({ error: 'rate_limited' }, 429, { 'Retry-After': '600' });
+      const ipKey = 'smrl_v1:' + await seminarHash(ip + '|seminar');
+      const count = parseInt((await env.LINE_KV.get(ipKey)) || '0', 10) || 0;
+      if (count >= 3) return { block: json({ error: 'rate_limited' }, 429, { 'Retry-After': '600' }), dedupKey: null };
       await env.LINE_KV.put(ipKey, String(count + 1), { expirationTtl: 600 });
-    } catch { /* KV error → fail open */ }
+    } catch { /* KV error -> fail open */ }
   }
-
-  return null; /* No block */
+  return { block: null, dedupKey };
 }
 
-async function inquiry(body, env, ip) {
+export async function inquiry(body, env, ip) {
   let data;
   try { data = validateInquiry(body); } catch (error) { return json({ error: error.message }, 400); }
-  const abuseBlock = await seminarAntiAbuse(data, ip, env);
-  if (abuseBlock) return abuseBlock;
+  const guard = await seminarAntiAbuse(data, ip, env);
+  if (guard.block) return guard.block;
   const r = await writeInquiry(data, env);
+  if (r.ok && guard.dedupKey) {
+    try { await env.LINE_KV.put(guard.dedupKey, '1', { expirationTtl: 7776000 }); } catch { /* best effort */ }
+  }
   return json(r.body, r.status, r.extra || {});
 }
 // ============== /thinkbig-end-chat：對話結束報告 ==============

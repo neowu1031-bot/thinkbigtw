@@ -28,7 +28,11 @@ function nextSeminarDate() {
   var y = nextWed.getUTCFullYear();
   var mo = String(nextWed.getUTCMonth() + 1).padStart(2, '0');
   var dy = String(nextWed.getUTCDate()).padStart(2, '0');
-  return y + '' + mo + '' + dy;
+  var s = y + '' + mo + '' + dy;
+  /* AEGIS D4 12/22: seminar_mail only mails real sessions (first 2026-12-30, last 2027-02-24); earlier dates -> first session, after last -> '' (closed) */
+  if (s < '20261230') s = '20261230';
+  if (s > '20270224') s = '';
+  return s;
 }
 
 /* ── Video click-to-load ─────────────────────────────────────────────────── */
@@ -103,6 +107,8 @@ function nextSeminarDate() {
     var data = validate();
     if (!data) return;
 
+    var sessDate = nextSeminarDate();
+    if (!sessDate) { setStatus(en ? 'Registration for this series has closed' : '本系列研討會報名已截止', true); return; }
     submitBtn.disabled = true;
     setStatus(en ? 'Submitting…' : '送出中…');
 
@@ -122,7 +128,7 @@ function nextSeminarDate() {
       name: data.name,
       organization: data.org,
       need: needLines.join('\n'),
-      scale: 'source=seminar-' + nextSeminarDate(),
+      scale: 'source=seminar-' + sessDate,
       contact: data.email.toLowerCase()
     };
 
