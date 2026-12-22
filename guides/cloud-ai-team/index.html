@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<!-- Google tag (gtag.js) -->
+<script>if(new URLSearchParams(location.search).has('tb_qa')||navigator.webdriver)window['ga-disable-G-7V41XYLLP5']=true;</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7V41XYLLP5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}/*tb-consent*/(function(){var D='denied',G='granted',c=null;gtag('consent','default',{ad_storage:D,ad_user_data:D,ad_personalization:D,analytics_storage:D,wait_for_update:500,region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('consent','default',{ad_storage:G,ad_user_data:G,ad_personalization:G,analytics_storage:G});gtag('set','ads_data_redaction',true);try{c=localStorage.getItem('tb_consent')}catch(e){}if(c===G||c===D)gtag('consent','update',{ad_storage:c,ad_user_data:c,ad_personalization:c,analytics_storage:c});var s=document.createElement('script');s.src='/assets/consent.js';s.async=true;document.head.appendChild(s);})();
+  gtag('js', new Date());
+  gtag('config', 'G-7V41XYLLP5');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>公司導入雲端 AI 團隊：ChatGPT、Claude、Gemini、Copilot 怎麼選、怎麼建｜Think BIG</title>
+<meta name="description" content="公司想把員工各自用的 AI 變成每個部門都有的 AI 助理？依現有辦公工具與資料能否上雲，在 ChatGPT Business、Claude Team、Gemini、Microsoft 365 Copilot 之中選一家，並說明建置流程、代操作方式、資安與費用結構。">
+<link rel="canonical" href="https://thinkbigtw.com/guides/cloud-ai-team/">
+<link rel="alternate" hreflang="zh-Hant-TW" href="https://thinkbigtw.com/guides/cloud-ai-team/">
+<link rel="alternate" hreflang="x-default" href="https://thinkbigtw.com/guides/cloud-ai-team/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://thinkbigtw.com/guides/cloud-ai-team/">
+<meta property="og:title" content="公司導入雲端 AI 團隊：四家怎麼選、怎麼建">
+<meta property="og:description" content="先問一題：資料能不能交給境外雲端廠商處理？再看公司用 Google 還是 Microsoft。建置流程、代操作、資安與費用一次說明。">
+<meta property="og:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
+<meta property="og:site_name" content="Think BIG!">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="公司導入雲端 AI 團隊：四家怎麼選、怎麼建">
+<meta name="twitter:description" content="先問一題：資料能不能交給境外雲端廠商處理？再看公司用 Google 還是 Microsoft。建置流程、代操作、資安與費用一次說明。">
+<meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
+<script type="application/ld+json">[
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "公司導入雲端 AI 團隊：ChatGPT、Claude、Gemini、Copilot 怎麼選、怎麼建",
+    "description": "依現有辦公工具與資料能否上雲，在 ChatGPT Business、Claude Team、Gemini、Microsoft 365 Copilot 之中選一家，並說明建置流程、代操作方式、資安與費用結構。",
+    "datePublished": "2026-12-22",
+    "dateModified": "2026-12-22",
+    "inLanguage": "zh-Hant-TW",
+    "mainEntityOfPage": "https://thinkbigtw.com/guides/cloud-ai-team/",
+    "author": {"@type": "Organization", "name": "Think BIG", "url": "https://thinkbigtw.com/"},
+    "publisher": {"@type": "Organization", "name": "Think BIG", "url": "https://thinkbigtw.com/"}
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "首頁", "item": "https://thinkbigtw.com/"},
+      {"@type": "ListItem", "position": 2, "name": "指南", "item": "https://thinkbigtw.com/guides/"},
+      {"@type": "ListItem", "position": 3, "name": "公司導入雲端 AI 團隊", "item": "https://thinkbigtw.com/guides/cloud-ai-team/"}
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type": "Question", "name": "Think BIG 是 OpenAI、Anthropic、Google 或微軟的官方合作夥伴或經銷商嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不是。Think BIG 是獨立服務商，提供 ChatGPT、Claude、Gemini 與 Microsoft Copilot 的導入建置服務，不轉售席位。授權請向各平台官方或其經銷商購買，Think BIG 負責建置。"}},
+      {"@type": "Question", "name": "公司已經在用 Google Workspace，該選哪一家？", "acceptedAnswer": {"@type": "Answer", "text": "通常先看 Gemini。Gemini 已整合在 Gmail、Google 文件與雲端硬碟裡，每個部門可以用 Gemini 的技能（skills）建專屬助理，延伸使用的轉換成本最低。若公司以長文件分析為主，也可以評估 Claude Team。"}},
+      {"@type": "Question", "name": "員工用個人帳號處理公司資料不行嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不建議。個人帳號不在公司管理範圍內，公司無法設權限、無法在離職時收回，也不適用商用版的資料保護條款。公司資料應只在商用版工作區處理。"}},
+      {"@type": "Question", "name": "請 Think BIG 代操作，需要給員工的帳號密碼嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不需要，也不應該。公司在自己的工作區開立一個指名給 Think BIG 執行人員的專用席位，或建立組織 API 金鑰，席位與用量費用由公司直接支付，公司可以隨時停用。"}},
+      {"@type": "Question", "name": "導入雲端 AI 團隊的費用怎麼算？", "acceptedAnswer": {"@type": "Answer", "text": "分成四塊：平台訂閱與用量付給平台官方或其經銷商；建置與每月持續調整付給 Think BIG，依部門數與人數報價。"}},
+      {"@type": "Question", "name": "商用版 AI 會不會拿公司資料去訓練？", "acceptedAnswer": {"@type": "Answer", "text": "依各平台 2026-12-22 的官方說明，ChatGPT Business、Claude 商用方案、Gemini（Google Workspace）與 Microsoft 365 Copilot 預設不用公司資料訓練模型。這只限商用版；Claude 加入 Development Partner Program、使用者主動送出的回饋等情況另有規則；條款可能變更，以公司與平台簽署的條款為準。"}}
+    ]
+  }
+]</script>
+<link rel="icon" href="/favicon.ico" sizes="32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/generated/site-43d922300c73.css">
+</head>
+<body class="homesplit editorial">
+<!-- TB:NAV:START -->
+<nav id="tb-nav" aria-label="主要導覽"><a class="tb-logo" href="/" aria-label="Think BIG 首頁"><img src="/assets/brand/thinkbig-dark.png" width="1509" height="327" alt="Think BIG"></a><div class="tb-links"><a href="/enterprise/">企業導入</a><a href="/enterprise/departments/">AI 部門</a><a href="/services/ai-visibility/">SEO／AEO／GEO</a><a href="/pricing/personal/">個人方案</a><a href="/enterprise/process/" class="tb-info-start">導入流程</a><a href="/trust/">資安與治理</a><a href="/guides/">指南</a><a href="/portfolio/">作品集</a><a href="/library/">Library</a><a href="/experience/">AI 實戰體驗</a><a href="/en/" lang="en">EN</a></div><details class="tb-menu"><summary>選單</summary><div class="tb-links"><a href="/enterprise/">企業導入</a><a href="/enterprise/departments/">AI 部門</a><a href="/services/ai-visibility/">SEO／AEO／GEO</a><a href="/pricing/personal/">個人方案</a><a href="/enterprise/process/" class="tb-info-start">導入流程</a><a href="/trust/">資安與治理</a><a href="/guides/">指南</a><a href="/portfolio/">作品集</a><a href="/library/">Library</a><a href="/experience/">AI 實戰體驗</a><a href="/en/" lang="en">EN</a></div></details></nav>
+<!-- TB:NAV:END --><a class="skip-link" href="#main">跳到主要內容</a>
+<main id="main">
+<div class="wrap article-layout">
+<article>
+<h1 id="公司導入雲端-ai-團隊-chatgpt-claude-gemini-copilot-怎麼選-怎麼建">公司導入雲端 AI 團隊：ChatGPT、Claude、Gemini、Copilot 怎麼選、怎麼建</h1>
+<p>公司買了 AI 席位卻沒人用好，問題通常不在選錯牌子，而在沒有替每個部門把 AI 設好。雲端 AI 團隊，是用公司訂閱的商用版 AI（ChatGPT Business、Claude Team、Gemini（Google Workspace）或 Microsoft 365 Copilot），替每個部門建一個專屬的 AI 助理：各自有部門的指令、知識檔與權限，員工打開就能用。選哪一家，先看兩件事：公司的資料能不能交給境外雲端廠商處理，以及公司現在主要用 Google 還是 Microsoft 的辦公工具。</p>
+<p>這篇整理怎麼選、怎麼建、誰來操作、資安要注意什麼，以及費用由哪幾塊組成。平台功能與條款依各家官方頁面，查詢日 2026-12-22。</p>
+<h2 id="雲端-ai-團隊是什麼">雲端 AI 團隊是什麼？</h2>
+<p>雲端 AI 團隊是「公司的 AI」，不是「員工各自的 AI」。差別在三件事：</p>
+<table><thead><tr>
+<th></th>
+<th>員工各自用 AI</th>
+<th>雲端 AI 團隊</th>
+</tr></thead><tbody>
+<tr>
+<td>帳號</td>
+<td>個人免費或付費帳號</td>
+<td>公司統一管理的商用版工作區</td>
+</tr>
+<tr>
+<td>知識</td>
+<td>每個人自己貼資料</td>
+<td>每個部門有固定的指令與知識檔</td>
+</tr>
+<tr>
+<td>管理</td>
+<td>公司看不到誰在用、放了什麼</td>
+<td>管理員可以設權限、收回離職帳號</td>
+</tr>
+</tbody></table>
+<p>一個部門的 AI 助理，通常包含：一段寫好的工作指令（這個部門要它做什麼、不做什麼）、一組知識檔（SOP、產品資料、常見問答）、可以使用的連接器，以及只開放給這個部門的權限。</p>
+<h2 id="先回答一題-資料能不能交給境外雲端廠商處理">先回答一題：資料能不能交給境外雲端廠商處理？</h2>
+<p>這一題決定公司該走雲端、本地，還是兩者混合。</p>
+<ul>
+<li><strong>可以</strong>：一般行政、行銷素材、公開產品資料、內部 SOP。這類工作適合雲端，用的是目前能力最強、持續更新的模型，不用準備硬體。</li>
+<li><strong>不可以</strong>：承接政府標案且契約限制資料處理位置、醫療病歷、金融與保險客戶個資、律師與會計師的委任文件、研發配方與設計圖等營業秘密。這類資料適合留在公司內的本地 AI。</li>
+<li><strong>兩種都有</strong>：機密資料走本地，日常工作走雲端，用資料分級表把界線寫清楚。</li>
+</ul>
+<p>不確定的時候，先查契約與主管機關規定，再決定。本地 AI 的做法可參考<a href="https://thinkbigtw.com/guides/local-ai-data/" rel="noopener">地端 AI 與資料主權</a>。</p>
+<h2 id="chatgpt-claude-gemini-copilot-怎麼選">ChatGPT、Claude、Gemini、Copilot 怎麼選？</h2>
+<p>一家公司建議先選一家當底座，員工只要學一套。選法看公司現有的工具與工作型態：</p>
+<table><thead><tr>
+<th>平台</th>
+<th>每個部門建出來的是</th>
+<th>流程自動化</th>
+<th>比較適合</th>
+</tr></thead><tbody>
+<tr>
+<td>ChatGPT Business／Enterprise</td>
+<td>外掛程式（plugin）、專案或 workspace agents，加上連接器</td>
+<td>workspace agents 搭配連接器</td>
+<td>員工已經習慣 ChatGPT、沒有綁定特定辦公套件</td>
+</tr>
+<tr>
+<td>Claude Team／Enterprise</td>
+<td>每個部門一個 Claude Project（指令＋知識檔），加上連接器</td>
+<td>連接器與 MCP</td>
+<td>以長文件閱讀、寫作、分析為主的團隊</td>
+</tr>
+<tr>
+<td>Gemini（Google Workspace）</td>
+<td>每個部門一組 Gemini 技能（skills），搭配共用雲端硬碟</td>
+<td>Workspace Studio</td>
+<td>已經在用 Gmail、Google 文件、Google 雲端硬碟</td>
+</tr>
+<tr>
+<td>Microsoft 365 Copilot</td>
+<td>用 Copilot Studio 建的部門 agent</td>
+<td>Power Automate</td>
+<td>已經在用 Outlook、Teams、SharePoint</td>
+</tr>
+</tbody></table>
+<p>幾個實際的判斷點：</p>
+<ul>
+<li><strong>已經在付 Google Workspace 或 Microsoft 365</strong>：先看現有方案包含哪些 AI 功能，通常延伸使用的轉換成本最低。</li>
+<li><strong>用量計費要先看清楚</strong>：部分功能（例如 ChatGPT 的 workspace agents、Claude Enterprise）除了席位費，還會依用量計費，計算方式依方案不同（見 <a href="https://help.openai.com/en/articles/11391654-chatgpt-business-release-notes" rel="noopener">ChatGPT Business 版本說明</a>、<a href="https://claude.com/pricing" rel="noopener">Claude 定價頁</a>）。</li>
+<li><strong>平台會改版</strong>：2026 年 12 月自訂 GPT 退場就是一例；Google 也已公告 Gems 將逐步改為 skills，商用版最早 2027-03-01 起不能再使用 Gems（<a href="https://knowledge.workspace.google.com/admin/generative-ai/gemini-app/about-the-transition-to-skills" rel="noopener">Google 官方說明</a>）。建好之後要有人持續跟進。詳見<a href="https://thinkbigtw.com/guides/custom-gpt-retirement/" rel="noopener">自訂 GPT 退場後，公司原本的 GPT 怎麼辦？</a></li>
+</ul>
+<p>授權與席位向各平台官方或其經銷商購買，價格以官方定價頁為準：<a href="https://openai.com/business/chatgpt-pricing/" rel="noopener">ChatGPT</a>、<a href="https://claude.com/pricing" rel="noopener">Claude</a>、<a href="https://workspace.google.com/intl/zh-TW/pricing" rel="noopener">Google Workspace</a>、<a href="https://www.microsoft.com/en-us/microsoft-365/copilot/pricing" rel="noopener">Microsoft 365 Copilot</a>。</p>
+<h2 id="每個部門的-ai-助理長什麼樣">每個部門的 AI 助理長什麼樣？</h2>
+<p>以下是常見部門的用途範例，實際內容依公司工作流程調整：</p>
+<ul>
+<li><strong>業務</strong>：依產品資料寫報價說明、整理客戶需求、準備拜訪重點。</li>
+<li><strong>客服</strong>：依常見問答與退換貨規則草擬回覆，交由客服人員確認後送出。</li>
+<li><strong>行政</strong>：整理會議紀錄、找內部規章、草擬公告。</li>
+<li><strong>人資</strong>：依員工手冊回答制度問題、整理職缺說明。</li>
+<li><strong>財務</strong>：整理報表說明、檢查單據欄位是否齊全。</li>
+<li><strong>行銷</strong>：依品牌規範寫文案初稿、整理活動檢討。</li>
+</ul>
+<p>其他流程也能依你的需求客製。每個部門的知識檔裡，只放資料分級表上「可以上雲」的資料。</p>
+<h2 id="建置怎麼進行">建置怎麼進行？</h2>
+<p>一個雲端 AI 團隊的建置，通常分成六步：</p>
+<ol>
+<li><strong>盤點</strong>：用一份問卷了解有哪些部門、每天做哪些工作、有哪些文件類型。這一步不收文件本身。</li>
+<li><strong>資料分級</strong>：把資料分成綠、黃、紅三類，由公司簽核。綠色可以上雲；黃色去識別後才上雲；紅色不上雲。</li>
+<li><strong>部門設定稿</strong>：每個部門寫好指令、技能清單、知識檔資料夾結構、權限建議，以及 20 題測試題。</li>
+<li><strong>建置與測試</strong>：在公司的工作區建好各部門助理，跑測試題，記錄答對與否和回答時間，依結果調整。</li>
+<li><strong>交付</strong>：每個部門一支逐項功能的教學影片（標示平均回答時間）、一份使用說明，加上一次教學。</li>
+<li><strong>持續調整</strong>：每月看用量報表，跟進平台改版，調整指令與知識檔。</li>
+</ol>
+<h2 id="員工不會設定怎麼辦">員工不會設定怎麼辦？</h2>
+<p>多數公司的情況是：買了席位，但沒有人有時間或經驗把它設好。這時可以交給外部服務商代操作，但做法要正確。</p>
+<p><strong>不要把員工的帳號借給外包。</strong> OpenAI 的服務協議明文不得在多個使用者之間共用帳號或登入憑證（<a href="https://openai.com/policies/services-agreement/" rel="noopener">Services Agreement</a>），Claude Team 的席位也綁定一位具名使用者（<a href="https://support.claude.com/en/articles/12004354-purchasing-and-managing-seats" rel="noopener">席位說明</a>）。正確做法有兩種，都由公司開立、付費、擁有：</p>
+<ul>
+<li><strong>專用席位</strong>：公司在自己的工作區開一個指名給服務商執行人員的席位，只供這個人使用。</li>
+<li><strong>組織 API 金鑰或服務帳號</strong>：由公司管理員建立，設用量上限，隨時可以撤銷。</li>
+</ul>
+<p>Think BIG 提供 ChatGPT、Claude、Gemini 與 Microsoft Copilot 的導入建置服務，預設由 Think BIG 代操作：公司只需要開立專用席位、由管理員輸入自己的密碼完成授權、提供範例資料與資料分級，最後驗收。建置與測試使用去識別的範例資料；授權範圍、紀錄留存與撤銷方式寫在書面合約裡，公司可以隨時停用席位。</p>
+<h2 id="資安與個資要注意什麼">資安與個資要注意什麼？</h2>
+<p><strong>會不會被拿去訓練？</strong> 依各平台 2026-12-22 的官方說明，商用版預設不用公司資料訓練模型：</p>
+<ul>
+<li>OpenAI：ChatGPT Business、Enterprise 等商用產品的業務資料，預設不用於訓練模型（<a href="https://openai.com/enterprise-privacy/" rel="noopener">企業隱私說明</a>）。</li>
+<li>Anthropic：Claude 商用方案預設不用於訓練，但公司若加入 Development Partner Program 則另有規定（<a href="https://privacy.claude.com/en/articles/7996885-is-my-data-used-for-model-training" rel="noopener">官方說明</a>）。</li>
+<li>Google：Workspace 未經客戶事先許可或指示，不用客戶資料訓練模型（<a href="https://support.google.com/a/answer/15706919" rel="noopener">Workspace 隱私中心</a>）。</li>
+<li>Microsoft：Microsoft 365 Copilot 的提示、回應與透過 Microsoft Graph 存取的資料，不用於訓練基礎模型；網頁搜尋查詢另有規則（<a href="https://learn.microsoft.com/en-us/copilot/microsoft-365/enterprise-data-protection" rel="noopener">企業資料保護</a>）。</li>
+</ul>
+<p>這些說明有三個前提：只限商用版，員工用個人免費或個人付費帳號不在此列；使用者主動送出的回饋可能另有規則；條款可能變更，以公司與平台簽署的條款為準。另外，資料仍存放在境外伺服器。</p>
+<p><strong>管理員設定檢查表（摘要）</strong>：</p>
+<ul>
+<li>強制 SSO 或兩步驟驗證。</li>
+<li>規定公司資料只能在商用版工作區處理，不用個人帳號。</li>
+<li>連接器只開必要的資料夾，部門助理只分享給該部門。</li>
+<li>設定資料保留期限，外部應用程式採白名單。</li>
+<li>離職帳號當天收回。</li>
+</ul>
+<p><strong>個資法的責任歸屬</strong>：公司是個人資料的蒐集者，對員工與顧客的告知、境外傳輸是否受限制、對雲端廠商的監督，都由公司負責。代操作過程若會接觸到個人資料，雙方另簽委託處理條款，載明處理目的、範圍與安全措施。Think BIG 交付時附一份自查提醒清單，但這不是法律意見，必要時請洽律師。</p>
+<h2 id="費用包含哪些">費用包含哪些？</h2>
+<p>雲端 AI 團隊的費用分成四塊：</p>
+<table><thead><tr>
+<th>項目</th>
+<th>付給誰</th>
+<th>怎麼算</th>
+</tr></thead><tbody>
+<tr>
+<td>平台訂閱</td>
+<td>平台官方或其經銷商</td>
+<td>依席位數，見各平台官方定價頁</td>
+</tr>
+<tr>
+<td>用量</td>
+<td>平台官方或其經銷商</td>
+<td>部分功能依用量計費，依方案不同</td>
+</tr>
+<tr>
+<td>建置</td>
+<td>Think BIG</td>
+<td>依部門數與人數報價</td>
+</tr>
+<tr>
+<td>持續調整</td>
+<td>Think BIG</td>
+<td>月費，依部門數與人數報價</td>
+</tr>
+</tbody></table>
+<p><strong>省下多少時間，可以這樣估</strong>：每月省下時數＝人數 × 每人每天省下的小時 × 每月工作日 × 採用率。把公司自己的數字代進去即可；導入前的問卷會一起估，導入後用每月用量報表實際驗證。這是估算，實際成效依公司使用情況而定，不作為承諾。</p>
+<h2 id="常見問題">常見問題</h2>
+<h3 id="think-big-是-openai-anthropic-google-或微軟的官方合作夥伴或經銷商嗎">Think BIG 是 OpenAI、Anthropic、Google 或微軟的官方合作夥伴或經銷商嗎？</h3>
+<p>不是。Think BIG 是獨立服務商，提供 ChatGPT、Claude、Gemini 與 Microsoft Copilot 的導入建置服務，不轉售席位。授權請向各平台官方或其經銷商購買，Think BIG 負責建置。</p>
+<h3 id="公司已經在用-google-workspace-該選哪一家">公司已經在用 Google Workspace，該選哪一家？</h3>
+<p>通常先看 Gemini。Gemini 已整合在 Gmail、Google 文件與雲端硬碟裡，每個部門可以用 Gemini 的技能（skills）建專屬助理，延伸使用的轉換成本最低。若公司以長文件分析為主，也可以評估 Claude Team。</p>
+<h3 id="員工用個人帳號處理公司資料不行嗎">員工用個人帳號處理公司資料不行嗎？</h3>
+<p>不建議。個人帳號不在公司管理範圍內，公司無法設權限、無法在離職時收回，也不適用商用版的資料保護條款。公司資料應只在商用版工作區處理。</p>
+<h3 id="請-think-big-代操作-需要給員工的帳號密碼嗎">請 Think BIG 代操作，需要給員工的帳號密碼嗎？</h3>
+<p>不需要，也不應該。公司在自己的工作區開立一個指名給 Think BIG 執行人員的專用席位，或建立組織 API 金鑰，席位與用量費用由公司直接支付，公司可以隨時停用。</p>
+<h3 id="導入雲端-ai-團隊的費用怎麼算">導入雲端 AI 團隊的費用怎麼算？</h3>
+<p>分成四塊：平台訂閱與用量付給平台官方或其經銷商；建置與每月持續調整付給 Think BIG，依部門數與人數報價。</p>
+<h3 id="商用版-ai-會不會拿公司資料去訓練">商用版 AI 會不會拿公司資料去訓練？</h3>
+<p>依各平台 2026-12-22 的官方說明，ChatGPT Business、Claude 商用方案、Gemini（Google Workspace）與 Microsoft 365 Copilot 預設不用公司資料訓練模型。這只限商用版；Claude 加入 Development Partner Program、使用者主動送出的回饋等情況另有規則；條款可能變更，以公司與平台簽署的條款為準。</p>
+<h2 id="延伸閱讀">延伸閱讀</h2>
+<ul>
+<li><a href="https://thinkbigtw.com/guides/custom-gpt-retirement/" rel="noopener">自訂 GPT 退場後，公司原本的 GPT 怎麼辦？</a></li>
+<li><a href="https://thinkbigtw.com/guides/local-ai-data/" rel="noopener">地端 AI 與資料主權</a></li>
+<li><a href="https://thinkbigtw.com/guides/choose-ai-partner/" rel="noopener">AI 導入商評選</a></li>
+<li><a href="https://thinkbigtw.com/guides/ai-acceptance/" rel="noopener">AI Agent 驗收框架</a></li>
+</ul>
+<h2 id="想知道你的公司適合哪一家">想知道你的公司適合哪一家？</h2>
+<p>告訴我們公司有幾個部門、多少人、現在用哪套辦公工具，Think BIG 會依部門數與人數提出建置建議與報價。</p>
+<p><a href="https://thinkbigtw.com/contact/?utm_source=guide&utm_medium=article&utm_campaign=cloud_ai_team_pillar" rel="noopener">預約諮詢</a></p>
+<h2 id="資料來源-查詢日-2026-12-22">資料來源（查詢日 2026-12-22）</h2>
+<ul>
+<li>OpenAI 企業隱私說明：https://openai.com/enterprise-privacy/</li>
+<li>OpenAI 自訂 GPT 退場 FAQ：https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq</li>
+<li>Anthropic，Is my data used for model training：https://privacy.claude.com/en/articles/7996885-is-my-data-used-for-model-training</li>
+<li>Google Workspace 生成式 AI 隱私中心：https://support.google.com/a/answer/15706919</li>
+<li>Microsoft 365 Copilot 企業資料保護：https://learn.microsoft.com/en-us/copilot/microsoft-365/enterprise-data-protection</li>
+<li>Google，About the transition from Gems to skills：https://knowledge.workspace.google.com/admin/generative-ai/gemini-app/about-the-transition-to-skills</li>
+<li>OpenAI Services Agreement：https://openai.com/policies/services-agreement/</li>
+<li>Claude 席位說明：https://support.claude.com/en/articles/12004354-purchasing-and-managing-seats</li>
+<li>ChatGPT Business 版本說明：https://help.openai.com/en/articles/11391654-chatgpt-business-release-notes</li>
+<li>定價頁：https://openai.com/business/chatgpt-pricing/ ；https://claude.com/pricing ；https://workspace.google.com/intl/zh-TW/pricing ；https://www.microsoft.com/en-us/microsoft-365/copilot/pricing</li>
+</ul>
+<p>---</p>
+<p>ChatGPT、GPT 為 OpenAI 之商標；Claude 為 Anthropic 之商標；Gemini、Google Workspace 為 Google LLC 之商標；Microsoft 365 Copilot、Copilot Studio、Power Automate 為 Microsoft Corporation 之商標。Think BIG 為獨立服務商，非上述公司之官方合作夥伴或經銷商，與上述公司無合作、贊助或背書關係。</p>
+<p class="note">Think BIG 編輯部 · 2026-12-22</p>
+</article>
+</div>
+</main>
+<script defer src="/nav.js"></script>
+<script defer src="/ask-ai.js?v=202609280928"></script>
+<script defer src="/assets/homesplit/interactions.js?v=20260927v8"></script><!-- TB:FOOTER:START -->
+<footer id="tb-footer"><div><a class="tb-f-logo" href="/" aria-label="Think BIG 首頁"><img src="/assets/brand/thinkbig-dark.png" width="1509" height="327" alt="Think BIG"></a><p>企業 AI Agent 導入與治理。<br>地端部署・流程整合・年度維運</p><div class="tb-f-social"><a href="https://www.instagram.com/think_big_ai/" target="_blank" rel="noopener" aria-label="Instagram @think_big_ai"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a><a href="https://lin.ee/n5KW430" target="_blank" rel="noopener noreferrer" aria-label="LINE 官方帳號"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg></a><a href="https://www.youtube.com/@think_big_ai_tw" target="_blank" rel="noopener noreferrer" aria-label="YouTube @think_big_ai_tw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg></a></div></div><div class="tb-f-links"><a href="/enterprise/">企業導入</a><a href="/enterprise/departments/">AI 部門</a><a href="/services/ai-visibility/">SEO／AEO／GEO</a><a href="/pricing/personal/">個人方案</a><i class="tb-f-break" aria-hidden="true"></i><a href="/enterprise/process/">導入流程</a><a href="/trust/">資安與治理</a><a href="/guides/">指南</a><a href="/portfolio/">作品集</a><a href="/library/">Library</a><a href="/experience/">AI 實戰體驗</a><a href="/book/">我想了解，請與我聯絡</a><a href="https://lin.ee/n5KW430" target="_blank" rel="noopener noreferrer">LINE 洽詢 ↗</a></div><div class="tb-copy"><span>© 2026 Think BIG・台灣<br>大想成業有限公司 Think BIG Make it Real CO., LTD.｜統一編號 62136066<br>營業所：臺中市南區五權南路 167 號地下一層之 6｜<a href="tel:+886908898903">0908-898-903</a>｜AI@thinkbigtw.com</span><div class="tb-legal"><a href="/about/">關於 Think BIG</a><a href="/guides/glossary/">術語表</a><a href="/privacy.html">隱私權政策</a><a href="#cookie-settings">Cookie 設定</a><a href="/terms.html">服務條款</a><a href="/refund.html">退款政策</a><a href="/contact/">聯絡我們</a><a href="/faq/">常見問題</a></div></div></footer>
+<!-- TB:FOOTER:END -->
+</body>
+</html>
