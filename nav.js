@@ -614,8 +614,8 @@
     successDiv.setAttribute('role', 'status');
     successDiv.setAttribute('aria-live', 'polite');
     successDiv.innerHTML = '<h3>' + (en ? 'You are registered' : '報名成功') + '</h3><p>' +
-      (en ? 'Your confirmation email will arrive within a few minutes. We will send the viewing link on the afternoon of your session and the attendee gift on the evening of the premiere. If you do not see them, please check your spam folder.'
-           : '報名確認信幾分鐘內會寄到你的 Email；開播當天下午寄觀看連結，首播當晚寄參加禮。沒收到請看一下垃圾郵件匣。') + '</p>';
+      (en ? 'Your confirmation email will arrive within a few minutes. We will send the viewing link on the afternoon of your session and the attendee gift on the evening of the premiere. If you do not see them in your inbox, please check the Promotions tab or your spam folder.'
+           : '報名確認信幾分鐘內會寄到你的 Email；開播當天下午寄觀看連結，首播當晚寄參加禮。若收件匣沒看到，請查看「促銷內容」分頁或垃圾郵件匣。') + '</p>';
 
     /* Form */
     var form = document.createElement('form');
