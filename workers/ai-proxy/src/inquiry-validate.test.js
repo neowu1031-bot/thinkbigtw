@@ -27,14 +27,3 @@ test('拒收稱呼＝LINE OA 系統（含全形與空白變體）', () => {
 test('既有規則不變：規模＝預約評估仍拒收', () => {
   assert.throws(() => validateInquiry({ ...base(), scale: '預約評估' }), /invalid_inquiry/);
 });
-
-test('dataPlacement 欄位：合法值通過，非法值拒收', () => {
-  assert.equal(validateInquiry({ ...base(), dataPlacement: '雲端' }).dataPlacement, '雲端');
-  assert.equal(validateInquiry({ ...base(), dataPlacement: '地端' }).dataPlacement, '地端');
-  assert.equal(validateInquiry({ ...base(), dataPlacement: '並用' }).dataPlacement, '並用');
-  assert.equal(validateInquiry({ ...base(), dataPlacement: '不確定' }).dataPlacement, '不確定');
-  assert.equal(validateInquiry({ ...base(), dataPlacement: '' }).dataPlacement, '');
-  assert.equal(validateInquiry(base()).dataPlacement, ''); // 未填也通過
-  assert.throws(() => validateInquiry({ ...base(), dataPlacement: 'cloud' }), /invalid_inquiry/);
-  assert.throws(() => validateInquiry({ ...base(), dataPlacement: '攻擊注入' }), /invalid_inquiry/);
-});

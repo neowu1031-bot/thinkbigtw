@@ -508,7 +508,7 @@
     var scoreRevenue = form.querySelector('input[name="score_revenue"]:checked');
     /* 資料放置偏好（不送進 AI 工具）*/
     var dataPlacementEl = form.querySelector('input[name="data_placement"]:checked');
-    var dataPlacement = dataPlacementEl ? dataPlacementEl.value : '';
+    var dataPlacement = dataPlacementEl && ['雲端','地端','並用','不確定'].indexOf(dataPlacementEl.value) > -1 ? dataPlacementEl.value : '';
 
     var src = new URLSearchParams(location.search).get('utm_source') || new URLSearchParams(location.search).get('src') || '';
 
@@ -529,6 +529,8 @@
       '研討會特別方案來源：' + (webinarQualified ? '是（已勾選）' : '否（未勾選）'),
       '取得報價申請（研討會頁' + (webinarQualified ? '－特別方案' : '') + '）'
     ];
+    /* 寫進 need、不改 scale：名單匯入／CRM 都用 scale 完全比對，改了會漏單 */
+    if (dataPlacement) needParts.push('資料想放哪裡：' + dataPlacement);
     if (items.length > 0) needParts.push('勾選項目：\n' + items.map(function(i){ return '- ' + i; }).join('\n'));
     if (industrySafe) needParts.push('產業：' + industrySafe);
     if (notesSafe) needParts.push('補充說明（已移除聯絡資訊）：' + notesSafe);
@@ -549,7 +551,7 @@
       name: (org || '朋友').slice(0, 80),
       organization: org.slice(0, 120),
       need: needParts.join('\n').slice(0, 1200),
-      scale: dataPlacement ? 'source=webinar-1211-quote;data=' + dataPlacement : 'source=webinar-1211-quote',
+      scale: 'source=webinar-1211-quote',
       contactMethod: 'email',
       contact: email
     };

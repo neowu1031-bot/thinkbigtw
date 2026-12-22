@@ -275,12 +275,9 @@ export function cleanReply(value) {
   return typeof value === 'string' ? value.replace(/<think>[\s\S]*?(?:<\/think>|$)/gi, '').trim().slice(0, 3000) : '';
 }
 const FIELD_LIMITS = { name: 80, organization: 120, need: 1200, scale: 120, contact: 254 };
-/* Optional extra fields: validated if present, ignored if absent/empty */
-const OPTIONAL_FIELDS = { dataPlacement: 10 };
-const VALID_DATA_PLACEMENT = new Set(['雲端', '地端', '並用', '不確定', '']);
 export function validateInquiry(body) {
   if (!body || typeof body !== 'object' || Array.isArray(body)) throw new Error('invalid_inquiry');
-  const allowed = ['id', 'consent', 'contactMethod', ...Object.keys(FIELD_LIMITS), ...Object.keys(OPTIONAL_FIELDS)];
+  const allowed = ['id', 'consent', 'contactMethod', ...Object.keys(FIELD_LIMITS)];
   if (Object.keys(body).some(k => !allowed.includes(k)) || body.consent !== true ||
       !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(body.id || '')) throw new Error('invalid_inquiry');
   const result = { id: body.id.toLowerCase(), contactMethod: body.contactMethod };
@@ -296,10 +293,6 @@ export function validateInquiry(body) {
   const norm = v => v.normalize('NFKC').replace(/\s+/g, '').toLowerCase();
   if (norm(result.scale).includes('line-group-accountant') || norm(result.organization).includes('source=line-group-accountant') ||
       norm(result.name) === 'lineoa系統') throw new Error('invalid_inquiry');
-  /* Optional fields */
-  const dp = typeof body.dataPlacement === 'string' ? body.dataPlacement.trim() : '';
-  if (!VALID_DATA_PLACEMENT.has(dp)) throw new Error('invalid_inquiry');
-  result.dataPlacement = dp;
   if (body.contactMethod === 'email') {
     if (!/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(result.contact)) throw new Error('invalid_contact');
     result.contact = result.contact.toLowerCase();
@@ -323,7 +316,7 @@ export async function writeInquiry(data, env) {
     const response = await fetch(url.origin + '/rest/v1/rpc/submit_thinkbig_inquiry', {
       method: 'POST', signal: AbortSignal.timeout(10000),
       headers: { 'Content-Type': 'application/json', apikey: env.INQUIRY_SUPABASE_SERVICE_ROLE_KEY, Authorization: `Bearer ${env.INQUIRY_SUPABASE_SERVICE_ROLE_KEY}` },
-      body: JSON.stringify({ p_id: data.id, p_name: data.name, p_organization: data.organization, p_need: data.need, p_scale: data.dataPlacement ? data.scale + ';data=' + data.dataPlacement : data.scale, p_contact_method: data.contactMethod, p_contact: data.contact }),
+      body: JSON.stringify({ p_id: data.id, p_name: data.name, p_organization: data.organization, p_need: data.need, p_scale: data.scale, p_contact_method: data.contactMethod, p_contact: data.contact }),
     });
     if (!response.ok) { await response.body?.cancel(); throw new Error('storage'); }
     const result = await readJSON(response.body, 2048);
