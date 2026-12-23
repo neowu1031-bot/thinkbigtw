@@ -21,7 +21,7 @@
  */
 
 import { createBookingToken } from './booking.js';
-import { selectKnowledge, trimHistory, cleanReply, generateChatSummary, toTraditionalTW, SCOPE_RULE, maskSummaryPII } from './thinkbig.js';
+import { selectKnowledge, trimHistory, cleanReply, generateChatSummary, pickSummaryFields, toTraditionalTW, SCOPE_RULE, maskSummaryPII } from './thinkbig.js';
 import { handleGroupEvent } from './line-group.js';
 import { PRIMARY_MODEL, FALLBACK_MODEL, runModel, logUnavailable } from './ai-models.js';
 import { guardReply } from './reply-guard.js';
@@ -435,7 +435,7 @@ async function submitLineReport(env, sessionId, messages, needsHuman) {
   const fullText = messages.filter(m => m.role === 'user').map(m => m.content).join(' ');
   const hasContact = /[^\s@]+@[^\s@]+|\+?\d[\d ()-]{7,}|LINE\s*ID/i.test(fullText);
 
-  const rawSummary = await generateChatSummary(messages, env);
+  const rawSummary = pickSummaryFields(await generateChatSummary(messages, env));
   const summaryJson = rawSummary || {
     need_one_line: '（無法生成摘要）', heat: 'low', tier_guess: '不適用',
     questions: [], answers_quality: '', next_step: '', kb_gap: '', industry_scale: '',

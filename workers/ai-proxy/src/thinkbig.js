@@ -79,7 +79,7 @@ const PERSONAL_SAFE_SUPPLEMENTS = new Set(['13', '14', '16', '22']);
 const TECH_INTENT = /GPU|顯卡|顯示卡|VRAM|顯示記憶體|DGX|Mac\s*(Studio|mini|Pro)|MacBook|RTX|NVIDIA|AMD|Windows|CPU|記憶體|SSD|伺服器|Ollama|vLLM|Dify|RAG|Qwen|Llama|Mistral|Gemma|模型.{0,4}(選|挑|多大)|斷網|內網|稽核|提示注入|權限/i;
 const PERSONAL_PLAN_NAMES = /單.{0,3}(?:AI.{0,3})?Agent|助理搭建|共存版|尊榮年約|旗艦年約|年度旗艦|雙.{0,8}Agent|OpenClaw|Hermes|龍蝦|會議室|記憶互通|本地版|蝦皮|我是個人|個人(方案|使用|用)/i;
 // 個人方案明確意圖偵測：出現這些關鍵字時 ch07 優先於 ch11
-const PERSONAL_INTENT = /單.{0,3}(?:AI.{0,3})?Agent|助理搭建|共存版|尊榮年約|旗艦年約|年度旗艦|雙.{0,8}Agent|Agent.{0,8}雙|協作.{0,5}會議室|記憶互通|(?<!\d)(8|12|14|15|18|36|40|43|48)[,，]?000(?!\d)|本地大模型|本地版|本機模型|顯示卡|我是個人|個人(方案|使用|用)|自己用|OpenClaw|Hermes/i;
+const PERSONAL_INTENT = /單.{0,3}(?:AI.{0,3})?Agent|助理搭建|共存版|尊榮年約|旗艦年約|年度旗艦|雙.{0,8}Agent|Agent.{0,8}雙|協作.{0,5}會議室|記憶互通|(?<!\d)(8|12|14|15|18|36|40|43|48)[,，]?000(?!\d)|(?<!\d)(?:7[,，]?840|17[,，]?920|39[,，]?910|35[,，]?910|48[,，]?010|43[,，]?010)(?!\d)|本地大模型|本地版|本機模型|顯示卡|我是個人|個人(方案|使用|用)|自己用|OpenClaw|Hermes/i;
 // 企業意圖守衛：出現下列關鍵字時不觸發個人優先（即使 PERSONAL_INTENT 也命中）
 const ENTERPRISE_OVERRIDE = /企業|(?<!一人)公司|導入|團隊|員工|地端|部門|入門級|標準級|完整級/;
 // 資安意圖：最新一句含資安/安全時，ch06 在備援路由中置頂（同分時優先於所有其他章節）
@@ -427,6 +427,37 @@ export function maskSummaryPII(v) {
     .replace(/[\u4e00-\u9fff]{1,2}(先生|小姐|女士)/g, '[name]$1');
 }
 
+// N2 2026-12-24: AI 摘要欄位白名單
+// 只保留已知、有限型別的欄位，剔除任何 AI 注入的控制欄位
+// （needs_human / needs_answer / gift_customer 由程式判斷，不接受 AI 設定）
+const ALLOWED_SUMMARY_FIELDS = {
+  need_one_line:    { type: 'string', maxLen: 300 },
+  heat:             { type: 'enum',   values: ['high', 'medium', 'low'] },
+  tier_guess:       { type: 'string', maxLen: 60 },
+  questions:        { type: 'array'  },
+  answers_quality:  { type: 'string', maxLen: 200 },
+  next_step:        { type: 'string', maxLen: 200 },
+  kb_gap:           { type: 'string', maxLen: 200 },
+  industry_scale:   { type: 'string', maxLen: 100 },
+};
+
+export function pickSummaryFields(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const out = {};
+  for (const [key, spec] of Object.entries(ALLOWED_SUMMARY_FIELDS)) {
+    const val = raw[key];
+    if (val === undefined || val === null) continue;
+    if (spec.type === 'string') {
+      if (typeof val === 'string') out[key] = val.slice(0, spec.maxLen);
+    } else if (spec.type === 'enum') {
+      if (spec.values.includes(val)) out[key] = val;
+    } else if (spec.type === 'array') {
+      if (Array.isArray(val)) out[key] = val.map(v => typeof v === 'string' ? v.slice(0, 200) : String(v).slice(0, 200));
+    }
+  }
+  return Object.keys(out).length ? out : null;
+}
+
 export async function generateChatSummary(messages, env) {
   // Wrap raw conversation as opaque data block to prevent prompt injection.
   const convoText = messages.map(m => `[${m.role === 'user' ? '客人' : 'AI'}] ${m.content}`).join('\n');
@@ -474,7 +505,7 @@ async function endChat(body, env) {
   const hasContact = /[^\s@]+@[^\s@]+|\+?\d[\d ()-]{7,}|LINE\s*ID/i.test(fullText);
 
   // Generate AI summary (uses same model as chat — no extra cost beyond existing usage)
-  const summary = await generateChatSummary(messages, env);
+  const summary = pickSummaryFields(await generateChatSummary(messages, env));
   const summaryJson = summary || { need_one_line: '（無法生成摘要）', heat: 'low', tier_guess: '不適用', questions: [], answers_quality: '', next_step: '', kb_gap: '', industry_scale: '' };
   const heat = ['high', 'medium', 'low'].includes(summaryJson.heat) ? summaryJson.heat : 'low';
   const tierGuess = typeof summaryJson.tier_guess === 'string' ? summaryJson.tier_guess.slice(0, 60) : '';
