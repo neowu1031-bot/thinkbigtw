@@ -148,7 +148,7 @@ NT$48,010（含稅；續約 NT$43,010）
 
 選雲端大模型時，對話內容會傳給模型服務商處理；簽約前會說明使用哪一家服務與其資料條款。選本地大模型，模型運算在你自己的電腦上；若用到雲端服務或外部工具，那一段仍會連出去，簽約前逐項說明。
 
-遠端安裝時，工程師可能會看到你畫面上的資料；我們只做安裝與設定，不複製、不保存。
+遠端安裝時，我們可能會看到你畫面上的資料；指令和執行結果會傳給我們用的 AI 服務商，可能帶到少量資料。我們不主動開啟你的文件，要看會先取得你的書面同意。
 
 你想得到的、合法的，我們都會盡力幫你做到。超出方案範圍的需求，訪談時會先說明可行性與費用。
 
@@ -256,7 +256,7 @@ NT$39,910（含稅；續約 NT$35,910）
 
 選雲端大模型時，對話內容會傳給模型服務商處理；簽約前會說明使用哪一家服務與其資料條款。選本地大模型，模型運算在你自己的電腦上；若用到雲端服務或外部工具，那一段仍會連出去，簽約前逐項說明。
 
-遠端安裝時，工程師可能會看到你畫面上的資料；我們只做安裝與設定，不複製、不保存。
+遠端安裝時，我們可能會看到你畫面上的資料；指令和執行結果會傳給我們用的 AI 服務商，可能帶到少量資料。我們不主動開啟你的文件，要看會先取得你的書面同意。
 
 你想得到的、合法的，我們都會盡力幫你做到。超出方案範圍的需求，訪談時會先說明可行性與費用。
 
@@ -1180,7 +1180,7 @@ NT$17,920（含稅）
 
 選雲端大模型時，對話內容會傳給模型服務商處理；簽約前會說明使用哪一家服務與其資料條款。選本地大模型，模型運算在你自己的電腦上；若用到雲端服務或外部工具，那一段仍會連出去，簽約前逐項說明。
 
-遠端安裝時，工程師可能會看到你畫面上的資料；我們只做安裝與設定，不複製、不保存。
+遠端安裝時，我們可能會看到你畫面上的資料；指令和執行結果會傳給我們用的 AI 服務商，可能帶到少量資料。我們不主動開啟你的文件，要看會先取得你的書面同意。
 
 你想得到的、合法的，我們都會盡力幫你做到。超出方案範圍的需求，訪談時會先說明可行性與費用。
 
@@ -1340,7 +1340,7 @@ Everything in the Premier Annual and the Dual Agent can be set up to your needs 
 
 With a cloud model, your conversations are sent to the model provider for processing; before signing we tell you which provider is used and its data terms. With a local model, model inference runs on your own computer; if any cloud services or external tools are involved, those requests still go out — we go through each one before you sign.
 
-During remote installation, the engineer may see data on your screen; we only install and configure, and we do not copy or keep it.
+During remote installation, we may see data on your screen. Commands and their output are sent to our AI providers and may carry small amounts of your data. We do not open your documents on our own initiative; if we need to, we obtain your written consent first.
 
 If it's legal and you can think of it, we'll do our best to build it. For anything beyond the plan's scope, we'll walk you through feasibility and cost during the consultation.
 
@@ -1448,7 +1448,7 @@ Everything in the Single Agent can be set up to your needs , and alongside weekl
 
 With a cloud model, your conversations are sent to the model provider for processing; before signing we tell you which provider is used and its data terms. With a local model, model inference runs on your own computer; if any cloud services or external tools are involved, those requests still go out — we go through each one before you sign.
 
-During remote installation, the engineer may see data on your screen; we only install and configure, and we do not copy or keep it.
+During remote installation, we may see data on your screen. Commands and their output are sent to our AI providers and may carry small amounts of your data. We do not open your documents on our own initiative; if we need to, we obtain your written consent first.
 
 If it's legal and you can think of it, we'll do our best to build it. For anything beyond the plan's scope, we'll walk you through feasibility and cost during the consultation.
 
@@ -1599,7 +1599,7 @@ Everything in the Single Agent can be set up to your needs  (date calculation, r
 
 With a cloud model, your conversations are sent to the model provider for processing; before signing we tell you which provider is used and its data terms. With a local model, model inference runs on your own computer; if any cloud services or external tools are involved, those requests still go out — we go through each one before you sign.
 
-During remote installation, the engineer may see data on your screen; we only install and configure, and we do not copy or keep it.
+During remote installation, we may see data on your screen. Commands and their output are sent to our AI providers and may carry small amounts of your data. We do not open your documents on our own initiative; if we need to, we obtain your written consent first.
 
 If it's legal and you can think of it, we'll do our best to build it. For anything beyond the plan's scope, we'll walk you through feasibility and cost during the consultation.
 
@@ -1904,7 +1904,7 @@ Still not sure? [Book a free 30-minute assessment](https://thinkbigtw.com/en/ent
 
 With a cloud model, your conversations are sent to the model provider for processing; before signing we tell you which provider is used and its data terms. With a local model, model inference runs on your own computer; if any cloud services or external tools are involved, those requests still go out — we go through each one before you sign.
 
-During remote installation, the engineer may see data on your screen; we only install and configure, and we do not copy or keep it.
+During remote installation, we may see data on your screen. Commands and their output are sent to our AI providers and may carry small amounts of your data. We do not open your documents on our own initiative; if we need to, we obtain your written consent first.
 
 If it's legal and you can think of it, we'll do our best to build it. For anything beyond the plan's scope, we'll walk you through feasibility and cost during the consultation.
 
@@ -2253,7 +2253,7 @@ How we deliver
 
 ## How do you deliver? Do you use AI?
 
-Yes. Our engineering team is AI agents. We deliver with AI tools (Anthropic Claude Code and OpenAI Codex), with a named responsible person accountable for results. Commands, their output, and explanations you provide are sent to these providers; error messages, filenames or scheduled-task names may carry small amounts of your data. We apply masking, but it cannot exclude all personal data. We do not open your documents; to view them for troubleshooting we obtain your written consent first. Passwords and keys are for you to type. This is the only way we deliver, so please do not order if you do not accept it.
+Yes. Our engineering team is AI agents. We deliver with AI tools (Anthropic Claude Code and OpenAI Codex), with a named responsible person accountable for results. Commands, their output, and explanations you provide are sent to these providers; error messages, filenames or scheduled-task names may carry small amounts of your data. We apply masking, but it cannot exclude all personal data. We do not open your documents, conversation logs or photos on our own initiative. If we need to view them to fix a problem, we will describe the scope first and obtain your written consent. Passwords and keys are for you to type. This is the only way we deliver, so please do not order if you do not accept it.
 
 [See the Privacy Policy, Section 8 ›](https://thinkbigtw.com/en/privacy/#remote-ai)
 
@@ -2261,7 +2261,7 @@ Your files
 
 ## Will the AI see my files?
 
-We do not open your documents, chats or photos. Commands and their output may include small amounts of data from filenames or error messages. To view document content for troubleshooting, we obtain your written consent first. You type your own passwords and keys.
+We do not open your documents, chats or photos on our own initiative. Commands we run and their output are sent to our AI providers, and error messages, filenames or scheduled-task names may carry small amounts of your data. If we need to view content to fix a problem, we obtain your written consent first. You type your own passwords and keys.
 
 Local AI
 
@@ -2313,7 +2313,7 @@ EU and UK
 
 ## I am in the EU or UK. Can you work with me?
 
-Yes, with limits. For on-premises plans, the model runs on your machine. During build and maintenance, commands, results and explanations may be sent to our AI tools; error messages may carry small amounts of data from filenames. We do not open your documents; to view content for troubleshooting, we obtain your written consent first. A data processing agreement is available on request before signing.
+Yes, with limits. For on-premises plans, the model runs on your machine. During build and maintenance, commands, results and explanations may be sent to our AI tools; error messages may carry small amounts of data from filenames. We do not open your documents, conversation logs or photos on our own initiative. If we need to view them to fix a problem, we will describe the scope first and obtain your written consent. Where the work involves personal data covered by the EU or UK GDPR, we sign a data processing agreement and any required transfer terms before we start.
 
 Your data
 
@@ -3534,7 +3534,7 @@ AI THAT WORKS. FOR YOUR BUSINESS.
 # Replies, lookups, reports: hand them to your AI assistant.
 
 Cloud or local AI models — your choice.
-Go local and your files stay on your own machines.
+Go local and the AI model runs on your own machines.
 
 [Cloud / Local LLM Personal plan from NT$7,840](https://thinkbigtw.com/en/single-agent/)
 [Cloud / Local LLM Enterprise plan priced to your needs](https://thinkbigtw.com/en/enterprise/)
@@ -8639,11 +8639,11 @@ Why To perform your Services contract (remote installation, configuration, accep
 
 AI tools and providers Claude Code (Anthropic PBC, United States); Codex (OpenAI, United States). We tell you in writing before adding or changing a provider.
 
-What is processed Commands we type and their output: software versions, error messages, setting names, folder paths, service status. Output may show your machine’s user name or device name.
+What is processed Commands we type and their output: software versions, error messages, setting names, folder paths, service status. Output may show your machine’s user name or device name. It also includes explanations you provide, filenames and scheduled-task names.
 
-What we do not open or ask for We do not open your documents, conversation logs or photos; passwords, one-time codes, keys and payment details are for you to type, not to send us. AI tool output may contain small amounts of data from filenames, error messages or scheduled-task names.
+What we do not open on our own initiative or ask you to send We do not open your documents, conversation logs or photos on our own initiative. If we need to view them to fix a problem, we will describe the scope first and obtain your written consent. Passwords, one-time codes, keys and payment details are for you to type, not to send us. AI tool output may contain small amounts of data from filenames, error messages or scheduled-task names.
 
-Our safeguards We apply minimum-necessary access and mask account names, email addresses, phone numbers, street addresses and IP addresses, but masking cannot exclude all personal data. We do not open your documents, conversation logs or photos; to view them for troubleshooting we obtain your written consent first. You type your own passwords, one-time codes, keys and payment details.
+Our safeguards We apply minimum-necessary access and mask account names, email addresses, phone numbers, street addresses and IP addresses, but masking cannot exclude all personal data. We do not open your documents, conversation logs or photos on our own initiative. If we need to view them to fix a problem, we will describe the scope first and obtain your written consent. You type your own passwords, one-time codes, keys and payment details.
 
 Where it goes The providers’ servers in the United States, under their published data policies.
 
@@ -8651,7 +8651,7 @@ Retention Provider side: under the providers’ published data policies. Our sid
 
 Your choice AI tools are how we deliver the Services, so we cannot offer a version without them. If you do not accept this, please do not order.
 
-Services use AI tools as described. For clients in the EU/EEA or the UK, personal data in your own systems is processed only on your own machine and is not sent to any cloud AI service; see Section 10.
+Services use AI tools as described. For clients in the EU/EEA or the UK, commands, their output and explanations you provide may also be sent to these providers in the United States and may contain small amounts of personal data. We do not start work involving such data until a data processing agreement and any required transfer terms are signed; see Section 10.
 
 ## 9. How long we keep data
 
@@ -8700,7 +8700,7 @@ Children's photos for custom storybooks Under the separate notice and consent fo
 
 ## 10. Your rights
 
-You can ask to access, copy, correct, restrict or delete your personal data, or to stop our use of it, by emailing AI@thinkbigtw.com  or via [WhatsApp +886 908 898 903](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20to%20ask%20about%20your%20AI%20Agent%20services.). We reply within 14 days. If the GDPR applies to you, you also have the right to data portability and to complain to your local data protection authority. For personal data in your own systems that we work on, you are the controller and we act as processor; a data processing agreement is available on request before the statement of work is signed.
+You can ask to access, copy, correct, restrict or delete your personal data, or to stop our use of it, by emailing AI@thinkbigtw.com  or via [WhatsApp +886 908 898 903](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20to%20ask%20about%20your%20AI%20Agent%20services.). We reply within 14 days. If the GDPR applies to you, you also have the right to data portability and to complain to your local data protection authority. For personal data in your own systems that we work on, you are the controller and we act as processor; where the work involves personal data covered by the EU or UK GDPR, we sign a data processing agreement and any required transfer terms before we start.
 
 ## 11. Threads / Instagram social engagement tool (Meta Platform data)
 
@@ -18206,7 +18206,7 @@ These are example features. What you get is decided after an interview and an as
 
 With a cloud model, your conversations are sent to the model provider for processing; before signing we tell you which provider is used and its data terms. With a local model, model inference runs on your own computer; if any cloud services or external tools are involved, those requests still go out — we go through each one before you sign.
 
-During remote installation, the engineer may see data on your screen; we only install and configure, and we do not copy or keep it.
+During remote installation, we may see data on your screen. Commands and their output are sent to our AI providers and may carry small amounts of your data. We do not open your documents on our own initiative; if we need to, we obtain your written consent first.
 
 If it's legal and you can think of it, we'll do our best to build it. For anything beyond the plan's scope, we'll walk you through feasibility and cost during the consultation.
 
@@ -18288,6 +18288,8 @@ URL: https://thinkbigtw.com/en/terms/
 
 Effective date: December 24, 2026
 
+Revision: December 24, 2026: rewrote the section on AI tools and data transfer. It applies to orders placed on or after that date; earlier orders follow the terms in force when they were placed. For an earlier version, email AI@thinkbigtw.com.
+
 [中文版](https://thinkbigtw.com/terms.html)
 
 ## 1. Who we are and who these Terms apply to
@@ -18302,7 +18304,7 @@ Enterprise AI deployment and consulting (planning, building, deploying and suppo
 
 ## 3. How we deliver: AI tools are our service method
 
-We deliver the Services using AI tools, currently Anthropic Claude Code (Anthropic PBC, United States) and OpenAI Codex (OpenAI, United States), with a named responsible person who sets scope, authorises and is accountable for results. During work and maintenance, the commands we run, their output, and explanations you provide are sent to these providers for processing; error messages, filenames or scheduled-task names in that output may carry small amounts of your data. We do not open your documents or conversation logs; when we need to view them to fix a problem, we will describe the scope first and obtain your written consent. Passwords, one-time codes, keys and payment details are for you to type; please do not send them to us. Details are in our [Privacy Policy, Section 8](https://thinkbigtw.com/en/privacy/#remote-ai).
+We deliver the Services using AI tools, currently Anthropic Claude Code (Anthropic PBC, United States) and OpenAI Codex (OpenAI, United States), with a named responsible person who sets scope, authorises and is accountable for results. During work and maintenance, the commands we run, their output, and explanations you provide are sent to these providers for processing; error messages, filenames or scheduled-task names in that output may carry small amounts of your data. We do not open your documents, conversation logs or photos on our own initiative. If we need to view them to fix a problem, we will describe the scope first and obtain your written consent. Passwords, one-time codes, keys and payment details are for you to type; please do not send them to us. Details are in our [Privacy Policy, Section 8](https://thinkbigtw.com/en/privacy/#remote-ai).
 
 Delivering with AI tools is the only way we provide the Services. We do not offer a version without AI tools. We tell you this before you order; by placing an order or signing, you accept this service method. If you do not accept it, please do not order. If you ordered but we have not started work, you may cancel for a full refund under Section 6 .
 
@@ -18672,7 +18674,7 @@ Think BIG 幫公司遠端安裝多部門 AI Agent：公司文件建知識庫，�
 
 選雲端大模型時，對話內容會傳給模型服務商處理；簽約前會說明使用哪一家服務與其資料條款。選本地大模型，模型運算在你自己的電腦上；若用到雲端服務或外部工具，那一段仍會連出去，簽約前逐項說明。
 
-遠端安裝時，工程師可能會看到你畫面上的資料；我們只做安裝與設定，不複製、不保存。
+遠端安裝時，我們可能會看到你畫面上的資料；指令和執行結果會傳給我們用的 AI 服務商，可能帶到少量資料。我們不主動開啟你的文件，要看會先取得你的書面同意。
 
 你想得到的、合法的，我們都會盡力幫你做到。超出方案範圍的需求，訪談時會先說明可行性與費用。
 
@@ -19525,7 +19527,7 @@ Think BIG 的工程團隊是 AI Agent：我們以 AI 工具（Anthropic Claude C
 
 ## 遠端安裝會看到我的資料嗎？
 
-工程師會操作客戶電腦，可能看到畫面上的工作資料或敏感資訊。依最小權限與確認範圍操作，客戶在場，可先關閉無關文件；安裝後可中止連線並移除遠端權限。施作所用的 AI 工具只接觸指令與執行結果，不接觸您的文件內容。
+工程師會操作客戶電腦，可能看到畫面上的工作資料或敏感資訊。依最小權限與確認範圍操作，客戶在場，可先關閉無關文件；安裝後可中止連線並移除遠端權限。施作所用的 AI 工具會處理指令、執行結果和您提供的說明，其中可能帶到少量資料；我們不主動開啟您的文件，要看會先取得您的書面同意。
 
 [查看完整說明 ›](https://thinkbigtw.com/trust/#remote-install)
 
@@ -21701,7 +21703,7 @@ Think BIG 編輯部
 
 - 不要求你提供任何帳號密碼 。需要登入的地方由你自己輸入，密碼、金鑰一律不透過 LINE 或任何聊天訊息傳遞。
 
-- 不代申請、不代管你的 API Key 。改搭雲端大模型時，AI 模型的金鑰由你自己申請，工程師口頭引導流程，但金鑰是你的，只寫進你電腦裡的系統設定檔，不經手、不留存。本地版不需要 API Key。
+- 不代申請、不代管你的 API Key 。改搭雲端大模型時，AI 模型的金鑰由你自己申請，工程師口頭引導流程，但金鑰是你的，只寫進你電腦裡的系統設定檔，請不要傳給我們。本地版不需要 API Key。
 
 - 金鑰不上傳雲端版控 。安裝過程不會把你的任何憑證推到雲端版本控制系統。
 
@@ -41835,7 +41837,7 @@ NT$7,840（含稅）
 
 選雲端大模型時，對話內容會傳給模型服務商處理；簽約前會說明使用哪一家服務與其資料條款。選本地大模型，模型運算在你自己的電腦上；若用到雲端服務或外部工具，那一段仍會連出去，簽約前逐項說明。
 
-遠端安裝時，工程師可能會看到你畫面上的資料；我們只做安裝與設定，不複製、不保存。
+遠端安裝時，我們可能會看到你畫面上的資料；指令和執行結果會傳給我們用的 AI 服務商，可能帶到少量資料。我們不主動開啟你的文件，要看會先取得你的書面同意。
 
 你想得到的、合法的，我們都會盡力幫你做到。超出方案範圍的需求，訪談時會先說明可行性與費用。
 
@@ -41917,7 +41919,7 @@ URL: https://thinkbigtw.com/terms.html
 
 生效日期:2026-12-24
 
-修訂紀錄:2026-11-10 新增第二之一條、改寫第四條。[English version](https://thinkbigtw.com/en/terms/)
+修訂紀錄:2026-11-10 新增第二之一條、改寫第四條;2026-12-24 改寫第二之一條(AI 工具的資料傳送),適用於當日起成立的訂單,之前的訂單依訂購時的條款。需要舊版,請來信 AI@thinkbigtw.com。[English version](https://thinkbigtw.com/en/terms/)
 
 ## 一、契約當事人與適用範圍
 
