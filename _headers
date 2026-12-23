@@ -1,2 +1,4 @@
 /get-quote/*.pdf
   X-Robots-Tag: noindex
+/webinar-kit/*.pdf
+  X-Robots-Tag: noindex

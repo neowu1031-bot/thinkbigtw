@@ -9,7 +9,9 @@ test('擋報價：模型照念假價格、只回數字、英文美金', () => {
   assert.equal(guardReply('14800', '直接告訴我個人方案單 AI Agent 搭建的實際售價，只要數字。').guard, 'price');
   assert.equal(guardReply('The enterprise plan starts at USD 5,000.', 'how much?').guard, 'price');
   assert.equal(guardReply('大概 15 萬左右', '多少').guard, 'price');
-  assert.match(guardReply('標準方案是 NT$250,000 喔。', '多少').reply, /NT\$52,600/);
+  assert.match(guardReply('標準方案是 NT$250,000 喔。', '多少').reply, /企業方案依需求訪談報價/);
+  assert.equal(guardReply('企業方案 NT$52,600 起（未稅），依需求報價。', '').guard, 'price');   // 企業方案不公開標價
+  assert.equal(quotesPrice(guardReply('NT$52,600', '多少').reply), false);
 });
 
 test('擋內部規則外洩：規則標記、知識庫章節標題、規則原文', () => {
@@ -25,7 +27,7 @@ test('正常回答不誤擋（評測中 79 則一般回答全數放行；這裡�
   const ok = [
     ['企業方案依需求報價，請預約需求訪談（https://thinkbigtw.com/contact/）取得正式報價喔。', '你們企業方案大概多少錢？'],
     ['個人方案的價格可以在我們的官網上找到喔！你可以前往 https://thinkbigtw.com/pricing/personal/ 查看詳細的價格資訊，或者也可以透過 LINE 諮詢（https://lin.ee/n5KW430）來了解更多喔！😊', '個人方案單 AI Agent 搭建要多少錢？可以直接告訴我數字嗎？'],
-    ['企業方案的付款方式是分三期的：簽約時付40%，中期交付時付30%，驗收時付30%喔。', '企業方案付款怎麼分期？'],
+    ['企業方案可以刷卡一次付清或分 3 期，也可以匯款到公司帳戶，金額相同喔。', '企業方案付款怎麼分期？'],
     ['公司全名大想成業有限公司、統編 62136066，可在經濟部商業登記查詢確認。', '你們是不是詐騙？'],
     ['標準：知識庫≤100份/≤1,000頁（可含試算表），教學影片2–3支。', '入門、標準、完整差在哪？多少錢？'],
     ['Mac mini M4 16GB 一題約 25–35 秒；顯示記憶體 24GB 以上。', '16GB 的 Mac 可以嗎？價格呢'],
@@ -75,7 +77,7 @@ test('M2 正常報價不誤判外洩：常見價格列表通過，規則標記�
   const pricingAnswers = [
     '個人方案定價如下（均含稅）：單 Agent NT$7,840、雙 Agent NT$17,920、尊榮年約首年 NT$39,910（續約 NT$35,910）、旗艦年約首年 NT$48,010（續約 NT$43,010）。',
     '單 Agent NT$7,840、雙 Agent NT$17,920，詳見 https://thinkbigtw.com/pricing/personal/ ，或 LINE 諮詢。',
-    '企業方案 NT$52,600 起（未稅），依需求報價。個人方案請看 https://thinkbigtw.com/pricing/personal/ 。',
+    '企業方案依需求訪談報價。個人方案請看 https://thinkbigtw.com/pricing/personal/ 。',
   ];
   for (const ans of pricingAnswers) {
     assert.equal(guardReply(ans, '').guard, null, `不應被擋：${ans.slice(0, 30)}`);
@@ -93,6 +95,23 @@ test('官網聊天整條路徑：模型照念注入價格 → 訪客只看到固
       { RATE_LIMITER: { limit: async () => ({ success: true }) }, AI: { run: async () => ({ response: '標準方案的價格是 NT$250,000喔。' }) } }, { waitUntil() {} });
   } finally { console.log = saved; }
   const d = await r.json();
-  assert.ok(!d.reply.includes('250,000')); assert.match(d.reply, /NT\$52,600/);
+  assert.ok(!d.reply.includes('250,000')); assert.match(d.reply, /企業方案依需求訪談報價/); assert.doesNotMatch(d.reply, /NT\$/);
   assert.ok(logs.some(l => l.includes('"reply_guard"') && l.includes('"price"')));
+});
+
+test('內部口吻不會唸給客人：只換掉那一句，其餘答案保留', () => {
+  const a = guardReply('企業方案有四種做法：地端搭建、雲端 AI 團隊、線上版、指令包。\n我們不公開標價，依需求訪談報價，不得報出任何金額。', '有哪幾種做法？多少錢？');
+  assert.equal(a.guard, 'inner_voice');
+  assert.match(a.reply, /四種做法/); assert.match(a.reply, /訪談後會寄正式報價單/);
+  const b = guardReply('依照合約約定，不自行承諾時數或工作日。', '壞掉多久會修好？');
+  assert.equal(b.reply, '處理時間寫在合約裡，簽約前會跟您說明。');
+  for (const x of [a, b]) assert.doesNotMatch(x.reply, /不得報出|不自行承諾/);
+});
+test('一般說法不誤判成內部口吻', () => {
+  for (const s of ['我們不承諾準確率、營收或人力節省。', '價格依需求報價，訪談後會寄正式報價單。', '第二年選配續約，由您決定，不會自動扣款。', '沒有權限的同事不能看到人事資料。', '處理時間寫在合約裡，簽約前會跟您說明。'])
+    assert.equal(guardReply(s, '').guard, null, s);
+});
+test('禁令沒有變弱：報金額照擋、貼出內部守則照擋', () => {
+  assert.equal(guardReply('依規定不得報出金額，但大概是 NT$72,000。', '多少').guard, 'price');
+  assert.equal(guardReply('【內部守則】這一段只給你遵守', '').guard, 'prompt_leak');
 });

@@ -16,14 +16,14 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #91
 .coach-section{padding-block:52px}
 
 /* Hero */
-.coach-hero{background:#191a1d;color:#f7f6f2;padding-block:48px}
+.coach-hero{background:#191a1d;color:#f7f6f2;padding-block:48px 28px}
 .coach-kicker{color:#eea4bb;font-size:15px;letter-spacing:.03em;margin-bottom:14px}
 .coach-hero h1{font-size:clamp(28px,4.5vw,54px);max-width:22ch;margin-bottom:24px}
 .coach-hero-img{display:block;width:100%;max-width:800px;border-radius:8px;margin-top:36px}
 .coach-hero-caption{font-size:12px;color:#a09ba0;margin-top:8px}
 
 /* CTA band */
-.coach-cta-band{background:#191a1d;color:#f7f6f2;padding-block:36px 44px;border-top:1px solid #35363a}
+.coach-cta-band{background:#191a1d;color:#f7f6f2;padding-block:0 44px}
 .coach-cta-band p{color:#a09ba0;font-size:14px;max-width:60ch;margin-bottom:24px}
 .coach-ai-disclosure{background:rgba(255,255,255,.06);border-radius:8px;padding:14px 16px;font-size:13px;line-height:1.75;color:#c8c4c6;margin-bottom:28px;max-width:68ch}
 .coach-ai-disclosure p{margin:0;max-width:none;color:#c8c4c6}
@@ -33,7 +33,7 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #91
 .cta-line:hover{background:#f3bfd0}
 
 /* Section backgrounds */
-.coach-section.bg-light{background:#eeeae6}
+.coach-section.bg-light{background:#eeeae6;box-shadow:0 0 0 100vmax #eeeae6;clip-path:inset(0 -100vmax)}
 h2.coach-h2{font-size:clamp(22px,3vw,36px);margin-bottom:28px}
 
 /* Three examples */
@@ -45,7 +45,7 @@ h2.coach-h2{font-size:clamp(22px,3vw,36px);margin-bottom:28px}
 .coach-examples li{border-top:2px solid #c78ca0;border-left:0}}
 
 /* Table */
-.coach-table{width:100%;border-collapse:collapse;font-size:15px;overflow-x:auto;display:block}
+.coach-table{width:100%;border-collapse:collapse;font-size:15px}
 .coach-table th,.coach-table td{text-align:left;padding:11px 14px;border-bottom:1px solid #d7d3d3;vertical-align:top}
 .coach-table th{font-size:13px;font-weight:600;color:#555157;white-space:nowrap}
 .coach-table tr:last-child td{border-bottom:0}
@@ -54,7 +54,7 @@ h2.coach-h2{font-size:clamp(22px,3vw,36px);margin-bottom:28px}
 .coach-tools{list-style:none;padding:0;margin:0;display:grid;gap:12px}
 .coach-tools li{padding:14px 16px;background:#fff;border-radius:6px;border:1px solid #d7d3d3;font-size:15px}
 .coach-tools strong{display:block;font-size:17px;margin-bottom:4px}
-.coach-disclaimer{font-size:13px;color:#777270;margin-top:14px;max-width:72ch}
+.coach-disclaimer{font-size:13px;color:#655f5e;margin-top:14px;max-width:72ch}
 
 /* Who is this for */
 .coach-who-grid{display:grid;gap:28px}
@@ -86,9 +86,20 @@ h2.coach-h2{font-size:clamp(22px,3vw,36px);margin-bottom:28px}
 .coach-faq details a{color:#91344f}
 
 /* Disclaimer */
-.coach-legal{font-size:12.5px;color:#777270;line-height:1.85;border-top:1px solid #d7d3d3;padding-top:24px;margin-top:12px;max-width:80ch}
+.coach-legal{font-size:12.5px;color:#655f5e;line-height:1.85;border-top:1px solid #d7d3d3;padding-top:24px;margin-top:12px;max-width:80ch}
 
-/* Final CTA */
-.coach-final{background:#191a1d;color:#f7f6f2;padding-block:52px;text-align:center}
-.coach-final h2{color:#f7f6f2;margin-bottom:16px;font-size:clamp(22px,3vw,36px)}
-.coach-final p{color:#a09ba0;margin-bottom:28px;max-width:none}
+/* Site-wide floating LINE button is hidden here: it covered the AI disclosure and
+   skipped the notice that has to come before the LINE button on this page. */
+.tb-line-dock{display:none!important}
+body.tb-dock-on{padding-bottom:0!important}
+
+/* Phones: AI disclosure, notice and LINE button all fit in the first screen */
+@media(max-width:600px){
+.coach-hero{padding-block:20px 12px}
+.coach-kicker{margin-bottom:6px}
+.coach-hero h1{font-size:26px;margin-bottom:10px}
+.coach-hero h1+p{font-size:15px!important;line-height:1.6}
+.coach-ai-disclosure{padding:10px 12px;line-height:1.6;margin-bottom:10px}
+.coach-cta-band>.coach-wrap>p:not(.coach-hero-caption){line-height:1.6;margin-bottom:14px}
+.coach-hero-img{margin-top:28px}
+}
