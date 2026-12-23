@@ -5,6 +5,7 @@ import argparse,json,re,sys
 from seo_common import ROOT,BASE,pages,git_date,BeautifulSoup
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--check',action='store_true',help='Compare generated graphs without writing any file; exit 1 on drift.')
+parser.add_argument('--max-changes',type=int,default=50,help='Abort (without writing) if more than this many files would change. Default 50.')
 args=parser.parse_args()
 ORG=json.loads((ROOT/'data/seo-entity.json').read_text())
 WEBSITE={'@type':'WebSite','@id':BASE+'#website','url':BASE,'name':'Think BIG','inLanguage':'zh-Hant','publisher':{'@id':ORG['@id']}}
@@ -20,11 +21,13 @@ def normalize(node):
  result={k:normalize(v) for k,v in node.items()}
  if 'areaServed' in result or result.get('@type')=='Service':result['areaServed']='Worldwide'
  return result
+# Collect (path, raw, result) pairs; write only after guard check passes
+pending=[]
 changed=[]
 def save(p,raw,result):
  if result!=raw:
   changed.append(str(p.relative_to(ROOT)))
-  if not args.check:p.write_text(result)
+  pending.append((p,result))
 for p,url,soup in pages():
  raw=p.read_text();nodes=[]
  for m in LD.finditer(raw):
@@ -36,25 +39,45 @@ for p,url,soup in pages():
   for br in heading.select('br'):br.replace_with(' ')
  h1=re.sub(r'\s+',' ',heading.get_text()).strip() if heading else title
  desc=soup.find('meta',attrs={'name':'description'});desc=desc.get('content','') if desc else h1
- web={'@type':'WebPage','@id':url+'#webpage','url':url,'name':title,'description':desc,'inLanguage':'zh-Hant','isPartOf':{'@id':WEBSITE['@id']},'publisher':{'@id':ORG['@id']},'dateModified':git_date(p)}
- crumbs=[{'@type':'ListItem','position':1,'name':'首頁','item':BASE}]
+ # Detect language from <html lang>; English pages also live outside /en/
+ lang='en' if (soup.html.get('lang') or '').lower().startswith('en') else 'zh-Hant'
+ # News mastheads use <h1>THINK BIG</h1>; the Article headline is the real title
+ if h1.upper()=='THINK BIG':h1=next((n['headline'] for n in nodes if n.get('@type')=='Article' and n.get('headline')),title)
+ home_name='Home' if lang=='en' else '首頁'
+ guides_name='Guides' if lang=='en' else '指南'
+ enterprise_name='Enterprise AI' if lang=='en' else '企業導入'
+ web={'@type':'WebPage','@id':url+'#webpage','url':url,'name':title,'description':desc,'inLanguage':lang,'isPartOf':{'@id':WEBSITE['@id']},'publisher':{'@id':ORG['@id']},'dateModified':git_date(p)}
+ crumbs=[{'@type':'ListItem','position':1,'name':home_name,'item':BASE if lang=='zh-Hant' else BASE+'en/'}]
  if url!=BASE:
-  if '/guides/' in url and url!=BASE+'guides/':crumbs.append({'@type':'ListItem','position':2,'name':'指南','item':BASE+'guides/'})
-  if '/enterprise/' in url and url!=BASE+'enterprise/':crumbs.append({'@type':'ListItem','position':2,'name':'企業導入','item':BASE+'enterprise/'})
+  if '/guides/' in url and url!=BASE+'guides/' and url!=BASE+'en/guides/':crumbs.append({'@type':'ListItem','position':2,'name':guides_name,'item':BASE+('en/guides/' if lang=='en' else 'guides/')})
+  if '/enterprise/' in url and url!=BASE+'enterprise/' and url!=BASE+'en/enterprise/':crumbs.append({'@type':'ListItem','position':2,'name':enterprise_name,'item':BASE+('en/enterprise/' if lang=='en' else 'enterprise/')})
   crumbs.append({'@type':'ListItem','position':len(crumbs)+1,'name':h1,'item':url})
  web['breadcrumb']={'@id':url+'#breadcrumb'}
  breadcrumb={'@type':'BreadcrumbList','@id':url+'#breadcrumb','itemListElement':crumbs}
  for n in nodes:
   n.pop('@context',None)
   if n.get('@type')=='Article':
-   n.update({'@id':url+'#article','headline':h1,'description':desc,'author':{'@id':EDITOR['@id']},'publisher':{'@id':ORG['@id']},'image':[BASE+'assets/brand/thinkbig-og.jpg'],'datePublished':git_date(p,True),'dateModified':git_date(p),'inLanguage':'zh-Hant','mainEntityOfPage':{'@id':web['@id']},'isPartOf':{'@id':BASE+('guides/#collection' if '/guides/' in url else 'enterprise/#webpage')}})
+   # Preserve existing datePublished and headline; only use computed values as fallback
+   orig_pub=n.get('datePublished') or git_date(p,True)
+   orig_headline=n.get('headline') or h1
+   n.update({'@id':url+'#article','headline':orig_headline,'description':desc,'author':{'@id':EDITOR['@id']},'publisher':{'@id':ORG['@id']},'image':[BASE+'assets/brand/thinkbig-og.jpg'],'datePublished':orig_pub,'dateModified':git_date(p),'inLanguage':lang,'mainEntityOfPage':{'@id':web['@id']},'isPartOf':{'@id':BASE+('guides/#collection' if '/guides/' in url else 'enterprise/#webpage')}})
   if n.get('@type')=='FAQPage' and '/harness/' in url:
    n['mainEntity']=[{'@type':'Question','name':d.summary.get_text(' ',strip=True),'acceptedAnswer':{'@type':'Answer','text':d.p.get_text(' ',strip=True)}} for d in soup.select('#faq details')]
   if n.get('@type')=='FAQPage' and soup.select('.faq details'):
    n['mainEntity']=[{'@type':'Question','name':d.summary.get_text(' ',strip=True),'acceptedAnswer':{'@type':'Answer','text':d.p.get_text(' ',strip=True)}} for d in soup.select('.faq details')]
   if n.get('@type')=='FAQPage' and soup.select('.faq-item'):
    # Visible copy is the source of truth; avoid a second, drifting answer text.
-   n['mainEntity']=[{'@type':'Question','name':re.sub(r'^Q[：:]\s*','',d.select_one('.faq-q').get_text(' ',strip=True)),'acceptedAnswer':{'@type':'Answer','text':d.select_one('.faq-a').get_text(' ',strip=True)}} for d in soup.select('.faq-item')]
+   # Support both .faq-q/.faq-a and <details>/<summary> patterns.
+   items=[]
+   for d in soup.select('.faq-item'):
+    fq=d.select_one('.faq-q');fa=d.select_one('.faq-a')
+    if fq and fa:
+     items.append({'@type':'Question','name':re.sub(r'^Q[：:]\s*','',fq.get_text(' ',strip=True)),'acceptedAnswer':{'@type':'Answer','text':fa.get_text(' ',strip=True)}})
+    elif d.name=='details' and d.find('summary'):
+     q=d.find('summary').get_text(' ',strip=True)
+     first_p=d.find('p')
+     if first_p:items.append({'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':first_p.get_text(' ',strip=True)}})
+   if items:n['mainEntity']=items  # preserve original mainEntity if no items parsed
   if n.get('@type')=='CollectionPage':n['isPartOf']={'@id':WEBSITE['@id']}
  if url==BASE+'guides/':
   nodes=[n for n in nodes if n.get('@type')!='CollectionPage']
@@ -70,10 +93,6 @@ for p,url,soup in pages():
  # surrounding whitespace: metadata and script boundary newlines stay stable.
  matches=list(LD.finditer(raw))
  result=LD.sub(lambda m:script if m.start()==matches[0].start() else '',raw) if matches else raw.replace('</head>',script+'\n</head>')
- # Ensure guide byline matches author entity without changing article body.
- if any(n.get('@type')=='Article' for n in nodes):
-  result=result.replace('Think BIG 編輯 ·','Think BIG 編輯部 ·')
-  if 'Think BIG 編輯部' not in BeautifulSoup(LD.sub('',result),'html.parser').get_text():result=result.replace('</h1>','</h1><p class="note">Think BIG 編輯部</p>',1)
  if not soup.find('link',rel='canonical'):result=result.replace('</head>',f'<link rel="canonical" href="{url}">\n</head>')
  save(p,raw,result)
 # Normalize pre-existing entities on retained historical pages too, without indexing them.
@@ -94,6 +113,14 @@ for p in ROOT.rglob('*.html'):
   return '<script type="application/ld+json">'+json.dumps(fix(data),ensure_ascii=False,indent=2)+'</script>'
  result=LD.sub(replace,raw)
  save(p,raw,result)
+# Guard: abort if too many files would change (indicates script error or unexpected drift)
+if not args.check and len(changed)>args.max_changes:
+ print(f'ERROR: {len(changed)} files would be changed (limit {args.max_changes}). Aborting without writing any file.',file=sys.stderr)
+ print('Run with --check to review drift, or --max-changes N to raise the limit.',file=sys.stderr)
+ sys.exit(1)
+# Write all pending changes
+if not args.check:
+ for fp,content in pending:fp.write_text(content)
 if args.check:
  if changed:
   print('FAIL SEO graph drift:\n'+'\n'.join(changed));sys.exit(1)
