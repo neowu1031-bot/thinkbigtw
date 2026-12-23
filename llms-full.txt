@@ -1868,13 +1868,7 @@ A system nobody knows how to use is no better than no system. So for every full 
 
 - Monthly maintenance : required, minimum 6 billing periods (6 months), with the fee listed in your quote.
 
-### Cloud skill pack: standard skills only, to try one department first
-
-- One remote installation and test run : 1 computer, 1 AI tool and the standard skills for 1 department. Choose one AI tool: Claude Code, Codex or Google's command-line tool.
-
-- One written user guide and one test-run record : tutorial videos, training sessions and customization to your workflow are not included.
-
-For all three cloud options, you pay AI platform subscriptions and usage fees directly to the platform; they are not part of our service fee. Claude Code is a trademark of Anthropic, Codex is a trademark of OpenAI, and Google is a trademark of Google LLC. Think BIG is an independent service provider and is not affiliated with, sponsored by or endorsed by these companies.
+For both cloud options, you pay AI platform subscriptions and usage fees directly to the platform; they are not part of our service fee. Think BIG is an independent service provider and is not affiliated with, sponsored by or endorsed by these platforms.
 
 If you are based in Taiwan and want on-site training, please indicate it in the [requirements form](https://thinkbigtw.com/en/enterprise/start/).
 
@@ -2231,7 +2225,7 @@ Pricing
 
 ## How are enterprise projects priced?
 
-Enterprise plans are priced to your needs (hardware not included). Four delivery options: on-premises deployment, [Cloud AI Team (page in Chinese)](https://thinkbigtw.com/enterprise/cloud-ai-team/) for 3+ departments, Cloud AI Team 2-department online edition, and Cloud Skill Pack. On-premises deployment has three knowledge-base tiers: Starter, Standard, and Complete. Training videos and training formats vary by delivery option. Maintenance also differs: on-premises deployment includes first-year maintenance, and renewal from Year 2 is optional, decided by you and never charged automatically; both Cloud AI Team plans require monthly maintenance for at least 6 billing periods (6 months); the Cloud Skill Pack does not include maintenance. Book a needs call for a quote; we send your quote after the call. Payment methods are as stated in your quote. AI model usage fees are paid by you directly to the model provider.
+Enterprise plans are priced to your needs (hardware not included). Three delivery options: on-premises deployment, [Cloud AI Team (page in Chinese)](https://thinkbigtw.com/enterprise/cloud-ai-team/) for 3+ departments, Cloud AI Team 2-department online edition. On-premises deployment has three knowledge-base tiers: Starter, Standard, and Complete. Training videos and training formats vary by delivery option. Maintenance also differs: on-premises deployment includes first-year maintenance, and renewal from Year 2 is optional, decided by you and never charged automatically; both Cloud AI Team plans require monthly maintenance for at least 6 billing periods (6 months). Book a needs call for a quote; we send your quote after the call. Payment methods are as stated in your quote. AI model usage fees are paid by you directly to the model provider.
 
 Fixed-price services
 
@@ -2259,7 +2253,7 @@ How we deliver
 
 ## How do you deliver? Do you use AI?
 
-Yes. Our engineering team is AI agents. We deliver with AI tools (Anthropic Claude Code and OpenAI Codex), operated by our staff, who are responsible for the results. Commands and their output are sent to these providers; your documents, conversations, photos, passwords and keys are not. Masking is applied before sending. This is the only way we deliver, so please do not order if you do not accept it.
+Yes. Our engineering team is AI agents. We deliver with AI tools (Anthropic Claude Code and OpenAI Codex), with a named responsible person accountable for results. Commands, their output, and explanations you provide are sent to these providers; error messages, filenames or scheduled-task names may carry small amounts of your data. We apply masking, but it cannot exclude all personal data. We do not open your documents; to view them for troubleshooting we obtain your written consent first. Passwords and keys are for you to type. This is the only way we deliver, so please do not order if you do not accept it.
 
 [See the Privacy Policy, Section 8 ›](https://thinkbigtw.com/en/privacy/#remote-ai)
 
@@ -2267,7 +2261,7 @@ Your files
 
 ## Will the AI see my files?
 
-No. We work with installation and configuration commands and their results. We do not open or send your documents, chats or photos. You type your own passwords and keys on your own machine.
+We do not open your documents, chats or photos. Commands and their output may include small amounts of data from filenames or error messages. To view document content for troubleshooting, we obtain your written consent first. You type your own passwords and keys.
 
 Local AI
 
@@ -2319,7 +2313,7 @@ EU and UK
 
 ## I am in the EU or UK. Can you work with me?
 
-Yes, with limits. Personal data in your systems is processed only on your own machine and is never sent to a cloud AI service; only masked commands and output with no personal data may use AI tools. A data processing agreement is available on request before signing.
+Yes, with limits. For on-premises plans, the model runs on your machine. During build and maintenance, commands, results and explanations may be sent to our AI tools; error messages may carry small amounts of data from filenames. We do not open your documents; to view content for troubleshooting, we obtain your written consent first. A data processing agreement is available on request before signing.
 
 Your data
 
@@ -8541,7 +8535,7 @@ URL: https://thinkbigtw.com/en/privacy/
 
 # Think BIG Privacy Policy
 
-Last updated: December 22, 2026
+Last updated: December 24, 2026
 
 [中文版](https://thinkbigtw.com/privacy.html)
 
@@ -8647,9 +8641,9 @@ AI tools and providers Claude Code (Anthropic PBC, United States); Codex (OpenAI
 
 What is processed Commands we type and their output: software versions, error messages, setting names, folder paths, service status. Output may show your machine’s user name or device name.
 
-What is never sent Your documents and their content, conversation logs, photos, personal data of your staff or customers, passwords, one-time codes, keys, payment details.
+What we do not open or ask for We do not open your documents, conversation logs or photos; passwords, one-time codes, keys and payment details are for you to type, not to send us. AI tool output may contain small amounts of data from filenames, error messages or scheduled-task names.
 
-Our safeguards We mask account names, email addresses, phone numbers, street addresses and IP addresses before sending; you type your own secrets; least-privilege access; masked work logs.
+Our safeguards We apply minimum-necessary access and mask account names, email addresses, phone numbers, street addresses and IP addresses, but masking cannot exclude all personal data. We do not open your documents, conversation logs or photos; to view them for troubleshooting we obtain your written consent first. You type your own passwords, one-time codes, keys and payment details.
 
 Where it goes The providers’ servers in the United States, under their published data policies.
 
@@ -18292,7 +18286,7 @@ URL: https://thinkbigtw.com/en/terms/
 
 # Think BIG Terms of Service
 
-Effective date: November 10, 2026
+Effective date: December 24, 2026
 
 [中文版](https://thinkbigtw.com/terms.html)
 
@@ -18308,7 +18302,7 @@ Enterprise AI deployment and consulting (planning, building, deploying and suppo
 
 ## 3. How we deliver: AI tools are our service method
 
-We deliver the Services using AI tools, currently Anthropic Claude Code (Anthropic PBC, United States) and OpenAI Codex (OpenAI, United States), operated by our staff, who remain responsible for the results. During remote work, the commands we run and their output are sent to these providers for processing. Your documents, conversation logs, photos, passwords, one-time codes, keys and payment details are not sent. Details are in our [Privacy Policy, Section 8](https://thinkbigtw.com/en/privacy/#remote-ai).
+We deliver the Services using AI tools, currently Anthropic Claude Code (Anthropic PBC, United States) and OpenAI Codex (OpenAI, United States), with a named responsible person who sets scope, authorises and is accountable for results. During work and maintenance, the commands we run, their output, and explanations you provide are sent to these providers for processing; error messages, filenames or scheduled-task names in that output may carry small amounts of your data. We do not open your documents or conversation logs; when we need to view them to fix a problem, we will describe the scope first and obtain your written consent. Passwords, one-time codes, keys and payment details are for you to type; please do not send them to us. Details are in our [Privacy Policy, Section 8](https://thinkbigtw.com/en/privacy/#remote-ai).
 
 Delivering with AI tools is the only way we provide the Services. We do not offer a version without AI tools. We tell you this before you order; by placing an order or signing, you accept this service method. If you do not accept it, please do not order. If you ordered but we have not started work, you may cancel for a full refund under Section 6 .
 
@@ -18644,13 +18638,7 @@ Think BIG 幫公司遠端安裝多部門 AI Agent：公司文件建知識庫，�
 
 - 每月維護 ：必須搭配，最短 6 期（6 個月），費用列在報價單。
 
-### 雲端指令包投放：只裝標準技能，先試一個部門
-
-- 一次遠端安裝與試跑 ：1 台電腦、1 個 AI 工具、1 個部門的標準技能。AI 工具從 Claude Code、Codex、Google 命令列工具裡選一個。
-
-- 一份文字使用說明、一份試跑紀錄 ：不含教學影片、線上教學和現場教學，也不含依公司流程客製。
-
-以上三種雲端做法，AI 平台的訂閱費與用量費都由你直接付給平台，不含在我們的服務費裡。Claude Code 為 Anthropic 之商標，Codex 為 OpenAI 之商標，Google 為 Google LLC 之商標；Think BIG 為獨立服務商，與上述公司無合作、贊助或背書關係。
+以上兩種雲端做法，AI 平台的訂閱費與用量費都由你直接付給平台，不含在我們的服務費裡。Think BIG 為獨立服務商，與上述平台無合作、贊助或背書關係。
 
 ## 雲端還是地端，先看資料
 
@@ -18959,7 +18947,7 @@ URL: https://thinkbigtw.com/enterprise/cloud-ai-team/
 
 用貴公司已經在付費的 ChatGPT、Claude、Gemini 或 Copilot，替每個部門建一支自己的 AI 助理
 
-你只要在公司的 AI 工作區，為 TB 指定的執行人員開一個具名帳號，其餘建置、設定、維運全由 TB 負責；你只負責提供資料和驗收。
+你只要由管理員建立一組公司的 API 金鑰或服務帳號，並提供資料、驗收。建置、設定、維運由 TB 的 AI 工具執行，由具名負責人負責。只能在網頁工作區設定的部分，我們把內容和步驟準備好，由你的同事貼上。
 
 [預約諮詢，談談貴公司適合幾個部門](https://thinkbigtw.com/book/?src=cloud-ai-team&utm_source=site&utm_medium=landing&utm_campaign=cloud_ai_team)
 
@@ -19152,7 +19140,7 @@ Pack C
 
 4
 
-為 TB 開一個具名帳號 由貴公司管理員在自己的 AI 工作區，為 TB 指定的一位執行人員開立帳號。帳號屬於貴公司，席位費由貴公司支付，只給這位人員使用，隨時可停用。
+建立公司的 API 金鑰或服務帳號 由貴公司管理員建立，放在貴公司的電腦或雲端，設好用量上限。金鑰請不要傳給我們；你隨時可以停用。只有約定由 TB 人員本人操作網頁工作區時，才需要另外開具名帳號。
 
 5
 
@@ -19170,7 +19158,7 @@ TB 建置與測試 建置、設定、每部門 20 題測試，全部由 TB 完�
 
 驗收，進入每月維護。
 
-貴公司要做的事只有四件：為 TB 執行人員開帳號、需要授權或管理設定時由管理員本人操作、提供資料、驗收。
+貴公司要做的事有四件：建立金鑰或服務帳號、由管理員本人操作管理設定並把我們準備好的內容貼進工作區、提供資料、驗收。
 
 07　FAQ
 
@@ -19192,11 +19180,11 @@ Q1：我們的資料會不會被拿去訓練 AI？
 
 Q2：TB 會不會拿我們的帳號密碼？
 
-不會。TB 只用兩種方式作業：一是貴公司為 TB 執行人員開立的具名帳號 ，帳號屬於貴公司、只給那一位人員使用；二是貴公司管理員自己建立並放在貴公司電腦上的組織 API 金鑰，TB 不複製、不帶走。TB 不使用任何員工的帳號，也不需要管理員帳號的密碼；管理設定由貴公司管理員本人操作，TB 在旁指引。帳號和金鑰隨時可以由貴公司停用，結案當天收回。
+不會。TB 的 AI 工具只用貴公司管理員建立的 API 金鑰或服務帳號，金鑰由貴公司自己開、自己輸入，不用傳給 TB。AI 工具不登入任何人的帳號。只能用個人帳號設定的部分，由貴公司的人自己貼上；如果約定由 TB 人員操作，帳號只給那一位本人使用。你隨時可以停用，結案當天收回。
 
 Q3：資料會放在哪裡？會不會被搬到 TB 那邊？
 
-資料留在貴公司自己的 AI 工作區（貴公司的 ChatGPT、Claude、Gemini 或 Copilot 工作區），TB 不把資料搬到 TB 自己的系統。TB 只操作設定頁，測試一律用去識別的範例資料；貴公司的真實檔案由貴公司端直接上傳到自己的工作區，不經 TB 的 AI 讀取。我們建置和維護時會用 AI 工具（目前是 Claude Code 和 Codex，服務商在美國），安裝、設定的指令和執行結果會傳到服務商；你的文件內容、對話紀錄、密碼和金鑰不會傳過去。TB 作業時若接觸到個人資料，依合約附約的委託處理條款辦理（處理範圍、安全措施、事故通報、結案刪除）。資料分級表標成紅色的資料不放上雲端。
+資料留在貴公司自己的 AI 工作區（貴公司的 ChatGPT、Claude、Gemini 或 Copilot 工作區），TB 不把資料搬到 TB 自己的系統。TB 只操作設定頁，測試一律用去識別的範例資料；貴公司的真實檔案由貴公司端直接上傳到自己的工作區，不用傳給 TB。我們建置和維護時會用 AI 工具（目前是 Claude Code 和 Codex，服務商在美國）。我們下的指令、執行結果，和你提供給我們的說明與範例，會傳到服務商處理；錯誤訊息、檔名或排程名稱裡，可能帶到少量你的資料。我們不主動開啟你的文件和對話紀錄；要看才能排除問題時，會先說明要看什麼，並取得你的書面同意。密碼和金鑰由你自己輸入，請不要傳給我們。提供資料前，請先拿掉個資和機密。TB 作業時若接觸到個人資料，依合約附約的委託處理條款辦理（處理範圍、安全措施、事故通報、結案刪除）。資料分級表標成紅色的資料不放上雲端。
 
 Q4：我們公司沒有人懂 AI，做得起來嗎？
 
@@ -19204,7 +19192,7 @@ Q4：我們公司沒有人懂 AI，做得起來嗎？
 
 Q5：費用包含哪些？
 
-分兩塊：TB 服務費（建置＋每月維護，依部門數與人數報價），以及貴公司直接付給平台的費用（席位訂閱、TB 執行人員帳號的席位費、ChatGPT workspace agents 的 credits、Claude Enterprise 的用量）。報價單會分開列。信用卡付款不另外加收手續費。
+分兩塊：TB 服務費（建置＋每月維護，依部門數與人數報價），以及貴公司直接付給平台的費用（席位訂閱、API 用量費；有另外開 TB 人員帳號的，再加席位費、ChatGPT workspace agents 的 credits、Claude Enterprise 的用量）。報價單會分開列。信用卡付款不另外加收手續費。
 
 Q6：省時數字會寫進合約嗎？
 
@@ -19481,7 +19469,7 @@ THINK BIG
 
 ## 企業如何報價？
 
-企業方案依需求報價（不含硬體）。四種做法：地端搭建、[雲端 AI 團隊](https://thinkbigtw.com/enterprise/cloud-ai-team/) 3 部門以上、雲端 AI 團隊 2 部門線上版、雲端指令包投放。地端搭建的知識庫規模分入門、標準、完整三級。教學影片與教學方式依做法而定。維護也依做法不同：地端搭建含第一年維護，第二年選配續約，由客戶決定是否續約，不自動扣款；雲端 AI 團隊（3 部門以上與 2 部門線上版）必須搭配每月維護，最短 6 期（6 個月）；雲端指令包投放不含維護。費用與付款方式寫在報價單，送出需求後寄給你。AI 模型費用由客戶自備。請[預約需求訪談取得報價](https://thinkbigtw.com/contact/)。
+企業方案依需求報價（不含硬體）。三種做法：地端搭建、[雲端 AI 團隊](https://thinkbigtw.com/enterprise/cloud-ai-team/) 3 部門以上、雲端 AI 團隊 2 部門線上版。地端搭建的知識庫規模分入門、標準、完整三級。教學影片與教學方式依做法而定。維護也依做法不同：地端搭建含第一年維護，第二年選配續約，由客戶決定是否續約，不自動扣款；雲端 AI 團隊（3 部門以上與 2 部門線上版）必須搭配每月維護，最短 6 期（6 個月）。費用與付款方式寫在報價單，送出需求後寄給你。AI 模型費用由客戶自備。請[預約需求訪談取得報價](https://thinkbigtw.com/contact/)。
 
 [查看方案說明 ›](https://thinkbigtw.com/enterprise/#packages)
 
@@ -19529,7 +19517,7 @@ Apple M 系列晶片的 Mac、Windows（或 Linux）＋NVIDIA 獨立顯卡、AMD
 
 ## 你們是怎麼做安裝的？用什麼工具？
 
-Think BIG 的工程團隊是 AI Agent：我們以 AI 工具（Anthropic Claude Code、OpenAI Codex）遠端施作，由人員操作並負責成果。安裝指令與執行結果會傳給這些服務商處理，傳送前先遮蔽帳號、電子郵件、電話、地址與 IP；您的文件、對話、照片、密碼與金鑰不會傳送。這是我們唯一的服務方式，不接受請不要下單。完整告知見隱私權政策。
+Think BIG 的工程團隊是 AI Agent：我們以 AI 工具（Anthropic Claude Code、OpenAI Codex）遠端施作，由具名負責人核定範圍、授權並負責成果。施作與維護時，我們下的指令、執行結果，以及您提供的說明，會傳送至上述服務商處理；其中的錯誤訊息、檔名或排程名稱，可能帶到少量您的資料。我們不主動開啟您的文件與對話紀錄；為排除問題需要查看時，會先說明範圍並取得您的書面同意。密碼、驗證碼、金鑰與付款資料由您本人輸入，請勿傳給我們。傳送前盡量遮蔽帳號、電子郵件、電話、地址與 IP，但遮蔽無法排除所有個人資料。這是我們唯一的服務方式，不接受請不要下單。完整告知見隱私權政策。
 
 [查看隱私權政策第十二節 ›](https://thinkbigtw.com/privacy.html#remote-ai)
 
@@ -19545,7 +19533,7 @@ Think BIG 的工程團隊是 AI Agent：我們以 AI 工具（Anthropic Claude C
 
 ## 客戶電腦上的檔案會被 AI 看到嗎？
 
-不會被送出。我們只處理安裝與設定的指令與結果，不開啟、不傳送您的文件內容、對話與照片。密碼與金鑰由您本人在自己的電腦輸入。
+我們不會主動打開您的文件、對話和照片。安裝和維護時的指令與執行結果會傳給 AI 服務商，裡面的錯誤訊息、檔名或排程名稱，可能帶到少量資料。要看內容才能排除問題時，會先取得您的書面同意。密碼和金鑰由您本人輸入。
 
 [查看完整說明 ›](https://thinkbigtw.com/trust/#remote-install)
 
@@ -39165,7 +39153,7 @@ Uploading company documents to cloud services raised data sovereignty concerns, 
 APPROACH
 Built a local vector database on the company's designated hardware. Vectorisation and retrieval happen entirely on-device.
 RESULT
-Data never leaves company hardware. Knowledge queries return results with verifiable source citations.
+Models and documents are processed on company hardware; requests to any external service still leave the network. Knowledge queries return results with verifiable source citations.
 
 - Ollama
 
@@ -39706,7 +39694,7 @@ Real delivery · de-identified
 
 The problem Site safety reminders, notices and weather warnings had to be passed to field crews by hand, one by one. Office staff had to dig through folders to find company documents. The data is sensitive, and the person in charge did not want it in an online AI service.
 
-What we designed The AI runs on the company's own computers, so data never leaves the building. Each department (safety, quality control, scheduling, admin, finance, HR) has its own AI assistant. Staff just ask in LINE, and the answers cite the company's actual documents. Life-safety alerts are built in: when it gets too hot, the air gets too dirty, or the river nears its warning line, the system automatically phones the on-site leads. Site photos are also turned into inspection reports automatically.
+What we designed The AI runs on the company's own computers, so models and documents are processed on-site; requests to any external services still leave the network. Each department (safety, quality control, scheduling, admin, finance, HR) has its own AI assistant. Staff just ask in LINE, and the answers cite the company's actual documents. Life-safety alerts are built in: when it gets too hot, the air gets too dirty, or the river nears its warning line, the system automatically phones the on-site leads. Site photos are also turned into inspection reports automatically.
 
 What the AI does every day During work hours it keeps an eye on weather, air quality and river levels. It sends site notices to crews, including in the languages they read. It answers questions from every department and turns site photos into reports when needed.
 
@@ -39992,7 +39980,7 @@ Think BIG 由負責人 NEO 帶領，工程由 AI Agent（會自己動手做事�
 
 原本的問題 工地的安全提醒、通知和天氣警報，都要靠人一個一個轉給工班。辦公室同事要找公司文件，得自己翻資料夾。公司資料很敏感，負責人不想把資料放到網路上的 AI 服務。
 
-我們設計的功能 AI 裝在公司自己的電腦上，資料不會離開公司。每個部門都有自己的 AI 助理，例如工安、品管、排程、行政、財務、人事，同事直接在 LINE 上問就好，答案會附上公司裡的真實文件。另外設了保命警報：天氣太熱、空氣太差、河水快到警戒線時，系統會自動打電話給現場負責人。工地照片也會自動整理成查驗報告。
+我們設計的功能 AI 裝在公司自己的電腦上，模型和文件在公司自己的電腦上處理；接了外部服務時，那一段仍會送出。每個部門都有自己的 AI 助理，例如工安、品管、排程、行政、財務、人事，同事直接在 LINE 上問就好，答案會附上公司裡的真實文件。另外設了保命警報：天氣太熱、空氣太差、河水快到警戒線時，系統會自動打電話給現場負責人。工地照片也會自動整理成查驗報告。
 
 AI 助理每天在做的事 工作時段定時查看天氣、空氣品質和河川水位；推播工地通知給工班，而且可以用工班看得懂的語言；回答各部門同事的問題；需要時把工地照片整理成報告。
 
@@ -40917,7 +40905,7 @@ URL: https://thinkbigtw.com/privacy.html
 
 # 隱私權政策
 
-更新日期：2026-12-22　[English version](https://thinkbigtw.com/en/privacy/)
+更新日期：2026-12-24　[English version](https://thinkbigtw.com/en/privacy/)
 
 大想成業有限公司(統一編號 62136066,以下稱「本公司」)重視您的隱私權。本政策說明本公司於 thinkbigtw.com 網站及所提供之各項服務(包括企業 AI 導入、個人 AI 助理等)中,如何蒐集、處理及利用您的個人資料。提供本公司服務所需的資料(例如聯絡方式、需求內容)為您的自由選擇;若不提供,本公司可能無法回覆您的詢問或提供相關服務,但仍可瀏覽本網站。請在提供資料前閱讀本政策;若有疑問,歡迎來信詢問。
 
@@ -41146,9 +41134,9 @@ English version of this section: [Threads / Instagram social engagement tool (Me
 
 AI 工具與服務商 Anthropic Claude Code(Anthropic PBC,美國)、OpenAI Codex(OpenAI,美國)。新增或更換服務商時,事先以文字通知客戶。
 
-會處理的資料 本公司輸入的安裝與設定指令,以及執行結果:軟體版本、錯誤訊息、設定欄位名稱、資料夾路徑、服務狀態;其中可能出現您的電腦使用者名稱、裝置名稱。
+會處理的資料 本公司輸入的安裝與設定指令,以及執行結果:軟體版本、錯誤訊息、設定欄位名稱、資料夾路徑、服務狀態;其中可能出現您的電腦使用者名稱、裝置名稱；以及您提供的說明、檔名、排程名稱。
 
-保護措施 傳送前遮蔽帳號名稱、電子郵件、電話、地址、IP 位址;密碼、驗證碼、金鑰、信用卡資料由客戶本人輸入,不經 AI 工具處理;本公司不開啟、不傳送客戶的文件內容、對話紀錄、照片及電腦中第三人的個人資料。
+保護措施 採最小必要原則，並盡量遮蔽帳號名稱、電子郵件、電話、地址、IP 位址，但遮蔽無法排除所有個人資料；密碼、驗證碼、金鑰、信用卡資料由客戶本人輸入；本公司不主動開啟客戶的文件內容、對話紀錄及照片，為排除問題需要查看時，先取得客戶書面同意。
 
 利用地區 中華民國,以及上述服務商所在的美國(國際傳輸,個人資料保護法第 21 條)。
 
@@ -41927,7 +41915,7 @@ URL: https://thinkbigtw.com/terms.html
 
 # 服務條款
 
-生效日期:2026-11-10
+生效日期:2026-12-24
 
 修訂紀錄:2026-11-10 新增第二之一條、改寫第四條。[English version](https://thinkbigtw.com/en/terms/)
 
@@ -41947,7 +41935,7 @@ URL: https://thinkbigtw.com/terms.html
 
 ## 二之一、服務方式:以 AI 工具提供服務
 
-本公司以 AI 工具提供本服務,目前使用 Anthropic Claude Code(Anthropic PBC,美國)及 OpenAI Codex(OpenAI,美國),由本公司人員操作並負責成果。施作時,安裝與設定指令及其執行結果會傳送至上述服務商處理;您的文件內容、對話紀錄、照片、密碼、驗證碼、金鑰與付款資料不會傳送。處理的資料、去向與保護措施,詳見[隱私權政策第十二節](https://thinkbigtw.com/privacy.html#remote-ai)。
+本公司以 AI 工具提供本服務,目前使用 Anthropic Claude Code(Anthropic PBC,美國)及 OpenAI Codex(OpenAI,美國),由本公司的具名負責人核定範圍、授權並負責成果。施作與維護時,本公司下的指令、執行結果,以及您提供的說明,會傳送至上述服務商處理;其中的錯誤訊息、檔名或排程名稱,可能帶到少量您的資料。本公司不主動開啟您的文件與對話紀錄;為排除問題需要查看時,會先說明範圍並取得您的書面同意。密碼、驗證碼、金鑰與付款資料由您本人輸入,請勿傳給本公司。處理的資料、去向與保護措施,詳見[隱私權政策第十二節](https://thinkbigtw.com/privacy.html#remote-ai)。
 
 以 AI 工具施作是本服務唯一的提供方式,本公司不提供不使用 AI 工具的版本。本公司已於您訂購前在本條款及商品頁告知,您完成訂購即表示接受此服務方式。不接受者請勿訂購;已訂購但尚未開工者,得依第四條 第 2 項取消並全額退款。
 
