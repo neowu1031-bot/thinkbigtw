@@ -64,7 +64,7 @@
   --np-bg-dark:    #111118;
   --np-text:       #111118;
   --np-text-sub:   #3D3D47;
-  --np-text-muted: #787880;
+  --np-text-muted: #62626B;
   --np-border:     1px solid #C2BDB5;
   --np-border-col: #C2BDB5;
   --np-rule-thick: 2px solid #111118;
@@ -115,7 +115,7 @@ body{
   display:flex;align-items:center;justify-content:space-between;
   padding:8px 0 6px;
   border-bottom:var(--np-border);
-  font-size:11px;font-family:var(--np-sans);
+  font-size:13px;font-family:var(--np-sans);
   color:var(--np-text-muted);
   letter-spacing:.04em;
 }
@@ -128,13 +128,13 @@ body{
 }
 .np-masthead-title img{
   display:block;
-  max-width:min(640px,68%);
+  width:280px;
   height:auto;
 }
 .np-masthead-bottombar{
   display:flex;align-items:center;justify-content:space-between;
   padding:6px 0 7px;
-  font-size:11px;font-family:var(--np-sans);
+  font-size:13px;font-family:var(--np-sans);
   color:var(--np-text-muted);
   letter-spacing:.05em;
   text-transform:uppercase;
@@ -164,7 +164,15 @@ body{
   text-decoration:none;flex-shrink:0;
   margin-right:20px;
 }
-.nav-logo img{height:19px;width:auto;}
+.nav-logo img{height:22px;width:auto;}
+/* 刊頭 Logo 還在畫面上時，導覽列不重複放；捲過刊頭才滑出來。沒有 JS 時維持顯示 */
+@media(min-width:901px){
+  .nav-logo{max-width:140px;overflow:hidden;transition:max-width .25s ease,margin .25s ease,opacity .2s ease;}
+  html.masthead-visible .nav-logo{max-width:0;margin-right:0;opacity:0;visibility:hidden;}
+  html.masthead-visible .nav-links{margin-left:-13px;}
+}
+@media(max-width:900px){.np-masthead-title{display:none;}}
+@media(prefers-reduced-motion:reduce){.nav-logo{transition:none;}}
 .nav-logo-fallback{
   font-size:17px;font-weight:800;
   color:var(--np-text);
@@ -180,7 +188,7 @@ body{
 .nav-links a{
   display:block;padding:7px 13px;
   color:var(--np-text-sub);
-  font-size:13px;font-weight:500;
+  font-size:15px;font-weight:500;
   text-decoration:none;
   transition:color .15s,background .15s;
   white-space:nowrap;
@@ -191,7 +199,7 @@ body{
   display:inline-flex;align-items:center;
   background:var(--np-accent);color:#fff;
   padding:7px 17px;
-  font-size:13px;font-weight:600;
+  font-size:15px;font-weight:600;
   text-decoration:none;
   transition:background .15s,transform .15s;
 }
@@ -199,7 +207,7 @@ body{
 .nav-hamburger{
   display:none;
   align-items:center;justify-content:center;
-  width:38px;height:38px;
+  width:44px;height:44px;
   background:none;border:var(--np-border);
   cursor:pointer;
   color:var(--np-text);margin-left:auto;
@@ -215,7 +223,7 @@ body{
 #nav-mobile.open{display:block;}
 #nav-mobile a{
   display:block;padding:13px 16px;
-  color:var(--np-text-sub);font-size:15px;font-weight:500;
+  color:var(--np-text-sub);font-size:16px;font-weight:500;
   text-decoration:none;
   transition:color .15s,background .15s;
 }
@@ -245,14 +253,14 @@ body{
 .np-label-tag{
   display:inline-block;
   font-family:var(--np-sans);
-  font-size:10px;font-weight:700;
+  font-size:13px;font-weight:700;
   letter-spacing:.12em;text-transform:uppercase;
   background:var(--np-text);color:var(--np-bg);
   padding:2px 9px 2px 8px;
 }
 .np-label-sub{
   font-family:var(--np-sans);
-  font-size:11px;font-weight:500;
+  font-size:13px;font-weight:500;
   letter-spacing:.07em;text-transform:uppercase;
   color:var(--np-text-muted);
 }
@@ -305,7 +313,7 @@ body{
 .np-story-eyebrow{
   display:block;
   font-family:var(--np-sans);
-  font-size:10px;font-weight:700;
+  font-size:13px;font-weight:700;
   letter-spacing:.12em;text-transform:uppercase;
   color:var(--np-accent);
   margin-bottom:8px;
@@ -321,13 +329,13 @@ body{
 }
 .np-story-body{
   font-family:var(--np-sans);
-  font-size:14px;line-height:1.65;
+  font-size:16px;line-height:1.65;
   color:var(--np-text-sub);
   margin-bottom:14px;
 }
 .np-story-body + .np-story-body{margin-top:-6px;}
 .np-story-byline{
-  font-size:11px;color:var(--np-text-muted);
+  font-size:13px;color:var(--np-text-muted);
   font-style:italic;
   padding-top:8px;
   border-top:var(--np-border);
@@ -338,7 +346,7 @@ body{
   display:inline-flex;align-items:center;gap:6px;
   background:var(--np-accent);color:#fff;
   padding:10px 18px;
-  font-size:13px;font-weight:600;
+  font-size:15px;font-weight:600;
   text-decoration:none;
   transition:background .15s,transform .15s;
 }
@@ -348,7 +356,7 @@ body{
   background:transparent;color:var(--np-text);
   border:var(--np-rule-thick);
   padding:10px 18px;
-  font-size:13px;font-weight:600;
+  font-size:15px;font-weight:600;
   text-decoration:none;
   transition:background .15s;
 }
@@ -399,12 +407,12 @@ body{
   border:var(--np-border);border-top:none;
 }
 .np-fig1-cap-text{
-  font-family:var(--np-sans);font-size:11px;line-height:1.4;
+  font-family:var(--np-sans);font-size:13px;line-height:1.4;
   color:var(--np-text-muted);font-style:italic;flex:1;
 }
 .np-fig1-controls{display:flex;gap:10px;flex-shrink:0;}
 .np-fig1-ctrl{
-  font-family:var(--np-sans);font-size:10px;color:var(--np-text-muted);
+  font-family:var(--np-sans);font-size:13px;color:var(--np-text-muted);
   background:transparent;border:none;cursor:pointer;padding:0;
   text-decoration:underline;text-underline-offset:2px;
 }
@@ -422,7 +430,7 @@ body{
 }
 .tb-entry-stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;}
 .tb-entry-glow{
-  position:absolute;left:50%;top:42%;z-index:1;
+  position:absolute;left:73%;top:50%;z-index:1;
   width:min(96vw,92%);max-width:760px;aspect-ratio:1;
   transform:translate(-50%,-50%);
   border-radius:50%;pointer-events:none;
@@ -437,7 +445,7 @@ body{
 }
 /* CSS orb: placeholder before WebGL paints, permanent fallback without WebGL */
 .tb-entry-orb{
-  position:absolute;left:50%;top:42%;z-index:2;
+  position:absolute;left:73%;top:50%;z-index:2;
   width:min(80vw,calc(clamp(420px,64svh,640px) * .58));aspect-ratio:1;
   transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
   border:1px solid rgba(238,164,187,.28);
@@ -454,74 +462,77 @@ body{
   50%{box-shadow:0 0 90px rgba(238,164,187,.50),inset 0 0 70px rgba(238,164,187,.26);}
 }
 /* hero.js container (data-layout="center" centres the sphere) */
-.tb-entry .tb-hero3d{position:absolute;inset:0;z-index:3;touch-action:pan-y;}
+.tb-entry .tb-hero3d{position:absolute;inset:0 0 0 46%;z-index:3;touch-action:pan-y;}
 .tb-entry .tb-hero3d-visual{position:absolute;inset:0;}
 .tb-entry .tb-hero3d canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity .9s ease;}
 .tb-entry .tb-hero3d.ready canvas{opacity:1;}
 .tb-entry.webgl-fallback .tb-hero3d{display:none;}
 .tb-entry-copy{
-  position:absolute;left:0;right:0;bottom:22px;z-index:4;
-  display:flex;flex-direction:column;align-items:center;gap:10px;
-  text-align:center;pointer-events:none;padding:0 20px;
+  position:absolute;inset:0;z-index:4;
+  width:100%;max-width:var(--np-max);margin:0 auto;padding:0 20px;
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:20px;
+  pointer-events:none;
 }
-.tb-entry-kicker{
-  font-family:var(--np-serif);font-size:clamp(18px,2.4vw,26px);font-weight:700;
-  letter-spacing:.01em;color:#F5F4F0;
-  text-shadow:0 0 18px rgba(238,164,187,.45);
+.tb-entry-title{
+  font-family:var(--np-serif);font-size:clamp(2.5rem,5vw,4.25rem);font-weight:700;
+  line-height:1.16;letter-spacing:-.01em;color:#F5F4F0;
 }
-.tb-entry-kicker span{color:#EEA4BB;}
 .tb-entry-sub{
-  font-family:var(--np-sans);font-size:11px;font-weight:600;letter-spacing:.16em;
-  text-transform:uppercase;color:rgba(245,244,240,.62);
+  display:block;margin-bottom:16px;
+  font-family:var(--np-sans);font-size:16px;font-weight:600;line-height:1.4;letter-spacing:.06em;
+  color:#EEA4BB;
 }
 .tb-entry-pitch{
-  font-family:var(--np-serif);font-size:clamp(14px,1.8vw,18px);
+  font-family:var(--np-sans);font-size:clamp(17px,1.6vw,20px);
   color:rgba(245,244,240,.88);line-height:1.55;
-  max-width:520px;text-align:center;
-  word-break:keep-all;
 }
 .tb-entry-cta{
   pointer-events:auto;
   display:inline-block;
-  padding:10px 28px;min-height:44px;line-height:24px;
+  padding:12px 30px;min-height:48px;line-height:24px;
   background:#EEA4BB;color:#1C1B1A;
-  font-family:var(--np-sans);font-size:13px;font-weight:700;letter-spacing:.06em;
+  font-family:var(--np-sans);font-size:16px;font-weight:700;letter-spacing:.06em;
   text-decoration:none;border-radius:3px;
 }
 .tb-entry-cta:hover{background:#f0b8ca;}
 .tb-entry-cue{
   pointer-events:auto;display:inline-flex;align-items:center;gap:6px;
-  min-height:44px;padding:0 14px;
-  font-family:var(--np-sans);font-size:12px;letter-spacing:.06em;
+  min-height:44px;padding:0;
+  font-family:var(--np-sans);font-size:15px;letter-spacing:.06em;
   color:rgba(245,244,240,.78);text-decoration:none;
 }
 .tb-entry-cue:hover{color:#F5F4F0;}
 .tb-entry-cue svg{width:16px;height:16px;stroke:currentColor;animation:tb-entry-cue 2.4s ease-in-out infinite;}
 @keyframes tb-entry-cue{0%,100%{transform:translateY(0);}50%{transform:translateY(3px);}}
 @media(max-width:600px){
-  .tb-entry{height:clamp(420px,calc(100svh - 200px),620px);}
-  .tb-entry-orb{width:min(78vw,calc((100svh - 200px) * .58),300px);}
-  .tb-entry-copy{bottom:12px;gap:6px;}
 }
 @media(prefers-reduced-motion:reduce){
   .tb-entry-glow,.tb-entry-cue svg,.tb-entry.webgl-fallback .tb-entry-orb{animation:none!important;}
   .tb-entry-glow{opacity:1;transform:translate(-50%,-50%);}
   .tb-entry .tb-hero3d canvas,.tb-entry-orb{transition:none!important;}
 }
+@media(max-width:760px){
+  .tb-entry{height:clamp(540px,calc(100svh - 150px),680px);}
+  .tb-entry .tb-hero3d{inset:0 0 300px 0;}
+  .tb-entry-glow,.tb-entry-orb{left:50%;top:calc((100% - 300px) / 2);}
+  .tb-entry-orb{width:min(60vw,240px);}
+  .tb-entry-copy{justify-content:flex-end;gap:12px;padding-bottom:8px;}
+  .tb-entry-sub{font-size:15px;margin-bottom:8px;}
+}
 .np-caption-fig{
-  font-family:var(--np-sans);font-size:10px;font-weight:700;
+  font-family:var(--np-sans);font-size:13px;font-weight:700;
   letter-spacing:.08em;text-transform:uppercase;
   color:var(--np-text-muted);white-space:nowrap;flex-shrink:0;
 }
 .np-caption-text{
-  font-family:var(--np-sans);font-size:11px;line-height:1.4;
+  font-family:var(--np-sans);font-size:13px;line-height:1.4;
   color:var(--np-text-muted);font-style:italic;
 }
 
 /* Quick index (col 3) */
 .np-index-label{
   font-family:var(--np-sans);
-  font-size:10px;font-weight:700;
+  font-size:13px;font-weight:700;
   letter-spacing:.12em;text-transform:uppercase;
   color:var(--np-text-muted);
   padding-bottom:6px;
@@ -551,7 +562,7 @@ body{
   transition:color .15s;
 }
 .np-index-desc{
-  font-size:12px;color:var(--np-text-muted);line-height:1.35;
+  font-size:15px;color:var(--np-text-muted);line-height:1.35;
 }
 .np-index-arr{
   flex-shrink:0;color:var(--np-text-muted);margin-top:2px;
@@ -561,7 +572,7 @@ body{
 /* Flow diagram block (inside col 2 bottom) */
 .np-diagram-block{margin-top:14px;}
 .np-diagram-label{
-  font-size:11px;color:var(--np-text-muted);
+  font-size:13px;color:var(--np-text-muted);
   font-style:italic;text-align:center;margin-top:6px;
 }
 .flow-diagram{
@@ -583,7 +594,7 @@ body{
 .flow-node-icon svg{width:17px;height:17px;stroke:var(--np-text-sub);}
 .flow-node.accent .flow-node-icon svg{stroke:var(--np-accent);}
 .flow-node.lime .flow-node-icon svg{stroke:#2d8a2d;}
-.flow-node-label{font-size:10px;font-weight:600;color:var(--np-text-sub);white-space:nowrap;}
+.flow-node-label{font-size:13px;font-weight:600;color:var(--np-text-sub);white-space:nowrap;}
 .flow-cluster{display:flex;flex-direction:column;gap:3px;}
 .flow-connector{display:flex;align-items:center;flex-shrink:0;padding:0 2px;}
 .flow-connector svg{width:24px;height:24px;overflow:visible;}
@@ -605,7 +616,7 @@ body{
 }
 .np-section-eyebrow{
   font-family:var(--np-sans);
-  font-size:11px;font-weight:700;
+  font-size:13px;font-weight:700;
   letter-spacing:.1em;text-transform:uppercase;
   color:var(--np-text-muted);margin-bottom:4px;
 }
@@ -616,7 +627,7 @@ body{
   color:var(--np-text);
 }
 .np-section-sub{
-  font-size:14px;color:var(--np-text-sub);
+  font-size:16px;color:var(--np-text-sub);
   margin-top:6px;line-height:1.5;
 }
 
@@ -646,16 +657,16 @@ body{
 .np-service-body{padding:12px 14px;flex:1;display:flex;flex-direction:column;}
 .np-service-title{
   font-family:var(--np-serif);
-  font-size:0.95rem;font-weight:700;
+  font-size:1.15rem;font-weight:700;
   color:var(--np-text);margin-bottom:4px;
 }
 .np-service-desc{
-  font-size:12px;color:var(--np-text-sub);
+  font-size:15px;color:var(--np-text-sub);
   line-height:1.5;flex:1;
 }
 .np-service-link{
   display:flex;align-items:center;gap:4px;
-  font-size:12px;font-weight:600;
+  font-size:15px;font-weight:600;
   color:var(--np-accent);margin-top:8px;
 }
 .np-service-link svg{width:12px;height:12px;stroke:currentColor;}
@@ -678,10 +689,11 @@ body{
   padding:14px;
   border-right:var(--np-border);border-bottom:var(--np-border);
 }
-.np-trust-icon{margin-bottom:6px;}
-.np-trust-icon img{width:52px;height:52px;object-fit:contain;display:block;margin:0 auto;}
+.np-trust-icon{height:88px;margin-bottom:10px;background:var(--np-bg-alt);}
+.np-trust-icon img{width:88px;height:88px;object-fit:contain;display:block;mix-blend-mode:multiply;}
+.np-trust-icon img.wide{width:156px;object-fit:cover;}
 .np-trust-label{
-  font-size:10px;text-transform:uppercase;letter-spacing:.08em;
+  font-size:13px;text-transform:uppercase;letter-spacing:.08em;
   color:var(--np-text-muted);font-family:var(--np-sans);margin-bottom:3px;
 }
 .np-trust-value{
@@ -689,8 +701,8 @@ body{
   font-size:1.4rem;font-weight:700;
   color:var(--np-text);margin-bottom:3px;
 }
-.np-trust-desc{font-size:12px;color:var(--np-text-sub);line-height:1.4;}
-.np-trust-source{font-size:10px;color:var(--np-text-muted);margin-top:5px;font-style:italic;}
+.np-trust-desc{font-size:15px;color:var(--np-text-sub);line-height:1.4;}
+.np-trust-source{font-size:13px;color:var(--np-text-muted);margin-top:5px;font-style:italic;}
 
 .np-split-stack{display:flex;flex-direction:column;gap:14px;}
 .np-split-card{
@@ -701,7 +713,7 @@ body{
 .np-split-card.featured{border:var(--np-rule-thick);}
 .np-split-badge{
   display:inline-block;
-  font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
   padding:2px 8px;
   margin-bottom:8px;
 }
@@ -712,10 +724,10 @@ body{
   font-size:1rem;font-weight:700;
   color:var(--np-text);margin-bottom:6px;
 }
-.np-split-desc{font-size:12px;color:var(--np-text-sub);line-height:1.5;margin-bottom:10px;}
+.np-split-desc{font-size:15px;color:var(--np-text-sub);line-height:1.5;margin-bottom:10px;}
 .np-split-features{list-style:none;margin-bottom:12px;}
 .np-split-features li{
-  font-size:12px;color:var(--np-text-sub);
+  font-size:15px;color:var(--np-text-sub);
   padding:3px 0;border-bottom:var(--np-border);
   display:flex;align-items:center;gap:7px;
 }
@@ -725,7 +737,7 @@ body{
 }
 .np-split-cta{
   display:flex;align-items:center;gap:4px;
-  font-size:12px;font-weight:600;
+  font-size:15px;font-weight:600;
   color:var(--np-accent);text-decoration:none;
   transition:color .15s;
 }
@@ -752,10 +764,10 @@ body{
 .np-dept-body{padding:11px 13px;}
 .np-dept-title{
   font-family:var(--np-serif);
-  font-size:0.9rem;font-weight:700;
+  font-size:1.15rem;font-weight:700;
   color:var(--np-text);margin-bottom:3px;
 }
-.np-dept-desc{font-size:12px;color:var(--np-text-sub);line-height:1.4;}
+.np-dept-desc{font-size:15px;color:var(--np-text-sub);line-height:1.4;}
 .np-dept-more{text-align:center;margin-top:18px;}
 
 /* ══════════════════════════════
@@ -781,10 +793,10 @@ body{
   font-size:1rem;font-weight:700;
   color:var(--np-text);margin-bottom:7px;
 }
-.np-frame-desc{font-size:12px;color:var(--np-text-sub);line-height:1.5;margin-bottom:9px;}
+.np-frame-desc{font-size:15px;color:var(--np-text-sub);line-height:1.5;margin-bottom:9px;}
 .np-frame-items{list-style:none;}
 .np-frame-items li{
-  font-size:11px;color:var(--np-text-muted);
+  font-size:15px;color:var(--np-text-muted);
   padding:3px 0;border-top:var(--np-border);
 }
 .np-frame-items li:first-child{border-top:none;}
@@ -800,7 +812,7 @@ body{
 .np-b1-services .np-reader-services-hd{grid-column:1/-1;margin-bottom:0;}
 .np-reader-services-hd{
   font-family:var(--np-sans);
-  font-size:10px;font-weight:700;
+  font-size:13px;font-weight:700;
   letter-spacing:.12em;text-transform:uppercase;
   color:var(--np-text);
   padding:5px 0 7px;
@@ -815,7 +827,7 @@ body{
 .np-case-img img{width:100%;height:100%;object-fit:cover;display:block;}
 .np-case-body{padding:14px;}
 .np-case-industry{
-  font-family:var(--np-sans);font-size:10px;font-weight:700;
+  font-family:var(--np-sans);font-size:13px;font-weight:700;
   letter-spacing:.1em;text-transform:uppercase;
   color:var(--np-text-muted);margin-bottom:6px;
 }
@@ -828,7 +840,7 @@ body{
   border-top:1px solid var(--np-border-col);padding-top:8px;
 }
 .np-case-facts li{
-  font-size:12px;color:var(--np-text-sub);line-height:1.6;
+  font-size:15px;color:var(--np-text-sub);line-height:1.6;
   padding:2px 0;border-bottom:1px solid var(--np-border-col);
 }
 .np-case-facts li:last-child{border-bottom:none;}
@@ -837,7 +849,7 @@ body{
 }
 .np-cta-card{border:var(--np-border);padding:14px;margin-bottom:10px;}
 .np-cta-eyebrow{
-  font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
   color:var(--np-text-muted);margin-bottom:7px;font-family:var(--np-sans);
 }
 .np-cta-title{
@@ -845,12 +857,12 @@ body{
   font-size:1rem;font-weight:700;
   color:var(--np-text);line-height:1.2;margin-bottom:7px;
 }
-.np-cta-desc{font-size:12px;color:var(--np-text-sub);line-height:1.45;margin-bottom:11px;}
+.np-cta-desc{font-size:15px;color:var(--np-text-sub);line-height:1.45;margin-bottom:11px;}
 .np-cta-btn{
   display:flex;align-items:center;justify-content:center;gap:5px;
   background:var(--np-accent);color:#fff;
   padding:9px 14px;
-  font-size:12px;font-weight:600;font-family:var(--np-sans);
+  font-size:15px;font-weight:600;font-family:var(--np-sans);
   text-decoration:none;
   transition:background .15s;
   margin-bottom:7px;
@@ -883,19 +895,19 @@ body{
   font-family:var(--np-serif);display:none;
 }
 .footer-brand-fallback span{color:var(--np-accent);}
-.footer-brand-desc{font-size:12px;color:rgba(245,244,240,.65);line-height:1.5;margin-top:9px;}
+.footer-brand-desc{font-size:15px;color:rgba(245,244,240,.65);line-height:1.5;margin-top:9px;}
 .footer-social{display:flex;gap:11px;margin-top:11px;}
 .footer-social a{color:rgba(245,244,240,.5);transition:color .15s;}
 .footer-social a:hover{color:#F5F4F0;}
 .footer-social svg{width:17px;height:17px;stroke:currentColor;}
 .footer-nav-title{
-  font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
   color:rgba(245,244,240,.4);margin-bottom:9px;
 }
 .footer-nav-links{list-style:none;}
 .footer-nav-links li{margin-bottom:5px;}
 .footer-nav-links a{
-  font-size:12px;color:rgba(245,244,240,.7);
+  font-size:15px;color:rgba(245,244,240,.7);
   text-decoration:none;transition:color .15s;
 }
 .footer-nav-links a:hover{color:#F5F4F0;}
@@ -903,7 +915,7 @@ body{
   display:flex;align-items:center;justify-content:space-between;
   padding-top:14px;flex-wrap:wrap;gap:7px;
 }
-.footer-legal{font-size:11px;color:rgba(245,244,240,.4);}
+.footer-legal{font-size:13px;color:rgba(245,244,240,.68);}
 .footer-legal a{color:rgba(245,244,240,.4);text-decoration:none;}
 .footer-legal a:hover{color:rgba(245,244,240,.7);}
 
@@ -911,7 +923,8 @@ body{
    SCROLL ANIMATIONS
    ══════════════════════════════ */
 .animate-in{opacity:1;transform:none;transition:none;}
-html.js-animate .animate-in{opacity:0;transform:translateY(10px);transition:opacity .4s ease,transform .4s ease;}
+/* 內容一直看得到；動畫只做位移，不用透明度藏內容 */
+html.js-animate .animate-in{transform:translateY(10px);transition:transform .4s ease;}
 html.js-animate .animate-in.visible{opacity:1;transform:none;}
 @media(prefers-reduced-motion:reduce){
   html.js-animate .animate-in{opacity:1!important;transform:none!important;transition:none!important;}
@@ -948,7 +961,6 @@ html.js-animate .animate-in.visible{opacity:1;transform:none;}
   .np-frame-step{border-right:none!important;}
   .np-trust-grid{grid-template-columns:1fr;}
   .np-trust-card:nth-child(odd){border-right:var(--np-border);}
-  .np-masthead-title img{max-width:min(540px,70%);}
 }
 @media(max-width:480px){
   .np-trust-grid{grid-template-columns:1fr;}
@@ -956,20 +968,20 @@ html.js-animate .animate-in.visible{opacity:1;transform:none;}
   /* Masthead narrow fixes */
   .np-masthead-topbar{
     flex-direction:column;align-items:center;
-    gap:2px;text-align:center;font-size:10px;
+    gap:2px;text-align:center;font-size:13px;
   }
   .np-masthead-topbar span:first-child,
-  .np-masthead-topbar span:last-child{display:none;}
-  .np-masthead-title img{max-width:min(300px,72%);}
+  .np-masthead-topbar span:last-child,
+  .np-masthead-bottombar span:first-child{display:none;}
   .np-masthead-bottombar{
     flex-direction:column;align-items:center;
-    gap:2px;font-size:10px;text-align:center;
+    gap:2px;font-size:13px;text-align:center;
   }
   .np-masthead-bottombar span:nth-child(2){display:none;}
   /* Ensure nothing overflows viewport */
   .np-label-sub{display:none;}
-  .np-front-deck{font-size:14px;}
-  .btn-primary,.btn-secondary{font-size:12px;padding:9px 14px;}
+  .np-front-deck{font-size:16px;}
+  .btn-primary,.btn-secondary{font-size:15px;padding:9px 14px;}
 }
 @media(max-width:760px){
   /* Footer link groups: horizontal wrap instead of one link per line */
@@ -979,14 +991,14 @@ html.js-animate .animate-in.visible{opacity:1;transform:none;}
   .footer-nav-links li{margin:0;}
   .footer-nav-links a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;}
 }
+.np-service-desc,.np-trust-desc,.np-dept-desc,.np-frame-desc,.np-split-desc,.np-section-sub,.np-front-deck{text-wrap:pretty;}
 /* Global overflow guard */
 html{overflow-x:hidden;}
 </style>
-<script>document.documentElement.classList.add('js-animate');</script>
+<script>document.documentElement.classList.add('js-animate');setTimeout(function(){if(!document.querySelector('.animate-in.visible'))document.documentElement.classList.remove('js-animate');},3000);</script>
 </head>
 <body>
 <a href="#main-content" class="skip-link">Skip to main content</a>
-<!-- h1 is in the masthead logo below -->
 
 
 <!-- ═══════════════════════════════════════════
@@ -999,7 +1011,7 @@ html{overflow-x:hidden;}
       <span>AI Agent Integration &amp; Governance</span>
       <span>AI@thinkbigtw.com</span>
     </div>
-    <h1 class="np-masthead-title"><img src="/assets/brand/thinkbig-light.png" width="1509" height="327" alt="台灣企業 AI Agent 導入與治理 | Think BIG（大想成業有限公司）" loading="eager" style="max-width:min(640px,68%);height:auto;" onerror="this.style.display='none';this.parentElement.style.fontFamily='var(--np-serif)';this.parentElement.style.fontSize='clamp(2rem,6vw,4rem)';this.parentElement.textContent='Think BIG Make it Real';"></h1>
+    <div class="np-masthead-title"><img src="/assets/brand/thinkbig-light.png" width="1509" height="327" alt="Think BIG"></div>
     <div class="np-masthead-bottombar">
       <span><strong>AI Agent Integration &amp; Governance &nbsp;&middot;&nbsp; AI Agent 導入與治理</strong></span>
       <span>Vol. I &nbsp;&middot;&nbsp; No. 001</span>
@@ -1055,6 +1067,13 @@ html{overflow-x:hidden;}
     <a href="/enterprise/start/" class="mobile-cta">預約免費評估</a>
   </nav>
 </header>
+<script>
+(function(){
+  var plate=document.querySelector('.np-masthead-title');
+  if(!plate||!('IntersectionObserver' in window))return;
+  new IntersectionObserver(function(e){document.documentElement.classList.toggle('masthead-visible',e[0].isIntersecting);}).observe(plate);
+})();
+</script>
 
 <!-- ═══════════════════════════════════════════
      MAIN CONTENT
@@ -1071,10 +1090,9 @@ html{overflow-x:hidden;}
       <div class="tb-hero3d-visual"><canvas aria-hidden="true"></canvas></div>
     </div>
     <div class="tb-entry-copy">
-      <p class="tb-entry-kicker">Think <span>BIG</span> &nbsp;Make it Real</p>
-      <p class="tb-entry-sub">AI Agent 導入與治理 &middot; Taiwan</p>
-      <p class="tb-entry-pitch">你公司的外部 AI 部門<br>建在你的環境，含一年維運</p>
-      <a class="tb-entry-cta" href="/book/">預約免費諮詢</a>
+      <h1 class="tb-entry-title"><span class="tb-entry-sub">台灣企業 AI Agent 導入與治理</span>你公司的<br>外部 AI 部門</h1>
+      <p class="tb-entry-pitch">建在你的環境，含一年維運。</p>
+      <a class="tb-entry-cta" href="/book/" onclick="gtag('event','click_cta',{cta_id:'entry_primary',page_section:'entry'})">預約免費評估</a>
       <a class="tb-entry-cue" href="#front-page">往下閱讀頭版
         <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
       </a>
@@ -1167,7 +1185,7 @@ html{overflow-x:hidden;}
       </div>
       <div class="np-services-grid animate-in" style="transition-delay:.05s">
         <a class="np-service-card" href="/enterprise/">
-          <div class="np-service-img"><img src="/assets/illustrations/department-finance-800.webp" alt="" aria-hidden="true" width="800" height="533" loading="lazy"/></div>
+          <div class="np-service-img"><img src="/assets/illustrations/department-security-800.webp" alt="" aria-hidden="true" width="800" height="533" loading="lazy"/></div>
           <div class="np-service-body">
             <div class="np-service-title">企業導入</div>
             <div class="np-service-desc">AI Agent 建在公司設備或雲端主機，知識庫、流程自動化、一年維運</div>
@@ -1183,7 +1201,7 @@ html{overflow-x:hidden;}
           </div>
         </a>
         <a class="np-service-card" href="/services/ai-visibility/">
-          <div class="np-service-img"><img src="/assets/illustrations/department-research-800.webp" alt="" aria-hidden="true" width="800" height="533" loading="lazy"/></div>
+          <div class="np-service-img"><img src="/assets/illustrations/services-seo-800.webp" alt="" aria-hidden="true" width="800" height="533" loading="lazy"/></div>
           <div class="np-service-body">
             <div class="np-service-title">SEO / GEO</div>
             <div class="np-service-desc">在搜尋引擎和 AI 工具裡都找得到你，提升品牌能見度</div>
@@ -1191,7 +1209,7 @@ html{overflow-x:hidden;}
           </div>
         </a>
         <a class="np-service-card" href="/enterprise/departments/">
-          <div class="np-service-img"><img src="/assets/illustrations/department-marketing-800.webp" alt="" aria-hidden="true" width="800" height="533" loading="lazy"/></div>
+          <div class="np-service-img"><img src="/assets/illustrations/department-boss-800.webp" alt="" aria-hidden="true" width="800" height="533" loading="lazy"/></div>
           <div class="np-service-body">
             <div class="np-service-title">AI 部門</div>
             <div class="np-service-desc">財務、業務、客服、行政——各部門 AI 應用場景一次看懂</div>
@@ -1208,7 +1226,7 @@ html{overflow-x:hidden;}
         </a>
         <a class="np-service-card" href="/enterprise/start/"
            onclick="gtag('event','click_cta',{cta_id:'a2_start',page_section:'services'})">
-          <div class="np-service-img"><img src="/assets/illustrations/department-admin-800.webp" alt="" aria-hidden="true" width="800" height="533" loading="lazy"/></div>
+          <div class="np-service-img"><img src="/assets/illustrations/department-pm-800.webp" alt="" aria-hidden="true" width="800" height="533" loading="lazy"/></div>
           <div class="np-service-body">
             <div class="np-service-title">預約評估</div>
             <div class="np-service-desc">30 分鐘免費評估，了解你的需求，不推銷</div>
@@ -1236,28 +1254,28 @@ html{overflow-x:hidden;}
           </div>
           <div class="np-trust-grid">
             <div class="np-trust-card">
-              <div class="np-trust-icon"><img src="/assets/illustrations/trust-framework.webp" width="52" height="52" alt="" loading="lazy"></div>
+              <div class="np-trust-icon"><img src="/assets/illustrations/trust-framework.webp" class="wide" width="156" height="88" alt="" loading="lazy"></div>
               <div class="np-trust-label">導入框架</div>
               <div class="np-trust-value">TB FRAME</div>
               <div class="np-trust-desc">評估、建置、驗收、維運四階段，每階段有明確交付物</div>
               <div class="np-trust-source">來源: thinkbigtw.com/enterprise/</div>
             </div>
             <div class="np-trust-card">
-              <div class="np-trust-icon"><img src="/assets/illustrations/trust-delivery.webp" width="52" height="52" alt="" loading="lazy"></div>
+              <div class="np-trust-icon"><img src="/assets/illustrations/trust-delivery.webp" width="88" height="88" alt="" loading="lazy"></div>
               <div class="np-trust-label">交付期限</div>
               <div class="np-trust-value">30 天內</div>
               <div class="np-trust-desc">範圍凍結後 30 天內完成建置與驗收</div>
               <div class="np-trust-source">來源: thinkbigtw.com/enterprise/</div>
             </div>
             <div class="np-trust-card">
-              <div class="np-trust-icon"><img src="/assets/illustrations/trust-maintenance.webp" width="52" height="52" alt="" loading="lazy"></div>
+              <div class="np-trust-icon"><img src="/assets/illustrations/trust-maintenance.webp" width="88" height="88" alt="" loading="lazy"></div>
               <div class="np-trust-label">維運期</div>
               <div class="np-trust-value">一年</div>
               <div class="np-trust-desc">交付後一年維運陪跑，包含更新與問題排除</div>
               <div class="np-trust-source">來源: thinkbigtw.com/enterprise/</div>
             </div>
             <div class="np-trust-card">
-              <div class="np-trust-icon"><img src="/assets/illustrations/trust-deployment.webp" width="52" height="52" alt="" loading="lazy"></div>
+              <div class="np-trust-icon"><img src="/assets/illustrations/trust-deployment.webp" width="88" height="88" alt="" loading="lazy"></div>
               <div class="np-trust-label">部署選項</div>
               <div class="np-trust-value">地端 / 雲端</div>
               <div class="np-trust-desc">部署在公司設備（地端）或雲端主機，依資安需求決定</div>
@@ -1469,35 +1487,35 @@ html{overflow-x:hidden;}
       </div>
       <div class="animate-in" style="transition-delay:.05s;max-width:720px;margin:0 auto">
         <h2 style="font-family:'Playfair Display',Georgia,serif;font-size:clamp(1.5rem,3.5vw,2.2rem);font-weight:700;color:var(--tb-text);margin:0 0 .5rem">AI 時代的真正分水嶺</h2>
-        <p style="color:var(--tb-muted);margin:0 0 1.5rem;font-size:.95rem">免費線上研討會｜YouTube 首播｜每週三 20:00 開播</p>
+        <p style="color:var(--tb-muted);margin:0 0 1.5rem;font-size:1rem;white-space:nowrap">免費線上研討會｜YouTube 首播｜<wbr>每週三 20:00 開播</p>
         <!-- Seminar home form -->
         <form id="sm-home-form" novalidate aria-label="研討會報名">
           <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-bottom:.75rem">
             <div style="flex:1 1 160px">
-              <label for="sm-home-name" style="display:block;font-size:.8rem;font-weight:600;margin-bottom:4px;color:var(--tb-muted)">姓名 *</label>
+              <label for="sm-home-name" style="display:block;font-size:.95rem;font-weight:600;margin-bottom:4px;color:var(--tb-muted)">姓名 *</label>
               <input id="sm-home-name" type="text" required autocomplete="name" placeholder="王小明"
                 style="width:100%;padding:9px 12px;border:1px solid var(--tb-border);border-radius:6px;font-size:.95rem;background:var(--tb-bg-card);color:var(--tb-text)">
             </div>
             <div style="flex:2 1 220px">
-              <label for="sm-home-email" style="display:block;font-size:.8rem;font-weight:600;margin-bottom:4px;color:var(--tb-muted)">Email *</label>
+              <label for="sm-home-email" style="display:block;font-size:.95rem;font-weight:600;margin-bottom:4px;color:var(--tb-muted)">Email *</label>
               <input id="sm-home-email" type="email" required autocomplete="email" placeholder="you@example.com"
                 style="width:100%;padding:9px 12px;border:1px solid var(--tb-border);border-radius:6px;font-size:.95rem;background:var(--tb-bg-card);color:var(--tb-text)">
             </div>
             <div>
               <button id="sm-home-submit" type="submit"
-                style="padding:10px 24px;background:var(--tb-pink,#e84393);color:#fff;border:none;border-radius:6px;font-size:.95rem;font-weight:700;cursor:pointer;white-space:nowrap">
+                style="padding:10px 24px;background:var(--np-accent);color:#fff;border:none;min-height:44px;font-size:.95rem;font-weight:700;cursor:pointer;white-space:nowrap">
                 免費報名
               </button>
             </div>
           </div>
-          <div style="margin-bottom:.5rem;font-size:.82rem;color:var(--tb-muted)">
+          <div style="margin-bottom:.5rem;font-size:.95rem;color:var(--tb-muted)">
             <label style="display:flex;align-items:flex-start;gap:6px;cursor:pointer">
               <input type="checkbox" id="sm-home-consent-notify" required
                 style="margin-top:3px;flex-shrink:0;cursor:pointer">
               <span>我已閱讀 <a href="/privacy.html#seminar" target="_blank" style="color:inherit;text-decoration:underline">個資告知</a>，同意 Think BIG 寄送本場研討會的報名確認、觀看連結與參加禮信 *</span>
             </label>
           </div>
-          <div style="margin-bottom:.75rem;font-size:.82rem;color:var(--tb-muted)">
+          <div style="margin-bottom:.75rem;font-size:.95rem;color:var(--tb-muted)">
             <label style="display:flex;align-items:flex-start;gap:6px;cursor:pointer">
               <input type="checkbox" id="sm-home-consent-tb"
                 style="margin-top:3px;flex-shrink:0;cursor:pointer">
