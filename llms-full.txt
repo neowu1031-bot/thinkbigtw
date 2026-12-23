@@ -27465,8 +27465,6 @@ Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent �
 
 詳見[AI Agent 驗收框架](https://thinkbigtw.com/guides/ai-acceptance/)與[RAG 知識問答說明](https://thinkbigtw.com/enterprise/rag/)。
 
-brand-src ：Think BIG 服務的實際範圍，以雙方確認的內容為準。
-
 Think BIG 服務的實際範圍，以雙方確認的內容為準。
 
 ## 常見問題
@@ -27588,8 +27586,6 @@ Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent �
 - 權限變更留紀錄 ：權限新增或調整須留下變更紀錄；資料與權限清單列出資料來源、儲存位置、可讀寫範圍、外部服務與核准人。
 
 詳見[資安與治理](https://thinkbigtw.com/trust/)與[地端 AI 與資料主權](https://thinkbigtw.com/guides/local-ai-data/)。
-
-brand-src ：Think BIG 服務的實際範圍，以雙方確認的內容為準。
 
 Think BIG 服務的實際範圍，以雙方確認的內容為準。
 
@@ -27714,8 +27710,6 @@ Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent �
 - 變更有紀錄 ：變更前確認範圍、原因、負責人與復原方式，依授權範圍核准後執行。
 
 資安沒有人能打包票，我們做的是一道一道的審查。詳見[資安與治理](https://thinkbigtw.com/trust/)。
-
-brand-src ：Think BIG 服務的實際範圍，以雙方確認的內容為準。
 
 Think BIG 服務的實際範圍，以雙方確認的內容為準。
 
@@ -27913,8 +27907,6 @@ Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent �
 
 詳見[常見問題](https://thinkbigtw.com/faq/)與[資安與治理](https://thinkbigtw.com/trust/)。
 
-brand-src ：Think BIG 服務的實際範圍，以雙方確認的內容為準。
-
 Think BIG 服務的實際範圍，以雙方確認的內容為準。
 
 ## 常見問題
@@ -28019,8 +28011,6 @@ Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent �
 - 交付前資安審查 ：每一套系統交付前，程式與設定都先過一道資安審查，沒通過不交付。
 
 詳見[地端 AI 與資料主權](https://thinkbigtw.com/guides/local-ai-data/)與[資安與治理](https://thinkbigtw.com/trust/)。
-
-brand-src ：Think BIG 服務的實際範圍，以雙方確認的內容為準。
 
 Think BIG 服務的實際範圍，以雙方確認的內容為準。
 
@@ -28584,8 +28574,6 @@ Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent �
 - 交付前資安審查 ：每一套系統交付前，程式與設定都先過一道資安審查，沒通過不交付。
 
 資安沒有人能打包票，我們做的是一道一道的審查。詳見[資安與治理](https://thinkbigtw.com/trust/)。
-
-brand-src ：Think BIG 服務的實際範圍，以雙方確認的內容為準。
 
 Think BIG 服務的實際範圍，以雙方確認的內容為準。
 
@@ -29331,8 +29319,6 @@ Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent �
 - 退出程序先講好 ：事先界定帳號、配置、資料與紀錄的保管責任，以及終止服務時的移交、保留與刪除程序。
 
 詳見[地端 AI 與資料主權](https://thinkbigtw.com/guides/local-ai-data/)。
-
-brand-src ：Think BIG 服務的實際範圍，以雙方確認的內容為準。
 
 Think BIG 服務的實際範圍，以雙方確認的內容為準。
 
@@ -33289,8 +33275,6 @@ Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent �
 
 詳見[RAG 知識問答說明](https://thinkbigtw.com/enterprise/rag/)與[AI Agent 驗收框架](https://thinkbigtw.com/guides/ai-acceptance/)。
 
-brand-src ：Think BIG 服務的實際範圍，以雙方確認的內容為準。
-
 Think BIG 服務的實際範圍，以雙方確認的內容為準。
 
 ## 常見問題
@@ -33880,8 +33864,6 @@ Google
 
 - 四個平台都看得到 ：[Instagram @think_big_ai](https://www.instagram.com/think_big_ai/)、[YouTube @think_big_ai_tw](https://www.youtube.com/@think_big_ai_tw)、[Threads @think_big_ai](https://www.threads.com/@think_big_ai)、[TikTok @think_big_ai](https://www.tiktok.com/@think_big_ai)。
 
-brand-src ：各集內容與上架時間以 Think BIG 各平台帳號為準。
-
 各集內容與上架時間以 Think BIG 各平台帳號為準。
 
 ## 常見問題
@@ -34123,8 +34105,6 @@ Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent �
 - 固定版本、不自動更新 ：使用的第三方套件先審查來源與授權、固定版本、不自動更新；交付前先過資安審查，沒通過不交付。
 
 詳見[地端 AI 與資料主權](https://thinkbigtw.com/guides/local-ai-data/)與[資安與治理](https://thinkbigtw.com/trust/)。
-
-brand-src ：Think BIG 服務的實際範圍，以雙方確認的內容為準。
 
 Think BIG 服務的實際範圍，以雙方確認的內容為準。
 
@@ -34379,8 +34359,6 @@ Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent �
 - 換模型要重新驗證 ：更換模型時須重新驗證流程與輸出品質，既有配置能否沿用依實際測試結果確認。
 
 詳見[地端 AI 與資料主權](https://thinkbigtw.com/guides/local-ai-data/)與[AI Agent 驗收框架](https://thinkbigtw.com/guides/ai-acceptance/)。
-
-brand-src ：Think BIG 服務的實際範圍，以雙方確認的內容為準。
 
 Think BIG 服務的實際範圍，以雙方確認的內容為準。
 
@@ -35302,8 +35280,6 @@ Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent �
 
 詳見[地端 AI 與資料主權](https://thinkbigtw.com/guides/local-ai-data/)與[資安與治理](https://thinkbigtw.com/trust/)。
 
-brand-src ：Think BIG 服務的實際範圍，以雙方確認的內容為準。
-
 Think BIG 服務的實際範圍，以雙方確認的內容為準。
 
 ## 常見問題
@@ -35707,8 +35683,6 @@ Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent �
 - 交付前資安審查 ：每一套系統交付前，程式與設定都先過一道資安審查，沒通過不交付。
 
 詳見[企業導入](https://thinkbigtw.com/enterprise/)與[資安與治理](https://thinkbigtw.com/trust/)。
-
-brand-src ：Think BIG 服務的實際範圍，以雙方確認的內容為準。
 
 Think BIG 服務的實際範圍，以雙方確認的內容為準。
 
@@ -36208,8 +36182,6 @@ Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent �
 
 資安沒有人能打包票，我們做的是一道一道的審查。詳見[資安與治理](https://thinkbigtw.com/trust/)。
 
-brand-src ：Think BIG 服務的實際範圍，以雙方確認的內容為準。
-
 Think BIG 服務的實際範圍，以雙方確認的內容為準。
 
 ## 常見問題
@@ -36597,8 +36569,6 @@ Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent �
 
 詳見[資安與治理](https://thinkbigtw.com/trust/)與[企業導入](https://thinkbigtw.com/enterprise/)。
 
-brand-src ：Think BIG 服務的實際範圍，以雙方確認的內容為準。
-
 Think BIG 服務的實際範圍，以雙方確認的內容為準。
 
 ## 常見問題
@@ -36792,8 +36762,6 @@ Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent �
 
 詳見[RAG 知識問答說明](https://thinkbigtw.com/enterprise/rag/)與[資安與治理](https://thinkbigtw.com/trust/)。
 
-brand-src ：Think BIG 服務的實際範圍，以雙方確認的內容為準。
-
 Think BIG 服務的實際範圍，以雙方確認的內容為準。
 
 ## 常見問題
@@ -36907,8 +36875,6 @@ Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent �
 - 導入前先列資料流向 ：應用程式、模型、知識庫索引、原始文件、紀錄與備份各放在哪裡，導入前逐項列出；權限在檢索那一步就落實，不只靠提示詞。
 
 詳見[RAG 知識問答說明](https://thinkbigtw.com/enterprise/rag/)、[地端 AI 與資料主權](https://thinkbigtw.com/guides/local-ai-data/)與[資安與治理](https://thinkbigtw.com/trust/)。
-
-brand-src ：Think BIG 服務的實際範圍，以雙方確認的內容為準。
 
 Think BIG 服務的實際範圍，以雙方確認的內容為準。
 
