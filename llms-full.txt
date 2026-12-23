@@ -27397,8 +27397,6 @@ TB09
 
 # AI Agent 導入後要怎麼驗收？測試題要怎麼準備？
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 10 月 19 日　星期一
     ·　[English](https://thinkbigtw.com/en/qa/ai-agent-acceptance-testing/)
 
@@ -27507,8 +27505,6 @@ AI Agent 建置
 TB05
 
 # AI Agent 的權限要怎麼設？哪些動作一定要人核准？
-
-Think BIG 編輯部
 
 Think BIG 問答圖書館　·　2026 年 10 月 19 日　星期一
     ·　[English](https://thinkbigtw.com/en/qa/ai-agent-permissions/)
@@ -27627,8 +27623,6 @@ AI Agent 建置
 TB07
 
 # AI Agent 交付前的資安審查，實際上在審什麼？
-
-Think BIG 編輯部
 
 Think BIG 問答圖書館　·　2026 年 10 月 19 日　星期一
     ·　[English](https://thinkbigtw.com/en/qa/ai-agent-pre-delivery-security-review/)
@@ -27852,8 +27846,6 @@ TB11
 
 # AI 的 API 金鑰外洩會怎樣？公司要怎麼保管？
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 10 月 19 日　星期一
     ·　[English](https://thinkbigtw.com/en/qa/ai-api-key-leak/)
 
@@ -27953,8 +27945,6 @@ URL: https://thinkbigtw.com/library/qa/ai-audit-logs/
 TB15
 
 # AI 系統要留哪些紀錄？出事時查得到誰問了什麼、AI 做了什麼
-
-Think BIG 編輯部
 
 Think BIG 問答圖書館　·　2026 年 10 月 28 日　星期三
     ·　[English](https://thinkbigtw.com/en/qa/ai-audit-logs/)
@@ -28510,8 +28500,6 @@ URL: https://thinkbigtw.com/library/qa/ai-incident-response/
 TB18
 
 # AI 系統出資安事件怎麼辦？發現後先做的 5 件事
-
-Think BIG 編輯部
 
 Think BIG 問答圖書館　·　2026 年 10 月 31 日　星期六
     ·　[English](https://thinkbigtw.com/en/qa/ai-incident-response/)
@@ -29261,8 +29249,6 @@ URL: https://thinkbigtw.com/library/qa/ai-vendor-data-terms/
 TB16
 
 # 導入 AI 服務前，供應商的資料條款要看哪幾點？
-
-Think BIG 編輯部
 
 Think BIG 問答圖書館　·　2026 年 10 月 29 日　星期四
     ·　[English](https://thinkbigtw.com/en/qa/ai-vendor-data-terms/)
@@ -33238,8 +33224,6 @@ TB06
 
 # 本地模型夠不夠聰明？怎麼判斷能不能用在公司？
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 10 月 19 日　星期一
     ·　[English](https://thinkbigtw.com/en/qa/is-local-llm-good-enough/)
 
@@ -33812,8 +33796,6 @@ TB20
 
 # 完全不懂技術，AI 線上課程看不太懂，要怎麼開始學會用 AI？
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 11 月 2 日　星期一
     ·　[English](https://thinkbigtw.com/en/qa/learn-ai-without-tech-background/)
 
@@ -34062,8 +34044,6 @@ TB13
 
 # 本地大模型有什麼優勢？企業把 AI 放在公司裡跑的 5 個好處
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 10 月 26 日　星期一
     ·　[English](https://thinkbigtw.com/en/qa/local-llm-advantages/)
 
@@ -34309,8 +34289,6 @@ URL: https://thinkbigtw.com/library/qa/local-llm-limitations/
 TB14
 
 # 本地大模型有什麼缺點？什麼情況反而該用雲端
-
-Think BIG 編輯部
 
 Think BIG 問答圖書館　·　2026 年 10 月 27 日　星期二
     ·　[English](https://thinkbigtw.com/en/qa/local-llm-limitations/)
@@ -35232,8 +35210,6 @@ TB08
 
 # 本地模型斷網可以用嗎？離線環境要怎麼更新模型和軟體？
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 10 月 19 日　星期一
     ·　[English](https://thinkbigtw.com/en/qa/offline-local-llm-updates/)
 
@@ -35637,8 +35613,6 @@ URL: https://thinkbigtw.com/library/qa/open-model-license-checklist/
 TB12
 
 # 開源模型可以商用嗎？企業採用前要看授權的 4 個檢查點
-
-Think BIG 編輯部
 
 Think BIG 問答圖書館　·　2026 年 10 月 19 日　星期一
     ·　[English](https://thinkbigtw.com/en/qa/open-model-license-checklist/)
@@ -36115,8 +36089,6 @@ TB19
 
 # 生成式 AI 有哪些資安風險？用 OWASP LLM Top 10（2025）一次看懂
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 11 月 1 日　星期日
     ·　[English](https://thinkbigtw.com/en/qa/owasp-llm-top10-overview/)
 
@@ -36534,8 +36506,6 @@ TB04
 
 # 提示注入是什麼？AI Agent 讀到的文件或網頁，會不會反過來對它下指令？
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 10 月 19 日　星期一
     ·　[English](https://thinkbigtw.com/en/qa/prompt-injection-ai-agent/)
 
@@ -36738,8 +36708,6 @@ TB10
 
 # 公司文件給 AI 查，怎麼讓每個部門只看得到自己的資料？
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 10 月 19 日　星期一
     ·　[English](https://thinkbigtw.com/en/qa/rag-access-control-by-department/)
 
@@ -36832,8 +36800,6 @@ URL: https://thinkbigtw.com/library/qa/rag-data-flow-cloud-vs-local/
 TB03
 
 # 用 AI 查公司文件，雲端版跟地端版的資料各會送到哪裡？
-
-Think BIG 編輯部
 
 Think BIG 問答圖書館　·　2026 年 10 月 19 日　星期一
     ·　[English](https://thinkbigtw.com/en/qa/rag-data-flow-cloud-vs-local/)

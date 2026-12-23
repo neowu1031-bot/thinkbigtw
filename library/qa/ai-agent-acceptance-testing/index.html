@@ -29,162 +29,127 @@
 <meta name="twitter:title" content="AI Agent 導入後要怎麼驗收？測試題要怎麼準備？｜問答圖書館｜Think BIG">
 <meta name="twitter:description" content="AI Agent 的驗收要用公司自己的題目，不靠展示時的感覺：事先寫好測試題和標準答案，包含「應該答得出來」「應該拒答或轉人工」「不該看到的看不到」「沒核准就不能動手」等類型，逐題記錄，達到事先約定的門檻才算通過。本文附 5 類測試題範例與紀錄欄位。">
 <meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://thinkbigtw.com/#organization",
-      "name": "Think BIG",
-      "url": "https://thinkbigtw.com/",
-      "logo": {
-        "@type": "ImageObject",
-        "@id": "https://thinkbigtw.com/#logo",
-        "url": "https://thinkbigtw.com/images/logo-nobg.png",
-        "width": 1254,
-        "height": 1254
-      },
-      "address": {
-        "@type": "PostalAddress",
-        "addressCountry": "TW"
-      },
-      "areaServed": "Worldwide"
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://thinkbigtw.com/#website",
-      "url": "https://thinkbigtw.com/",
-      "name": "Think BIG",
-      "inLanguage": "zh-Hant",
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      }
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://thinkbigtw.com/library/qa/ai-agent-acceptance-testing/#webpage",
-      "url": "https://thinkbigtw.com/library/qa/ai-agent-acceptance-testing/",
-      "name": "AI Agent 導入後要怎麼驗收？測試題要怎麼準備？｜問答圖書館｜Think BIG",
-      "description": "AI Agent 的驗收要用公司自己的題目，不靠展示時的感覺：事先寫好測試題和標準答案，包含「應該答得出來」「應該拒答或轉人工」「不該看到的看不到」「沒核准就不能動手」等類型，逐題記錄，達到事先約定的門檻才算通過。本文附 5 類測試題範例與紀錄欄位。",
-      "inLanguage": "zh-Hant",
-      "isPartOf": {
-        "@id": "https://thinkbigtw.com/#website"
-      },
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      },
-      "dateModified": "2026-12-23",
-      "breadcrumb": {
-        "@id": "https://thinkbigtw.com/library/qa/ai-agent-acceptance-testing/#breadcrumb"
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://thinkbigtw.com/library/qa/ai-agent-acceptance-testing/#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "首頁",
-          "item": "https://thinkbigtw.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "AI Agent 導入後要怎麼驗收？測試題要怎麼準備？",
-          "item": "https://thinkbigtw.com/library/qa/ai-agent-acceptance-testing/"
-        }
-      ]
-    },
-    {
-      "@type": "Organization",
-      "@id": "https://thinkbigtw.com/#editorial",
-      "name": "Think BIG 編輯部",
-      "parentOrganization": {
-        "@id": "https://thinkbigtw.com/#organization"
-      }
-    },
-    {
-      "@type": "Article",
-      "@id": "https://thinkbigtw.com/library/qa/ai-agent-acceptance-testing/#article",
-      "headline": "AI Agent 導入後要怎麼驗收？測試題要怎麼準備？",
-      "description": "AI Agent 的驗收要用公司自己的題目，不靠展示時的感覺：事先寫好測試題和標準答案，包含「應該答得出來」「應該拒答或轉人工」「不該看到的看不到」「沒核准就不能動手」等類型，逐題記錄，達到事先約定的門檻才算通過。本文附 5 類測試題範例與紀錄欄位。",
-      "keywords": "AI Agent 測試, AI Agent 驗收, AI 驗收, AI 導入 驗收標準, AI Agent 自動化測試, RAG 驗收, AI 評估, Think BIG",
-      "author": {
-        "@id": "https://thinkbigtw.com/#editorial"
-      },
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      },
-      "datePublished": "2026-12-23",
-      "dateModified": "2026-12-23",
-      "url": "https://thinkbigtw.com/library/qa/ai-agent-acceptance-testing/",
-      "mainEntityOfPage": {
-        "@id": "https://thinkbigtw.com/library/qa/ai-agent-acceptance-testing/#webpage"
-      },
-      "inLanguage": "zh-Hant",
-      "isPartOf": {
-        "@id": "https://thinkbigtw.com/enterprise/#webpage"
-      },
-      "citation": [
-        "https://platform.openai.com/docs/guides/evaluation-best-practices",
-        "https://www.nist.gov/itl/ai-risk-management-framework",
-        "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
-        "https://thinkbigtw.com/guides/ai-acceptance/",
-        "https://thinkbigtw.com/enterprise/rag/"
-      ],
-      "image": [
-        "https://thinkbigtw.com/assets/brand/thinkbig-og.jpg"
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://thinkbigtw.com/library/qa/ai-agent-acceptance-testing/#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "AI Agent 導入後要怎麼驗收？測試題要怎麼準備？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "用公司自己的題目驗收，不靠展示時的感覺：事先寫好測試題和標準答案，至少涵蓋「應該答得出來」「應該拒答或轉人工」「不該看到的看不到」「沒核准就不能動手」幾種類型，逐題記錄結果，達到雙方事先約定的門檻才算通過。之後換模型、改文件或調權限，都用同一批題目重測。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "AI Agent 的驗收和一般系統驗收有什麼不同？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "除了確認功能做得到，還要測「不該發生的事不會發生」：該拒答時會拒答、使用者看不到無權看的內容、沒核准前不會執行對外發送或付款，以及文件裡夾帶的指令不會改變它的行為。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "驗收測試題要由誰來寫？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "由熟悉業務的人寫題目和標準答案，不要由建置的人自己出題。每題附上答案出自哪份文件的哪一段。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "AI Agent 驗收通過的標準怎麼訂？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "依題目類型分開訂，並在測試前寫下來。例如答得出來的題目要答對一定比例，該拒答的題目和權限題則不能有任何一題失守。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "驗收完之後還需要再測嗎？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "需要。換模型、改檢索或上下文設定、新增或撤回文件、調整權限之後，都要用同一批題目重測，確認沒有退步。"
-          }
-        }
-      ]
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://thinkbigtw.com/library/qa/ai-agent-acceptance-testing/#article",
+   "headline": "AI Agent 導入後要怎麼驗收？測試題要怎麼準備？",
+   "description": "AI Agent 的驗收要用公司自己的題目，不靠展示時的感覺：事先寫好測試題和標準答案，包含「應該答得出來」「應該拒答或轉人工」「不該看到的看不到」「沒核准就不能動手」等類型，逐題記錄，達到事先約定的門檻才算通過。本文附 5 類測試題範例與紀錄欄位。",
+   "keywords": "AI Agent 測試, AI Agent 驗收, AI 驗收, AI 導入 驗收標準, AI Agent 自動化測試, RAG 驗收, AI 評估, Think BIG",
+   "author": {
+    "@type": "Organization",
+    "name": "Think BIG 問答圖書館",
+    "url": "https://thinkbigtw.com/library/qa/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://thinkbigtw.com/#organization",
+    "name": "大想成業有限公司",
+    "url": "https://thinkbigtw.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
     }
-  ]
-}</script>
+   },
+   "datePublished": "2026-10-19T12:00:00+08:00",
+   "dateModified": "2026-10-19T12:00:00+08:00",
+   "url": "https://thinkbigtw.com/library/qa/ai-agent-acceptance-testing/",
+   "mainEntityOfPage": "https://thinkbigtw.com/library/qa/ai-agent-acceptance-testing/",
+   "inLanguage": "zh-Hant-TW",
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "問答圖書館",
+    "url": "https://thinkbigtw.com/library/qa/"
+   },
+   "citation": [
+    "https://platform.openai.com/docs/guides/evaluation-best-practices",
+    "https://www.nist.gov/itl/ai-risk-management-framework",
+    "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+    "https://thinkbigtw.com/guides/ai-acceptance/",
+    "https://thinkbigtw.com/enterprise/rag/"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://thinkbigtw.com/library/qa/ai-agent-acceptance-testing/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "AI Agent 導入後要怎麼驗收？測試題要怎麼準備？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "用公司自己的題目驗收，不靠展示時的感覺：事先寫好測試題和標準答案，至少涵蓋「應該答得出來」「應該拒答或轉人工」「不該看到的看不到」「沒核准就不能動手」幾種類型，逐題記錄結果，達到雙方事先約定的門檻才算通過。之後換模型、改文件或調權限，都用同一批題目重測。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "AI Agent 的驗收和一般系統驗收有什麼不同？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "除了確認功能做得到，還要測「不該發生的事不會發生」：該拒答時會拒答、使用者看不到無權看的內容、沒核准前不會執行對外發送或付款，以及文件裡夾帶的指令不會改變它的行為。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "驗收測試題要由誰來寫？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "由熟悉業務的人寫題目和標準答案，不要由建置的人自己出題。每題附上答案出自哪份文件的哪一段。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "AI Agent 驗收通過的標準怎麼訂？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "依題目類型分開訂，並在測試前寫下來。例如答得出來的題目要答對一定比例，該拒答的題目和權限題則不能有任何一題失守。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "驗收完之後還需要再測嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "需要。換模型、改檢索或上下文設定、新增或撤回文件、調整權限之後，都要用同一批題目重測，確認沒有退步。"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "首頁",
+     "item": "https://thinkbigtw.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Library",
+     "item": "https://thinkbigtw.com/library/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "問答圖書館",
+     "item": "https://thinkbigtw.com/library/qa/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "AI Agent 怎麼驗收：測試題的 5 種類型",
+     "item": "https://thinkbigtw.com/library/qa/ai-agent-acceptance-testing/"
+    }
+   ]
+  }
+ ]
+}
+</script>
 <style>
   :root{--bg:#f3f3ef;--card:#fbfbf8;--ink:#1a211f;--ink-soft:#5a635f;--line:#daded7;--accent:#1f5f5b;--accent-soft:#e3ece9;--gold:#9a7b35;--serif:'Noto Serif TC',Georgia,serif;--sans:'Noto Sans TC','Helvetica Neue',Arial,sans-serif;}
   @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13181a;--card:#1b2224;--ink:#e7ece9;--ink-soft:#97a09b;--line:#2b3335;--accent:#5cb8af;--accent-soft:#1d2e2d;--gold:#c6a862;color-scheme:dark;}}
@@ -237,7 +202,7 @@
     <span class="cat">AI Agent 建置</span>
     <span class="no">TB09</span>
   </div>
-  <h1 class="q">AI Agent 導入後要怎麼驗收？測試題要怎麼準備？</h1><p class="note">Think BIG 編輯部</p>
+  <h1 class="q">AI Agent 導入後要怎麼驗收？測試題要怎麼準備？</h1>
   <p class="byline">Think BIG 問答圖書館　·　<time datetime="2026-10-19T12:00:00+08:00">2026 年 10 月 19 日　星期一</time>
     ·　<a href="https://thinkbigtw.com/en/qa/ai-agent-acceptance-testing/" hreflang="en" style="color:var(--ink-soft)">English</a></p>
 

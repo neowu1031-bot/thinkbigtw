@@ -29,159 +29,124 @@
 <meta name="twitter:title" content="開源模型可以商用嗎？企業採用前要看授權的 4 個檢查點｜問答圖書館｜Think BIG">
 <meta name="twitter:description" content="開放權重模型能不能商用，要看「你下載的那個版本」的授權。本文整理企業採用前要看的 4 個檢查點：是否允許商用、使用者數或營收門檻、可接受使用政策、衍生模型與再散布條件，並說明怎麼把授權列進元件清單。">
 <meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://thinkbigtw.com/#organization",
-      "name": "Think BIG",
-      "url": "https://thinkbigtw.com/",
-      "logo": {
-        "@type": "ImageObject",
-        "@id": "https://thinkbigtw.com/#logo",
-        "url": "https://thinkbigtw.com/images/logo-nobg.png",
-        "width": 1254,
-        "height": 1254
-      },
-      "address": {
-        "@type": "PostalAddress",
-        "addressCountry": "TW"
-      },
-      "areaServed": "Worldwide"
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://thinkbigtw.com/#website",
-      "url": "https://thinkbigtw.com/",
-      "name": "Think BIG",
-      "inLanguage": "zh-Hant",
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      }
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://thinkbigtw.com/library/qa/open-model-license-checklist/#webpage",
-      "url": "https://thinkbigtw.com/library/qa/open-model-license-checklist/",
-      "name": "開源模型可以商用嗎？企業採用前要看授權的 4 個檢查點｜問答圖書館｜Think BIG",
-      "description": "開放權重模型能不能商用，要看「你下載的那個版本」的授權。本文整理企業採用前要看的 4 個檢查點：是否允許商用、使用者數或營收門檻、可接受使用政策、衍生模型與再散布條件，並說明怎麼把授權列進元件清單。",
-      "inLanguage": "zh-Hant",
-      "isPartOf": {
-        "@id": "https://thinkbigtw.com/#website"
-      },
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      },
-      "dateModified": "2026-12-23",
-      "breadcrumb": {
-        "@id": "https://thinkbigtw.com/library/qa/open-model-license-checklist/#breadcrumb"
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://thinkbigtw.com/library/qa/open-model-license-checklist/#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "首頁",
-          "item": "https://thinkbigtw.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "開源模型可以商用嗎？企業採用前要看授權的 4 個檢查點",
-          "item": "https://thinkbigtw.com/library/qa/open-model-license-checklist/"
-        }
-      ]
-    },
-    {
-      "@type": "Organization",
-      "@id": "https://thinkbigtw.com/#editorial",
-      "name": "Think BIG 編輯部",
-      "parentOrganization": {
-        "@id": "https://thinkbigtw.com/#organization"
-      }
-    },
-    {
-      "@type": "Article",
-      "@id": "https://thinkbigtw.com/library/qa/open-model-license-checklist/#article",
-      "headline": "開源模型可以商用嗎？企業採用前要看授權的 4 個檢查點",
-      "description": "開放權重模型能不能商用，要看「你下載的那個版本」的授權。本文整理企業採用前要看的 4 個檢查點：是否允許商用、使用者數或營收門檻、可接受使用政策、衍生模型與再散布條件，並說明怎麼把授權列進元件清單。",
-      "keywords": "開源模型 商用, 開源 LLM 商用, 開放權重模型 授權, 本地模型 授權, AI 模型 商用授權, 模型授權 檢查, Apache 2.0, Think BIG",
-      "author": {
-        "@id": "https://thinkbigtw.com/#editorial"
-      },
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      },
-      "datePublished": "2026-12-23",
-      "dateModified": "2026-12-23",
-      "url": "https://thinkbigtw.com/library/qa/open-model-license-checklist/",
-      "mainEntityOfPage": {
-        "@id": "https://thinkbigtw.com/library/qa/open-model-license-checklist/#webpage"
-      },
-      "inLanguage": "zh-Hant",
-      "isPartOf": {
-        "@id": "https://thinkbigtw.com/enterprise/#webpage"
-      },
-      "citation": [
-        "https://www.apache.org/licenses/LICENSE-2.0",
-        "https://genai.owasp.org/llmrisk/llm032025-supply-chain/"
-      ],
-      "image": [
-        "https://thinkbigtw.com/assets/brand/thinkbig-og.jpg"
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://thinkbigtw.com/library/qa/open-model-license-checklist/#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "開源模型可以商用嗎？企業採用前要看授權的 4 個檢查點",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "不一定，要看「你實際下載的那個版本」的授權，而不是模型的名氣或「開源」兩個字。企業採用前看 4 個檢查點：授權是否允許商用、有沒有使用者數或營收門檻、有沒有可接受使用政策（禁止用途清單），以及衍生模型和再散布時要遵守什麼條件。同一個模型家族，不同版本的授權可能不一樣。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "開源模型都可以免費商用嗎？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "不一定。能下載模型權重不代表沒有條件，要看你下載的那個版本的授權：有些只允許研究用途，有些有使用者規模門檻或禁止用途清單。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "怎麼確認一個模型能不能商用？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "從模型的官方下載頁或程式庫找到授權檔，對照實際下載的版本，逐一確認 4 點：是否允許商用、使用者數或營收門檻、可接受使用政策，以及衍生模型與再散布條件。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "微調過的模型可以拿去賣或交給客戶嗎？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "要看原模型授權裡衍生模型與再散布的條件，例如命名規定、標示要求、散布時要附的授權文件。把模型裝進交付給客戶的系統，也可能算再散布。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "企業要怎麼管理用到的模型授權？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "把模型、版本、下載來源、授權檔與判定結果列進元件清單（SBOM），工具與套件的授權分開記錄，模型更新時重新確認。正式商用前請法務依實際用途確認。"
-          }
-        }
-      ]
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://thinkbigtw.com/library/qa/open-model-license-checklist/#article",
+   "headline": "開源模型可以商用嗎？企業採用前要看授權的 4 個檢查點",
+   "description": "開放權重模型能不能商用，要看「你下載的那個版本」的授權。本文整理企業採用前要看的 4 個檢查點：是否允許商用、使用者數或營收門檻、可接受使用政策、衍生模型與再散布條件，並說明怎麼把授權列進元件清單。",
+   "keywords": "開源模型 商用, 開源 LLM 商用, 開放權重模型 授權, 本地模型 授權, AI 模型 商用授權, 模型授權 檢查, Apache 2.0, Think BIG",
+   "author": {
+    "@type": "Organization",
+    "name": "Think BIG 問答圖書館",
+    "url": "https://thinkbigtw.com/library/qa/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://thinkbigtw.com/#organization",
+    "name": "大想成業有限公司",
+    "url": "https://thinkbigtw.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
     }
-  ]
-}</script>
+   },
+   "datePublished": "2026-10-19T12:00:00+08:00",
+   "dateModified": "2026-10-19T12:00:00+08:00",
+   "url": "https://thinkbigtw.com/library/qa/open-model-license-checklist/",
+   "mainEntityOfPage": "https://thinkbigtw.com/library/qa/open-model-license-checklist/",
+   "inLanguage": "zh-Hant-TW",
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "問答圖書館",
+    "url": "https://thinkbigtw.com/library/qa/"
+   },
+   "citation": [
+    "https://www.apache.org/licenses/LICENSE-2.0",
+    "https://genai.owasp.org/llmrisk/llm032025-supply-chain/"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://thinkbigtw.com/library/qa/open-model-license-checklist/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "開源模型可以商用嗎？企業採用前要看授權的 4 個檢查點",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "不一定，要看「你實際下載的那個版本」的授權，而不是模型的名氣或「開源」兩個字。企業採用前看 4 個檢查點：授權是否允許商用、有沒有使用者數或營收門檻、有沒有可接受使用政策（禁止用途清單），以及衍生模型和再散布時要遵守什麼條件。同一個模型家族，不同版本的授權可能不一樣。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "開源模型都可以免費商用嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "不一定。能下載模型權重不代表沒有條件，要看你下載的那個版本的授權：有些只允許研究用途，有些有使用者規模門檻或禁止用途清單。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "怎麼確認一個模型能不能商用？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "從模型的官方下載頁或程式庫找到授權檔，對照實際下載的版本，逐一確認 4 點：是否允許商用、使用者數或營收門檻、可接受使用政策，以及衍生模型與再散布條件。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "微調過的模型可以拿去賣或交給客戶嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "要看原模型授權裡衍生模型與再散布的條件，例如命名規定、標示要求、散布時要附的授權文件。把模型裝進交付給客戶的系統，也可能算再散布。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "企業要怎麼管理用到的模型授權？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "把模型、版本、下載來源、授權檔與判定結果列進元件清單（SBOM），工具與套件的授權分開記錄，模型更新時重新確認。正式商用前請法務依實際用途確認。"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "首頁",
+     "item": "https://thinkbigtw.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Library",
+     "item": "https://thinkbigtw.com/library/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "問答圖書館",
+     "item": "https://thinkbigtw.com/library/qa/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "開源模型商用授權的 4 個檢查點",
+     "item": "https://thinkbigtw.com/library/qa/open-model-license-checklist/"
+    }
+   ]
+  }
+ ]
+}
+</script>
 <style>
   :root{--bg:#f3f3ef;--card:#fbfbf8;--ink:#1a211f;--ink-soft:#5a635f;--line:#daded7;--accent:#1f5f5b;--accent-soft:#e3ece9;--gold:#9a7b35;--serif:'Noto Serif TC',Georgia,serif;--sans:'Noto Sans TC','Helvetica Neue',Arial,sans-serif;}
   @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13181a;--card:#1b2224;--ink:#e7ece9;--ink-soft:#97a09b;--line:#2b3335;--accent:#5cb8af;--accent-soft:#1d2e2d;--gold:#c6a862;color-scheme:dark;}}
@@ -234,7 +199,7 @@
     <span class="cat">本地大模型</span>
     <span class="no">TB12</span>
   </div>
-  <h1 class="q">開源模型可以商用嗎？企業採用前要看授權的 4 個檢查點</h1><p class="note">Think BIG 編輯部</p>
+  <h1 class="q">開源模型可以商用嗎？企業採用前要看授權的 4 個檢查點</h1>
   <p class="byline">Think BIG 問答圖書館　·　<time datetime="2026-10-19T12:00:00+08:00">2026 年 10 月 19 日　星期一</time>
     ·　<a href="https://thinkbigtw.com/en/qa/open-model-license-checklist/" hreflang="en" style="color:var(--ink-soft)">English</a></p>
 

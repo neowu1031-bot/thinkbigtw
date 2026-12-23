@@ -39,8 +39,10 @@ for p,url,soup in pages():
   for br in heading.select('br'):br.replace_with(' ')
  h1=re.sub(r'\s+',' ',heading.get_text()).strip() if heading else title
  desc=soup.find('meta',attrs={'name':'description'});desc=desc.get('content','') if desc else h1
- # Detect language from URL
- lang='en' if url.startswith(BASE+'en/') else 'zh-Hant'
+ # Detect language from <html lang>; English pages also live outside /en/
+ lang='en' if (soup.html.get('lang') or '').lower().startswith('en') else 'zh-Hant'
+ # News mastheads use <h1>THINK BIG</h1>; the Article headline is the real title
+ if h1.upper()=='THINK BIG':h1=next((n['headline'] for n in nodes if n.get('@type')=='Article' and n.get('headline')),title)
  home_name='Home' if lang=='en' else '首頁'
  guides_name='Guides' if lang=='en' else '指南'
  enterprise_name='Enterprise AI' if lang=='en' else '企業導入'
@@ -91,11 +93,6 @@ for p,url,soup in pages():
  # surrounding whitespace: metadata and script boundary newlines stay stable.
  matches=list(LD.finditer(raw))
  result=LD.sub(lambda m:script if m.start()==matches[0].start() else '',raw) if matches else raw.replace('</head>',script+'\n</head>')
- # Ensure guide byline matches author entity without changing article body.
- # Only add Chinese byline for Chinese-language Article pages.
- if any(n.get('@type')=='Article' for n in nodes) and lang=='zh-Hant':
-  result=result.replace('Think BIG 編輯 ·','Think BIG 編輯部 ·')
-  if 'Think BIG 編輯部' not in BeautifulSoup(LD.sub('',result),'html.parser').get_text():result=result.replace('</h1>','</h1><p class="note">Think BIG 編輯部</p>',1)
  if not soup.find('link',rel='canonical'):result=result.replace('</head>',f'<link rel="canonical" href="{url}">\n</head>')
  save(p,raw,result)
 # Normalize pre-existing entities on retained historical pages too, without indexing them.

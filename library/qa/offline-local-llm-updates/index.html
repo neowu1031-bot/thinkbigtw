@@ -29,160 +29,125 @@
 <meta name="twitter:title" content="本地模型斷網可以用嗎？離線環境要怎麼更新模型和軟體？｜問答圖書館｜Think BIG">
 <meta name="twitter:description" content="可以。模型下載到本機後，回答問題不需要網路。要真正離線，要關掉雲端功能、不套用自動更新，改成在連網的機器上下載、核對雜湊值與測試，再搬進離線環境安裝。本文以 Ollama 官方文件為例，整理設定清單和 5 步驟離線更新流程。">
 <meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://thinkbigtw.com/#organization",
-      "name": "Think BIG",
-      "url": "https://thinkbigtw.com/",
-      "logo": {
-        "@type": "ImageObject",
-        "@id": "https://thinkbigtw.com/#logo",
-        "url": "https://thinkbigtw.com/images/logo-nobg.png",
-        "width": 1254,
-        "height": 1254
-      },
-      "address": {
-        "@type": "PostalAddress",
-        "addressCountry": "TW"
-      },
-      "areaServed": "Worldwide"
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://thinkbigtw.com/#website",
-      "url": "https://thinkbigtw.com/",
-      "name": "Think BIG",
-      "inLanguage": "zh-Hant",
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      }
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://thinkbigtw.com/library/qa/offline-local-llm-updates/#webpage",
-      "url": "https://thinkbigtw.com/library/qa/offline-local-llm-updates/",
-      "name": "本地模型斷網可以用嗎？離線環境要怎麼更新模型和軟體？｜問答圖書館｜Think BIG",
-      "description": "可以。模型下載到本機後，回答問題不需要網路。要真正離線，要關掉雲端功能、不套用自動更新，改成在連網的機器上下載、核對雜湊值與測試，再搬進離線環境安裝。本文以 Ollama 官方文件為例，整理設定清單和 5 步驟離線更新流程。",
-      "inLanguage": "zh-Hant",
-      "isPartOf": {
-        "@id": "https://thinkbigtw.com/#website"
-      },
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      },
-      "dateModified": "2026-12-23",
-      "breadcrumb": {
-        "@id": "https://thinkbigtw.com/library/qa/offline-local-llm-updates/#breadcrumb"
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://thinkbigtw.com/library/qa/offline-local-llm-updates/#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "首頁",
-          "item": "https://thinkbigtw.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "本地模型斷網可以用嗎？離線環境要怎麼更新模型和軟體？",
-          "item": "https://thinkbigtw.com/library/qa/offline-local-llm-updates/"
-        }
-      ]
-    },
-    {
-      "@type": "Organization",
-      "@id": "https://thinkbigtw.com/#editorial",
-      "name": "Think BIG 編輯部",
-      "parentOrganization": {
-        "@id": "https://thinkbigtw.com/#organization"
-      }
-    },
-    {
-      "@type": "Article",
-      "@id": "https://thinkbigtw.com/library/qa/offline-local-llm-updates/#article",
-      "headline": "本地模型斷網可以用嗎？離線環境要怎麼更新模型和軟體？",
-      "description": "可以。模型下載到本機後，回答問題不需要網路。要真正離線，要關掉雲端功能、不套用自動更新，改成在連網的機器上下載、核對雜湊值與測試，再搬進離線環境安裝。本文以 Ollama 官方文件為例，整理設定清單和 5 步驟離線更新流程。",
-      "keywords": "Ollama 離線, Ollama 離線安裝, Ollama 離線安裝模型, 本地模型 離線使用, 地端 AI 斷網, 離線 LLM 更新, GGUF 匯入, Think BIG",
-      "author": {
-        "@id": "https://thinkbigtw.com/#editorial"
-      },
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      },
-      "datePublished": "2026-12-23",
-      "dateModified": "2026-12-23",
-      "url": "https://thinkbigtw.com/library/qa/offline-local-llm-updates/",
-      "mainEntityOfPage": {
-        "@id": "https://thinkbigtw.com/library/qa/offline-local-llm-updates/#webpage"
-      },
-      "inLanguage": "zh-Hant",
-      "isPartOf": {
-        "@id": "https://thinkbigtw.com/enterprise/#webpage"
-      },
-      "citation": [
-        "https://docs.ollama.com/faq",
-        "https://docs.ollama.com/import",
-        "https://genai.owasp.org/llmrisk/llm032025-supply-chain/"
-      ],
-      "image": [
-        "https://thinkbigtw.com/assets/brand/thinkbig-og.jpg"
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://thinkbigtw.com/library/qa/offline-local-llm-updates/#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "本地模型斷網可以用嗎？離線環境要怎麼更新模型和軟體？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "可以。模型下載到本機之後，回答問題不需要網路。要做到真正離線，有三件事要處理：關掉雲端功能（Ollama 可以設定 OLLAMA_NO_CLOUD=1）、不要直接套用自動更新（Ollama 在 macOS 和 Windows 預設會自動下載更新），以及把更新改成「在連網的機器上下載、核對、測試，再搬進離線環境安裝」。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Ollama 可以完全離線使用嗎？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "可以。模型下載到本機後，回答問題不需要網路。要避免它連到雲端，可以設定 `OLLAMA_NO_CLOUD=1` 或在 server.json 設定 `disable_ollama_cloud`，代價是不能用雲端模型和網路搜尋。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "沒有網路要怎麼安裝新模型？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "在連網的機器下載 GGUF 模型檔並核對雜湊值，搬到離線機器後建立 Modelfile，寫上 `FROM /path/to/file.gguf`，再執行 `ollama create`。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Ollama 會自己更新嗎？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "依官方 FAQ，macOS 和 Windows 版會自動下載更新，按「Restart to update」才會套用；Linux 要重新執行安裝指令。正式環境建議固定版本，測試過再更新。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "怎麼確認本地模型真的沒有對外連線？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "在防火牆封鎖對外連線的情況下實際測一次問答，並檢查連線紀錄有沒有預期以外的對外連線。"
-          }
-        }
-      ]
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://thinkbigtw.com/library/qa/offline-local-llm-updates/#article",
+   "headline": "本地模型斷網可以用嗎？離線環境要怎麼更新模型和軟體？",
+   "description": "可以。模型下載到本機後，回答問題不需要網路。要真正離線，要關掉雲端功能、不套用自動更新，改成在連網的機器上下載、核對雜湊值與測試，再搬進離線環境安裝。本文以 Ollama 官方文件為例，整理設定清單和 5 步驟離線更新流程。",
+   "keywords": "Ollama 離線, Ollama 離線安裝, Ollama 離線安裝模型, 本地模型 離線使用, 地端 AI 斷網, 離線 LLM 更新, GGUF 匯入, Think BIG",
+   "author": {
+    "@type": "Organization",
+    "name": "Think BIG 問答圖書館",
+    "url": "https://thinkbigtw.com/library/qa/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://thinkbigtw.com/#organization",
+    "name": "大想成業有限公司",
+    "url": "https://thinkbigtw.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
     }
-  ]
-}</script>
+   },
+   "datePublished": "2026-10-19T12:00:00+08:00",
+   "dateModified": "2026-10-19T12:00:00+08:00",
+   "url": "https://thinkbigtw.com/library/qa/offline-local-llm-updates/",
+   "mainEntityOfPage": "https://thinkbigtw.com/library/qa/offline-local-llm-updates/",
+   "inLanguage": "zh-Hant-TW",
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "問答圖書館",
+    "url": "https://thinkbigtw.com/library/qa/"
+   },
+   "citation": [
+    "https://docs.ollama.com/faq",
+    "https://docs.ollama.com/import",
+    "https://genai.owasp.org/llmrisk/llm032025-supply-chain/"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://thinkbigtw.com/library/qa/offline-local-llm-updates/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "本地模型斷網可以用嗎？離線環境要怎麼更新模型和軟體？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "可以。模型下載到本機之後，回答問題不需要網路。要做到真正離線，有三件事要處理：關掉雲端功能（Ollama 可以設定 OLLAMA_NO_CLOUD=1）、不要直接套用自動更新（Ollama 在 macOS 和 Windows 預設會自動下載更新），以及把更新改成「在連網的機器上下載、核對、測試，再搬進離線環境安裝」。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Ollama 可以完全離線使用嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "可以。模型下載到本機後，回答問題不需要網路。要避免它連到雲端，可以設定 `OLLAMA_NO_CLOUD=1` 或在 server.json 設定 `disable_ollama_cloud`，代價是不能用雲端模型和網路搜尋。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "沒有網路要怎麼安裝新模型？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "在連網的機器下載 GGUF 模型檔並核對雜湊值，搬到離線機器後建立 Modelfile，寫上 `FROM /path/to/file.gguf`，再執行 `ollama create`。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Ollama 會自己更新嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "依官方 FAQ，macOS 和 Windows 版會自動下載更新，按「Restart to update」才會套用；Linux 要重新執行安裝指令。正式環境建議固定版本，測試過再更新。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "怎麼確認本地模型真的沒有對外連線？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "在防火牆封鎖對外連線的情況下實際測一次問答，並檢查連線紀錄有沒有預期以外的對外連線。"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "首頁",
+     "item": "https://thinkbigtw.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Library",
+     "item": "https://thinkbigtw.com/library/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "問答圖書館",
+     "item": "https://thinkbigtw.com/library/qa/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "本地模型離線使用與離線更新",
+     "item": "https://thinkbigtw.com/library/qa/offline-local-llm-updates/"
+    }
+   ]
+  }
+ ]
+}
+</script>
 <style>
   :root{--bg:#f3f3ef;--card:#fbfbf8;--ink:#1a211f;--ink-soft:#5a635f;--line:#daded7;--accent:#1f5f5b;--accent-soft:#e3ece9;--gold:#9a7b35;--serif:'Noto Serif TC',Georgia,serif;--sans:'Noto Sans TC','Helvetica Neue',Arial,sans-serif;}
   @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13181a;--card:#1b2224;--ink:#e7ece9;--ink-soft:#97a09b;--line:#2b3335;--accent:#5cb8af;--accent-soft:#1d2e2d;--gold:#c6a862;color-scheme:dark;}}
@@ -235,7 +200,7 @@
     <span class="cat">本地大模型</span>
     <span class="no">TB08</span>
   </div>
-  <h1 class="q">本地模型斷網可以用嗎？離線環境要怎麼更新模型和軟體？</h1><p class="note">Think BIG 編輯部</p>
+  <h1 class="q">本地模型斷網可以用嗎？離線環境要怎麼更新模型和軟體？</h1>
   <p class="byline">Think BIG 問答圖書館　·　<time datetime="2026-10-19T12:00:00+08:00">2026 年 10 月 19 日　星期一</time>
     ·　<a href="https://thinkbigtw.com/en/qa/offline-local-llm-updates/" hreflang="en" style="color:var(--ink-soft)">English</a></p>
 
