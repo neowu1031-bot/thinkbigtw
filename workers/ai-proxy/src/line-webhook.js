@@ -109,7 +109,9 @@ export const COACH_STOP_TEXT =
  */
 export function coachWaitIntent(text) {
   const t = String(text ?? '').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
-  if (/^(?:請|我要|我想|幫我|請幫我|麻煩)?(?:停止|取消)(?:ai)?(?:私教課?)?(?:開課)?通知(?:謝謝)?$/.test(t)) return 'stop';
+  if (/^(?:你好|您好|哈囉|嗨)?(?:請|我要|我想|幫我|請幫我|麻煩)?(?:停止|取消)(?:ai)?(?:私教課?)?的?(?:開課)?通知我?了?(?:謝謝)?$/.test(t)) return 'stop';
+  // 回覆 A 寫「不想收到通知」，客人可能照樣說；漏接會進 AI，可能被回成「已停止」。
+  if (/^(?:你好|您好|哈囉|嗨)?我?(?:不想|不要)再?收到?(?:ai)?(?:私教課?)?的?(?:開課)?通知了?(?:謝謝)?$/.test(t)) return 'stop';
   if (/^(?:你好|您好|哈囉|嗨)?我(?:也)?在等ai私教(?:線上)?課(?:程)?(?:謝謝)?$/.test(t)) return 'wait';
   return null;
 }
