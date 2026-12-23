@@ -28,159 +28,41 @@
 <meta name="twitter:title" content="自訂 GPT 退場後，公司原本的 GPT 怎麼辦？">
 <meta name="twitter:description" content="Enterprise 管理員遷移、已遷移、未遷移、想改用其他平台，四種情況各自能做什麼。依 OpenAI 官方 FAQ 整理，查詢日 2026-12-23。">
 <meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://thinkbigtw.com/#organization",
-      "name": "Think BIG",
-      "url": "https://thinkbigtw.com/",
-      "logo": {
-        "@type": "ImageObject",
-        "@id": "https://thinkbigtw.com/#logo",
-        "url": "https://thinkbigtw.com/images/logo-nobg.png",
-        "width": 1254,
-        "height": 1254
-      },
-      "address": {
-        "@type": "PostalAddress",
-        "addressCountry": "TW"
-      },
-      "areaServed": "Worldwide"
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://thinkbigtw.com/#website",
-      "url": "https://thinkbigtw.com/",
-      "name": "Think BIG",
-      "inLanguage": "zh-Hant",
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      }
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://thinkbigtw.com/guides/custom-gpt-retirement/#webpage",
-      "url": "https://thinkbigtw.com/guides/custom-gpt-retirement/",
-      "name": "自訂 GPT 退場後，公司原本的 GPT 怎麼辦？四種情況的遷移選項｜Think BIG",
-      "description": "自訂 GPT 已於 2026-12-11 標準退場，只有 FedRAMP 與獲准延後的 Enterprise 工作區延到 2027-02-28。依 OpenAI 官方 FAQ 整理公司在四種情況下的遷移、重建與改用其他平台選項。",
-      "inLanguage": "zh-Hant",
-      "isPartOf": {
-        "@id": "https://thinkbigtw.com/#website"
-      },
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      },
-      "dateModified": "2026-12-23",
-      "breadcrumb": {
-        "@id": "https://thinkbigtw.com/guides/custom-gpt-retirement/#breadcrumb"
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://thinkbigtw.com/guides/custom-gpt-retirement/#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "首頁",
-          "item": "https://thinkbigtw.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "指南",
-          "item": "https://thinkbigtw.com/guides/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "自訂 GPT 退場後，公司原本的 GPT 怎麼辦？四種情況的遷移選項",
-          "item": "https://thinkbigtw.com/guides/custom-gpt-retirement/"
-        }
-      ]
-    },
-    {
-      "@type": "Organization",
-      "@id": "https://thinkbigtw.com/#editorial",
-      "name": "Think BIG 編輯部",
-      "parentOrganization": {
-        "@id": "https://thinkbigtw.com/#organization"
-      }
-    },
-    {
-      "@type": "Article",
-      "headline": "自訂 GPT 退場後，公司原本的 GPT 怎麼辦？四種情況的遷移選項",
-      "description": "自訂 GPT 已於 2026-12-11 標準退場，只有 FedRAMP 與獲准延後的 Enterprise 工作區延到 2027-02-28。依 OpenAI 官方 FAQ 整理公司在四種情況下的遷移、重建與改用其他平台選項。",
-      "datePublished": "2026-12-23",
-      "dateModified": "2026-12-23",
-      "inLanguage": "zh-Hant",
-      "mainEntityOfPage": {
-        "@id": "https://thinkbigtw.com/guides/custom-gpt-retirement/#webpage"
-      },
-      "author": {
-        "@id": "https://thinkbigtw.com/#editorial"
-      },
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      },
-      "citation": "https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq",
-      "@id": "https://thinkbigtw.com/guides/custom-gpt-retirement/#article",
-      "image": [
-        "https://thinkbigtw.com/assets/brand/thinkbig-og.jpg"
-      ],
-      "isPartOf": {
-        "@id": "https://thinkbigtw.com/guides/#collection"
-      }
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "自訂 GPT 退場後，舊對話還看得到嗎？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "看得到。依 OpenAI 官方 FAQ，退場後舊對話仍留在聊天紀錄中，不需要做任何事；但這不代表原本的 GPT 還能繼續使用。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "一般方案現在還能在介面上遷移自訂 GPT 嗎？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "不能。依官方 FAQ，2026-12-11 之後介面上的遷移只開放給延後中的客戶；Enterprise 工作區的管理員另可透過 ChatGPT Admin 外掛程式遷移到 2027-02-28。其他方案要用自己保留的指令與知識檔重建。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "自訂 actions 會跟著遷移到外掛程式嗎？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "不會。官方 FAQ 寫明 GPT 的自訂 actions 不會透過遷移流程轉移，需要用外掛程式支援的應用程式或連接器重新接上，重建後的功能不一定和原本完全相同。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "同事做的 GPT，我可以自己遷移嗎？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "不行。官方 FAQ 寫明，有權使用別人的 GPT，不代表有權遷移它；在 Enterprise 工作區，建立者或工作區管理員可以遷移。其他方案的建立者已離職時，只能用留下來的指令與知識檔重建。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "舊 GPT 的指令找不回來怎麼辦？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Enterprise 工作區先請管理員確認能否用 ChatGPT Admin 外掛程式遷移。其他方案官方沒有提供找回原 GPT 的方式，可以從原始文件、內部 Wiki、寄過的信，以及仍可查看的舊對話整理出原本的用途與回答方式，再重新撰寫指令。"
-          }
-        }
-      ]
-    }
-  ]
-}</script>
+<script type="application/ld+json">[
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "自訂 GPT 退場後，公司原本的 GPT 怎麼辦？四種情況的遷移選項",
+    "description": "自訂 GPT 已於 2026-12-11 標準退場，只有 FedRAMP 與獲准延後的 Enterprise 工作區延到 2027-02-28。依 OpenAI 官方 FAQ 整理公司在四種情況下的遷移、重建與改用其他平台選項。",
+    "datePublished": "2026-12-23",
+    "dateModified": "2026-12-23",
+    "inLanguage": "zh-Hant-TW",
+    "mainEntityOfPage": "https://thinkbigtw.com/guides/custom-gpt-retirement/",
+    "author": {"@type": "Organization", "name": "Think BIG", "url": "https://thinkbigtw.com/"},
+    "publisher": {"@type": "Organization", "name": "Think BIG", "url": "https://thinkbigtw.com/"},
+    "citation": "https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "首頁", "item": "https://thinkbigtw.com/"},
+      {"@type": "ListItem", "position": 2, "name": "指南", "item": "https://thinkbigtw.com/guides/"},
+      {"@type": "ListItem", "position": 3, "name": "自訂 GPT 退場後怎麼辦", "item": "https://thinkbigtw.com/guides/custom-gpt-retirement/"}
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type": "Question", "name": "自訂 GPT 退場後，舊對話還看得到嗎？", "acceptedAnswer": {"@type": "Answer", "text": "看得到。依 OpenAI 官方 FAQ，退場後舊對話仍留在聊天紀錄中，不需要做任何事；但這不代表原本的 GPT 還能繼續使用。"}},
+      {"@type": "Question", "name": "一般方案現在還能在介面上遷移自訂 GPT 嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不能。依官方 FAQ，2026-12-11 之後介面上的遷移只開放給延後中的客戶；Enterprise 工作區的管理員另可透過 ChatGPT Admin 外掛程式遷移到 2027-02-28。其他方案要用自己保留的指令與知識檔重建。"}},
+      {"@type": "Question", "name": "自訂 actions 會跟著遷移到外掛程式嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不會。官方 FAQ 寫明 GPT 的自訂 actions 不會透過遷移流程轉移，需要用外掛程式支援的應用程式或連接器重新接上，重建後的功能不一定和原本完全相同。"}},
+      {"@type": "Question", "name": "同事做的 GPT，我可以自己遷移嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不行。官方 FAQ 寫明，有權使用別人的 GPT，不代表有權遷移它；在 Enterprise 工作區，建立者或工作區管理員可以遷移。其他方案的建立者已離職時，只能用留下來的指令與知識檔重建。"}},
+      {"@type": "Question", "name": "舊 GPT 的指令找不回來怎麼辦？", "acceptedAnswer": {"@type": "Answer", "text": "Enterprise 工作區先請管理員確認能否用 ChatGPT Admin 外掛程式遷移。其他方案官方沒有提供找回原 GPT 的方式，可以從原始文件、內部 Wiki、寄過的信，以及仍可查看的舊對話整理出原本的用途與回答方式，再重新撰寫指令。"}}
+    ]
+  }
+]</script>
 <link rel="icon" href="/favicon.ico" sizes="32x32 48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/generated/site-43d922300c73.css">

@@ -29,161 +29,120 @@
 <meta name="twitter:title" content="On-Premises, Private Cloud, or Public Cloud: Where Does AI Data Actually Go? | Q&amp;A Library | Think BIG">
 <meta name="twitter:description" content="Private cloud need not be on-site, and local software can call external services. Map processing, storage, logs, and backups separately.">
 <meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://thinkbigtw.com/#organization",
-      "name": "Think BIG",
-      "url": "https://thinkbigtw.com/",
-      "logo": {
-        "@type": "ImageObject",
-        "@id": "https://thinkbigtw.com/#logo",
-        "url": "https://thinkbigtw.com/images/logo-nobg.png",
-        "width": 1254,
-        "height": 1254
-      },
-      "address": {
-        "@type": "PostalAddress",
-        "addressCountry": "TW"
-      },
-      "areaServed": "Worldwide"
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://thinkbigtw.com/#website",
-      "url": "https://thinkbigtw.com/",
-      "name": "Think BIG",
-      "inLanguage": "zh-Hant",
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      }
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://thinkbigtw.com/en/qa/on-prem-private-public-cloud/#webpage",
-      "url": "https://thinkbigtw.com/en/qa/on-prem-private-public-cloud/",
-      "name": "On-Premises, Private Cloud, or Public Cloud: Where Does AI Data Actually Go? | Q&A Library | Think BIG",
-      "description": "Private cloud need not be on-site, and local software can call external services. Map processing, storage, logs, and backups separately.",
-      "inLanguage": "zh-Hant",
-      "isPartOf": {
-        "@id": "https://thinkbigtw.com/#website"
-      },
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      },
-      "dateModified": "2026-12-23",
-      "breadcrumb": {
-        "@id": "https://thinkbigtw.com/en/qa/on-prem-private-public-cloud/#breadcrumb"
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://thinkbigtw.com/en/qa/on-prem-private-public-cloud/#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "首頁",
-          "item": "https://thinkbigtw.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "On-Premises, Private Cloud, or Public Cloud: Where Does AI Data Actually Go?",
-          "item": "https://thinkbigtw.com/en/qa/on-prem-private-public-cloud/"
-        }
-      ]
-    },
-    {
-      "@type": "Organization",
-      "@id": "https://thinkbigtw.com/#editorial",
-      "name": "Think BIG 編輯部",
-      "parentOrganization": {
-        "@id": "https://thinkbigtw.com/#organization"
-      }
-    },
-    {
-      "@type": "Article",
-      "@id": "https://thinkbigtw.com/en/qa/on-prem-private-public-cloud/#article",
-      "headline": "On-Premises, Private Cloud, or Public Cloud: Where Does AI Data Actually Go?",
-      "description": "Private cloud need not be on-site, and local software can call external services. Map processing, storage, logs, and backups separately.",
-      "keywords": "on premises AI, private cloud, public cloud, data flows, Think BIG",
-      "author": {
-        "@id": "https://thinkbigtw.com/#editorial"
-      },
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      },
-      "datePublished": "2026-12-23",
-      "dateModified": "2026-12-23",
-      "url": "https://thinkbigtw.com/en/qa/on-prem-private-public-cloud/",
-      "mainEntityOfPage": {
-        "@id": "https://thinkbigtw.com/en/qa/on-prem-private-public-cloud/#webpage"
-      },
-      "inLanguage": "zh-Hant",
-      "isPartOf": {
-        "@id": "https://thinkbigtw.com/enterprise/#webpage"
-      },
-      "citation": [
-        "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf",
-        "https://docs.ollama.com/faq",
-        "https://thinkbigtw.com/trust/",
-        "https://thinkbigtw.com/guides/local-ai-data/"
-      ],
-      "image": [
-        "https://thinkbigtw.com/assets/brand/thinkbig-og.jpg"
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://thinkbigtw.com/en/qa/on-prem-private-public-cloud/#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "On-Premises, Private Cloud, or Public Cloud: Where Does AI Data Actually Go?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "On-premises usually describes deployment on company-designated equipment at its site. Private and public cloud describe cloud infrastructure use. NIST allows a private cloud to exist on or off premises, so the label alone does not locate the data. Check models, documents, indexes, logs, backups, and integrations separately."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is private cloud always in the company’s data center?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. NIST SP 800-145 (2011) allows on- or off-premises deployment."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Does public cloud make data public?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. Infrastructure availability and document access are separate questions."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Does a company-owned cloud account mean private cloud?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Account ownership alone is insufficient; examine the infrastructure and service architecture."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Does local installation still need a data-flow map?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Check external models, messaging, logs, and backups individually."
-          }
-        }
-      ]
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://thinkbigtw.com/en/qa/on-prem-private-public-cloud/#article",
+   "headline": "On-Premises, Private Cloud, or Public Cloud: Where Does AI Data Actually Go?",
+   "description": "Private cloud need not be on-site, and local software can call external services. Map processing, storage, logs, and backups separately.",
+   "keywords": "on premises AI, private cloud, public cloud, data flows, Think BIG",
+   "author": {
+    "@type": "Organization",
+    "name": "Think BIG Q&A Library",
+    "url": "https://thinkbigtw.com/en/qa/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://thinkbigtw.com/#organization",
+    "name": "Think BIG Make it Real CO., LTD.",
+    "url": "https://thinkbigtw.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
     }
-  ]
-}</script>
+   },
+   "datePublished": "2026-11-08T16:00:00+08:00",
+   "dateModified": "2026-11-08T16:00:00+08:00",
+   "url": "https://thinkbigtw.com/en/qa/on-prem-private-public-cloud/",
+   "mainEntityOfPage": "https://thinkbigtw.com/en/qa/on-prem-private-public-cloud/",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "Q&A Library",
+    "url": "https://thinkbigtw.com/en/qa/"
+   },
+   "citation": [
+    "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf",
+    "https://docs.ollama.com/faq",
+    "https://thinkbigtw.com/trust/",
+    "https://thinkbigtw.com/guides/local-ai-data/"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://thinkbigtw.com/en/qa/on-prem-private-public-cloud/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "On-Premises, Private Cloud, or Public Cloud: Where Does AI Data Actually Go?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "On-premises usually describes deployment on company-designated equipment at its site. Private and public cloud describe cloud infrastructure use. NIST allows a private cloud to exist on or off premises, so the label alone does not locate the data. Check models, documents, indexes, logs, backups, and integrations separately."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is private cloud always in the company’s data center?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. NIST SP 800-145 (2011) allows on- or off-premises deployment."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does public cloud make data public?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Infrastructure availability and document access are separate questions."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does a company-owned cloud account mean private cloud?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Account ownership alone is insufficient; examine the infrastructure and service architecture."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does local installation still need a data-flow map?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Check external models, messaging, logs, and backups individually."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://thinkbigtw.com/en/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Q&A Library",
+     "item": "https://thinkbigtw.com/en/qa/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Deployment location and data flows",
+     "item": "https://thinkbigtw.com/en/qa/on-prem-private-public-cloud/"
+    }
+   ]
+  }
+ ]
+}
+</script>
 <style>
   :root{--bg:#f3f3ef;--card:#fbfbf8;--ink:#1a211f;--ink-soft:#5a635f;--line:#daded7;--accent:#1f5f5b;--accent-soft:#e3ece9;--gold:#9a7b35;--serif:'Noto Serif TC',Georgia,serif;--sans:'Noto Sans TC','Helvetica Neue',Arial,sans-serif;}
   @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13181a;--card:#1b2224;--ink:#e7ece9;--ink-soft:#97a09b;--line:#2b3335;--accent:#5cb8af;--accent-soft:#1d2e2d;--gold:#c6a862;color-scheme:dark;}}
@@ -236,7 +195,7 @@
     <span class="cat">Local LLM</span>
     <span class="no">TB26</span>
   </div>
-  <h1 class="q">On-Premises, Private Cloud, or Public Cloud: Where Does AI Data Actually Go?</h1><p class="note">Think BIG 編輯部</p>
+  <h1 class="q">On-Premises, Private Cloud, or Public Cloud: Where Does AI Data Actually Go?</h1>
   <p class="byline">Think BIG Q&amp;A Library&nbsp;&nbsp;·&nbsp;&nbsp;<time datetime="2026-11-08T16:00:00+08:00">2026-11-08</time>
     &nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://thinkbigtw.com/library/qa/on-prem-private-public-cloud/" hreflang="zh-Hant-TW" style="color:var(--ink-soft)">中文</a></p>
 

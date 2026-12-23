@@ -29,172 +29,137 @@
 <meta name="twitter:title" content="本地 AI 模型硬體需求：VRAM 要多大？gpt-oss、Qwen3 對照｜Think BIG">
 <meta name="twitter:description" content="本地 AI 模型的硬體先看顯示記憶體（VRAM），不是 CPU：模型要整個放進顯示記憶體才跑得快。附 Qwen3、gpt-oss 各尺寸檔案大小對照表、16GB 能跑什麼、多人同時用怎麼算，以及選硬體的 4 個步驟。">
 <meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://thinkbigtw.com/#organization",
-      "name": "Think BIG",
-      "url": "https://thinkbigtw.com/",
-      "logo": {
-        "@type": "ImageObject",
-        "@id": "https://thinkbigtw.com/#logo",
-        "url": "https://thinkbigtw.com/images/logo-nobg.png",
-        "width": 1254,
-        "height": 1254
-      },
-      "address": {
-        "@type": "PostalAddress",
-        "addressCountry": "TW"
-      },
-      "areaServed": "Worldwide"
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://thinkbigtw.com/#website",
-      "url": "https://thinkbigtw.com/",
-      "name": "Think BIG",
-      "inLanguage": "zh-Hant",
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      }
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://thinkbigtw.com/library/qa/local-llm-hardware-sizing/#webpage",
-      "url": "https://thinkbigtw.com/library/qa/local-llm-hardware-sizing/",
-      "name": "本地 AI 模型硬體需求：VRAM 要多大？gpt-oss、Qwen3 對照｜Think BIG",
-      "description": "本地 AI 模型的硬體先看顯示記憶體（VRAM），不是 CPU：模型要整個放進顯示記憶體才跑得快。附 Qwen3、gpt-oss 各尺寸檔案大小對照表、16GB 能跑什麼、多人同時用怎麼算，以及選硬體的 4 個步驟。",
-      "inLanguage": "zh-Hant",
-      "isPartOf": {
-        "@id": "https://thinkbigtw.com/#website"
-      },
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      },
-      "dateModified": "2026-12-23",
-      "breadcrumb": {
-        "@id": "https://thinkbigtw.com/library/qa/local-llm-hardware-sizing/#breadcrumb"
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://thinkbigtw.com/library/qa/local-llm-hardware-sizing/#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "首頁",
-          "item": "https://thinkbigtw.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "公司要跑本地大模型，需要什麼硬體？顯示記憶體要多大？",
-          "item": "https://thinkbigtw.com/library/qa/local-llm-hardware-sizing/"
-        }
-      ]
-    },
-    {
-      "@type": "Organization",
-      "@id": "https://thinkbigtw.com/#editorial",
-      "name": "Think BIG 編輯部",
-      "parentOrganization": {
-        "@id": "https://thinkbigtw.com/#organization"
-      }
-    },
-    {
-      "@type": "Article",
-      "@id": "https://thinkbigtw.com/library/qa/local-llm-hardware-sizing/#article",
-      "headline": "公司要跑本地大模型，需要什麼硬體？顯示記憶體要多大？",
-      "description": "本地 AI 模型的硬體先看顯示記憶體（VRAM），不是 CPU：模型要整個放進顯示記憶體才跑得快。附 Qwen3、gpt-oss 各尺寸檔案大小對照表、16GB 能跑什麼、多人同時用怎麼算，以及選硬體的 4 個步驟。",
-      "keywords": "本地大模型 硬體, LLM 硬體需求, Ollama 硬體需求, Ollama 顯卡需求, 顯示記憶體 VRAM, gpt-oss-20b 硬體需求, 地端 AI 設備, Think BIG",
-      "author": {
-        "@id": "https://thinkbigtw.com/#editorial"
-      },
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      },
-      "datePublished": "2026-12-23",
-      "dateModified": "2026-12-23",
-      "url": "https://thinkbigtw.com/library/qa/local-llm-hardware-sizing/",
-      "mainEntityOfPage": {
-        "@id": "https://thinkbigtw.com/library/qa/local-llm-hardware-sizing/#webpage"
-      },
-      "inLanguage": "zh-Hant",
-      "isPartOf": {
-        "@id": "https://thinkbigtw.com/enterprise/#webpage"
-      },
-      "citation": [
-        "https://docs.ollama.com/faq",
-        "https://ollama.com/library/qwen3",
-        "https://ollama.com/library/gpt-oss",
-        "https://github.com/openai/gpt-oss",
-        "https://github.com/QwenLM/Qwen3",
-        "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/",
-        "https://www.nvidia.com/en-us/products/workstations/dgx-spark/"
-      ],
-      "image": [
-        "https://thinkbigtw.com/assets/brand/thinkbig-og.jpg"
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://thinkbigtw.com/library/qa/local-llm-hardware-sizing/#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "公司要跑本地大模型，需要什麼硬體？顯示記憶體要多大？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "先看顯示記憶體，不是先看 CPU：模型檔要能整個放進顯示記憶體，還要留空間給上下文和同時使用的人數。以 Ollama 官方模型庫的下載大小來看，8B 級模型約 5.2GB、14B 約 9.3GB、32B 約 20GB；OpenAI 的 gpt-oss-20b 官方寫明可以在 16GB 記憶體內執行，gpt-oss-120b 則可以放進單張 80GB 的 GPU。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "跑本地大模型，CPU 重要還是顯示卡重要？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "先看顯示卡的記憶體。模型能整個放進顯示記憶體時由 GPU 計算，放不下的部分會分到 CPU，速度明顯變慢。用 Ollama 的話，ollama ps 的 PROCESSOR 欄可以看到分配比例。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "16GB 顯示記憶體可以跑什麼模型？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "以 Ollama 官方模型庫的大小來看，8B 級（約 5.2GB）和 14B 級（約 9.3GB）都放得進去；OpenAI 官方也寫明 gpt-oss-20b 可在 16GB 記憶體內執行。實際還要留空間給上下文。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "公司很多人同時用，要多大的記憶體？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "要另外算。Ollama 官方 FAQ 寫明，所需記憶體會隨同時請求數乘上上下文長度增加；記憶體不夠時，新的請求會排隊等待。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "本地模型的電腦可以直接開放到網路上嗎？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "不建議。Ollama 預設只綁定本機 127.0.0.1；需要讓公司內其他設備使用時，用防火牆只開放給指定設備，不要直接開放到網際網路。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "大模型是要使用時才載入記憶體嗎？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "是。模型平常存在硬碟，收到請求時才載入記憶體。Ollama 官方 FAQ 寫明模型預設在記憶體裡保留 5 分鐘後卸載，可用 keep_alive 參數或 OLLAMA_KEEP_ALIVE 環境變數調整；閒置後的第一個問題會多花載入時間。"
-          }
-        }
-      ]
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://thinkbigtw.com/library/qa/local-llm-hardware-sizing/#article",
+   "headline": "公司要跑本地大模型，需要什麼硬體？顯示記憶體要多大？",
+   "description": "本地 AI 模型的硬體先看顯示記憶體（VRAM），不是 CPU：模型要整個放進顯示記憶體才跑得快。附 Qwen3、gpt-oss 各尺寸檔案大小對照表、16GB 能跑什麼、多人同時用怎麼算，以及選硬體的 4 個步驟。",
+   "keywords": "本地大模型 硬體, LLM 硬體需求, Ollama 硬體需求, Ollama 顯卡需求, 顯示記憶體 VRAM, gpt-oss-20b 硬體需求, 地端 AI 設備, Think BIG",
+   "author": {
+    "@type": "Organization",
+    "name": "Think BIG 問答圖書館",
+    "url": "https://thinkbigtw.com/library/qa/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://thinkbigtw.com/#organization",
+    "name": "大想成業有限公司",
+    "url": "https://thinkbigtw.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
     }
-  ]
-}</script>
+   },
+   "datePublished": "2026-10-19T12:00:00+08:00",
+   "dateModified": "2026-12-22T12:00:00+08:00",
+   "url": "https://thinkbigtw.com/library/qa/local-llm-hardware-sizing/",
+   "mainEntityOfPage": "https://thinkbigtw.com/library/qa/local-llm-hardware-sizing/",
+   "inLanguage": "zh-Hant-TW",
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "問答圖書館",
+    "url": "https://thinkbigtw.com/library/qa/"
+   },
+   "citation": [
+    "https://docs.ollama.com/faq",
+    "https://ollama.com/library/qwen3",
+    "https://ollama.com/library/gpt-oss",
+    "https://github.com/openai/gpt-oss",
+    "https://github.com/QwenLM/Qwen3",
+    "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/",
+    "https://www.nvidia.com/en-us/products/workstations/dgx-spark/"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://thinkbigtw.com/library/qa/local-llm-hardware-sizing/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "公司要跑本地大模型，需要什麼硬體？顯示記憶體要多大？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "先看顯示記憶體，不是先看 CPU：模型檔要能整個放進顯示記憶體，還要留空間給上下文和同時使用的人數。以 Ollama 官方模型庫的下載大小來看，8B 級模型約 5.2GB、14B 約 9.3GB、32B 約 20GB；OpenAI 的 gpt-oss-20b 官方寫明可以在 16GB 記憶體內執行，gpt-oss-120b 則可以放進單張 80GB 的 GPU。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "跑本地大模型，CPU 重要還是顯示卡重要？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "先看顯示卡的記憶體。模型能整個放進顯示記憶體時由 GPU 計算，放不下的部分會分到 CPU，速度明顯變慢。用 Ollama 的話，ollama ps 的 PROCESSOR 欄可以看到分配比例。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "16GB 顯示記憶體可以跑什麼模型？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "以 Ollama 官方模型庫的大小來看，8B 級（約 5.2GB）和 14B 級（約 9.3GB）都放得進去；OpenAI 官方也寫明 gpt-oss-20b 可在 16GB 記憶體內執行。實際還要留空間給上下文。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "公司很多人同時用，要多大的記憶體？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "要另外算。Ollama 官方 FAQ 寫明，所需記憶體會隨同時請求數乘上上下文長度增加；記憶體不夠時，新的請求會排隊等待。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "本地模型的電腦可以直接開放到網路上嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "不建議。Ollama 預設只綁定本機 127.0.0.1；需要讓公司內其他設備使用時，用防火牆只開放給指定設備，不要直接開放到網際網路。"
+     }
+    },
+    {
+      "@type": "Question",
+      "name": "大模型是要使用時才載入記憶體嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "是。模型平常存在硬碟，收到請求時才載入記憶體。Ollama 官方 FAQ 寫明模型預設在記憶體裡保留 5 分鐘後卸載，可用 keep_alive 參數或 OLLAMA_KEEP_ALIVE 環境變數調整；閒置後的第一個問題會多花載入時間。"
+      }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "首頁",
+     "item": "https://thinkbigtw.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Library",
+     "item": "https://thinkbigtw.com/library/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "問答圖書館",
+     "item": "https://thinkbigtw.com/library/qa/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "本地大模型的硬體：顯示記憶體怎麼抓",
+     "item": "https://thinkbigtw.com/library/qa/local-llm-hardware-sizing/"
+    }
+   ]
+  }
+ ]
+}
+</script>
 <style>
   :root{--bg:#f3f3ef;--card:#fbfbf8;--ink:#1a211f;--ink-soft:#5a635f;--line:#daded7;--accent:#1f5f5b;--accent-soft:#e3ece9;--gold:#9a7b35;--serif:'Noto Serif TC',Georgia,serif;--sans:'Noto Sans TC','Helvetica Neue',Arial,sans-serif;}
   @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13181a;--card:#1b2224;--ink:#e7ece9;--ink-soft:#97a09b;--line:#2b3335;--accent:#5cb8af;--accent-soft:#1d2e2d;--gold:#c6a862;color-scheme:dark;}}
@@ -254,7 +219,7 @@
     <span class="cat">本地大模型</span>
     <span class="no">TB02</span>
   </div>
-  <h1 class="q">公司要跑本地大模型，需要什麼硬體？顯示記憶體要多大？</h1><p class="note">Think BIG 編輯部</p>
+  <h1 class="q">公司要跑本地大模型，需要什麼硬體？顯示記憶體要多大？</h1>
   <p class="byline">Think BIG 問答圖書館　·　<time datetime="2026-10-19T12:00:00+08:00">2026 年 10 月 19 日　星期一</time>
     ·　<a href="https://thinkbigtw.com/en/qa/local-llm-hardware-sizing/" hreflang="en" style="color:var(--ink-soft)">English</a></p>
 

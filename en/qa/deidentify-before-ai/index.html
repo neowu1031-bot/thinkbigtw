@@ -29,162 +29,121 @@
 <meta name="twitter:title" content="How Should Personal Data Be De-Identified Before Files Are Given to AI? | Q&amp;A Library | Think BIG">
 <meta name="twitter:description" content="Before giving files to AI, delete or code direct identifiers (names, national ID numbers, phone numbers), generalize or group indirect identifiers (birth dates, job titles, rare combinations), check free-text fields one by one, and keep the mapping table separately. Five steps based on Taiwan&#x27;s Personal Data Protection Act, Articles 3 and 17 of its Enforcement Rules, and NIST SP 800-188.">
 <meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://thinkbigtw.com/#organization",
-      "name": "Think BIG",
-      "url": "https://thinkbigtw.com/",
-      "logo": {
-        "@type": "ImageObject",
-        "@id": "https://thinkbigtw.com/#logo",
-        "url": "https://thinkbigtw.com/images/logo-nobg.png",
-        "width": 1254,
-        "height": 1254
-      },
-      "address": {
-        "@type": "PostalAddress",
-        "addressCountry": "TW"
-      },
-      "areaServed": "Worldwide"
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://thinkbigtw.com/#website",
-      "url": "https://thinkbigtw.com/",
-      "name": "Think BIG",
-      "inLanguage": "zh-Hant",
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      }
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://thinkbigtw.com/en/qa/deidentify-before-ai/#webpage",
-      "url": "https://thinkbigtw.com/en/qa/deidentify-before-ai/",
-      "name": "How Should Personal Data Be De-Identified Before Files Are Given to AI? | Q&A Library | Think BIG",
-      "description": "Before giving files to AI, delete or code direct identifiers (names, national ID numbers, phone numbers), generalize or group indirect identifiers (birth dates, job titles, rare combinations), check free-text fields one by one, and keep the mapping table separately. Five steps based on Taiwan's Personal Data Protection Act, Articles 3 and 17 of its Enforcement Rules, and NIST SP 800-188.",
-      "inLanguage": "zh-Hant",
-      "isPartOf": {
-        "@id": "https://thinkbigtw.com/#website"
-      },
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      },
-      "dateModified": "2026-12-23",
-      "breadcrumb": {
-        "@id": "https://thinkbigtw.com/en/qa/deidentify-before-ai/#breadcrumb"
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://thinkbigtw.com/en/qa/deidentify-before-ai/#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "首頁",
-          "item": "https://thinkbigtw.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "How Should Personal Data Be De-Identified Before Files Are Given to AI?",
-          "item": "https://thinkbigtw.com/en/qa/deidentify-before-ai/"
-        }
-      ]
-    },
-    {
-      "@type": "Organization",
-      "@id": "https://thinkbigtw.com/#editorial",
-      "name": "Think BIG 編輯部",
-      "parentOrganization": {
-        "@id": "https://thinkbigtw.com/#organization"
-      }
-    },
-    {
-      "@type": "Article",
-      "@id": "https://thinkbigtw.com/en/qa/deidentify-before-ai/#article",
-      "headline": "How Should Personal Data Be De-Identified Before Files Are Given to AI?",
-      "description": "Before giving files to AI, delete or code direct identifiers (names, national ID numbers, phone numbers), generalize or group indirect identifiers (birth dates, job titles, rare combinations), check free-text fields one by one, and keep the mapping table separately. Five steps based on Taiwan's Personal Data Protection Act, Articles 3 and 17 of its Enforcement Rules, and NIST SP 800-188.",
-      "keywords": "de-identification, personal data de-identification, AI personal data handling, pseudonymization, coding, indirect identifiers, NIST SP 800-188, Think BIG",
-      "author": {
-        "@id": "https://thinkbigtw.com/#editorial"
-      },
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      },
-      "datePublished": "2026-12-23",
-      "dateModified": "2026-12-23",
-      "url": "https://thinkbigtw.com/en/qa/deidentify-before-ai/",
-      "mainEntityOfPage": {
-        "@id": "https://thinkbigtw.com/en/qa/deidentify-before-ai/#webpage"
-      },
-      "inLanguage": "zh-Hant",
-      "isPartOf": {
-        "@id": "https://thinkbigtw.com/enterprise/#webpage"
-      },
-      "citation": [
-        "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050021",
-        "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050022",
-        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-188.pdf",
-        "https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/",
-        "https://thinkbigtw.com/enterprise/rag/"
-      ],
-      "image": [
-        "https://thinkbigtw.com/assets/brand/thinkbig-og.jpg"
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://thinkbigtw.com/en/qa/deidentify-before-ai/#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "How Should Personal Data Be De-Identified Before Files Are Given to AI?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Handle two kinds of data separately: direct identifiers (names, national ID numbers, phone numbers, email addresses, home addresses) are deleted or swapped for codes; indirect identifiers (birth dates, job titles, departments, rare diagnoses, combinations of time and place) are generalized or grouped, because combined they can still point to a person. Article 17 of the Enforcement Rules of Taiwan's Personal Data Protection Act describes \"unable to identify a specific data subject\" as personal data processed with codes, anonymization, partial concealment, or other means so that the specific individual cannot be identified. NIST SP 800-188 also warns that data with only names removed can be re-identified when matched with other data. The most effective approach: do not give the AI fields it does not need."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How should personal data be handled before files are given to AI?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Delete or code direct identifiers (names, national ID numbers, phone numbers, email, addresses); generalize or group indirect identifiers (birth dates, job titles, rare combinations); check free-text fields one by one; and keep the mapping table separately. Do not give the AI fields it does not need."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is removing names enough to de-identify data?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Usually not. Under Article 3 of the Enforcement Rules of Taiwan's Personal Data Protection Act, data that can identify a specific person once compared or combined with other data is indirectly identifiable, and NIST SP 800-188 gives examples of data with names removed being re-identified."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What does \"unable to identify a specific data subject\" mean in Taiwan's law?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Article 17 of the Enforcement Rules explains it as personal data processed with codes, anonymization, partial concealment, or other means so that the specific individual cannot be identified."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What is the difference between de-identification and anonymization?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "NIST SP 800-188 reserves \"anonymization\" for processes that cannot be reversed. Many de-identified datasets can be reversed once a matching dataset is found, so NIST recommends the term \"de-identification\" together with an assessment of re-identification risk."
-          }
-        }
-      ]
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://thinkbigtw.com/en/qa/deidentify-before-ai/#article",
+   "headline": "How Should Personal Data Be De-Identified Before Files Are Given to AI?",
+   "description": "Before giving files to AI, delete or code direct identifiers (names, national ID numbers, phone numbers), generalize or group indirect identifiers (birth dates, job titles, rare combinations), check free-text fields one by one, and keep the mapping table separately. Five steps based on Taiwan's Personal Data Protection Act, Articles 3 and 17 of its Enforcement Rules, and NIST SP 800-188.",
+   "keywords": "de-identification, personal data de-identification, AI personal data handling, pseudonymization, coding, indirect identifiers, NIST SP 800-188, Think BIG",
+   "author": {
+    "@type": "Organization",
+    "name": "Think BIG Q&A Library",
+    "url": "https://thinkbigtw.com/en/qa/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://thinkbigtw.com/#organization",
+    "name": "Think BIG Make it Real CO., LTD.",
+    "url": "https://thinkbigtw.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
     }
-  ]
-}</script>
+   },
+   "datePublished": "2026-10-30T16:00:00+08:00",
+   "dateModified": "2026-10-30T16:00:00+08:00",
+   "url": "https://thinkbigtw.com/en/qa/deidentify-before-ai/",
+   "mainEntityOfPage": "https://thinkbigtw.com/en/qa/deidentify-before-ai/",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "Q&A Library",
+    "url": "https://thinkbigtw.com/en/qa/"
+   },
+   "citation": [
+    "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050021",
+    "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050022",
+    "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-188.pdf",
+    "https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/",
+    "https://thinkbigtw.com/enterprise/rag/"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://thinkbigtw.com/en/qa/deidentify-before-ai/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How Should Personal Data Be De-Identified Before Files Are Given to AI?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Handle two kinds of data separately: direct identifiers (names, national ID numbers, phone numbers, email addresses, home addresses) are deleted or swapped for codes; indirect identifiers (birth dates, job titles, departments, rare diagnoses, combinations of time and place) are generalized or grouped, because combined they can still point to a person. Article 17 of the Enforcement Rules of Taiwan's Personal Data Protection Act describes \"unable to identify a specific data subject\" as personal data processed with codes, anonymization, partial concealment, or other means so that the specific individual cannot be identified. NIST SP 800-188 also warns that data with only names removed can be re-identified when matched with other data. The most effective approach: do not give the AI fields it does not need."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How should personal data be handled before files are given to AI?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Delete or code direct identifiers (names, national ID numbers, phone numbers, email, addresses); generalize or group indirect identifiers (birth dates, job titles, rare combinations); check free-text fields one by one; and keep the mapping table separately. Do not give the AI fields it does not need."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is removing names enough to de-identify data?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Usually not. Under Article 3 of the Enforcement Rules of Taiwan's Personal Data Protection Act, data that can identify a specific person once compared or combined with other data is indirectly identifiable, and NIST SP 800-188 gives examples of data with names removed being re-identified."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does \"unable to identify a specific data subject\" mean in Taiwan's law?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Article 17 of the Enforcement Rules explains it as personal data processed with codes, anonymization, partial concealment, or other means so that the specific individual cannot be identified."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the difference between de-identification and anonymization?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "NIST SP 800-188 reserves \"anonymization\" for processes that cannot be reversed. Many de-identified datasets can be reversed once a matching dataset is found, so NIST recommends the term \"de-identification\" together with an assessment of re-identification risk."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://thinkbigtw.com/en/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Q&A Library",
+     "item": "https://thinkbigtw.com/en/qa/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "De-identifying data before AI",
+     "item": "https://thinkbigtw.com/en/qa/deidentify-before-ai/"
+    }
+   ]
+  }
+ ]
+}
+</script>
 <style>
   :root{--bg:#f3f3ef;--card:#fbfbf8;--ink:#1a211f;--ink-soft:#5a635f;--line:#daded7;--accent:#1f5f5b;--accent-soft:#e3ece9;--gold:#9a7b35;--serif:'Noto Serif TC',Georgia,serif;--sans:'Noto Sans TC','Helvetica Neue',Arial,sans-serif;}
   @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13181a;--card:#1b2224;--ink:#e7ece9;--ink-soft:#97a09b;--line:#2b3335;--accent:#5cb8af;--accent-soft:#1d2e2d;--gold:#c6a862;color-scheme:dark;}}
@@ -237,7 +196,7 @@
     <span class="cat">Enterprise AI Security</span>
     <span class="no">TB17</span>
   </div>
-  <h1 class="q">How Should Personal Data Be De-Identified Before Files Are Given to AI?</h1><p class="note">Think BIG 編輯部</p>
+  <h1 class="q">How Should Personal Data Be De-Identified Before Files Are Given to AI?</h1>
   <p class="byline">Think BIG Q&amp;A Library&nbsp;&nbsp;·&nbsp;&nbsp;<time datetime="2026-10-30T16:00:00+08:00">2026-10-30</time>
     &nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://thinkbigtw.com/library/qa/deidentify-before-ai/" hreflang="zh-Hant-TW" style="color:var(--ink-soft)">中文</a></p>
 

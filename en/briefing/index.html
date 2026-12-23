@@ -31,28 +31,30 @@
 <meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
 <link rel="icon" href="/favicon.ico" sizes="32x32 48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@graph": [
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
     {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://thinkbigtw.com/en/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "AI Briefing",
-          "item": "https://thinkbigtw.com/en/briefing/"
-        }
-      ]
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://thinkbigtw.com/en/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "AI Briefing",
+     "item": "https://thinkbigtw.com/en/briefing/"
     }
-  ]
-}</script>
+   ]
+  }
+ ]
+}
+</script>
 <style>
   :root{--paper:#f5f4f0;--card:#fbfbf9;--ink:#121416;--ink-2:#3b4046;--muted:#62686f;--line:#dedcd5;--accent:#1f5f5b;--accent-2:#2d7a75;--accent-soft:#e4ebe8;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,'PingFang TC','Noto Sans TC','Helvetica Neue',Arial,sans-serif}
   @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0e1112;--card:#151a1b;--ink:#eceeec;--ink-2:#c9cecb;--muted:#99a19d;--line:#283032;--accent:#6cc3b9;--accent-2:#8fd3ca;--accent-soft:#16262540;color-scheme:dark}}

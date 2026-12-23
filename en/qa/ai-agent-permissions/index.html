@@ -29,160 +29,119 @@
 <meta name="twitter:title" content="Who Should Approve AI Agent Permissions? Roles and Checklist | Think BIG">
 <meta name="twitter:description" content="Short answer: the company owner of each system signs off the AI Agent&#x27;s permission table, and any action that sends externally, spends money, deletes, or changes production data waits for a named approver. Six steps plus a sample table.">
 <meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://thinkbigtw.com/#organization",
-      "name": "Think BIG",
-      "url": "https://thinkbigtw.com/",
-      "logo": {
-        "@type": "ImageObject",
-        "@id": "https://thinkbigtw.com/#logo",
-        "url": "https://thinkbigtw.com/images/logo-nobg.png",
-        "width": 1254,
-        "height": 1254
-      },
-      "address": {
-        "@type": "PostalAddress",
-        "addressCountry": "TW"
-      },
-      "areaServed": "Worldwide"
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://thinkbigtw.com/#website",
-      "url": "https://thinkbigtw.com/",
-      "name": "Think BIG",
-      "inLanguage": "zh-Hant",
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      }
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://thinkbigtw.com/en/qa/ai-agent-permissions/#webpage",
-      "url": "https://thinkbigtw.com/en/qa/ai-agent-permissions/",
-      "name": "Who Should Approve AI Agent Permissions? Roles and Checklist | Think BIG",
-      "description": "Short answer: the company owner of each system signs off the AI Agent's permission table, and any action that sends externally, spends money, deletes, or changes production data waits for a named approver. Six steps plus a sample table.",
-      "inLanguage": "zh-Hant",
-      "isPartOf": {
-        "@id": "https://thinkbigtw.com/#website"
-      },
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      },
-      "dateModified": "2026-12-23",
-      "breadcrumb": {
-        "@id": "https://thinkbigtw.com/en/qa/ai-agent-permissions/#breadcrumb"
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://thinkbigtw.com/en/qa/ai-agent-permissions/#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "首頁",
-          "item": "https://thinkbigtw.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "How Should AI Agent Permissions Be Set, and Which Actions Must a Person Approve?",
-          "item": "https://thinkbigtw.com/en/qa/ai-agent-permissions/"
-        }
-      ]
-    },
-    {
-      "@type": "Organization",
-      "@id": "https://thinkbigtw.com/#editorial",
-      "name": "Think BIG 編輯部",
-      "parentOrganization": {
-        "@id": "https://thinkbigtw.com/#organization"
-      }
-    },
-    {
-      "@type": "Article",
-      "@id": "https://thinkbigtw.com/en/qa/ai-agent-permissions/#article",
-      "headline": "How Should AI Agent Permissions Be Set, and Which Actions Must a Person Approve?",
-      "description": "Short answer: the company owner of each system signs off the AI Agent's permission table, and any action that sends externally, spends money, deletes, or changes production data waits for a named approver. Six steps plus a sample table.",
-      "keywords": "AI agent permissions, are AI agents safe, AI agent security, least privilege, human in the loop approval, excessive agency, MCP permissions, Think BIG",
-      "author": {
-        "@id": "https://thinkbigtw.com/#editorial"
-      },
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      },
-      "datePublished": "2026-12-23",
-      "dateModified": "2026-12-23",
-      "url": "https://thinkbigtw.com/en/qa/ai-agent-permissions/",
-      "mainEntityOfPage": {
-        "@id": "https://thinkbigtw.com/en/qa/ai-agent-permissions/#webpage"
-      },
-      "inLanguage": "zh-Hant",
-      "isPartOf": {
-        "@id": "https://thinkbigtw.com/enterprise/#webpage"
-      },
-      "citation": [
-        "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
-        "https://modelcontextprotocol.io/specification/2025-11-25/basic/security_best_practices",
-        "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
-      ],
-      "image": [
-        "https://thinkbigtw.com/assets/brand/thinkbig-og.jpg"
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://thinkbigtw.com/en/qa/ai-agent-permissions/#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "How Should AI Agent Permissions Be Set, and Which Actions Must a Person Approve?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Use least privilege. Each AI Agent gets only the tools, data, and accounts its job needs, and read-only wherever possible. Any action that sends externally, spends money, deletes, or changes production data runs only after a designated person approves. Permissions must be enforced by the systems themselves, not by writing \"don't do this\" in a prompt. Who approves: the owner of each system or data source the agent touches signs off its permissions; high-impact actions need a named person to approve each run."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What is \"excessive agency\" in AI Agents?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "OWASP LLM06:2025 describes it as a system letting an AI take damaging actions when its output is wrong, ambiguous, or manipulated. The causes are excessive functionality, excessive permissions, and excessive autonomy."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Which AI Agent actions must a person approve?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Sending externally, spending money, deleting, changing production systems, and anything involving personal data or commitments to outsiders should pause until a designated person confirms."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is writing \"don't do X\" in the prompt enough as access control?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. OWASP recommends enforcing authorization in downstream systems rather than relying on the model's judgment. Set permissions in the database, file, and mail systems."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can an AI Agent use a shared admin account?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Not recommended. OWASP recommends acting in the user's own context with minimally scoped credentials, so the agent cannot see or do more than the user is allowed to."
-          }
-        }
-      ]
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://thinkbigtw.com/en/qa/ai-agent-permissions/#article",
+   "headline": "How Should AI Agent Permissions Be Set, and Which Actions Must a Person Approve?",
+   "description": "Set AI Agent permissions by least privilege: each AI Agent gets only the tools, data, and accounts its job needs, and sending externally, spending, deleting, or changing production data happens only after a person approves. Based on OWASP LLM06 and the MCP security best practices, this page gives a sample permission table and six setup steps.",
+   "keywords": "AI agent permissions, are AI agents safe, AI agent security, least privilege, human in the loop approval, excessive agency, MCP permissions, Think BIG",
+   "author": {
+    "@type": "Organization",
+    "name": "Think BIG Q&A Library",
+    "url": "https://thinkbigtw.com/en/qa/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://thinkbigtw.com/#organization",
+    "name": "Think BIG Make it Real CO., LTD.",
+    "url": "https://thinkbigtw.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
     }
-  ]
-}</script>
+   },
+   "datePublished": "2026-10-19T12:00:00+08:00",
+   "dateModified": "2026-10-19T12:00:00+08:00",
+   "url": "https://thinkbigtw.com/en/qa/ai-agent-permissions/",
+   "mainEntityOfPage": "https://thinkbigtw.com/en/qa/ai-agent-permissions/",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "Q&A Library",
+    "url": "https://thinkbigtw.com/en/qa/"
+   },
+   "citation": [
+    "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+    "https://modelcontextprotocol.io/specification/2025-11-25/basic/security_best_practices",
+    "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://thinkbigtw.com/en/qa/ai-agent-permissions/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How Should AI Agent Permissions Be Set, and Which Actions Must a Person Approve?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Use least privilege. Each AI Agent gets only the tools, data, and accounts its job needs, and read-only wherever possible. Any action that sends externally, spends money, deletes, or changes production data runs only after a designated person approves. Permissions must be enforced by the systems themselves, not by writing \"don't do this\" in a prompt. Who approves: the owner of each system or data source the agent touches signs off its permissions; high-impact actions need a named person to approve each run."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is \"excessive agency\" in AI Agents?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "OWASP LLM06:2025 describes it as a system letting an AI take damaging actions when its output is wrong, ambiguous, or manipulated. The causes are excessive functionality, excessive permissions, and excessive autonomy."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which AI Agent actions must a person approve?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sending externally, spending money, deleting, changing production systems, and anything involving personal data or commitments to outsiders should pause until a designated person confirms."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is writing \"don't do X\" in the prompt enough as access control?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. OWASP recommends enforcing authorization in downstream systems rather than relying on the model's judgment. Set permissions in the database, file, and mail systems."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can an AI Agent use a shared admin account?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not recommended. OWASP recommends acting in the user's own context with minimally scoped credentials, so the agent cannot see or do more than the user is allowed to."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://thinkbigtw.com/en/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Q&A Library",
+     "item": "https://thinkbigtw.com/en/qa/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "AI Agent permissions and human approval",
+     "item": "https://thinkbigtw.com/en/qa/ai-agent-permissions/"
+    }
+   ]
+  }
+ ]
+}
+</script>
 <style>
   :root{--bg:#f3f3ef;--card:#fbfbf8;--ink:#1a211f;--ink-soft:#5a635f;--line:#daded7;--accent:#1f5f5b;--accent-soft:#e3ece9;--gold:#9a7b35;--serif:'Noto Serif TC',Georgia,serif;--sans:'Noto Sans TC','Helvetica Neue',Arial,sans-serif;}
   @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13181a;--card:#1b2224;--ink:#e7ece9;--ink-soft:#97a09b;--line:#2b3335;--accent:#5cb8af;--accent-soft:#1d2e2d;--gold:#c6a862;color-scheme:dark;}}
@@ -235,7 +194,7 @@
     <span class="cat">Building AI Agents</span>
     <span class="no">TB05</span>
   </div>
-  <h1 class="q">How Should AI Agent Permissions Be Set, and Which Actions Must a Person Approve?</h1><p class="note">Think BIG 編輯部</p>
+  <h1 class="q">How Should AI Agent Permissions Be Set, and Which Actions Must a Person Approve?</h1>
   <p class="byline">Think BIG Q&amp;A Library&nbsp;&nbsp;·&nbsp;&nbsp;<time datetime="2026-10-19T12:00:00+08:00">2026-10-19</time>
     &nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://thinkbigtw.com/library/qa/ai-agent-permissions/" hreflang="zh-Hant-TW" style="color:var(--ink-soft)">中文</a></p>
 

@@ -29,160 +29,119 @@
 <meta name="twitter:title" content="Air-Gapped Local LLM Setup &amp; Offline Updates | Think BIG">
 <meta name="twitter:description" content="Air-gapped local LLM setup: a downloaded model runs without internet. A guide to offline deployment, update procedures, and dependency verification.">
 <meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://thinkbigtw.com/#organization",
-      "name": "Think BIG",
-      "url": "https://thinkbigtw.com/",
-      "logo": {
-        "@type": "ImageObject",
-        "@id": "https://thinkbigtw.com/#logo",
-        "url": "https://thinkbigtw.com/images/logo-nobg.png",
-        "width": 1254,
-        "height": 1254
-      },
-      "address": {
-        "@type": "PostalAddress",
-        "addressCountry": "TW"
-      },
-      "areaServed": "Worldwide"
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://thinkbigtw.com/#website",
-      "url": "https://thinkbigtw.com/",
-      "name": "Think BIG",
-      "inLanguage": "zh-Hant",
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      }
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://thinkbigtw.com/en/qa/offline-local-llm-updates/#webpage",
-      "url": "https://thinkbigtw.com/en/qa/offline-local-llm-updates/",
-      "name": "Air-Gapped Local LLM Setup & Offline Updates | Think BIG",
-      "description": "Air-gapped local LLM setup: a downloaded model runs without internet. A guide to offline deployment, update procedures, and dependency verification.",
-      "inLanguage": "zh-Hant",
-      "isPartOf": {
-        "@id": "https://thinkbigtw.com/#website"
-      },
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      },
-      "dateModified": "2026-12-23",
-      "breadcrumb": {
-        "@id": "https://thinkbigtw.com/en/qa/offline-local-llm-updates/#breadcrumb"
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://thinkbigtw.com/en/qa/offline-local-llm-updates/#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "首頁",
-          "item": "https://thinkbigtw.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Can a Local LLM Work Offline, and How Do You Update Models and Software in an Air-Gapped Environment?",
-          "item": "https://thinkbigtw.com/en/qa/offline-local-llm-updates/"
-        }
-      ]
-    },
-    {
-      "@type": "Organization",
-      "@id": "https://thinkbigtw.com/#editorial",
-      "name": "Think BIG 編輯部",
-      "parentOrganization": {
-        "@id": "https://thinkbigtw.com/#organization"
-      }
-    },
-    {
-      "@type": "Article",
-      "@id": "https://thinkbigtw.com/en/qa/offline-local-llm-updates/#article",
-      "headline": "Can a Local LLM Work Offline, and How Do You Update Models and Software in an Air-Gapped Environment?",
-      "description": "Air-gapped local LLM setup: a downloaded model runs without internet. A guide to offline deployment, update procedures, and dependency verification.",
-      "keywords": "Ollama offline, Ollama offline install, Ollama offline model install, local LLM offline, air-gapped AI, offline LLM updates, GGUF import, Think BIG",
-      "author": {
-        "@id": "https://thinkbigtw.com/#editorial"
-      },
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      },
-      "datePublished": "2026-12-23",
-      "dateModified": "2026-12-23",
-      "url": "https://thinkbigtw.com/en/qa/offline-local-llm-updates/",
-      "mainEntityOfPage": {
-        "@id": "https://thinkbigtw.com/en/qa/offline-local-llm-updates/#webpage"
-      },
-      "inLanguage": "zh-Hant",
-      "isPartOf": {
-        "@id": "https://thinkbigtw.com/enterprise/#webpage"
-      },
-      "citation": [
-        "https://docs.ollama.com/faq",
-        "https://docs.ollama.com/import",
-        "https://genai.owasp.org/llmrisk/llm032025-supply-chain/"
-      ],
-      "image": [
-        "https://thinkbigtw.com/assets/brand/thinkbig-og.jpg"
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://thinkbigtw.com/en/qa/offline-local-llm-updates/#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Can a Local LLM Work Offline, and How Do You Update Models and Software in an Air-Gapped Environment?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. After a model is downloaded to the machine, answering questions needs no network. Truly offline operation takes three things: turning off cloud features (Ollama supports OLLAMA_NO_CLOUD=1), not applying automatic updates directly (Ollama on macOS and Windows downloads updates automatically), and changing updates to \"download, verify, and test on a connected machine, then move into the offline environment and install\"."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can Ollama run completely offline?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Once a model is downloaded, answering needs no network. To keep it from reaching the cloud, set `OLLAMA_NO_CLOUD=1` or `disable_ollama_cloud` in server.json; the trade-off is losing cloud models and web search."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How do you install a new model without internet?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Download the GGUF model file on a connected machine and check its hash, move it to the offline machine, create a Modelfile with `FROM /path/to/file.gguf`, and run `ollama create`."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Does Ollama update itself?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Per the official FAQ, the macOS and Windows versions download updates automatically and apply them when you choose \"Restart to update\"; on Linux you rerun the install script. For production, pin the version and update only after testing."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How do you confirm a local model makes no outbound connections?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Run a real Q&A test with outbound connections blocked at the firewall, and check connection logs for any unexpected outbound traffic."
-          }
-        }
-      ]
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://thinkbigtw.com/en/qa/offline-local-llm-updates/#article",
+   "headline": "Can a Local LLM Work Offline, and How Do You Update Models and Software in an Air-Gapped Environment?",
+   "description": "Yes. Once a model is downloaded, answering questions needs no network. To be truly offline, turn off cloud features, do not apply automatic updates directly, and download, hash-check, and test updates on a connected machine before moving them in. Using Ollama's official documentation, this page lists the settings and a five-step offline update process.",
+   "keywords": "Ollama offline, Ollama offline install, Ollama offline model install, local LLM offline, air-gapped AI, offline LLM updates, GGUF import, Think BIG",
+   "author": {
+    "@type": "Organization",
+    "name": "Think BIG Q&A Library",
+    "url": "https://thinkbigtw.com/en/qa/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://thinkbigtw.com/#organization",
+    "name": "Think BIG Make it Real CO., LTD.",
+    "url": "https://thinkbigtw.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
     }
-  ]
-}</script>
+   },
+   "datePublished": "2026-10-19T12:00:00+08:00",
+   "dateModified": "2026-10-19T12:00:00+08:00",
+   "url": "https://thinkbigtw.com/en/qa/offline-local-llm-updates/",
+   "mainEntityOfPage": "https://thinkbigtw.com/en/qa/offline-local-llm-updates/",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "Q&A Library",
+    "url": "https://thinkbigtw.com/en/qa/"
+   },
+   "citation": [
+    "https://docs.ollama.com/faq",
+    "https://docs.ollama.com/import",
+    "https://genai.owasp.org/llmrisk/llm032025-supply-chain/"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://thinkbigtw.com/en/qa/offline-local-llm-updates/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Can a Local LLM Work Offline, and How Do You Update Models and Software in an Air-Gapped Environment?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. After a model is downloaded to the machine, answering questions needs no network. Truly offline operation takes three things: turning off cloud features (Ollama supports OLLAMA_NO_CLOUD=1), not applying automatic updates directly (Ollama on macOS and Windows downloads updates automatically), and changing updates to \"download, verify, and test on a connected machine, then move into the offline environment and install\"."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can Ollama run completely offline?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Once a model is downloaded, answering needs no network. To keep it from reaching the cloud, set `OLLAMA_NO_CLOUD=1` or `disable_ollama_cloud` in server.json; the trade-off is losing cloud models and web search."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do you install a new model without internet?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Download the GGUF model file on a connected machine and check its hash, move it to the offline machine, create a Modelfile with `FROM /path/to/file.gguf`, and run `ollama create`."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does Ollama update itself?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Per the official FAQ, the macOS and Windows versions download updates automatically and apply them when you choose \"Restart to update\"; on Linux you rerun the install script. For production, pin the version and update only after testing."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do you confirm a local model makes no outbound connections?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Run a real Q&A test with outbound connections blocked at the firewall, and check connection logs for any unexpected outbound traffic."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://thinkbigtw.com/en/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Q&A Library",
+     "item": "https://thinkbigtw.com/en/qa/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Running and updating local LLMs offline",
+     "item": "https://thinkbigtw.com/en/qa/offline-local-llm-updates/"
+    }
+   ]
+  }
+ ]
+}
+</script>
 <style>
   :root{--bg:#f3f3ef;--card:#fbfbf8;--ink:#1a211f;--ink-soft:#5a635f;--line:#daded7;--accent:#1f5f5b;--accent-soft:#e3ece9;--gold:#9a7b35;--serif:'Noto Serif TC',Georgia,serif;--sans:'Noto Sans TC','Helvetica Neue',Arial,sans-serif;}
   @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13181a;--card:#1b2224;--ink:#e7ece9;--ink-soft:#97a09b;--line:#2b3335;--accent:#5cb8af;--accent-soft:#1d2e2d;--gold:#c6a862;color-scheme:dark;}}
@@ -235,7 +194,7 @@
     <span class="cat">Local LLMs</span>
     <span class="no">TB08</span>
   </div>
-  <h1 class="q">Can a Local LLM Work Offline, and How Do You Update Models and Software in an Air-Gapped Environment?</h1><p class="note">Think BIG 編輯部</p>
+  <h1 class="q">Can a Local LLM Work Offline, and How Do You Update Models and Software in an Air-Gapped Environment?</h1>
   <p class="byline">Think BIG Q&amp;A Library&nbsp;&nbsp;·&nbsp;&nbsp;<time datetime="2026-10-19T12:00:00+08:00">2026-10-19</time>
     &nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://thinkbigtw.com/library/qa/offline-local-llm-updates/" hreflang="zh-Hant-TW" style="color:var(--ink-soft)">中文</a></p>
 

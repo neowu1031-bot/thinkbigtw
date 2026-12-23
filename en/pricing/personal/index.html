@@ -29,73 +29,33 @@
       "@type": "Organization",
       "@id": "https://thinkbigtw.com/#organization",
       "name": "Think BIG",
-      "url": "https://thinkbigtw.com/",
-      "logo": {
-        "@type": "ImageObject",
-        "@id": "https://thinkbigtw.com/#logo",
-        "url": "https://thinkbigtw.com/images/logo-nobg.png",
-        "width": 1254,
-        "height": 1254
-      },
-      "address": {
-        "@type": "PostalAddress",
-        "addressCountry": "TW"
-      },
-      "areaServed": "Worldwide"
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://thinkbigtw.com/#website",
-      "url": "https://thinkbigtw.com/",
-      "name": "Think BIG",
-      "inLanguage": "zh-Hant",
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      }
+      "legalName": "Think BIG Make it Real CO., LTD.",
+      "url": "https://thinkbigtw.com/"
     },
     {
       "@type": "WebPage",
       "@id": "https://thinkbigtw.com/en/pricing/personal/#webpage",
       "url": "https://thinkbigtw.com/en/pricing/personal/",
       "name": "Personal Plans | Single Agent / Dual Agent / Annual | Think BIG",
-      "description": "Four personal plans, two of them annual: Single Agent (OpenClaw primary; Hermes also available), Dual Agent (MCP memory sync + collaboration meeting room), Premier Annual and Flagship Annual (dedicated engineer for the full year, 48-hour repair SLA). Remote installation by engineers based in Taiwan.",
-      "inLanguage": "zh-Hant",
-      "isPartOf": {
-        "@id": "https://thinkbigtw.com/#website"
-      },
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      },
-      "dateModified": "2026-12-23",
+      "description": "Four personal plans, two of them annual: Single Agent, Dual Agent with MCP memory sync, Premier Annual and Flagship Annual. Remote installation by our AI agent engineering team, led by NEO, our founder.",
+      "inLanguage": "en",
+      "isPartOf": {"@id": "https://thinkbigtw.com/#website"},
+      "publisher": {"@id": "https://thinkbigtw.com/#organization"},
+      "dateModified": "2026-11-10",
       "breadcrumb": {
-        "@id": "https://thinkbigtw.com/en/pricing/personal/#breadcrumb"
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://thinkbigtw.com/en/"},
+          {"@type": "ListItem", "position": 2, "name": "Plans and Pricing", "item": "https://thinkbigtw.com/en/pricing/"},
+          {"@type": "ListItem", "position": 3, "name": "Personal use", "item": "https://thinkbigtw.com/en/pricing/personal/"}
+        ]
       }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://thinkbigtw.com/en/pricing/personal/#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "首頁",
-          "item": "https://thinkbigtw.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Personal AI Agent Plans Single Agent, Dual Agent, and Annual",
-          "item": "https://thinkbigtw.com/en/pricing/personal/"
-        }
-      ]
     },
     {
       "@type": "Service",
       "name": "Personal AI Agent Plans",
       "serviceType": "Personal AI Agent remote installation and annual operations",
-      "provider": {
-        "@id": "https://thinkbigtw.com/#organization"
-      },
+      "provider": {"@id": "https://thinkbigtw.com/#organization"},
       "areaServed": "Worldwide",
       "description": "Four personal plans for individuals, two of them annual: Single Agent (OpenClaw or Hermes), Dual Agent with MCP memory sync and collaboration meeting room, and Premier Annual and Flagship Annual with dedicated full-year operations.",
       "url": "https://thinkbigtw.com/en/pricing/personal/"

@@ -29,161 +29,126 @@
 <meta name="twitter:title" content="本地模型看得懂圖片嗎？多模態 AI 在公司的用途與限制｜問答圖書館｜Think BIG">
 <meta name="twitter:description" content="本地模型要能處理圖片，須支援影像輸入並有相容執行環境。先從可核對的圖片任務測試，再處理數字、權限與後續動作。">
 <meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://thinkbigtw.com/#organization",
-      "name": "Think BIG",
-      "url": "https://thinkbigtw.com/",
-      "logo": {
-        "@type": "ImageObject",
-        "@id": "https://thinkbigtw.com/#logo",
-        "url": "https://thinkbigtw.com/images/logo-nobg.png",
-        "width": 1254,
-        "height": 1254
-      },
-      "address": {
-        "@type": "PostalAddress",
-        "addressCountry": "TW"
-      },
-      "areaServed": "Worldwide"
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://thinkbigtw.com/#website",
-      "url": "https://thinkbigtw.com/",
-      "name": "Think BIG",
-      "inLanguage": "zh-Hant",
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      }
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://thinkbigtw.com/library/qa/multimodal-local-llm/#webpage",
-      "url": "https://thinkbigtw.com/library/qa/multimodal-local-llm/",
-      "name": "本地模型看得懂圖片嗎？多模態 AI 在公司的用途與限制｜問答圖書館｜Think BIG",
-      "description": "本地模型要能處理圖片，須支援影像輸入並有相容執行環境。先從可核對的圖片任務測試，再處理數字、權限與後續動作。",
-      "inLanguage": "zh-Hant",
-      "isPartOf": {
-        "@id": "https://thinkbigtw.com/#website"
-      },
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      },
-      "dateModified": "2026-12-23",
-      "breadcrumb": {
-        "@id": "https://thinkbigtw.com/library/qa/multimodal-local-llm/#breadcrumb"
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://thinkbigtw.com/library/qa/multimodal-local-llm/#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "首頁",
-          "item": "https://thinkbigtw.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "本地模型看得懂圖片嗎？多模態 AI 在公司的用途與限制",
-          "item": "https://thinkbigtw.com/library/qa/multimodal-local-llm/"
-        }
-      ]
-    },
-    {
-      "@type": "Organization",
-      "@id": "https://thinkbigtw.com/#editorial",
-      "name": "Think BIG 編輯部",
-      "parentOrganization": {
-        "@id": "https://thinkbigtw.com/#organization"
-      }
-    },
-    {
-      "@type": "Article",
-      "@id": "https://thinkbigtw.com/library/qa/multimodal-local-llm/#article",
-      "headline": "本地模型看得懂圖片嗎？多模態 AI 在公司的用途與限制",
-      "description": "本地模型要能處理圖片，須支援影像輸入並有相容執行環境。先從可核對的圖片任務測試，再處理數字、權限與後續動作。",
-      "keywords": "本地多模態模型, VLM, AI 圖片理解, 文件影像問答, Think BIG",
-      "author": {
-        "@id": "https://thinkbigtw.com/#editorial"
-      },
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      },
-      "datePublished": "2026-12-23",
-      "dateModified": "2026-12-23",
-      "url": "https://thinkbigtw.com/library/qa/multimodal-local-llm/",
-      "mainEntityOfPage": {
-        "@id": "https://thinkbigtw.com/library/qa/multimodal-local-llm/#webpage"
-      },
-      "inLanguage": "zh-Hant",
-      "isPartOf": {
-        "@id": "https://thinkbigtw.com/enterprise/#webpage"
-      },
-      "citation": [
-        "https://huggingface.co/docs/transformers/tasks/image_text_to_text",
-        "https://huggingface.co/docs/transformers/tasks/document_question_answering",
-        "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
-        "https://thinkbigtw.com/trust/"
-      ],
-      "image": [
-        "https://thinkbigtw.com/assets/brand/thinkbig-og.jpg"
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://thinkbigtw.com/library/qa/multimodal-local-llm/#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "本地模型看得懂圖片嗎？多模態 AI 在公司的用途與限制",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "可以，但要選支援影像輸入的模型，並搭配相容的本地執行環境；只有文字功能的模型，不能因為裝在公司電腦就直接看圖。多模態模型可以把圖片與文字問題一起作為輸入，實際辨識品質仍需用公司的資料測試。看懂大意和準確讀出欄位，是不同的驗收要求。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "有上傳圖片按鈕就是多模態嗎？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "還要確認實際模型和前處理，介面可能先做文字辨識。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "可以直接拿辨識數字做決策嗎？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "建議先逐欄驗收符號、單位與列的位置，重要結果保留人工覆核。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "圖片也會有提示注入嗎？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "依 OWASP，多模態內容可能夾帶指令，仍要用工具權限限制後續動作。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "文字模型跑得動，影像也可以嗎？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "不能直接推定。要用選定模型、圖片與同時使用情境測試設備。"
-          }
-        }
-      ]
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://thinkbigtw.com/library/qa/multimodal-local-llm/#article",
+   "headline": "本地模型看得懂圖片嗎？多模態 AI 在公司的用途與限制",
+   "description": "本地模型要能處理圖片，須支援影像輸入並有相容執行環境。先從可核對的圖片任務測試，再處理數字、權限與後續動作。",
+   "keywords": "本地多模態模型, VLM, AI 圖片理解, 文件影像問答, Think BIG",
+   "author": {
+    "@type": "Organization",
+    "name": "Think BIG 問答圖書館",
+    "url": "https://thinkbigtw.com/library/qa/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://thinkbigtw.com/#organization",
+    "name": "大想成業有限公司",
+    "url": "https://thinkbigtw.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
     }
-  ]
-}</script>
+   },
+   "datePublished": "2026-11-27T16:00:00+08:00",
+   "dateModified": "2026-11-27T16:00:00+08:00",
+   "url": "https://thinkbigtw.com/library/qa/multimodal-local-llm/",
+   "mainEntityOfPage": "https://thinkbigtw.com/library/qa/multimodal-local-llm/",
+   "inLanguage": "zh-Hant-TW",
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "問答圖書館",
+    "url": "https://thinkbigtw.com/library/qa/"
+   },
+   "citation": [
+    "https://huggingface.co/docs/transformers/tasks/image_text_to_text",
+    "https://huggingface.co/docs/transformers/tasks/document_question_answering",
+    "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+    "https://thinkbigtw.com/trust/"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://thinkbigtw.com/library/qa/multimodal-local-llm/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "本地模型看得懂圖片嗎？多模態 AI 在公司的用途與限制",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "可以，但要選支援影像輸入的模型，並搭配相容的本地執行環境；只有文字功能的模型，不能因為裝在公司電腦就直接看圖。多模態模型可以把圖片與文字問題一起作為輸入，實際辨識品質仍需用公司的資料測試。看懂大意和準確讀出欄位，是不同的驗收要求。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "有上傳圖片按鈕就是多模態嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "還要確認實際模型和前處理，介面可能先做文字辨識。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "可以直接拿辨識數字做決策嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "建議先逐欄驗收符號、單位與列的位置，重要結果保留人工覆核。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "圖片也會有提示注入嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "依 OWASP，多模態內容可能夾帶指令，仍要用工具權限限制後續動作。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "文字模型跑得動，影像也可以嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "不能直接推定。要用選定模型、圖片與同時使用情境測試設備。"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "首頁",
+     "item": "https://thinkbigtw.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Library",
+     "item": "https://thinkbigtw.com/library/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "問答圖書館",
+     "item": "https://thinkbigtw.com/library/qa/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "本地多模態模型看圖的條件",
+     "item": "https://thinkbigtw.com/library/qa/multimodal-local-llm/"
+    }
+   ]
+  }
+ ]
+}
+</script>
 <style>
   :root{--bg:#f3f3ef;--card:#fbfbf8;--ink:#1a211f;--ink-soft:#5a635f;--line:#daded7;--accent:#1f5f5b;--accent-soft:#e3ece9;--gold:#9a7b35;--serif:'Noto Serif TC',Georgia,serif;--sans:'Noto Sans TC','Helvetica Neue',Arial,sans-serif;}
   @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13181a;--card:#1b2224;--ink:#e7ece9;--ink-soft:#97a09b;--line:#2b3335;--accent:#5cb8af;--accent-soft:#1d2e2d;--gold:#c6a862;color-scheme:dark;}}
@@ -236,7 +201,7 @@
     <span class="cat">本地大模型</span>
     <span class="no">TB45</span>
   </div>
-  <h1 class="q">本地模型看得懂圖片嗎？多模態 AI 在公司的用途與限制</h1><p class="note">Think BIG 編輯部</p>
+  <h1 class="q">本地模型看得懂圖片嗎？多模態 AI 在公司的用途與限制</h1>
   <p class="byline">Think BIG 問答圖書館　·　<time datetime="2026-11-27T16:00:00+08:00">2026 年 11 月 27 日　星期五</time>
     ·　<a href="https://thinkbigtw.com/en/qa/multimodal-local-llm/" hreflang="en" style="color:var(--ink-soft)">English</a></p>
 

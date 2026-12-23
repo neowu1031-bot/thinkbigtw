@@ -29,160 +29,125 @@
 <meta name="twitter:title" content="AI Agent 可以幫你操作瀏覽器和電腦嗎？要注意哪些風險｜問答圖書館｜Think BIG">
 <meta name="twitter:description" content="AI Agent 可透過工具操作瀏覽器或桌面，但網頁內容、登入權限與誤操作都可能帶來風險。從隔離環境、最小權限和送出前核准開始設計。">
 <meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://thinkbigtw.com/#organization",
-      "name": "Think BIG",
-      "url": "https://thinkbigtw.com/",
-      "logo": {
-        "@type": "ImageObject",
-        "@id": "https://thinkbigtw.com/#logo",
-        "url": "https://thinkbigtw.com/images/logo-nobg.png",
-        "width": 1254,
-        "height": 1254
-      },
-      "address": {
-        "@type": "PostalAddress",
-        "addressCountry": "TW"
-      },
-      "areaServed": "Worldwide"
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://thinkbigtw.com/#website",
-      "url": "https://thinkbigtw.com/",
-      "name": "Think BIG",
-      "inLanguage": "zh-Hant",
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      }
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://thinkbigtw.com/library/qa/computer-use-agent-risks/#webpage",
-      "url": "https://thinkbigtw.com/library/qa/computer-use-agent-risks/",
-      "name": "AI Agent 可以幫你操作瀏覽器和電腦嗎？要注意哪些風險｜問答圖書館｜Think BIG",
-      "description": "AI Agent 可透過工具操作瀏覽器或桌面，但網頁內容、登入權限與誤操作都可能帶來風險。從隔離環境、最小權限和送出前核准開始設計。",
-      "inLanguage": "zh-Hant",
-      "isPartOf": {
-        "@id": "https://thinkbigtw.com/#website"
-      },
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      },
-      "dateModified": "2026-12-23",
-      "breadcrumb": {
-        "@id": "https://thinkbigtw.com/library/qa/computer-use-agent-risks/#breadcrumb"
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://thinkbigtw.com/library/qa/computer-use-agent-risks/#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "首頁",
-          "item": "https://thinkbigtw.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "AI Agent 可以幫你操作瀏覽器和電腦嗎？要注意哪些風險",
-          "item": "https://thinkbigtw.com/library/qa/computer-use-agent-risks/"
-        }
-      ]
-    },
-    {
-      "@type": "Organization",
-      "@id": "https://thinkbigtw.com/#editorial",
-      "name": "Think BIG 編輯部",
-      "parentOrganization": {
-        "@id": "https://thinkbigtw.com/#organization"
-      }
-    },
-    {
-      "@type": "Article",
-      "@id": "https://thinkbigtw.com/library/qa/computer-use-agent-risks/#article",
-      "headline": "AI Agent 可以幫你操作瀏覽器和電腦嗎？要注意哪些風險",
-      "description": "AI Agent 可透過工具操作瀏覽器或桌面，但網頁內容、登入權限與誤操作都可能帶來風險。從隔離環境、最小權限和送出前核准開始設計。",
-      "keywords": "computer use, AI 操作電腦, 瀏覽器 Agent, 提示注入, Think BIG",
-      "author": {
-        "@id": "https://thinkbigtw.com/#editorial"
-      },
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      },
-      "datePublished": "2026-12-23",
-      "dateModified": "2026-12-23",
-      "url": "https://thinkbigtw.com/library/qa/computer-use-agent-risks/",
-      "mainEntityOfPage": {
-        "@id": "https://thinkbigtw.com/library/qa/computer-use-agent-risks/#webpage"
-      },
-      "inLanguage": "zh-Hant",
-      "isPartOf": {
-        "@id": "https://thinkbigtw.com/enterprise/#webpage"
-      },
-      "citation": [
-        "https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool",
-        "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
-        "https://thinkbigtw.com/trust/"
-      ],
-      "image": [
-        "https://thinkbigtw.com/assets/brand/thinkbig-og.jpg"
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://thinkbigtw.com/library/qa/computer-use-agent-risks/#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "AI Agent 可以幫你操作瀏覽器和電腦嗎？要注意哪些風險",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "AI Agent 可以透過適當工具操作瀏覽器或桌面，例如查看畫面、點擊和輸入文字。能操作不表示適合直接取得員工的完整帳號與電腦權限；網頁或圖片中的內容也可能影響模型下一步。企業應先用隔離環境與測試帳號，分清楚可讀、可改及需人核准的動作。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "會聊天的 Agent 都能控制電腦嗎？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "不會只因能聊天就取得這項能力；要看工具、環境與授權。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "網頁要求上傳檔案，可以直接照做嗎？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "不應把頁面文字當成授權。應核對原任務、資料與目的地，再按規範核准。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "測試時可以用員工日常帳號嗎？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "本文建議先用隔離環境與低權限測試帳號，避免把日常資料一起暴露。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "地端模型操作網站，內容還會送出嗎？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "若操作外部服務，相關輸入與動作會送到該服務，需逐項確認。"
-          }
-        }
-      ]
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://thinkbigtw.com/library/qa/computer-use-agent-risks/#article",
+   "headline": "AI Agent 可以幫你操作瀏覽器和電腦嗎？要注意哪些風險",
+   "description": "AI Agent 可透過工具操作瀏覽器或桌面，但網頁內容、登入權限與誤操作都可能帶來風險。從隔離環境、最小權限和送出前核准開始設計。",
+   "keywords": "computer use, AI 操作電腦, 瀏覽器 Agent, 提示注入, Think BIG",
+   "author": {
+    "@type": "Organization",
+    "name": "Think BIG 問答圖書館",
+    "url": "https://thinkbigtw.com/library/qa/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://thinkbigtw.com/#organization",
+    "name": "大想成業有限公司",
+    "url": "https://thinkbigtw.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
     }
-  ]
-}</script>
+   },
+   "datePublished": "2026-11-10T16:00:00+08:00",
+   "dateModified": "2026-11-10T16:00:00+08:00",
+   "url": "https://thinkbigtw.com/library/qa/computer-use-agent-risks/",
+   "mainEntityOfPage": "https://thinkbigtw.com/library/qa/computer-use-agent-risks/",
+   "inLanguage": "zh-Hant-TW",
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "問答圖書館",
+    "url": "https://thinkbigtw.com/library/qa/"
+   },
+   "citation": [
+    "https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool",
+    "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+    "https://thinkbigtw.com/trust/"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://thinkbigtw.com/library/qa/computer-use-agent-risks/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "AI Agent 可以幫你操作瀏覽器和電腦嗎？要注意哪些風險",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "AI Agent 可以透過適當工具操作瀏覽器或桌面，例如查看畫面、點擊和輸入文字。能操作不表示適合直接取得員工的完整帳號與電腦權限；網頁或圖片中的內容也可能影響模型下一步。企業應先用隔離環境與測試帳號，分清楚可讀、可改及需人核准的動作。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "會聊天的 Agent 都能控制電腦嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "不會只因能聊天就取得這項能力；要看工具、環境與授權。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "網頁要求上傳檔案，可以直接照做嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "不應把頁面文字當成授權。應核對原任務、資料與目的地，再按規範核准。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "測試時可以用員工日常帳號嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "本文建議先用隔離環境與低權限測試帳號，避免把日常資料一起暴露。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "地端模型操作網站，內容還會送出嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "若操作外部服務，相關輸入與動作會送到該服務，需逐項確認。"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "首頁",
+     "item": "https://thinkbigtw.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Library",
+     "item": "https://thinkbigtw.com/library/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "問答圖書館",
+     "item": "https://thinkbigtw.com/library/qa/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "AI 操作電腦的能力與風險",
+     "item": "https://thinkbigtw.com/library/qa/computer-use-agent-risks/"
+    }
+   ]
+  }
+ ]
+}
+</script>
 <style>
   :root{--bg:#f3f3ef;--card:#fbfbf8;--ink:#1a211f;--ink-soft:#5a635f;--line:#daded7;--accent:#1f5f5b;--accent-soft:#e3ece9;--gold:#9a7b35;--serif:'Noto Serif TC',Georgia,serif;--sans:'Noto Sans TC','Helvetica Neue',Arial,sans-serif;}
   @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13181a;--card:#1b2224;--ink:#e7ece9;--ink-soft:#97a09b;--line:#2b3335;--accent:#5cb8af;--accent-soft:#1d2e2d;--gold:#c6a862;color-scheme:dark;}}
@@ -235,7 +200,7 @@
     <span class="cat">企業資安</span>
     <span class="no">TB28</span>
   </div>
-  <h1 class="q">AI Agent 可以幫你操作瀏覽器和電腦嗎？要注意哪些風險</h1><p class="note">Think BIG 編輯部</p>
+  <h1 class="q">AI Agent 可以幫你操作瀏覽器和電腦嗎？要注意哪些風險</h1>
   <p class="byline">Think BIG 問答圖書館　·　<time datetime="2026-11-10T16:00:00+08:00">2026 年 11 月 10 日　星期二</time>
     ·　<a href="https://thinkbigtw.com/en/qa/computer-use-agent-risks/" hreflang="en" style="color:var(--ink-soft)">English</a></p>
 

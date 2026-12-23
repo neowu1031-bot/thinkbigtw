@@ -28,143 +28,108 @@
 <meta name="twitter:title" content="地端 AI 資料真的完全不出公司嗎？｜Think BIG">
 <meta name="twitter:description" content="簡答：模型計算在本地，但訊息如果透過通訊平台傳送、文件存在雲端硬碟、查詢帶搜尋關鍵字，資料就可能離開公司網路。誠實說明各個環節。">
 <meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://thinkbigtw.com/#organization",
-      "name": "Think BIG",
-      "url": "https://thinkbigtw.com/",
-      "logo": {
-        "@type": "ImageObject",
-        "@id": "https://thinkbigtw.com/#logo",
-        "url": "https://thinkbigtw.com/images/logo-nobg.png",
-        "width": 1254,
-        "height": 1254
-      },
-      "address": {
-        "@type": "PostalAddress",
-        "addressCountry": "TW"
-      },
-      "areaServed": "Worldwide"
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://thinkbigtw.com/#website",
-      "url": "https://thinkbigtw.com/",
-      "name": "Think BIG",
-      "inLanguage": "zh-Hant",
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      }
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://thinkbigtw.com/library/qa/on-prem-ai-data-stays-local/#webpage",
-      "url": "https://thinkbigtw.com/library/qa/on-prem-ai-data-stays-local/",
-      "name": "地端 AI 資料真的完全不出公司嗎？｜Think BIG",
-      "description": "簡答：模型計算在本地，但訊息如果透過通訊平台傳送、文件存在雲端硬碟、查詢帶搜尋關鍵字，資料就可能離開公司網路。誠實說明各個環節。",
-      "inLanguage": "zh-Hant",
-      "isPartOf": {
-        "@id": "https://thinkbigtw.com/#website"
-      },
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      },
-      "dateModified": "2026-12-23",
-      "breadcrumb": {
-        "@id": "https://thinkbigtw.com/library/qa/on-prem-ai-data-stays-local/#breadcrumb"
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://thinkbigtw.com/library/qa/on-prem-ai-data-stays-local/#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "首頁",
-          "item": "https://thinkbigtw.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "地端 AI 資料真的完全不出公司嗎？",
-          "item": "https://thinkbigtw.com/library/qa/on-prem-ai-data-stays-local/"
-        }
-      ]
-    },
-    {
-      "@type": "Organization",
-      "@id": "https://thinkbigtw.com/#editorial",
-      "name": "Think BIG 編輯部",
-      "parentOrganization": {
-        "@id": "https://thinkbigtw.com/#organization"
-      }
-    },
-    {
-      "@type": "Article",
-      "@id": "https://thinkbigtw.com/library/qa/on-prem-ai-data-stays-local/#article",
-      "headline": "地端 AI 資料真的完全不出公司嗎？",
-      "description": "簡答：模型計算在本地，但訊息如果透過通訊平台傳送、文件存在雲端硬碟、查詢帶搜尋關鍵字，資料就可能離開公司網路。誠實說明各個環節。",
-      "keywords": "地端 AI, 資料主權, 資料外洩, 本地模型, 資料流向, Think BIG",
-      "author": {
-        "@id": "https://thinkbigtw.com/#editorial"
-      },
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      },
-      "datePublished": "2026-12-23",
-      "dateModified": "2026-12-23",
-      "url": "https://thinkbigtw.com/library/qa/on-prem-ai-data-stays-local/",
-      "mainEntityOfPage": {
-        "@id": "https://thinkbigtw.com/library/qa/on-prem-ai-data-stays-local/#webpage"
-      },
-      "inLanguage": "zh-Hant",
-      "isPartOf": {
-        "@id": "https://thinkbigtw.com/enterprise/#webpage"
-      },
-      "citation": [
-        "https://thinkbigtw.com/library/qa/rag-data-flow-cloud-vs-local/",
-        "https://thinkbigtw.com/guides/local-ai-data/"
-      ],
-      "image": [
-        "https://thinkbigtw.com/assets/brand/thinkbig-og.jpg"
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://thinkbigtw.com/library/qa/on-prem-ai-data-stays-local/#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "地端 AI 的資料真的完全不出公司嗎？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "不一定。模型本身在公司設備計算，員工輸入的問題不會送到模型廠商——這一點是正確的。但整個使用流程中有多個可能的資料出口：員工透過通訊平台（如 LINE、Teams）發訊息給 AI，訊息會先到通訊平台的伺服器；文件如果存在雲端硬碟，讀取時就要透過外部連線；AI 如果有網路搜尋能力，查詢關鍵字會送到搜尋服務。每個環節要分別管理。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "通訊平台會看到我們的 AI 對話內容嗎？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "取決於通訊平台的條款與架構。員工透過 LINE 或其他商業訊息平台傳訊息給 AI，訊息內容會先到該平台的伺服器再轉送給 AI。如果希望訊息不經過外部平台，需要使用公司內部部署的通訊介面，或透過直接的瀏覽器介面連 AI。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "要怎麼確認資料沒有出去？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "監控 AI 主機的出站流量，確認只有白名單內的外部連線（如軟體更新、授權驗證）。對每個整合的外部服務（通訊平台、雲端硬碟、搜尋）逐一確認其資料條款與傳輸路徑。稽核日誌留存有助於事後追查。"
-          }
-        }
-      ]
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://thinkbigtw.com/library/qa/on-prem-ai-data-stays-local/#article",
+   "headline": "地端 AI 資料真的完全不出公司嗎？",
+   "description": "模型計算在本地，但訊息透過通訊平台、文件放雲端硬碟、查詢帶搜尋關鍵字，各自需要個別管理。誠實說明各個環節。",
+   "keywords": "地端 AI, 資料主權, 資料外洩, 本地模型, 資料流向, Think BIG",
+   "author": {
+    "@type": "Organization",
+    "name": "Think BIG 問答圖書館",
+    "url": "https://thinkbigtw.com/library/qa/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://thinkbigtw.com/#organization",
+    "name": "大想成業有限公司",
+    "url": "https://thinkbigtw.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
     }
-  ]
-}</script>
+   },
+   "datePublished": "2026-12-10T12:00:00+08:00",
+   "dateModified": "2026-12-10T12:00:00+08:00",
+   "url": "https://thinkbigtw.com/library/qa/on-prem-ai-data-stays-local/",
+   "mainEntityOfPage": "https://thinkbigtw.com/library/qa/on-prem-ai-data-stays-local/",
+   "inLanguage": "zh-Hant-TW",
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "問答圖書館",
+    "url": "https://thinkbigtw.com/library/qa/"
+   },
+   "citation": [
+    "https://thinkbigtw.com/library/qa/rag-data-flow-cloud-vs-local/",
+    "https://thinkbigtw.com/guides/local-ai-data/"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://thinkbigtw.com/library/qa/on-prem-ai-data-stays-local/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "地端 AI 的資料真的完全不出公司嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "不一定。模型本身在公司設備計算，員工輸入的問題不會送到模型廠商——這一點是正確的。但整個使用流程中有多個可能的資料出口：員工透過通訊平台（如 LINE、Teams）發訊息給 AI，訊息會先到通訊平台的伺服器；文件如果存在雲端硬碟，讀取時就要透過外部連線；AI 如果有網路搜尋能力，查詢關鍵字會送到搜尋服務。每個環節要分別管理。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "通訊平台會看到我們的 AI 對話內容嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "取決於通訊平台的條款與架構。員工透過 LINE 或其他商業訊息平台傳訊息給 AI，訊息內容會先到該平台的伺服器再轉送給 AI。如果希望訊息不經過外部平台，需要使用公司內部部署的通訊介面，或透過直接的瀏覽器介面連 AI。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "要怎麼確認資料沒有出去？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "監控 AI 主機的出站流量，確認只有白名單內的外部連線（如軟體更新、授權驗證）。對每個整合的外部服務（通訊平台、雲端硬碟、搜尋）逐一確認其資料條款與傳輸路徑。稽核日誌留存有助於事後追查。"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "首頁",
+     "item": "https://thinkbigtw.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Library",
+     "item": "https://thinkbigtw.com/library/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "問答圖書館",
+     "item": "https://thinkbigtw.com/library/qa/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "地端 AI 資料真的完全不出公司嗎",
+     "item": "https://thinkbigtw.com/library/qa/on-prem-ai-data-stays-local/"
+    }
+   ]
+  }
+ ]
+}
+</script>
 <style>
   :root{--bg:#f3f3ef;--card:#fbfbf8;--ink:#1a211f;--ink-soft:#5a635f;--line:#daded7;--accent:#1f5f5b;--accent-soft:#e3ece9;--gold:#9a7b35;--serif:'Noto Serif TC',Georgia,serif;--sans:'Noto Sans TC','Helvetica Neue',Arial,sans-serif;}
   @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13181a;--card:#1b2224;--ink:#e7ece9;--ink-soft:#97a09b;--line:#2b3335;--accent:#5cb8af;--accent-soft:#1d2e2d;--gold:#c6a862;color-scheme:dark;}}
@@ -217,7 +182,7 @@
     <span class="cat">企業資安</span>
     <span class="no">TB50</span>
   </div>
-  <h1 class="q">地端 AI 資料真的完全不出公司嗎？</h1><p class="note">Think BIG 編輯部</p>
+  <h1 class="q">地端 AI 資料真的完全不出公司嗎？</h1>
   <p class="byline">Think BIG 問答圖書館　·　<time datetime="2026-12-10T12:00:00+08:00">2026 年 12 月 10 日　星期三</time></p>
 
   <section class="answer" aria-label="先說答案">

@@ -29,162 +29,121 @@
 <meta name="twitter:title" content="Local LLM Limitations &amp; When Cloud AI Is Better | Think BIG">
 <meta name="twitter:description" content="Local LLMs have real drawbacks: upfront hardware cost, capability gaps, and update overhead. A guide to when cloud AI is the better choice.">
 <meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://thinkbigtw.com/#organization",
-      "name": "Think BIG",
-      "url": "https://thinkbigtw.com/",
-      "logo": {
-        "@type": "ImageObject",
-        "@id": "https://thinkbigtw.com/#logo",
-        "url": "https://thinkbigtw.com/images/logo-nobg.png",
-        "width": 1254,
-        "height": 1254
-      },
-      "address": {
-        "@type": "PostalAddress",
-        "addressCountry": "TW"
-      },
-      "areaServed": "Worldwide"
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://thinkbigtw.com/#website",
-      "url": "https://thinkbigtw.com/",
-      "name": "Think BIG",
-      "inLanguage": "zh-Hant",
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      }
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://thinkbigtw.com/en/qa/local-llm-limitations/#webpage",
-      "url": "https://thinkbigtw.com/en/qa/local-llm-limitations/",
-      "name": "Local LLM Limitations & When Cloud AI Is Better | Think BIG",
-      "description": "Local LLMs have real drawbacks: upfront hardware cost, capability gaps, and update overhead. A guide to when cloud AI is the better choice.",
-      "inLanguage": "zh-Hant",
-      "isPartOf": {
-        "@id": "https://thinkbigtw.com/#website"
-      },
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      },
-      "dateModified": "2026-12-23",
-      "breadcrumb": {
-        "@id": "https://thinkbigtw.com/en/qa/local-llm-limitations/#breadcrumb"
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://thinkbigtw.com/en/qa/local-llm-limitations/#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "首頁",
-          "item": "https://thinkbigtw.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "What Are the Drawbacks of a Local LLM, and When Is the Cloud the Better Choice?",
-          "item": "https://thinkbigtw.com/en/qa/local-llm-limitations/"
-        }
-      ]
-    },
-    {
-      "@type": "Organization",
-      "@id": "https://thinkbigtw.com/#editorial",
-      "name": "Think BIG 編輯部",
-      "parentOrganization": {
-        "@id": "https://thinkbigtw.com/#organization"
-      }
-    },
-    {
-      "@type": "Article",
-      "@id": "https://thinkbigtw.com/en/qa/local-llm-limitations/#article",
-      "headline": "What Are the Drawbacks of a Local LLM, and When Is the Cloud the Better Choice?",
-      "description": "Local LLMs have real drawbacks: upfront hardware cost, capability gaps, and update overhead. A guide to when cloud AI is the better choice.",
-      "keywords": "local LLM drawbacks, on-premises AI disadvantages, local LLM limitations, on-premises vs cloud, when to use cloud AI, local model maintenance, AI security, Think BIG",
-      "author": {
-        "@id": "https://thinkbigtw.com/#editorial"
-      },
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      },
-      "datePublished": "2026-12-23",
-      "dateModified": "2026-12-23",
-      "url": "https://thinkbigtw.com/en/qa/local-llm-limitations/",
-      "mainEntityOfPage": {
-        "@id": "https://thinkbigtw.com/en/qa/local-llm-limitations/#webpage"
-      },
-      "inLanguage": "zh-Hant",
-      "isPartOf": {
-        "@id": "https://thinkbigtw.com/enterprise/#webpage"
-      },
-      "citation": [
-        "https://hai.stanford.edu/ai-index/2025-ai-index-report",
-        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-40r4.pdf",
-        "https://genai.owasp.org/llm-top-10/",
-        "https://www.ey.gov.tw/Page/448DE008087A1971/40c1a925-121d-4b6b-8f40-7e9e1a5401f2",
-        "https://www.ey.gov.tw/File/CAE5B756153299FD?A=C"
-      ],
-      "image": [
-        "https://thinkbigtw.com/assets/brand/thinkbig-og.jpg"
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://thinkbigtw.com/en/qa/local-llm-limitations/#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "What Are the Drawbacks of a Local LLM, and When Is the Cloud the Better Choice?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Local LLMs have five drawbacks to face honestly: hardware must be bought upfront; capability usually trails the latest cloud models, because the models company hardware can run are usually smaller than the largest ones; someone must maintain, update, and monitor the system; and when usage is low or uneven, the hardware sits idle and the cost is hard to justify; and power, cooling, floor space, hardware depreciation and replacement, and backup and disaster recovery all become the company's responsibility. Running on-premises also does not automatically solve prompt injection or permission settings. So when data may leave the company, usage is small, the newest capabilities are needed, or no one can maintain the system, the cloud is often the better fit; a common approach is to mix both according to data classification."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What are the drawbacks of a local LLM?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "There are five main ones: upfront hardware cost; capability that usually trails the latest cloud models; the need for someone to maintain, update, and monitor it; poor value when usage is low or uneven, because hardware capacity is fixed; and responsibility for power, cooling, space, hardware replacement, and backup and disaster recovery returning to the company. Running on-premises also does not automatically solve prompt injection or permission problems."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How far behind cloud models are local models?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "It depends on the task. Stanford's AI Index 2025 reports that the gap between open-weight and closed models on some benchmarks shrank from 8% to 1.7% in one year (2024 data), but company hardware usually cannot run the largest models, so test with the company's own questions to see the real gap."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "When is the cloud the better choice?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Usually when the data may leave the company, usage is small or still a trial, the newest capabilities are needed and local models tested short, no one can maintain the system, or demand is very uneven."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can on-premises and cloud be mixed?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. A common approach is to classify data: confidential and personal data go on-premises, general work goes to the cloud. Write the classification rules down so employees know which data may be sent to the cloud."
-          }
-        }
-      ]
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://thinkbigtw.com/en/qa/local-llm-limitations/#article",
+   "headline": "What Are the Drawbacks of a Local LLM, and When Is the Cloud the Better Choice?",
+   "description": "Local LLMs have five drawbacks to face honestly: upfront hardware cost, capability that usually trails the latest cloud models, the need for maintenance, poor value when usage is low or uneven, and asset responsibilities such as power, facilities, and backups returning to the company. Running on-premises also does not fix prompt injection or permission problems. This page covers why each drawback exists, how to reduce it, and when the cloud is the better fit.",
+   "keywords": "local LLM drawbacks, on-premises AI disadvantages, local LLM limitations, on-premises vs cloud, when to use cloud AI, local model maintenance, AI security, Think BIG",
+   "author": {
+    "@type": "Organization",
+    "name": "Think BIG Q&A Library",
+    "url": "https://thinkbigtw.com/en/qa/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://thinkbigtw.com/#organization",
+    "name": "Think BIG Make it Real CO., LTD.",
+    "url": "https://thinkbigtw.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
     }
-  ]
-}</script>
+   },
+   "datePublished": "2026-10-27T16:00:00+08:00",
+   "dateModified": "2026-10-27T16:00:00+08:00",
+   "url": "https://thinkbigtw.com/en/qa/local-llm-limitations/",
+   "mainEntityOfPage": "https://thinkbigtw.com/en/qa/local-llm-limitations/",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "Q&A Library",
+    "url": "https://thinkbigtw.com/en/qa/"
+   },
+   "citation": [
+    "https://hai.stanford.edu/ai-index/2025-ai-index-report",
+    "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-40r4.pdf",
+    "https://genai.owasp.org/llm-top-10/",
+    "https://www.ey.gov.tw/Page/448DE008087A1971/40c1a925-121d-4b6b-8f40-7e9e1a5401f2",
+    "https://www.ey.gov.tw/File/CAE5B756153299FD?A=C"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://thinkbigtw.com/en/qa/local-llm-limitations/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What Are the Drawbacks of a Local LLM, and When Is the Cloud the Better Choice?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Local LLMs have five drawbacks to face honestly: hardware must be bought upfront; capability usually trails the latest cloud models, because the models company hardware can run are usually smaller than the largest ones; someone must maintain, update, and monitor the system; and when usage is low or uneven, the hardware sits idle and the cost is hard to justify; and power, cooling, floor space, hardware depreciation and replacement, and backup and disaster recovery all become the company's responsibility. Running on-premises also does not automatically solve prompt injection or permission settings. So when data may leave the company, usage is small, the newest capabilities are needed, or no one can maintain the system, the cloud is often the better fit; a common approach is to mix both according to data classification."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What are the drawbacks of a local LLM?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "There are five main ones: upfront hardware cost; capability that usually trails the latest cloud models; the need for someone to maintain, update, and monitor it; poor value when usage is low or uneven, because hardware capacity is fixed; and responsibility for power, cooling, space, hardware replacement, and backup and disaster recovery returning to the company. Running on-premises also does not automatically solve prompt injection or permission problems."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How far behind cloud models are local models?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It depends on the task. Stanford's AI Index 2025 reports that the gap between open-weight and closed models on some benchmarks shrank from 8% to 1.7% in one year (2024 data), but company hardware usually cannot run the largest models, so test with the company's own questions to see the real gap."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "When is the cloud the better choice?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Usually when the data may leave the company, usage is small or still a trial, the newest capabilities are needed and local models tested short, no one can maintain the system, or demand is very uneven."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can on-premises and cloud be mixed?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. A common approach is to classify data: confidential and personal data go on-premises, general work goes to the cloud. Write the classification rules down so employees know which data may be sent to the cloud."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://thinkbigtw.com/en/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Q&A Library",
+     "item": "https://thinkbigtw.com/en/qa/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Drawbacks and limits of local LLMs",
+     "item": "https://thinkbigtw.com/en/qa/local-llm-limitations/"
+    }
+   ]
+  }
+ ]
+}
+</script>
 <style>
   :root{--bg:#f3f3ef;--card:#fbfbf8;--ink:#1a211f;--ink-soft:#5a635f;--line:#daded7;--accent:#1f5f5b;--accent-soft:#e3ece9;--gold:#9a7b35;--serif:'Noto Serif TC',Georgia,serif;--sans:'Noto Sans TC','Helvetica Neue',Arial,sans-serif;}
   @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13181a;--card:#1b2224;--ink:#e7ece9;--ink-soft:#97a09b;--line:#2b3335;--accent:#5cb8af;--accent-soft:#1d2e2d;--gold:#c6a862;color-scheme:dark;}}
@@ -237,7 +196,7 @@
     <span class="cat">Local LLMs</span>
     <span class="no">TB14</span>
   </div>
-  <h1 class="q">What Are the Drawbacks of a Local LLM, and When Is the Cloud the Better Choice?</h1><p class="note">Think BIG 編輯部</p>
+  <h1 class="q">What Are the Drawbacks of a Local LLM, and When Is the Cloud the Better Choice?</h1>
   <p class="byline">Think BIG Q&amp;A Library&nbsp;&nbsp;·&nbsp;&nbsp;<time datetime="2026-10-27T16:00:00+08:00">2026-10-27</time>
     &nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://thinkbigtw.com/library/qa/local-llm-limitations/" hreflang="zh-Hant-TW" style="color:var(--ink-soft)">中文</a></p>
 

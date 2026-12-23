@@ -29,162 +29,127 @@
 <meta name="twitter:title" content="AI 的 token 是什麼？為什麼字數上限不是用「字」算｜問答圖書館｜Think BIG">
 <meta name="twitter:description" content="token 是模型處理文字的單位，與中文字數、英文單字數沒有固定換算。工作使用要分清輸入、輸出和上下文，並用實際模型的 tokenizer 檢查。">
 <meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://thinkbigtw.com/#organization",
-      "name": "Think BIG",
-      "url": "https://thinkbigtw.com/",
-      "logo": {
-        "@type": "ImageObject",
-        "@id": "https://thinkbigtw.com/#logo",
-        "url": "https://thinkbigtw.com/images/logo-nobg.png",
-        "width": 1254,
-        "height": 1254
-      },
-      "address": {
-        "@type": "PostalAddress",
-        "addressCountry": "TW"
-      },
-      "areaServed": "Worldwide"
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://thinkbigtw.com/#website",
-      "url": "https://thinkbigtw.com/",
-      "name": "Think BIG",
-      "inLanguage": "zh-Hant",
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      }
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://thinkbigtw.com/library/qa/what-is-token/#webpage",
-      "url": "https://thinkbigtw.com/library/qa/what-is-token/",
-      "name": "AI 的 token 是什麼？為什麼字數上限不是用「字」算｜問答圖書館｜Think BIG",
-      "description": "token 是模型處理文字的單位，與中文字數、英文單字數沒有固定換算。工作使用要分清輸入、輸出和上下文，並用實際模型的 tokenizer 檢查。",
-      "inLanguage": "zh-Hant",
-      "isPartOf": {
-        "@id": "https://thinkbigtw.com/#website"
-      },
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      },
-      "dateModified": "2026-12-23",
-      "breadcrumb": {
-        "@id": "https://thinkbigtw.com/library/qa/what-is-token/#breadcrumb"
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://thinkbigtw.com/library/qa/what-is-token/#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "首頁",
-          "item": "https://thinkbigtw.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "AI 的 token 是什麼？為什麼字數上限不是用「字」算",
-          "item": "https://thinkbigtw.com/library/qa/what-is-token/"
-        }
-      ]
-    },
-    {
-      "@type": "Organization",
-      "@id": "https://thinkbigtw.com/#editorial",
-      "name": "Think BIG 編輯部",
-      "parentOrganization": {
-        "@id": "https://thinkbigtw.com/#organization"
-      }
-    },
-    {
-      "@type": "Article",
-      "@id": "https://thinkbigtw.com/library/qa/what-is-token/#article",
-      "headline": "AI 的 token 是什麼？為什麼字數上限不是用「字」算",
-      "description": "token 是模型處理文字的單位，與中文字數、英文單字數沒有固定換算。工作使用要分清輸入、輸出和上下文，並用實際模型的 tokenizer 檢查。",
-      "keywords": "token 是什麼, 上下文長度, AI 字數上限, 本地模型記憶體, Think BIG",
-      "author": {
-        "@id": "https://thinkbigtw.com/#editorial"
-      },
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      },
-      "datePublished": "2026-12-23",
-      "dateModified": "2026-12-23",
-      "url": "https://thinkbigtw.com/library/qa/what-is-token/",
-      "mainEntityOfPage": {
-        "@id": "https://thinkbigtw.com/library/qa/what-is-token/#webpage"
-      },
-      "inLanguage": "zh-Hant",
-      "isPartOf": {
-        "@id": "https://thinkbigtw.com/enterprise/#webpage"
-      },
-      "citation": [
-        "https://huggingface.co/docs/transformers/main/en/tokenizer_summary",
-        "https://huggingface.co/docs/transformers/main/en/llm_tutorial",
-        "https://docs.ollama.com/context-length",
-        "https://thinkbigtw.com/trust/",
-        "https://thinkbigtw.com/guides/local-ai-data/"
-      ],
-      "image": [
-        "https://thinkbigtw.com/assets/brand/thinkbig-og.jpg"
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://thinkbigtw.com/library/qa/what-is-token/#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "AI 的 token 是什麼？為什麼字數上限不是用「字」算",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "token 是模型處理文字時使用的單位，不等於一個中文字或一個英文單字。同一段文字換模型或換 tokenizer，切分結果可能不同，所以不能用固定字數比例判斷是否超過上限。工作上還要分清楚輸入長度、回答長度與整個上下文的限制。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "一個中文字等於一個 token 嗎？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "不能這樣換算。應用實際模型對應的 tokenizer 計算。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "輸出上限就是上下文上限嗎？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "不是同一個設定；新產生的回答與整個請求可用範圍要分別確認。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "上下文開越大越好嗎？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "應依工作測試。Ollama 說明較大上下文需要較多記憶體，不宜只看上限數字。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "機密文件可以貼到線上計數工具嗎？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "先確認公司的資料傳送規範；可評估在核准環境使用對應 tokenizer。"
-          }
-        }
-      ]
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://thinkbigtw.com/library/qa/what-is-token/#article",
+   "headline": "AI 的 token 是什麼？為什麼字數上限不是用「字」算",
+   "description": "token 是模型處理文字的單位，與中文字數、英文單字數沒有固定換算。工作使用要分清輸入、輸出和上下文，並用實際模型的 tokenizer 檢查。",
+   "keywords": "token 是什麼, 上下文長度, AI 字數上限, 本地模型記憶體, Think BIG",
+   "author": {
+    "@type": "Organization",
+    "name": "Think BIG 問答圖書館",
+    "url": "https://thinkbigtw.com/library/qa/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://thinkbigtw.com/#organization",
+    "name": "大想成業有限公司",
+    "url": "https://thinkbigtw.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
     }
-  ]
-}</script>
+   },
+   "datePublished": "2026-11-05T16:00:00+08:00",
+   "dateModified": "2026-11-05T16:00:00+08:00",
+   "url": "https://thinkbigtw.com/library/qa/what-is-token/",
+   "mainEntityOfPage": "https://thinkbigtw.com/library/qa/what-is-token/",
+   "inLanguage": "zh-Hant-TW",
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "問答圖書館",
+    "url": "https://thinkbigtw.com/library/qa/"
+   },
+   "citation": [
+    "https://huggingface.co/docs/transformers/main/en/tokenizer_summary",
+    "https://huggingface.co/docs/transformers/main/en/llm_tutorial",
+    "https://docs.ollama.com/context-length",
+    "https://thinkbigtw.com/trust/",
+    "https://thinkbigtw.com/guides/local-ai-data/"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://thinkbigtw.com/library/qa/what-is-token/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "AI 的 token 是什麼？為什麼字數上限不是用「字」算",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "token 是模型處理文字時使用的單位，不等於一個中文字或一個英文單字。同一段文字換模型或換 tokenizer，切分結果可能不同，所以不能用固定字數比例判斷是否超過上限。工作上還要分清楚輸入長度、回答長度與整個上下文的限制。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "一個中文字等於一個 token 嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "不能這樣換算。應用實際模型對應的 tokenizer 計算。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "輸出上限就是上下文上限嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "不是同一個設定；新產生的回答與整個請求可用範圍要分別確認。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "上下文開越大越好嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "應依工作測試。Ollama 說明較大上下文需要較多記憶體，不宜只看上限數字。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "機密文件可以貼到線上計數工具嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "先確認公司的資料傳送規範；可評估在核准環境使用對應 tokenizer。"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "首頁",
+     "item": "https://thinkbigtw.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Library",
+     "item": "https://thinkbigtw.com/library/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "問答圖書館",
+     "item": "https://thinkbigtw.com/library/qa/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "token 與上下文長度",
+     "item": "https://thinkbigtw.com/library/qa/what-is-token/"
+    }
+   ]
+  }
+ ]
+}
+</script>
 <style>
   :root{--bg:#f3f3ef;--card:#fbfbf8;--ink:#1a211f;--ink-soft:#5a635f;--line:#daded7;--accent:#1f5f5b;--accent-soft:#e3ece9;--gold:#9a7b35;--serif:'Noto Serif TC',Georgia,serif;--sans:'Noto Sans TC','Helvetica Neue',Arial,sans-serif;}
   @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13181a;--card:#1b2224;--ink:#e7ece9;--ink-soft:#97a09b;--line:#2b3335;--accent:#5cb8af;--accent-soft:#1d2e2d;--gold:#c6a862;color-scheme:dark;}}
@@ -237,7 +202,7 @@
     <span class="cat">AI 入門</span>
     <span class="no">TB23</span>
   </div>
-  <h1 class="q">AI 的 token 是什麼？為什麼字數上限不是用「字」算</h1><p class="note">Think BIG 編輯部</p>
+  <h1 class="q">AI 的 token 是什麼？為什麼字數上限不是用「字」算</h1>
   <p class="byline">Think BIG 問答圖書館　·　<time datetime="2026-11-05T16:00:00+08:00">2026 年 11 月 5 日　星期四</time>
     ·　<a href="https://thinkbigtw.com/en/qa/what-is-token/" hreflang="en" style="color:var(--ink-soft)">English</a></p>
 

@@ -29,161 +29,120 @@
 <meta name="twitter:title" content="RAG Access Control by Department: How-To Guide | Think BIG">
 <meta name="twitter:description" content="Enforce access at retrieval, not by trusting the AI: tag documents by department and scope queries so each team sees only its own data.">
 <meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://thinkbigtw.com/#organization",
-      "name": "Think BIG",
-      "url": "https://thinkbigtw.com/",
-      "logo": {
-        "@type": "ImageObject",
-        "@id": "https://thinkbigtw.com/#logo",
-        "url": "https://thinkbigtw.com/images/logo-nobg.png",
-        "width": 1254,
-        "height": 1254
-      },
-      "address": {
-        "@type": "PostalAddress",
-        "addressCountry": "TW"
-      },
-      "areaServed": "Worldwide"
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://thinkbigtw.com/#website",
-      "url": "https://thinkbigtw.com/",
-      "name": "Think BIG",
-      "inLanguage": "zh-Hant",
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      }
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://thinkbigtw.com/en/qa/rag-access-control-by-department/#webpage",
-      "url": "https://thinkbigtw.com/en/qa/rag-access-control-by-department/",
-      "name": "RAG Access Control by Department: How-To Guide | Think BIG",
-      "description": "Enforce access at retrieval, not by trusting the AI: tag documents by department and scope queries so each team sees only its own data.",
-      "inLanguage": "zh-Hant",
-      "isPartOf": {
-        "@id": "https://thinkbigtw.com/#website"
-      },
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      },
-      "dateModified": "2026-12-23",
-      "breadcrumb": {
-        "@id": "https://thinkbigtw.com/en/qa/rag-access-control-by-department/#breadcrumb"
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://thinkbigtw.com/en/qa/rag-access-control-by-department/#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "首頁",
-          "item": "https://thinkbigtw.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "When AI Searches Company Documents, How Do You Make Sure Each Department Sees Only Its Own Data?",
-          "item": "https://thinkbigtw.com/en/qa/rag-access-control-by-department/"
-        }
-      ]
-    },
-    {
-      "@type": "Organization",
-      "@id": "https://thinkbigtw.com/#editorial",
-      "name": "Think BIG 編輯部",
-      "parentOrganization": {
-        "@id": "https://thinkbigtw.com/#organization"
-      }
-    },
-    {
-      "@type": "Article",
-      "@id": "https://thinkbigtw.com/en/qa/rag-access-control-by-department/#article",
-      "headline": "When AI Searches Company Documents, How Do You Make Sure Each Department Sees Only Its Own Data?",
-      "description": "Enforce access at retrieval, not by trusting the AI: tag documents by department and scope queries so each team sees only its own data.",
-      "keywords": "RAG access control, AI knowledge base permissions, department permissions knowledge base, vector database permissions, RAG data leakage, AI document permissions, OWASP LLM08, Think BIG",
-      "author": {
-        "@id": "https://thinkbigtw.com/#editorial"
-      },
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      },
-      "datePublished": "2026-12-23",
-      "dateModified": "2026-12-23",
-      "url": "https://thinkbigtw.com/en/qa/rag-access-control-by-department/",
-      "mainEntityOfPage": {
-        "@id": "https://thinkbigtw.com/en/qa/rag-access-control-by-department/#webpage"
-      },
-      "inLanguage": "zh-Hant",
-      "isPartOf": {
-        "@id": "https://thinkbigtw.com/enterprise/#webpage"
-      },
-      "citation": [
-        "https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/",
-        "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
-        "https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/",
-        "https://thinkbigtw.com/enterprise/rag/"
-      ],
-      "image": [
-        "https://thinkbigtw.com/assets/brand/thinkbig-og.jpg"
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://thinkbigtw.com/en/qa/rag-access-control-by-department/#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "When AI Searches Company Documents, How Do You Make Sure Each Department Sees Only Its Own Data?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Enforce permissions at the retrieval step, not by relying on the AI's judgment. When indexing, tag each document with its department and the roles allowed to read it. When an employee asks a question, the system searches only documents that person may see, so restricted passages never reach the AI. Then verify with test questions for content the user must not see, confirming neither the answer nor the citations expose it."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can an AI knowledge base have department-level permissions?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Tag each passage with department and allowed roles when indexing, and search only the scope the asker may see, so restricted passages never reach the AI."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is telling the AI in the prompt not to reveal secrets enough?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. Once a restricted passage is retrieved into the context, the model has seen it and may reveal it by mistake or under prompt injection. The system must block it at retrieval."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is it safe for several departments to share one vector database?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Only with access control. OWASP LLM08:2025 warns that when multiple user groups share a vector database, data can leak between users, and recommends permission-aware stores with strict partitioning."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How do you confirm permissions actually work?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Use must-not-see tests: have an account without permission ask about restricted content and confirm neither the answer nor the citations expose it. Test again after staff changes and document withdrawals."
-          }
-        }
-      ]
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://thinkbigtw.com/en/qa/rag-access-control-by-department/#article",
+   "headline": "When AI Searches Company Documents, How Do You Make Sure Each Department Sees Only Its Own Data?",
+   "description": "Enforce permissions at the retrieval step, not by trusting the AI: tag documents with department and allowed roles when indexing, search only what the user may see, then verify with tests for content the user must not see. Based on OWASP LLM08:2025, this page gives four steps and three common gaps.",
+   "keywords": "RAG access control, AI knowledge base permissions, department permissions knowledge base, vector database permissions, RAG data leakage, AI document permissions, OWASP LLM08, Think BIG",
+   "author": {
+    "@type": "Organization",
+    "name": "Think BIG Q&A Library",
+    "url": "https://thinkbigtw.com/en/qa/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://thinkbigtw.com/#organization",
+    "name": "Think BIG Make it Real CO., LTD.",
+    "url": "https://thinkbigtw.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
     }
-  ]
-}</script>
+   },
+   "datePublished": "2026-10-19T12:00:00+08:00",
+   "dateModified": "2026-10-19T12:00:00+08:00",
+   "url": "https://thinkbigtw.com/en/qa/rag-access-control-by-department/",
+   "mainEntityOfPage": "https://thinkbigtw.com/en/qa/rag-access-control-by-department/",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "Q&A Library",
+    "url": "https://thinkbigtw.com/en/qa/"
+   },
+   "citation": [
+    "https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/",
+    "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+    "https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/",
+    "https://thinkbigtw.com/enterprise/rag/"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://thinkbigtw.com/en/qa/rag-access-control-by-department/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "When AI Searches Company Documents, How Do You Make Sure Each Department Sees Only Its Own Data?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Enforce permissions at the retrieval step, not by relying on the AI's judgment. When indexing, tag each document with its department and the roles allowed to read it. When an employee asks a question, the system searches only documents that person may see, so restricted passages never reach the AI. Then verify with test questions for content the user must not see, confirming neither the answer nor the citations expose it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can an AI knowledge base have department-level permissions?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Tag each passage with department and allowed roles when indexing, and search only the scope the asker may see, so restricted passages never reach the AI."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is telling the AI in the prompt not to reveal secrets enough?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Once a restricted passage is retrieved into the context, the model has seen it and may reveal it by mistake or under prompt injection. The system must block it at retrieval."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is it safe for several departments to share one vector database?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Only with access control. OWASP LLM08:2025 warns that when multiple user groups share a vector database, data can leak between users, and recommends permission-aware stores with strict partitioning."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do you confirm permissions actually work?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Use must-not-see tests: have an account without permission ask about restricted content and confirm neither the answer nor the citations expose it. Test again after staff changes and document withdrawals."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://thinkbigtw.com/en/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Q&A Library",
+     "item": "https://thinkbigtw.com/en/qa/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Department-level permissions for an AI knowledge base",
+     "item": "https://thinkbigtw.com/en/qa/rag-access-control-by-department/"
+    }
+   ]
+  }
+ ]
+}
+</script>
 <style>
   :root{--bg:#f3f3ef;--card:#fbfbf8;--ink:#1a211f;--ink-soft:#5a635f;--line:#daded7;--accent:#1f5f5b;--accent-soft:#e3ece9;--gold:#9a7b35;--serif:'Noto Serif TC',Georgia,serif;--sans:'Noto Sans TC','Helvetica Neue',Arial,sans-serif;}
   @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13181a;--card:#1b2224;--ink:#e7ece9;--ink-soft:#97a09b;--line:#2b3335;--accent:#5cb8af;--accent-soft:#1d2e2d;--gold:#c6a862;color-scheme:dark;}}
@@ -236,7 +195,7 @@
     <span class="cat">Building AI Agents</span>
     <span class="no">TB10</span>
   </div>
-  <h1 class="q">When AI Searches Company Documents, How Do You Make Sure Each Department Sees Only Its Own Data?</h1><p class="note">Think BIG 編輯部</p>
+  <h1 class="q">When AI Searches Company Documents, How Do You Make Sure Each Department Sees Only Its Own Data?</h1>
   <p class="byline">Think BIG Q&amp;A Library&nbsp;&nbsp;·&nbsp;&nbsp;<time datetime="2026-10-19T12:00:00+08:00">2026-10-19</time>
     &nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://thinkbigtw.com/library/qa/rag-access-control-by-department/" hreflang="zh-Hant-TW" style="color:var(--ink-soft)">中文</a></p>
 

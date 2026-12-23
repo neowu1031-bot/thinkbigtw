@@ -29,162 +29,127 @@
 <meta name="twitter:title" content="RAG 是什麼？讓 AI 查公司文件，跟直接問 AI 差在哪｜問答圖書館｜Think BIG">
 <meta name="twitter:description" content="RAG 是先檢索資料，再把相關內容交給模型回答的做法。認識文件整理、檢索、回答與權限的分工，也理解為什麼有引用仍要核對原文。">
 <meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://thinkbigtw.com/#organization",
-      "name": "Think BIG",
-      "url": "https://thinkbigtw.com/",
-      "logo": {
-        "@type": "ImageObject",
-        "@id": "https://thinkbigtw.com/#logo",
-        "url": "https://thinkbigtw.com/images/logo-nobg.png",
-        "width": 1254,
-        "height": 1254
-      },
-      "address": {
-        "@type": "PostalAddress",
-        "addressCountry": "TW"
-      },
-      "areaServed": "Worldwide"
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://thinkbigtw.com/#website",
-      "url": "https://thinkbigtw.com/",
-      "name": "Think BIG",
-      "inLanguage": "zh-Hant",
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      }
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://thinkbigtw.com/library/qa/what-is-rag/#webpage",
-      "url": "https://thinkbigtw.com/library/qa/what-is-rag/",
-      "name": "RAG 是什麼？讓 AI 查公司文件，跟直接問 AI 差在哪｜問答圖書館｜Think BIG",
-      "description": "RAG 是先檢索資料，再把相關內容交給模型回答的做法。認識文件整理、檢索、回答與權限的分工，也理解為什麼有引用仍要核對原文。",
-      "inLanguage": "zh-Hant",
-      "isPartOf": {
-        "@id": "https://thinkbigtw.com/#website"
-      },
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      },
-      "dateModified": "2026-12-23",
-      "breadcrumb": {
-        "@id": "https://thinkbigtw.com/library/qa/what-is-rag/#breadcrumb"
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://thinkbigtw.com/library/qa/what-is-rag/#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "首頁",
-          "item": "https://thinkbigtw.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "RAG 是什麼？讓 AI 查公司文件，跟直接問 AI 差在哪",
-          "item": "https://thinkbigtw.com/library/qa/what-is-rag/"
-        }
-      ]
-    },
-    {
-      "@type": "Organization",
-      "@id": "https://thinkbigtw.com/#editorial",
-      "name": "Think BIG 編輯部",
-      "parentOrganization": {
-        "@id": "https://thinkbigtw.com/#organization"
-      }
-    },
-    {
-      "@type": "Article",
-      "@id": "https://thinkbigtw.com/library/qa/what-is-rag/#article",
-      "headline": "RAG 是什麼？讓 AI 查公司文件，跟直接問 AI 差在哪",
-      "description": "RAG 是先檢索資料，再把相關內容交給模型回答的做法。認識文件整理、檢索、回答與權限的分工，也理解為什麼有引用仍要核對原文。",
-      "keywords": "RAG 是什麼, 檢索增強生成, 公司文件 AI, 企業知識庫, Think BIG",
-      "author": {
-        "@id": "https://thinkbigtw.com/#editorial"
-      },
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      },
-      "datePublished": "2026-12-23",
-      "dateModified": "2026-12-23",
-      "url": "https://thinkbigtw.com/library/qa/what-is-rag/",
-      "mainEntityOfPage": {
-        "@id": "https://thinkbigtw.com/library/qa/what-is-rag/#webpage"
-      },
-      "inLanguage": "zh-Hant",
-      "isPartOf": {
-        "@id": "https://thinkbigtw.com/enterprise/#webpage"
-      },
-      "citation": [
-        "https://arxiv.org/abs/2005.11401",
-        "https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview",
-        "https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/",
-        "https://thinkbigtw.com/trust/",
-        "https://thinkbigtw.com/guides/local-ai-data/"
-      ],
-      "image": [
-        "https://thinkbigtw.com/assets/brand/thinkbig-og.jpg"
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://thinkbigtw.com/library/qa/what-is-rag/#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "RAG 是什麼？讓 AI 查公司文件，跟直接問 AI 差在哪",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "RAG（檢索增強生成）是先從指定資料來源找相關內容，再把找到的內容交給模型產生回答。與只靠既有模型知識和當次對話相比，它多了查資料這一步。它適合讓回答參照公司文件，但文件是否找對、版本是否有效、使用者能不能看，都需要另外處理。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "RAG 是把公司資料重新訓練進模型嗎？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "本文介紹的是回答時檢索外部資料的應用模式，不以更新模型權重為必要條件。原始論文包含訓練設計，不能與所有企業實作畫上等號。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "有引用就能直接採用答案嗎？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "仍要確認引用內容是否支持答案，以及版本與適用範圍。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "所有公司文件都要放進去嗎？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "建議先選核准且版本清楚的小範圍資料，再測檢索與權限。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "RAG 可以搭配本地模型嗎？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "可以依系統架構配置；模型、檢索、文件解析與紀錄的處理位置要逐項確認。"
-          }
-        }
-      ]
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://thinkbigtw.com/library/qa/what-is-rag/#article",
+   "headline": "RAG 是什麼？讓 AI 查公司文件，跟直接問 AI 差在哪",
+   "description": "RAG 是先檢索資料，再把相關內容交給模型回答的做法。認識文件整理、檢索、回答與權限的分工，也理解為什麼有引用仍要核對原文。",
+   "keywords": "RAG 是什麼, 檢索增強生成, 公司文件 AI, 企業知識庫, Think BIG",
+   "author": {
+    "@type": "Organization",
+    "name": "Think BIG 問答圖書館",
+    "url": "https://thinkbigtw.com/library/qa/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://thinkbigtw.com/#organization",
+    "name": "大想成業有限公司",
+    "url": "https://thinkbigtw.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
     }
-  ]
-}</script>
+   },
+   "datePublished": "2026-11-04T16:00:00+08:00",
+   "dateModified": "2026-11-04T16:00:00+08:00",
+   "url": "https://thinkbigtw.com/library/qa/what-is-rag/",
+   "mainEntityOfPage": "https://thinkbigtw.com/library/qa/what-is-rag/",
+   "inLanguage": "zh-Hant-TW",
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "問答圖書館",
+    "url": "https://thinkbigtw.com/library/qa/"
+   },
+   "citation": [
+    "https://arxiv.org/abs/2005.11401",
+    "https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview",
+    "https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/",
+    "https://thinkbigtw.com/trust/",
+    "https://thinkbigtw.com/guides/local-ai-data/"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://thinkbigtw.com/library/qa/what-is-rag/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "RAG 是什麼？讓 AI 查公司文件，跟直接問 AI 差在哪",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "RAG（檢索增強生成）是先從指定資料來源找相關內容，再把找到的內容交給模型產生回答。與只靠既有模型知識和當次對話相比，它多了查資料這一步。它適合讓回答參照公司文件，但文件是否找對、版本是否有效、使用者能不能看，都需要另外處理。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "RAG 是把公司資料重新訓練進模型嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "本文介紹的是回答時檢索外部資料的應用模式，不以更新模型權重為必要條件。原始論文包含訓練設計，不能與所有企業實作畫上等號。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "有引用就能直接採用答案嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "仍要確認引用內容是否支持答案，以及版本與適用範圍。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "所有公司文件都要放進去嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "建議先選核准且版本清楚的小範圍資料，再測檢索與權限。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "RAG 可以搭配本地模型嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "可以依系統架構配置；模型、檢索、文件解析與紀錄的處理位置要逐項確認。"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "首頁",
+     "item": "https://thinkbigtw.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Library",
+     "item": "https://thinkbigtw.com/library/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "問答圖書館",
+     "item": "https://thinkbigtw.com/library/qa/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "RAG：先查文件，再回答",
+     "item": "https://thinkbigtw.com/library/qa/what-is-rag/"
+    }
+   ]
+  }
+ ]
+}
+</script>
 <style>
   :root{--bg:#f3f3ef;--card:#fbfbf8;--ink:#1a211f;--ink-soft:#5a635f;--line:#daded7;--accent:#1f5f5b;--accent-soft:#e3ece9;--gold:#9a7b35;--serif:'Noto Serif TC',Georgia,serif;--sans:'Noto Sans TC','Helvetica Neue',Arial,sans-serif;}
   @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13181a;--card:#1b2224;--ink:#e7ece9;--ink-soft:#97a09b;--line:#2b3335;--accent:#5cb8af;--accent-soft:#1d2e2d;--gold:#c6a862;color-scheme:dark;}}
@@ -237,7 +202,7 @@
     <span class="cat">AI 入門</span>
     <span class="no">TB22</span>
   </div>
-  <h1 class="q">RAG 是什麼？讓 AI 查公司文件，跟直接問 AI 差在哪</h1><p class="note">Think BIG 編輯部</p>
+  <h1 class="q">RAG 是什麼？讓 AI 查公司文件，跟直接問 AI 差在哪</h1>
   <p class="byline">Think BIG 問答圖書館　·　<time datetime="2026-11-04T16:00:00+08:00">2026 年 11 月 4 日　星期三</time>
     ·　<a href="https://thinkbigtw.com/en/qa/what-is-rag/" hreflang="en" style="color:var(--ink-soft)">English</a></p>
 

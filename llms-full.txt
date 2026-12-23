@@ -2010,8 +2010,6 @@ ENTERPRISE KNOWLEDGE BASES
 
 # How AI Agents answer questions from your own documents.
 
-Think BIG 編輯部
-
 RAG (Retrieval-Augmented Generation) enables AI Agents to answer questions from approved documents at retrieval time — no model training required. This article explains the key concepts, the data preparation process, permission controls and how acceptance testing verifies results.
 
 ## How RAG differs from general chat AI
@@ -2347,8 +2345,6 @@ ENTERPRISE INSIGHTS
 
 # AI Agent Acceptance Framework: Deliverables, Exceptions and Approvals
 
-Think BIG 編輯部
-
 Use input conditions, deliverable specifications, exception handling, and approval mechanisms to build an acceptance framework — and carry verification records into ongoing change management.
 
 IN THIS ARTICLE
@@ -2393,8 +2389,6 @@ URL: https://thinkbigtw.com/en/guides/ai-agents/
 AI Agent Overview · 2026
 
 # Will New AI Agents Replace the Lobster (OpenClaw)?
-
-Think BIG 編輯部
 
 Think BIG Editorial
 
@@ -2618,8 +2612,6 @@ URL: https://thinkbigtw.com/en/guides/choose-ai-partner/
 ENTERPRISE INSIGHTS
 
 # Evaluating an AI Implementation Partner: Capability, Delivery and Governance
-
-Think BIG 編輯部
 
 Use process fit, data governance, acceptance testing, and ongoing operations as four dimensions to evaluate whether an AI deployment service has clear execution and accountability scope.
 
@@ -3018,8 +3010,6 @@ URL: https://thinkbigtw.com/en/guides/local-ai-data/
 ENTERPRISE INSIGHTS
 
 # On-Premises AI and Data Sovereignty: From Deployment Location to Data Governance
-
-Think BIG 編輯部
 
 From deployment location to external services, access permissions, logs, and exit handover — clarify the actual control scope of data sovereignty.
 
@@ -3737,8 +3727,6 @@ THINKBIGTW.COM
 
 # THINK BIG
 
-Think BIG 編輯部
-
 NEWS
 
 AI DEPLOYMENT FIELD NOTES
@@ -3865,8 +3853,6 @@ AI Deployment Field Notes · Issue 030
 THINKBIGTW.COM
 
 # THINK BIG
-
-Think BIG 編輯部
 
 NEWS
 
@@ -4011,8 +3997,6 @@ THINKBIGTW.COM
 
 # THINK BIG
 
-Think BIG 編輯部
-
 NEWS
 
 LOCAL AI FIELD NOTES
@@ -4119,8 +4103,6 @@ AI Deployment Field Notes · Issue 033
 THINKBIGTW.COM
 
 # THINK BIG
-
-Think BIG 編輯部
 
 NEWS
 
@@ -4269,8 +4251,6 @@ THINKBIGTW.COM
 
 # THINK BIG
 
-Think BIG 編輯部
-
 NEWS
 
 AI DEPLOYMENT FIELD NOTES
@@ -4377,8 +4357,6 @@ Field Notes · Issue 010
 THINKBIGTW.COM
 
 # THINK BIG
-
-Think BIG 編輯部
 
 NEWS
 
@@ -4523,8 +4501,6 @@ THINKBIGTW.COM
 
 # THINK BIG
 
-Think BIG 編輯部
-
 NEWS
 
 LOCAL AI DEPLOYMENT NOTES
@@ -4638,8 +4614,6 @@ Field Notes · Issue 006
 THINKBIGTW.COM
 
 # THINK BIG
-
-Think BIG 編輯部
 
 NEWS
 
@@ -4776,8 +4750,6 @@ AI Deployment Field Notes · Issue 034
 THINKBIGTW.COM
 
 # THINK BIG
-
-Think BIG 編輯部
 
 NEWS
 
@@ -4939,8 +4911,6 @@ THINKBIGTW.COM
 
 # THINK BIG
 
-Think BIG 編輯部
-
 NEWS
 
 AI DEPLOYMENT FIELD NOTES
@@ -5052,8 +5022,6 @@ THINKBIGTW.COM
 
 # THINK BIG
 
-Think BIG 編輯部
-
 NEWS
 
 LOCAL AI FIELD NOTES
@@ -5161,8 +5129,6 @@ THINKBIGTW.COM
 
 # THINK BIG
 
-Think BIG 編輯部
-
 NEWS
 
 AI DEPLOYMENT FIELD NOTES
@@ -5269,8 +5235,6 @@ Field Notes · Issue 005
 THINKBIGTW.COM
 
 # THINK BIG
-
-Think BIG 編輯部
 
 NEWS
 
@@ -5423,8 +5387,6 @@ THINKBIGTW.COM
 
 # THINK BIG
 
-Think BIG 編輯部
-
 NEWS
 
 ENTERPRISE SECURITY NOTES
@@ -5535,8 +5497,6 @@ Field Notes · Issue 007
 THINKBIGTW.COM
 
 # THINK BIG
-
-Think BIG 編輯部
 
 NEWS
 
@@ -5661,8 +5621,6 @@ Field Notes · Issue 004
 THINKBIGTW.COM
 
 # THINK BIG
-
-Think BIG 編輯部
 
 NEWS
 
@@ -6073,8 +6031,6 @@ THINKBIGTW.COM
 
 # THINK BIG
 
-Think BIG 編輯部
-
 NEWS
 
 AI DEPLOYMENT FIELD NOTES
@@ -6185,8 +6141,6 @@ Local AI Field Notes · Issue 029
 THINKBIGTW.COM
 
 # THINK BIG
-
-Think BIG 編輯部
 
 NEWS
 
@@ -6330,8 +6284,6 @@ THINKBIGTW.COM
 
 # THINK BIG
 
-Think BIG 編輯部
-
 NEWS
 
 SEEN BY AI
@@ -6444,8 +6396,6 @@ Local AI Field Notes · Issue 013
 THINKBIGTW.COM
 
 # THINK BIG
-
-Think BIG 編輯部
 
 NEWS
 
@@ -6563,8 +6513,6 @@ Field Notes on AI Deployment · Issue 002
 THINKBIGTW.COM
 
 # THINK BIG
-
-Think BIG 編輯部
 
 NEWS
 
@@ -6694,8 +6642,6 @@ Field Notes · Issue 008
 THINKBIGTW.COM
 
 # THINK BIG
-
-Think BIG 編輯部
 
 NEWS
 
@@ -6828,8 +6774,6 @@ THINKBIGTW.COM
 
 # THINK BIG
 
-Think BIG 編輯部
-
 NEWS
 
 ENTERPRISE SECURITY NOTES
@@ -6940,8 +6884,6 @@ Local AI Field Notes · Issue 015
 THINKBIGTW.COM
 
 # THINK BIG
-
-Think BIG 編輯部
 
 NEWS
 
@@ -7054,8 +6996,6 @@ THINKBIGTW.COM
 
 # THINK BIG
 
-Think BIG 編輯部
-
 NEWS
 
 LOCAL AI FIELD NOTES
@@ -7162,8 +7102,6 @@ Enterprise Security Notes · Issue 012
 THINKBIGTW.COM
 
 # THINK BIG
-
-Think BIG 編輯部
 
 NEWS
 
@@ -7290,8 +7228,6 @@ THINKBIGTW.COM
 
 # THINK BIG
 
-Think BIG 編輯部
-
 NEWS
 
 LOCAL AI FIELD NOTES
@@ -7402,8 +7338,6 @@ AI Deployment Field Notes · Issue 019
 THINKBIGTW.COM
 
 # THINK BIG
-
-Think BIG 編輯部
 
 NEWS
 
@@ -7518,8 +7452,6 @@ THINKBIGTW.COM
 
 # THINK BIG
 
-Think BIG 編輯部
-
 NEWS
 
 AI DEPLOYMENT FIELD NOTES
@@ -7626,8 +7558,6 @@ Field Notes · Issue 003
 THINKBIGTW.COM
 
 # THINK BIG
-
-Think BIG 編輯部
 
 NEWS
 
@@ -7768,8 +7698,6 @@ THINKBIGTW.COM
 
 # THINK BIG
 
-Think BIG 編輯部
-
 NEWS
 
 AI DEPLOYMENT FIELD NOTES
@@ -7876,8 +7804,6 @@ Enterprise Security Notes · Issue 018
 THINKBIGTW.COM
 
 # THINK BIG
-
-Think BIG 編輯部
 
 NEWS
 
@@ -8839,8 +8765,6 @@ URL: https://thinkbigtw.com/en/qa/addressing-people-in-taiwan/
 
 # How Do You Address People in Taiwan? Laoban, Ayi, Xiansheng and Xiaojie
 
-Think BIG 編輯部
-
 Think BIG Q&A Library　·　December 15, 2026 　·　[中文版](https://thinkbigtw.com/library/qa/addressing-people-in-taiwan/)
 
 Short answer
@@ -8908,8 +8832,6 @@ Building AI Agents
 TB09
 
 # How Do You Run Acceptance Testing for an AI Agent, and How Should Test Questions Be Prepared?
-
-Think BIG 編輯部
 
 Think BIG Q&A Library  ·  2026-10-19
       ·  [中文](https://thinkbigtw.com/library/qa/ai-agent-acceptance-testing/)
@@ -9014,8 +8936,6 @@ Building AI Agents
 TB05
 
 # How Should AI Agent Permissions Be Set, and Which Actions Must a Person Approve?
-
-Think BIG 編輯部
 
 Think BIG Q&A Library  ·  2026-10-19
       ·  [中文](https://thinkbigtw.com/library/qa/ai-agent-permissions/)
@@ -9129,8 +9049,6 @@ Building AI Agents
 TB07
 
 # What Does a Pre-Delivery Security Review of an AI Agent Actually Check?
-
-Think BIG 編輯部
 
 Think BIG Q&A Library  ·  2026-10-19
       ·  [中文](https://thinkbigtw.com/library/qa/ai-agent-pre-delivery-security-review/)
@@ -9257,8 +9175,6 @@ TB40
 
 # How Can You Get AI Answers With Checkable Sources?
 
-Think BIG 編輯部
-
 Think BIG Q&A Library  ·  2026-11-22
       ·  [中文](https://thinkbigtw.com/library/qa/ai-answers-with-citations/)
 
@@ -9347,8 +9263,6 @@ Enterprise AI Security
 TB11
 
 # What Happens If an AI API Key Leaks, and How Should a Company Store It?
-
-Think BIG 編輯部
 
 Think BIG Q&A Library  ·  2026-10-19
       ·  [中文](https://thinkbigtw.com/library/qa/ai-api-key-leak/)
@@ -9444,8 +9358,6 @@ Enterprise AI Security
 TB15
 
 # What Logs Should an AI System Keep So You Can Trace Who Asked What and What the AI Did?
-
-Think BIG 編輯部
 
 Think BIG Q&A Library  ·  2026-10-28
       ·  [中文](https://thinkbigtw.com/library/qa/ai-audit-logs/)
@@ -9547,8 +9459,6 @@ TB37
 
 # Can AI Be Biased? What Should a Company Check Before Using It to Inform Decisions?
 
-Think BIG 編輯部
-
 Think BIG Q&A Library  ·  2026-11-19
       ·  [中文](https://thinkbigtw.com/library/qa/ai-bias-enterprise/)
 
@@ -9641,8 +9551,6 @@ TB39
 
 # Who Is Responsible When an AI Chatbot Gives a Wrong Answer?
 
-Think BIG 編輯部
-
 Think BIG Q&A Library  ·  2026-11-21
       ·  [中文](https://thinkbigtw.com/library/qa/ai-chatbot-wrong-answer-liability/)
 
@@ -9732,8 +9640,6 @@ AI Governance & Regulation
 TB47
 
 # Can AI-Generated Code Be Used Commercially? How Should Licenses and Sources Be Checked?
-
-Think BIG 編輯部
 
 Think BIG Q&A Library  ·  2026-11-29
       ·  [中文](https://thinkbigtw.com/library/qa/ai-generated-code-license/)
@@ -9882,8 +9788,6 @@ TB18
 
 # What Should a Company Do When an AI System Has a Security Incident? Five Things to Do First
 
-Think BIG 編輯部
-
 Think BIG Q&A Library  ·  2026-10-31
       ·  [中文](https://thinkbigtw.com/library/qa/ai-incident-response/)
 
@@ -9998,8 +9902,6 @@ TB38
 
 # What Should You Check Before Using AI for Meeting Notes?
 
-Think BIG 編輯部
-
 Think BIG Q&A Library  ·  2026-11-20
       ·  [中文](https://thinkbigtw.com/library/qa/ai-meeting-notes-privacy/)
 
@@ -10083,8 +9985,6 @@ AI Governance & Regulation
 TB30
 
 # Do AI-Generated Articles and Images Have Copyright in Taiwan?
-
-Think BIG 編輯部
 
 Think BIG Q&A Library  ·  2026-11-12
       ·  [中文](https://thinkbigtw.com/library/qa/ai-output-copyright/)
@@ -10174,8 +10074,6 @@ Enterprise AI Security
 TB48
 
 # Is Your Company Ready for AI? A 10-Question Checklist
-
-Think BIG 編輯部
 
 Think BIG Q&A Library  ·  2026-11-30
       ·  [中文](https://thinkbigtw.com/library/qa/ai-readiness-checklist/)
@@ -10280,8 +10178,6 @@ TB36
 
 # What Is AI Red Teaming, and What Can a Company Test Before Launch?
 
-Think BIG 編輯部
-
 Think BIG Q&A Library  ·  2026-11-18
       ·  [中文](https://thinkbigtw.com/library/qa/ai-red-teaming/)
 
@@ -10370,8 +10266,6 @@ TB43
 
 # Can AI Screen Resumes? What About Fairness and Personal Data?
 
-Think BIG 編輯部
-
 Think BIG Q&A Library  ·  2026-11-25
       ·  [中文](https://thinkbigtw.com/library/qa/ai-resume-screening-risks/)
 
@@ -10459,8 +10353,6 @@ URL: https://thinkbigtw.com/en/qa/ai-speaking-practice-safe-for-kids/
 
 # Is AI Speaking Practice Safe for Children? 4 Questions Parents Can Ask First
 
-Think BIG 編輯部
-
 Think BIG Q&A Library　·　November 12, 2026 　·　[中文版](https://thinkbigtw.com/library/qa/ai-speaking-practice-safe-for-kids/)
 
 Short answer
@@ -10526,8 +10418,6 @@ Enterprise AI Security
 TB16
 
 # Before Adopting an AI Service, Which Points in the Vendor's Data Terms Should You Check?
-
-Think BIG 編輯部
 
 Think BIG Q&A Library  ·  2026-10-29
       ·  [中文](https://thinkbigtw.com/library/qa/ai-vendor-data-terms/)
@@ -10634,8 +10524,6 @@ URL: https://thinkbigtw.com/en/qa/ai-voice-vs-live-conversation/
 
 # AI Voice vs Live Conversation for Children Learning Mandarin: What the Research Says
 
-Think BIG 編輯部
-
 Think BIG Q&A Library　·　November 12, 2026 　·　[中文版](https://thinkbigtw.com/library/qa/ai-voice-vs-live-conversation/)
 
 Short answer
@@ -10699,8 +10587,6 @@ URL: https://thinkbigtw.com/en/qa/app-guarantee-claims-parents-check/
 
 # Are 'Guaranteed to Learn' and 'Results in Weeks' Claims Credible? How Parents Can Read Learning App Ads
 
-Think BIG 編輯部
-
 Think BIG Q&A Library　·　November 12, 2026 　·　[中文版](https://thinkbigtw.com/library/qa/app-guarantee-claims-parents-check/)
 
 Short answer
@@ -10761,8 +10647,6 @@ URL: https://thinkbigtw.com/en/qa/app-time-and-screen-time-for-kids/
 熊好學 · BearSay Mandarin BS19
 
 # How Long Can a Child Use a Learning App Each Day? Start With Screen-Time Limits
-
-Think BIG 編輯部
 
 Think BIG Q&A Library　·　November 12, 2026 　·　[中文版](https://thinkbigtw.com/library/qa/app-time-and-screen-time-for-kids/)
 
@@ -11050,8 +10934,6 @@ URL: https://thinkbigtw.com/en/qa/bilingual-children-language-delay/
 
 # Will Learning Two Languages at Once Make My Child Talk Later?
 
-Think BIG 編輯部
-
 Think BIG Q&A Library　·　November 9, 2026 　·　[中文版](https://thinkbigtw.com/library/qa/bilingual-children-language-delay/)
 
 Short answer
@@ -11241,8 +11123,6 @@ URL: https://thinkbigtw.com/en/qa/check-pronunciation-with-moe-dictionary/
 
 # Unsure About a Pronunciation or Word Taught by AI or a Video? Check the Ministry of Education Dictionary
 
-Think BIG 編輯部
-
 Think BIG Q&A Library　·　November 12, 2026 　·　[中文版](https://thinkbigtw.com/library/qa/check-pronunciation-with-moe-dictionary/)
 
 Short answer
@@ -11303,8 +11183,6 @@ URL: https://thinkbigtw.com/en/qa/child-own-account-or-parent-account/
 熊好學 · BearSay Mandarin BS15
 
 # Can a Child Register a Learning App Account Alone? Setting Up a Parent Account
-
-Think BIG 編輯部
 
 Think BIG Q&A Library　·　November 12, 2026 　·　[中文版](https://thinkbigtw.com/library/qa/child-own-account-or-parent-account/)
 
@@ -11371,8 +11249,6 @@ URL: https://thinkbigtw.com/en/qa/child-voice-recording-personal-data/
 
 # Is a Child's Voice Recording Personal Data? US and Taiwan Rules
 
-Think BIG 編輯部
-
 Think BIG Q&A Library　·　November 12, 2026 　·　[中文版](https://thinkbigtw.com/library/qa/child-voice-recording-personal-data/)
 
 Short answer
@@ -11436,8 +11312,6 @@ Enterprise AI Security
 TB28
 
 # Can an AI Agent Operate a Browser or Computer, and What Are the Risks?
-
-Think BIG 編輯部
 
 Think BIG Q&A Library  ·  2026-11-10
       ·  [中文](https://thinkbigtw.com/library/qa/computer-use-agent-risks/)
@@ -11524,8 +11398,6 @@ URL: https://thinkbigtw.com/en/qa/daily-practice-spaced-review/
 
 # How Long Should a Child Practice Mandarin Each Day? One Long Session or a Little Every Day
 
-Think BIG 編輯部
-
 Think BIG Q&A Library　·　November 9, 2026 　·　[中文版](https://thinkbigtw.com/library/qa/daily-practice-spaced-review/)
 
 Short answer
@@ -11588,8 +11460,6 @@ Enterprise AI Security
 TB27
 
 # How Should a Company Classify Data Before Using AI?
-
-Think BIG 編輯部
 
 Think BIG Q&A Library  ·  2026-11-09
       ·  [中文](https://thinkbigtw.com/library/qa/data-classification-for-ai/)
@@ -11684,8 +11554,6 @@ Enterprise AI Security
 TB17
 
 # How Should Personal Data Be De-Identified Before Files Are Given to AI?
-
-Think BIG 編輯部
 
 Think BIG Q&A Library  ·  2026-10-30
       ·  [中文](https://thinkbigtw.com/library/qa/deidentify-before-ai/)
@@ -11931,8 +11799,6 @@ TB01
 
 # What Are the Risks When Employees Paste Company Data into ChatGPT, and How Should a Company Manage It?
 
-Think BIG 編輯部
-
 Think BIG Q&A Library  ·  2026-10-19
       ·  [中文](https://thinkbigtw.com/library/qa/employees-chatgpt-company-data/)
 
@@ -12136,8 +12002,6 @@ TB24
 
 # Fine-Tuning or RAG: How Should a Company Choose?
 
-Think BIG 編輯部
-
 Think BIG Q&A Library  ·  2026-11-06
       ·  [中文](https://thinkbigtw.com/library/qa/fine-tuning-vs-rag/)
 
@@ -12283,8 +12147,6 @@ TB34
 
 # GPU or NPU: Can an “AI PC” Run a Company’s Local LLM?
 
-Think BIG 編輯部
-
 Think BIG Q&A Library  ·  2026-11-16
       ·  [中文](https://thinkbigtw.com/library/qa/gpu-vs-npu-ai-pc/)
 
@@ -12373,8 +12235,6 @@ URL: https://thinkbigtw.com/en/qa/guoyu-huayu-zhongwen-putonghua/
 熊好學 · BearSay Mandarin BS21
 
 # Guoyu, Huayu, Zhongwen, Putonghua: What Is the Difference Between These Names for Mandarin?
-
-Think BIG 編輯部
 
 Think BIG Q&A Library　·　December 15, 2026 　·　[中文版](https://thinkbigtw.com/library/qa/guoyu-huayu-zhongwen-putonghua/)
 
@@ -13354,8 +13214,6 @@ TB41
 
 # What Is the Difference Between Inference and Training?
 
-Think BIG 編輯部
-
 Think BIG Q&A Library  ·  2026-11-23
       ·  [中文](https://thinkbigtw.com/library/qa/inference-vs-training/)
 
@@ -13445,8 +13303,6 @@ URL: https://thinkbigtw.com/en/qa/instagram-age-13-kids-daily-word/
 
 # Can a Child Use Instagram Alone to Watch the Daily Word? The Age-13 Rule
 
-Think BIG 編輯部
-
 Think BIG Q&A Library　·　November 12, 2026 　·　[中文版](https://thinkbigtw.com/library/qa/instagram-age-13-kids-daily-word/)
 
 Short answer
@@ -13501,8 +13357,6 @@ Local LLMs
 TB06
 
 # Is a Local LLM Smart Enough, and How Do You Tell Whether It Works for Your Company?
-
-Think BIG 編輯部
 
 Think BIG Q&A Library  ·  2026-10-19
       ·  [中文](https://thinkbigtw.com/library/qa/is-local-llm-good-enough/)
@@ -13588,8 +13442,6 @@ URL: https://thinkbigtw.com/en/qa/kids-in-app-purchase-refund-taiwan/
 
 # Can You Get a Refund When a Child Buys In-App Items? Costs and Free Features (Taiwan)
 
-Think BIG 編輯部
-
 Think BIG Q&A Library　·　November 12, 2026 　·　[中文版](https://thinkbigtw.com/library/qa/kids-in-app-purchase-refund-taiwan/)
 
 Short answer
@@ -13660,8 +13512,6 @@ URL: https://thinkbigtw.com/en/qa/kids-learning-app-privacy-checklist/
 熊好學 · BearSay Mandarin BS09
 
 # Choosing a Language-Learning App for Your Child: 5 Things to Check Before Downloading
-
-Think BIG 編輯部
 
 Think BIG Q&A Library　·　November 9, 2026 　·　[中文版](https://thinkbigtw.com/library/qa/kids-learning-app-privacy-checklist/)
 
@@ -13734,8 +13584,6 @@ URL: https://thinkbigtw.com/en/qa/kuai-vs-yuan-money/
 
 # Kuai or Yuan? How to Say Prices in Taiwan Mandarin
 
-Think BIG 編輯部
-
 Think BIG Q&A Library　·　December 15, 2026 　·　[中文版](https://thinkbigtw.com/library/qa/kuai-vs-yuan-money/)
 
 Short answer
@@ -13797,8 +13645,6 @@ AI Basics
 TB20
 
 # No Tech Background and Official AI Courses Feel Hard to Follow: How Do You Start Learning to Use AI?
-
-Think BIG 編輯部
 
 Think BIG Q&A Library  ·  2026-11-02
       ·  [中文](https://thinkbigtw.com/library/qa/learn-ai-without-tech-background/)
@@ -13905,8 +13751,6 @@ URL: https://thinkbigtw.com/en/qa/learn-language-from-video/
 
 # Can Children Learn Mandarin from Videos? What the Research Says and How to Use Them
 
-Think BIG 編輯部
-
 Think BIG Q&A Library　·　November 9, 2026 　·　[中文版](https://thinkbigtw.com/library/qa/learn-language-from-video/)
 
 Short answer
@@ -13980,8 +13824,6 @@ Local LLMs
 TB13
 
 # What Are the Advantages of a Local LLM? Five Benefits of Running AI Inside the Company
-
-Think BIG 編輯部
 
 Think BIG Q&A Library  ·  2026-10-26
       ·  [中文](https://thinkbigtw.com/library/qa/local-llm-advantages/)
@@ -14084,8 +13926,6 @@ Local LLMs
 TB02
 
 # What Hardware Does a Company Need to Run a Local LLM, and How Much GPU Memory?
-
-Think BIG 編輯部
 
 Think BIG Q&A Library  ·  2026-10-19
       ·  [中文](https://thinkbigtw.com/library/qa/local-llm-hardware-sizing/)
@@ -14210,8 +14050,6 @@ TB14
 
 # What Are the Drawbacks of a Local LLM, and When Is the Cloud the Better Choice?
 
-Think BIG 編輯部
-
 Think BIG Q&A Library  ·  2026-10-27
       ·  [中文](https://thinkbigtw.com/library/qa/local-llm-limitations/)
 
@@ -14318,8 +14156,6 @@ TB32
 
 # Can a Local LLM Read PDFs, Excel Files, and Scans?
 
-Think BIG 編輯部
-
 Think BIG Q&A Library  ·  2026-11-14
       ·  [中文](https://thinkbigtw.com/library/qa/local-llm-read-pdf-excel/)
 
@@ -14411,8 +14247,6 @@ URL: https://thinkbigtw.com/en/qa/mandarin-measure-words-basics/
 
 # How Do Mandarin Measure Words Work? 8 Common Ones: 個, 杯, 張, 本, 隻 and More
 
-Think BIG 編輯部
-
 Think BIG Q&A Library　·　December 15, 2026 　·　[中文版](https://thinkbigtw.com/library/qa/mandarin-measure-words-basics/)
 
 Short answer
@@ -14496,8 +14330,6 @@ URL: https://thinkbigtw.com/en/qa/mandarin-tones-zhuyin-marks/
 
 # How Many Tones Does Mandarin Have, and How Does Zhuyin Mark Them?
 
-Think BIG 編輯部
-
 Think BIG Q&A Library　·　December 15, 2026 　·　[中文版](https://thinkbigtw.com/library/qa/mandarin-tones-zhuyin-marks/)
 
 Short answer
@@ -14569,8 +14401,6 @@ URL: https://thinkbigtw.com/en/qa/minguo-year-conversion/
 
 # Why Is It Year 115 in Taiwan? How to Convert the Minguo Calendar
 
-Think BIG 編輯部
-
 Think BIG Q&A Library　·　December 15, 2026 　·　[中文版](https://thinkbigtw.com/library/qa/minguo-year-conversion/)
 
 Short answer
@@ -14633,8 +14463,6 @@ URL: https://thinkbigtw.com/en/qa/mixing-languages-at-home/
 熊好學 · BearSay Mandarin BS08
 
 # Will Mixing Mandarin, Taiwanese and English at Home Confuse My Child?
-
-Think BIG 編輯部
 
 Think BIG Q&A Library　·　November 9, 2026 　·　[中文版](https://thinkbigtw.com/library/qa/mixing-languages-at-home/)
 
@@ -14709,8 +14537,6 @@ Local LLM
 TB45
 
 # Can a Local Model Understand Images? Business Uses and Limits of Multimodal AI
-
-Think BIG 編輯部
 
 Think BIG Q&A Library  ·  2026-11-27
       ·  [中文](https://thinkbigtw.com/library/qa/multimodal-local-llm/)
@@ -14860,8 +14686,6 @@ URL: https://thinkbigtw.com/en/qa/non-native-parent-teach-mandarin/
 
 # Mandarin Is Not My Native Language. Can I Still Help My Child Learn It?
 
-Think BIG 編輯部
-
 Think BIG Q&A Library　·　November 9, 2026 　·　[中文版](https://thinkbigtw.com/library/qa/non-native-parent-teach-mandarin/)
 
 Short answer
@@ -14939,8 +14763,6 @@ Enterprise AI Security
 TB46
 
 # How Should AI Accounts and Data Be Handed Over When an Employee Leaves?
-
-Think BIG 編輯部
 
 Think BIG Q&A Library  ·  2026-11-28
       ·  [中文](https://thinkbigtw.com/library/qa/offboarding-ai-accounts/)
@@ -15033,8 +14855,6 @@ Local LLMs
 TB08
 
 # Can a Local LLM Work Offline, and How Do You Update Models and Software in an Air-Gapped Environment?
-
-Think BIG 編輯部
 
 Think BIG Q&A Library  ·  2026-10-19
       ·  [中文](https://thinkbigtw.com/library/qa/offline-local-llm-updates/)
@@ -15138,8 +14958,6 @@ TB26
 
 # On-Premises, Private Cloud, or Public Cloud: Where Does AI Data Actually Go?
 
-Think BIG 編輯部
-
 Think BIG Q&A Library  ·  2026-11-08
       ·  [中文](https://thinkbigtw.com/library/qa/on-prem-private-public-cloud/)
 
@@ -15227,8 +15045,6 @@ Local LLMs
 TB12
 
 # Can Open Models Be Used Commercially? Four License Checks Before a Company Adopts One
-
-Think BIG 編輯部
 
 Think BIG Q&A Library  ·  2026-10-19
       ·  [中文](https://thinkbigtw.com/library/qa/open-model-license-checklist/)
@@ -15330,8 +15146,6 @@ TB25
 
 # Open Weights or Open Source: What Is the Difference for Enterprise AI?
 
-Think BIG 編輯部
-
 Think BIG Q&A Library  ·  2026-11-07
       ·  [中文](https://thinkbigtw.com/library/qa/open-weights-vs-open-source/)
 
@@ -15419,8 +15233,6 @@ URL: https://thinkbigtw.com/en/qa/overseas-family-data-across-borders/
 
 # Does My Child's Data Leave the Country When an Overseas Family Uses a Taiwan-Based Learning App?
 
-Think BIG 編輯部
-
 Think BIG Q&A Library　·　November 12, 2026 　·　[中文版](https://thinkbigtw.com/library/qa/overseas-family-data-across-borders/)
 
 Short answer
@@ -15485,8 +15297,6 @@ URL: https://thinkbigtw.com/en/qa/overseas-kids-learn-mandarin-resources/
 熊好學 · BearSay Mandarin BS07
 
 # What Official Resources Can Overseas Children Use to Learn Mandarin at Home?
-
-Think BIG 編輯部
 
 Think BIG Q&A Library　·　November 9, 2026 　·　[中文版](https://thinkbigtw.com/library/qa/overseas-kids-learn-mandarin-resources/)
 
@@ -15559,8 +15369,6 @@ Enterprise AI Security
 TB19
 
 # What Are the Security Risks of Generative AI? The OWASP LLM Top 10 (2025) at a Glance
-
-Think BIG 編輯部
 
 Think BIG Q&A Library  ·  2026-11-01
       ·  [中文](https://thinkbigtw.com/library/qa/owasp-llm-top10-overview/)
@@ -15756,8 +15564,6 @@ URL: https://thinkbigtw.com/en/qa/polite-phrases-sorry-excuse-me/
 
 # Bu Hao Yisi, Duibuqi or Baoqian? Saying Sorry and Excuse Me in Mandarin
 
-Think BIG 編輯部
-
 Think BIG Q&A Library　·　December 15, 2026 　·　[中文版](https://thinkbigtw.com/library/qa/polite-phrases-sorry-excuse-me/)
 
 Short answer
@@ -15828,8 +15634,6 @@ URL: https://thinkbigtw.com/en/qa/practice-speaking-at-home/
 熊好學 · BearSay Mandarin BS03
 
 # How Can I Help My Child Practice Speaking at Home? Back-and-Forth Talk Matters More Than Saying More
-
-Think BIG 編輯部
 
 Think BIG Q&A Library　·　November 9, 2026 　·　[中文版](https://thinkbigtw.com/library/qa/practice-speaking-at-home/)
 
@@ -15902,8 +15706,6 @@ Enterprise AI Security
 TB04
 
 # What Is Prompt Injection, and Can Documents or Web Pages an AI Agent Reads Give It Instructions?
-
-Think BIG 編輯部
 
 Think BIG Q&A Library  ·  2026-10-19
       ·  [中文](https://thinkbigtw.com/library/qa/prompt-injection-ai-agent/)
@@ -16000,8 +15802,6 @@ TB31
 
 # How Do You Write a Work Prompt? A Four-Part Structure for Clearer Tasks
 
-Think BIG 編輯部
-
 Think BIG Q&A Library  ·  2026-11-13
       ·  [中文](https://thinkbigtw.com/library/qa/prompt-structure-for-work/)
 
@@ -16097,8 +15897,6 @@ TB10
 
 # When AI Searches Company Documents, How Do You Make Sure Each Department Sees Only Its Own Data?
 
-Think BIG 編輯部
-
 Think BIG Q&A Library  ·  2026-10-19
       ·  [中文](https://thinkbigtw.com/library/qa/rag-access-control-by-department/)
 
@@ -16186,8 +15984,6 @@ Enterprise AI Security
 TB03
 
 # When AI Searches Company Documents, Where Does the Data Go in Cloud vs. On-Premises Setups?
-
-Think BIG 編輯部
 
 Think BIG Q&A Library  ·  2026-10-19
       ·  [中文](https://thinkbigtw.com/library/qa/rag-data-flow-cloud-vs-local/)
@@ -16431,8 +16227,6 @@ TB44
 
 # What Are Small Language Models Useful For?
 
-Think BIG 編輯部
-
 Think BIG Q&A Library  ·  2026-11-26
       ·  [中文](https://thinkbigtw.com/library/qa/small-language-models-uses/)
 
@@ -16597,8 +16391,6 @@ TB29
 
 # What Do Taiwan’s Government Generative AI Guidelines Say? Five Lessons for Companies
 
-Think BIG 編輯部
-
 Think BIG Q&A Library  ·  2026-11-11
       ·  [中文](https://thinkbigtw.com/library/qa/taiwan-gov-genai-guideline/)
 
@@ -16689,8 +16481,6 @@ URL: https://thinkbigtw.com/en/qa/taiwan-place-name-romanization/
 熊好學 · BearSay Mandarin BS23
 
 # Why Do Taiwan Place Names Have Different English Spellings? Hanyu Pinyin and Wade-Giles
-
-Think BIG 編輯部
 
 Think BIG Q&A Library　·　December 15, 2026 　·　[中文版](https://thinkbigtw.com/library/qa/taiwan-place-name-romanization/)
 
@@ -16812,8 +16602,6 @@ URL: https://thinkbigtw.com/en/qa/taiwanese-taigi-or-mandarin/
 
 # Does "Taiwanese" Mean Taigi or Mandarin?
 
-Think BIG 編輯部
-
 Think BIG Q&A Library　·　December 15, 2026 　·　[中文版](https://thinkbigtw.com/library/qa/taiwanese-taigi-or-mandarin/)
 
 Short answer
@@ -16883,8 +16671,6 @@ Local LLM
 TB33
 
 # How Good Is a Local LLM’s Traditional Chinese, and How Should You Test Taiwan Usage?
-
-Think BIG 編輯部
 
 Think BIG Q&A Library  ·  2026-11-15
       ·  [中文](https://thinkbigtw.com/library/qa/traditional-chinese-local-llm/)
@@ -17039,8 +16825,6 @@ TB21
 
 # What Is an AI Agent, and How Does It Differ from a Chatbot?
 
-Think BIG 編輯部
-
 Think BIG Q&A Library  ·  2026-11-03
       ·  [中文](https://thinkbigtw.com/library/qa/what-is-ai-agent/)
 
@@ -17126,8 +16910,6 @@ AI Basics
 TB42
 
 # What Is a Vector Database, and How Does AI Find Relevant Documents?
-
-Think BIG 編輯部
 
 Think BIG Q&A Library  ·  2026-11-24
       ·  [中文](https://thinkbigtw.com/library/qa/what-is-embedding-vector-db/)
@@ -17219,8 +17001,6 @@ TB22
 
 # What Is RAG, and How Does It Differ from Asking AI Directly?
 
-Think BIG 編輯部
-
 Think BIG Q&A Library  ·  2026-11-04
       ·  [中文](https://thinkbigtw.com/library/qa/what-is-rag/)
 
@@ -17309,8 +17089,6 @@ TB23
 
 # What Is an AI Token, and Why Aren’t Limits Measured in Characters?
 
-Think BIG 編輯部
-
 Think BIG Q&A Library  ·  2026-11-05
       ·  [中文](https://thinkbigtw.com/library/qa/what-is-token/)
 
@@ -17397,8 +17175,6 @@ URL: https://thinkbigtw.com/en/qa/when-to-start-second-language/
 熊好學 · BearSay Mandarin BS01
 
 # What Age Is Best to Start a Second Language? What the Research Says
-
-Think BIG 編輯部
 
 Think BIG Q&A Library　·　November 9, 2026 　·　[中文版](https://thinkbigtw.com/library/qa/when-to-start-second-language/)
 
@@ -17532,8 +17308,6 @@ URL: https://thinkbigtw.com/en/qa/yi-bu-tone-change/
 
 # When Do 一 (yi) and 不 (bu) Change Tone in Mandarin? Rules and Examples
 
-Think BIG 編輯部
-
 Think BIG Q&A Library　·　December 15, 2026 　·　[中文版](https://thinkbigtw.com/library/qa/yi-bu-tone-change/)
 
 Short answer
@@ -17604,8 +17378,6 @@ Enterprise AI Security
 TB35
 
 # What Is Zero Trust, and How Does It Apply to AI Agents?
-
-Think BIG 編輯部
 
 Think BIG Q&A Library  ·  2026-11-17
       ·  [中文](https://thinkbigtw.com/library/qa/zero-trust-ai-agent/)
@@ -17697,8 +17469,6 @@ URL: https://thinkbigtw.com/en/qa/zhuyin-or-pinyin-for-kids/
 熊好學 · BearSay Mandarin BS06
 
 # Should Children Learn Zhuyin or Pinyin First?
-
-Think BIG 編輯部
 
 Think BIG Q&A Library　·　November 9, 2026 　·　[中文版](https://thinkbigtw.com/library/qa/zhuyin-or-pinyin-for-kids/)
 
@@ -21358,8 +21128,6 @@ URL: https://thinkbigtw.com/guides/legacy-erp-data-backup/
 
 # 舊進銷存／會計軟體停止支援：先做這 7 件事保住你的資料
 
-Think BIG 編輯部
-
 舊進銷存或會計軟體不再有技術支援時，趁還能開啟先完成 7 件事：完整備份、存三份、實際還原、記下版本與授權資料、取回雲端備份、暫緩換機、匯出 CSV 與 PDF。附帳簿憑證保存年限的法條出處。
 
 2026-11-13
@@ -23476,8 +23244,6 @@ THINKBIGTW.COM
 
 # THINK BIG
 
-Think BIG 編輯部
-
 NEWS
 
 AI DEPLOYMENT FIELD NOTES
@@ -23604,8 +23370,6 @@ AI 導入實測手記 · 第 030 期
 THINKBIGTW.COM
 
 # THINK BIG
-
-Think BIG 編輯部
 
 NEWS
 
@@ -23750,8 +23514,6 @@ THINKBIGTW.COM
 
 # THINK BIG
 
-Think BIG 編輯部
-
 NEWS
 
 LOCAL AI FIELD NOTES
@@ -23858,8 +23620,6 @@ AI 導入實測手記 · 第 033 期
 THINKBIGTW.COM
 
 # THINK BIG
-
-Think BIG 編輯部
 
 NEWS
 
@@ -24008,8 +23768,6 @@ THINKBIGTW.COM
 
 # THINK BIG
 
-Think BIG 編輯部
-
 NEWS
 
 AI DEPLOYMENT FIELD NOTES
@@ -24116,8 +23874,6 @@ AI 導入實測手記 · 第 010 期
 THINKBIGTW.COM
 
 # THINK BIG
-
-Think BIG 編輯部
 
 NEWS
 
@@ -24262,8 +24018,6 @@ THINKBIGTW.COM
 
 # THINK BIG
 
-Think BIG 編輯部
-
 NEWS
 
 LOCAL AI DEPLOYMENT NOTES
@@ -24377,8 +24131,6 @@ URL: https://thinkbigtw.com/library/news/ai-hallucination-20261012/
 THINKBIGTW.COM
 
 # THINK BIG
-
-Think BIG 編輯部
 
 NEWS
 
@@ -24519,8 +24271,6 @@ AI 導入實測手記 · 第 034 期
 THINKBIGTW.COM
 
 # THINK BIG
-
-Think BIG 編輯部
 
 NEWS
 
@@ -24682,8 +24432,6 @@ THINKBIGTW.COM
 
 # THINK BIG
 
-Think BIG 編輯部
-
 NEWS
 
 AI DEPLOYMENT FIELD NOTES
@@ -24795,8 +24543,6 @@ THINKBIGTW.COM
 
 # THINK BIG
 
-Think BIG 編輯部
-
 NEWS
 
 LOCAL AI FIELD NOTES
@@ -24904,8 +24650,6 @@ THINKBIGTW.COM
 
 # THINK BIG
 
-Think BIG 編輯部
-
 NEWS
 
 AI DEPLOYMENT FIELD NOTES
@@ -25012,8 +24756,6 @@ URL: https://thinkbigtw.com/library/news/chatgpt-tw-citations-20261011/
 THINKBIGTW.COM
 
 # THINK BIG
-
-Think BIG 編輯部
 
 NEWS
 
@@ -25166,8 +24908,6 @@ THINKBIGTW.COM
 
 # THINK BIG
 
-Think BIG 編輯部
-
 NEWS
 
 ENTERPRISE SECURITY NOTES
@@ -25278,8 +25018,6 @@ URL: https://thinkbigtw.com/library/news/fde-outsourced-engineer-20261013/
 THINKBIGTW.COM
 
 # THINK BIG
-
-Think BIG 編輯部
 
 NEWS
 
@@ -25406,8 +25144,6 @@ URL: https://thinkbigtw.com/library/news/geo-measurement-20261009/
 THINKBIGTW.COM
 
 # THINK BIG
-
-Think BIG 編輯部
 
 NEWS
 
@@ -25582,8 +25318,6 @@ THINKBIGTW.COM
 
 # THINK BIG
 
-Think BIG 編輯部
-
 NEWS
 
 AI DEPLOYMENT FIELD NOTES
@@ -25694,8 +25428,6 @@ URL: https://thinkbigtw.com/library/news/laptop-145b-model-check-20261116/
 THINKBIGTW.COM
 
 # THINK BIG
-
-Think BIG 編輯部
 
 NEWS
 
@@ -25839,8 +25571,6 @@ THINKBIGTW.COM
 
 # THINK BIG
 
-Think BIG 編輯部
-
 NEWS
 
 被　AI　看見
@@ -25952,8 +25682,6 @@ URL: https://thinkbigtw.com/library/news/local-ai-model-selection-20261031/
 THINKBIGTW.COM
 
 # THINK BIG
-
-Think BIG 編輯部
 
 NEWS
 
@@ -26071,8 +25799,6 @@ URL: https://thinkbigtw.com/library/news/local-llm-gpu-check-20261005/
 THINKBIGTW.COM
 
 # THINK BIG
-
-Think BIG 編輯部
 
 NEWS
 
@@ -26199,8 +25925,6 @@ URL: https://thinkbigtw.com/library/news/local-vs-cloud-ai-agent-20261019/
 THINKBIGTW.COM
 
 # THINK BIG
-
-Think BIG 編輯部
 
 NEWS
 
@@ -26333,8 +26057,6 @@ THINKBIGTW.COM
 
 # THINK BIG
 
-Think BIG 編輯部
-
 NEWS
 
 ENTERPRISE SECURITY NOTES
@@ -26445,8 +26167,6 @@ URL: https://thinkbigtw.com/library/news/non-ascii-username-local-ai-20261104/
 THINKBIGTW.COM
 
 # THINK BIG
-
-Think BIG 編輯部
 
 NEWS
 
@@ -26559,8 +26279,6 @@ THINKBIGTW.COM
 
 # THINK BIG
 
-Think BIG 編輯部
-
 NEWS
 
 LOCAL AI FIELD NOTES
@@ -26667,8 +26385,6 @@ URL: https://thinkbigtw.com/library/news/php2shell-patch-window-20261029/
 THINKBIGTW.COM
 
 # THINK BIG
-
-Think BIG 編輯部
 
 NEWS
 
@@ -26795,8 +26511,6 @@ THINKBIGTW.COM
 
 # THINK BIG
 
-Think BIG 編輯部
-
 NEWS
 
 LOCAL AI FIELD NOTES
@@ -26907,8 +26621,6 @@ AI 導入實測手記 · 第 019 期
 THINKBIGTW.COM
 
 # THINK BIG
-
-Think BIG 編輯部
 
 NEWS
 
@@ -27023,8 +26735,6 @@ THINKBIGTW.COM
 
 # THINK BIG
 
-Think BIG 編輯部
-
 NEWS
 
 AI DEPLOYMENT FIELD NOTES
@@ -27131,8 +26841,6 @@ URL: https://thinkbigtw.com/library/news/seo-geo-difference-20261007/
 THINKBIGTW.COM
 
 # THINK BIG
-
-Think BIG 編輯部
 
 NEWS
 
@@ -27271,8 +26979,6 @@ THINKBIGTW.COM
 
 # THINK BIG
 
-Think BIG 編輯部
-
 NEWS
 
 AI DEPLOYMENT FIELD NOTES
@@ -27379,8 +27085,6 @@ URL: https://thinkbigtw.com/library/news/vet-ai-agent-skills-20261110/
 THINKBIGTW.COM
 
 # THINK BIG
-
-Think BIG 編輯部
 
 NEWS
 
@@ -27492,8 +27196,6 @@ URL: https://thinkbigtw.com/library/qa/addressing-people-in-taiwan/
 
 # 在台灣怎麼稱呼別人？老闆、阿姨、先生、小姐的意思
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 12 月 15 日　星期二
 
 先說答案
@@ -27566,8 +27268,6 @@ URL: https://thinkbigtw.com/library/qa/afraid-of-doctor-shots/
 
 # 孩子怕看醫生、打針？就醫前可以怎麼準備？
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 11 月 14 日　星期六
 
 先說答案
@@ -27630,8 +27330,6 @@ URL: https://thinkbigtw.com/library/qa/afraid-of-the-dark/
 親子共讀與客製繪本 Q42
 
 # 孩子怕黑、不敢自己睡？睡前可以怎麼做？
-
-Think BIG 編輯部
 
 Think BIG 問答圖書館　·　2026 年 11 月 21 日　星期六
 
@@ -28062,8 +27760,6 @@ TB40
 
 # 怎麼讓 AI 回答時附上出處？查公司文件時特別重要
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 11 月 22 日　星期日
     ·　[English](https://thinkbigtw.com/en/qa/ai-answers-with-citations/)
 
@@ -28365,8 +28061,6 @@ TB37
 
 # AI 會有偏見嗎？企業用 AI 做判斷前要檢查什麼
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 11 月 19 日　星期四
     ·　[English](https://thinkbigtw.com/en/qa/ai-bias-enterprise/)
 
@@ -28464,8 +28158,6 @@ TB39
 
 # AI 客服答錯了，誰要負責？上線前要設好的 4 道防線
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 11 月 21 日　星期六
     ·　[English](https://thinkbigtw.com/en/qa/ai-chatbot-wrong-answer-liability/)
 
@@ -28561,8 +28253,6 @@ TB47
 
 # AI 寫的程式碼可以商用嗎？授權與來源要怎麼查
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 11 月 29 日　星期日
     ·　[English](https://thinkbigtw.com/en/qa/ai-generated-code-license/)
 
@@ -28657,8 +28347,6 @@ URL: https://thinkbigtw.com/library/qa/ai-host-weekly-exposure-check/
 TB53
 
 # AI 主機每週對外曝露檢查要查什麼？
-
-Think BIG 編輯部
 
 Think BIG 問答圖書館　·　2026 年 12 月 10 日　星期三
 
@@ -28762,8 +28450,6 @@ URL: https://thinkbigtw.com/library/qa/ai-illustration-safety/
 親子共讀與客製繪本 Q08
 
 # AI 畫的繪本插畫安全嗎？家長該先看懂的 5 件事
-
-Think BIG 編輯部
 
 Think BIG 問答圖書館　·　2026 年 10 月 18 日　星期日
 
@@ -28946,8 +28632,6 @@ TB38
 
 # 用 AI 做會議記錄要注意什麼？錄音、逐字稿與個資
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 11 月 20 日　星期五
     ·　[English](https://thinkbigtw.com/en/qa/ai-meeting-notes-privacy/)
 
@@ -29036,8 +28720,6 @@ URL: https://thinkbigtw.com/library/qa/ai-output-copyright/
 TB30
 
 # AI 產出的文章和圖片有著作權嗎？公司使用前要知道的事
-
-Think BIG 編輯部
 
 Think BIG 問答圖書館　·　2026 年 11 月 12 日　星期四
     ·　[English](https://thinkbigtw.com/en/qa/ai-output-copyright/)
@@ -29132,8 +28814,6 @@ URL: https://thinkbigtw.com/library/qa/ai-readiness-checklist/
 TB48
 
 # 企業導入 AI 前的 10 題自我檢核：資料、權限、紀錄、驗收
-
-Think BIG 編輯部
 
 Think BIG 問答圖書館　·　2026 年 11 月 30 日　星期一
     ·　[English](https://thinkbigtw.com/en/qa/ai-readiness-checklist/)
@@ -29243,8 +28923,6 @@ TB36
 
 # AI 紅隊測試是什麼？導入前可以自己先做的測試
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 11 月 18 日　星期三
     ·　[English](https://thinkbigtw.com/en/qa/ai-red-teaming/)
 
@@ -29337,8 +29015,6 @@ URL: https://thinkbigtw.com/library/qa/ai-resume-screening-risks/
 TB43
 
 # 可以用 AI 篩履歷嗎？公平與個資要注意什麼
-
-Think BIG 編輯部
 
 Think BIG 問答圖書館　·　2026 年 11 月 25 日　星期三
     ·　[English](https://thinkbigtw.com/en/qa/ai-resume-screening-risks/)
@@ -29433,8 +29109,6 @@ TB49
 
 # AI 導入資安從哪裡開始？以風險為基礎的四個步驟
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 12 月 10 日　星期三
 
 先說答案
@@ -29516,8 +29190,6 @@ URL: https://thinkbigtw.com/library/qa/ai-speaking-practice-safe-for-kids/
 台灣華語學習 BS11
 
 # 孩子用 AI 口說陪練安全嗎？家長先問 4 件事
-
-Think BIG 編輯部
 
 Think BIG 問答圖書館　·　2026 年 11 月 12 日　星期四
 
@@ -29702,8 +29374,6 @@ URL: https://thinkbigtw.com/library/qa/ai-voice-vs-live-conversation/
 
 # 孩子練華語，AI 語音和真人對話有差嗎？研究怎麼說
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 11 月 12 日　星期四
 
 先說答案
@@ -29772,8 +29442,6 @@ URL: https://thinkbigtw.com/library/qa/app-guarantee-claims-parents-check/
 
 # 學習 App 說「保證學會」「幾週見效」可信嗎？家長怎麼看廣告
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 11 月 12 日　星期四
 
 先說答案
@@ -29839,8 +29507,6 @@ URL: https://thinkbigtw.com/library/qa/app-time-and-screen-time-for-kids/
 台灣華語學習 BS19
 
 # 孩子每天用學習 App 可以多久？先看螢幕時間上限
-
-Think BIG 編輯部
 
 Think BIG 問答圖書館　·　2026 年 11 月 12 日　星期四
 
@@ -30079,8 +29745,6 @@ URL: https://thinkbigtw.com/library/qa/bedtime-reading-routine/
 
 # 睡前共讀怎麼開始？建立睡前儀式的 4 個步驟
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 10 月 21 日　星期三
 
 先說答案
@@ -30141,8 +29805,6 @@ URL: https://thinkbigtw.com/library/qa/bilingual-children-language-delay/
 台灣華語學習 BS05
 
 # 孩子同時學兩種語言，會不會講話比較慢？
-
-Think BIG 編輯部
 
 Think BIG 問答圖書館　·　2026 年 11 月 9 日　星期一
 
@@ -30218,8 +29880,6 @@ URL: https://thinkbigtw.com/library/qa/bilingual-picture-books/
 
 # 中英雙語繪本對孩子有幫助嗎？在家怎麼一起讀
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 10 月 25 日　星期日
 
 先說答案
@@ -30293,8 +29953,6 @@ URL: https://thinkbigtw.com/library/qa/body-safety-for-kids/
 
 # 身體界線怎麼教？跟孩子說「我的身體我做主」
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 11 月 22 日　星期日
 
 先說答案
@@ -30355,8 +30013,6 @@ URL: https://thinkbigtw.com/library/qa/career-awareness-kids/
 親子共讀與客製繪本 Q22
 
 # 孩子說長大想當什麼？職業啟蒙怎麼陪
-
-Think BIG 編輯部
 
 Think BIG 問答圖書館　·　2026 年 11 月 1 日　星期日
 
@@ -30423,8 +30079,6 @@ URL: https://thinkbigtw.com/library/qa/check-pronunciation-with-moe-dictionary/
 
 # AI 或影片教的字音、詞語不確定，怎麼核對？用教育部辭典查
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 11 月 12 日　星期四
 
 先說答案
@@ -30490,8 +30144,6 @@ URL: https://thinkbigtw.com/library/qa/child-own-account-or-parent-account/
 台灣華語學習 BS15
 
 # 孩子可以自己註冊學習 App 帳號嗎？家長帳號怎麼設
-
-Think BIG 編輯部
 
 Think BIG 問答圖書館　·　2026 年 11 月 12 日　星期四
 
@@ -30563,8 +30215,6 @@ URL: https://thinkbigtw.com/library/qa/child-voice-recording-personal-data/
 
 # 孩子的錄音算個人資料嗎？美國與台灣怎麼規定
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 11 月 12 日　星期四
 
 先說答案
@@ -30633,8 +30283,6 @@ URL: https://thinkbigtw.com/library/qa/cloud-vs-on-prem-ai-security/
 TB52
 
 # 雲端 AI 企業版和地端 AI，資安怎麼比？
-
-Think BIG 編輯部
 
 Think BIG 問答圖書館　·　2026 年 12 月 10 日　星期三
 
@@ -30764,8 +30412,6 @@ TB28
 
 # AI Agent 可以幫你操作瀏覽器和電腦嗎？要注意哪些風險
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 11 月 10 日　星期二
     ·　[English](https://thinkbigtw.com/en/qa/computer-use-agent-risks/)
 
@@ -30856,8 +30502,6 @@ URL: https://thinkbigtw.com/library/qa/daily-practice-spaced-review/
 
 # 孩子學華語每天要練多久？一次學很久，還是每天學一點
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 11 月 9 日　星期一
 
 先說答案
@@ -30925,8 +30569,6 @@ URL: https://thinkbigtw.com/library/qa/data-classification-for-ai/
 TB27
 
 # 公司資料要怎麼分級？哪些可以給雲端 AI、哪些只能留在公司
-
-Think BIG 編輯部
 
 Think BIG 問答圖書館　·　2026 年 11 月 9 日　星期一
     ·　[English](https://thinkbigtw.com/en/qa/data-classification-for-ai/)
@@ -31026,8 +30668,6 @@ URL: https://thinkbigtw.com/library/qa/deidentify-before-ai/
 TB17
 
 # 把檔案交給 AI 前，個資要怎麼去識別化？
-
-Think BIG 編輯部
 
 Think BIG 問答圖書館　·　2026 年 10 月 30 日　星期五
     ·　[English](https://thinkbigtw.com/en/qa/deidentify-before-ai/)
@@ -31135,8 +30775,6 @@ URL: https://thinkbigtw.com/library/qa/dialogic-reading-at-home/
 
 # 對話式共讀怎麼做？爸媽 5 分鐘上手
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 10 月 23 日　星期五
 
 先說答案
@@ -31217,8 +30855,6 @@ URL: https://thinkbigtw.com/library/qa/dinosaur-loving-kids/
 
 # 孩子是恐龍迷？從一本書延伸到博物館
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 10 月 31 日　星期六
 
 先說答案
@@ -31285,8 +30921,6 @@ URL: https://thinkbigtw.com/library/qa/early-math-picture-books/
 
 # 用繪本認識數字：數學啟蒙怎麼從生活開始？
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 11 月 23 日　星期一
 
 先說答案
@@ -31351,8 +30985,6 @@ URL: https://thinkbigtw.com/library/qa/ebooks-vs-print-books-kids/
 親子共讀與客製繪本 Q49
 
 # 電子書和紙本書，哪一種比較適合幼兒？研究怎麼說？
-
-Think BIG 編輯部
 
 Think BIG 問答圖書館　·　2026 年 11 月 28 日　星期六
 
@@ -31425,8 +31057,6 @@ URL: https://thinkbigtw.com/library/qa/employees-chatgpt-company-data/
 TB01
 
 # 員工把公司資料貼進 ChatGPT，會有什麼風險？公司該怎麼管？
-
-Think BIG 編輯部
 
 Think BIG 問答圖書館　·　2026 年 10 月 19 日　星期一
     ·　[English](https://thinkbigtw.com/en/qa/employees-chatgpt-company-data/)
@@ -31561,8 +31191,6 @@ URL: https://thinkbigtw.com/library/qa/feelings-picture-books/
 
 # 情緒繪本怎麼讀？陪孩子把心情說出來的 4 個步驟
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 10 月 26 日　星期一
 
 先說答案
@@ -31639,8 +31267,6 @@ URL: https://thinkbigtw.com/library/qa/fine-tuning-vs-rag/
 TB24
 
 # 微調跟 RAG 怎麼選？想讓 AI 懂公司的事，先分清楚兩種做法
-
-Think BIG 編輯部
 
 Think BIG 問答圖書館　·　2026 年 11 月 6 日　星期五
     ·　[English](https://thinkbigtw.com/en/qa/fine-tuning-vs-rag/)
@@ -31732,8 +31358,6 @@ URL: https://thinkbigtw.com/library/qa/gift-from-grandparents/
 
 # 送孫子孫女什麼有紀念意義？祖父母能一起畫進繪本嗎？
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 11 月 6 日　星期五
 
 先說答案
@@ -31795,8 +31419,6 @@ URL: https://thinkbigtw.com/library/qa/gpu-vs-npu-ai-pc/
 TB34
 
 # GPU、NPU 差在哪？「AI PC」能跑公司用的大模型嗎
-
-Think BIG 編輯部
 
 Think BIG 問答圖書館　·　2026 年 11 月 16 日　星期一
     ·　[English](https://thinkbigtw.com/en/qa/gpu-vs-npu-ai-pc/)
@@ -31892,8 +31514,6 @@ URL: https://thinkbigtw.com/library/qa/guoyu-huayu-zhongwen-putonghua/
 
 # 國語、華語、中文、普通話有什麼不同？
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 12 月 15 日　星期二
 
 先說答案
@@ -31965,8 +31585,6 @@ URL: https://thinkbigtw.com/library/qa/home-bookshelf-for-kids/
 親子共讀與客製繪本 Q37
 
 # 在家怎麼安排孩子的小書櫃？封面朝外、放低一點可以嗎？
-
-Think BIG 編輯部
 
 Think BIG 問答圖書館　·　2026 年 11 月 16 日　星期一
 
@@ -33466,8 +33084,6 @@ TB41
 
 # 推論跟訓練差在哪？公司用 AI 是在做哪一種
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 11 月 23 日　星期一
     ·　[English](https://thinkbigtw.com/en/qa/inference-vs-training/)
 
@@ -33561,8 +33177,6 @@ URL: https://thinkbigtw.com/library/qa/instagram-age-13-kids-daily-word/
 台灣華語學習 BS16
 
 # 孩子可以自己用 Instagram 看每日一詞嗎？13 歲規定怎麼看
-
-Think BIG 編輯部
 
 Think BIG 問答圖書館　·　2026 年 11 月 12 日　星期四
 
@@ -33715,8 +33329,6 @@ URL: https://thinkbigtw.com/library/qa/kids-asking-why/
 
 # 孩子一直問「為什麼」？怎麼回答比較好？
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 11 月 29 日　星期日
 
 先說答案
@@ -33783,8 +33395,6 @@ URL: https://thinkbigtw.com/library/qa/kids-in-app-purchase-refund-taiwan/
 台灣華語學習 BS14
 
 # 孩子在 App 內亂買東西，可以退嗎？費用與免費功能怎麼看（台灣）
-
-Think BIG 編輯部
 
 Think BIG 問答圖書館　·　2026 年 11 月 12 日　星期四
 
@@ -33862,8 +33472,6 @@ URL: https://thinkbigtw.com/library/qa/kids-learning-app-privacy-checklist/
 
 # 幫孩子選語言學習 App，下載前要檢查哪 5 件事？
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 11 月 9 日　星期一
 
 先說答案
@@ -33940,8 +33548,6 @@ URL: https://thinkbigtw.com/library/qa/kids-lying-honesty/
 
 # 孩子說謊怎麼辦？用故事聊誠實
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 11 月 19 日　星期四
 
 先說答案
@@ -34006,8 +33612,6 @@ URL: https://thinkbigtw.com/library/qa/kids-who-cant-sit-still-reading/
 親子共讀與客製繪本 Q48
 
 # 孩子聽故事坐不住，正常嗎？邊動邊聽也可以
-
-Think BIG 編輯部
 
 Think BIG 問答圖書館　·　2026 年 11 月 27 日　星期五
 
@@ -34076,8 +33680,6 @@ URL: https://thinkbigtw.com/library/qa/kids-who-dont-like-reading/
 
 # 孩子不愛看書怎麼辦？從興趣與自己當主角開始的 5 個方法
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 11 月 10 日　星期二
 
 先說答案
@@ -34142,8 +33744,6 @@ URL: https://thinkbigtw.com/library/qa/kuai-vs-yuan-money/
 台灣華語學習 BS25
 
 # 講價錢用「塊」還是「元」？兩個量詞差在哪
-
-Think BIG 編輯部
 
 Think BIG 問答圖書館　·　2026 年 12 月 15 日　星期二
 
@@ -34324,8 +33924,6 @@ URL: https://thinkbigtw.com/library/qa/learn-language-from-video/
 
 # 看影片學華語有沒有用？研究怎麼說，家長怎麼搭配
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 11 月 9 日　星期一
 
 先說答案
@@ -34403,8 +34001,6 @@ URL: https://thinkbigtw.com/library/qa/library-card-for-kids/
 親子共讀與客製繪本 Q38
 
 # 帶孩子去圖書館：兒童借書證怎麼辦、可以借幾本？
-
-Think BIG 編輯部
 
 Think BIG 問答圖書館　·　2026 年 11 月 17 日　星期二
 
@@ -34574,8 +34170,6 @@ URL: https://thinkbigtw.com/library/qa/local-llm-hardware-sizing/
 TB02
 
 # 公司要跑本地大模型，需要什麼硬體？顯示記憶體要多大？
-
-Think BIG 編輯部
 
 Think BIG 問答圖書館　·　2026 年 10 月 19 日　星期一
     ·　[English](https://thinkbigtw.com/en/qa/local-llm-hardware-sizing/)
@@ -34829,8 +34423,6 @@ TB32
 
 # 本地大模型能讀 PDF、Excel 和掃描檔嗎？文件進 AI 前的處理
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 11 月 14 日　星期六
     ·　[English](https://thinkbigtw.com/en/qa/local-llm-read-pdf-excel/)
 
@@ -34927,8 +34519,6 @@ URL: https://thinkbigtw.com/library/qa/mandarin-measure-words-basics/
 
 # 華語量詞怎麼用？個、杯、張、本、隻等 8 個常用量詞
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 12 月 15 日　星期二
 
 先說答案
@@ -35017,8 +34607,6 @@ URL: https://thinkbigtw.com/library/qa/mandarin-tones-zhuyin-marks/
 
 # 華語有幾個聲調？注音的調號怎麼標
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 12 月 15 日　星期二
 
 先說答案
@@ -35095,8 +34683,6 @@ URL: https://thinkbigtw.com/library/qa/minguo-year-conversion/
 
 # 台灣的「民國年」怎麼換算成西元？
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 12 月 15 日　星期二
 
 先說答案
@@ -35164,8 +34750,6 @@ URL: https://thinkbigtw.com/library/qa/mixing-languages-at-home/
 台灣華語學習 BS08
 
 # 家裡華語、台語、英語混著講，孩子會搞混嗎？
-
-Think BIG 編輯部
 
 Think BIG 問答圖書館　·　2026 年 11 月 9 日　星期一
 
@@ -35245,8 +34829,6 @@ URL: https://thinkbigtw.com/library/qa/multimodal-local-llm/
 TB45
 
 # 本地模型看得懂圖片嗎？多模態 AI 在公司的用途與限制
-
-Think BIG 編輯部
 
 Think BIG 問答圖書館　·　2026 年 11 月 27 日　星期五
     ·　[English](https://thinkbigtw.com/en/qa/multimodal-local-llm/)
@@ -35342,8 +34924,6 @@ URL: https://thinkbigtw.com/library/qa/new-immigrant-family-reading/
 
 # 新住民家庭怎麼共讀？用爸媽的母語讀故事
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 11 月 25 日　星期三
 
 先說答案
@@ -35411,8 +34991,6 @@ URL: https://thinkbigtw.com/library/qa/new-sibling-preparation/
 
 # 家裡要有二寶，怎麼幫大寶準備？繪本可以怎麼用
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 10 月 16 日　星期五
 
 先說答案
@@ -35473,8 +35051,6 @@ URL: https://thinkbigtw.com/library/qa/non-native-parent-teach-mandarin/
 台灣華語學習 BS10
 
 # 我的華語不是母語，能陪孩子學華語嗎？
-
-Think BIG 編輯部
 
 Think BIG 問答圖書館　·　2026 年 11 月 9 日　星期一
 
@@ -35558,8 +35134,6 @@ URL: https://thinkbigtw.com/library/qa/offboarding-ai-accounts/
 TB46
 
 # 員工離職時，AI 帳號和裡面的資料要怎麼收回？
-
-Think BIG 編輯部
 
 Think BIG 問答圖書館　·　2026 年 11 月 28 日　星期六
     ·　[English](https://thinkbigtw.com/en/qa/offboarding-ai-accounts/)
@@ -35767,8 +35341,6 @@ TB50
 
 # 地端 AI 資料真的完全不出公司嗎？
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 12 月 10 日　星期三
 
 先說答案
@@ -35871,8 +35443,6 @@ TB48
 
 # 地端 AI 要做哪些資安防護？預防、偵測、還原分層清單
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 12 月 10 日　星期三
 
 先說答案
@@ -35974,8 +35544,6 @@ URL: https://thinkbigtw.com/library/qa/on-prem-private-public-cloud/
 TB26
 
 # 地端、私有雲、公有雲差在哪？怎麼確認 AI 的資料流向？
-
-Think BIG 編輯部
 
 Think BIG 問答圖書館　·　2026 年 11 月 8 日　星期日
     ·　[English](https://thinkbigtw.com/en/qa/on-prem-private-public-cloud/)
@@ -36177,8 +35745,6 @@ TB25
 
 # 開放權重模型跟開源模型差在哪？企業看授權前要先懂的名詞
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 11 月 7 日　星期六
     ·　[English](https://thinkbigtw.com/en/qa/open-weights-vs-open-source/)
 
@@ -36271,8 +35837,6 @@ URL: https://thinkbigtw.com/library/qa/openclaw-enterprise-edition/
 TB51
 
 # OpenClaw 企業版是什麼？跟正式版差在哪？
-
-Think BIG 編輯部
 
 Think BIG 問答圖書館　·　2026 年 12 月 10 日　星期三
 
@@ -36404,8 +35968,6 @@ URL: https://thinkbigtw.com/library/qa/overseas-family-data-across-borders/
 
 # 海外家庭用台灣業者的學習 App，孩子的資料會出境嗎？
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 11 月 12 日　星期四
 
 先說答案
@@ -36475,8 +36037,6 @@ URL: https://thinkbigtw.com/library/qa/overseas-kids-learn-mandarin-resources/
 台灣華語學習 BS07
 
 # 海外的孩子在家學華語，有哪些官方資源？
-
-Think BIG 編輯部
 
 Think BIG 問答圖書館　·　2026 年 11 月 9 日　星期一
 
@@ -36696,8 +36256,6 @@ URL: https://thinkbigtw.com/library/qa/picture-books-by-age/
 
 # 0–5 歲每個階段，適合什麼樣的繪本？
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 10 月 24 日　星期六
 
 先說答案
@@ -36759,8 +36317,6 @@ URL: https://thinkbigtw.com/library/qa/polite-phrases-sorry-excuse-me/
 台灣華語學習 BS30
 
 # 「不好意思」「對不起」「抱歉」差在哪？華語道歉與客套話
-
-Think BIG 編輯部
 
 Think BIG 問答圖書館　·　2026 年 12 月 15 日　星期二
 
@@ -36838,8 +36394,6 @@ URL: https://thinkbigtw.com/library/qa/potty-training-picture-books/
 
 # 如廁訓練什麼時候開始？繪本可以怎麼幫？
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 11 月 18 日　星期三
 
 先說答案
@@ -36902,8 +36456,6 @@ URL: https://thinkbigtw.com/library/qa/practice-speaking-at-home/
 台灣華語學習 BS03
 
 # 在家怎麼陪孩子練口說？「對話來回」比「多說幾句」重要
-
-Think BIG 編輯部
 
 Think BIG 問答圖書館　·　2026 年 11 月 9 日　星期一
 
@@ -37083,8 +36635,6 @@ AI 入門
 TB31
 
 # 工作上的提示詞怎麼寫？用 4 段說清楚任務與限制
-
-Think BIG 編輯部
 
 Think BIG 問答圖書館　·　2026 年 11 月 13 日　星期五
     ·　[English](https://thinkbigtw.com/en/qa/prompt-structure-for-work/)
@@ -37400,8 +36950,6 @@ URL: https://thinkbigtw.com/library/qa/read-aloud-voice-tips/
 
 # 唸故事怎麼唸才生動？聲音、停頓和翻頁的小技巧
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 11 月 26 日　星期四
 
 先說答案
@@ -37467,8 +37015,6 @@ URL: https://thinkbigtw.com/library/qa/reading-same-book-again/
 
 # 孩子一直要讀同一本書，正常嗎？重複閱讀有哪些好處？
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 11 月 11 日　星期三
 
 先說答案
@@ -37533,8 +37079,6 @@ URL: https://thinkbigtw.com/library/qa/screen-time-under-5/
 親子共讀與客製繪本 Q20
 
 # 5 歲以下螢幕時間怎麼抓？紙本書在家能扮演什麼角色
-
-Think BIG 編輯部
 
 Think BIG 問答圖書館　·　2026 年 10 月 30 日　星期五
 
@@ -37606,8 +37150,6 @@ URL: https://thinkbigtw.com/library/qa/self-care-skills-picture-books/
 
 # 刷牙、洗手、穿衣服：生活自理繪本怎麼用？
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 11 月 13 日　星期五
 
 先說答案
@@ -37671,8 +37213,6 @@ URL: https://thinkbigtw.com/library/qa/separation-anxiety-preschool/
 
 # 上幼兒園哭著不想去？分離焦慮可以怎麼陪？
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 11 月 12 日　星期四
 
 先說答案
@@ -37735,8 +37275,6 @@ URL: https://thinkbigtw.com/library/qa/sharing-kids-photos-online/
 親子共讀與客製繪本 Q28
 
 # 孩子的照片可以放上網嗎？分享前想一想的 4 件事
-
-Think BIG 編輯部
 
 Think BIG 問答圖書館　·　2026 年 11 月 7 日　星期六
 
@@ -37803,8 +37341,6 @@ URL: https://thinkbigtw.com/library/qa/sibling-conflicts/
 
 # 兄弟姊妹一直吵架？爸媽可以怎麼處理？
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 11 月 20 日　星期五
 
 先說答案
@@ -37868,8 +37404,6 @@ URL: https://thinkbigtw.com/library/qa/small-language-models-uses/
 TB44
 
 # 小模型適合做什麼？不是每件工作都要用最大的 AI
-
-Think BIG 編輯部
 
 Think BIG 問答圖書館　·　2026 年 11 月 26 日　星期四
     ·　[English](https://thinkbigtw.com/en/qa/small-language-models-uses/)
@@ -37965,8 +37499,6 @@ URL: https://thinkbigtw.com/library/qa/taiwan-baby-milestone-customs/
 
 # 收涎、抓周是什麼？台灣寶寶成長習俗怎麼跟孩子說？
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 11 月 30 日　星期一
 
 先說答案
@@ -38033,8 +37565,6 @@ URL: https://thinkbigtw.com/library/qa/taiwan-festivals-for-kids/
 親子共讀與客製繪本 Q19
 
 # 台灣節慶怎麼跟孩子說？一年 7 個節日的共讀聊法
-
-Think BIG 編輯部
 
 Think BIG 問答圖書館　·　2026 年 10 月 29 日　星期四
 
@@ -38112,8 +37642,6 @@ URL: https://thinkbigtw.com/library/qa/taiwan-gov-genai-guideline/
 TB29
 
 # 行政院的生成式 AI 參考指引寫了什麼？企業可以借用的 5 個重點
-
-Think BIG 編輯部
 
 Think BIG 問答圖書館　·　2026 年 11 月 11 日　星期三
     ·　[English](https://thinkbigtw.com/en/qa/taiwan-gov-genai-guideline/)
@@ -38211,8 +37739,6 @@ URL: https://thinkbigtw.com/library/qa/taiwan-native-animals-for-kids/
 
 # 帶孩子認識台灣的動物：石虎、台灣黑熊和藍鵲怎麼聊？
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 11 月 24 日　星期二
 
 先說答案
@@ -38282,8 +37808,6 @@ URL: https://thinkbigtw.com/library/qa/taiwan-place-name-romanization/
 
 # 台灣地名為什麼有不同的英文拼法？漢語拼音和威妥瑪拼音
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 12 月 15 日　星期二
 
 先說答案
@@ -38350,8 +37874,6 @@ URL: https://thinkbigtw.com/library/qa/taiwan-themed-picture-book/
 
 # 台灣主題繪本推薦：用一本書帶孩子認識台灣
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 10 月 14 日　星期三
 
 先說答案
@@ -38412,8 +37934,6 @@ URL: https://thinkbigtw.com/library/qa/taiwanese-taigi-or-mandarin/
 台灣華語學習 BS22
 
 # 英文的「Taiwanese」指的是台語還是華語？
-
-Think BIG 編輯部
 
 Think BIG 問答圖書館　·　2026 年 12 月 15 日　星期二
 
@@ -38489,8 +38009,6 @@ URL: https://thinkbigtw.com/library/qa/talking-about-death-with-kids/
 
 # 怎麼跟孩子聊死亡、寵物離開？爸媽可以說哪些話？
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 11 月 15 日　星期日
 
 先說答案
@@ -38556,8 +38074,6 @@ URL: https://thinkbigtw.com/library/qa/traditional-chinese-local-llm/
 TB33
 
 # 本地模型的繁體中文好不好？台灣用語要怎麼測
-
-Think BIG 編輯部
 
 Think BIG 問答圖書館　·　2026 年 11 月 15 日　星期日
     ·　[English](https://thinkbigtw.com/en/qa/traditional-chinese-local-llm/)
@@ -38655,8 +38171,6 @@ URL: https://thinkbigtw.com/library/qa/vehicles-loving-kids/
 
 # 孩子是交通工具迷？把興趣變成觀察練習的 4 個方法
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 11 月 2 日　星期一
 
 先說答案
@@ -38720,8 +38234,6 @@ AI 入門
 TB21
 
 # AI Agent 是什麼？跟聊天機器人差在哪
-
-Think BIG 編輯部
 
 Think BIG 問答圖書館　·　2026 年 11 月 3 日　星期二
     ·　[English](https://thinkbigtw.com/en/qa/what-is-ai-agent/)
@@ -38813,8 +38325,6 @@ AI 入門
 TB42
 
 # 向量資料庫是什麼？AI 怎麼「找到」相關的文件
-
-Think BIG 編輯部
 
 Think BIG 問答圖書館　·　2026 年 11 月 24 日　星期二
     ·　[English](https://thinkbigtw.com/en/qa/what-is-embedding-vector-db/)
@@ -38911,8 +38421,6 @@ TB22
 
 # RAG 是什麼？讓 AI 查公司文件，跟直接問 AI 差在哪
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 11 月 4 日　星期三
     ·　[English](https://thinkbigtw.com/en/qa/what-is-rag/)
 
@@ -39006,8 +38514,6 @@ TB23
 
 # AI 的 token 是什麼？為什麼字數上限不是用「字」算
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 11 月 5 日　星期四
     ·　[English](https://thinkbigtw.com/en/qa/what-is-token/)
 
@@ -39100,8 +38606,6 @@ URL: https://thinkbigtw.com/library/qa/when-to-start-second-language/
 
 # 孩子幾歲開始學第二語言最好？研究怎麼說
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 11 月 9 日　星期一
 
 先說答案
@@ -39178,8 +38682,6 @@ URL: https://thinkbigtw.com/library/qa/world-map-for-kids/
 
 # 環遊世界繪本怎麼讀？陪孩子從故事走進世界地圖
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 11 月 3 日　星期二
 
 先說答案
@@ -39242,8 +38744,6 @@ URL: https://thinkbigtw.com/library/qa/yi-bu-tone-change/
 台灣華語學習 BS29
 
 # 「一」「不」什麼時候要變調？規則與例詞
-
-Think BIG 編輯部
 
 Think BIG 問答圖書館　·　2026 年 12 月 15 日　星期二
 
@@ -39320,8 +38820,6 @@ URL: https://thinkbigtw.com/library/qa/zero-trust-ai-agent/
 TB35
 
 # 零信任是什麼？套用到 AI Agent 要怎麼做
-
-Think BIG 編輯部
 
 Think BIG 問答圖書館　·　2026 年 11 月 17 日　星期二
     ·　[English](https://thinkbigtw.com/en/qa/zero-trust-ai-agent/)
@@ -39419,8 +38917,6 @@ URL: https://thinkbigtw.com/library/qa/zhuyin-or-pinyin-for-kids/
 
 # 孩子學華語，先學注音還是拼音？
 
-Think BIG 編輯部
-
 Think BIG 問答圖書館　·　2026 年 11 月 9 日　星期一
 
 先說答案
@@ -39494,8 +38990,6 @@ URL: https://thinkbigtw.com/library/qa/zhuyin-picture-book/
 親子共讀與客製繪本 Q05
 
 # 注音繪本怎麼挑？孩子什麼時候開始學注音
-
-Think BIG 編輯部
 
 Think BIG 問答圖書館　·　2026 年 10 月 15 日　星期四
 
@@ -42680,8 +42174,6 @@ THINKBIGTW.COM
 
 # THINK BIG
 
-Think BIG 編輯部
-
 NEWS
 
 AI DEPLOYMENT FIELD NOTES
@@ -42808,8 +42300,6 @@ AI 導入實測手記 · 第 039 期
 THINKBIGTW.COM
 
 # THINK BIG
-
-Think BIG 編輯部
 
 NEWS
 

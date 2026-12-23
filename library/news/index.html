@@ -32,73 +32,10 @@
 
 
 
-<script type="application/ld+json">{
+<script type="application/ld+json">
+{
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://thinkbigtw.com/#organization",
-      "name": "Think BIG",
-      "url": "https://thinkbigtw.com/",
-      "logo": {
-        "@type": "ImageObject",
-        "@id": "https://thinkbigtw.com/#logo",
-        "url": "https://thinkbigtw.com/images/logo-nobg.png",
-        "width": 1254,
-        "height": 1254
-      },
-      "address": {
-        "@type": "PostalAddress",
-        "addressCountry": "TW"
-      },
-      "areaServed": "Worldwide"
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://thinkbigtw.com/#website",
-      "url": "https://thinkbigtw.com/",
-      "name": "Think BIG",
-      "inLanguage": "zh-Hant",
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      }
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://thinkbigtw.com/library/news/#webpage",
-      "url": "https://thinkbigtw.com/library/news/",
-      "name": "Think BIG NEWS｜AI 導入的第一手觀察",
-      "description": "Think BIG NEWS — AI Agent 導入的產業實測手記。從實際部署經驗出發，每期一篇，談的是工具背後的問題、第一手踩坑心得，以及你導入前該問清楚的事。",
-      "inLanguage": "zh-Hant",
-      "isPartOf": {
-        "@id": "https://thinkbigtw.com/#website"
-      },
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      },
-      "dateModified": "2026-12-23",
-      "breadcrumb": {
-        "@id": "https://thinkbigtw.com/library/news/#breadcrumb"
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://thinkbigtw.com/library/news/#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "首頁",
-          "item": "https://thinkbigtw.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "THINK BIG",
-          "item": "https://thinkbigtw.com/library/news/"
-        }
-      ]
-    },
     {
       "@type": "CollectionPage",
       "@id": "https://thinkbigtw.com/library/news/#webpage",
@@ -106,15 +43,23 @@
       "url": "https://thinkbigtw.com/library/news/",
       "description": "AI Agent 導入的產業實測手記。每期一篇，第一手踩坑心得。",
       "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
+        "@type": "Organization",
+        "name": "大想成業有限公司",
+        "url": "https://thinkbigtw.com/"
       },
-      "inLanguage": "zh-Hant-TW",
-      "isPartOf": {
-        "@id": "https://thinkbigtw.com/#website"
-      }
+      "inLanguage": "zh-Hant-TW"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type":"ListItem","position":1,"name":"首頁","item":"https://thinkbigtw.com/"},
+        {"@type":"ListItem","position":2,"name":"Library","item":"https://thinkbigtw.com/library/"},
+        {"@type":"ListItem","position":3,"name":"Think BIG NEWS","item":"https://thinkbigtw.com/library/news/"}
+      ]
     }
   ]
-}</script>
+}
+</script>
 <style>
   :root{
     --paper:#f5f1e6;

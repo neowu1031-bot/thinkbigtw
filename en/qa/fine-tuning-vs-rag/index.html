@@ -29,161 +29,120 @@
 <meta name="twitter:title" content="Fine-Tuning or RAG: How Should a Company Choose? | Q&amp;A Library | Think BIG">
 <meta name="twitter:description" content="Separate model training from evidence retrieval, then use a baseline and held-out tasks to guide the decision.">
 <meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://thinkbigtw.com/#organization",
-      "name": "Think BIG",
-      "url": "https://thinkbigtw.com/",
-      "logo": {
-        "@type": "ImageObject",
-        "@id": "https://thinkbigtw.com/#logo",
-        "url": "https://thinkbigtw.com/images/logo-nobg.png",
-        "width": 1254,
-        "height": 1254
-      },
-      "address": {
-        "@type": "PostalAddress",
-        "addressCountry": "TW"
-      },
-      "areaServed": "Worldwide"
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://thinkbigtw.com/#website",
-      "url": "https://thinkbigtw.com/",
-      "name": "Think BIG",
-      "inLanguage": "zh-Hant",
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      }
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://thinkbigtw.com/en/qa/fine-tuning-vs-rag/#webpage",
-      "url": "https://thinkbigtw.com/en/qa/fine-tuning-vs-rag/",
-      "name": "Fine-Tuning or RAG: How Should a Company Choose? | Q&A Library | Think BIG",
-      "description": "Separate model training from evidence retrieval, then use a baseline and held-out tasks to guide the decision.",
-      "inLanguage": "zh-Hant",
-      "isPartOf": {
-        "@id": "https://thinkbigtw.com/#website"
-      },
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      },
-      "dateModified": "2026-12-23",
-      "breadcrumb": {
-        "@id": "https://thinkbigtw.com/en/qa/fine-tuning-vs-rag/#breadcrumb"
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://thinkbigtw.com/en/qa/fine-tuning-vs-rag/#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "首頁",
-          "item": "https://thinkbigtw.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Fine-Tuning or RAG: How Should a Company Choose?",
-          "item": "https://thinkbigtw.com/en/qa/fine-tuning-vs-rag/"
-        }
-      ]
-    },
-    {
-      "@type": "Organization",
-      "@id": "https://thinkbigtw.com/#editorial",
-      "name": "Think BIG 編輯部",
-      "parentOrganization": {
-        "@id": "https://thinkbigtw.com/#organization"
-      }
-    },
-    {
-      "@type": "Article",
-      "@id": "https://thinkbigtw.com/en/qa/fine-tuning-vs-rag/#article",
-      "headline": "Fine-Tuning or RAG: How Should a Company Choose?",
-      "description": "Separate model training from evidence retrieval, then use a baseline and held-out tasks to guide the decision.",
-      "keywords": "fine tuning versus RAG, local LLM, enterprise AI evaluation, Think BIG",
-      "author": {
-        "@id": "https://thinkbigtw.com/#editorial"
-      },
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      },
-      "datePublished": "2026-12-23",
-      "dateModified": "2026-12-23",
-      "url": "https://thinkbigtw.com/en/qa/fine-tuning-vs-rag/",
-      "mainEntityOfPage": {
-        "@id": "https://thinkbigtw.com/en/qa/fine-tuning-vs-rag/#webpage"
-      },
-      "inLanguage": "zh-Hant",
-      "isPartOf": {
-        "@id": "https://thinkbigtw.com/enterprise/#webpage"
-      },
-      "citation": [
-        "https://huggingface.co/docs/transformers/training",
-        "https://arxiv.org/abs/2005.11401",
-        "https://thinkbigtw.com/trust/",
-        "https://thinkbigtw.com/guides/local-ai-data/"
-      ],
-      "image": [
-        "https://thinkbigtw.com/assets/brand/thinkbig-og.jpg"
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://thinkbigtw.com/en/qa/fine-tuning-vs-rag/#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Fine-Tuning or RAG: How Should a Company Choose?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Fine-tuning continues training an existing model on task or domain data. RAG retrieves external material at answer time. For current company documents, assess retrieval first; for a stable response pattern or task behavior, test prompting before considering fine-tuning. They can work together, but diagnose the failure first."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Must a model be fine-tuned to read new announcements?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Assess retrieval and document updates first. Whether training also helps depends on evaluation."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can RAG and fine-tuning work together?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. They address evidence retrieval and model behavior, with end-to-end evaluation still needed."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is more training data always better?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "This article offers no universal threshold. Check quality, rights, and evaluation coverage first."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Does local deployment remove data permission requirements?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. Confirm sources, permitted uses, access, and custody."
-          }
-        }
-      ]
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://thinkbigtw.com/en/qa/fine-tuning-vs-rag/#article",
+   "headline": "Fine-Tuning or RAG: How Should a Company Choose?",
+   "description": "Separate model training from evidence retrieval, then use a baseline and held-out tasks to guide the decision.",
+   "keywords": "fine tuning versus RAG, local LLM, enterprise AI evaluation, Think BIG",
+   "author": {
+    "@type": "Organization",
+    "name": "Think BIG Q&A Library",
+    "url": "https://thinkbigtw.com/en/qa/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://thinkbigtw.com/#organization",
+    "name": "Think BIG Make it Real CO., LTD.",
+    "url": "https://thinkbigtw.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
     }
-  ]
-}</script>
+   },
+   "datePublished": "2026-11-06T16:00:00+08:00",
+   "dateModified": "2026-11-06T16:00:00+08:00",
+   "url": "https://thinkbigtw.com/en/qa/fine-tuning-vs-rag/",
+   "mainEntityOfPage": "https://thinkbigtw.com/en/qa/fine-tuning-vs-rag/",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "Q&A Library",
+    "url": "https://thinkbigtw.com/en/qa/"
+   },
+   "citation": [
+    "https://huggingface.co/docs/transformers/training",
+    "https://arxiv.org/abs/2005.11401",
+    "https://thinkbigtw.com/trust/",
+    "https://thinkbigtw.com/guides/local-ai-data/"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://thinkbigtw.com/en/qa/fine-tuning-vs-rag/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Fine-Tuning or RAG: How Should a Company Choose?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Fine-tuning continues training an existing model on task or domain data. RAG retrieves external material at answer time. For current company documents, assess retrieval first; for a stable response pattern or task behavior, test prompting before considering fine-tuning. They can work together, but diagnose the failure first."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Must a model be fine-tuned to read new announcements?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Assess retrieval and document updates first. Whether training also helps depends on evaluation."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can RAG and fine-tuning work together?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. They address evidence retrieval and model behavior, with end-to-end evaluation still needed."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is more training data always better?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "This article offers no universal threshold. Check quality, rights, and evaluation coverage first."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does local deployment remove data permission requirements?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Confirm sources, permitted uses, access, and custody."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://thinkbigtw.com/en/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Q&A Library",
+     "item": "https://thinkbigtw.com/en/qa/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Choose between fine-tuning and RAG",
+     "item": "https://thinkbigtw.com/en/qa/fine-tuning-vs-rag/"
+    }
+   ]
+  }
+ ]
+}
+</script>
 <style>
   :root{--bg:#f3f3ef;--card:#fbfbf8;--ink:#1a211f;--ink-soft:#5a635f;--line:#daded7;--accent:#1f5f5b;--accent-soft:#e3ece9;--gold:#9a7b35;--serif:'Noto Serif TC',Georgia,serif;--sans:'Noto Sans TC','Helvetica Neue',Arial,sans-serif;}
   @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13181a;--card:#1b2224;--ink:#e7ece9;--ink-soft:#97a09b;--line:#2b3335;--accent:#5cb8af;--accent-soft:#1d2e2d;--gold:#c6a862;color-scheme:dark;}}
@@ -236,7 +195,7 @@
     <span class="cat">Local LLM</span>
     <span class="no">TB24</span>
   </div>
-  <h1 class="q">Fine-Tuning or RAG: How Should a Company Choose?</h1><p class="note">Think BIG 編輯部</p>
+  <h1 class="q">Fine-Tuning or RAG: How Should a Company Choose?</h1>
   <p class="byline">Think BIG Q&amp;A Library&nbsp;&nbsp;·&nbsp;&nbsp;<time datetime="2026-11-06T16:00:00+08:00">2026-11-06</time>
     &nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://thinkbigtw.com/library/qa/fine-tuning-vs-rag/" hreflang="zh-Hant-TW" style="color:var(--ink-soft)">中文</a></p>
 

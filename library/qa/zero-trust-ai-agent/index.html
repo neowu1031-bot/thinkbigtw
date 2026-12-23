@@ -29,160 +29,125 @@
 <meta name="twitter:title" content="零信任是什麼？套用到 AI Agent 要怎麼做｜問答圖書館｜Think BIG">
 <meta name="twitter:description" content="零信任從資源與身分檢查開始。整理 AI Agent 的帳號、工具權限、檢索授權與撤權測試，說明地端和雲端都要檢查的邊界。">
 <meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://thinkbigtw.com/#organization",
-      "name": "Think BIG",
-      "url": "https://thinkbigtw.com/",
-      "logo": {
-        "@type": "ImageObject",
-        "@id": "https://thinkbigtw.com/#logo",
-        "url": "https://thinkbigtw.com/images/logo-nobg.png",
-        "width": 1254,
-        "height": 1254
-      },
-      "address": {
-        "@type": "PostalAddress",
-        "addressCountry": "TW"
-      },
-      "areaServed": "Worldwide"
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://thinkbigtw.com/#website",
-      "url": "https://thinkbigtw.com/",
-      "name": "Think BIG",
-      "inLanguage": "zh-Hant",
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      }
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://thinkbigtw.com/library/qa/zero-trust-ai-agent/#webpage",
-      "url": "https://thinkbigtw.com/library/qa/zero-trust-ai-agent/",
-      "name": "零信任是什麼？套用到 AI Agent 要怎麼做｜問答圖書館｜Think BIG",
-      "description": "零信任從資源與身分檢查開始。整理 AI Agent 的帳號、工具權限、檢索授權與撤權測試，說明地端和雲端都要檢查的邊界。",
-      "inLanguage": "zh-Hant",
-      "isPartOf": {
-        "@id": "https://thinkbigtw.com/#website"
-      },
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      },
-      "dateModified": "2026-12-23",
-      "breadcrumb": {
-        "@id": "https://thinkbigtw.com/library/qa/zero-trust-ai-agent/#breadcrumb"
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://thinkbigtw.com/library/qa/zero-trust-ai-agent/#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "首頁",
-          "item": "https://thinkbigtw.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "零信任是什麼？套用到 AI Agent 要怎麼做",
-          "item": "https://thinkbigtw.com/library/qa/zero-trust-ai-agent/"
-        }
-      ]
-    },
-    {
-      "@type": "Organization",
-      "@id": "https://thinkbigtw.com/#editorial",
-      "name": "Think BIG 編輯部",
-      "parentOrganization": {
-        "@id": "https://thinkbigtw.com/#organization"
-      }
-    },
-    {
-      "@type": "Article",
-      "@id": "https://thinkbigtw.com/library/qa/zero-trust-ai-agent/#article",
-      "headline": "零信任是什麼？套用到 AI Agent 要怎麼做",
-      "description": "零信任從資源與身分檢查開始。整理 AI Agent 的帳號、工具權限、檢索授權與撤權測試，說明地端和雲端都要檢查的邊界。",
-      "keywords": "零信任, AI Agent 權限, 最小權限, 地端 AI, Think BIG",
-      "author": {
-        "@id": "https://thinkbigtw.com/#editorial"
-      },
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      },
-      "datePublished": "2026-12-23",
-      "dateModified": "2026-12-23",
-      "url": "https://thinkbigtw.com/library/qa/zero-trust-ai-agent/",
-      "mainEntityOfPage": {
-        "@id": "https://thinkbigtw.com/library/qa/zero-trust-ai-agent/#webpage"
-      },
-      "inLanguage": "zh-Hant",
-      "isPartOf": {
-        "@id": "https://thinkbigtw.com/enterprise/#webpage"
-      },
-      "citation": [
-        "https://csrc.nist.gov/pubs/sp/800/207/final",
-        "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
-        "https://thinkbigtw.com/trust/"
-      ],
-      "image": [
-        "https://thinkbigtw.com/assets/brand/thinkbig-og.jpg"
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://thinkbigtw.com/library/qa/zero-trust-ai-agent/#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "零信任是什麼？套用到 AI Agent 要怎麼做",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "零信任是不因設備位於公司內網，就自動信任它或使用它的帳號；套用到 AI Agent，要讓每次資料存取與工具操作都經過授權檢查。依 NIST SP 800-207（2020），身分驗證與授權應在建立資源連線前完成。模型放在地端或雲端，都要另外處理它能讀什麼、能做什麼。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "零信任就是一直輸入密碼嗎？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "不是。NIST 強調資源存取前的身分與授權判斷；實際驗證方式應依風險與系統設計決定。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "本地模型也需要零信任嗎？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "需要。設備在內網，不代表所有帳號都應讀到全部文件。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "只在提示詞寫不能洩密夠嗎？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "不夠。依 OWASP，授權要由下游系統落實，不能交由模型自行裁定。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "小公司可以從哪裡開始？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "先選一個文件查詢流程，列清帳號、資料、工具與負責人，再做跨權限和撤權測試。"
-          }
-        }
-      ]
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://thinkbigtw.com/library/qa/zero-trust-ai-agent/#article",
+   "headline": "零信任是什麼？套用到 AI Agent 要怎麼做",
+   "description": "零信任從資源與身分檢查開始。整理 AI Agent 的帳號、工具權限、檢索授權與撤權測試，說明地端和雲端都要檢查的邊界。",
+   "keywords": "零信任, AI Agent 權限, 最小權限, 地端 AI, Think BIG",
+   "author": {
+    "@type": "Organization",
+    "name": "Think BIG 問答圖書館",
+    "url": "https://thinkbigtw.com/library/qa/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://thinkbigtw.com/#organization",
+    "name": "大想成業有限公司",
+    "url": "https://thinkbigtw.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
     }
-  ]
-}</script>
+   },
+   "datePublished": "2026-11-17T16:00:00+08:00",
+   "dateModified": "2026-11-17T16:00:00+08:00",
+   "url": "https://thinkbigtw.com/library/qa/zero-trust-ai-agent/",
+   "mainEntityOfPage": "https://thinkbigtw.com/library/qa/zero-trust-ai-agent/",
+   "inLanguage": "zh-Hant-TW",
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "問答圖書館",
+    "url": "https://thinkbigtw.com/library/qa/"
+   },
+   "citation": [
+    "https://csrc.nist.gov/pubs/sp/800/207/final",
+    "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+    "https://thinkbigtw.com/trust/"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://thinkbigtw.com/library/qa/zero-trust-ai-agent/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "零信任是什麼？套用到 AI Agent 要怎麼做",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "零信任是不因設備位於公司內網，就自動信任它或使用它的帳號；套用到 AI Agent，要讓每次資料存取與工具操作都經過授權檢查。依 NIST SP 800-207（2020），身分驗證與授權應在建立資源連線前完成。模型放在地端或雲端，都要另外處理它能讀什麼、能做什麼。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "零信任就是一直輸入密碼嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "不是。NIST 強調資源存取前的身分與授權判斷；實際驗證方式應依風險與系統設計決定。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "本地模型也需要零信任嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "需要。設備在內網，不代表所有帳號都應讀到全部文件。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "只在提示詞寫不能洩密夠嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "不夠。依 OWASP，授權要由下游系統落實，不能交由模型自行裁定。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "小公司可以從哪裡開始？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "先選一個文件查詢流程，列清帳號、資料、工具與負責人，再做跨權限和撤權測試。"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "首頁",
+     "item": "https://thinkbigtw.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Library",
+     "item": "https://thinkbigtw.com/library/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "問答圖書館",
+     "item": "https://thinkbigtw.com/library/qa/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "AI Agent 的零信任做法",
+     "item": "https://thinkbigtw.com/library/qa/zero-trust-ai-agent/"
+    }
+   ]
+  }
+ ]
+}
+</script>
 <style>
   :root{--bg:#f3f3ef;--card:#fbfbf8;--ink:#1a211f;--ink-soft:#5a635f;--line:#daded7;--accent:#1f5f5b;--accent-soft:#e3ece9;--gold:#9a7b35;--serif:'Noto Serif TC',Georgia,serif;--sans:'Noto Sans TC','Helvetica Neue',Arial,sans-serif;}
   @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13181a;--card:#1b2224;--ink:#e7ece9;--ink-soft:#97a09b;--line:#2b3335;--accent:#5cb8af;--accent-soft:#1d2e2d;--gold:#c6a862;color-scheme:dark;}}
@@ -235,7 +200,7 @@
     <span class="cat">企業資安</span>
     <span class="no">TB35</span>
   </div>
-  <h1 class="q">零信任是什麼？套用到 AI Agent 要怎麼做</h1><p class="note">Think BIG 編輯部</p>
+  <h1 class="q">零信任是什麼？套用到 AI Agent 要怎麼做</h1>
   <p class="byline">Think BIG 問答圖書館　·　<time datetime="2026-11-17T16:00:00+08:00">2026 年 11 月 17 日　星期二</time>
     ·　<a href="https://thinkbigtw.com/en/qa/zero-trust-ai-agent/" hreflang="en" style="color:var(--ink-soft)">English</a></p>
 

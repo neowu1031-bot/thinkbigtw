@@ -29,161 +29,126 @@
 <meta name="twitter:title" content="企業導入 AI 前的 10 題自我檢核：資料、權限、紀錄、驗收｜問答圖書館｜Think BIG">
 <meta name="twitter:description" content="以資料、權限、紀錄與驗收整理導入前檢查表。每題要有負責人與證據，無法回答的項目先列缺口。">
 <meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://thinkbigtw.com/#organization",
-      "name": "Think BIG",
-      "url": "https://thinkbigtw.com/",
-      "logo": {
-        "@type": "ImageObject",
-        "@id": "https://thinkbigtw.com/#logo",
-        "url": "https://thinkbigtw.com/images/logo-nobg.png",
-        "width": 1254,
-        "height": 1254
-      },
-      "address": {
-        "@type": "PostalAddress",
-        "addressCountry": "TW"
-      },
-      "areaServed": "Worldwide"
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://thinkbigtw.com/#website",
-      "url": "https://thinkbigtw.com/",
-      "name": "Think BIG",
-      "inLanguage": "zh-Hant",
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      }
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://thinkbigtw.com/library/qa/ai-readiness-checklist/#webpage",
-      "url": "https://thinkbigtw.com/library/qa/ai-readiness-checklist/",
-      "name": "企業導入 AI 前的 10 題自我檢核：資料、權限、紀錄、驗收｜問答圖書館｜Think BIG",
-      "description": "以資料、權限、紀錄與驗收整理導入前檢查表。每題要有負責人與證據，無法回答的項目先列缺口。",
-      "inLanguage": "zh-Hant",
-      "isPartOf": {
-        "@id": "https://thinkbigtw.com/#website"
-      },
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      },
-      "dateModified": "2026-12-23",
-      "breadcrumb": {
-        "@id": "https://thinkbigtw.com/library/qa/ai-readiness-checklist/#breadcrumb"
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://thinkbigtw.com/library/qa/ai-readiness-checklist/#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "首頁",
-          "item": "https://thinkbigtw.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "企業導入 AI 前的 10 題自我檢核：資料、權限、紀錄、驗收",
-          "item": "https://thinkbigtw.com/library/qa/ai-readiness-checklist/"
-        }
-      ]
-    },
-    {
-      "@type": "Organization",
-      "@id": "https://thinkbigtw.com/#editorial",
-      "name": "Think BIG 編輯部",
-      "parentOrganization": {
-        "@id": "https://thinkbigtw.com/#organization"
-      }
-    },
-    {
-      "@type": "Article",
-      "@id": "https://thinkbigtw.com/library/qa/ai-readiness-checklist/#article",
-      "headline": "企業導入 AI 前的 10 題自我檢核：資料、權限、紀錄、驗收",
-      "description": "以資料、權限、紀錄與驗收整理導入前檢查表。每題要有負責人與證據，無法回答的項目先列缺口。",
-      "keywords": "企業 AI 導入自檢, AI Agent 驗收, AI 資料權限, Think BIG",
-      "author": {
-        "@id": "https://thinkbigtw.com/#editorial"
-      },
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      },
-      "datePublished": "2026-12-23",
-      "dateModified": "2026-12-23",
-      "url": "https://thinkbigtw.com/library/qa/ai-readiness-checklist/",
-      "mainEntityOfPage": {
-        "@id": "https://thinkbigtw.com/library/qa/ai-readiness-checklist/#webpage"
-      },
-      "inLanguage": "zh-Hant",
-      "isPartOf": {
-        "@id": "https://thinkbigtw.com/enterprise/#webpage"
-      },
-      "citation": [
-        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
-        "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
-        "https://thinkbigtw.com/guides/local-ai-data/",
-        "https://thinkbigtw.com/trust/"
-      ],
-      "image": [
-        "https://thinkbigtw.com/assets/brand/thinkbig-og.jpg"
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://thinkbigtw.com/library/qa/ai-readiness-checklist/#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "企業導入 AI 前的 10 題自我檢核：資料、權限、紀錄、驗收",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "企業導入 AI 前，先確認資料去哪裡、誰能做什麼、出了問題能否追查，以及完成條件怎麼驗證。下面 10 題是依 NIST 與 OWASP 原則整理的起步檢查表，每題都應有負責人與可核對的證據。它不是認證或合規評分，無法回答的項目先列為缺口，再決定試行範圍。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "十題答完就代表合規嗎？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "不是。這是起步檢查表，適用法律與產業要求仍要另外確認。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "沒有資訊人員可以先做嗎？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "可以先由工作負責人整理資料、用途與完成條件，技術證據再交由有能力的人員確認。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "地端和雲端要用不同表嗎？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "核心問題相同，逐項填出各自的資料路徑、服務條款與維護責任即可。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "導入後還要重做嗎？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "新增工具、資料或權限，或更換模型與流程後，都應更新受影響項目的證據。"
-          }
-        }
-      ]
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://thinkbigtw.com/library/qa/ai-readiness-checklist/#article",
+   "headline": "企業導入 AI 前的 10 題自我檢核：資料、權限、紀錄、驗收",
+   "description": "以資料、權限、紀錄與驗收整理導入前檢查表。每題要有負責人與證據，無法回答的項目先列缺口。",
+   "keywords": "企業 AI 導入自檢, AI Agent 驗收, AI 資料權限, Think BIG",
+   "author": {
+    "@type": "Organization",
+    "name": "Think BIG 問答圖書館",
+    "url": "https://thinkbigtw.com/library/qa/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://thinkbigtw.com/#organization",
+    "name": "大想成業有限公司",
+    "url": "https://thinkbigtw.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
     }
-  ]
-}</script>
+   },
+   "datePublished": "2026-11-30T16:00:00+08:00",
+   "dateModified": "2026-11-30T16:00:00+08:00",
+   "url": "https://thinkbigtw.com/library/qa/ai-readiness-checklist/",
+   "mainEntityOfPage": "https://thinkbigtw.com/library/qa/ai-readiness-checklist/",
+   "inLanguage": "zh-Hant-TW",
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "問答圖書館",
+    "url": "https://thinkbigtw.com/library/qa/"
+   },
+   "citation": [
+    "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+    "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+    "https://thinkbigtw.com/guides/local-ai-data/",
+    "https://thinkbigtw.com/trust/"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://thinkbigtw.com/library/qa/ai-readiness-checklist/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "企業導入 AI 前的 10 題自我檢核：資料、權限、紀錄、驗收",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "企業導入 AI 前，先確認資料去哪裡、誰能做什麼、出了問題能否追查，以及完成條件怎麼驗證。下面 10 題是依 NIST 與 OWASP 原則整理的起步檢查表，每題都應有負責人與可核對的證據。它不是認證或合規評分，無法回答的項目先列為缺口，再決定試行範圍。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "十題答完就代表合規嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "不是。這是起步檢查表，適用法律與產業要求仍要另外確認。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "沒有資訊人員可以先做嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "可以先由工作負責人整理資料、用途與完成條件，技術證據再交由有能力的人員確認。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "地端和雲端要用不同表嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "核心問題相同，逐項填出各自的資料路徑、服務條款與維護責任即可。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "導入後還要重做嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "新增工具、資料或權限，或更換模型與流程後，都應更新受影響項目的證據。"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "首頁",
+     "item": "https://thinkbigtw.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Library",
+     "item": "https://thinkbigtw.com/library/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "問答圖書館",
+     "item": "https://thinkbigtw.com/library/qa/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "企業 AI 導入前的 10 題自檢",
+     "item": "https://thinkbigtw.com/library/qa/ai-readiness-checklist/"
+    }
+   ]
+  }
+ ]
+}
+</script>
 <style>
   :root{--bg:#f3f3ef;--card:#fbfbf8;--ink:#1a211f;--ink-soft:#5a635f;--line:#daded7;--accent:#1f5f5b;--accent-soft:#e3ece9;--gold:#9a7b35;--serif:'Noto Serif TC',Georgia,serif;--sans:'Noto Sans TC','Helvetica Neue',Arial,sans-serif;}
   @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13181a;--card:#1b2224;--ink:#e7ece9;--ink-soft:#97a09b;--line:#2b3335;--accent:#5cb8af;--accent-soft:#1d2e2d;--gold:#c6a862;color-scheme:dark;}}
@@ -236,7 +201,7 @@
     <span class="cat">企業資安</span>
     <span class="no">TB48</span>
   </div>
-  <h1 class="q">企業導入 AI 前的 10 題自我檢核：資料、權限、紀錄、驗收</h1><p class="note">Think BIG 編輯部</p>
+  <h1 class="q">企業導入 AI 前的 10 題自我檢核：資料、權限、紀錄、驗收</h1>
   <p class="byline">Think BIG 問答圖書館　·　<time datetime="2026-11-30T16:00:00+08:00">2026 年 11 月 30 日　星期一</time>
     ·　<a href="https://thinkbigtw.com/en/qa/ai-readiness-checklist/" hreflang="en" style="color:var(--ink-soft)">English</a></p>
 

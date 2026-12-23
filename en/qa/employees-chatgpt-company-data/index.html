@@ -29,164 +29,123 @@
 <meta name="twitter:title" content="Company Data in ChatGPT: Risks &amp; Policy | Think BIG">
 <meta name="twitter:description" content="Data pasted into ChatGPT cannot be recalled. Covers plan-level data policies, Taiwan PDPA risks, and three steps companies can take now.">
 <meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://thinkbigtw.com/#organization",
-      "name": "Think BIG",
-      "url": "https://thinkbigtw.com/",
-      "logo": {
-        "@type": "ImageObject",
-        "@id": "https://thinkbigtw.com/#logo",
-        "url": "https://thinkbigtw.com/images/logo-nobg.png",
-        "width": 1254,
-        "height": 1254
-      },
-      "address": {
-        "@type": "PostalAddress",
-        "addressCountry": "TW"
-      },
-      "areaServed": "Worldwide"
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://thinkbigtw.com/#website",
-      "url": "https://thinkbigtw.com/",
-      "name": "Think BIG",
-      "inLanguage": "zh-Hant",
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      }
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://thinkbigtw.com/en/qa/employees-chatgpt-company-data/#webpage",
-      "url": "https://thinkbigtw.com/en/qa/employees-chatgpt-company-data/",
-      "name": "Company Data in ChatGPT: Risks & Policy | Think BIG",
-      "description": "Data pasted into ChatGPT cannot be recalled. Covers plan-level data policies, Taiwan PDPA risks, and three steps companies can take now.",
-      "inLanguage": "zh-Hant",
-      "isPartOf": {
-        "@id": "https://thinkbigtw.com/#website"
-      },
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      },
-      "dateModified": "2026-12-23",
-      "breadcrumb": {
-        "@id": "https://thinkbigtw.com/en/qa/employees-chatgpt-company-data/#breadcrumb"
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://thinkbigtw.com/en/qa/employees-chatgpt-company-data/#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "首頁",
-          "item": "https://thinkbigtw.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "What Are the Risks When Employees Paste Company Data into ChatGPT, and How Should a Company Manage It?",
-          "item": "https://thinkbigtw.com/en/qa/employees-chatgpt-company-data/"
-        }
-      ]
-    },
-    {
-      "@type": "Organization",
-      "@id": "https://thinkbigtw.com/#editorial",
-      "name": "Think BIG 編輯部",
-      "parentOrganization": {
-        "@id": "https://thinkbigtw.com/#organization"
-      }
-    },
-    {
-      "@type": "Article",
-      "@id": "https://thinkbigtw.com/en/qa/employees-chatgpt-company-data/#article",
-      "headline": "What Are the Risks When Employees Paste Company Data into ChatGPT, and How Should a Company Manage It?",
-      "description": "Data pasted into ChatGPT cannot be recalled. Covers plan-level data policies, Taiwan PDPA risks, and three steps companies can take now.",
-      "keywords": "employees ChatGPT company data, ChatGPT confidential data, ChatGPT data leak, company ChatGPT policy, generative AI usage policy, AI data leakage, on-premises AI, Think BIG",
-      "author": {
-        "@id": "https://thinkbigtw.com/#editorial"
-      },
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      },
-      "datePublished": "2026-12-23",
-      "dateModified": "2026-12-23",
-      "url": "https://thinkbigtw.com/en/qa/employees-chatgpt-company-data/",
-      "mainEntityOfPage": {
-        "@id": "https://thinkbigtw.com/en/qa/employees-chatgpt-company-data/#webpage"
-      },
-      "inLanguage": "zh-Hant",
-      "isPartOf": {
-        "@id": "https://thinkbigtw.com/enterprise/#webpage"
-      },
-      "citation": [
-        "https://help.openai.com/en/articles/7730893-data-controls-faq",
-        "https://platform.openai.com/docs/guides/your-data",
-        "https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training",
-        "https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data",
-        "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050021",
-        "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050022",
-        "https://www.ey.gov.tw/Page/448DE008087A1971/40c1a925-121d-4b6b-8f40-7e9e1a5401f2"
-      ],
-      "image": [
-        "https://thinkbigtw.com/assets/brand/thinkbig-og.jpg"
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://thinkbigtw.com/en/qa/employees-chatgpt-company-data/#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "What Are the Risks When Employees Paste Company Data into ChatGPT, and How Should a Company Manage It?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "The risk has two layers. Once data is pasted, it sits on the provider's servers (even if it is not used for training, it is retained for some time). And when employees use personal accounts, the company cannot control whether their chats are used for training. The answer is not a blanket ban but three steps: name the approved tools and company accounts, classify data and state which level may go where, and give confidential data a tool that does not send it outside the company."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "If employees use ChatGPT for company data, will it be used for training?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "It depends on the plan. On ChatGPT personal accounts, the user decides whether \"Improve the model for everyone\" is on. ChatGPT Business, Enterprise and other managed workspaces are not used for training by default, per OpenAI. OpenAI API data has not been used for training by default since March 1, 2023."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "If training is off, is the data safe?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Not entirely. No training is not the same as no retention: OpenAI API abuse monitoring logs are kept up to 30 days by default, and ChatGPT Temporary Chats may be kept up to 30 days. For truly confidential data, ask whether it may leave the company at all."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Should a company ban ChatGPT outright?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "A ban alone tends not to hold. It works better to name approved tools and accounts, classify data into public, internal, confidential, and personal data with clear rules for each, and give confidential data an alternative that stays inside the company."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Does pasting customer data into AI violate Taiwan's Personal Data Protection Act?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "It can, depending on the data and the purpose. Article 5 says collection, processing, and use of personal data must not exceed what the specific purpose requires, and Article 20 says non-government entities must use personal data within the necessary scope of the specific purpose of collection. If pasting data into AI serves a purpose beyond the one it was collected for, that may be a problem. Confirm the use fits the collection purpose, and de-identify where possible."
-          }
-        }
-      ]
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://thinkbigtw.com/en/qa/employees-chatgpt-company-data/#article",
+   "headline": "What Are the Risks When Employees Paste Company Data into ChatGPT, and How Should a Company Manage It?",
+   "description": "The risk has two layers: once pasted, the data sits on the provider's servers, and the company cannot control settings on employees' personal accounts. This page summarizes the official data policies by plan, the relevant articles of Taiwan's Personal Data Protection Act, three steps a company can take now, and a sample data classification table.",
+   "keywords": "employees ChatGPT company data, ChatGPT confidential data, ChatGPT data leak, company ChatGPT policy, generative AI usage policy, AI data leakage, on-premises AI, Think BIG",
+   "author": {
+    "@type": "Organization",
+    "name": "Think BIG Q&A Library",
+    "url": "https://thinkbigtw.com/en/qa/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://thinkbigtw.com/#organization",
+    "name": "Think BIG Make it Real CO., LTD.",
+    "url": "https://thinkbigtw.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
     }
-  ]
-}</script>
+   },
+   "datePublished": "2026-10-19T12:00:00+08:00",
+   "dateModified": "2026-10-19T12:00:00+08:00",
+   "url": "https://thinkbigtw.com/en/qa/employees-chatgpt-company-data/",
+   "mainEntityOfPage": "https://thinkbigtw.com/en/qa/employees-chatgpt-company-data/",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "Q&A Library",
+    "url": "https://thinkbigtw.com/en/qa/"
+   },
+   "citation": [
+    "https://help.openai.com/en/articles/7730893-data-controls-faq",
+    "https://platform.openai.com/docs/guides/your-data",
+    "https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training",
+    "https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data",
+    "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050021",
+    "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050022",
+    "https://www.ey.gov.tw/Page/448DE008087A1971/40c1a925-121d-4b6b-8f40-7e9e1a5401f2"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://thinkbigtw.com/en/qa/employees-chatgpt-company-data/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What Are the Risks When Employees Paste Company Data into ChatGPT, and How Should a Company Manage It?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The risk has two layers. Once data is pasted, it sits on the provider's servers (even if it is not used for training, it is retained for some time). And when employees use personal accounts, the company cannot control whether their chats are used for training. The answer is not a blanket ban but three steps: name the approved tools and company accounts, classify data and state which level may go where, and give confidential data a tool that does not send it outside the company."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "If employees use ChatGPT for company data, will it be used for training?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It depends on the plan. On ChatGPT personal accounts, the user decides whether \"Improve the model for everyone\" is on. ChatGPT Business, Enterprise and other managed workspaces are not used for training by default, per OpenAI. OpenAI API data has not been used for training by default since March 1, 2023."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "If training is off, is the data safe?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not entirely. No training is not the same as no retention: OpenAI API abuse monitoring logs are kept up to 30 days by default, and ChatGPT Temporary Chats may be kept up to 30 days. For truly confidential data, ask whether it may leave the company at all."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Should a company ban ChatGPT outright?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A ban alone tends not to hold. It works better to name approved tools and accounts, classify data into public, internal, confidential, and personal data with clear rules for each, and give confidential data an alternative that stays inside the company."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does pasting customer data into AI violate Taiwan's Personal Data Protection Act?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It can, depending on the data and the purpose. Article 5 says collection, processing, and use of personal data must not exceed what the specific purpose requires, and Article 20 says non-government entities must use personal data within the necessary scope of the specific purpose of collection. If pasting data into AI serves a purpose beyond the one it was collected for, that may be a problem. Confirm the use fits the collection purpose, and de-identify where possible."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://thinkbigtw.com/en/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Q&A Library",
+     "item": "https://thinkbigtw.com/en/qa/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Employees pasting company data into ChatGPT",
+     "item": "https://thinkbigtw.com/en/qa/employees-chatgpt-company-data/"
+    }
+   ]
+  }
+ ]
+}
+</script>
 <style>
   :root{--bg:#f3f3ef;--card:#fbfbf8;--ink:#1a211f;--ink-soft:#5a635f;--line:#daded7;--accent:#1f5f5b;--accent-soft:#e3ece9;--gold:#9a7b35;--serif:'Noto Serif TC',Georgia,serif;--sans:'Noto Sans TC','Helvetica Neue',Arial,sans-serif;}
   @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13181a;--card:#1b2224;--ink:#e7ece9;--ink-soft:#97a09b;--line:#2b3335;--accent:#5cb8af;--accent-soft:#1d2e2d;--gold:#c6a862;color-scheme:dark;}}
@@ -239,7 +198,7 @@
     <span class="cat">Enterprise AI Security</span>
     <span class="no">TB01</span>
   </div>
-  <h1 class="q">What Are the Risks When Employees Paste Company Data into ChatGPT, and How Should a Company Manage It?</h1><p class="note">Think BIG 編輯部</p>
+  <h1 class="q">What Are the Risks When Employees Paste Company Data into ChatGPT, and How Should a Company Manage It?</h1>
   <p class="byline">Think BIG Q&amp;A Library&nbsp;&nbsp;·&nbsp;&nbsp;<time datetime="2026-10-19T12:00:00+08:00">2026-10-19</time>
     &nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://thinkbigtw.com/library/qa/employees-chatgpt-company-data/" hreflang="zh-Hant-TW" style="color:var(--ink-soft)">中文</a></p>
 

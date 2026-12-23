@@ -29,161 +29,126 @@
 <meta name="twitter:title" content="地端、私有雲、公有雲差在哪？怎麼確認 AI 的資料流向？｜問答圖書館｜Think BIG">
 <meta name="twitter:description" content="地端描述設備所在；私有雲與公有雲描述雲端資源的使用模式。私有雲不必在公司內，AI 裝在公司也可能連外，選型前要逐段列資料流向。">
 <meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://thinkbigtw.com/#organization",
-      "name": "Think BIG",
-      "url": "https://thinkbigtw.com/",
-      "logo": {
-        "@type": "ImageObject",
-        "@id": "https://thinkbigtw.com/#logo",
-        "url": "https://thinkbigtw.com/images/logo-nobg.png",
-        "width": 1254,
-        "height": 1254
-      },
-      "address": {
-        "@type": "PostalAddress",
-        "addressCountry": "TW"
-      },
-      "areaServed": "Worldwide"
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://thinkbigtw.com/#website",
-      "url": "https://thinkbigtw.com/",
-      "name": "Think BIG",
-      "inLanguage": "zh-Hant",
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      }
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://thinkbigtw.com/library/qa/on-prem-private-public-cloud/#webpage",
-      "url": "https://thinkbigtw.com/library/qa/on-prem-private-public-cloud/",
-      "name": "地端、私有雲、公有雲差在哪？怎麼確認 AI 的資料流向？｜問答圖書館｜Think BIG",
-      "description": "地端描述設備所在；私有雲與公有雲描述雲端資源的使用模式。私有雲不必在公司內，AI 裝在公司也可能連外，選型前要逐段列資料流向。",
-      "inLanguage": "zh-Hant",
-      "isPartOf": {
-        "@id": "https://thinkbigtw.com/#website"
-      },
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      },
-      "dateModified": "2026-12-23",
-      "breadcrumb": {
-        "@id": "https://thinkbigtw.com/library/qa/on-prem-private-public-cloud/#breadcrumb"
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://thinkbigtw.com/library/qa/on-prem-private-public-cloud/#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "首頁",
-          "item": "https://thinkbigtw.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "地端、私有雲、公有雲差在哪？怎麼確認 AI 的資料流向？",
-          "item": "https://thinkbigtw.com/library/qa/on-prem-private-public-cloud/"
-        }
-      ]
-    },
-    {
-      "@type": "Organization",
-      "@id": "https://thinkbigtw.com/#editorial",
-      "name": "Think BIG 編輯部",
-      "parentOrganization": {
-        "@id": "https://thinkbigtw.com/#organization"
-      }
-    },
-    {
-      "@type": "Article",
-      "@id": "https://thinkbigtw.com/library/qa/on-prem-private-public-cloud/#article",
-      "headline": "地端、私有雲、公有雲差在哪？怎麼確認 AI 的資料流向？",
-      "description": "地端描述設備所在；私有雲與公有雲描述雲端資源的使用模式。私有雲不必在公司內，AI 裝在公司也可能連外，選型前要逐段列資料流向。",
-      "keywords": "地端 私有雲 公有雲, AI 部署, 資料流向, 本地大模型, Think BIG",
-      "author": {
-        "@id": "https://thinkbigtw.com/#editorial"
-      },
-      "publisher": {
-        "@id": "https://thinkbigtw.com/#organization"
-      },
-      "datePublished": "2026-12-23",
-      "dateModified": "2026-12-23",
-      "url": "https://thinkbigtw.com/library/qa/on-prem-private-public-cloud/",
-      "mainEntityOfPage": {
-        "@id": "https://thinkbigtw.com/library/qa/on-prem-private-public-cloud/#webpage"
-      },
-      "inLanguage": "zh-Hant",
-      "isPartOf": {
-        "@id": "https://thinkbigtw.com/enterprise/#webpage"
-      },
-      "citation": [
-        "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf",
-        "https://docs.ollama.com/faq",
-        "https://thinkbigtw.com/trust/",
-        "https://thinkbigtw.com/guides/local-ai-data/"
-      ],
-      "image": [
-        "https://thinkbigtw.com/assets/brand/thinkbig-og.jpg"
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://thinkbigtw.com/library/qa/on-prem-private-public-cloud/#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "地端、私有雲、公有雲差在哪？怎麼確認 AI 的資料流向？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "地端通常描述系統放在公司指定的現場設備；私有雲與公有雲則描述雲端基礎設施的使用模式。依 NIST 定義，私有雲可以在組織內，也可以在外部；因此，不能只看部署名稱就推定資料位置。要知道資料去哪裡，應分別查模型、文件、索引、日誌、備份與外部串接。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "私有雲就是公司機房嗎？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "依 NIST SP 800-145（2011），私有雲可以在組織內，也可以在外部。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "公有雲表示資料公開嗎？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "不表示。公有雲描述基礎設施使用模式，資料存取還要看權限與設定。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "公司自己的雲端帳號就是私有雲嗎？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "不能只憑帳號歸屬認定；需看基礎設施與服務架構。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "AI 裝在公司設備，還要列資料流向嗎？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "需要。外部模型、通訊、日誌與備份都要個別確認。"
-          }
-        }
-      ]
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://thinkbigtw.com/library/qa/on-prem-private-public-cloud/#article",
+   "headline": "地端、私有雲、公有雲差在哪？怎麼確認 AI 的資料流向？",
+   "description": "地端描述設備所在；私有雲與公有雲描述雲端資源的使用模式。私有雲不必在公司內，AI 裝在公司也可能連外，選型前要逐段列資料流向。",
+   "keywords": "地端 私有雲 公有雲, AI 部署, 資料流向, 本地大模型, Think BIG",
+   "author": {
+    "@type": "Organization",
+    "name": "Think BIG 問答圖書館",
+    "url": "https://thinkbigtw.com/library/qa/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://thinkbigtw.com/#organization",
+    "name": "大想成業有限公司",
+    "url": "https://thinkbigtw.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
     }
-  ]
-}</script>
+   },
+   "datePublished": "2026-11-08T16:00:00+08:00",
+   "dateModified": "2026-11-08T16:00:00+08:00",
+   "url": "https://thinkbigtw.com/library/qa/on-prem-private-public-cloud/",
+   "mainEntityOfPage": "https://thinkbigtw.com/library/qa/on-prem-private-public-cloud/",
+   "inLanguage": "zh-Hant-TW",
+   "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "問答圖書館",
+    "url": "https://thinkbigtw.com/library/qa/"
+   },
+   "citation": [
+    "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf",
+    "https://docs.ollama.com/faq",
+    "https://thinkbigtw.com/trust/",
+    "https://thinkbigtw.com/guides/local-ai-data/"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://thinkbigtw.com/library/qa/on-prem-private-public-cloud/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "地端、私有雲、公有雲差在哪？怎麼確認 AI 的資料流向？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "地端通常描述系統放在公司指定的現場設備；私有雲與公有雲則描述雲端基礎設施的使用模式。依 NIST 定義，私有雲可以在組織內，也可以在外部；因此，不能只看部署名稱就推定資料位置。要知道資料去哪裡，應分別查模型、文件、索引、日誌、備份與外部串接。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "私有雲就是公司機房嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "依 NIST SP 800-145（2011），私有雲可以在組織內，也可以在外部。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "公有雲表示資料公開嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "不表示。公有雲描述基礎設施使用模式，資料存取還要看權限與設定。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "公司自己的雲端帳號就是私有雲嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "不能只憑帳號歸屬認定；需看基礎設施與服務架構。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "AI 裝在公司設備，還要列資料流向嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "需要。外部模型、通訊、日誌與備份都要個別確認。"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "首頁",
+     "item": "https://thinkbigtw.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Library",
+     "item": "https://thinkbigtw.com/library/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "問答圖書館",
+     "item": "https://thinkbigtw.com/library/qa/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "AI 部署位置與資料流向",
+     "item": "https://thinkbigtw.com/library/qa/on-prem-private-public-cloud/"
+    }
+   ]
+  }
+ ]
+}
+</script>
 <style>
   :root{--bg:#f3f3ef;--card:#fbfbf8;--ink:#1a211f;--ink-soft:#5a635f;--line:#daded7;--accent:#1f5f5b;--accent-soft:#e3ece9;--gold:#9a7b35;--serif:'Noto Serif TC',Georgia,serif;--sans:'Noto Sans TC','Helvetica Neue',Arial,sans-serif;}
   @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13181a;--card:#1b2224;--ink:#e7ece9;--ink-soft:#97a09b;--line:#2b3335;--accent:#5cb8af;--accent-soft:#1d2e2d;--gold:#c6a862;color-scheme:dark;}}
@@ -236,7 +201,7 @@
     <span class="cat">本地大模型</span>
     <span class="no">TB26</span>
   </div>
-  <h1 class="q">地端、私有雲、公有雲差在哪？怎麼確認 AI 的資料流向？</h1><p class="note">Think BIG 編輯部</p>
+  <h1 class="q">地端、私有雲、公有雲差在哪？怎麼確認 AI 的資料流向？</h1>
   <p class="byline">Think BIG 問答圖書館　·　<time datetime="2026-11-08T16:00:00+08:00">2026 年 11 月 8 日　星期日</time>
     ·　<a href="https://thinkbigtw.com/en/qa/on-prem-private-public-cloud/" hreflang="en" style="color:var(--ink-soft)">English</a></p>
 
