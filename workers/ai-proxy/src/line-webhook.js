@@ -98,6 +98,21 @@ export function getBookingLinkText(token) {
   return '好的～幫你安排 30 分鐘免費線上評估 📅\n點下方「選擇預約時間」，挑你方便的日期和時段，再留稱呼跟 Email 就完成囉！\n' +
     BOOKING_PAGE_URL + (token ? '?t=' + token : '');
 }
+// AI 私教課等候名單（官網 /coach/ 請客人傳這兩句）：回固定文字，不進 AI。
+export const COACH_WAIT_TEXT =
+  '收到，謝謝你等 AI 私教課。\n開課時，我們會在這個 LINE 聊天室通知你。\n\n開課時間和費用還沒公布。不想收到通知，回「停止通知」就可以。';
+export const COACH_STOP_TEXT =
+  '收到，我們會在 2 個工作日內停止 AI 私教課的開課通知，處理好會在這裡回覆你。\n\n之後想再收到，傳「我在等 AI 私教課」就可以。';
+/**
+ * 整句比對（^…$）：先統一全半形與大小寫、去掉空白標點，再比對，避免誤中「你們會停止通知嗎」這類句子。
+ * @returns {'wait'|'stop'|null}
+ */
+export function coachWaitIntent(text) {
+  const t = String(text ?? '').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+  if (/^(?:請|我要|我想|幫我|請幫我|麻煩)?(?:停止|取消)(?:ai)?(?:私教課?)?(?:開課)?通知(?:謝謝)?$/.test(t)) return 'stop';
+  if (/^(?:你好|您好|哈囉|嗨)?我(?:也)?在等ai私教(?:線上)?課(?:程)?(?:謝謝)?$/.test(t)) return 'wait';
+  return null;
+}
 export function isBookingRequest(text) {
   return BOOKING_KEYWORDS.test(text);
 }
@@ -673,6 +688,14 @@ async function processEventInner(event, token, kv, env, ctx) {
 
   // 6D: 記錄 uidmap，供 /line-push-answer 查找 userId
   ctx.waitUntil(kv.put('uidmap:' + keyHash, userId, { expirationTtl: 604800 }));
+
+  // 私教等候／停止通知：放在「已轉真人」與 AI 之前，轉真人期間也回對。
+  // 不寫 context、不送報告：不新增儲存，也不改變轉真人狀態。
+  const coachIntent = coachWaitIntent(userText);
+  if (coachIntent) {
+    await sendFlexReply(token, replyToken, coachIntent === 'stop' ? COACH_STOP_TEXT : COACH_WAIT_TEXT, { maxButtons: 0 });
+    return;
+  }
 
   // 載入或建立對話脈絡
   let sessionCtx = await loadContext(kv, keyHash);
