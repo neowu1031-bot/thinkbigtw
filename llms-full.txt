@@ -5777,6 +5777,13 @@ thinkbigtw.com
 
 Field notes written from our own deployment experience. One issue per week — the real problems behind the tools, lessons learned on-site, and what to confirm before you start.
 
+[Issue 040
+
+December 24, 2026 · AI Deployment Field Notes
+
+## When a scheduled AI job does not run, who finds out?
+
+No error does not mean nothing happened.](https://thinkbigtw.com/en/news/scheduled-ai-job-did-not-run-20261224/)
 [Issue 039
 
 December 22, 2026 · AI Deployment Field Notes
@@ -42530,6 +42537,8 @@ Every Wednesday 20:00 TWN  |  YouTube Live  |  First session Dec 30, 2026
 Register Free
 
 Or [register the Dec 30 session on Accupass](https://www.accupass.com/event/2612211500291727666873?utm_source=website&utm_medium=seminar_page_en&utm_campaign=seminar-1230)
+
+---
 
 URL: https://thinkbigtw.com/en/news/scheduled-ai-job-did-not-run-20261224/
 
