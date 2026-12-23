@@ -2253,7 +2253,7 @@ How we deliver
 
 ## How do you deliver? Do you use AI?
 
-Yes. Our engineering team is AI agents. We deliver with AI tools (Anthropic Claude Code and OpenAI Codex), operated by our staff, who are responsible for the results. Commands and their output are sent to these providers; your documents, conversations, photos, passwords and keys are not. Masking is applied before sending. This is the only way we deliver, so please do not order if you do not accept it.
+Yes. Our engineering team is AI agents. We deliver with AI tools (Anthropic Claude Code and OpenAI Codex), with a named responsible person accountable for results. Commands, their output, and explanations you provide are sent to these providers; error messages, filenames or scheduled-task names may carry small amounts of your data. We apply masking, but it cannot exclude all personal data. We do not open your documents; to view them for troubleshooting we obtain your written consent first. Passwords and keys are for you to type. This is the only way we deliver, so please do not order if you do not accept it.
 
 [See the Privacy Policy, Section 8 ›](https://thinkbigtw.com/en/privacy/#remote-ai)
 
@@ -2261,7 +2261,7 @@ Your files
 
 ## Will the AI see my files?
 
-No. We work with installation and configuration commands and their results. We do not open or send your documents, chats or photos. You type your own passwords and keys on your own machine.
+We do not open your documents, chats or photos. Commands and their output may include small amounts of data from filenames or error messages. To view document content for troubleshooting, we obtain your written consent first. You type your own passwords and keys.
 
 Local AI
 
@@ -2313,7 +2313,7 @@ EU and UK
 
 ## I am in the EU or UK. Can you work with me?
 
-Yes, with limits. Personal data in your systems is processed only on your own machine and is never sent to a cloud AI service; only masked commands and output with no personal data may use AI tools. A data processing agreement is available on request before signing.
+Yes, with limits. For on-premises plans, the model runs on your machine. During build and maintenance, commands, results and explanations may be sent to our AI tools; error messages may carry small amounts of data from filenames. We do not open your documents; to view content for troubleshooting, we obtain your written consent first. A data processing agreement is available on request before signing.
 
 Your data
 
@@ -8536,7 +8536,7 @@ URL: https://thinkbigtw.com/en/privacy/
 
 # Think BIG Privacy Policy
 
-Last updated: December 22, 2026
+Last updated: December 24, 2026
 
 [中文版](https://thinkbigtw.com/privacy.html)
 
@@ -8642,9 +8642,9 @@ AI tools and providers Claude Code (Anthropic PBC, United States); Codex (OpenAI
 
 What is processed Commands we type and their output: software versions, error messages, setting names, folder paths, service status. Output may show your machine’s user name or device name.
 
-What is never sent Your documents and their content, conversation logs, photos, personal data of your staff or customers, passwords, one-time codes, keys, payment details.
+What we do not open or ask for We do not open your documents, conversation logs or photos; passwords, one-time codes, keys and payment details are for you to type, not to send us. AI tool output may contain small amounts of data from filenames, error messages or scheduled-task names.
 
-Our safeguards We mask account names, email addresses, phone numbers, street addresses and IP addresses before sending; you type your own secrets; least-privilege access; masked work logs.
+Our safeguards We apply minimum-necessary access and mask account names, email addresses, phone numbers, street addresses and IP addresses, but masking cannot exclude all personal data. We do not open your documents, conversation logs or photos; to view them for troubleshooting we obtain your written consent first. You type your own passwords, one-time codes, keys and payment details.
 
 Where it goes The providers’ servers in the United States, under their published data policies.
 
@@ -18287,7 +18287,7 @@ URL: https://thinkbigtw.com/en/terms/
 
 # Think BIG Terms of Service
 
-Effective date: November 10, 2026
+Effective date: December 24, 2026
 
 [中文版](https://thinkbigtw.com/terms.html)
 
@@ -18303,7 +18303,7 @@ Enterprise AI deployment and consulting (planning, building, deploying and suppo
 
 ## 3. How we deliver: AI tools are our service method
 
-We deliver the Services using AI tools, currently Anthropic Claude Code (Anthropic PBC, United States) and OpenAI Codex (OpenAI, United States), operated by our staff, who remain responsible for the results. During remote work, the commands we run and their output are sent to these providers for processing. Your documents, conversation logs, photos, passwords, one-time codes, keys and payment details are not sent. Details are in our [Privacy Policy, Section 8](https://thinkbigtw.com/en/privacy/#remote-ai).
+We deliver the Services using AI tools, currently Anthropic Claude Code (Anthropic PBC, United States) and OpenAI Codex (OpenAI, United States), with a named responsible person who sets scope, authorises and is accountable for results. During work and maintenance, the commands we run, their output, and explanations you provide are sent to these providers for processing; error messages, filenames or scheduled-task names in that output may carry small amounts of your data. We do not open your documents or conversation logs; when we need to view them to fix a problem, we will describe the scope first and obtain your written consent. Passwords, one-time codes, keys and payment details are for you to type; please do not send them to us. Details are in our [Privacy Policy, Section 8](https://thinkbigtw.com/en/privacy/#remote-ai).
 
 Delivering with AI tools is the only way we provide the Services. We do not offer a version without AI tools. We tell you this before you order; by placing an order or signing, you accept this service method. If you do not accept it, please do not order. If you ordered but we have not started work, you may cancel for a full refund under Section 6 .
 
@@ -19181,7 +19181,7 @@ Q1：我們的資料會不會被拿去訓練 AI？
 
 Q2：TB 會不會拿我們的帳號密碼？
 
-不會。TB 的 AI 工具只用貴公司管理員建立的 API 金鑰或服務帳號，金鑰由貴公司自己開、自己輸入，不用傳給 TB；你隨時可以停用。AI 工具不登入任何人的帳號。只能用個人帳號設定的部分，由貴公司的人自己貼上；如果約定由 TB 人員操作，帳號只給那一位本人使用。你隨時可以停用，結案當天收回。
+不會。TB 的 AI 工具只用貴公司管理員建立的 API 金鑰或服務帳號，金鑰由貴公司自己開、自己輸入，不用傳給 TB。AI 工具不登入任何人的帳號。只能用個人帳號設定的部分，由貴公司的人自己貼上；如果約定由 TB 人員操作，帳號只給那一位本人使用。你隨時可以停用，結案當天收回。
 
 Q3：資料會放在哪裡？會不會被搬到 TB 那邊？
 
@@ -19518,7 +19518,7 @@ Apple M 系列晶片的 Mac、Windows（或 Linux）＋NVIDIA 獨立顯卡、AMD
 
 ## 你們是怎麼做安裝的？用什麼工具？
 
-Think BIG 的工程團隊是 AI Agent：我們以 AI 工具（Anthropic Claude Code、OpenAI Codex）遠端施作，由人員操作並負責成果。安裝指令與執行結果會傳給這些服務商處理，傳送前先遮蔽帳號、電子郵件、電話、地址與 IP；您的文件、對話、照片、密碼與金鑰不會傳送。這是我們唯一的服務方式，不接受請不要下單。完整告知見隱私權政策。
+Think BIG 的工程團隊是 AI Agent：我們以 AI 工具（Anthropic Claude Code、OpenAI Codex）遠端施作，由具名負責人核定範圍、授權並負責成果。施作與維護時，我們下的指令、執行結果，以及您提供的說明，會傳送至上述服務商處理；其中的錯誤訊息、檔名或排程名稱，可能帶到少量您的資料。我們不主動開啟您的文件與對話紀錄；為排除問題需要查看時，會先說明範圍並取得您的書面同意。密碼、驗證碼、金鑰與付款資料由您本人輸入，請勿傳給我們。傳送前盡量遮蔽帳號、電子郵件、電話、地址與 IP，但遮蔽無法排除所有個人資料。這是我們唯一的服務方式，不接受請不要下單。完整告知見隱私權政策。
 
 [查看隱私權政策第十二節 ›](https://thinkbigtw.com/privacy.html#remote-ai)
 
@@ -39154,7 +39154,7 @@ Uploading company documents to cloud services raised data sovereignty concerns, 
 APPROACH
 Built a local vector database on the company's designated hardware. Vectorisation and retrieval happen entirely on-device.
 RESULT
-Data never leaves company hardware. Knowledge queries return results with verifiable source citations.
+Models and documents are processed on company hardware; requests to any external service still leave the network. Knowledge queries return results with verifiable source citations.
 
 - Ollama
 
@@ -39695,7 +39695,7 @@ Real delivery · de-identified
 
 The problem Site safety reminders, notices and weather warnings had to be passed to field crews by hand, one by one. Office staff had to dig through folders to find company documents. The data is sensitive, and the person in charge did not want it in an online AI service.
 
-What we designed The AI runs on the company's own computers, so data never leaves the building. Each department (safety, quality control, scheduling, admin, finance, HR) has its own AI assistant. Staff just ask in LINE, and the answers cite the company's actual documents. Life-safety alerts are built in: when it gets too hot, the air gets too dirty, or the river nears its warning line, the system automatically phones the on-site leads. Site photos are also turned into inspection reports automatically.
+What we designed The AI runs on the company's own computers, so models and documents are processed on-site; requests to any external services still leave the network. Each department (safety, quality control, scheduling, admin, finance, HR) has its own AI assistant. Staff just ask in LINE, and the answers cite the company's actual documents. Life-safety alerts are built in: when it gets too hot, the air gets too dirty, or the river nears its warning line, the system automatically phones the on-site leads. Site photos are also turned into inspection reports automatically.
 
 What the AI does every day During work hours it keeps an eye on weather, air quality and river levels. It sends site notices to crews, including in the languages they read. It answers questions from every department and turns site photos into reports when needed.
 
@@ -39981,7 +39981,7 @@ Think BIG 由負責人 NEO 帶領，工程由 AI Agent（會自己動手做事�
 
 原本的問題 工地的安全提醒、通知和天氣警報，都要靠人一個一個轉給工班。辦公室同事要找公司文件，得自己翻資料夾。公司資料很敏感，負責人不想把資料放到網路上的 AI 服務。
 
-我們設計的功能 AI 裝在公司自己的電腦上，資料不會離開公司。每個部門都有自己的 AI 助理，例如工安、品管、排程、行政、財務、人事，同事直接在 LINE 上問就好，答案會附上公司裡的真實文件。另外設了保命警報：天氣太熱、空氣太差、河水快到警戒線時，系統會自動打電話給現場負責人。工地照片也會自動整理成查驗報告。
+我們設計的功能 AI 裝在公司自己的電腦上，模型和文件在公司自己的電腦上處理；接了外部服務時，那一段仍會送出。每個部門都有自己的 AI 助理，例如工安、品管、排程、行政、財務、人事，同事直接在 LINE 上問就好，答案會附上公司裡的真實文件。另外設了保命警報：天氣太熱、空氣太差、河水快到警戒線時，系統會自動打電話給現場負責人。工地照片也會自動整理成查驗報告。
 
 AI 助理每天在做的事 工作時段定時查看天氣、空氣品質和河川水位；推播工地通知給工班，而且可以用工班看得懂的語言；回答各部門同事的問題；需要時把工地照片整理成報告。
 
