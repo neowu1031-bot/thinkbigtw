@@ -235,3 +235,5 @@ body .tb-hover-image{overflow:hidden}
 .rag-failures dd{margin:0;color:#515158;line-height:1.85}
 .rag-department-link{grid-column:1/-1;font-size:16px}
 @media(max-width:600px){.rag-process{grid-template-columns:1fr;gap:24px;padding-bottom:48px}.rag-page .page-hero .intro{font-size:17px}.rag-breadcrumb{font-size:12px}}
+
+html{overflow-x:hidden}
