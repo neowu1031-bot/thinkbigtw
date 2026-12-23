@@ -1868,13 +1868,13 @@ A system nobody knows how to use is no better than no system. So for every full 
 
 - Monthly maintenance : required, minimum 6 billing periods (6 months), with the fee listed in your quote.
 
-### Cloud skill pack: standard skills only, to try one department first
+### Standard skill pack (self-install): try one department first
 
-- One remote installation and test run : 1 computer, 1 AI tool and the standard skills for 1 department. Choose one AI tool: Claude Code, Codex or Google's command-line tool.
+- Pack files and written guide : 1 department. You install it yourself and log in with your own account. Currently supports Claude Code (Mac).
 
-- One written user guide and one test-run record : tutorial videos, training sessions and customization to your workflow are not included.
+- Text support and test-run review : 1 computer. Send back the test-run record and we review it and return the result. Does not include installation by us, remote access, tutorial videos, training sessions or customization.
 
-For all three cloud options, you pay AI platform subscriptions and usage fees directly to the platform; they are not part of our service fee. Claude Code is a trademark of Anthropic, Codex is a trademark of OpenAI, and Google is a trademark of Google LLC. Think BIG is an independent service provider and is not affiliated with, sponsored by or endorsed by these companies.
+For all three cloud options, you pay AI platform subscriptions and usage fees directly to the platform; they are not part of our service fee. Claude Code is a trademark of Anthropic. Think BIG is an independent service provider and is not affiliated with, sponsored by or endorsed by Anthropic.
 
 If you are based in Taiwan and want on-site training, please indicate it in the [requirements form](https://thinkbigtw.com/en/enterprise/start/).
 
@@ -2231,7 +2231,7 @@ Pricing
 
 ## How are enterprise projects priced?
 
-Enterprise plans are priced to your needs (hardware not included). Four delivery options: on-premises deployment, [Cloud AI Team (page in Chinese)](https://thinkbigtw.com/enterprise/cloud-ai-team/) for 3+ departments, Cloud AI Team 2-department online edition, and Cloud Skill Pack. On-premises deployment has three knowledge-base tiers: Starter, Standard, and Complete. Training videos and training formats vary by delivery option. Maintenance also differs: on-premises deployment includes first-year maintenance, and renewal from Year 2 is optional, decided by you and never charged automatically; both Cloud AI Team plans require monthly maintenance for at least 6 billing periods (6 months); the Cloud Skill Pack does not include maintenance. Book a needs call for a quote; we send your quote after the call. Payment methods are as stated in your quote. AI model usage fees are paid by you directly to the model provider.
+Enterprise plans are priced to your needs (hardware not included). Four delivery options: on-premises deployment, [Cloud AI Team (page in Chinese)](https://thinkbigtw.com/enterprise/cloud-ai-team/) for 3+ departments, Cloud AI Team 2-department online edition, and Standard Skill Pack (self-install). On-premises deployment has three knowledge-base tiers: Starter, Standard, and Complete. Training videos and training formats vary by delivery option. Maintenance also differs: on-premises deployment includes first-year maintenance, and renewal from Year 2 is optional, decided by you and never charged automatically; both Cloud AI Team plans require monthly maintenance for at least 6 billing periods (6 months); the Standard Skill Pack (self-install) does not include maintenance. Book a needs call for a quote; we send your quote after the call. Payment methods are as stated in your quote. AI model usage fees are paid by you directly to the model provider.
 
 Fixed-price services
 
@@ -18645,13 +18645,13 @@ Think BIG 幫公司遠端安裝多部門 AI Agent：公司文件建知識庫，�
 
 - 每月維護 ：必須搭配，最短 6 期（6 個月），費用列在報價單。
 
-### 雲端指令包投放：只裝標準技能，先試一個部門
+### 標準指令包（自行安裝）：先試一個部門
 
-- 一次遠端安裝與試跑 ：1 台電腦、1 個 AI 工具、1 個部門的標準技能。AI 工具從 Claude Code、Codex、Google 命令列工具裡選一個。
+- 標準包檔案與文字說明 ：1 個部門，你自己安裝、用自己的帳號登入。目前支援 Claude Code（Mac）。
 
-- 一份文字使用說明、一份試跑紀錄 ：不含教學影片、線上教學和現場教學，也不含依公司流程客製。
+- 文字協助與試跑核對 ：1 台電腦。試跑紀錄傳回來，我們核對後給你結果。不含代為安裝、遠端連線、教學影片、教學場次和客製。
 
-以上三種雲端做法，AI 平台的訂閱費與用量費都由你直接付給平台，不含在我們的服務費裡。Claude Code 為 Anthropic 之商標，Codex 為 OpenAI 之商標，Google 為 Google LLC 之商標；Think BIG 為獨立服務商，與上述公司無合作、贊助或背書關係。
+以上三種雲端做法，AI 平台的訂閱費與用量費都由你直接付給平台，不含在我們的服務費裡。Claude Code 為 Anthropic 之商標；Think BIG 為獨立服務商，與上述公司無合作、贊助或背書關係。
 
 ## 雲端還是地端，先看資料
 
@@ -19482,7 +19482,7 @@ THINK BIG
 
 ## 企業如何報價？
 
-企業方案依需求報價（不含硬體）。四種做法：地端搭建、[雲端 AI 團隊](https://thinkbigtw.com/enterprise/cloud-ai-team/) 3 部門以上、雲端 AI 團隊 2 部門線上版、雲端指令包投放。地端搭建的知識庫規模分入門、標準、完整三級。教學影片與教學方式依做法而定。維護也依做法不同：地端搭建含第一年維護，第二年選配續約，由客戶決定是否續約，不自動扣款；雲端 AI 團隊（3 部門以上與 2 部門線上版）必須搭配每月維護，最短 6 期（6 個月）；雲端指令包投放不含維護。費用與付款方式寫在報價單，送出需求後寄給你。AI 模型費用由客戶自備。請[預約需求訪談取得報價](https://thinkbigtw.com/contact/)。
+企業方案依需求報價（不含硬體）。四種做法：地端搭建、[雲端 AI 團隊](https://thinkbigtw.com/enterprise/cloud-ai-team/) 3 部門以上、雲端 AI 團隊 2 部門線上版、標準指令包（自行安裝）。地端搭建的知識庫規模分入門、標準、完整三級。教學影片與教學方式依做法而定。維護也依做法不同：地端搭建含第一年維護，第二年選配續約，由客戶決定是否續約，不自動扣款；雲端 AI 團隊（3 部門以上與 2 部門線上版）必須搭配每月維護，最短 6 期（6 個月）；標準指令包（自行安裝）不含維護。費用與付款方式寫在報價單，送出需求後寄給你。AI 模型費用由客戶自備。請[預約需求訪談取得報價](https://thinkbigtw.com/contact/)。
 
 [查看方案說明 ›](https://thinkbigtw.com/enterprise/#packages)
 
