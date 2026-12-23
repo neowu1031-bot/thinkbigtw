@@ -969,6 +969,7 @@ test('handleLineScheduled — 閒置 context 送報告後刪除', async () => {
     messages: [
       { role: 'user', content: '你好' },
       { role: 'assistant', content: 'AI 回覆' },
+      { role: 'user', content: '想了解方案' },
     ],
     humanTransferred: false,
     lastAt: idleTime,
@@ -1008,7 +1009,7 @@ test('handleLineScheduled — Supabase 失敗時不刪除 context（等重試）
   await kv.put('ctx:idle002', JSON.stringify({
     sessionId: 'sess-idle2',
     startedAt: idleTime,
-    messages: [{ role: 'user', content: '你好' }],
+    messages: [{ role: 'user', content: '你好' }, { role: 'user', content: '在嗎' }],
     humanTransferred: false,
     lastAt: idleTime,
   }));
@@ -2008,4 +2009,60 @@ test('H1 資料庫拒收時，禮品與需回覆各印一行函式名＋狀態�
   const ask = await runLineTexts(['秘密問題內容'], { displayName: null, db });
   assert.deepEqual(gift.errors, ['submitGiftCustomerReport failed: 503']);
   assert.deepEqual(ask.errors, ['submitNeedsAnswerReport failed: 503']);
+});
+
+// ──────────────────────────────────────────────
+// 1 輪一般聊天不送摘要；每小時上限（HTTP 200 + "rate_limited"）不當成功
+// ──────────────────────────────────────────────
+async function runCron(kv, db) {
+  const accepted = [], errors = [], calls = { db: 0, ai: 0 };
+  const origFetch = globalThis.fetch, origError = console.error;
+  console.error = (...a) => errors.push(a.join(' '));
+  globalThis.fetch = async (url, opts) => { calls.db++; return db(opts, accepted); };
+  try {
+    await handleLineScheduled({ LINE_KV: kv, INQUIRY_SUPABASE_URL: 'https://supabase.example.com',
+      INQUIRY_SUPABASE_SERVICE_ROLE_KEY: 'service_key', AI: { run: async () => { calls.ai++; return { response: '{"heat":"low"}' }; } } });
+  } finally { globalThis.fetch = origFetch; console.error = origError; }
+  return { accepted, errors, calls };
+}
+const idleCtx = (over) => { const t = Date.now() - 40 * 60 * 1000;
+  return JSON.stringify({ sessionId: 's', startedAt: t, lastAt: t, humanTransferred: false, messages: [{ role: 'user', content: '你好' }], ...over }); };
+const rateLimitedDb = () => new Response('"rate_limited"', { status: 200 });
+
+test('1 輪一般聊天：不產摘要、不打資料庫、context 保留；要真人的 1 輪照送並刪除', async () => {
+  const kv = makeKvStub();
+  await kv.put('ctx:chat', idleCtx({}));
+  const a = await runCron(kv, chatReportDb);
+  assert.deepEqual([a.calls.db, a.calls.ai, a.accepted.length], [0, 0, 0]);
+  assert.ok(await kv.get('ctx:chat'), 'context 要留著，第二句才接得上');
+  await kv.put('ctx:human', idleCtx({ sessionId: 'h', humanTransferred: true }));
+  const b = await runCron(kv, chatReportDb);
+  assert.deepEqual(b.accepted.map(r => [r.p_id, r.p_user_turns, r.p_summary_json.needs_human]), [['h', 2, true]]);
+  assert.equal(await kv.get('ctx:human'), null);
+});
+
+test('上限：要真人的報告被擋 → 記錯誤、context 留著，下一輪 Cron 重送成功才刪', async () => {
+  const kv = makeKvStub();
+  await kv.put('ctx:human', idleCtx({ sessionId: 'h', humanTransferred: true }));
+  const a = await runCron(kv, rateLimitedDb);
+  assert.deepEqual(a.errors, ['submitLineReport failed: rate_limited']);
+  assert.ok(await kv.get('ctx:human'));
+  const b = await runCron(kv, () => new Response('"accepted"', { status: 200 }));
+  assert.deepEqual([b.errors, b.calls.db], [[], 1]);
+  assert.equal(await kv.get('ctx:human'), null);
+});
+
+test('上限：禮品與需回覆被擋 → 各記一行，不印內容；正常與 duplicate 不記', async () => {
+  const gift = await runLineTexts(['秘密訂單內容'], { displayName: FAKE_GIFT_NAME_1, db: rateLimitedDb });
+  const ask = await runLineTexts(['秘密問題內容'], { displayName: null, db: rateLimitedDb });
+  assert.deepEqual(gift.errors, ['submitGiftCustomerReport failed: rate_limited']);
+  assert.deepEqual(ask.errors, ['submitNeedsAnswerReport failed: rate_limited']);
+  for (const v of ['"accepted"', '"duplicate"', 'not json']) {
+    const r = await runLineTexts(['你好'], { displayName: null, db: () => new Response(v, { status: 200 }) });
+    assert.deepEqual(r.errors, []);
+  }
+});
+
+test('上限：即時轉真人被擋 → webhook 仍回 200，背景送件報錯而不是當成功', async () => {
+  await assert.rejects(runLineTexts(['真人'], { db: rateLimitedDb }), /rate_limited/);   // 背景工作的例外，webhook 已回 200
 });

@@ -386,6 +386,13 @@ function reportTurns(actual) {
   return { columnTurns: Math.max(2, actual), actualTurns: actual };
 }
 
+/**
+ * 每小時 20 筆的上限由資料庫函式擋：超過時 HTTP 仍是 200，內容回 "rate_limited"、沒有存進去，不能當成功。
+ */
+async function isRateLimited(response) {
+  try { return (await response.json()) === 'rate_limited'; } catch { return false; }
+}
+
 async function submitGiftCustomerReport(env, sessionId, displayName, userText) {
   if (!env.INQUIRY_SUPABASE_URL || !env.INQUIRY_SUPABASE_SERVICE_ROLE_KEY) return;
   let url;
@@ -432,6 +439,8 @@ async function submitGiftCustomerReport(env, sessionId, displayName, userText) {
     if (!response.ok) {
       console.error(`submitGiftCustomerReport failed: ${response.status}`);
       await response.body?.cancel();
+    } else if (await isRateLimited(response)) {
+      console.error('submitGiftCustomerReport failed: rate_limited');
     }
   } catch { /* 靜默失敗 */ }
 }
@@ -446,6 +455,9 @@ async function submitLineReport(env, sessionId, messages, needsHuman) {
 
   const userTurns = messages.filter(m => m.role === 'user').length;
   if (userTurns < 1) return;
+  // 一般聊天只有 1 輪：不送摘要（避免通知變多、佔掉每小時上限）。要真人的 1 輪照送。
+  // 回 'skipped' 讓 Cron 保留 context：客人稍後再傳第二句時對話接得上，滿 2 輪才送。
+  if (!needsHuman && userTurns < 2) return 'skipped';
 
   const fullText = messages.filter(m => m.role === 'user').map(m => m.content).join(' ');
   const hasContact = /[^\s@]+@[^\s@]+|\+?\d[\d ()-]{7,}|LINE\s*ID/i.test(fullText);
@@ -487,7 +499,12 @@ async function submitLineReport(env, sessionId, messages, needsHuman) {
     const msg = await response.text().catch(() => '');
     throw new Error(`submitLineReport: ${response.status} ${msg.slice(0, 100)}`);
   }
-  await response.body?.cancel();
+  // 要真人的報告被上限擋下 → 丟例外，context 留著，由 handleLineScheduled 既有的重試再送
+  if (needsHuman && await isRateLimited(response)) {
+    console.error('submitLineReport failed: rate_limited');
+    throw new Error('submitLineReport: rate_limited');
+  }
+  if (!response.bodyUsed) await response.body?.cancel();
 }
 
 /**
@@ -544,6 +561,8 @@ async function submitNeedsAnswerReport(env, keyHash, userQuestion) {
     if (!response.ok) {
       console.error(`submitNeedsAnswerReport failed: ${response.status}`);
       await response.body?.cancel();
+    } else if (await isRateLimited(response)) {
+      console.error('submitNeedsAnswerReport failed: rate_limited');
     }
   } catch { /* 靜默失敗 */ }
 }
@@ -907,7 +926,8 @@ export async function handleLineScheduled(env) {
         if (userMsgCount >= 1) {
           // #4a: 先送 Supabase，成功才刪除
           try {
-            await submitLineReport(env, sessionId, messages, humanTransferred || false);
+            const result = await submitLineReport(env, sessionId, messages, humanTransferred || false);
+            if (result === 'skipped') continue; // 1 輪的一般聊天：不送也不刪，等第二句或 KV 到期
           } catch {
             // 報告失敗：不刪除 context，等下次 Cron 重試（CTX_STORE_TTL=7200 足夠）
             continue;
