@@ -376,6 +376,16 @@ async function checkGiftStatus(token, userId, keyHash, env, ctx, kv) {
 // 對話報告（沿用 thinkbig_chat_reports 管線）
 // ──────────────────────────────────────────────
 
+/**
+ * 報告輪次。資料表 thinkbig_chat_reports 有 check (user_turns >= 2)（supabase/migrations/20260928），
+ * 送 1 會整筆被拒收：禮品客戶、需回覆、第一句就要真人這三種通知因此漏送（AEGIS D4 2026-12-24 H1）。
+ * 所以欄位至少補到 2，真實輪次由程式寫進 summary_json.actual_turns。
+ * AI 摘要裡的 actual_turns 不在 pickSummaryFields 白名單，收不進來。資料表放寬成 >= 1 之後可以拿掉補值。
+ */
+function reportTurns(actual) {
+  return { columnTurns: Math.max(2, actual), actualTurns: actual };
+}
+
 async function submitGiftCustomerReport(env, sessionId, displayName, userText) {
   if (!env.INQUIRY_SUPABASE_URL || !env.INQUIRY_SUPABASE_SERVICE_ROLE_KEY) return;
   let url;
@@ -384,6 +394,7 @@ async function submitGiftCustomerReport(env, sessionId, displayName, userText) {
     if (url.protocol !== 'https:' || url.username || url.password) return;
   } catch { return; }
 
+  const turns = reportTurns(1);
   const summaryJson = {
     need_one_line: `GIFT客戶傳訊息（身分已遮蔽）`,
     heat: 'high',
@@ -396,6 +407,7 @@ async function submitGiftCustomerReport(env, sessionId, displayName, userText) {
     source: 'line',
     needs_human: true,
     gift_customer: true,
+    actual_turns: turns.actualTurns,
   };
 
   try {
@@ -408,7 +420,7 @@ async function submitGiftCustomerReport(env, sessionId, displayName, userText) {
       },
       body: JSON.stringify({
         p_id: sessionId,
-        p_user_turns: 1,
+        p_user_turns: turns.columnTurns,
         p_has_contact: false,
         p_is_test: false,
         p_heat: 'high',
@@ -417,7 +429,10 @@ async function submitGiftCustomerReport(env, sessionId, displayName, userText) {
         p_full_messages: [{ role: 'user', content: userText.slice(0, 1200) }],
       }),
     });
-    if (!response.ok) await response.body?.cancel();
+    if (!response.ok) {
+      console.error(`submitGiftCustomerReport failed: ${response.status}`);
+      await response.body?.cancel();
+    }
   } catch { /* 靜默失敗 */ }
 }
 
@@ -442,6 +457,8 @@ async function submitLineReport(env, sessionId, messages, needsHuman) {
   };
   summaryJson.source = 'line';
   if (needsHuman) summaryJson.needs_human = true;
+  const turns = reportTurns(userTurns);
+  summaryJson.actual_turns = turns.actualTurns;
 
   const heat = ['high', 'medium', 'low'].includes(summaryJson.heat) ? summaryJson.heat : 'low';
   const tierGuess = typeof summaryJson.tier_guess === 'string' ? summaryJson.tier_guess.slice(0, 60) : '';
@@ -457,7 +474,7 @@ async function submitLineReport(env, sessionId, messages, needsHuman) {
     },
     body: JSON.stringify({
       p_id: sessionId,
-      p_user_turns: userTurns,
+      p_user_turns: turns.columnTurns,
       p_has_contact: hasContact,
       p_is_test: false,
       p_heat: heat,
@@ -489,6 +506,7 @@ async function submitNeedsAnswerReport(env, keyHash, userQuestion) {
     .replace(/\+?\d[\d ()-]{8,}/g, '[phone]')
     .replace(/[A-Za-z][12]\d{8}/g, '[id]');
 
+  const turns = reportTurns(1);
   const summaryJson = {
     need_one_line: '答不出來的問題（待專人確認）',
     heat: 'medium',
@@ -501,6 +519,7 @@ async function submitNeedsAnswerReport(env, keyHash, userQuestion) {
     source: 'line',
     needs_answer: true,
     key_hash: keyHash,
+    actual_turns: turns.actualTurns,
   };
 
   try {
@@ -513,7 +532,7 @@ async function submitNeedsAnswerReport(env, keyHash, userQuestion) {
       },
       body: JSON.stringify({
         p_id: generateUUID(),
-        p_user_turns: 1,
+        p_user_turns: turns.columnTurns,
         p_has_contact: false,
         p_is_test: false,
         p_heat: 'medium',
@@ -522,7 +541,10 @@ async function submitNeedsAnswerReport(env, keyHash, userQuestion) {
         p_full_messages: [{ role: 'user', content: maskedQ.slice(0, 1200) }],
       }),
     });
-    if (!response.ok) await response.body?.cancel();
+    if (!response.ok) {
+      console.error(`submitNeedsAnswerReport failed: ${response.status}`);
+      await response.body?.cancel();
+    }
   } catch { /* 靜默失敗 */ }
 }
 

@@ -452,7 +452,7 @@ export function pickSummaryFields(raw) {
     } else if (spec.type === 'enum') {
       if (spec.values.includes(val)) out[key] = val;
     } else if (spec.type === 'array') {
-      if (Array.isArray(val)) out[key] = val.map(v => typeof v === 'string' ? v.slice(0, 200) : String(v).slice(0, 200));
+      if (Array.isArray(val)) out[key] = val.filter(v => typeof v === 'string').slice(0, 12).map(v => v.slice(0, 200));
     }
   }
   return Object.keys(out).length ? out : null;

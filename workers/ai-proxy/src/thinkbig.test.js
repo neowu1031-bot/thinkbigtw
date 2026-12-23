@@ -388,3 +388,12 @@ test('N2 pickSummaryFields：未知欄位（source、admin_override）被剔除'
   assert.ok(!('source' in out), 'source must be stripped');
   assert.ok(!('admin_override' in out), 'admin_override must be stripped');
 });
+test('C1 pickSummaryFields：questions 含無法轉字串的物件時不丟例外，只留字串、最多 12 題', () => {
+  const evil = JSON.parse('{"toString":null,"valueOf":null}');
+  const out = pickSummaryFields({ questions: [evil, '多久交付？', 3, null, ['x'], 'a'.repeat(300)] });
+  assert.deepStrictEqual(out.questions, ['多久交付？', 'a'.repeat(200)]);
+  assert.strictEqual(pickSummaryFields({ questions: Array(50).fill('q') }).questions.length, 12);
+});
+test('H1 pickSummaryFields：AI 注入 actual_turns 被剔除', () => {
+  assert.deepStrictEqual(pickSummaryFields({ heat: 'low', actual_turns: 99 }), { heat: 'low' });
+});
