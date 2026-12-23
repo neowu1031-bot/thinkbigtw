@@ -29,121 +29,162 @@
 <meta name="twitter:title" content="RAG Data Flow: Cloud vs. On-Premises Comparison | Think BIG">
 <meta name="twitter:description" content="With RAG, on-premises setups process queries and chunks on company hardware; cloud setups send them to a model provider. A practical comparison.">
 <meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@graph": [
-  {
-   "@type": "Article",
-   "@id": "https://thinkbigtw.com/en/qa/rag-data-flow-cloud-vs-local/#article",
-   "headline": "When AI Searches Company Documents, Where Does the Data Go in Cloud vs. On-Premises Setups?",
-   "description": "With retrieval-augmented generation (RAG), the on-premises version processes questions, documents, and answers on company hardware, while the cloud-assisted version sends the question and the retrieved document passages to the model provider. This page splits the data path into indexing, retrieval, answering, and logging, with five questions to ask before you start.",
-   "keywords": "RAG data leakage, on-premises AI data, cloud AI data flow, local LLM deployment, RAG explained, cloud-assisted AI, data residency AI, Think BIG",
-   "author": {
-    "@type": "Organization",
-    "name": "Think BIG Q&A Library",
-    "url": "https://thinkbigtw.com/en/qa/"
-   },
-   "publisher": {
-    "@type": "Organization",
-    "@id": "https://thinkbigtw.com/#organization",
-    "name": "Think BIG Make it Real CO., LTD.",
-    "url": "https://thinkbigtw.com/",
-    "logo": {
-     "@type": "ImageObject",
-     "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://thinkbigtw.com/#organization",
+      "name": "Think BIG",
+      "url": "https://thinkbigtw.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://thinkbigtw.com/#logo",
+        "url": "https://thinkbigtw.com/images/logo-nobg.png",
+        "width": 1254,
+        "height": 1254
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "TW"
+      },
+      "areaServed": "Worldwide"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://thinkbigtw.com/#website",
+      "url": "https://thinkbigtw.com/",
+      "name": "Think BIG",
+      "inLanguage": "zh-Hant",
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://thinkbigtw.com/en/qa/rag-data-flow-cloud-vs-local/#webpage",
+      "url": "https://thinkbigtw.com/en/qa/rag-data-flow-cloud-vs-local/",
+      "name": "RAG Data Flow: Cloud vs. On-Premises Comparison | Think BIG",
+      "description": "With RAG, on-premises setups process queries and chunks on company hardware; cloud setups send them to a model provider. A practical comparison.",
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@id": "https://thinkbigtw.com/#website"
+      },
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      },
+      "dateModified": "2026-12-23",
+      "breadcrumb": {
+        "@id": "https://thinkbigtw.com/en/qa/rag-data-flow-cloud-vs-local/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://thinkbigtw.com/en/qa/rag-data-flow-cloud-vs-local/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://thinkbigtw.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "When AI Searches Company Documents, Where Does the Data Go in Cloud vs. On-Premises Setups?",
+          "item": "https://thinkbigtw.com/en/qa/rag-data-flow-cloud-vs-local/"
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://thinkbigtw.com/#editorial",
+      "name": "Think BIG 編輯部",
+      "parentOrganization": {
+        "@id": "https://thinkbigtw.com/#organization"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://thinkbigtw.com/en/qa/rag-data-flow-cloud-vs-local/#article",
+      "headline": "When AI Searches Company Documents, Where Does the Data Go in Cloud vs. On-Premises Setups?",
+      "description": "With RAG, on-premises setups process queries and chunks on company hardware; cloud setups send them to a model provider. A practical comparison.",
+      "keywords": "RAG data leakage, on-premises AI data, cloud AI data flow, local LLM deployment, RAG explained, cloud-assisted AI, data residency AI, Think BIG",
+      "author": {
+        "@id": "https://thinkbigtw.com/#editorial"
+      },
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      },
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "url": "https://thinkbigtw.com/en/qa/rag-data-flow-cloud-vs-local/",
+      "mainEntityOfPage": {
+        "@id": "https://thinkbigtw.com/en/qa/rag-data-flow-cloud-vs-local/#webpage"
+      },
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@id": "https://thinkbigtw.com/enterprise/#webpage"
+      },
+      "citation": [
+        "https://arxiv.org/abs/2005.11401",
+        "https://platform.openai.com/docs/guides/your-data",
+        "https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data",
+        "https://platform.openai.com/docs/guides/embeddings",
+        "https://thinkbigtw.com/enterprise/rag/"
+      ],
+      "image": [
+        "https://thinkbigtw.com/assets/brand/thinkbig-og.jpg"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://thinkbigtw.com/en/qa/rag-data-flow-cloud-vs-local/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "When AI Searches Company Documents, Where Does the Data Go in Cloud vs. On-Premises Setups?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On-premises: employees' questions, company documents, and the AI's answers are all processed on the company's own hardware. Cloud-assisted: the employee's question, plus the document passages the system retrieves, are sent to the model provider and retained for a period under the provider's rules (for example, up to 30 days by default for the OpenAI and Anthropic APIs). One more check: if the embedding step used for indexing also runs on a cloud service, document content is sent out in chunks when the index is built."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does using a cloud model to search company documents send the whole knowledge base?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No, but each question sends the employee's question and the passages retrieved for it to the model provider. If the indexing step uses a cloud embedding API, document content is also sent in chunks when the index is built."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does on-premises deployment mean no data ever leaves?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not necessarily. On-premises decides where the model and documents sit. If the workflow connects to a cloud model, messaging app, or other external service, that part of the data goes out. Check the local model, outbound restrictions, logs, and backups."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long do cloud model providers keep the data I send?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Per official documentation, OpenAI API abuse monitoring logs are kept up to 30 days by default; Anthropic API inputs and outputs are deleted within 30 days by default, with exceptions. Actual terms depend on your plan and contract."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What should we ask before letting AI search company documents?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Where embedding happens, where the answering model runs, where logs are kept and for how long, which external services are connected, and which documents must never leave the company."
+          }
+        }
+      ]
     }
-   },
-   "datePublished": "2026-10-19T12:00:00+08:00",
-   "dateModified": "2026-10-19T12:00:00+08:00",
-   "url": "https://thinkbigtw.com/en/qa/rag-data-flow-cloud-vs-local/",
-   "mainEntityOfPage": "https://thinkbigtw.com/en/qa/rag-data-flow-cloud-vs-local/",
-   "inLanguage": "en",
-   "isPartOf": {
-    "@type": "CollectionPage",
-    "name": "Q&A Library",
-    "url": "https://thinkbigtw.com/en/qa/"
-   },
-   "citation": [
-    "https://arxiv.org/abs/2005.11401",
-    "https://platform.openai.com/docs/guides/your-data",
-    "https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data",
-    "https://platform.openai.com/docs/guides/embeddings",
-    "https://thinkbigtw.com/enterprise/rag/"
-   ]
-  },
-  {
-   "@type": "FAQPage",
-   "@id": "https://thinkbigtw.com/en/qa/rag-data-flow-cloud-vs-local/#faq",
-   "mainEntity": [
-    {
-     "@type": "Question",
-     "name": "When AI Searches Company Documents, Where Does the Data Go in Cloud vs. On-Premises Setups?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "On-premises: employees' questions, company documents, and the AI's answers are all processed on the company's own hardware. Cloud-assisted: the employee's question, plus the document passages the system retrieves, are sent to the model provider and retained for a period under the provider's rules (for example, up to 30 days by default for the OpenAI and Anthropic APIs). One more check: if the embedding step used for indexing also runs on a cloud service, document content is sent out in chunks when the index is built."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Does using a cloud model to search company documents send the whole knowledge base?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "No, but each question sends the employee's question and the passages retrieved for it to the model provider. If the indexing step uses a cloud embedding API, document content is also sent in chunks when the index is built."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Does on-premises deployment mean no data ever leaves?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Not necessarily. On-premises decides where the model and documents sit. If the workflow connects to a cloud model, messaging app, or other external service, that part of the data goes out. Check the local model, outbound restrictions, logs, and backups."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "How long do cloud model providers keep the data I send?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Per official documentation, OpenAI API abuse monitoring logs are kept up to 30 days by default; Anthropic API inputs and outputs are deleted within 30 days by default, with exceptions. Actual terms depend on your plan and contract."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "What should we ask before letting AI search company documents?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Where embedding happens, where the answering model runs, where logs are kept and for how long, which external services are connected, and which documents must never leave the company."
-     }
-    }
-   ]
-  },
-  {
-   "@type": "BreadcrumbList",
-   "itemListElement": [
-    {
-     "@type": "ListItem",
-     "position": 1,
-     "name": "Home",
-     "item": "https://thinkbigtw.com/en/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 2,
-     "name": "Q&A Library",
-     "item": "https://thinkbigtw.com/en/qa/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 3,
-     "name": "AI document search: where the data goes",
-     "item": "https://thinkbigtw.com/en/qa/rag-data-flow-cloud-vs-local/"
-    }
-   ]
-  }
- ]
-}
-</script>
+  ]
+}</script>
 <style>
   :root{--bg:#f3f3ef;--card:#fbfbf8;--ink:#1a211f;--ink-soft:#5a635f;--line:#daded7;--accent:#1f5f5b;--accent-soft:#e3ece9;--gold:#9a7b35;--serif:'Noto Serif TC',Georgia,serif;--sans:'Noto Sans TC','Helvetica Neue',Arial,sans-serif;}
   @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13181a;--card:#1b2224;--ink:#e7ece9;--ink-soft:#97a09b;--line:#2b3335;--accent:#5cb8af;--accent-soft:#1d2e2d;--gold:#c6a862;color-scheme:dark;}}
@@ -196,7 +237,7 @@
     <span class="cat">Enterprise AI Security</span>
     <span class="no">TB03</span>
   </div>
-  <h1 class="q">When AI Searches Company Documents, Where Does the Data Go in Cloud vs. On-Premises Setups?</h1>
+  <h1 class="q">When AI Searches Company Documents, Where Does the Data Go in Cloud vs. On-Premises Setups?</h1><p class="note">Think BIG 編輯部</p>
   <p class="byline">Think BIG Q&amp;A Library&nbsp;&nbsp;·&nbsp;&nbsp;<time datetime="2026-10-19T12:00:00+08:00">2026-10-19</time>
     &nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://thinkbigtw.com/library/qa/rag-data-flow-cloud-vs-local/" hreflang="zh-Hant-TW" style="color:var(--ink-soft)">中文</a></p>
 

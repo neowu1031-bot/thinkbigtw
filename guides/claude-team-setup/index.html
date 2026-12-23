@@ -28,39 +28,150 @@
 <meta name="twitter:title" content="台灣公司導入 Claude Team：怎麼買、發票、部門助理怎麼建">
 <meta name="twitter:description" content="官網線上購買、發票設定、Projects 與連接器、管理員設定，依 Anthropic 官方說明整理，查詢日 2026-12-23。">
 <meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
-<script type="application/ld+json">[
-  {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "台灣公司導入 Claude Team：怎麼買、發票怎麼開、部門 AI 助理怎麼建",
-    "description": "台灣公司想用 Claude Team？可以在 Claude 官網線上購買，也可以向官方或其經銷商購買。本文整理購買與發票設定、用 Projects 與連接器為各部門建 AI 助理的方法，以及管理員要先設好的事。",
-    "datePublished": "2026-12-23",
-    "dateModified": "2026-12-23",
-    "inLanguage": "zh-Hant-TW",
-    "mainEntityOfPage": "https://thinkbigtw.com/guides/claude-team-setup/",
-    "author": {"@type": "Organization", "name": "Think BIG", "url": "https://thinkbigtw.com/"},
-    "publisher": {"@type": "Organization", "name": "Think BIG", "url": "https://thinkbigtw.com/"}
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {"@type": "ListItem", "position": 1, "name": "首頁", "item": "https://thinkbigtw.com/"},
-      {"@type": "ListItem", "position": 2, "name": "指南", "item": "https://thinkbigtw.com/guides/"},
-      {"@type": "ListItem", "position": 3, "name": "台灣公司導入 Claude Team", "item": "https://thinkbigtw.com/guides/claude-team-setup/"}
-    ]
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {"@type": "Question", "name": "Claude 在台灣要跟誰買？", "acceptedAnswer": {"@type": "Answer", "text": "可以在 Claude 官網線上購買，也可以向官方或其經銷商購買。Think BIG 不是代理商或經銷商，不轉售席位，提供的是 Claude 的導入建置服務。"}},
-      {"@type": "Question", "name": "Claude Team 的發票在哪裡下載？", "acceptedAnswer": {"@type": "Answer", "text": "組織擁有者可以在「組織設定 > 計費」的發票區塊下載，發票也會寄到組織的計費電子郵件。"}},
-      {"@type": "Question", "name": "Claude Team 會拿公司資料訓練模型嗎？", "acceptedAnswer": {"@type": "Answer", "text": "依 Anthropic 官方說明（2026-12-23 查詢），預設不會；例外是加入 Development Partner Program、使用者主動送出回饋或明確選擇加入訓練。條款可能變更，以公司與 Anthropic 簽署的條款為準。"}},
-      {"@type": "Question", "name": "一個部門要建幾個 Claude 專案？", "acceptedAnswer": {"@type": "Answer", "text": "建議先一個部門一個專案，用經典版建立才能分享給部門成員，指令與知識檔只放該部門用得到的內容；用一段時間後再依實際使用情況拆分。"}}
-    ]
-  }
-]</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://thinkbigtw.com/#organization",
+      "name": "Think BIG",
+      "url": "https://thinkbigtw.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://thinkbigtw.com/#logo",
+        "url": "https://thinkbigtw.com/images/logo-nobg.png",
+        "width": 1254,
+        "height": 1254
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "TW"
+      },
+      "areaServed": "Worldwide"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://thinkbigtw.com/#website",
+      "url": "https://thinkbigtw.com/",
+      "name": "Think BIG",
+      "inLanguage": "zh-Hant",
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://thinkbigtw.com/guides/claude-team-setup/#webpage",
+      "url": "https://thinkbigtw.com/guides/claude-team-setup/",
+      "name": "台灣公司導入 Claude Team：怎麼買、發票怎麼開、部門 AI 助理怎麼建｜Think BIG",
+      "description": "台灣公司想用 Claude Team？可以在 Claude 官網線上購買，也可以向官方或其經銷商購買。本文整理購買與發票設定、用 Projects 與連接器為各部門建 AI 助理的方法，以及管理員要先設好的事。",
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@id": "https://thinkbigtw.com/#website"
+      },
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      },
+      "dateModified": "2026-12-23",
+      "breadcrumb": {
+        "@id": "https://thinkbigtw.com/guides/claude-team-setup/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://thinkbigtw.com/guides/claude-team-setup/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://thinkbigtw.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "指南",
+          "item": "https://thinkbigtw.com/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "台灣公司導入 Claude Team：怎麼買、發票怎麼開、部門 AI 助理怎麼建",
+          "item": "https://thinkbigtw.com/guides/claude-team-setup/"
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://thinkbigtw.com/#editorial",
+      "name": "Think BIG 編輯部",
+      "parentOrganization": {
+        "@id": "https://thinkbigtw.com/#organization"
+      }
+    },
+    {
+      "@type": "Article",
+      "headline": "台灣公司導入 Claude Team：怎麼買、發票怎麼開、部門 AI 助理怎麼建",
+      "description": "台灣公司想用 Claude Team？可以在 Claude 官網線上購買，也可以向官方或其經銷商購買。本文整理購買與發票設定、用 Projects 與連接器為各部門建 AI 助理的方法，以及管理員要先設好的事。",
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "inLanguage": "zh-Hant",
+      "mainEntityOfPage": {
+        "@id": "https://thinkbigtw.com/guides/claude-team-setup/#webpage"
+      },
+      "author": {
+        "@id": "https://thinkbigtw.com/#editorial"
+      },
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      },
+      "@id": "https://thinkbigtw.com/guides/claude-team-setup/#article",
+      "image": [
+        "https://thinkbigtw.com/assets/brand/thinkbig-og.jpg"
+      ],
+      "isPartOf": {
+        "@id": "https://thinkbigtw.com/guides/#collection"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Claude 在台灣要跟誰買？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以在 Claude 官網線上購買，也可以向官方或其經銷商購買。Think BIG 不是代理商或經銷商，不轉售席位，提供的是 Claude 的導入建置服務。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Claude Team 的發票在哪裡下載？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "組織擁有者可以在「組織設定 > 計費」的發票區塊下載，發票也會寄到組織的計費電子郵件。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Claude Team 會拿公司資料訓練模型嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "依 Anthropic 官方說明（2026-12-23 查詢），預設不會；例外是加入 Development Partner Program、使用者主動送出回饋或明確選擇加入訓練。條款可能變更，以公司與 Anthropic 簽署的條款為準。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "一個部門要建幾個 Claude 專案？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "建議先一個部門一個專案，用經典版建立才能分享給部門成員，指令與知識檔只放該部門用得到的內容；用一段時間後再依實際使用情況拆分。"
+          }
+        }
+      ]
+    }
+  ]
+}</script>
 <link rel="icon" href="/favicon.ico" sizes="32x32 48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/generated/site-43d922300c73.css">

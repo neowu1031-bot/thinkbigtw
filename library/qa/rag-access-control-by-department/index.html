@@ -29,126 +29,161 @@
 <meta name="twitter:title" content="公司文件給 AI 查，怎麼讓每個部門只看得到自己的資料？｜問答圖書館｜Think BIG">
 <meta name="twitter:description" content="權限要在「找資料」那一步就擋，不能只靠 AI 自己判斷：文件建索引時標上部門與可讀角色，查詢時只從使用者有權看的範圍去找，再用「看不到」的測試題驗證。本文依 OWASP LLM08:2025 整理 4 個步驟和常見的 3 個漏洞。">
 <meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@graph": [
-  {
-   "@type": "Article",
-   "@id": "https://thinkbigtw.com/library/qa/rag-access-control-by-department/#article",
-   "headline": "公司文件給 AI 查，怎麼讓每個部門只看得到自己的資料？",
-   "description": "權限要在「找資料」那一步就擋，不能只靠 AI 自己判斷：文件建索引時標上部門與可讀角色，查詢時只從使用者有權看的範圍去找，再用「看不到」的測試題驗證。本文依 OWASP LLM08:2025 整理 4 個步驟和常見的 3 個漏洞。",
-   "keywords": "RAG 權限控管, AI 知識庫 權限, 知識庫 部門權限, 向量資料庫 權限, RAG 資料外洩, AI 文件權限, OWASP LLM08, Think BIG",
-   "author": {
-    "@type": "Organization",
-    "name": "Think BIG 問答圖書館",
-    "url": "https://thinkbigtw.com/library/qa/"
-   },
-   "publisher": {
-    "@type": "Organization",
-    "@id": "https://thinkbigtw.com/#organization",
-    "name": "大想成業有限公司",
-    "url": "https://thinkbigtw.com/",
-    "logo": {
-     "@type": "ImageObject",
-     "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://thinkbigtw.com/#organization",
+      "name": "Think BIG",
+      "url": "https://thinkbigtw.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://thinkbigtw.com/#logo",
+        "url": "https://thinkbigtw.com/images/logo-nobg.png",
+        "width": 1254,
+        "height": 1254
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "TW"
+      },
+      "areaServed": "Worldwide"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://thinkbigtw.com/#website",
+      "url": "https://thinkbigtw.com/",
+      "name": "Think BIG",
+      "inLanguage": "zh-Hant",
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://thinkbigtw.com/library/qa/rag-access-control-by-department/#webpage",
+      "url": "https://thinkbigtw.com/library/qa/rag-access-control-by-department/",
+      "name": "公司文件給 AI 查，怎麼讓每個部門只看得到自己的資料？｜問答圖書館｜Think BIG",
+      "description": "權限要在「找資料」那一步就擋，不能只靠 AI 自己判斷：文件建索引時標上部門與可讀角色，查詢時只從使用者有權看的範圍去找，再用「看不到」的測試題驗證。本文依 OWASP LLM08:2025 整理 4 個步驟和常見的 3 個漏洞。",
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@id": "https://thinkbigtw.com/#website"
+      },
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      },
+      "dateModified": "2026-12-23",
+      "breadcrumb": {
+        "@id": "https://thinkbigtw.com/library/qa/rag-access-control-by-department/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://thinkbigtw.com/library/qa/rag-access-control-by-department/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://thinkbigtw.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "公司文件給 AI 查，怎麼讓每個部門只看得到自己的資料？",
+          "item": "https://thinkbigtw.com/library/qa/rag-access-control-by-department/"
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://thinkbigtw.com/#editorial",
+      "name": "Think BIG 編輯部",
+      "parentOrganization": {
+        "@id": "https://thinkbigtw.com/#organization"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://thinkbigtw.com/library/qa/rag-access-control-by-department/#article",
+      "headline": "公司文件給 AI 查，怎麼讓每個部門只看得到自己的資料？",
+      "description": "權限要在「找資料」那一步就擋，不能只靠 AI 自己判斷：文件建索引時標上部門與可讀角色，查詢時只從使用者有權看的範圍去找，再用「看不到」的測試題驗證。本文依 OWASP LLM08:2025 整理 4 個步驟和常見的 3 個漏洞。",
+      "keywords": "RAG 權限控管, AI 知識庫 權限, 知識庫 部門權限, 向量資料庫 權限, RAG 資料外洩, AI 文件權限, OWASP LLM08, Think BIG",
+      "author": {
+        "@id": "https://thinkbigtw.com/#editorial"
+      },
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      },
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "url": "https://thinkbigtw.com/library/qa/rag-access-control-by-department/",
+      "mainEntityOfPage": {
+        "@id": "https://thinkbigtw.com/library/qa/rag-access-control-by-department/#webpage"
+      },
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@id": "https://thinkbigtw.com/enterprise/#webpage"
+      },
+      "citation": [
+        "https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/",
+        "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+        "https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/",
+        "https://thinkbigtw.com/enterprise/rag/"
+      ],
+      "image": [
+        "https://thinkbigtw.com/assets/brand/thinkbig-og.jpg"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://thinkbigtw.com/library/qa/rag-access-control-by-department/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "公司文件給 AI 查，怎麼讓每個部門只看得到自己的資料？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "權限要在「找資料」那一步就擋，不能只靠 AI 自己判斷：文件建索引時標上所屬部門和可讀的角色，員工提問時，系統只從他有權看的文件裡找段落，找不到的段落根本不會交給 AI。最後再用「這個人不該看到」的測試題驗證，確認回答和引用來源都沒有露出受限內容。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AI 知識庫可以依部門設定權限嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以。做法是建索引時替每個文件段落標上部門與可讀角色，員工提問時只從他有權看的範圍檢索，受限段落不會交給 AI。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "在提示詞裡叫 AI 不要透露機密，夠嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不夠。受限段落一旦被找出來放進上下文，模型就已經看到，可能出錯或被提示注入誘導說出來。權限要在檢索那一步由系統擋住。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "多個部門共用一個向量資料庫安全嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "要看有沒有做權限控管。OWASP LLM08:2025 提醒，多個使用族群共用同一個向量資料庫時，資料可能在使用者之間外洩，建議用能感知權限的儲存並嚴格分區。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "怎麼確認權限真的有效？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "用「看不到」的測試題：讓沒有權限的帳號問受限內容，確認回答和引用來源都沒有露出；員工調職、文件撤回後再測一次。"
+          }
+        }
+      ]
     }
-   },
-   "datePublished": "2026-10-19T12:00:00+08:00",
-   "dateModified": "2026-10-19T12:00:00+08:00",
-   "url": "https://thinkbigtw.com/library/qa/rag-access-control-by-department/",
-   "mainEntityOfPage": "https://thinkbigtw.com/library/qa/rag-access-control-by-department/",
-   "inLanguage": "zh-Hant-TW",
-   "isPartOf": {
-    "@type": "CollectionPage",
-    "name": "問答圖書館",
-    "url": "https://thinkbigtw.com/library/qa/"
-   },
-   "citation": [
-    "https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/",
-    "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
-    "https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/",
-    "https://thinkbigtw.com/enterprise/rag/"
-   ]
-  },
-  {
-   "@type": "FAQPage",
-   "@id": "https://thinkbigtw.com/library/qa/rag-access-control-by-department/#faq",
-   "mainEntity": [
-    {
-     "@type": "Question",
-     "name": "公司文件給 AI 查，怎麼讓每個部門只看得到自己的資料？",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "權限要在「找資料」那一步就擋，不能只靠 AI 自己判斷：文件建索引時標上所屬部門和可讀的角色，員工提問時，系統只從他有權看的文件裡找段落，找不到的段落根本不會交給 AI。最後再用「這個人不該看到」的測試題驗證，確認回答和引用來源都沒有露出受限內容。"
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "AI 知識庫可以依部門設定權限嗎？",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "可以。做法是建索引時替每個文件段落標上部門與可讀角色，員工提問時只從他有權看的範圍檢索，受限段落不會交給 AI。"
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "在提示詞裡叫 AI 不要透露機密，夠嗎？",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "不夠。受限段落一旦被找出來放進上下文，模型就已經看到，可能出錯或被提示注入誘導說出來。權限要在檢索那一步由系統擋住。"
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "多個部門共用一個向量資料庫安全嗎？",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "要看有沒有做權限控管。OWASP LLM08:2025 提醒，多個使用族群共用同一個向量資料庫時，資料可能在使用者之間外洩，建議用能感知權限的儲存並嚴格分區。"
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "怎麼確認權限真的有效？",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "用「看不到」的測試題：讓沒有權限的帳號問受限內容，確認回答和引用來源都沒有露出；員工調職、文件撤回後再測一次。"
-     }
-    }
-   ]
-  },
-  {
-   "@type": "BreadcrumbList",
-   "itemListElement": [
-    {
-     "@type": "ListItem",
-     "position": 1,
-     "name": "首頁",
-     "item": "https://thinkbigtw.com/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 2,
-     "name": "Library",
-     "item": "https://thinkbigtw.com/library/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 3,
-     "name": "問答圖書館",
-     "item": "https://thinkbigtw.com/library/qa/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 4,
-     "name": "AI 知識庫怎麼依部門分權限",
-     "item": "https://thinkbigtw.com/library/qa/rag-access-control-by-department/"
-    }
-   ]
-  }
- ]
-}
-</script>
+  ]
+}</script>
 <style>
   :root{--bg:#f3f3ef;--card:#fbfbf8;--ink:#1a211f;--ink-soft:#5a635f;--line:#daded7;--accent:#1f5f5b;--accent-soft:#e3ece9;--gold:#9a7b35;--serif:'Noto Serif TC',Georgia,serif;--sans:'Noto Sans TC','Helvetica Neue',Arial,sans-serif;}
   @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13181a;--card:#1b2224;--ink:#e7ece9;--ink-soft:#97a09b;--line:#2b3335;--accent:#5cb8af;--accent-soft:#1d2e2d;--gold:#c6a862;color-scheme:dark;}}
@@ -201,7 +236,7 @@
     <span class="cat">AI Agent 建置</span>
     <span class="no">TB10</span>
   </div>
-  <h1 class="q">公司文件給 AI 查，怎麼讓每個部門只看得到自己的資料？</h1>
+  <h1 class="q">公司文件給 AI 查，怎麼讓每個部門只看得到自己的資料？</h1><p class="note">Think BIG 編輯部</p>
   <p class="byline">Think BIG 問答圖書館　·　<time datetime="2026-10-19T12:00:00+08:00">2026 年 10 月 19 日　星期一</time>
     ·　<a href="https://thinkbigtw.com/en/qa/rag-access-control-by-department/" hreflang="en" style="color:var(--ink-soft)">English</a></p>
 
@@ -258,7 +293,6 @@
 <li><strong>驗收包含權限邊界</strong>：確認未授權的使用者會被擋下；文件撤回或索引更新後重新測試。</li>
 </ol>
 <p>詳見<a href="https://thinkbigtw.com/enterprise/rag/">RAG 知識問答說明</a>與<a href="https://thinkbigtw.com/trust/">資安與治理</a>。</p>
-<p><em>brand-src</em>：Think BIG 服務的實際範圍，以雙方確認的內容為準。</p>
     <p class="brand-src">Think BIG 服務的實際範圍，以雙方確認的內容為準。</p>
   </section>
 

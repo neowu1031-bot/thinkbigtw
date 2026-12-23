@@ -54,7 +54,7 @@ for p,url,soup in pages():
    n['mainEntity']=[{'@type':'Question','name':d.summary.get_text(' ',strip=True),'acceptedAnswer':{'@type':'Answer','text':d.p.get_text(' ',strip=True)}} for d in soup.select('.faq details')]
   if n.get('@type')=='FAQPage' and soup.select('.faq-item'):
    # Visible copy is the source of truth; avoid a second, drifting answer text.
-   n['mainEntity']=[{'@type':'Question','name':re.sub(r'^Q[：:]\s*','',d.select_one('.faq-q').get_text(' ',strip=True)),'acceptedAnswer':{'@type':'Answer','text':d.select_one('.faq-a').get_text(' ',strip=True)}} for d in soup.select('.faq-item')]
+   n['mainEntity']=[{'@type':'Question','name':re.sub(r'^Q[：:]\s*','',d.select_one('.faq-q').get_text(' ',strip=True)),'acceptedAnswer':{'@type':'Answer','text':d.select_one('.faq-a').get_text(' ',strip=True)}} for d in soup.select('.faq-item') if d.select_one('.faq-q') and d.select_one('.faq-a')]
   if n.get('@type')=='CollectionPage':n['isPartOf']={'@id':WEBSITE['@id']}
  if url==BASE+'guides/':
   nodes=[n for n in nodes if n.get('@type')!='CollectionPage']

@@ -29,126 +29,161 @@
 <meta name="twitter:title" content="工作上的提示詞怎麼寫？用 4 段說清楚任務與限制｜問答圖書館｜Think BIG">
 <meta name="twitter:description" content="用任務、背景資料、限制、輸出與檢查四段，把工作說清楚。附可改寫的範例，並說明提示詞不能充當資料權限或對外操作的核准機制。">
 <meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@graph": [
-  {
-   "@type": "Article",
-   "@id": "https://thinkbigtw.com/library/qa/prompt-structure-for-work/#article",
-   "headline": "工作上的提示詞怎麼寫？用 4 段說清楚任務與限制",
-   "description": "用任務、背景資料、限制、輸出與檢查四段，把工作說清楚。附可改寫的範例，並說明提示詞不能充當資料權限或對外操作的核准機制。",
-   "keywords": "工作提示詞, prompt 寫法, AI 入門, 提示詞範例, Think BIG",
-   "author": {
-    "@type": "Organization",
-    "name": "Think BIG 問答圖書館",
-    "url": "https://thinkbigtw.com/library/qa/"
-   },
-   "publisher": {
-    "@type": "Organization",
-    "@id": "https://thinkbigtw.com/#organization",
-    "name": "大想成業有限公司",
-    "url": "https://thinkbigtw.com/",
-    "logo": {
-     "@type": "ImageObject",
-     "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://thinkbigtw.com/#organization",
+      "name": "Think BIG",
+      "url": "https://thinkbigtw.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://thinkbigtw.com/#logo",
+        "url": "https://thinkbigtw.com/images/logo-nobg.png",
+        "width": 1254,
+        "height": 1254
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "TW"
+      },
+      "areaServed": "Worldwide"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://thinkbigtw.com/#website",
+      "url": "https://thinkbigtw.com/",
+      "name": "Think BIG",
+      "inLanguage": "zh-Hant",
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://thinkbigtw.com/library/qa/prompt-structure-for-work/#webpage",
+      "url": "https://thinkbigtw.com/library/qa/prompt-structure-for-work/",
+      "name": "工作上的提示詞怎麼寫？用 4 段說清楚任務與限制｜問答圖書館｜Think BIG",
+      "description": "用任務、背景資料、限制、輸出與檢查四段，把工作說清楚。附可改寫的範例，並說明提示詞不能充當資料權限或對外操作的核准機制。",
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@id": "https://thinkbigtw.com/#website"
+      },
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      },
+      "dateModified": "2026-12-23",
+      "breadcrumb": {
+        "@id": "https://thinkbigtw.com/library/qa/prompt-structure-for-work/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://thinkbigtw.com/library/qa/prompt-structure-for-work/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://thinkbigtw.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "工作上的提示詞怎麼寫？用 4 段說清楚任務與限制",
+          "item": "https://thinkbigtw.com/library/qa/prompt-structure-for-work/"
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://thinkbigtw.com/#editorial",
+      "name": "Think BIG 編輯部",
+      "parentOrganization": {
+        "@id": "https://thinkbigtw.com/#organization"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://thinkbigtw.com/library/qa/prompt-structure-for-work/#article",
+      "headline": "工作上的提示詞怎麼寫？用 4 段說清楚任務與限制",
+      "description": "用任務、背景資料、限制、輸出與檢查四段，把工作說清楚。附可改寫的範例，並說明提示詞不能充當資料權限或對外操作的核准機制。",
+      "keywords": "工作提示詞, prompt 寫法, AI 入門, 提示詞範例, Think BIG",
+      "author": {
+        "@id": "https://thinkbigtw.com/#editorial"
+      },
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      },
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "url": "https://thinkbigtw.com/library/qa/prompt-structure-for-work/",
+      "mainEntityOfPage": {
+        "@id": "https://thinkbigtw.com/library/qa/prompt-structure-for-work/#webpage"
+      },
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@id": "https://thinkbigtw.com/enterprise/#webpage"
+      },
+      "citation": [
+        "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+        "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+        "https://thinkbigtw.com/trust/",
+        "https://thinkbigtw.com/guides/local-ai-data/"
+      ],
+      "image": [
+        "https://thinkbigtw.com/assets/brand/thinkbig-og.jpg"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://thinkbigtw.com/library/qa/prompt-structure-for-work/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "工作上的提示詞怎麼寫？用 4 段說清楚任務與限制",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "工作提示詞可以分成四段：任務、背景資料、限制、輸出與檢查。這是本文整理的起步方法，目的是讓需求可執行、結果可核對，不代表每次都能一次得到可用答案。資料是否正確、能不能提供，以及 AI 能操作什麼，仍要另外確認。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "每次都要寫很長嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不用。簡單工作可以每段一句，複雜工作再補來源、例子與檢查條件。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "四段寫法是官方標準嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不是，是本文依官方提示原則整理的起步方法。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "提示詞說不要外傳就夠嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "仍須設定工具與資料權限，不能只靠文字指示。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "改提示詞後怎麼知道有改善？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "建議用相同資料與評估條件比較，逐項看缺漏、錯誤和未確認事項。"
+          }
+        }
+      ]
     }
-   },
-   "datePublished": "2026-11-13T16:00:00+08:00",
-   "dateModified": "2026-11-13T16:00:00+08:00",
-   "url": "https://thinkbigtw.com/library/qa/prompt-structure-for-work/",
-   "mainEntityOfPage": "https://thinkbigtw.com/library/qa/prompt-structure-for-work/",
-   "inLanguage": "zh-Hant-TW",
-   "isPartOf": {
-    "@type": "CollectionPage",
-    "name": "問答圖書館",
-    "url": "https://thinkbigtw.com/library/qa/"
-   },
-   "citation": [
-    "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
-    "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
-    "https://thinkbigtw.com/trust/",
-    "https://thinkbigtw.com/guides/local-ai-data/"
-   ]
-  },
-  {
-   "@type": "FAQPage",
-   "@id": "https://thinkbigtw.com/library/qa/prompt-structure-for-work/#faq",
-   "mainEntity": [
-    {
-     "@type": "Question",
-     "name": "工作上的提示詞怎麼寫？用 4 段說清楚任務與限制",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "工作提示詞可以分成四段：任務、背景資料、限制、輸出與檢查。這是本文整理的起步方法，目的是讓需求可執行、結果可核對，不代表每次都能一次得到可用答案。資料是否正確、能不能提供，以及 AI 能操作什麼，仍要另外確認。"
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "每次都要寫很長嗎？",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "不用。簡單工作可以每段一句，複雜工作再補來源、例子與檢查條件。"
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "四段寫法是官方標準嗎？",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "不是，是本文依官方提示原則整理的起步方法。"
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "提示詞說不要外傳就夠嗎？",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "仍須設定工具與資料權限，不能只靠文字指示。"
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "改提示詞後怎麼知道有改善？",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "建議用相同資料與評估條件比較，逐項看缺漏、錯誤和未確認事項。"
-     }
-    }
-   ]
-  },
-  {
-   "@type": "BreadcrumbList",
-   "itemListElement": [
-    {
-     "@type": "ListItem",
-     "position": 1,
-     "name": "首頁",
-     "item": "https://thinkbigtw.com/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 2,
-     "name": "Library",
-     "item": "https://thinkbigtw.com/library/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 3,
-     "name": "問答圖書館",
-     "item": "https://thinkbigtw.com/library/qa/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 4,
-     "name": "工作提示詞的 4 段寫法",
-     "item": "https://thinkbigtw.com/library/qa/prompt-structure-for-work/"
-    }
-   ]
-  }
- ]
-}
-</script>
+  ]
+}</script>
 <style>
   :root{--bg:#f3f3ef;--card:#fbfbf8;--ink:#1a211f;--ink-soft:#5a635f;--line:#daded7;--accent:#1f5f5b;--accent-soft:#e3ece9;--gold:#9a7b35;--serif:'Noto Serif TC',Georgia,serif;--sans:'Noto Sans TC','Helvetica Neue',Arial,sans-serif;}
   @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13181a;--card:#1b2224;--ink:#e7ece9;--ink-soft:#97a09b;--line:#2b3335;--accent:#5cb8af;--accent-soft:#1d2e2d;--gold:#c6a862;color-scheme:dark;}}
@@ -201,7 +236,7 @@
     <span class="cat">AI 入門</span>
     <span class="no">TB31</span>
   </div>
-  <h1 class="q">工作上的提示詞怎麼寫？用 4 段說清楚任務與限制</h1>
+  <h1 class="q">工作上的提示詞怎麼寫？用 4 段說清楚任務與限制</h1><p class="note">Think BIG 編輯部</p>
   <p class="byline">Think BIG 問答圖書館　·　<time datetime="2026-11-13T16:00:00+08:00">2026 年 11 月 13 日　星期五</time>
     ·　<a href="https://thinkbigtw.com/en/qa/prompt-structure-for-work/" hreflang="en" style="color:var(--ink-soft)">English</a></p>
 

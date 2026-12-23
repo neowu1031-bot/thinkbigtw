@@ -29,120 +29,161 @@
 <meta name="twitter:title" content="How Do You Write a Work Prompt? A Four-Part Structure for Clearer Tasks | Q&amp;A Library | Think BIG">
 <meta name="twitter:description" content="Use a task, approved context, constraints, and output checks to make work requests inspectable without treating prompts as security controls.">
 <meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@graph": [
-  {
-   "@type": "Article",
-   "@id": "https://thinkbigtw.com/en/qa/prompt-structure-for-work/#article",
-   "headline": "How Do You Write a Work Prompt? A Four-Part Structure for Clearer Tasks",
-   "description": "Use a task, approved context, constraints, and output checks to make work requests inspectable without treating prompts as security controls.",
-   "keywords": "work prompts, prompt structure, AI basics, prompt examples, Think BIG",
-   "author": {
-    "@type": "Organization",
-    "name": "Think BIG Q&A Library",
-    "url": "https://thinkbigtw.com/en/qa/"
-   },
-   "publisher": {
-    "@type": "Organization",
-    "@id": "https://thinkbigtw.com/#organization",
-    "name": "Think BIG Make it Real Co., Ltd.",
-    "url": "https://thinkbigtw.com/",
-    "logo": {
-     "@type": "ImageObject",
-     "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://thinkbigtw.com/#organization",
+      "name": "Think BIG",
+      "url": "https://thinkbigtw.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://thinkbigtw.com/#logo",
+        "url": "https://thinkbigtw.com/images/logo-nobg.png",
+        "width": 1254,
+        "height": 1254
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "TW"
+      },
+      "areaServed": "Worldwide"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://thinkbigtw.com/#website",
+      "url": "https://thinkbigtw.com/",
+      "name": "Think BIG",
+      "inLanguage": "zh-Hant",
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://thinkbigtw.com/en/qa/prompt-structure-for-work/#webpage",
+      "url": "https://thinkbigtw.com/en/qa/prompt-structure-for-work/",
+      "name": "How Do You Write a Work Prompt? A Four-Part Structure for Clearer Tasks | Q&A Library | Think BIG",
+      "description": "Use a task, approved context, constraints, and output checks to make work requests inspectable without treating prompts as security controls.",
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@id": "https://thinkbigtw.com/#website"
+      },
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      },
+      "dateModified": "2026-12-23",
+      "breadcrumb": {
+        "@id": "https://thinkbigtw.com/en/qa/prompt-structure-for-work/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://thinkbigtw.com/en/qa/prompt-structure-for-work/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://thinkbigtw.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "How Do You Write a Work Prompt? A Four-Part Structure for Clearer Tasks",
+          "item": "https://thinkbigtw.com/en/qa/prompt-structure-for-work/"
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://thinkbigtw.com/#editorial",
+      "name": "Think BIG 編輯部",
+      "parentOrganization": {
+        "@id": "https://thinkbigtw.com/#organization"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://thinkbigtw.com/en/qa/prompt-structure-for-work/#article",
+      "headline": "How Do You Write a Work Prompt? A Four-Part Structure for Clearer Tasks",
+      "description": "Use a task, approved context, constraints, and output checks to make work requests inspectable without treating prompts as security controls.",
+      "keywords": "work prompts, prompt structure, AI basics, prompt examples, Think BIG",
+      "author": {
+        "@id": "https://thinkbigtw.com/#editorial"
+      },
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      },
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "url": "https://thinkbigtw.com/en/qa/prompt-structure-for-work/",
+      "mainEntityOfPage": {
+        "@id": "https://thinkbigtw.com/en/qa/prompt-structure-for-work/#webpage"
+      },
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@id": "https://thinkbigtw.com/enterprise/#webpage"
+      },
+      "citation": [
+        "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+        "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+        "https://thinkbigtw.com/trust/",
+        "https://thinkbigtw.com/guides/local-ai-data/"
+      ],
+      "image": [
+        "https://thinkbigtw.com/assets/brand/thinkbig-og.jpg"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://thinkbigtw.com/en/qa/prompt-structure-for-work/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How Do You Write a Work Prompt? A Four-Part Structure for Clearer Tasks",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A work prompt can have four parts: task, context, constraints, and output plus checks. This article offers that structure as a starting method for clear requests and inspectable results, not a promise of usable answers on the first attempt. Data quality, permission to share it, and action access need separate checks."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Must every prompt be long?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A simple task may need one sentence per part; add context and examples as needed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this an official standard?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It is this article’s practical synthesis of published prompting principles."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is “do not disclose” enough?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Enforce tool and data permissions outside the prompt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I judge a revision?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Compare the same material against the same checks for omissions, errors, and unresolved information."
+          }
+        }
+      ]
     }
-   },
-   "datePublished": "2026-11-13T16:00:00+08:00",
-   "dateModified": "2026-11-13T16:00:00+08:00",
-   "url": "https://thinkbigtw.com/en/qa/prompt-structure-for-work/",
-   "mainEntityOfPage": "https://thinkbigtw.com/en/qa/prompt-structure-for-work/",
-   "inLanguage": "en",
-   "isPartOf": {
-    "@type": "CollectionPage",
-    "name": "Q&A Library",
-    "url": "https://thinkbigtw.com/en/qa/"
-   },
-   "citation": [
-    "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
-    "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
-    "https://thinkbigtw.com/trust/",
-    "https://thinkbigtw.com/guides/local-ai-data/"
-   ]
-  },
-  {
-   "@type": "FAQPage",
-   "@id": "https://thinkbigtw.com/en/qa/prompt-structure-for-work/#faq",
-   "mainEntity": [
-    {
-     "@type": "Question",
-     "name": "How Do You Write a Work Prompt? A Four-Part Structure for Clearer Tasks",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "A work prompt can have four parts: task, context, constraints, and output plus checks. This article offers that structure as a starting method for clear requests and inspectable results, not a promise of usable answers on the first attempt. Data quality, permission to share it, and action access need separate checks."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Must every prompt be long?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "No. A simple task may need one sentence per part; add context and examples as needed."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Is this an official standard?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "No. It is this article’s practical synthesis of published prompting principles."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Is “do not disclose” enough?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "No. Enforce tool and data permissions outside the prompt."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "How can I judge a revision?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Compare the same material against the same checks for omissions, errors, and unresolved information."
-     }
-    }
-   ]
-  },
-  {
-   "@type": "BreadcrumbList",
-   "itemListElement": [
-    {
-     "@type": "ListItem",
-     "position": 1,
-     "name": "Home",
-     "item": "https://thinkbigtw.com/en/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 2,
-     "name": "Q&A Library",
-     "item": "https://thinkbigtw.com/en/qa/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 3,
-     "name": "A four-part work prompt",
-     "item": "https://thinkbigtw.com/en/qa/prompt-structure-for-work/"
-    }
-   ]
-  }
- ]
-}
-</script>
+  ]
+}</script>
 <style>
   :root{--bg:#f3f3ef;--card:#fbfbf8;--ink:#1a211f;--ink-soft:#5a635f;--line:#daded7;--accent:#1f5f5b;--accent-soft:#e3ece9;--gold:#9a7b35;--serif:'Noto Serif TC',Georgia,serif;--sans:'Noto Sans TC','Helvetica Neue',Arial,sans-serif;}
   @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13181a;--card:#1b2224;--ink:#e7ece9;--ink-soft:#97a09b;--line:#2b3335;--accent:#5cb8af;--accent-soft:#1d2e2d;--gold:#c6a862;color-scheme:dark;}}
@@ -195,7 +236,7 @@
     <span class="cat">AI Basics</span>
     <span class="no">TB31</span>
   </div>
-  <h1 class="q">How Do You Write a Work Prompt? A Four-Part Structure for Clearer Tasks</h1>
+  <h1 class="q">How Do You Write a Work Prompt? A Four-Part Structure for Clearer Tasks</h1><p class="note">Think BIG 編輯部</p>
   <p class="byline">Think BIG Q&amp;A Library&nbsp;&nbsp;·&nbsp;&nbsp;<time datetime="2026-11-13T16:00:00+08:00">2026-11-13</time>
     &nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://thinkbigtw.com/library/qa/prompt-structure-for-work/" hreflang="zh-Hant-TW" style="color:var(--ink-soft)">中文</a></p>
 

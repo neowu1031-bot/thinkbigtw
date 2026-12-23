@@ -29,125 +29,160 @@
 <meta name="twitter:title" content="提示注入是什麼？AI Agent 讀到的文件或網頁，會不會反過來對它下指令？｜問答圖書館｜Think BIG">
 <meta name="twitter:description" content="會。提示注入是把指令藏在 AI 會讀到的內容裡，讓它做原本不該做的事；藏在網頁、文件、履歷裡的叫間接提示注入。OWASP 把它列為 LLM 應用風險 LLM01，並寫明目前不確定有沒有萬無一失的防法。本文整理它和越獄的差別，以及企業可以做的 5 道防線。">
 <meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@graph": [
-  {
-   "@type": "Article",
-   "@id": "https://thinkbigtw.com/library/qa/prompt-injection-ai-agent/#article",
-   "headline": "提示注入是什麼？AI Agent 讀到的文件或網頁，會不會反過來對它下指令？",
-   "description": "會。提示注入是把指令藏在 AI 會讀到的內容裡，讓它做原本不該做的事；藏在網頁、文件、履歷裡的叫間接提示注入。OWASP 把它列為 LLM 應用風險 LLM01，並寫明目前不確定有沒有萬無一失的防法。本文整理它和越獄的差別，以及企業可以做的 5 道防線。",
-   "keywords": "提示注入, 提示注入攻擊, prompt injection 是什麼, 間接提示注入, 提示注入 越獄 差異, AI Agent 資安風險, OWASP LLM01, Think BIG",
-   "author": {
-    "@type": "Organization",
-    "name": "Think BIG 問答圖書館",
-    "url": "https://thinkbigtw.com/library/qa/"
-   },
-   "publisher": {
-    "@type": "Organization",
-    "@id": "https://thinkbigtw.com/#organization",
-    "name": "大想成業有限公司",
-    "url": "https://thinkbigtw.com/",
-    "logo": {
-     "@type": "ImageObject",
-     "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://thinkbigtw.com/#organization",
+      "name": "Think BIG",
+      "url": "https://thinkbigtw.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://thinkbigtw.com/#logo",
+        "url": "https://thinkbigtw.com/images/logo-nobg.png",
+        "width": 1254,
+        "height": 1254
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "TW"
+      },
+      "areaServed": "Worldwide"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://thinkbigtw.com/#website",
+      "url": "https://thinkbigtw.com/",
+      "name": "Think BIG",
+      "inLanguage": "zh-Hant",
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://thinkbigtw.com/library/qa/prompt-injection-ai-agent/#webpage",
+      "url": "https://thinkbigtw.com/library/qa/prompt-injection-ai-agent/",
+      "name": "提示注入是什麼？AI Agent 讀到的文件或網頁，會不會反過來對它下指令？｜問答圖書館｜Think BIG",
+      "description": "會。提示注入是把指令藏在 AI 會讀到的內容裡，讓它做原本不該做的事；藏在網頁、文件、履歷裡的叫間接提示注入。OWASP 把它列為 LLM 應用風險 LLM01，並寫明目前不確定有沒有萬無一失的防法。本文整理它和越獄的差別，以及企業可以做的 5 道防線。",
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@id": "https://thinkbigtw.com/#website"
+      },
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      },
+      "dateModified": "2026-12-23",
+      "breadcrumb": {
+        "@id": "https://thinkbigtw.com/library/qa/prompt-injection-ai-agent/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://thinkbigtw.com/library/qa/prompt-injection-ai-agent/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://thinkbigtw.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "提示注入是什麼？AI Agent 讀到的文件或網頁，會不會反過來對它下指令？",
+          "item": "https://thinkbigtw.com/library/qa/prompt-injection-ai-agent/"
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://thinkbigtw.com/#editorial",
+      "name": "Think BIG 編輯部",
+      "parentOrganization": {
+        "@id": "https://thinkbigtw.com/#organization"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://thinkbigtw.com/library/qa/prompt-injection-ai-agent/#article",
+      "headline": "提示注入是什麼？AI Agent 讀到的文件或網頁，會不會反過來對它下指令？",
+      "description": "會。提示注入是把指令藏在 AI 會讀到的內容裡，讓它做原本不該做的事；藏在網頁、文件、履歷裡的叫間接提示注入。OWASP 把它列為 LLM 應用風險 LLM01，並寫明目前不確定有沒有萬無一失的防法。本文整理它和越獄的差別，以及企業可以做的 5 道防線。",
+      "keywords": "提示注入, 提示注入攻擊, prompt injection 是什麼, 間接提示注入, 提示注入 越獄 差異, AI Agent 資安風險, OWASP LLM01, Think BIG",
+      "author": {
+        "@id": "https://thinkbigtw.com/#editorial"
+      },
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      },
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "url": "https://thinkbigtw.com/library/qa/prompt-injection-ai-agent/",
+      "mainEntityOfPage": {
+        "@id": "https://thinkbigtw.com/library/qa/prompt-injection-ai-agent/#webpage"
+      },
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@id": "https://thinkbigtw.com/enterprise/#webpage"
+      },
+      "citation": [
+        "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+        "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+        "https://genai.owasp.org/llm-top-10/"
+      ],
+      "image": [
+        "https://thinkbigtw.com/assets/brand/thinkbig-og.jpg"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://thinkbigtw.com/library/qa/prompt-injection-ai-agent/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "提示注入是什麼？AI Agent 讀到的文件或網頁，會不會反過來對它下指令？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "會。提示注入就是把指令藏在 AI 會讀到的內容裡，讓它做原本不該做的事；藏在網頁、文件、履歷這類外部內容裡的，叫「間接提示注入」。國際資安組織 OWASP 把它列在大型語言模型應用十大風險的 LLM01（2025 年版），並寫明目前還不確定有沒有萬無一失的防法。所以企業要做的，是讓 AI 就算被騙，也做不了危險的事。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "什麼是間接提示注入？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AI 從網頁、檔案等外部來源讀進內容，內容裡藏著指令，AI 把它當成命令執行。這些指令可能是人眼看不到的。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "提示注入和越獄有什麼不同？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "越獄是提示注入的一種，目的是讓模型無視安全規則；提示注入範圍更廣，凡是用輸入改變模型行為都算。OWASP 說兩者常被混用。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "用 RAG 或微調可以防止提示注入嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不能完全防止。OWASP 寫明，RAG 和微調能讓回答更相關、更準確，但研究顯示它們無法完全消除提示注入風險。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "企業要怎麼防範提示注入？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "外部內容和指令分開、給 AI Agent 最小權限、高風險動作要人核准、用程式檢查輸出格式，並定期做對抗測試。目標是讓 AI 就算被騙，也做不了危險的事。"
+          }
+        }
+      ]
     }
-   },
-   "datePublished": "2026-10-19T12:00:00+08:00",
-   "dateModified": "2026-10-19T12:00:00+08:00",
-   "url": "https://thinkbigtw.com/library/qa/prompt-injection-ai-agent/",
-   "mainEntityOfPage": "https://thinkbigtw.com/library/qa/prompt-injection-ai-agent/",
-   "inLanguage": "zh-Hant-TW",
-   "isPartOf": {
-    "@type": "CollectionPage",
-    "name": "問答圖書館",
-    "url": "https://thinkbigtw.com/library/qa/"
-   },
-   "citation": [
-    "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
-    "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
-    "https://genai.owasp.org/llm-top-10/"
-   ]
-  },
-  {
-   "@type": "FAQPage",
-   "@id": "https://thinkbigtw.com/library/qa/prompt-injection-ai-agent/#faq",
-   "mainEntity": [
-    {
-     "@type": "Question",
-     "name": "提示注入是什麼？AI Agent 讀到的文件或網頁，會不會反過來對它下指令？",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "會。提示注入就是把指令藏在 AI 會讀到的內容裡，讓它做原本不該做的事；藏在網頁、文件、履歷這類外部內容裡的，叫「間接提示注入」。國際資安組織 OWASP 把它列在大型語言模型應用十大風險的 LLM01（2025 年版），並寫明目前還不確定有沒有萬無一失的防法。所以企業要做的，是讓 AI 就算被騙，也做不了危險的事。"
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "什麼是間接提示注入？",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "AI 從網頁、檔案等外部來源讀進內容，內容裡藏著指令，AI 把它當成命令執行。這些指令可能是人眼看不到的。"
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "提示注入和越獄有什麼不同？",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "越獄是提示注入的一種，目的是讓模型無視安全規則；提示注入範圍更廣，凡是用輸入改變模型行為都算。OWASP 說兩者常被混用。"
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "用 RAG 或微調可以防止提示注入嗎？",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "不能完全防止。OWASP 寫明，RAG 和微調能讓回答更相關、更準確，但研究顯示它們無法完全消除提示注入風險。"
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "企業要怎麼防範提示注入？",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "外部內容和指令分開、給 AI Agent 最小權限、高風險動作要人核准、用程式檢查輸出格式，並定期做對抗測試。目標是讓 AI 就算被騙，也做不了危險的事。"
-     }
-    }
-   ]
-  },
-  {
-   "@type": "BreadcrumbList",
-   "itemListElement": [
-    {
-     "@type": "ListItem",
-     "position": 1,
-     "name": "首頁",
-     "item": "https://thinkbigtw.com/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 2,
-     "name": "Library",
-     "item": "https://thinkbigtw.com/library/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 3,
-     "name": "問答圖書館",
-     "item": "https://thinkbigtw.com/library/qa/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 4,
-     "name": "提示注入：AI 讀到的內容會不會下指令",
-     "item": "https://thinkbigtw.com/library/qa/prompt-injection-ai-agent/"
-    }
-   ]
-  }
- ]
-}
-</script>
+  ]
+}</script>
 <style>
   :root{--bg:#f3f3ef;--card:#fbfbf8;--ink:#1a211f;--ink-soft:#5a635f;--line:#daded7;--accent:#1f5f5b;--accent-soft:#e3ece9;--gold:#9a7b35;--serif:'Noto Serif TC',Georgia,serif;--sans:'Noto Sans TC','Helvetica Neue',Arial,sans-serif;}
   @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13181a;--card:#1b2224;--ink:#e7ece9;--ink-soft:#97a09b;--line:#2b3335;--accent:#5cb8af;--accent-soft:#1d2e2d;--gold:#c6a862;color-scheme:dark;}}
@@ -200,7 +235,7 @@
     <span class="cat">企業資安</span>
     <span class="no">TB04</span>
   </div>
-  <h1 class="q">提示注入是什麼？AI Agent 讀到的文件或網頁，會不會反過來對它下指令？</h1>
+  <h1 class="q">提示注入是什麼？AI Agent 讀到的文件或網頁，會不會反過來對它下指令？</h1><p class="note">Think BIG 編輯部</p>
   <p class="byline">Think BIG 問答圖書館　·　<time datetime="2026-10-19T12:00:00+08:00">2026 年 10 月 19 日　星期一</time>
     ·　<a href="https://thinkbigtw.com/en/qa/prompt-injection-ai-agent/" hreflang="en" style="color:var(--ink-soft)">English</a></p>
 
@@ -247,7 +282,6 @@
 <li><strong>交付前資安審查</strong>：每一套系統交付前，程式與設定都先過一道資安審查，沒通過不交付。資安沒有人能打包票，我們做的是一道一道的審查。</li>
 </ol>
 <p>詳見<a href="https://thinkbigtw.com/trust/">資安與治理</a>與<a href="https://thinkbigtw.com/enterprise/">企業導入</a>。</p>
-<p><em>brand-src</em>：Think BIG 服務的實際範圍，以雙方確認的內容為準。</p>
     <p class="brand-src">Think BIG 服務的實際範圍，以雙方確認的內容為準。</p>
   </section>
 

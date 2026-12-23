@@ -14,7 +14,169 @@
 <meta content="Think BIG!" property="og:site_name"/><meta content="zh_TW" property="og:locale"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <link rel="icon" href="/favicon.ico" sizes="32x32 48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "雲端 AI 團隊建置", "serviceType": "企業雲端 AI 助理建置與維運", "provider": {"@type": "Organization", "name": "Think BIG", "url": "https://thinkbigtw.com/"}, "areaServed": "TW", "url": "https://thinkbigtw.com/enterprise/cloud-ai-team/", "description": "在企業既有的商用版雲端 AI 平台上，替每個部門建好一支懂部門工作、接得到部門資料的 AI 助理，並負責建置、測試、教學與後續維運。"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "我們的資料會不會被拿去訓練 AI？", "acceptedAnswer": {"@type": "Answer", "text": "依各平台 2026-12-23 官方說明，商用版預設不拿貴公司的資料訓練模型： ChatGPT Business／Enterprise：官方說明預設不使用其輸入與輸出訓練或改進模型。（OpenAI 官方說明） Claude Team／Enterprise：官方說明不使用對話訓練模型；例外是加入 Development Partner Program，使用者主動透過讚／倒讚回報的內容，或明確選擇加入訓練。（Anthropic 官方說明） Gemini（Google Workspace）：官方說明未經許可，不會把內容用於網域以外的生成式 AI 模型訓練。（Google 官方說明） Microsoft 365 Copilot：官方說明提示、回應和透過 Microsoft Graph 存取的資料不用於訓練基礎模型；網頁搜尋的查詢另有規則。微軟文件現在也稱它為 Microsoft Copilot。（Microsoft 官方說明） 這些說明只適用商用版；員工用個人免費或個人付費帳號處理公司資料不在此列，這也是管理員設定要先擋掉的漏洞。條款可能變更，以貴公司與平台簽署的條款為準。另外要知道：資料仍然存放在國外的雲端。"}}, {"@type": "Question", "name": "TB 會不會拿我們的帳號密碼？", "acceptedAnswer": {"@type": "Answer", "text": "不會。TB 只用兩種方式作業：一是貴公司為 TB 執行人員開立的具名帳號，帳號屬於貴公司、只給那一位人員使用；二是貴公司管理員自己建立並放在貴公司電腦上的組織 API 金鑰，TB 不複製、不帶走。TB 不使用任何員工的帳號，也不需要管理員帳號的密碼；管理設定由貴公司管理員本人操作，TB 在旁指引。帳號和金鑰隨時可以由貴公司停用，結案當天收回。"}}, {"@type": "Question", "name": "資料會放在哪裡？會不會被搬到 TB 那邊？", "acceptedAnswer": {"@type": "Answer", "text": "資料留在貴公司自己的 AI 工作區（貴公司的 ChatGPT、Claude、Gemini 或 Copilot 工作區），TB 不把資料搬到 TB 自己的系統。TB 只操作設定頁，測試一律用去識別的範例資料；貴公司的真實檔案由貴公司端直接上傳到自己的工作區，不經 TB 的 AI 讀取。我們建置和維護時會用 AI 工具（目前是 Claude Code 和 Codex，服務商在美國），安裝、設定的指令和執行結果會傳到服務商；你的文件內容、對話紀錄、密碼和金鑰不會傳過去。TB 作業時若接觸到個人資料，依合約附約的委託處理條款辦理（處理範圍、安全措施、事故通報、結案刪除）。資料分級表標成紅色的資料不放上雲端。"}}, {"@type": "Question", "name": "我們公司沒有人懂 AI，做得起來嗎？", "acceptedAnswer": {"@type": "Answer", "text": "做得起來。建置、設定、測試、維運都由 TB 負責，你只負責提供資料和驗收。員工要學的只有「怎麼問部門的 AI 助理」，教學影片和使用說明會一步一步帶。"}}, {"@type": "Question", "name": "費用包含哪些？", "acceptedAnswer": {"@type": "Answer", "text": "分兩塊：TB 服務費（建置＋每月維護，依部門數與人數報價），以及貴公司直接付給平台的費用（席位訂閱、TB 執行人員帳號的席位費、ChatGPT workspace agents 的 credits、Claude Enterprise 的用量）。報價單會分開列。信用卡付款不另外加收手續費。"}}, {"@type": "Question", "name": "省時數字會寫進合約嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不會。省時數字是估算，驗收只看交付清單：AI 助理、測試題結果、教學影片、使用說明、教學場次。"}}, {"@type": "Question", "name": "個資法的告知義務誰負責？", "acceptedAnswer": {"@type": "Answer", "text": "貴公司是資料的蒐集者，對員工或顧客的告知、資料能不能傳到國外、對雲端廠商的監督，由貴公司負責。TB 交付時會附一份「自查提醒清單」協助檢查，但這不是法律意見。"}}, {"@type": "Question", "name": "我們同時在用兩家平台，可以嗎？", "acceptedAnswer": {"@type": "Answer", "text": "可以。每個案子選一家當底座，第二家另外加購，報價時一起列。"}}, {"@type": "Question", "name": "我們的 GPT 已經在 12/11 退場了，還有救嗎？", "acceptedAnswer": {"@type": "Answer", "text": "要看兩件事：貴公司的工作區是不是延後的 Enterprise 或 FedRAMP 工作區，以及有沒有保留原本的指令和知識檔。有保留就能重建；都沒有的話，TB 會依你的工作內容從頭建置。原本跟 GPT 的對話仍在聊天紀錄裡，可以拿來當重建的參考。"}}]}]}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://thinkbigtw.com/#organization",
+      "name": "Think BIG",
+      "url": "https://thinkbigtw.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://thinkbigtw.com/#logo",
+        "url": "https://thinkbigtw.com/images/logo-nobg.png",
+        "width": 1254,
+        "height": 1254
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "TW"
+      },
+      "areaServed": "Worldwide"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://thinkbigtw.com/#website",
+      "url": "https://thinkbigtw.com/",
+      "name": "Think BIG",
+      "inLanguage": "zh-Hant",
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://thinkbigtw.com/enterprise/cloud-ai-team/#webpage",
+      "url": "https://thinkbigtw.com/enterprise/cloud-ai-team/",
+      "name": "雲端 AI 團隊建置｜用 ChatGPT、Claude、Gemini、Copilot 建部門 AI 助理｜Think BIG",
+      "description": "用貴公司已付費的 ChatGPT、Claude、Gemini 或 Copilot 商用版，替每個部門建一支 AI 助理。為 TB 執行人員開一個具名帳號，建置、設定、維運由 TB 負責，你只提供資料和驗收。",
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@id": "https://thinkbigtw.com/#website"
+      },
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      },
+      "dateModified": "2026-12-23",
+      "breadcrumb": {
+        "@id": "https://thinkbigtw.com/enterprise/cloud-ai-team/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://thinkbigtw.com/enterprise/cloud-ai-team/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://thinkbigtw.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "企業導入",
+          "item": "https://thinkbigtw.com/enterprise/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "雲端 AI 團隊建置",
+          "item": "https://thinkbigtw.com/enterprise/cloud-ai-team/"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "name": "雲端 AI 團隊建置",
+      "serviceType": "企業雲端 AI 助理建置與維運",
+      "provider": {
+        "@id": "https://thinkbigtw.com/#organization"
+      },
+      "areaServed": "Worldwide",
+      "url": "https://thinkbigtw.com/enterprise/cloud-ai-team/",
+      "description": "在企業既有的商用版雲端 AI 平台上，替每個部門建好一支懂部門工作、接得到部門資料的 AI 助理，並負責建置、測試、教學與後續維運。"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Q1：我們的資料會不會被拿去訓練 AI？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "依各平台 2026-12-23 官方說明，商用版預設不拿貴公司的資料訓練模型："
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Q2：TB 會不會拿我們的帳號密碼？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不會。TB 只用兩種方式作業：一是貴公司為 TB 執行人員開立的 具名帳號 ，帳號屬於貴公司、只給那一位人員使用；二是貴公司管理員自己建立並放在貴公司電腦上的組織 API 金鑰，TB 不複製、不帶走。TB 不使用任何員工的帳號，也不需要管理員帳號的密碼；管理設定由貴公司管理員本人操作，TB 在旁指引。帳號和金鑰隨時可以由貴公司停用，結案當天收回。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Q3：資料會放在哪裡？會不會被搬到 TB 那邊？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "資料留在貴公司自己的 AI 工作區（貴公司的 ChatGPT、Claude、Gemini 或 Copilot 工作區），TB 不把資料搬到 TB 自己的系統。TB 只操作設定頁，測試一律用去識別的範例資料；貴公司的真實檔案由貴公司端直接上傳到自己的工作區，不經 TB 的 AI 讀取。我們建置和維護時會用 AI 工具（目前是 Claude Code 和 Codex，服務商在美國），安裝、設定的指令和執行結果會傳到服務商；你的文件內容、對話紀錄、密碼和金鑰不會傳過去。TB 作業時若接觸到個人資料，依合約附約的委託處理條款辦理（處理範圍、安全措施、事故通報、結案刪除）。資料分級表標成紅色的資料不放上雲端。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Q4：我們公司沒有人懂 AI，做得起來嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "做得起來。建置、設定、測試、維運都由 TB 負責，你只負責提供資料和驗收。員工要學的只有「怎麼問部門的 AI 助理」，教學影片和使用說明會一步一步帶。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Q5：費用包含哪些？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "分兩塊：TB 服務費（建置＋每月維護，依部門數與人數報價），以及貴公司直接付給平台的費用（席位訂閱、TB 執行人員帳號的席位費、ChatGPT workspace agents 的 credits、Claude Enterprise 的用量）。報價單會分開列。信用卡付款不另外加收手續費。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Q6：省時數字會寫進合約嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不會。省時數字是估算，驗收只看交付清單：AI 助理、測試題結果、教學影片、使用說明、教學場次。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Q7：個資法的告知義務誰負責？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "貴公司是資料的蒐集者，對員工或顧客的告知、資料能不能傳到國外、對雲端廠商的監督，由貴公司負責。TB 交付時會附一份「自查提醒清單」協助檢查，但這不是法律意見。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Q8：我們同時在用兩家平台，可以嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以。每個案子選一家當底座，第二家另外加購，報價時一起列。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Q9：我們的 GPT 已經在 12/11 退場了，還有救嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "要看兩件事：貴公司的工作區是不是延後的 Enterprise 或 FedRAMP 工作區，以及有沒有保留原本的指令和知識檔。有保留就能重建；都沒有的話，TB 會依你的工作內容從頭建置。原本跟 GPT 的對話仍在聊天紀錄裡，可以拿來當重建的參考。"
+          }
+        }
+      ]
+    }
+  ]
+}</script>
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root{

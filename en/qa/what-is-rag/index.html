@@ -29,121 +29,162 @@
 <meta name="twitter:title" content="What Is RAG, and How Does It Differ from Asking AI Directly? | Q&amp;A Library | Think BIG">
 <meta name="twitter:description" content="How retrieval and generation work together, why access controls matter, and what to test before using company documents.">
 <meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@graph": [
-  {
-   "@type": "Article",
-   "@id": "https://thinkbigtw.com/en/qa/what-is-rag/#article",
-   "headline": "What Is RAG, and How Does It Differ from Asking AI Directly?",
-   "description": "How retrieval and generation work together, why access controls matter, and what to test before using company documents.",
-   "keywords": "RAG basics, retrieval augmented generation, enterprise knowledge, Think BIG",
-   "author": {
-    "@type": "Organization",
-    "name": "Think BIG Q&A Library",
-    "url": "https://thinkbigtw.com/en/qa/"
-   },
-   "publisher": {
-    "@type": "Organization",
-    "@id": "https://thinkbigtw.com/#organization",
-    "name": "Think BIG Make it Real CO., LTD.",
-    "url": "https://thinkbigtw.com/",
-    "logo": {
-     "@type": "ImageObject",
-     "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://thinkbigtw.com/#organization",
+      "name": "Think BIG",
+      "url": "https://thinkbigtw.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://thinkbigtw.com/#logo",
+        "url": "https://thinkbigtw.com/images/logo-nobg.png",
+        "width": 1254,
+        "height": 1254
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "TW"
+      },
+      "areaServed": "Worldwide"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://thinkbigtw.com/#website",
+      "url": "https://thinkbigtw.com/",
+      "name": "Think BIG",
+      "inLanguage": "zh-Hant",
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://thinkbigtw.com/en/qa/what-is-rag/#webpage",
+      "url": "https://thinkbigtw.com/en/qa/what-is-rag/",
+      "name": "What Is RAG, and How Does It Differ from Asking AI Directly? | Q&A Library | Think BIG",
+      "description": "How retrieval and generation work together, why access controls matter, and what to test before using company documents.",
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@id": "https://thinkbigtw.com/#website"
+      },
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      },
+      "dateModified": "2026-12-23",
+      "breadcrumb": {
+        "@id": "https://thinkbigtw.com/en/qa/what-is-rag/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://thinkbigtw.com/en/qa/what-is-rag/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://thinkbigtw.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "What Is RAG, and How Does It Differ from Asking AI Directly?",
+          "item": "https://thinkbigtw.com/en/qa/what-is-rag/"
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://thinkbigtw.com/#editorial",
+      "name": "Think BIG 編輯部",
+      "parentOrganization": {
+        "@id": "https://thinkbigtw.com/#organization"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://thinkbigtw.com/en/qa/what-is-rag/#article",
+      "headline": "What Is RAG, and How Does It Differ from Asking AI Directly?",
+      "description": "How retrieval and generation work together, why access controls matter, and what to test before using company documents.",
+      "keywords": "RAG basics, retrieval augmented generation, enterprise knowledge, Think BIG",
+      "author": {
+        "@id": "https://thinkbigtw.com/#editorial"
+      },
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      },
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "url": "https://thinkbigtw.com/en/qa/what-is-rag/",
+      "mainEntityOfPage": {
+        "@id": "https://thinkbigtw.com/en/qa/what-is-rag/#webpage"
+      },
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@id": "https://thinkbigtw.com/enterprise/#webpage"
+      },
+      "citation": [
+        "https://arxiv.org/abs/2005.11401",
+        "https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview",
+        "https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/",
+        "https://thinkbigtw.com/trust/",
+        "https://thinkbigtw.com/guides/local-ai-data/"
+      ],
+      "image": [
+        "https://thinkbigtw.com/assets/brand/thinkbig-og.jpg"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://thinkbigtw.com/en/qa/what-is-rag/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What Is RAG, and How Does It Differ from Asking AI Directly?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "RAG, or retrieval-augmented generation, finds relevant material in designated sources and gives it to a model to support an answer. Compared with using existing model knowledge and the current conversation alone, it adds retrieval. It can ground answers in company documents, but relevance, version control, and access rights need separate handling."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does RAG retrain the model on company files?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The application pattern described here retrieves external material at answer time; weight updates are not required. The original research includes training and should not be equated with every implementation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is an answer safe to use if it has citations?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Check that the cited text supports the claim and that its version and scope apply."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should every document be included?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Start with a small approved collection with clear versions and test retrieval and access."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can RAG use a local model?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, depending on architecture. Check where parsing, retrieval, inference, and records are processed."
+          }
+        }
+      ]
     }
-   },
-   "datePublished": "2026-11-04T16:00:00+08:00",
-   "dateModified": "2026-11-04T16:00:00+08:00",
-   "url": "https://thinkbigtw.com/en/qa/what-is-rag/",
-   "mainEntityOfPage": "https://thinkbigtw.com/en/qa/what-is-rag/",
-   "inLanguage": "en",
-   "isPartOf": {
-    "@type": "CollectionPage",
-    "name": "Q&A Library",
-    "url": "https://thinkbigtw.com/en/qa/"
-   },
-   "citation": [
-    "https://arxiv.org/abs/2005.11401",
-    "https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview",
-    "https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/",
-    "https://thinkbigtw.com/trust/",
-    "https://thinkbigtw.com/guides/local-ai-data/"
-   ]
-  },
-  {
-   "@type": "FAQPage",
-   "@id": "https://thinkbigtw.com/en/qa/what-is-rag/#faq",
-   "mainEntity": [
-    {
-     "@type": "Question",
-     "name": "What Is RAG, and How Does It Differ from Asking AI Directly?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "RAG, or retrieval-augmented generation, finds relevant material in designated sources and gives it to a model to support an answer. Compared with using existing model knowledge and the current conversation alone, it adds retrieval. It can ground answers in company documents, but relevance, version control, and access rights need separate handling."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Does RAG retrain the model on company files?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "The application pattern described here retrieves external material at answer time; weight updates are not required. The original research includes training and should not be equated with every implementation."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Is an answer safe to use if it has citations?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Check that the cited text supports the claim and that its version and scope apply."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Should every document be included?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Start with a small approved collection with clear versions and test retrieval and access."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Can RAG use a local model?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Yes, depending on architecture. Check where parsing, retrieval, inference, and records are processed."
-     }
-    }
-   ]
-  },
-  {
-   "@type": "BreadcrumbList",
-   "itemListElement": [
-    {
-     "@type": "ListItem",
-     "position": 1,
-     "name": "Home",
-     "item": "https://thinkbigtw.com/en/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 2,
-     "name": "Q&A Library",
-     "item": "https://thinkbigtw.com/en/qa/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 3,
-     "name": "RAG: retrieve documents before answering",
-     "item": "https://thinkbigtw.com/en/qa/what-is-rag/"
-    }
-   ]
-  }
- ]
-}
-</script>
+  ]
+}</script>
 <style>
   :root{--bg:#f3f3ef;--card:#fbfbf8;--ink:#1a211f;--ink-soft:#5a635f;--line:#daded7;--accent:#1f5f5b;--accent-soft:#e3ece9;--gold:#9a7b35;--serif:'Noto Serif TC',Georgia,serif;--sans:'Noto Sans TC','Helvetica Neue',Arial,sans-serif;}
   @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13181a;--card:#1b2224;--ink:#e7ece9;--ink-soft:#97a09b;--line:#2b3335;--accent:#5cb8af;--accent-soft:#1d2e2d;--gold:#c6a862;color-scheme:dark;}}
@@ -196,7 +237,7 @@
     <span class="cat">AI Basics</span>
     <span class="no">TB22</span>
   </div>
-  <h1 class="q">What Is RAG, and How Does It Differ from Asking AI Directly?</h1>
+  <h1 class="q">What Is RAG, and How Does It Differ from Asking AI Directly?</h1><p class="note">Think BIG 編輯部</p>
   <p class="byline">Think BIG Q&amp;A Library&nbsp;&nbsp;·&nbsp;&nbsp;<time datetime="2026-11-04T16:00:00+08:00">2026-11-04</time>
     &nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://thinkbigtw.com/library/qa/what-is-rag/" hreflang="zh-Hant-TW" style="color:var(--ink-soft)">中文</a></p>
 

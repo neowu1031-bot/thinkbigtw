@@ -28,108 +28,143 @@
 <meta name="twitter:title" content="AI 導入資安從哪裡開始？以風險為基礎的四個步驟｜Think BIG">
 <meta name="twitter:description" content="簡答：AI 資安從風險評估開始——先找出哪裡出事代價最高，再依風險高低排防護優先順序，對應 ISO 27001 與 NIST CSF 的核心邏輯。四個步驟說明。">
 <meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@graph": [
-  {
-   "@type": "Article",
-   "@id": "https://thinkbigtw.com/library/qa/ai-security-where-to-start/#article",
-   "headline": "AI 導入資安從哪裡開始？以風險為基礎的四個步驟",
-   "description": "AI 資安從風險評估開始——先找出哪裡出事代價最高，再依風險高低排防護優先順序，對應 ISO 27001 與 NIST CSF 的核心邏輯。",
-   "keywords": "AI 資安, 風險評估, ISO 27001, NIST CSF, AI 安全, 企業 AI, Think BIG",
-   "author": {
-    "@type": "Organization",
-    "name": "Think BIG 問答圖書館",
-    "url": "https://thinkbigtw.com/library/qa/"
-   },
-   "publisher": {
-    "@type": "Organization",
-    "@id": "https://thinkbigtw.com/#organization",
-    "name": "大想成業有限公司",
-    "url": "https://thinkbigtw.com/",
-    "logo": {
-     "@type": "ImageObject",
-     "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://thinkbigtw.com/#organization",
+      "name": "Think BIG",
+      "url": "https://thinkbigtw.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://thinkbigtw.com/#logo",
+        "url": "https://thinkbigtw.com/images/logo-nobg.png",
+        "width": 1254,
+        "height": 1254
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "TW"
+      },
+      "areaServed": "Worldwide"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://thinkbigtw.com/#website",
+      "url": "https://thinkbigtw.com/",
+      "name": "Think BIG",
+      "inLanguage": "zh-Hant",
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://thinkbigtw.com/library/qa/ai-security-where-to-start/#webpage",
+      "url": "https://thinkbigtw.com/library/qa/ai-security-where-to-start/",
+      "name": "AI 導入資安從哪裡開始？以風險為基礎的四個步驟｜Think BIG",
+      "description": "簡答：AI 資安從風險評估開始——先找出哪裡出事代價最高，再依風險高低排防護優先順序，對應 ISO 27001 與 NIST CSF 的核心邏輯。四個步驟說明。",
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@id": "https://thinkbigtw.com/#website"
+      },
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      },
+      "dateModified": "2026-12-23",
+      "breadcrumb": {
+        "@id": "https://thinkbigtw.com/library/qa/ai-security-where-to-start/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://thinkbigtw.com/library/qa/ai-security-where-to-start/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://thinkbigtw.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AI 導入資安從哪裡開始？以風險為基礎的四個步驟",
+          "item": "https://thinkbigtw.com/library/qa/ai-security-where-to-start/"
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://thinkbigtw.com/#editorial",
+      "name": "Think BIG 編輯部",
+      "parentOrganization": {
+        "@id": "https://thinkbigtw.com/#organization"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://thinkbigtw.com/library/qa/ai-security-where-to-start/#article",
+      "headline": "AI 導入資安從哪裡開始？以風險為基礎的四個步驟",
+      "description": "簡答：AI 資安從風險評估開始——先找出哪裡出事代價最高，再依風險高低排防護優先順序，對應 ISO 27001 與 NIST CSF 的核心邏輯。四個步驟說明。",
+      "keywords": "AI 資安, 風險評估, ISO 27001, NIST CSF, AI 安全, 企業 AI, Think BIG",
+      "author": {
+        "@id": "https://thinkbigtw.com/#editorial"
+      },
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      },
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "url": "https://thinkbigtw.com/library/qa/ai-security-where-to-start/",
+      "mainEntityOfPage": {
+        "@id": "https://thinkbigtw.com/library/qa/ai-security-where-to-start/#webpage"
+      },
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@id": "https://thinkbigtw.com/enterprise/#webpage"
+      },
+      "citation": [
+        "https://www.nist.gov/cyberframework",
+        "https://www.iso.org/isoiec-27001-information-security.html"
+      ],
+      "image": [
+        "https://thinkbigtw.com/assets/brand/thinkbig-og.jpg"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://thinkbigtw.com/library/qa/ai-security-where-to-start/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "AI 導入資安從哪裡開始？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "從風險評估開始：先找出哪些資料與操作一旦出事代價最高（機密外洩、業務中斷、法規罰款），再依風險高低排防護優先順序，把有限的資源集中在最重要的地方。這是 ISO 27001 與 NIST CSF 都強調的核心邏輯：防護要對應風險，而不是對每件事都花一樣多力氣。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "什麼是「以風險為基礎」的資安思維？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "先問「如果這件事出錯，損失有多大、發生機率有多高」，再決定要投入多少防護。高風險、高損失的優先處理；低風險、低損失的接受或後期處理。避免對每項資產都花同等資源，而是把資源集中在真正重要的地方。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ISO 27001 和 NIST CSF 是什麼？我們一定要取得認證嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ISO 27001 是國際資訊安全管理系統標準，NIST CSF 是美國國家標準局的網路安全框架。兩者都提供以風險為基礎的資安管理方法論，可以作為企業自我評估與改善的依據。是否取得正式認證，取決於企業的規模、客戶要求與法規需求，並非所有企業都需要。"
+          }
+        }
+      ]
     }
-   },
-   "datePublished": "2026-12-10T12:00:00+08:00",
-   "dateModified": "2026-12-10T12:00:00+08:00",
-   "url": "https://thinkbigtw.com/library/qa/ai-security-where-to-start/",
-   "mainEntityOfPage": "https://thinkbigtw.com/library/qa/ai-security-where-to-start/",
-   "inLanguage": "zh-Hant-TW",
-   "isPartOf": {
-    "@type": "CollectionPage",
-    "name": "問答圖書館",
-    "url": "https://thinkbigtw.com/library/qa/"
-   },
-   "citation": [
-    "https://www.nist.gov/cyberframework",
-    "https://www.iso.org/isoiec-27001-information-security.html"
-   ]
-  },
-  {
-   "@type": "FAQPage",
-   "@id": "https://thinkbigtw.com/library/qa/ai-security-where-to-start/#faq",
-   "mainEntity": [
-    {
-     "@type": "Question",
-     "name": "AI 導入資安從哪裡開始？",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "從風險評估開始：先找出哪些資料與操作一旦出事代價最高（機密外洩、業務中斷、法規罰款），再依風險高低排防護優先順序，把有限的資源集中在最重要的地方。這是 ISO 27001 與 NIST CSF 都強調的核心邏輯：防護要對應風險，而不是對每件事都花一樣多力氣。"
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "什麼是「以風險為基礎」的資安思維？",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "先問「如果這件事出錯，損失有多大、發生機率有多高」，再決定要投入多少防護。高風險、高損失的優先處理；低風險、低損失的接受或後期處理。避免對每項資產都花同等資源，而是把資源集中在真正重要的地方。"
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "ISO 27001 和 NIST CSF 是什麼？我們一定要取得認證嗎？",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "ISO 27001 是國際資訊安全管理系統標準，NIST CSF 是美國國家標準局的網路安全框架。兩者都提供以風險為基礎的資安管理方法論，可以作為企業自我評估與改善的依據。是否取得正式認證，取決於企業的規模、客戶要求與法規需求，並非所有企業都需要。"
-     }
-    }
-   ]
-  },
-  {
-   "@type": "BreadcrumbList",
-   "itemListElement": [
-    {
-     "@type": "ListItem",
-     "position": 1,
-     "name": "首頁",
-     "item": "https://thinkbigtw.com/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 2,
-     "name": "Library",
-     "item": "https://thinkbigtw.com/library/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 3,
-     "name": "問答圖書館",
-     "item": "https://thinkbigtw.com/library/qa/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 4,
-     "name": "AI 導入資安從哪裡開始",
-     "item": "https://thinkbigtw.com/library/qa/ai-security-where-to-start/"
-    }
-   ]
-  }
- ]
-}
-</script>
+  ]
+}</script>
 <style>
   :root{--bg:#f3f3ef;--card:#fbfbf8;--ink:#1a211f;--ink-soft:#5a635f;--line:#daded7;--accent:#1f5f5b;--accent-soft:#e3ece9;--gold:#9a7b35;--serif:'Noto Serif TC',Georgia,serif;--sans:'Noto Sans TC','Helvetica Neue',Arial,sans-serif;}
   @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13181a;--card:#1b2224;--ink:#e7ece9;--ink-soft:#97a09b;--line:#2b3335;--accent:#5cb8af;--accent-soft:#1d2e2d;--gold:#c6a862;color-scheme:dark;}}
@@ -177,7 +212,7 @@
     <span class="cat">企業資安</span>
     <span class="no">TB49</span>
   </div>
-  <h1 class="q">AI 導入資安從哪裡開始？以風險為基礎的四個步驟</h1>
+  <h1 class="q">AI 導入資安從哪裡開始？以風險為基礎的四個步驟</h1><p class="note">Think BIG 編輯部</p>
   <p class="byline">Think BIG 問答圖書館　·　<time datetime="2026-12-10T12:00:00+08:00">2026 年 12 月 10 日　星期三</time></p>
 
   <section class="answer" aria-label="先說答案">

@@ -29,125 +29,160 @@
 <meta name="twitter:title" content="向量資料庫是什麼？AI 怎麼「找到」相關的文件｜問答圖書館｜Think BIG">
 <meta name="twitter:description" content="向量資料庫以內容的數值表示找相近資料。理解嵌入、索引、檢索與生成的分工，也要檢查版本、權限與外部處理位置。">
 <meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@graph": [
-  {
-   "@type": "Article",
-   "@id": "https://thinkbigtw.com/library/qa/what-is-embedding-vector-db/#article",
-   "headline": "向量資料庫是什麼？AI 怎麼「找到」相關的文件",
-   "description": "向量資料庫以內容的數值表示找相近資料。理解嵌入、索引、檢索與生成的分工，也要檢查版本、權限與外部處理位置。",
-   "keywords": "向量資料庫, 嵌入, embedding, RAG 文件檢索, Think BIG",
-   "author": {
-    "@type": "Organization",
-    "name": "Think BIG 問答圖書館",
-    "url": "https://thinkbigtw.com/library/qa/"
-   },
-   "publisher": {
-    "@type": "Organization",
-    "@id": "https://thinkbigtw.com/#organization",
-    "name": "大想成業有限公司",
-    "url": "https://thinkbigtw.com/",
-    "logo": {
-     "@type": "ImageObject",
-     "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://thinkbigtw.com/#organization",
+      "name": "Think BIG",
+      "url": "https://thinkbigtw.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://thinkbigtw.com/#logo",
+        "url": "https://thinkbigtw.com/images/logo-nobg.png",
+        "width": 1254,
+        "height": 1254
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "TW"
+      },
+      "areaServed": "Worldwide"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://thinkbigtw.com/#website",
+      "url": "https://thinkbigtw.com/",
+      "name": "Think BIG",
+      "inLanguage": "zh-Hant",
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://thinkbigtw.com/library/qa/what-is-embedding-vector-db/#webpage",
+      "url": "https://thinkbigtw.com/library/qa/what-is-embedding-vector-db/",
+      "name": "向量資料庫是什麼？AI 怎麼「找到」相關的文件｜問答圖書館｜Think BIG",
+      "description": "向量資料庫以內容的數值表示找相近資料。理解嵌入、索引、檢索與生成的分工，也要檢查版本、權限與外部處理位置。",
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@id": "https://thinkbigtw.com/#website"
+      },
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      },
+      "dateModified": "2026-12-23",
+      "breadcrumb": {
+        "@id": "https://thinkbigtw.com/library/qa/what-is-embedding-vector-db/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://thinkbigtw.com/library/qa/what-is-embedding-vector-db/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://thinkbigtw.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "向量資料庫是什麼？AI 怎麼「找到」相關的文件",
+          "item": "https://thinkbigtw.com/library/qa/what-is-embedding-vector-db/"
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://thinkbigtw.com/#editorial",
+      "name": "Think BIG 編輯部",
+      "parentOrganization": {
+        "@id": "https://thinkbigtw.com/#organization"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://thinkbigtw.com/library/qa/what-is-embedding-vector-db/#article",
+      "headline": "向量資料庫是什麼？AI 怎麼「找到」相關的文件",
+      "description": "向量資料庫以內容的數值表示找相近資料。理解嵌入、索引、檢索與生成的分工，也要檢查版本、權限與外部處理位置。",
+      "keywords": "向量資料庫, 嵌入, embedding, RAG 文件檢索, Think BIG",
+      "author": {
+        "@id": "https://thinkbigtw.com/#editorial"
+      },
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      },
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "url": "https://thinkbigtw.com/library/qa/what-is-embedding-vector-db/",
+      "mainEntityOfPage": {
+        "@id": "https://thinkbigtw.com/library/qa/what-is-embedding-vector-db/#webpage"
+      },
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@id": "https://thinkbigtw.com/enterprise/#webpage"
+      },
+      "citation": [
+        "https://learn.microsoft.com/en-us/azure/search/vector-search-overview",
+        "https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/",
+        "https://thinkbigtw.com/trust/"
+      ],
+      "image": [
+        "https://thinkbigtw.com/assets/brand/thinkbig-og.jpg"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://thinkbigtw.com/library/qa/what-is-embedding-vector-db/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "向量資料庫是什麼？AI 怎麼「找到」相關的文件",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "向量資料庫是能儲存與查詢向量表示的資料系統；在文件問答裡，向量可用來找出與問題相近的段落。嵌入模型先把內容轉成數值，檢索系統再比對問題與文件的向量，將找到的內容交給回答模型。找到「相近」不等於找到「正確答案」，仍要檢查文件內容與權限。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "向量資料庫就是 AI 模型嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不是。它負責保存與查詢資料表示；產生回答的模型是另一個角色。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "相似度高代表答案正確嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不代表。還要核對段落是否適用、版本是否正確及內容是否支持回答。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "向量可以公開嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不應因為是數值就直接公開。OWASP 提醒嵌入與檢索仍有資訊揭露風險。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "一定要另外買一套資料庫嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "先確認既有資料系統與查詢需求，本文不預設任何採購方案；驗收應看實際結果。"
+          }
+        }
+      ]
     }
-   },
-   "datePublished": "2026-11-24T16:00:00+08:00",
-   "dateModified": "2026-11-24T16:00:00+08:00",
-   "url": "https://thinkbigtw.com/library/qa/what-is-embedding-vector-db/",
-   "mainEntityOfPage": "https://thinkbigtw.com/library/qa/what-is-embedding-vector-db/",
-   "inLanguage": "zh-Hant-TW",
-   "isPartOf": {
-    "@type": "CollectionPage",
-    "name": "問答圖書館",
-    "url": "https://thinkbigtw.com/library/qa/"
-   },
-   "citation": [
-    "https://learn.microsoft.com/en-us/azure/search/vector-search-overview",
-    "https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/",
-    "https://thinkbigtw.com/trust/"
-   ]
-  },
-  {
-   "@type": "FAQPage",
-   "@id": "https://thinkbigtw.com/library/qa/what-is-embedding-vector-db/#faq",
-   "mainEntity": [
-    {
-     "@type": "Question",
-     "name": "向量資料庫是什麼？AI 怎麼「找到」相關的文件",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "向量資料庫是能儲存與查詢向量表示的資料系統；在文件問答裡，向量可用來找出與問題相近的段落。嵌入模型先把內容轉成數值，檢索系統再比對問題與文件的向量，將找到的內容交給回答模型。找到「相近」不等於找到「正確答案」，仍要檢查文件內容與權限。"
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "向量資料庫就是 AI 模型嗎？",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "不是。它負責保存與查詢資料表示；產生回答的模型是另一個角色。"
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "相似度高代表答案正確嗎？",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "不代表。還要核對段落是否適用、版本是否正確及內容是否支持回答。"
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "向量可以公開嗎？",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "不應因為是數值就直接公開。OWASP 提醒嵌入與檢索仍有資訊揭露風險。"
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "一定要另外買一套資料庫嗎？",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "先確認既有資料系統與查詢需求，本文不預設任何採購方案；驗收應看實際結果。"
-     }
-    }
-   ]
-  },
-  {
-   "@type": "BreadcrumbList",
-   "itemListElement": [
-    {
-     "@type": "ListItem",
-     "position": 1,
-     "name": "首頁",
-     "item": "https://thinkbigtw.com/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 2,
-     "name": "Library",
-     "item": "https://thinkbigtw.com/library/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 3,
-     "name": "問答圖書館",
-     "item": "https://thinkbigtw.com/library/qa/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 4,
-     "name": "向量資料庫與文件檢索",
-     "item": "https://thinkbigtw.com/library/qa/what-is-embedding-vector-db/"
-    }
-   ]
-  }
- ]
-}
-</script>
+  ]
+}</script>
 <style>
   :root{--bg:#f3f3ef;--card:#fbfbf8;--ink:#1a211f;--ink-soft:#5a635f;--line:#daded7;--accent:#1f5f5b;--accent-soft:#e3ece9;--gold:#9a7b35;--serif:'Noto Serif TC',Georgia,serif;--sans:'Noto Sans TC','Helvetica Neue',Arial,sans-serif;}
   @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13181a;--card:#1b2224;--ink:#e7ece9;--ink-soft:#97a09b;--line:#2b3335;--accent:#5cb8af;--accent-soft:#1d2e2d;--gold:#c6a862;color-scheme:dark;}}
@@ -200,7 +235,7 @@
     <span class="cat">AI 入門</span>
     <span class="no">TB42</span>
   </div>
-  <h1 class="q">向量資料庫是什麼？AI 怎麼「找到」相關的文件</h1>
+  <h1 class="q">向量資料庫是什麼？AI 怎麼「找到」相關的文件</h1><p class="note">Think BIG 編輯部</p>
   <p class="byline">Think BIG 問答圖書館　·　<time datetime="2026-11-24T16:00:00+08:00">2026 年 11 月 24 日　星期二</time>
     ·　<a href="https://thinkbigtw.com/en/qa/what-is-embedding-vector-db/" hreflang="en" style="color:var(--ink-soft)">English</a></p>
 

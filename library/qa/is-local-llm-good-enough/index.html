@@ -29,126 +29,161 @@
 <meta name="twitter:title" content="本地模型夠不夠聰明？怎麼判斷能不能用在公司？｜問答圖書館｜Think BIG">
 <meta name="twitter:description" content="公開排行榜回答不了「本地模型能不能用在你公司」，要拿公司自己的題目測。本文整理一套 5 步驟的比較測試，以及本地模型看起來「變笨」常見的 3 個設定原因（例如 Ollama 預設上下文只有 4,096 個 token）。">
 <meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@graph": [
-  {
-   "@type": "Article",
-   "@id": "https://thinkbigtw.com/library/qa/is-local-llm-good-enough/#article",
-   "headline": "本地模型夠不夠聰明？怎麼判斷能不能用在公司？",
-   "description": "公開排行榜回答不了「本地模型能不能用在你公司」，要拿公司自己的題目測。本文整理一套 5 步驟的比較測試，以及本地模型看起來「變笨」常見的 3 個設定原因（例如 Ollama 預設上下文只有 4,096 個 token）。",
-   "keywords": "本地模型 推薦, 本地模型 比較, 本地模型 夠用嗎, 地端 AI 模型, Ollama 本地模型, 本地 LLM 評估, AI 模型測試, Think BIG",
-   "author": {
-    "@type": "Organization",
-    "name": "Think BIG 問答圖書館",
-    "url": "https://thinkbigtw.com/library/qa/"
-   },
-   "publisher": {
-    "@type": "Organization",
-    "@id": "https://thinkbigtw.com/#organization",
-    "name": "大想成業有限公司",
-    "url": "https://thinkbigtw.com/",
-    "logo": {
-     "@type": "ImageObject",
-     "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://thinkbigtw.com/#organization",
+      "name": "Think BIG",
+      "url": "https://thinkbigtw.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://thinkbigtw.com/#logo",
+        "url": "https://thinkbigtw.com/images/logo-nobg.png",
+        "width": 1254,
+        "height": 1254
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "TW"
+      },
+      "areaServed": "Worldwide"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://thinkbigtw.com/#website",
+      "url": "https://thinkbigtw.com/",
+      "name": "Think BIG",
+      "inLanguage": "zh-Hant",
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://thinkbigtw.com/library/qa/is-local-llm-good-enough/#webpage",
+      "url": "https://thinkbigtw.com/library/qa/is-local-llm-good-enough/",
+      "name": "本地模型夠不夠聰明？怎麼判斷能不能用在公司？｜問答圖書館｜Think BIG",
+      "description": "公開排行榜回答不了「本地模型能不能用在你公司」，要拿公司自己的題目測。本文整理一套 5 步驟的比較測試，以及本地模型看起來「變笨」常見的 3 個設定原因（例如 Ollama 預設上下文只有 4,096 個 token）。",
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@id": "https://thinkbigtw.com/#website"
+      },
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      },
+      "dateModified": "2026-12-23",
+      "breadcrumb": {
+        "@id": "https://thinkbigtw.com/library/qa/is-local-llm-good-enough/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://thinkbigtw.com/library/qa/is-local-llm-good-enough/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://thinkbigtw.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "本地模型夠不夠聰明？怎麼判斷能不能用在公司？",
+          "item": "https://thinkbigtw.com/library/qa/is-local-llm-good-enough/"
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://thinkbigtw.com/#editorial",
+      "name": "Think BIG 編輯部",
+      "parentOrganization": {
+        "@id": "https://thinkbigtw.com/#organization"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://thinkbigtw.com/library/qa/is-local-llm-good-enough/#article",
+      "headline": "本地模型夠不夠聰明？怎麼判斷能不能用在公司？",
+      "description": "公開排行榜回答不了「本地模型能不能用在你公司」，要拿公司自己的題目測。本文整理一套 5 步驟的比較測試，以及本地模型看起來「變笨」常見的 3 個設定原因（例如 Ollama 預設上下文只有 4,096 個 token）。",
+      "keywords": "本地模型 推薦, 本地模型 比較, 本地模型 夠用嗎, 地端 AI 模型, Ollama 本地模型, 本地 LLM 評估, AI 模型測試, Think BIG",
+      "author": {
+        "@id": "https://thinkbigtw.com/#editorial"
+      },
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      },
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "url": "https://thinkbigtw.com/library/qa/is-local-llm-good-enough/",
+      "mainEntityOfPage": {
+        "@id": "https://thinkbigtw.com/library/qa/is-local-llm-good-enough/#webpage"
+      },
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@id": "https://thinkbigtw.com/enterprise/#webpage"
+      },
+      "citation": [
+        "https://platform.openai.com/docs/guides/evaluation-best-practices",
+        "https://docs.ollama.com/faq",
+        "https://huggingface.co/openai/gpt-oss-120b",
+        "https://thinkbigtw.com/enterprise/rag/"
+      ],
+      "image": [
+        "https://thinkbigtw.com/assets/brand/thinkbig-og.jpg"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://thinkbigtw.com/library/qa/is-local-llm-good-enough/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "本地模型夠不夠聰明？怎麼判斷能不能用在公司？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "公開排行榜回答不了這個問題，要拿公司自己的題目測：準備 30～50 題員工真的會問的問題和標準答案，用同一批公司文件，讓本地模型和雲端模型各跑一次，逐題比對正確率和速度。測之前也要先排除設定問題，例如 Ollama 預設上下文只有 4,096 個 token，文件段落放不進去，模型看起來就會「變笨」。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "本地模型和 ChatGPT 這類雲端模型差多少？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "要看任務，公開排行榜回答不了你公司的情況。用 30～50 題公司真實問題，在同樣的文件與設定下讓兩邊各跑一次，逐題比對正確率和速度，才看得出差距在哪裡。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "為什麼本地模型讀公司文件時回答很差？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "常見原因是上下文太短。Ollama 預設上下文是 4,096 個 token，找到的文件段落放不下就會被截掉。可以調大上下文，但記憶體占用也會增加。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "測試本地模型要準備多少題？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "建議 30～50 題，包含文件答得出來的題目、應該說不知道或轉人工的題目，以及使用者沒有權限看的題目，每題附標準答案和出處。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "換了新的本地模型，要重新測嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "要。換模型或改設定之後，用同一批測試題重跑，確認正確率和拒答行為沒有退步再上線。"
+          }
+        }
+      ]
     }
-   },
-   "datePublished": "2026-10-19T12:00:00+08:00",
-   "dateModified": "2026-10-19T12:00:00+08:00",
-   "url": "https://thinkbigtw.com/library/qa/is-local-llm-good-enough/",
-   "mainEntityOfPage": "https://thinkbigtw.com/library/qa/is-local-llm-good-enough/",
-   "inLanguage": "zh-Hant-TW",
-   "isPartOf": {
-    "@type": "CollectionPage",
-    "name": "問答圖書館",
-    "url": "https://thinkbigtw.com/library/qa/"
-   },
-   "citation": [
-    "https://platform.openai.com/docs/guides/evaluation-best-practices",
-    "https://docs.ollama.com/faq",
-    "https://huggingface.co/openai/gpt-oss-120b",
-    "https://thinkbigtw.com/enterprise/rag/"
-   ]
-  },
-  {
-   "@type": "FAQPage",
-   "@id": "https://thinkbigtw.com/library/qa/is-local-llm-good-enough/#faq",
-   "mainEntity": [
-    {
-     "@type": "Question",
-     "name": "本地模型夠不夠聰明？怎麼判斷能不能用在公司？",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "公開排行榜回答不了這個問題，要拿公司自己的題目測：準備 30～50 題員工真的會問的問題和標準答案，用同一批公司文件，讓本地模型和雲端模型各跑一次，逐題比對正確率和速度。測之前也要先排除設定問題，例如 Ollama 預設上下文只有 4,096 個 token，文件段落放不進去，模型看起來就會「變笨」。"
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "本地模型和 ChatGPT 這類雲端模型差多少？",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "要看任務，公開排行榜回答不了你公司的情況。用 30～50 題公司真實問題，在同樣的文件與設定下讓兩邊各跑一次，逐題比對正確率和速度，才看得出差距在哪裡。"
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "為什麼本地模型讀公司文件時回答很差？",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "常見原因是上下文太短。Ollama 預設上下文是 4,096 個 token，找到的文件段落放不下就會被截掉。可以調大上下文，但記憶體占用也會增加。"
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "測試本地模型要準備多少題？",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "建議 30～50 題，包含文件答得出來的題目、應該說不知道或轉人工的題目，以及使用者沒有權限看的題目，每題附標準答案和出處。"
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "換了新的本地模型，要重新測嗎？",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "要。換模型或改設定之後，用同一批測試題重跑，確認正確率和拒答行為沒有退步再上線。"
-     }
-    }
-   ]
-  },
-  {
-   "@type": "BreadcrumbList",
-   "itemListElement": [
-    {
-     "@type": "ListItem",
-     "position": 1,
-     "name": "首頁",
-     "item": "https://thinkbigtw.com/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 2,
-     "name": "Library",
-     "item": "https://thinkbigtw.com/library/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 3,
-     "name": "問答圖書館",
-     "item": "https://thinkbigtw.com/library/qa/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 4,
-     "name": "本地模型夠不夠用：用自己的題目測",
-     "item": "https://thinkbigtw.com/library/qa/is-local-llm-good-enough/"
-    }
-   ]
-  }
- ]
-}
-</script>
+  ]
+}</script>
 <style>
   :root{--bg:#f3f3ef;--card:#fbfbf8;--ink:#1a211f;--ink-soft:#5a635f;--line:#daded7;--accent:#1f5f5b;--accent-soft:#e3ece9;--gold:#9a7b35;--serif:'Noto Serif TC',Georgia,serif;--sans:'Noto Sans TC','Helvetica Neue',Arial,sans-serif;}
   @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13181a;--card:#1b2224;--ink:#e7ece9;--ink-soft:#97a09b;--line:#2b3335;--accent:#5cb8af;--accent-soft:#1d2e2d;--gold:#c6a862;color-scheme:dark;}}
@@ -201,7 +236,7 @@
     <span class="cat">本地大模型</span>
     <span class="no">TB06</span>
   </div>
-  <h1 class="q">本地模型夠不夠聰明？怎麼判斷能不能用在公司？</h1>
+  <h1 class="q">本地模型夠不夠聰明？怎麼判斷能不能用在公司？</h1><p class="note">Think BIG 編輯部</p>
   <p class="byline">Think BIG 問答圖書館　·　<time datetime="2026-10-19T12:00:00+08:00">2026 年 10 月 19 日　星期一</time>
     ·　<a href="https://thinkbigtw.com/en/qa/is-local-llm-good-enough/" hreflang="en" style="color:var(--ink-soft)">English</a></p>
 
@@ -240,7 +275,6 @@
 <li><strong>交付前資安審查</strong>：每一套系統交付前，程式與設定都先過一道資安審查，沒通過不交付。</li>
 </ol>
 <p>詳見<a href="https://thinkbigtw.com/enterprise/rag/">RAG 知識問答說明</a>與<a href="https://thinkbigtw.com/guides/ai-acceptance/">AI Agent 驗收框架</a>。</p>
-<p><em>brand-src</em>：Think BIG 服務的實際範圍，以雙方確認的內容為準。</p>
     <p class="brand-src">Think BIG 服務的實際範圍，以雙方確認的內容為準。</p>
   </section>
 

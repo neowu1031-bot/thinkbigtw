@@ -29,120 +29,161 @@
 <meta name="twitter:title" content="API Key Exposed? 4 Steps to Take Immediately | Think BIG">
 <meta name="twitter:description" content="Suspect an AI API key leaked? Revoke it first, issue a new key, check usage for calls your team did not make, then remove the key from repo history and logs. Plus seven rules for storing keys safely.">
 <meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@graph": [
-  {
-   "@type": "Article",
-   "@id": "https://thinkbigtw.com/en/qa/ai-api-key-leak/#article",
-   "headline": "What Happens If an AI API Key Leaks, and How Should a Company Store It?",
-   "description": "A leaked AI API key lets others call AI on your company's account: the bill is yours, the quota can run out, and data loss is possible. Revoke it and issue a new key at once. Based on OpenAI's official key safety guidance and the OWASP Secrets Management Cheat Sheet, this page lists four steps for a leak and seven everyday storage rules.",
-   "keywords": "API key leak, API key storage, API key security, OpenAI API key safety, secrets management, key rotation, AI security, Think BIG",
-   "author": {
-    "@type": "Organization",
-    "name": "Think BIG Q&A Library",
-    "url": "https://thinkbigtw.com/en/qa/"
-   },
-   "publisher": {
-    "@type": "Organization",
-    "@id": "https://thinkbigtw.com/#organization",
-    "name": "Think BIG Make it Real CO., LTD.",
-    "url": "https://thinkbigtw.com/",
-    "logo": {
-     "@type": "ImageObject",
-     "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://thinkbigtw.com/#organization",
+      "name": "Think BIG",
+      "url": "https://thinkbigtw.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://thinkbigtw.com/#logo",
+        "url": "https://thinkbigtw.com/images/logo-nobg.png",
+        "width": 1254,
+        "height": 1254
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "TW"
+      },
+      "areaServed": "Worldwide"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://thinkbigtw.com/#website",
+      "url": "https://thinkbigtw.com/",
+      "name": "Think BIG",
+      "inLanguage": "zh-Hant",
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://thinkbigtw.com/en/qa/ai-api-key-leak/#webpage",
+      "url": "https://thinkbigtw.com/en/qa/ai-api-key-leak/",
+      "name": "API Key Exposed? 4 Steps to Take Immediately | Think BIG",
+      "description": "Suspect an AI API key leaked? Revoke it first, issue a new key, check usage for calls your team did not make, then remove the key from repo history and logs. Plus seven rules for storing keys safely.",
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@id": "https://thinkbigtw.com/#website"
+      },
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      },
+      "dateModified": "2026-12-23",
+      "breadcrumb": {
+        "@id": "https://thinkbigtw.com/en/qa/ai-api-key-leak/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://thinkbigtw.com/en/qa/ai-api-key-leak/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://thinkbigtw.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "What Happens If an AI API Key Leaks, and How Should a Company Store It?",
+          "item": "https://thinkbigtw.com/en/qa/ai-api-key-leak/"
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://thinkbigtw.com/#editorial",
+      "name": "Think BIG 編輯部",
+      "parentOrganization": {
+        "@id": "https://thinkbigtw.com/#organization"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://thinkbigtw.com/en/qa/ai-api-key-leak/#article",
+      "headline": "What Happens If an AI API Key Leaks, and How Should a Company Store It?",
+      "description": "Suspect an AI API key leaked? Revoke it first, issue a new key, check usage for calls your team did not make, then remove the key from repo history and logs. Plus seven rules for storing keys safely.",
+      "keywords": "API key leak, API key storage, API key security, OpenAI API key safety, secrets management, key rotation, AI security, Think BIG",
+      "author": {
+        "@id": "https://thinkbigtw.com/#editorial"
+      },
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      },
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "url": "https://thinkbigtw.com/en/qa/ai-api-key-leak/",
+      "mainEntityOfPage": {
+        "@id": "https://thinkbigtw.com/en/qa/ai-api-key-leak/#webpage"
+      },
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@id": "https://thinkbigtw.com/enterprise/#webpage"
+      },
+      "citation": [
+        "https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety",
+        "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
+        "https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection",
+        "https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/"
+      ],
+      "image": [
+        "https://thinkbigtw.com/assets/brand/thinkbig-og.jpg"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://thinkbigtw.com/en/qa/ai-api-key-leak/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What Happens If an AI API Key Leaks, and How Should a Company Store It?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A leaked API key lets someone else call AI on your company's account. Per OpenAI, this can cause data loss, unexpected charges, a depleted quota, and interrupted API access. If a key leaks, revoke it immediately, switch to a new key, and review usage. Day to day, four things matter: keys stay out of code, repositories, and chat; each person or system has its own key; keys have expiration dates and are rotated; and spend limits are set."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if an OpenAI API key leaks?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Per OpenAI, a leaked key lets others use your account's quota without your consent, which can cause data loss, unexpected charges, a depleted quota, and interrupted API access."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What should you do when an API key leaks?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Revoke it immediately, generate a new key and update your systems, review usage logs, then remove the leaked key from repository history, chat, and logs and find the cause."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can an API key be written into code?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not recommended. OpenAI notes that committing keys to source code is a common leak path, and recommends environment variables or a key management service, and never placing keys in browsers or mobile apps."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can you limit the damage from a leaked key?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Set monthly spend limits with hard enforcement, give keys expiration dates and rotate them, enable IP allowlisting, and grant each key only the permissions it needs."
+          }
+        }
+      ]
     }
-   },
-   "datePublished": "2026-10-19T12:00:00+08:00",
-   "dateModified": "2026-10-19T12:00:00+08:00",
-   "url": "https://thinkbigtw.com/en/qa/ai-api-key-leak/",
-   "mainEntityOfPage": "https://thinkbigtw.com/en/qa/ai-api-key-leak/",
-   "inLanguage": "en",
-   "isPartOf": {
-    "@type": "CollectionPage",
-    "name": "Q&A Library",
-    "url": "https://thinkbigtw.com/en/qa/"
-   },
-   "citation": [
-    "https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety",
-    "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
-    "https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection",
-    "https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/"
-   ]
-  },
-  {
-   "@type": "FAQPage",
-   "@id": "https://thinkbigtw.com/en/qa/ai-api-key-leak/#faq",
-   "mainEntity": [
-    {
-     "@type": "Question",
-     "name": "What Happens If an AI API Key Leaks, and How Should a Company Store It?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "A leaked API key lets someone else call AI on your company's account. Per OpenAI, this can cause data loss, unexpected charges, a depleted quota, and interrupted API access. If a key leaks, revoke it immediately, switch to a new key, and review usage. Day to day, four things matter: keys stay out of code, repositories, and chat; each person or system has its own key; keys have expiration dates and are rotated; and spend limits are set."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "What happens if an OpenAI API key leaks?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Per OpenAI, a leaked key lets others use your account's quota without your consent, which can cause data loss, unexpected charges, a depleted quota, and interrupted API access."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "What should you do when an API key leaks?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Revoke it immediately, generate a new key and update your systems, review usage logs, then remove the leaked key from repository history, chat, and logs and find the cause."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Can an API key be written into code?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Not recommended. OpenAI notes that committing keys to source code is a common leak path, and recommends environment variables or a key management service, and never placing keys in browsers or mobile apps."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "How can you limit the damage from a leaked key?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Set monthly spend limits with hard enforcement, give keys expiration dates and rotate them, enable IP allowlisting, and grant each key only the permissions it needs."
-     }
-    }
-   ]
-  },
-  {
-   "@type": "BreadcrumbList",
-   "itemListElement": [
-    {
-     "@type": "ListItem",
-     "position": 1,
-     "name": "Home",
-     "item": "https://thinkbigtw.com/en/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 2,
-     "name": "Q&A Library",
-     "item": "https://thinkbigtw.com/en/qa/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 3,
-     "name": "AI API key leaks: response and safe storage",
-     "item": "https://thinkbigtw.com/en/qa/ai-api-key-leak/"
-    }
-   ]
-  }
- ]
-}
-</script>
+  ]
+}</script>
 <style>
   :root{--bg:#f3f3ef;--card:#fbfbf8;--ink:#1a211f;--ink-soft:#5a635f;--line:#daded7;--accent:#1f5f5b;--accent-soft:#e3ece9;--gold:#9a7b35;--serif:'Noto Serif TC',Georgia,serif;--sans:'Noto Sans TC','Helvetica Neue',Arial,sans-serif;}
   @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13181a;--card:#1b2224;--ink:#e7ece9;--ink-soft:#97a09b;--line:#2b3335;--accent:#5cb8af;--accent-soft:#1d2e2d;--gold:#c6a862;color-scheme:dark;}}
@@ -195,7 +236,7 @@
     <span class="cat">Enterprise AI Security</span>
     <span class="no">TB11</span>
   </div>
-  <h1 class="q">What Happens If an AI API Key Leaks, and How Should a Company Store It?</h1>
+  <h1 class="q">What Happens If an AI API Key Leaks, and How Should a Company Store It?</h1><p class="note">Think BIG 編輯部</p>
   <p class="byline">Think BIG Q&amp;A Library&nbsp;&nbsp;·&nbsp;&nbsp;<time datetime="2026-10-19T12:00:00+08:00">2026-10-19</time>
     &nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://thinkbigtw.com/library/qa/ai-api-key-leak/" hreflang="zh-Hant-TW" style="color:var(--ink-soft)">中文</a></p>
 

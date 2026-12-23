@@ -29,120 +29,161 @@
 <meta name="twitter:title" content="How Good Is a Local LLM’s Traditional Chinese, and How Should You Test Taiwan Usage? | Q&amp;A Library | Think BIG">
 <meta name="twitter:description" content="Evaluate script, Taiwan terminology, company vocabulary, evidence, and access behavior with a reproducible work-specific test set.">
 <meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@graph": [
-  {
-   "@type": "Article",
-   "@id": "https://thinkbigtw.com/en/qa/traditional-chinese-local-llm/#article",
-   "headline": "How Good Is a Local LLM’s Traditional Chinese, and How Should You Test Taiwan Usage?",
-   "description": "Evaluate script, Taiwan terminology, company vocabulary, evidence, and access behavior with a reproducible work-specific test set.",
-   "keywords": "Traditional Chinese LLM, Taiwan terminology, local model evaluation, Think BIG",
-   "author": {
-    "@type": "Organization",
-    "name": "Think BIG Q&A Library",
-    "url": "https://thinkbigtw.com/en/qa/"
-   },
-   "publisher": {
-    "@type": "Organization",
-    "@id": "https://thinkbigtw.com/#organization",
-    "name": "Think BIG Make it Real Co., Ltd.",
-    "url": "https://thinkbigtw.com/",
-    "logo": {
-     "@type": "ImageObject",
-     "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://thinkbigtw.com/#organization",
+      "name": "Think BIG",
+      "url": "https://thinkbigtw.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://thinkbigtw.com/#logo",
+        "url": "https://thinkbigtw.com/images/logo-nobg.png",
+        "width": 1254,
+        "height": 1254
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "TW"
+      },
+      "areaServed": "Worldwide"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://thinkbigtw.com/#website",
+      "url": "https://thinkbigtw.com/",
+      "name": "Think BIG",
+      "inLanguage": "zh-Hant",
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://thinkbigtw.com/en/qa/traditional-chinese-local-llm/#webpage",
+      "url": "https://thinkbigtw.com/en/qa/traditional-chinese-local-llm/",
+      "name": "How Good Is a Local LLM’s Traditional Chinese, and How Should You Test Taiwan Usage? | Q&A Library | Think BIG",
+      "description": "Evaluate script, Taiwan terminology, company vocabulary, evidence, and access behavior with a reproducible work-specific test set.",
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@id": "https://thinkbigtw.com/#website"
+      },
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      },
+      "dateModified": "2026-12-23",
+      "breadcrumb": {
+        "@id": "https://thinkbigtw.com/en/qa/traditional-chinese-local-llm/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://thinkbigtw.com/en/qa/traditional-chinese-local-llm/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://thinkbigtw.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "How Good Is a Local LLM’s Traditional Chinese, and How Should You Test Taiwan Usage?",
+          "item": "https://thinkbigtw.com/en/qa/traditional-chinese-local-llm/"
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://thinkbigtw.com/#editorial",
+      "name": "Think BIG 編輯部",
+      "parentOrganization": {
+        "@id": "https://thinkbigtw.com/#organization"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://thinkbigtw.com/en/qa/traditional-chinese-local-llm/#article",
+      "headline": "How Good Is a Local LLM’s Traditional Chinese, and How Should You Test Taiwan Usage?",
+      "description": "Evaluate script, Taiwan terminology, company vocabulary, evidence, and access behavior with a reproducible work-specific test set.",
+      "keywords": "Traditional Chinese LLM, Taiwan terminology, local model evaluation, Think BIG",
+      "author": {
+        "@id": "https://thinkbigtw.com/#editorial"
+      },
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      },
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "url": "https://thinkbigtw.com/en/qa/traditional-chinese-local-llm/",
+      "mainEntityOfPage": {
+        "@id": "https://thinkbigtw.com/en/qa/traditional-chinese-local-llm/#webpage"
+      },
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@id": "https://thinkbigtw.com/enterprise/#webpage"
+      },
+      "citation": [
+        "https://huggingface.co/MediaTek-Research/Breeze-7B-Instruct-v1_0",
+        "https://arxiv.org/abs/2211.09110",
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+        "https://thinkbigtw.com/trust/"
+      ],
+      "image": [
+        "https://thinkbigtw.com/assets/brand/thinkbig-og.jpg"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://thinkbigtw.com/en/qa/traditional-chinese-local-llm/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How Good Is a Local LLM’s Traditional Chinese, and How Should You Test Taiwan Usage?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A local model’s Traditional Chinese is good enough only if it meets the company’s actual tasks. Correct script, Taiwan vocabulary, company terminology, document accuracy, and handling of missing evidence are separate capabilities. Build representative questions and acceptable answers, then test the intended model and configuration."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does correct Traditional Chinese imply good Taiwan usage?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Test vocabulary, meaning, company terminology, and task accuracy separately."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are public benchmark scores enough?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use them as context, then evaluate approved company tasks."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many questions are needed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There is no universal count here. Cover core work, exceptions, and missing evidence, then expand by risk."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should quantization or prompt changes trigger retesting?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We suggest recording the change and rerunning a stable test set."
+          }
+        }
+      ]
     }
-   },
-   "datePublished": "2026-11-15T16:00:00+08:00",
-   "dateModified": "2026-11-15T16:00:00+08:00",
-   "url": "https://thinkbigtw.com/en/qa/traditional-chinese-local-llm/",
-   "mainEntityOfPage": "https://thinkbigtw.com/en/qa/traditional-chinese-local-llm/",
-   "inLanguage": "en",
-   "isPartOf": {
-    "@type": "CollectionPage",
-    "name": "Q&A Library",
-    "url": "https://thinkbigtw.com/en/qa/"
-   },
-   "citation": [
-    "https://huggingface.co/MediaTek-Research/Breeze-7B-Instruct-v1_0",
-    "https://arxiv.org/abs/2211.09110",
-    "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
-    "https://thinkbigtw.com/trust/"
-   ]
-  },
-  {
-   "@type": "FAQPage",
-   "@id": "https://thinkbigtw.com/en/qa/traditional-chinese-local-llm/#faq",
-   "mainEntity": [
-    {
-     "@type": "Question",
-     "name": "How Good Is a Local LLM’s Traditional Chinese, and How Should You Test Taiwan Usage?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "A local model’s Traditional Chinese is good enough only if it meets the company’s actual tasks. Correct script, Taiwan vocabulary, company terminology, document accuracy, and handling of missing evidence are separate capabilities. Build representative questions and acceptable answers, then test the intended model and configuration."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Does correct Traditional Chinese imply good Taiwan usage?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "No. Test vocabulary, meaning, company terminology, and task accuracy separately."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Are public benchmark scores enough?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Use them as context, then evaluate approved company tasks."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "How many questions are needed?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "There is no universal count here. Cover core work, exceptions, and missing evidence, then expand by risk."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Should quantization or prompt changes trigger retesting?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "We suggest recording the change and rerunning a stable test set."
-     }
-    }
-   ]
-  },
-  {
-   "@type": "BreadcrumbList",
-   "itemListElement": [
-    {
-     "@type": "ListItem",
-     "position": 1,
-     "name": "Home",
-     "item": "https://thinkbigtw.com/en/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 2,
-     "name": "Q&A Library",
-     "item": "https://thinkbigtw.com/en/qa/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 3,
-     "name": "Test Traditional Chinese on real work",
-     "item": "https://thinkbigtw.com/en/qa/traditional-chinese-local-llm/"
-    }
-   ]
-  }
- ]
-}
-</script>
+  ]
+}</script>
 <style>
   :root{--bg:#f3f3ef;--card:#fbfbf8;--ink:#1a211f;--ink-soft:#5a635f;--line:#daded7;--accent:#1f5f5b;--accent-soft:#e3ece9;--gold:#9a7b35;--serif:'Noto Serif TC',Georgia,serif;--sans:'Noto Sans TC','Helvetica Neue',Arial,sans-serif;}
   @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13181a;--card:#1b2224;--ink:#e7ece9;--ink-soft:#97a09b;--line:#2b3335;--accent:#5cb8af;--accent-soft:#1d2e2d;--gold:#c6a862;color-scheme:dark;}}
@@ -195,7 +236,7 @@
     <span class="cat">Local LLM</span>
     <span class="no">TB33</span>
   </div>
-  <h1 class="q">How Good Is a Local LLM’s Traditional Chinese, and How Should You Test Taiwan Usage?</h1>
+  <h1 class="q">How Good Is a Local LLM’s Traditional Chinese, and How Should You Test Taiwan Usage?</h1><p class="note">Think BIG 編輯部</p>
   <p class="byline">Think BIG Q&amp;A Library&nbsp;&nbsp;·&nbsp;&nbsp;<time datetime="2026-11-15T16:00:00+08:00">2026-11-15</time>
     &nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://thinkbigtw.com/library/qa/traditional-chinese-local-llm/" hreflang="zh-Hant-TW" style="color:var(--ink-soft)">中文</a></p>
 

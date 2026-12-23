@@ -29,119 +29,160 @@
 <meta name="twitter:title" content="Can AI Be Biased? What Should a Company Check Before Using It to Inform Decisions? | Q&amp;A Library | Think BIG">
 <meta name="twitter:description" content="Review purpose, decision criteria, data coverage, group-level errors, and meaningful human review before deployment.">
 <meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@graph": [
-  {
-   "@type": "Article",
-   "@id": "https://thinkbigtw.com/en/qa/ai-bias-enterprise/#article",
-   "headline": "Can AI Be Biased? What Should a Company Check Before Using It to Inform Decisions?",
-   "description": "Review purpose, decision criteria, data coverage, group-level errors, and meaningful human review before deployment.",
-   "keywords": "AI bias, enterprise AI fairness, AI governance, Think BIG",
-   "author": {
-    "@type": "Organization",
-    "name": "Think BIG Q&A Library",
-    "url": "https://thinkbigtw.com/en/qa/"
-   },
-   "publisher": {
-    "@type": "Organization",
-    "@id": "https://thinkbigtw.com/#organization",
-    "name": "Think BIG Make it Real Co., Ltd.",
-    "url": "https://thinkbigtw.com/",
-    "logo": {
-     "@type": "ImageObject",
-     "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://thinkbigtw.com/#organization",
+      "name": "Think BIG",
+      "url": "https://thinkbigtw.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://thinkbigtw.com/#logo",
+        "url": "https://thinkbigtw.com/images/logo-nobg.png",
+        "width": 1254,
+        "height": 1254
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "TW"
+      },
+      "areaServed": "Worldwide"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://thinkbigtw.com/#website",
+      "url": "https://thinkbigtw.com/",
+      "name": "Think BIG",
+      "inLanguage": "zh-Hant",
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://thinkbigtw.com/en/qa/ai-bias-enterprise/#webpage",
+      "url": "https://thinkbigtw.com/en/qa/ai-bias-enterprise/",
+      "name": "Can AI Be Biased? What Should a Company Check Before Using It to Inform Decisions? | Q&A Library | Think BIG",
+      "description": "Review purpose, decision criteria, data coverage, group-level errors, and meaningful human review before deployment.",
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@id": "https://thinkbigtw.com/#website"
+      },
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      },
+      "dateModified": "2026-12-23",
+      "breadcrumb": {
+        "@id": "https://thinkbigtw.com/en/qa/ai-bias-enterprise/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://thinkbigtw.com/en/qa/ai-bias-enterprise/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://thinkbigtw.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Can AI Be Biased? What Should a Company Check Before Using It to Inform Decisions?",
+          "item": "https://thinkbigtw.com/en/qa/ai-bias-enterprise/"
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://thinkbigtw.com/#editorial",
+      "name": "Think BIG 編輯部",
+      "parentOrganization": {
+        "@id": "https://thinkbigtw.com/#organization"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://thinkbigtw.com/en/qa/ai-bias-enterprise/#article",
+      "headline": "Can AI Be Biased? What Should a Company Check Before Using It to Inform Decisions?",
+      "description": "Review purpose, decision criteria, data coverage, group-level errors, and meaningful human review before deployment.",
+      "keywords": "AI bias, enterprise AI fairness, AI governance, Think BIG",
+      "author": {
+        "@id": "https://thinkbigtw.com/#editorial"
+      },
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      },
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "url": "https://thinkbigtw.com/en/qa/ai-bias-enterprise/",
+      "mainEntityOfPage": {
+        "@id": "https://thinkbigtw.com/en/qa/ai-bias-enterprise/#webpage"
+      },
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@id": "https://thinkbigtw.com/enterprise/#webpage"
+      },
+      "citation": [
+        "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1270.pdf",
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+        "https://thinkbigtw.com/trust/"
+      ],
+      "image": [
+        "https://thinkbigtw.com/assets/brand/thinkbig-og.jpg"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://thinkbigtw.com/en/qa/ai-bias-enterprise/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can AI Be Biased? What Should a Company Check Before Using It to Inform Decisions?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AI can exhibit bias. Before using it to inform decisions, examine the data, the criteria, and whether errors affect groups differently. NIST SP 1270 (2022) explains that institutional and human factors also matter, so model testing alone is insufficient."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does removing sensitive fields eliminate bias?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Institutional and human factors remain; evaluate purpose and outcomes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is human review enough?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Reviewers need original information, time, and authority to correct results, rather than merely confirming them."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are local models fairer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Deployment location does not establish fairness. Evaluate models against the same task and criteria."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which fairness metric should we use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Define the decision and harm to avoid first. There is no cross-context threshold offered here."
+          }
+        }
+      ]
     }
-   },
-   "datePublished": "2026-11-19T16:00:00+08:00",
-   "dateModified": "2026-11-19T16:00:00+08:00",
-   "url": "https://thinkbigtw.com/en/qa/ai-bias-enterprise/",
-   "mainEntityOfPage": "https://thinkbigtw.com/en/qa/ai-bias-enterprise/",
-   "inLanguage": "en",
-   "isPartOf": {
-    "@type": "CollectionPage",
-    "name": "Q&A Library",
-    "url": "https://thinkbigtw.com/en/qa/"
-   },
-   "citation": [
-    "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1270.pdf",
-    "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
-    "https://thinkbigtw.com/trust/"
-   ]
-  },
-  {
-   "@type": "FAQPage",
-   "@id": "https://thinkbigtw.com/en/qa/ai-bias-enterprise/#faq",
-   "mainEntity": [
-    {
-     "@type": "Question",
-     "name": "Can AI Be Biased? What Should a Company Check Before Using It to Inform Decisions?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "AI can exhibit bias. Before using it to inform decisions, examine the data, the criteria, and whether errors affect groups differently. NIST SP 1270 (2022) explains that institutional and human factors also matter, so model testing alone is insufficient."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Does removing sensitive fields eliminate bias?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "No. Institutional and human factors remain; evaluate purpose and outcomes."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Is human review enough?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Reviewers need original information, time, and authority to correct results, rather than merely confirming them."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Are local models fairer?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Deployment location does not establish fairness. Evaluate models against the same task and criteria."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Which fairness metric should we use?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Define the decision and harm to avoid first. There is no cross-context threshold offered here."
-     }
-    }
-   ]
-  },
-  {
-   "@type": "BreadcrumbList",
-   "itemListElement": [
-    {
-     "@type": "ListItem",
-     "position": 1,
-     "name": "Home",
-     "item": "https://thinkbigtw.com/en/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 2,
-     "name": "Q&A Library",
-     "item": "https://thinkbigtw.com/en/qa/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 3,
-     "name": "Checking AI bias at work",
-     "item": "https://thinkbigtw.com/en/qa/ai-bias-enterprise/"
-    }
-   ]
-  }
- ]
-}
-</script>
+  ]
+}</script>
 <style>
   :root{--bg:#f3f3ef;--card:#fbfbf8;--ink:#1a211f;--ink-soft:#5a635f;--line:#daded7;--accent:#1f5f5b;--accent-soft:#e3ece9;--gold:#9a7b35;--serif:'Noto Serif TC',Georgia,serif;--sans:'Noto Sans TC','Helvetica Neue',Arial,sans-serif;}
   @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13181a;--card:#1b2224;--ink:#e7ece9;--ink-soft:#97a09b;--line:#2b3335;--accent:#5cb8af;--accent-soft:#1d2e2d;--gold:#c6a862;color-scheme:dark;}}
@@ -194,7 +235,7 @@
     <span class="cat">AI Governance &amp; Regulation</span>
     <span class="no">TB37</span>
   </div>
-  <h1 class="q">Can AI Be Biased? What Should a Company Check Before Using It to Inform Decisions?</h1>
+  <h1 class="q">Can AI Be Biased? What Should a Company Check Before Using It to Inform Decisions?</h1><p class="note">Think BIG 編輯部</p>
   <p class="byline">Think BIG Q&amp;A Library&nbsp;&nbsp;·&nbsp;&nbsp;<time datetime="2026-11-19T16:00:00+08:00">2026-11-19</time>
     &nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://thinkbigtw.com/library/qa/ai-bias-enterprise/" hreflang="zh-Hant-TW" style="color:var(--ink-soft)">中文</a></p>
 

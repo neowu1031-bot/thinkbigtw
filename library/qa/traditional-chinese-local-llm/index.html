@@ -29,126 +29,161 @@
 <meta name="twitter:title" content="本地模型的繁體中文好不好？台灣用語要怎麼測｜問答圖書館｜Think BIG">
 <meta name="twitter:description" content="繁體字、台灣慣用詞、公司術語與文件問答，是不同測試面向。用真實工作題、預期依據與錯誤分類評估，不由語言標籤或公開分數直接推定適用。">
 <meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@graph": [
-  {
-   "@type": "Article",
-   "@id": "https://thinkbigtw.com/library/qa/traditional-chinese-local-llm/#article",
-   "headline": "本地模型的繁體中文好不好？台灣用語要怎麼測",
-   "description": "繁體字、台灣慣用詞、公司術語與文件問答，是不同測試面向。用真實工作題、預期依據與錯誤分類評估，不由語言標籤或公開分數直接推定適用。",
-   "keywords": "本地模型 繁體中文, 台灣用語 LLM, 中文模型測試, 企業 AI 驗收, Think BIG",
-   "author": {
-    "@type": "Organization",
-    "name": "Think BIG 問答圖書館",
-    "url": "https://thinkbigtw.com/library/qa/"
-   },
-   "publisher": {
-    "@type": "Organization",
-    "@id": "https://thinkbigtw.com/#organization",
-    "name": "大想成業有限公司",
-    "url": "https://thinkbigtw.com/",
-    "logo": {
-     "@type": "ImageObject",
-     "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://thinkbigtw.com/#organization",
+      "name": "Think BIG",
+      "url": "https://thinkbigtw.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://thinkbigtw.com/#logo",
+        "url": "https://thinkbigtw.com/images/logo-nobg.png",
+        "width": 1254,
+        "height": 1254
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "TW"
+      },
+      "areaServed": "Worldwide"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://thinkbigtw.com/#website",
+      "url": "https://thinkbigtw.com/",
+      "name": "Think BIG",
+      "inLanguage": "zh-Hant",
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://thinkbigtw.com/library/qa/traditional-chinese-local-llm/#webpage",
+      "url": "https://thinkbigtw.com/library/qa/traditional-chinese-local-llm/",
+      "name": "本地模型的繁體中文好不好？台灣用語要怎麼測｜問答圖書館｜Think BIG",
+      "description": "繁體字、台灣慣用詞、公司術語與文件問答，是不同測試面向。用真實工作題、預期依據與錯誤分類評估，不由語言標籤或公開分數直接推定適用。",
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@id": "https://thinkbigtw.com/#website"
+      },
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      },
+      "dateModified": "2026-12-23",
+      "breadcrumb": {
+        "@id": "https://thinkbigtw.com/library/qa/traditional-chinese-local-llm/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://thinkbigtw.com/library/qa/traditional-chinese-local-llm/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://thinkbigtw.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "本地模型的繁體中文好不好？台灣用語要怎麼測",
+          "item": "https://thinkbigtw.com/library/qa/traditional-chinese-local-llm/"
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://thinkbigtw.com/#editorial",
+      "name": "Think BIG 編輯部",
+      "parentOrganization": {
+        "@id": "https://thinkbigtw.com/#organization"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://thinkbigtw.com/library/qa/traditional-chinese-local-llm/#article",
+      "headline": "本地模型的繁體中文好不好？台灣用語要怎麼測",
+      "description": "繁體字、台灣慣用詞、公司術語與文件問答，是不同測試面向。用真實工作題、預期依據與錯誤分類評估，不由語言標籤或公開分數直接推定適用。",
+      "keywords": "本地模型 繁體中文, 台灣用語 LLM, 中文模型測試, 企業 AI 驗收, Think BIG",
+      "author": {
+        "@id": "https://thinkbigtw.com/#editorial"
+      },
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      },
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "url": "https://thinkbigtw.com/library/qa/traditional-chinese-local-llm/",
+      "mainEntityOfPage": {
+        "@id": "https://thinkbigtw.com/library/qa/traditional-chinese-local-llm/#webpage"
+      },
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@id": "https://thinkbigtw.com/enterprise/#webpage"
+      },
+      "citation": [
+        "https://huggingface.co/MediaTek-Research/Breeze-7B-Instruct-v1_0",
+        "https://arxiv.org/abs/2211.09110",
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+        "https://thinkbigtw.com/trust/"
+      ],
+      "image": [
+        "https://thinkbigtw.com/assets/brand/thinkbig-og.jpg"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://thinkbigtw.com/library/qa/traditional-chinese-local-llm/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "本地模型的繁體中文好不好？台灣用語要怎麼測",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "本地模型的繁體中文是否夠用，要用公司的實際工作測，不能只看會不會輸出繁體字。台灣用語、公司術語、讀文件是否正確，以及資料不足時的處理，是不同能力。建議先整理代表性的問題與可接受答案，再用預計部署的模型和設定測試。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "寫得出繁體字就是台灣用語好嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不是同一項能力；還要測詞彙、語意、公司術語與工作正確性。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "可以只看公開測試分數嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可作參考，但應另用公司核准的工作題驗收，不由分數推定適用性。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "要準備多少題才夠？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "本文不給通用題數。先涵蓋主要工作、例外與資料不足情境，再依風險補題。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "換量化檔或提示詞要重測嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "本文建議記錄配置變更，並用固定測試題確認結果，避免只憑印象比較。"
+          }
+        }
+      ]
     }
-   },
-   "datePublished": "2026-11-15T16:00:00+08:00",
-   "dateModified": "2026-11-15T16:00:00+08:00",
-   "url": "https://thinkbigtw.com/library/qa/traditional-chinese-local-llm/",
-   "mainEntityOfPage": "https://thinkbigtw.com/library/qa/traditional-chinese-local-llm/",
-   "inLanguage": "zh-Hant-TW",
-   "isPartOf": {
-    "@type": "CollectionPage",
-    "name": "問答圖書館",
-    "url": "https://thinkbigtw.com/library/qa/"
-   },
-   "citation": [
-    "https://huggingface.co/MediaTek-Research/Breeze-7B-Instruct-v1_0",
-    "https://arxiv.org/abs/2211.09110",
-    "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
-    "https://thinkbigtw.com/trust/"
-   ]
-  },
-  {
-   "@type": "FAQPage",
-   "@id": "https://thinkbigtw.com/library/qa/traditional-chinese-local-llm/#faq",
-   "mainEntity": [
-    {
-     "@type": "Question",
-     "name": "本地模型的繁體中文好不好？台灣用語要怎麼測",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "本地模型的繁體中文是否夠用，要用公司的實際工作測，不能只看會不會輸出繁體字。台灣用語、公司術語、讀文件是否正確，以及資料不足時的處理，是不同能力。建議先整理代表性的問題與可接受答案，再用預計部署的模型和設定測試。"
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "寫得出繁體字就是台灣用語好嗎？",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "不是同一項能力；還要測詞彙、語意、公司術語與工作正確性。"
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "可以只看公開測試分數嗎？",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "可作參考，但應另用公司核准的工作題驗收，不由分數推定適用性。"
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "要準備多少題才夠？",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "本文不給通用題數。先涵蓋主要工作、例外與資料不足情境，再依風險補題。"
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "換量化檔或提示詞要重測嗎？",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "本文建議記錄配置變更，並用固定測試題確認結果，避免只憑印象比較。"
-     }
-    }
-   ]
-  },
-  {
-   "@type": "BreadcrumbList",
-   "itemListElement": [
-    {
-     "@type": "ListItem",
-     "position": 1,
-     "name": "首頁",
-     "item": "https://thinkbigtw.com/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 2,
-     "name": "Library",
-     "item": "https://thinkbigtw.com/library/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 3,
-     "name": "問答圖書館",
-     "item": "https://thinkbigtw.com/library/qa/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 4,
-     "name": "繁體中文與台灣用語的實測方式",
-     "item": "https://thinkbigtw.com/library/qa/traditional-chinese-local-llm/"
-    }
-   ]
-  }
- ]
-}
-</script>
+  ]
+}</script>
 <style>
   :root{--bg:#f3f3ef;--card:#fbfbf8;--ink:#1a211f;--ink-soft:#5a635f;--line:#daded7;--accent:#1f5f5b;--accent-soft:#e3ece9;--gold:#9a7b35;--serif:'Noto Serif TC',Georgia,serif;--sans:'Noto Sans TC','Helvetica Neue',Arial,sans-serif;}
   @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13181a;--card:#1b2224;--ink:#e7ece9;--ink-soft:#97a09b;--line:#2b3335;--accent:#5cb8af;--accent-soft:#1d2e2d;--gold:#c6a862;color-scheme:dark;}}
@@ -201,7 +236,7 @@
     <span class="cat">本地大模型</span>
     <span class="no">TB33</span>
   </div>
-  <h1 class="q">本地模型的繁體中文好不好？台灣用語要怎麼測</h1>
+  <h1 class="q">本地模型的繁體中文好不好？台灣用語要怎麼測</h1><p class="note">Think BIG 編輯部</p>
   <p class="byline">Think BIG 問答圖書館　·　<time datetime="2026-11-15T16:00:00+08:00">2026 年 11 月 15 日　星期日</time>
     ·　<a href="https://thinkbigtw.com/en/qa/traditional-chinese-local-llm/" hreflang="en" style="color:var(--ink-soft)">English</a></p>
 

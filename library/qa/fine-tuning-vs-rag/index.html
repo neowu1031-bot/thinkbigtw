@@ -29,126 +29,161 @@
 <meta name="twitter:title" content="微調跟 RAG 怎麼選？想讓 AI 懂公司的事，先分清楚兩種做法｜問答圖書館｜Think BIG">
 <meta name="twitter:description" content="微調透過訓練調整模型參數；RAG 在回答時找外部資料。想查最新公司辦法，與想固定輸出格式，是不同需求。先用測試題找問題，再選做法。">
 <meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@graph": [
-  {
-   "@type": "Article",
-   "@id": "https://thinkbigtw.com/library/qa/fine-tuning-vs-rag/#article",
-   "headline": "微調跟 RAG 怎麼選？想讓 AI 懂公司的事，先分清楚兩種做法",
-   "description": "微調透過訓練調整模型參數；RAG 在回答時找外部資料。想查最新公司辦法，與想固定輸出格式，是不同需求。先用測試題找問題，再選做法。",
-   "keywords": "微調 RAG 差別, fine tuning, 公司知識庫, 本地大模型, Think BIG",
-   "author": {
-    "@type": "Organization",
-    "name": "Think BIG 問答圖書館",
-    "url": "https://thinkbigtw.com/library/qa/"
-   },
-   "publisher": {
-    "@type": "Organization",
-    "@id": "https://thinkbigtw.com/#organization",
-    "name": "大想成業有限公司",
-    "url": "https://thinkbigtw.com/",
-    "logo": {
-     "@type": "ImageObject",
-     "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://thinkbigtw.com/#organization",
+      "name": "Think BIG",
+      "url": "https://thinkbigtw.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://thinkbigtw.com/#logo",
+        "url": "https://thinkbigtw.com/images/logo-nobg.png",
+        "width": 1254,
+        "height": 1254
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "TW"
+      },
+      "areaServed": "Worldwide"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://thinkbigtw.com/#website",
+      "url": "https://thinkbigtw.com/",
+      "name": "Think BIG",
+      "inLanguage": "zh-Hant",
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://thinkbigtw.com/library/qa/fine-tuning-vs-rag/#webpage",
+      "url": "https://thinkbigtw.com/library/qa/fine-tuning-vs-rag/",
+      "name": "微調跟 RAG 怎麼選？想讓 AI 懂公司的事，先分清楚兩種做法｜問答圖書館｜Think BIG",
+      "description": "微調透過訓練調整模型參數；RAG 在回答時找外部資料。想查最新公司辦法，與想固定輸出格式，是不同需求。先用測試題找問題，再選做法。",
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@id": "https://thinkbigtw.com/#website"
+      },
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      },
+      "dateModified": "2026-12-23",
+      "breadcrumb": {
+        "@id": "https://thinkbigtw.com/library/qa/fine-tuning-vs-rag/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://thinkbigtw.com/library/qa/fine-tuning-vs-rag/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://thinkbigtw.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "微調跟 RAG 怎麼選？想讓 AI 懂公司的事，先分清楚兩種做法",
+          "item": "https://thinkbigtw.com/library/qa/fine-tuning-vs-rag/"
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://thinkbigtw.com/#editorial",
+      "name": "Think BIG 編輯部",
+      "parentOrganization": {
+        "@id": "https://thinkbigtw.com/#organization"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://thinkbigtw.com/library/qa/fine-tuning-vs-rag/#article",
+      "headline": "微調跟 RAG 怎麼選？想讓 AI 懂公司的事，先分清楚兩種做法",
+      "description": "微調透過訓練調整模型參數；RAG 在回答時找外部資料。想查最新公司辦法，與想固定輸出格式，是不同需求。先用測試題找問題，再選做法。",
+      "keywords": "微調 RAG 差別, fine tuning, 公司知識庫, 本地大模型, Think BIG",
+      "author": {
+        "@id": "https://thinkbigtw.com/#editorial"
+      },
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      },
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "url": "https://thinkbigtw.com/library/qa/fine-tuning-vs-rag/",
+      "mainEntityOfPage": {
+        "@id": "https://thinkbigtw.com/library/qa/fine-tuning-vs-rag/#webpage"
+      },
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@id": "https://thinkbigtw.com/enterprise/#webpage"
+      },
+      "citation": [
+        "https://huggingface.co/docs/transformers/training",
+        "https://arxiv.org/abs/2005.11401",
+        "https://thinkbigtw.com/trust/",
+        "https://thinkbigtw.com/guides/local-ai-data/"
+      ],
+      "image": [
+        "https://thinkbigtw.com/assets/brand/thinkbig-og.jpg"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://thinkbigtw.com/library/qa/fine-tuning-vs-rag/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "微調跟 RAG 怎麼選？想讓 AI 懂公司的事，先分清楚兩種做法",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "微調是用任務或領域資料繼續訓練既有模型；RAG 是在回答時檢索外部內容，提供作答依據。想查公司現行文件，可先評估 RAG；想調整穩定的回覆模式或任務行為，可先評估提示詞，再看是否需要微調。兩者可搭配，選擇前先確認答錯發生在哪一步。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "想讓 AI 查新公告，要先微調嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可先評估文件檢索與更新流程，因為需求是取得現行資料；是否還需微調，要看測試結果。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "RAG 和微調可以一起用嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以分別處理檢索依據與模型行為，但仍要對整個回答流程驗收。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "微調資料越多越好嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "本文不提供通用數量門檻。先檢查資料品質、授權與測試題是否能反映工作。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "放在地端就不用管訓練資料權限嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "仍要確認資料來源、用途、可存取人員及保管方式。"
+          }
+        }
+      ]
     }
-   },
-   "datePublished": "2026-11-06T16:00:00+08:00",
-   "dateModified": "2026-11-06T16:00:00+08:00",
-   "url": "https://thinkbigtw.com/library/qa/fine-tuning-vs-rag/",
-   "mainEntityOfPage": "https://thinkbigtw.com/library/qa/fine-tuning-vs-rag/",
-   "inLanguage": "zh-Hant-TW",
-   "isPartOf": {
-    "@type": "CollectionPage",
-    "name": "問答圖書館",
-    "url": "https://thinkbigtw.com/library/qa/"
-   },
-   "citation": [
-    "https://huggingface.co/docs/transformers/training",
-    "https://arxiv.org/abs/2005.11401",
-    "https://thinkbigtw.com/trust/",
-    "https://thinkbigtw.com/guides/local-ai-data/"
-   ]
-  },
-  {
-   "@type": "FAQPage",
-   "@id": "https://thinkbigtw.com/library/qa/fine-tuning-vs-rag/#faq",
-   "mainEntity": [
-    {
-     "@type": "Question",
-     "name": "微調跟 RAG 怎麼選？想讓 AI 懂公司的事，先分清楚兩種做法",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "微調是用任務或領域資料繼續訓練既有模型；RAG 是在回答時檢索外部內容，提供作答依據。想查公司現行文件，可先評估 RAG；想調整穩定的回覆模式或任務行為，可先評估提示詞，再看是否需要微調。兩者可搭配，選擇前先確認答錯發生在哪一步。"
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "想讓 AI 查新公告，要先微調嗎？",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "可先評估文件檢索與更新流程，因為需求是取得現行資料；是否還需微調，要看測試結果。"
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "RAG 和微調可以一起用嗎？",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "可以分別處理檢索依據與模型行為，但仍要對整個回答流程驗收。"
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "微調資料越多越好嗎？",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "本文不提供通用數量門檻。先檢查資料品質、授權與測試題是否能反映工作。"
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "放在地端就不用管訓練資料權限嗎？",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "仍要確認資料來源、用途、可存取人員及保管方式。"
-     }
-    }
-   ]
-  },
-  {
-   "@type": "BreadcrumbList",
-   "itemListElement": [
-    {
-     "@type": "ListItem",
-     "position": 1,
-     "name": "首頁",
-     "item": "https://thinkbigtw.com/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 2,
-     "name": "Library",
-     "item": "https://thinkbigtw.com/library/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 3,
-     "name": "問答圖書館",
-     "item": "https://thinkbigtw.com/library/qa/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 4,
-     "name": "微調與 RAG 的選擇方式",
-     "item": "https://thinkbigtw.com/library/qa/fine-tuning-vs-rag/"
-    }
-   ]
-  }
- ]
-}
-</script>
+  ]
+}</script>
 <style>
   :root{--bg:#f3f3ef;--card:#fbfbf8;--ink:#1a211f;--ink-soft:#5a635f;--line:#daded7;--accent:#1f5f5b;--accent-soft:#e3ece9;--gold:#9a7b35;--serif:'Noto Serif TC',Georgia,serif;--sans:'Noto Sans TC','Helvetica Neue',Arial,sans-serif;}
   @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13181a;--card:#1b2224;--ink:#e7ece9;--ink-soft:#97a09b;--line:#2b3335;--accent:#5cb8af;--accent-soft:#1d2e2d;--gold:#c6a862;color-scheme:dark;}}
@@ -201,7 +236,7 @@
     <span class="cat">本地大模型</span>
     <span class="no">TB24</span>
   </div>
-  <h1 class="q">微調跟 RAG 怎麼選？想讓 AI 懂公司的事，先分清楚兩種做法</h1>
+  <h1 class="q">微調跟 RAG 怎麼選？想讓 AI 懂公司的事，先分清楚兩種做法</h1><p class="note">Think BIG 編輯部</p>
   <p class="byline">Think BIG 問答圖書館　·　<time datetime="2026-11-06T16:00:00+08:00">2026 年 11 月 6 日　星期五</time>
     ·　<a href="https://thinkbigtw.com/en/qa/fine-tuning-vs-rag/" hreflang="en" style="color:var(--ink-soft)">English</a></p>
 

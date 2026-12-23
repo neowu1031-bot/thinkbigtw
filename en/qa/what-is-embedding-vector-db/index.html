@@ -29,10 +29,81 @@
 <meta name="twitter:title" content="What Is a Vector Database, and How Does AI Find Relevant Documents? | Q&amp;A Library | Think BIG">
 <meta name="twitter:description" content="Understand numeric representations, embeddings, retrieval, and generation, with checks for source versions, access, and processing locations.">
 <meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
-<script type="application/ld+json">
-{
+<script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://thinkbigtw.com/#organization",
+      "name": "Think BIG",
+      "url": "https://thinkbigtw.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://thinkbigtw.com/#logo",
+        "url": "https://thinkbigtw.com/images/logo-nobg.png",
+        "width": 1254,
+        "height": 1254
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "TW"
+      },
+      "areaServed": "Worldwide"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://thinkbigtw.com/#website",
+      "url": "https://thinkbigtw.com/",
+      "name": "Think BIG",
+      "inLanguage": "zh-Hant",
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://thinkbigtw.com/en/qa/what-is-embedding-vector-db/#webpage",
+      "url": "https://thinkbigtw.com/en/qa/what-is-embedding-vector-db/",
+      "name": "What Is a Vector Database, and How Does AI Find Relevant Documents? | Q&A Library | Think BIG",
+      "description": "Understand numeric representations, embeddings, retrieval, and generation, with checks for source versions, access, and processing locations.",
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@id": "https://thinkbigtw.com/#website"
+      },
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      },
+      "dateModified": "2026-12-23",
+      "breadcrumb": {
+        "@id": "https://thinkbigtw.com/en/qa/what-is-embedding-vector-db/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://thinkbigtw.com/en/qa/what-is-embedding-vector-db/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://thinkbigtw.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "What Is a Vector Database, and How Does AI Find Relevant Documents?",
+          "item": "https://thinkbigtw.com/en/qa/what-is-embedding-vector-db/"
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://thinkbigtw.com/#editorial",
+      "name": "Think BIG 編輯部",
+      "parentOrganization": {
+        "@id": "https://thinkbigtw.com/#organization"
+      }
+    },
     {
       "@type": "Article",
       "@id": "https://thinkbigtw.com/en/qa/what-is-embedding-vector-db/#article",
@@ -40,34 +111,28 @@
       "description": "Understand numeric representations, embeddings, retrieval, and generation, with checks for source versions, access, and processing locations.",
       "keywords": "vector database, embeddings, enterprise retrieval, Think BIG",
       "author": {
-        "@type": "Organization",
-        "name": "Think BIG Q&A Library",
-        "url": "https://thinkbigtw.com/en/qa/"
+        "@id": "https://thinkbigtw.com/#editorial"
       },
       "publisher": {
-        "@type": "Organization",
-        "@id": "https://thinkbigtw.com/#organization",
-        "name": "Think BIG Make it Real Co., Ltd.",
-        "url": "https://thinkbigtw.com/",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
-        }
+        "@id": "https://thinkbigtw.com/#organization"
       },
-      "datePublished": "2026-11-24T16:00:00+08:00",
-      "dateModified": "2026-11-24T16:00:00+08:00",
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
       "url": "https://thinkbigtw.com/en/qa/what-is-embedding-vector-db/",
-      "mainEntityOfPage": "https://thinkbigtw.com/en/qa/what-is-embedding-vector-db/",
-      "inLanguage": "en",
+      "mainEntityOfPage": {
+        "@id": "https://thinkbigtw.com/en/qa/what-is-embedding-vector-db/#webpage"
+      },
+      "inLanguage": "zh-Hant",
       "isPartOf": {
-        "@type": "CollectionPage",
-        "name": "Q&A Library",
-        "url": "https://thinkbigtw.com/en/qa/"
+        "@id": "https://thinkbigtw.com/enterprise/#webpage"
       },
       "citation": [
         "https://learn.microsoft.com/en-us/azure/search/vector-search-overview",
         "https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/",
         "https://thinkbigtw.com/trust/"
+      ],
+      "image": [
+        "https://thinkbigtw.com/assets/brand/thinkbig-og.jpg"
       ]
     },
     {
@@ -107,33 +172,9 @@
           }
         }
       ]
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://thinkbigtw.com/en/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Q&A Library",
-          "item": "https://thinkbigtw.com/en/qa/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Vectors and document retrieval",
-          "item": "https://thinkbigtw.com/en/qa/what-is-embedding-vector-db/"
-        }
-      ]
     }
   ]
-}
-</script>
+}</script>
 <style>
   :root{--bg:#f3f3ef;--card:#fbfbf8;--ink:#1a211f;--ink-soft:#5a635f;--line:#daded7;--accent:#1f5f5b;--accent-soft:#e3ece9;--gold:#9a7b35;--serif:'Noto Serif TC',Georgia,serif;--sans:'Noto Sans TC','Helvetica Neue',Arial,sans-serif;}
   @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13181a;--card:#1b2224;--ink:#e7ece9;--ink-soft:#97a09b;--line:#2b3335;--accent:#5cb8af;--accent-soft:#1d2e2d;--gold:#c6a862;color-scheme:dark;}}
@@ -186,7 +227,7 @@
     <span class="cat">AI Basics</span>
     <span class="no">TB42</span>
   </div>
-  <h1 class="q">What Is a Vector Database, and How Does AI Find Relevant Documents?</h1>
+  <h1 class="q">What Is a Vector Database, and How Does AI Find Relevant Documents?</h1><p class="note">Think BIG 編輯部</p>
   <p class="byline">Think BIG Q&amp;A Library&nbsp;&nbsp;·&nbsp;&nbsp;<time datetime="2026-11-24T16:00:00+08:00">2026-11-24</time>
     &nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://thinkbigtw.com/library/qa/what-is-embedding-vector-db/" hreflang="zh-Hant-TW" style="color:var(--ink-soft)">中文</a></p>
 

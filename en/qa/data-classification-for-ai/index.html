@@ -29,121 +29,162 @@
 <meta name="twitter:title" content="How Should a Company Classify Data Before Using AI? | Q&amp;A Library | Think BIG">
 <meta name="twitter:description" content="Define impact, permitted purpose, recipients, and approvals before deciding where AI may process a document.">
 <meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@graph": [
-  {
-   "@type": "Article",
-   "@id": "https://thinkbigtw.com/en/qa/data-classification-for-ai/#article",
-   "headline": "How Should a Company Classify Data Before Using AI?",
-   "description": "Define impact, permitted purpose, recipients, and approvals before deciding where AI may process a document.",
-   "keywords": "AI data classification, confidential information, cloud AI, security, Think BIG",
-   "author": {
-    "@type": "Organization",
-    "name": "Think BIG Q&A Library",
-    "url": "https://thinkbigtw.com/en/qa/"
-   },
-   "publisher": {
-    "@type": "Organization",
-    "@id": "https://thinkbigtw.com/#organization",
-    "name": "Think BIG Make it Real CO., LTD.",
-    "url": "https://thinkbigtw.com/",
-    "logo": {
-     "@type": "ImageObject",
-     "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://thinkbigtw.com/#organization",
+      "name": "Think BIG",
+      "url": "https://thinkbigtw.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://thinkbigtw.com/#logo",
+        "url": "https://thinkbigtw.com/images/logo-nobg.png",
+        "width": 1254,
+        "height": 1254
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "TW"
+      },
+      "areaServed": "Worldwide"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://thinkbigtw.com/#website",
+      "url": "https://thinkbigtw.com/",
+      "name": "Think BIG",
+      "inLanguage": "zh-Hant",
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://thinkbigtw.com/en/qa/data-classification-for-ai/#webpage",
+      "url": "https://thinkbigtw.com/en/qa/data-classification-for-ai/",
+      "name": "How Should a Company Classify Data Before Using AI? | Q&A Library | Think BIG",
+      "description": "Define impact, permitted purpose, recipients, and approvals before deciding where AI may process a document.",
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@id": "https://thinkbigtw.com/#website"
+      },
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      },
+      "dateModified": "2026-12-23",
+      "breadcrumb": {
+        "@id": "https://thinkbigtw.com/en/qa/data-classification-for-ai/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://thinkbigtw.com/en/qa/data-classification-for-ai/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://thinkbigtw.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "How Should a Company Classify Data Before Using AI?",
+          "item": "https://thinkbigtw.com/en/qa/data-classification-for-ai/"
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://thinkbigtw.com/#editorial",
+      "name": "Think BIG 編輯部",
+      "parentOrganization": {
+        "@id": "https://thinkbigtw.com/#organization"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://thinkbigtw.com/en/qa/data-classification-for-ai/#article",
+      "headline": "How Should a Company Classify Data Before Using AI?",
+      "description": "Define impact, permitted purpose, recipients, and approvals before deciding where AI may process a document.",
+      "keywords": "AI data classification, confidential information, cloud AI, security, Think BIG",
+      "author": {
+        "@id": "https://thinkbigtw.com/#editorial"
+      },
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      },
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "url": "https://thinkbigtw.com/en/qa/data-classification-for-ai/",
+      "mainEntityOfPage": {
+        "@id": "https://thinkbigtw.com/en/qa/data-classification-for-ai/#webpage"
+      },
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@id": "https://thinkbigtw.com/enterprise/#webpage"
+      },
+      "citation": [
+        "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.199.pdf",
+        "https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/",
+        "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=I0050021&flno=5",
+        "https://thinkbigtw.com/trust/",
+        "https://thinkbigtw.com/guides/local-ai-data/"
+      ],
+      "image": [
+        "https://thinkbigtw.com/assets/brand/thinkbig-og.jpg"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://thinkbigtw.com/en/qa/data-classification-for-ai/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How Should a Company Classify Data Before Using AI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Classify company data by the potential impact of disclosure, alteration, or loss of access, then decide which AI environments may process it. No universal chart settles cloud use for every company: purpose, contracts, law, and service settings matter. Local processing is an option, with access and outbound connections still controlled."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Must all personal data stay on-premises?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "This article cannot establish that rule. Review purpose, legal basis, contracts, and recipient terms."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is public material unrestricted?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Check versions, purpose, and applicable rights; public availability does not authorize every use."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What about mixed documents?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Apply the more restrictive handling rule or extract approved portions after review."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if an employee cannot classify a file?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hold it back from unapproved tools and ask the data owner to clarify the handling rule."
+          }
+        }
+      ]
     }
-   },
-   "datePublished": "2026-11-09T16:00:00+08:00",
-   "dateModified": "2026-11-09T16:00:00+08:00",
-   "url": "https://thinkbigtw.com/en/qa/data-classification-for-ai/",
-   "mainEntityOfPage": "https://thinkbigtw.com/en/qa/data-classification-for-ai/",
-   "inLanguage": "en",
-   "isPartOf": {
-    "@type": "CollectionPage",
-    "name": "Q&A Library",
-    "url": "https://thinkbigtw.com/en/qa/"
-   },
-   "citation": [
-    "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.199.pdf",
-    "https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/",
-    "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=I0050021&flno=5",
-    "https://thinkbigtw.com/trust/",
-    "https://thinkbigtw.com/guides/local-ai-data/"
-   ]
-  },
-  {
-   "@type": "FAQPage",
-   "@id": "https://thinkbigtw.com/en/qa/data-classification-for-ai/#faq",
-   "mainEntity": [
-    {
-     "@type": "Question",
-     "name": "How Should a Company Classify Data Before Using AI?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Classify company data by the potential impact of disclosure, alteration, or loss of access, then decide which AI environments may process it. No universal chart settles cloud use for every company: purpose, contracts, law, and service settings matter. Local processing is an option, with access and outbound connections still controlled."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Must all personal data stay on-premises?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "This article cannot establish that rule. Review purpose, legal basis, contracts, and recipient terms."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Is public material unrestricted?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Check versions, purpose, and applicable rights; public availability does not authorize every use."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "What about mixed documents?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Apply the more restrictive handling rule or extract approved portions after review."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "What if an employee cannot classify a file?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Hold it back from unapproved tools and ask the data owner to clarify the handling rule."
-     }
-    }
-   ]
-  },
-  {
-   "@type": "BreadcrumbList",
-   "itemListElement": [
-    {
-     "@type": "ListItem",
-     "position": 1,
-     "name": "Home",
-     "item": "https://thinkbigtw.com/en/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 2,
-     "name": "Q&A Library",
-     "item": "https://thinkbigtw.com/en/qa/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 3,
-     "name": "Classify company data for AI use",
-     "item": "https://thinkbigtw.com/en/qa/data-classification-for-ai/"
-    }
-   ]
-  }
- ]
-}
-</script>
+  ]
+}</script>
 <style>
   :root{--bg:#f3f3ef;--card:#fbfbf8;--ink:#1a211f;--ink-soft:#5a635f;--line:#daded7;--accent:#1f5f5b;--accent-soft:#e3ece9;--gold:#9a7b35;--serif:'Noto Serif TC',Georgia,serif;--sans:'Noto Sans TC','Helvetica Neue',Arial,sans-serif;}
   @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13181a;--card:#1b2224;--ink:#e7ece9;--ink-soft:#97a09b;--line:#2b3335;--accent:#5cb8af;--accent-soft:#1d2e2d;--gold:#c6a862;color-scheme:dark;}}
@@ -196,7 +237,7 @@
     <span class="cat">Enterprise AI Security</span>
     <span class="no">TB27</span>
   </div>
-  <h1 class="q">How Should a Company Classify Data Before Using AI?</h1>
+  <h1 class="q">How Should a Company Classify Data Before Using AI?</h1><p class="note">Think BIG 編輯部</p>
   <p class="byline">Think BIG Q&amp;A Library&nbsp;&nbsp;·&nbsp;&nbsp;<time datetime="2026-11-09T16:00:00+08:00">2026-11-09</time>
     &nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://thinkbigtw.com/library/qa/data-classification-for-ai/" hreflang="zh-Hant-TW" style="color:var(--ink-soft)">中文</a></p>
 

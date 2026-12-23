@@ -29,126 +29,161 @@
 <meta name="twitter:title" content="AI 系統要留哪些紀錄？出事時查得到誰問了什麼、AI 做了什麼｜問答圖書館｜Think BIG">
 <meta name="twitter:description" content="AI 系統的紀錄至少要記下誰、何時、從哪裡、做了什麼、結果如何；密碼、金鑰、權杖和敏感個資不要直接寫進紀錄；紀錄本身也要防竄改、設權限。依 OWASP 紀錄指南、個資法施行細則第 12 條與 NIST AI 風險管理框架整理。">
 <meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@graph": [
-  {
-   "@type": "Article",
-   "@id": "https://thinkbigtw.com/library/qa/ai-audit-logs/#article",
-   "headline": "AI 系統要留哪些紀錄？出事時查得到誰問了什麼、AI 做了什麼",
-   "description": "AI 系統的紀錄至少要記下誰、何時、從哪裡、做了什麼、結果如何；密碼、金鑰、權杖和敏感個資不要直接寫進紀錄；紀錄本身也要防竄改、設權限。依 OWASP 紀錄指南、個資法施行細則第 12 條與 NIST AI 風險管理框架整理。",
-   "keywords": "AI 稽核紀錄, AI 系統 log, AI Agent 紀錄, 使用紀錄 軌跡資料, 個資法施行細則 第12條, OWASP logging, AI 資安, Think BIG",
-   "author": {
-    "@type": "Organization",
-    "name": "Think BIG 問答圖書館",
-    "url": "https://thinkbigtw.com/library/qa/"
-   },
-   "publisher": {
-    "@type": "Organization",
-    "@id": "https://thinkbigtw.com/#organization",
-    "name": "大想成業有限公司",
-    "url": "https://thinkbigtw.com/",
-    "logo": {
-     "@type": "ImageObject",
-     "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://thinkbigtw.com/#organization",
+      "name": "Think BIG",
+      "url": "https://thinkbigtw.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://thinkbigtw.com/#logo",
+        "url": "https://thinkbigtw.com/images/logo-nobg.png",
+        "width": 1254,
+        "height": 1254
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "TW"
+      },
+      "areaServed": "Worldwide"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://thinkbigtw.com/#website",
+      "url": "https://thinkbigtw.com/",
+      "name": "Think BIG",
+      "inLanguage": "zh-Hant",
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://thinkbigtw.com/library/qa/ai-audit-logs/#webpage",
+      "url": "https://thinkbigtw.com/library/qa/ai-audit-logs/",
+      "name": "AI 系統要留哪些紀錄？出事時查得到誰問了什麼、AI 做了什麼｜問答圖書館｜Think BIG",
+      "description": "AI 系統的紀錄至少要記下誰、何時、從哪裡、做了什麼、結果如何；密碼、金鑰、權杖和敏感個資不要直接寫進紀錄；紀錄本身也要防竄改、設權限。依 OWASP 紀錄指南、個資法施行細則第 12 條與 NIST AI 風險管理框架整理。",
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@id": "https://thinkbigtw.com/#website"
+      },
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      },
+      "dateModified": "2026-12-23",
+      "breadcrumb": {
+        "@id": "https://thinkbigtw.com/library/qa/ai-audit-logs/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://thinkbigtw.com/library/qa/ai-audit-logs/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://thinkbigtw.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AI 系統要留哪些紀錄？出事時查得到誰問了什麼、AI 做了什麼",
+          "item": "https://thinkbigtw.com/library/qa/ai-audit-logs/"
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://thinkbigtw.com/#editorial",
+      "name": "Think BIG 編輯部",
+      "parentOrganization": {
+        "@id": "https://thinkbigtw.com/#organization"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://thinkbigtw.com/library/qa/ai-audit-logs/#article",
+      "headline": "AI 系統要留哪些紀錄？出事時查得到誰問了什麼、AI 做了什麼",
+      "description": "AI 系統的紀錄至少要記下誰、何時、從哪裡、做了什麼、結果如何；密碼、金鑰、權杖和敏感個資不要直接寫進紀錄；紀錄本身也要防竄改、設權限。依 OWASP 紀錄指南、個資法施行細則第 12 條與 NIST AI 風險管理框架整理。",
+      "keywords": "AI 稽核紀錄, AI 系統 log, AI Agent 紀錄, 使用紀錄 軌跡資料, 個資法施行細則 第12條, OWASP logging, AI 資安, Think BIG",
+      "author": {
+        "@id": "https://thinkbigtw.com/#editorial"
+      },
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      },
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "url": "https://thinkbigtw.com/library/qa/ai-audit-logs/",
+      "mainEntityOfPage": {
+        "@id": "https://thinkbigtw.com/library/qa/ai-audit-logs/#webpage"
+      },
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@id": "https://thinkbigtw.com/enterprise/#webpage"
+      },
+      "citation": [
+        "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+        "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050022",
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+        "https://thinkbigtw.com/guides/local-ai-data/"
+      ],
+      "image": [
+        "https://thinkbigtw.com/assets/brand/thinkbig-og.jpg"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://thinkbigtw.com/library/qa/ai-audit-logs/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "AI 系統要留哪些紀錄？出事時查得到誰問了什麼、AI 做了什麼",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AI 系統至少要記下「誰、什麼時候、從哪裡、做了什麼、結果如何」：使用者是誰、時間、用哪個介面和哪個版本、問了什麼或叫 AI 做什麼、AI 讀了哪些文件、呼叫了哪些工具、有沒有經人核准、結果成功或失敗。OWASP 的紀錄指南要求每筆紀錄包含 when、where、who、what；密碼、金鑰、權杖和敏感個資則不要直接寫進紀錄，要遮蔽或去識別。台灣個資法施行細則第 12 條，也把「使用紀錄、軌跡資料及證據保存」列為可採取的安全維護措施之一。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AI 系統要記錄什麼？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "至少記下誰、何時、從哪裡、做了什麼、結果如何。套到 AI 系統，還要記用的是哪個模型與版本、檢索到哪些文件、呼叫了哪些工具、誰核准。這是依 OWASP 紀錄指南的 when、where、who、what 原則整理。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "員工問 AI 的內容要整段存下來嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不一定。問答常夾帶個資或機密，要事先決定存全文還是只存摘要、文件編號，存多久，並寫進規則。OWASP 建議敏感個資不要直接寫進紀錄，要遮蔽或去識別。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AI 的紀錄要存多久？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "沒有一體適用的天數。要依適用的法規、合約和用途訂出保存期限，期滿刪除；個資法施行細則第 12 條把使用紀錄與證據保存列為安全措施之一，並以與保護目的具有適當比例為原則。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AI Agent 自動執行的動作也要記嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "要。AI Agent 會自己呼叫工具、改資料或對外發送，每一次工具呼叫、參數、代表哪位使用者、誰核准、結果如何，都要記下來，出事時才查得到。"
+          }
+        }
+      ]
     }
-   },
-   "datePublished": "2026-10-28T16:00:00+08:00",
-   "dateModified": "2026-10-28T16:00:00+08:00",
-   "url": "https://thinkbigtw.com/library/qa/ai-audit-logs/",
-   "mainEntityOfPage": "https://thinkbigtw.com/library/qa/ai-audit-logs/",
-   "inLanguage": "zh-Hant-TW",
-   "isPartOf": {
-    "@type": "CollectionPage",
-    "name": "問答圖書館",
-    "url": "https://thinkbigtw.com/library/qa/"
-   },
-   "citation": [
-    "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
-    "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050022",
-    "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
-    "https://thinkbigtw.com/guides/local-ai-data/"
-   ]
-  },
-  {
-   "@type": "FAQPage",
-   "@id": "https://thinkbigtw.com/library/qa/ai-audit-logs/#faq",
-   "mainEntity": [
-    {
-     "@type": "Question",
-     "name": "AI 系統要留哪些紀錄？出事時查得到誰問了什麼、AI 做了什麼",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "AI 系統至少要記下「誰、什麼時候、從哪裡、做了什麼、結果如何」：使用者是誰、時間、用哪個介面和哪個版本、問了什麼或叫 AI 做什麼、AI 讀了哪些文件、呼叫了哪些工具、有沒有經人核准、結果成功或失敗。OWASP 的紀錄指南要求每筆紀錄包含 when、where、who、what；密碼、金鑰、權杖和敏感個資則不要直接寫進紀錄，要遮蔽或去識別。台灣個資法施行細則第 12 條，也把「使用紀錄、軌跡資料及證據保存」列為可採取的安全維護措施之一。"
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "AI 系統要記錄什麼？",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "至少記下誰、何時、從哪裡、做了什麼、結果如何。套到 AI 系統，還要記用的是哪個模型與版本、檢索到哪些文件、呼叫了哪些工具、誰核准。這是依 OWASP 紀錄指南的 when、where、who、what 原則整理。"
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "員工問 AI 的內容要整段存下來嗎？",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "不一定。問答常夾帶個資或機密，要事先決定存全文還是只存摘要、文件編號，存多久，並寫進規則。OWASP 建議敏感個資不要直接寫進紀錄，要遮蔽或去識別。"
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "AI 的紀錄要存多久？",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "沒有一體適用的天數。要依適用的法規、合約和用途訂出保存期限，期滿刪除；個資法施行細則第 12 條把使用紀錄與證據保存列為安全措施之一，並以與保護目的具有適當比例為原則。"
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "AI Agent 自動執行的動作也要記嗎？",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "要。AI Agent 會自己呼叫工具、改資料或對外發送，每一次工具呼叫、參數、代表哪位使用者、誰核准、結果如何，都要記下來，出事時才查得到。"
-     }
-    }
-   ]
-  },
-  {
-   "@type": "BreadcrumbList",
-   "itemListElement": [
-    {
-     "@type": "ListItem",
-     "position": 1,
-     "name": "首頁",
-     "item": "https://thinkbigtw.com/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 2,
-     "name": "Library",
-     "item": "https://thinkbigtw.com/library/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 3,
-     "name": "問答圖書館",
-     "item": "https://thinkbigtw.com/library/qa/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 4,
-     "name": "AI 系統要留哪些紀錄",
-     "item": "https://thinkbigtw.com/library/qa/ai-audit-logs/"
-    }
-   ]
-  }
- ]
-}
-</script>
+  ]
+}</script>
 <style>
   :root{--bg:#f3f3ef;--card:#fbfbf8;--ink:#1a211f;--ink-soft:#5a635f;--line:#daded7;--accent:#1f5f5b;--accent-soft:#e3ece9;--gold:#9a7b35;--serif:'Noto Serif TC',Georgia,serif;--sans:'Noto Sans TC','Helvetica Neue',Arial,sans-serif;}
   @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13181a;--card:#1b2224;--ink:#e7ece9;--ink-soft:#97a09b;--line:#2b3335;--accent:#5cb8af;--accent-soft:#1d2e2d;--gold:#c6a862;color-scheme:dark;}}
@@ -201,7 +236,7 @@
     <span class="cat">企業資安</span>
     <span class="no">TB15</span>
   </div>
-  <h1 class="q">AI 系統要留哪些紀錄？出事時查得到誰問了什麼、AI 做了什麼</h1>
+  <h1 class="q">AI 系統要留哪些紀錄？出事時查得到誰問了什麼、AI 做了什麼</h1><p class="note">Think BIG 編輯部</p>
   <p class="byline">Think BIG 問答圖書館　·　<time datetime="2026-10-28T16:00:00+08:00">2026 年 10 月 28 日　星期三</time>
     ·　<a href="https://thinkbigtw.com/en/qa/ai-audit-logs/" hreflang="en" style="color:var(--ink-soft)">English</a></p>
 
@@ -269,7 +304,6 @@
 <li><strong>交付前資安審查</strong>：每一套系統交付前，程式與設定都先過一道資安審查，沒通過不交付。</li>
 </ol>
 <p>詳見<a href="https://thinkbigtw.com/guides/local-ai-data/">地端 AI 與資料主權</a>與<a href="https://thinkbigtw.com/trust/">資安與治理</a>。</p>
-<p><em>brand-src</em>：Think BIG 服務的實際範圍，以雙方確認的內容為準。</p>
     <p class="brand-src">Think BIG 服務的實際範圍，以雙方確認的內容為準。</p>
   </section>
 

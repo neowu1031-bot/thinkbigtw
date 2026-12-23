@@ -29,128 +29,163 @@
 <meta name="twitter:title" content="AI Agent 交付前的資安審查，實際上在審什麼？｜問答圖書館｜Think BIG">
 <meta name="twitter:description" content="AI Agent 交付前的資安審查，審的是「實際要交付的那一版」：程式和設定、對外連線、權限、金鑰、第三方套件與模型，每一項對照清單檢查並留下紀錄，沒通過就不交付。本文把 8 個檢查項對應到 OWASP LLM Top 10 2025，並說明審查結果怎麼判定。">
 <meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@graph": [
-  {
-   "@type": "Article",
-   "@id": "https://thinkbigtw.com/library/qa/ai-agent-pre-delivery-security-review/#article",
-   "headline": "AI Agent 交付前的資安審查，實際上在審什麼？",
-   "description": "AI Agent 交付前的資安審查，審的是「實際要交付的那一版」：程式和設定、對外連線、權限、金鑰、第三方套件與模型，每一項對照清單檢查並留下紀錄，沒通過就不交付。本文把 8 個檢查項對應到 OWASP LLM Top 10 2025，並說明審查結果怎麼判定。",
-   "keywords": "AI Agent 資安, AI Agent 資安審查, AI Agent 資安問題, AI 資安檢查清單, OWASP LLM Top 10, AI 供應鏈安全, AI 導入 資安, Think BIG",
-   "author": {
-    "@type": "Organization",
-    "name": "Think BIG 問答圖書館",
-    "url": "https://thinkbigtw.com/library/qa/"
-   },
-   "publisher": {
-    "@type": "Organization",
-    "@id": "https://thinkbigtw.com/#organization",
-    "name": "大想成業有限公司",
-    "url": "https://thinkbigtw.com/",
-    "logo": {
-     "@type": "ImageObject",
-     "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://thinkbigtw.com/#organization",
+      "name": "Think BIG",
+      "url": "https://thinkbigtw.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://thinkbigtw.com/#logo",
+        "url": "https://thinkbigtw.com/images/logo-nobg.png",
+        "width": 1254,
+        "height": 1254
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "TW"
+      },
+      "areaServed": "Worldwide"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://thinkbigtw.com/#website",
+      "url": "https://thinkbigtw.com/",
+      "name": "Think BIG",
+      "inLanguage": "zh-Hant",
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://thinkbigtw.com/library/qa/ai-agent-pre-delivery-security-review/#webpage",
+      "url": "https://thinkbigtw.com/library/qa/ai-agent-pre-delivery-security-review/",
+      "name": "AI Agent 交付前的資安審查，實際上在審什麼？｜問答圖書館｜Think BIG",
+      "description": "AI Agent 交付前的資安審查，審的是「實際要交付的那一版」：程式和設定、對外連線、權限、金鑰、第三方套件與模型，每一項對照清單檢查並留下紀錄，沒通過就不交付。本文把 8 個檢查項對應到 OWASP LLM Top 10 2025，並說明審查結果怎麼判定。",
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@id": "https://thinkbigtw.com/#website"
+      },
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      },
+      "dateModified": "2026-12-23",
+      "breadcrumb": {
+        "@id": "https://thinkbigtw.com/library/qa/ai-agent-pre-delivery-security-review/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://thinkbigtw.com/library/qa/ai-agent-pre-delivery-security-review/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://thinkbigtw.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AI Agent 交付前的資安審查，實際上在審什麼？",
+          "item": "https://thinkbigtw.com/library/qa/ai-agent-pre-delivery-security-review/"
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://thinkbigtw.com/#editorial",
+      "name": "Think BIG 編輯部",
+      "parentOrganization": {
+        "@id": "https://thinkbigtw.com/#organization"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://thinkbigtw.com/library/qa/ai-agent-pre-delivery-security-review/#article",
+      "headline": "AI Agent 交付前的資安審查，實際上在審什麼？",
+      "description": "AI Agent 交付前的資安審查，審的是「實際要交付的那一版」：程式和設定、對外連線、權限、金鑰、第三方套件與模型，每一項對照清單檢查並留下紀錄，沒通過就不交付。本文把 8 個檢查項對應到 OWASP LLM Top 10 2025，並說明審查結果怎麼判定。",
+      "keywords": "AI Agent 資安, AI Agent 資安審查, AI Agent 資安問題, AI 資安檢查清單, OWASP LLM Top 10, AI 供應鏈安全, AI 導入 資安, Think BIG",
+      "author": {
+        "@id": "https://thinkbigtw.com/#editorial"
+      },
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      },
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "url": "https://thinkbigtw.com/library/qa/ai-agent-pre-delivery-security-review/",
+      "mainEntityOfPage": {
+        "@id": "https://thinkbigtw.com/library/qa/ai-agent-pre-delivery-security-review/#webpage"
+      },
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@id": "https://thinkbigtw.com/enterprise/#webpage"
+      },
+      "citation": [
+        "https://genai.owasp.org/llm-top-10/",
+        "https://genai.owasp.org/llmrisk/llm032025-supply-chain/",
+        "https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/",
+        "https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/",
+        "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/",
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ],
+      "image": [
+        "https://thinkbigtw.com/assets/brand/thinkbig-og.jpg"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://thinkbigtw.com/library/qa/ai-agent-pre-delivery-security-review/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "AI Agent 交付前的資安審查，實際上在審什麼？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "審的是「實際要交付的那一版」，不是開發過程中的某一版：程式和設定、對外連線、權限、金鑰、第三方套件與模型，每一項都對照清單檢查並留下紀錄，沒通過就不交付。資安沒有人能打包票，審查的意義是把已知的風險一道一道排除，並讓別人事後查得到「查了什麼、結果如何」。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AI Agent 的資安審查和一般軟體的資安檢查有什麼不同？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "除了一般軟體會查的版本、金鑰、套件與權限，AI Agent 還要查它讀進來的外部內容會不會被當成指令（提示注入）、權限是不是超出工作需要（過度代理），以及知識庫會不會把無權看的內容交給使用者。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "為什麼要確認「審查的版本」和「交付的版本」一致？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "如果審的是開發中的版本，交付時又改了幾行，審查就失去意義。比對檔案雜湊值，可以確認審的就是實際交付的那一份。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "資安審查通過，就代表 AI Agent 沒有漏洞嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不代表。資安沒有人能打包票，審查是把已知風險一項一項排除並留下紀錄。交付後的每次變更，也要重新檢查受影響的項目。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AI Agent 的資安審查可以參考哪些標準？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "常用的是 OWASP 大型語言模型應用十大風險 2025 年版、OWASP Agentic Applications 2026 年版，以及美國 NIST 的 AI 風險管理框架（AI RMF 1.0）與生成式 AI 補充文件 AI 600-1。"
+          }
+        }
+      ]
     }
-   },
-   "datePublished": "2026-10-19T12:00:00+08:00",
-   "dateModified": "2026-10-19T12:00:00+08:00",
-   "url": "https://thinkbigtw.com/library/qa/ai-agent-pre-delivery-security-review/",
-   "mainEntityOfPage": "https://thinkbigtw.com/library/qa/ai-agent-pre-delivery-security-review/",
-   "inLanguage": "zh-Hant-TW",
-   "isPartOf": {
-    "@type": "CollectionPage",
-    "name": "問答圖書館",
-    "url": "https://thinkbigtw.com/library/qa/"
-   },
-   "citation": [
-    "https://genai.owasp.org/llm-top-10/",
-    "https://genai.owasp.org/llmrisk/llm032025-supply-chain/",
-    "https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/",
-    "https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/",
-    "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/",
-    "https://www.nist.gov/itl/ai-risk-management-framework"
-   ]
-  },
-  {
-   "@type": "FAQPage",
-   "@id": "https://thinkbigtw.com/library/qa/ai-agent-pre-delivery-security-review/#faq",
-   "mainEntity": [
-    {
-     "@type": "Question",
-     "name": "AI Agent 交付前的資安審查，實際上在審什麼？",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "審的是「實際要交付的那一版」，不是開發過程中的某一版：程式和設定、對外連線、權限、金鑰、第三方套件與模型，每一項都對照清單檢查並留下紀錄，沒通過就不交付。資安沒有人能打包票，審查的意義是把已知的風險一道一道排除，並讓別人事後查得到「查了什麼、結果如何」。"
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "AI Agent 的資安審查和一般軟體的資安檢查有什麼不同？",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "除了一般軟體會查的版本、金鑰、套件與權限，AI Agent 還要查它讀進來的外部內容會不會被當成指令（提示注入）、權限是不是超出工作需要（過度代理），以及知識庫會不會把無權看的內容交給使用者。"
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "為什麼要確認「審查的版本」和「交付的版本」一致？",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "如果審的是開發中的版本，交付時又改了幾行，審查就失去意義。比對檔案雜湊值，可以確認審的就是實際交付的那一份。"
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "資安審查通過，就代表 AI Agent 沒有漏洞嗎？",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "不代表。資安沒有人能打包票，審查是把已知風險一項一項排除並留下紀錄。交付後的每次變更，也要重新檢查受影響的項目。"
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "AI Agent 的資安審查可以參考哪些標準？",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "常用的是 OWASP 大型語言模型應用十大風險 2025 年版、OWASP Agentic Applications 2026 年版，以及美國 NIST 的 AI 風險管理框架（AI RMF 1.0）與生成式 AI 補充文件 AI 600-1。"
-     }
-    }
-   ]
-  },
-  {
-   "@type": "BreadcrumbList",
-   "itemListElement": [
-    {
-     "@type": "ListItem",
-     "position": 1,
-     "name": "首頁",
-     "item": "https://thinkbigtw.com/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 2,
-     "name": "Library",
-     "item": "https://thinkbigtw.com/library/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 3,
-     "name": "問答圖書館",
-     "item": "https://thinkbigtw.com/library/qa/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 4,
-     "name": "AI Agent 交付前資安審查的 8 個檢查項",
-     "item": "https://thinkbigtw.com/library/qa/ai-agent-pre-delivery-security-review/"
-    }
-   ]
-  }
- ]
-}
-</script>
+  ]
+}</script>
 <style>
   :root{--bg:#f3f3ef;--card:#fbfbf8;--ink:#1a211f;--ink-soft:#5a635f;--line:#daded7;--accent:#1f5f5b;--accent-soft:#e3ece9;--gold:#9a7b35;--serif:'Noto Serif TC',Georgia,serif;--sans:'Noto Sans TC','Helvetica Neue',Arial,sans-serif;}
   @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13181a;--card:#1b2224;--ink:#e7ece9;--ink-soft:#97a09b;--line:#2b3335;--accent:#5cb8af;--accent-soft:#1d2e2d;--gold:#c6a862;color-scheme:dark;}}
@@ -203,7 +238,7 @@
     <span class="cat">AI Agent 建置</span>
     <span class="no">TB07</span>
   </div>
-  <h1 class="q">AI Agent 交付前的資安審查，實際上在審什麼？</h1>
+  <h1 class="q">AI Agent 交付前的資安審查，實際上在審什麼？</h1><p class="note">Think BIG 編輯部</p>
   <p class="byline">Think BIG 問答圖書館　·　<time datetime="2026-10-19T12:00:00+08:00">2026 年 10 月 19 日　星期一</time>
     ·　<a href="https://thinkbigtw.com/en/qa/ai-agent-pre-delivery-security-review/" hreflang="en" style="color:var(--ink-soft)">English</a></p>
 
@@ -296,7 +331,6 @@
 <li><strong>變更有紀錄</strong>：變更前確認範圍、原因、負責人與復原方式，依授權範圍核准後執行。</li>
 </ol>
 <p>資安沒有人能打包票，我們做的是一道一道的審查。詳見<a href="https://thinkbigtw.com/trust/">資安與治理</a>。</p>
-<p><em>brand-src</em>：Think BIG 服務的實際範圍，以雙方確認的內容為準。</p>
     <p class="brand-src">Think BIG 服務的實際範圍，以雙方確認的內容為準。</p>
   </section>
 

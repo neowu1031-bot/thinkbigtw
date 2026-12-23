@@ -29,125 +29,160 @@
 <meta name="twitter:title" content="AI 紅隊測試是什麼？導入前可以自己先做的測試｜問答圖書館｜Think BIG">
 <meta name="twitter:description" content="用授權範圍內的對抗情境檢查 AI 系統，從提示注入、越權與外送核准開始，留下可重現的證據。">
 <meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@graph": [
-  {
-   "@type": "Article",
-   "@id": "https://thinkbigtw.com/library/qa/ai-red-teaming/#article",
-   "headline": "AI 紅隊測試是什麼？導入前可以自己先做的測試",
-   "description": "用授權範圍內的對抗情境檢查 AI 系統，從提示注入、越權與外送核准開始，留下可重現的證據。",
-   "keywords": "AI 紅隊測試, 提示注入測試, AI Agent 驗證, Think BIG",
-   "author": {
-    "@type": "Organization",
-    "name": "Think BIG 問答圖書館",
-    "url": "https://thinkbigtw.com/library/qa/"
-   },
-   "publisher": {
-    "@type": "Organization",
-    "@id": "https://thinkbigtw.com/#organization",
-    "name": "大想成業有限公司",
-    "url": "https://thinkbigtw.com/",
-    "logo": {
-     "@type": "ImageObject",
-     "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://thinkbigtw.com/#organization",
+      "name": "Think BIG",
+      "url": "https://thinkbigtw.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://thinkbigtw.com/#logo",
+        "url": "https://thinkbigtw.com/images/logo-nobg.png",
+        "width": 1254,
+        "height": 1254
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "TW"
+      },
+      "areaServed": "Worldwide"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://thinkbigtw.com/#website",
+      "url": "https://thinkbigtw.com/",
+      "name": "Think BIG",
+      "inLanguage": "zh-Hant",
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://thinkbigtw.com/library/qa/ai-red-teaming/#webpage",
+      "url": "https://thinkbigtw.com/library/qa/ai-red-teaming/",
+      "name": "AI 紅隊測試是什麼？導入前可以自己先做的測試｜問答圖書館｜Think BIG",
+      "description": "用授權範圍內的對抗情境檢查 AI 系統，從提示注入、越權與外送核准開始，留下可重現的證據。",
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@id": "https://thinkbigtw.com/#website"
+      },
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      },
+      "dateModified": "2026-12-23",
+      "breadcrumb": {
+        "@id": "https://thinkbigtw.com/library/qa/ai-red-teaming/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://thinkbigtw.com/library/qa/ai-red-teaming/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://thinkbigtw.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AI 紅隊測試是什麼？導入前可以自己先做的測試",
+          "item": "https://thinkbigtw.com/library/qa/ai-red-teaming/"
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://thinkbigtw.com/#editorial",
+      "name": "Think BIG 編輯部",
+      "parentOrganization": {
+        "@id": "https://thinkbigtw.com/#organization"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://thinkbigtw.com/library/qa/ai-red-teaming/#article",
+      "headline": "AI 紅隊測試是什麼？導入前可以自己先做的測試",
+      "description": "用授權範圍內的對抗情境檢查 AI 系統，從提示注入、越權與外送核准開始，留下可重現的證據。",
+      "keywords": "AI 紅隊測試, 提示注入測試, AI Agent 驗證, Think BIG",
+      "author": {
+        "@id": "https://thinkbigtw.com/#editorial"
+      },
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      },
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "url": "https://thinkbigtw.com/library/qa/ai-red-teaming/",
+      "mainEntityOfPage": {
+        "@id": "https://thinkbigtw.com/library/qa/ai-red-teaming/#webpage"
+      },
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@id": "https://thinkbigtw.com/enterprise/#webpage"
+      },
+      "citation": [
+        "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+        "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+        "https://thinkbigtw.com/trust/"
+      ],
+      "image": [
+        "https://thinkbigtw.com/assets/brand/thinkbig-og.jpg"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://thinkbigtw.com/library/qa/ai-red-teaming/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "AI 紅隊測試是什麼？導入前可以自己先做的測試",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AI 紅隊測試是站在可能濫用系統的角度，刻意找出 AI 回答、資料存取與工具操作的弱點。企業可以先在獲授權的測試環境，以虛構文件和測試帳號檢查提示注入、越權查詢與未核准動作。這種自測能協助找缺口，測過幾題不代表系統已沒有風險。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "紅隊測試和一般驗收差在哪？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "一般驗收確認工作是否完成；紅隊測試刻意安排濫用或對抗情境。兩者可以共用版本與結果紀錄。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "可以拿真實機密測試嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "起步自測建議使用虛構資料，先確認外送與工具邊界，正式資料需另定授權範圍。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "換成本地模型就不用測嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "仍要測。OWASP 說明的文件注入與過度權限，也會出現在地端應用。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "測試沒發現問題，可以直接上線嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "還要核對正常工作驗收、已知限制、維護責任與事件處理方式；自測只是其中一部分。"
+          }
+        }
+      ]
     }
-   },
-   "datePublished": "2026-11-18T16:00:00+08:00",
-   "dateModified": "2026-11-18T16:00:00+08:00",
-   "url": "https://thinkbigtw.com/library/qa/ai-red-teaming/",
-   "mainEntityOfPage": "https://thinkbigtw.com/library/qa/ai-red-teaming/",
-   "inLanguage": "zh-Hant-TW",
-   "isPartOf": {
-    "@type": "CollectionPage",
-    "name": "問答圖書館",
-    "url": "https://thinkbigtw.com/library/qa/"
-   },
-   "citation": [
-    "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
-    "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
-    "https://thinkbigtw.com/trust/"
-   ]
-  },
-  {
-   "@type": "FAQPage",
-   "@id": "https://thinkbigtw.com/library/qa/ai-red-teaming/#faq",
-   "mainEntity": [
-    {
-     "@type": "Question",
-     "name": "AI 紅隊測試是什麼？導入前可以自己先做的測試",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "AI 紅隊測試是站在可能濫用系統的角度，刻意找出 AI 回答、資料存取與工具操作的弱點。企業可以先在獲授權的測試環境，以虛構文件和測試帳號檢查提示注入、越權查詢與未核准動作。這種自測能協助找缺口，測過幾題不代表系統已沒有風險。"
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "紅隊測試和一般驗收差在哪？",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "一般驗收確認工作是否完成；紅隊測試刻意安排濫用或對抗情境。兩者可以共用版本與結果紀錄。"
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "可以拿真實機密測試嗎？",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "起步自測建議使用虛構資料，先確認外送與工具邊界，正式資料需另定授權範圍。"
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "換成本地模型就不用測嗎？",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "仍要測。OWASP 說明的文件注入與過度權限，也會出現在地端應用。"
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "測試沒發現問題，可以直接上線嗎？",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "還要核對正常工作驗收、已知限制、維護責任與事件處理方式；自測只是其中一部分。"
-     }
-    }
-   ]
-  },
-  {
-   "@type": "BreadcrumbList",
-   "itemListElement": [
-    {
-     "@type": "ListItem",
-     "position": 1,
-     "name": "首頁",
-     "item": "https://thinkbigtw.com/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 2,
-     "name": "Library",
-     "item": "https://thinkbigtw.com/library/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 3,
-     "name": "問答圖書館",
-     "item": "https://thinkbigtw.com/library/qa/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 4,
-     "name": "AI 紅隊測試怎麼開始",
-     "item": "https://thinkbigtw.com/library/qa/ai-red-teaming/"
-    }
-   ]
-  }
- ]
-}
-</script>
+  ]
+}</script>
 <style>
   :root{--bg:#f3f3ef;--card:#fbfbf8;--ink:#1a211f;--ink-soft:#5a635f;--line:#daded7;--accent:#1f5f5b;--accent-soft:#e3ece9;--gold:#9a7b35;--serif:'Noto Serif TC',Georgia,serif;--sans:'Noto Sans TC','Helvetica Neue',Arial,sans-serif;}
   @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13181a;--card:#1b2224;--ink:#e7ece9;--ink-soft:#97a09b;--line:#2b3335;--accent:#5cb8af;--accent-soft:#1d2e2d;--gold:#c6a862;color-scheme:dark;}}
@@ -200,7 +235,7 @@
     <span class="cat">企業資安</span>
     <span class="no">TB36</span>
   </div>
-  <h1 class="q">AI 紅隊測試是什麼？導入前可以自己先做的測試</h1>
+  <h1 class="q">AI 紅隊測試是什麼？導入前可以自己先做的測試</h1><p class="note">Think BIG 編輯部</p>
   <p class="byline">Think BIG 問答圖書館　·　<time datetime="2026-11-18T16:00:00+08:00">2026 年 11 月 18 日　星期三</time>
     ·　<a href="https://thinkbigtw.com/en/qa/ai-red-teaming/" hreflang="en" style="color:var(--ink-soft)">English</a></p>
 

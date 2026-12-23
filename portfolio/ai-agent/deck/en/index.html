@@ -33,8 +33,65 @@
       "@type": "Organization",
       "@id": "https://thinkbigtw.com/#organization",
       "name": "Think BIG",
-      "legalName": "大想成業有限公司",
-      "url": "https://thinkbigtw.com/"
+      "url": "https://thinkbigtw.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://thinkbigtw.com/#logo",
+        "url": "https://thinkbigtw.com/images/logo-nobg.png",
+        "width": 1254,
+        "height": 1254
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "TW"
+      },
+      "areaServed": "Worldwide"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://thinkbigtw.com/#website",
+      "url": "https://thinkbigtw.com/",
+      "name": "Think BIG",
+      "inLanguage": "zh-Hant",
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://thinkbigtw.com/portfolio/ai-agent/deck/en/#webpage",
+      "url": "https://thinkbigtw.com/portfolio/ai-agent/deck/en/",
+      "name": "AI Agent Portfolio｜Think BIG",
+      "description": "Think BIG builds AI Agents for operations, document automation, customer service, local knowledge retrieval, and security gates. Each card shows real screens and measured figures; items marked \"in development\" are not yet for sale.",
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@id": "https://thinkbigtw.com/#website"
+      },
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      },
+      "dateModified": "2026-12-23",
+      "breadcrumb": {
+        "@id": "https://thinkbigtw.com/portfolio/ai-agent/deck/en/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://thinkbigtw.com/portfolio/ai-agent/deck/en/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://thinkbigtw.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Full-Stack AI Agent Architecture.",
+          "item": "https://thinkbigtw.com/portfolio/ai-agent/deck/en/"
+        }
+      ]
     },
     {
       "@type": "CollectionPage",
@@ -43,14 +100,28 @@
       "name": "AI Agent Portfolio｜Think BIG",
       "description": "Think BIG builds AI Agents for operations, document automation, customer service, local knowledge retrieval, and security gates. Each card shows real screens and measured figures; items marked in development are not yet for sale.",
       "inLanguage": "en",
-      "isPartOf": { "@id": "https://thinkbigtw.com/#website" },
-      "publisher": { "@id": "https://thinkbigtw.com/#organization" },
+      "isPartOf": {
+        "@id": "https://thinkbigtw.com/#website"
+      },
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      },
       "dateModified": "2026-10-01",
       "breadcrumb": {
         "@type": "BreadcrumbList",
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://thinkbigtw.com/" },
-          { "@type": "ListItem", "position": 2, "name": "Portfolio", "item": "https://thinkbigtw.com/portfolio/ai-agent/deck/en/" }
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://thinkbigtw.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Portfolio",
+            "item": "https://thinkbigtw.com/portfolio/ai-agent/deck/en/"
+          }
         ]
       }
     }

@@ -29,120 +29,161 @@
 <meta name="twitter:title" content="AI System Audit Logs: What to Record &amp; Why | Think BIG">
 <meta name="twitter:description" content="Log who asked, when, which data was used, and what the AI did. A guide to audit log fields, retention periods, and incident response.">
 <meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@graph": [
-  {
-   "@type": "Article",
-   "@id": "https://thinkbigtw.com/en/qa/ai-audit-logs/#article",
-   "headline": "What Logs Should an AI System Keep So You Can Trace Who Asked What and What the AI Did?",
-   "description": "An AI system's logs should record at least who, when, where, what, and the result. Passwords, keys, tokens, and sensitive personal data should not be written into logs directly, and the logs themselves must be protected from tampering. Based on the OWASP Logging Cheat Sheet, Article 12 of the Enforcement Rules of Taiwan's Personal Data Protection Act, and the NIST AI Risk Management Framework.",
-   "keywords": "AI audit logs, AI system logging, AI Agent logs, usage records and trail data, PDPA enforcement rules Article 12, OWASP logging, AI security, Think BIG",
-   "author": {
-    "@type": "Organization",
-    "name": "Think BIG Q&A Library",
-    "url": "https://thinkbigtw.com/en/qa/"
-   },
-   "publisher": {
-    "@type": "Organization",
-    "@id": "https://thinkbigtw.com/#organization",
-    "name": "Think BIG Make it Real CO., LTD.",
-    "url": "https://thinkbigtw.com/",
-    "logo": {
-     "@type": "ImageObject",
-     "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://thinkbigtw.com/#organization",
+      "name": "Think BIG",
+      "url": "https://thinkbigtw.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://thinkbigtw.com/#logo",
+        "url": "https://thinkbigtw.com/images/logo-nobg.png",
+        "width": 1254,
+        "height": 1254
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "TW"
+      },
+      "areaServed": "Worldwide"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://thinkbigtw.com/#website",
+      "url": "https://thinkbigtw.com/",
+      "name": "Think BIG",
+      "inLanguage": "zh-Hant",
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://thinkbigtw.com/en/qa/ai-audit-logs/#webpage",
+      "url": "https://thinkbigtw.com/en/qa/ai-audit-logs/",
+      "name": "AI System Audit Logs: What to Record & Why | Think BIG",
+      "description": "Log who asked, when, which data was used, and what the AI did. A guide to audit log fields, retention periods, and incident response.",
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@id": "https://thinkbigtw.com/#website"
+      },
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      },
+      "dateModified": "2026-12-23",
+      "breadcrumb": {
+        "@id": "https://thinkbigtw.com/en/qa/ai-audit-logs/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://thinkbigtw.com/en/qa/ai-audit-logs/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://thinkbigtw.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "What Logs Should an AI System Keep So You Can Trace Who Asked What and What the AI Did?",
+          "item": "https://thinkbigtw.com/en/qa/ai-audit-logs/"
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://thinkbigtw.com/#editorial",
+      "name": "Think BIG 編輯部",
+      "parentOrganization": {
+        "@id": "https://thinkbigtw.com/#organization"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://thinkbigtw.com/en/qa/ai-audit-logs/#article",
+      "headline": "What Logs Should an AI System Keep So You Can Trace Who Asked What and What the AI Did?",
+      "description": "Log who asked, when, which data was used, and what the AI did. A guide to audit log fields, retention periods, and incident response.",
+      "keywords": "AI audit logs, AI system logging, AI Agent logs, usage records and trail data, PDPA enforcement rules Article 12, OWASP logging, AI security, Think BIG",
+      "author": {
+        "@id": "https://thinkbigtw.com/#editorial"
+      },
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      },
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "url": "https://thinkbigtw.com/en/qa/ai-audit-logs/",
+      "mainEntityOfPage": {
+        "@id": "https://thinkbigtw.com/en/qa/ai-audit-logs/#webpage"
+      },
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@id": "https://thinkbigtw.com/enterprise/#webpage"
+      },
+      "citation": [
+        "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+        "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050022",
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+        "https://thinkbigtw.com/guides/local-ai-data/"
+      ],
+      "image": [
+        "https://thinkbigtw.com/assets/brand/thinkbig-og.jpg"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://thinkbigtw.com/en/qa/ai-audit-logs/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What Logs Should an AI System Keep So You Can Trace Who Asked What and What the AI Did?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An AI system should record at least \"who, when, where, what, and the result\": who the user is, the time, which interface and version, what was asked or what the AI was told to do, which documents the AI read, which tools it called, whether a person approved, and whether it succeeded or failed. The OWASP Logging Cheat Sheet says each log entry must record when, where, who, and what; passwords, keys, tokens, and sensitive personal data should not be written into logs directly, but masked or de-identified. Article 12 of the Enforcement Rules of Taiwan's Personal Data Protection Act also lists \"usage records, trail data and preservation of evidence\" as one of the security measures that may be adopted."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What should an AI system log?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At least who, when, where, what, and the result. For AI systems, also record which model and version was used, which documents were retrieved, which tools were called, and who approved. This follows the when, where, who, and what principle in the OWASP Logging Cheat Sheet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should employees' full questions to the AI be stored?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not necessarily. Questions and answers often contain personal or confidential data, so decide in advance whether to keep full text or only summaries and document IDs, and for how long, and write it into the rules. OWASP advises not writing sensitive personal data into logs directly but masking or de-identifying it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long should AI logs be kept?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There is no one-size-fits-all period. Set a retention period based on the applicable laws, contracts, and purpose, and delete logs when it ends. Article 12 of the Enforcement Rules of Taiwan's Personal Data Protection Act lists usage records and evidence preservation as a security measure, in proportion to the protection purpose."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should actions an AI Agent takes automatically be logged too?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. AI Agents call tools, change data, and send messages on their own. Every tool call, its parameters, on whose behalf it ran, who approved it, and the result should be recorded so it can be traced if something goes wrong."
+          }
+        }
+      ]
     }
-   },
-   "datePublished": "2026-10-28T16:00:00+08:00",
-   "dateModified": "2026-10-28T16:00:00+08:00",
-   "url": "https://thinkbigtw.com/en/qa/ai-audit-logs/",
-   "mainEntityOfPage": "https://thinkbigtw.com/en/qa/ai-audit-logs/",
-   "inLanguage": "en",
-   "isPartOf": {
-    "@type": "CollectionPage",
-    "name": "Q&A Library",
-    "url": "https://thinkbigtw.com/en/qa/"
-   },
-   "citation": [
-    "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
-    "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050022",
-    "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
-    "https://thinkbigtw.com/guides/local-ai-data/"
-   ]
-  },
-  {
-   "@type": "FAQPage",
-   "@id": "https://thinkbigtw.com/en/qa/ai-audit-logs/#faq",
-   "mainEntity": [
-    {
-     "@type": "Question",
-     "name": "What Logs Should an AI System Keep So You Can Trace Who Asked What and What the AI Did?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "An AI system should record at least \"who, when, where, what, and the result\": who the user is, the time, which interface and version, what was asked or what the AI was told to do, which documents the AI read, which tools it called, whether a person approved, and whether it succeeded or failed. The OWASP Logging Cheat Sheet says each log entry must record when, where, who, and what; passwords, keys, tokens, and sensitive personal data should not be written into logs directly, but masked or de-identified. Article 12 of the Enforcement Rules of Taiwan's Personal Data Protection Act also lists \"usage records, trail data and preservation of evidence\" as one of the security measures that may be adopted."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "What should an AI system log?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "At least who, when, where, what, and the result. For AI systems, also record which model and version was used, which documents were retrieved, which tools were called, and who approved. This follows the when, where, who, and what principle in the OWASP Logging Cheat Sheet."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Should employees' full questions to the AI be stored?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Not necessarily. Questions and answers often contain personal or confidential data, so decide in advance whether to keep full text or only summaries and document IDs, and for how long, and write it into the rules. OWASP advises not writing sensitive personal data into logs directly but masking or de-identifying it."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "How long should AI logs be kept?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "There is no one-size-fits-all period. Set a retention period based on the applicable laws, contracts, and purpose, and delete logs when it ends. Article 12 of the Enforcement Rules of Taiwan's Personal Data Protection Act lists usage records and evidence preservation as a security measure, in proportion to the protection purpose."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Should actions an AI Agent takes automatically be logged too?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Yes. AI Agents call tools, change data, and send messages on their own. Every tool call, its parameters, on whose behalf it ran, who approved it, and the result should be recorded so it can be traced if something goes wrong."
-     }
-    }
-   ]
-  },
-  {
-   "@type": "BreadcrumbList",
-   "itemListElement": [
-    {
-     "@type": "ListItem",
-     "position": 1,
-     "name": "Home",
-     "item": "https://thinkbigtw.com/en/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 2,
-     "name": "Q&A Library",
-     "item": "https://thinkbigtw.com/en/qa/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 3,
-     "name": "What logs an AI system should keep",
-     "item": "https://thinkbigtw.com/en/qa/ai-audit-logs/"
-    }
-   ]
-  }
- ]
-}
-</script>
+  ]
+}</script>
 <style>
   :root{--bg:#f3f3ef;--card:#fbfbf8;--ink:#1a211f;--ink-soft:#5a635f;--line:#daded7;--accent:#1f5f5b;--accent-soft:#e3ece9;--gold:#9a7b35;--serif:'Noto Serif TC',Georgia,serif;--sans:'Noto Sans TC','Helvetica Neue',Arial,sans-serif;}
   @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13181a;--card:#1b2224;--ink:#e7ece9;--ink-soft:#97a09b;--line:#2b3335;--accent:#5cb8af;--accent-soft:#1d2e2d;--gold:#c6a862;color-scheme:dark;}}
@@ -195,7 +236,7 @@
     <span class="cat">Enterprise AI Security</span>
     <span class="no">TB15</span>
   </div>
-  <h1 class="q">What Logs Should an AI System Keep So You Can Trace Who Asked What and What the AI Did?</h1>
+  <h1 class="q">What Logs Should an AI System Keep So You Can Trace Who Asked What and What the AI Did?</h1><p class="note">Think BIG 編輯部</p>
   <p class="byline">Think BIG Q&amp;A Library&nbsp;&nbsp;·&nbsp;&nbsp;<time datetime="2026-10-28T16:00:00+08:00">2026-10-28</time>
     &nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://thinkbigtw.com/library/qa/ai-audit-logs/" hreflang="zh-Hant-TW" style="color:var(--ink-soft)">中文</a></p>
 

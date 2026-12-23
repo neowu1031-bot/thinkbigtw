@@ -47,10 +47,21 @@ a{color:#e8422a;}
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://thinkbigtw.com/#org",
-      "name": "大想成業有限公司 Think BIG Make it Real CO., LTD.",
-      "url": "https://thinkbigtw.com",
-      "logo": "https://thinkbigtw.com/assets/brand/thinkbig-og.jpg"
+      "@id": "https://thinkbigtw.com/#organization",
+      "name": "Think BIG",
+      "url": "https://thinkbigtw.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://thinkbigtw.com/#logo",
+        "url": "https://thinkbigtw.com/images/logo-nobg.png",
+        "width": 1254,
+        "height": 1254
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "TW"
+      },
+      "areaServed": "Worldwide"
     },
     {
       "@type": "WebPage",
@@ -59,8 +70,12 @@ a{color:#e8422a;}
       "name": "退款政策｜Think BIG 大想成業有限公司",
       "description": "大想成業有限公司退款政策：開工前全額退款、客製化服務比例退款、七日解除權、退款方式與期限。",
       "inLanguage": "zh-Hant-TW",
-      "isPartOf": {"@id": "https://thinkbigtw.com/#website"},
-      "publisher": {"@id": "https://thinkbigtw.com/#org"}
+      "isPartOf": {
+        "@id": "https://thinkbigtw.com/#website"
+      },
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#org"
+      }
     }
   ]
 }</script>

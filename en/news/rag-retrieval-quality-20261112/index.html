@@ -29,46 +29,112 @@
 <meta name="twitter:title" content="Inspect Retrieval Before Answers | Think BIG NEWS">
 <meta name="twitter:description" content="Review the question, retrieved passages, and answer together. Locate the failure before changing documents, retrieval settings, or the model.">
 <meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
-<script type="application/ld+json">
-{
+<script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "Organization",
+      "@id": "https://thinkbigtw.com/#organization",
+      "name": "Think BIG",
+      "url": "https://thinkbigtw.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://thinkbigtw.com/#logo",
+        "url": "https://thinkbigtw.com/images/logo-nobg.png",
+        "width": 1254,
+        "height": 1254
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "TW"
+      },
+      "areaServed": "Worldwide"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://thinkbigtw.com/#website",
+      "url": "https://thinkbigtw.com/",
+      "name": "Think BIG",
+      "inLanguage": "zh-Hant",
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://thinkbigtw.com/en/news/rag-retrieval-quality-20261112/#webpage",
+      "url": "https://thinkbigtw.com/en/news/rag-retrieval-quality-20261112/",
+      "name": "AI Keeps Missing the Point in Company Documents? Inspect Retrieval Before Changing Models | Think BIG NEWS",
+      "description": "When document AI answers poorly, inspect the passages it retrieved. Check parsing, chunk boundaries, versions, terminology, and answer grounding with real questions.",
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@id": "https://thinkbigtw.com/#website"
+      },
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      },
+      "dateModified": "2026-12-23",
+      "breadcrumb": {
+        "@id": "https://thinkbigtw.com/en/news/rag-retrieval-quality-20261112/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://thinkbigtw.com/en/news/rag-retrieval-quality-20261112/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://thinkbigtw.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "THINK BIG",
+          "item": "https://thinkbigtw.com/en/news/rag-retrieval-quality-20261112/"
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://thinkbigtw.com/#editorial",
+      "name": "Think BIG 編輯部",
+      "parentOrganization": {
+        "@id": "https://thinkbigtw.com/#organization"
+      }
+    },
+    {
       "@type": "Article",
       "@id": "https://thinkbigtw.com/en/news/rag-retrieval-quality-20261112/#article",
-      "headline": "AI Keeps Missing the Point in Company Documents? Inspect Retrieval Before Changing Models",
+      "headline": "THINK BIG",
       "description": "When document AI answers poorly, inspect the passages it retrieved. Check parsing, chunk boundaries, versions, terminology, and answer grounding with real questions.",
       "keywords": "RAG, Chunking, Retrieval Quality",
       "author": {
-        "@type": "Organization",
-        "name": "Think BIG Media",
-        "url": "https://thinkbigtw.com/"
+        "@id": "https://thinkbigtw.com/#editorial"
       },
       "publisher": {
-        "@type": "Organization",
-        "@id": "https://thinkbigtw.com/#organization",
-        "name": "Think BIG",
-        "url": "https://thinkbigtw.com/",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
-        }
+        "@id": "https://thinkbigtw.com/#organization"
       },
-      "datePublished": "2026-11-12T20:00:00+08:00",
-      "dateModified": "2026-11-12T20:00:00+08:00",
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
       "url": "https://thinkbigtw.com/en/news/rag-retrieval-quality-20261112/",
-      "inLanguage": "en",
+      "inLanguage": "zh-Hant",
       "isPartOf": {
-        "@type": "Periodical",
-        "name": "Think BIG NEWS",
-        "url": "https://thinkbigtw.com/en/news/"
+        "@id": "https://thinkbigtw.com/enterprise/#webpage"
       },
       "citation": [
         "https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview",
         "https://learn.microsoft.com/en-us/azure/search/vector-search-how-to-chunk-documents",
         "https://learn.microsoft.com/en-us/azure/ai-foundry/concepts/evaluation-evaluators/rag-evaluators",
         "https://arxiv.org/abs/2307.03172"
-      ]
+      ],
+      "image": [
+        "https://thinkbigtw.com/assets/brand/thinkbig-og.jpg"
+      ],
+      "mainEntityOfPage": {
+        "@id": "https://thinkbigtw.com/en/news/rag-retrieval-quality-20261112/#webpage"
+      }
     },
     {
       "@type": "FAQPage",
@@ -107,33 +173,9 @@
           }
         }
       ]
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://thinkbigtw.com/en/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Think BIG NEWS",
-          "item": "https://thinkbigtw.com/en/news/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Inspect Retrieval Before Answers",
-          "item": "https://thinkbigtw.com/en/news/rag-retrieval-quality-20261112/"
-        }
-      ]
     }
   ]
-}
-</script>
+}</script>
 <style>
   :root{--paper:#f5f1e6;--panel:#efe9db;--ink:#1c1915;--ink-soft:#575048;--rule:#c9bfa8;--accent:#9c2b1e;--accent-soft:#c6614f;--serif:'Noto Serif TC',Georgia,'Times New Roman',serif;--sans:'Noto Sans TC','Helvetica Neue',Arial,sans-serif;}
   @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#1a1815;--panel:#232019;--ink:#ece4d4;--ink-soft:#a79d8c;--rule:#433d31;--accent:#e08a5e;--accent-soft:#c6614f;color-scheme:dark;}}
@@ -176,7 +218,7 @@
     <span>THINKBIGTW.COM</span>
   </div>
   <header class="masthead">
-    <h1>THINK BIG</h1>
+    <h1>THINK BIG</h1><p class="note">Think BIG 編輯部</p>
     <div class="news">NEWS</div>
     <div class="en">AI DEPLOYMENT FIELD NOTES</div>
   </header>

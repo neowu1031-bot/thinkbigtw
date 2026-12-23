@@ -29,126 +29,161 @@
 <meta name="twitter:title" content="API 金鑰外洩怎麼辦？立刻做這 4 步｜Think BIG">
 <meta name="twitter:description" content="懷疑 AI 的 API 金鑰外洩？先撤銷舊金鑰、產生新金鑰並更新到系統，再到用量頁面檢查有沒有不是自己團隊產生的紀錄，最後從程式庫歷史、聊天紀錄與日誌清掉外洩的金鑰。另附平時保管金鑰的 7 條規則。">
 <meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@graph": [
-  {
-   "@type": "Article",
-   "@id": "https://thinkbigtw.com/library/qa/ai-api-key-leak/#article",
-   "headline": "AI 的 API 金鑰外洩會怎樣？公司要怎麼保管？",
-   "description": "懷疑 AI 的 API 金鑰外洩？先撤銷舊金鑰、產生新金鑰並更新到系統，再到用量頁面檢查有沒有不是自己團隊產生的紀錄，最後從程式庫歷史、聊天紀錄與日誌清掉外洩的金鑰。另附平時保管金鑰的 7 條規則。",
-   "keywords": "API key 外洩, API key 保管, API key 安全, OpenAI API key 安全, 金鑰管理, 金鑰輪替, AI 資安, Think BIG",
-   "author": {
-    "@type": "Organization",
-    "name": "Think BIG 問答圖書館",
-    "url": "https://thinkbigtw.com/library/qa/"
-   },
-   "publisher": {
-    "@type": "Organization",
-    "@id": "https://thinkbigtw.com/#organization",
-    "name": "大想成業有限公司",
-    "url": "https://thinkbigtw.com/",
-    "logo": {
-     "@type": "ImageObject",
-     "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://thinkbigtw.com/#organization",
+      "name": "Think BIG",
+      "url": "https://thinkbigtw.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://thinkbigtw.com/#logo",
+        "url": "https://thinkbigtw.com/images/logo-nobg.png",
+        "width": 1254,
+        "height": 1254
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "TW"
+      },
+      "areaServed": "Worldwide"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://thinkbigtw.com/#website",
+      "url": "https://thinkbigtw.com/",
+      "name": "Think BIG",
+      "inLanguage": "zh-Hant",
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://thinkbigtw.com/library/qa/ai-api-key-leak/#webpage",
+      "url": "https://thinkbigtw.com/library/qa/ai-api-key-leak/",
+      "name": "API 金鑰外洩怎麼辦？立刻做這 4 步｜Think BIG",
+      "description": "懷疑 AI 的 API 金鑰外洩？先撤銷舊金鑰、產生新金鑰並更新到系統，再到用量頁面檢查有沒有不是自己團隊產生的紀錄，最後從程式庫歷史、聊天紀錄與日誌清掉外洩的金鑰。另附平時保管金鑰的 7 條規則。",
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@id": "https://thinkbigtw.com/#website"
+      },
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      },
+      "dateModified": "2026-12-23",
+      "breadcrumb": {
+        "@id": "https://thinkbigtw.com/library/qa/ai-api-key-leak/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://thinkbigtw.com/library/qa/ai-api-key-leak/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://thinkbigtw.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AI 的 API 金鑰外洩會怎樣？公司要怎麼保管？",
+          "item": "https://thinkbigtw.com/library/qa/ai-api-key-leak/"
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://thinkbigtw.com/#editorial",
+      "name": "Think BIG 編輯部",
+      "parentOrganization": {
+        "@id": "https://thinkbigtw.com/#organization"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://thinkbigtw.com/library/qa/ai-api-key-leak/#article",
+      "headline": "AI 的 API 金鑰外洩會怎樣？公司要怎麼保管？",
+      "description": "懷疑 AI 的 API 金鑰外洩？先撤銷舊金鑰、產生新金鑰並更新到系統，再到用量頁面檢查有沒有不是自己團隊產生的紀錄，最後從程式庫歷史、聊天紀錄與日誌清掉外洩的金鑰。另附平時保管金鑰的 7 條規則。",
+      "keywords": "API key 外洩, API key 保管, API key 安全, OpenAI API key 安全, 金鑰管理, 金鑰輪替, AI 資安, Think BIG",
+      "author": {
+        "@id": "https://thinkbigtw.com/#editorial"
+      },
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      },
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "url": "https://thinkbigtw.com/library/qa/ai-api-key-leak/",
+      "mainEntityOfPage": {
+        "@id": "https://thinkbigtw.com/library/qa/ai-api-key-leak/#webpage"
+      },
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@id": "https://thinkbigtw.com/enterprise/#webpage"
+      },
+      "citation": [
+        "https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety",
+        "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
+        "https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection",
+        "https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/"
+      ],
+      "image": [
+        "https://thinkbigtw.com/assets/brand/thinkbig-og.jpg"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://thinkbigtw.com/library/qa/ai-api-key-leak/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "AI 的 API 金鑰外洩會怎樣？公司要怎麼保管？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "API 金鑰外洩，等於別人可以用你公司的帳號呼叫 AI：依 OpenAI 官方說明，可能造成資料損失、非預期的費用、額度被用光和服務中斷。發現外洩要立刻撤銷舊金鑰、換上新金鑰，再查用量紀錄。平常做到四件事：金鑰不寫在程式碼、不進版本庫、不在聊天裡傳；每個人或每個系統用自己的金鑰；設定到期日並定期輪替；設好花費上限。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "OpenAI 的 API 金鑰外洩會怎樣？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "依 OpenAI 官方說明，外洩的金鑰讓別人在未經你同意下使用你帳號的額度，可能造成資料損失、非預期費用、額度用光和 API 服務中斷。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "發現 API 金鑰外洩要怎麼辦？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "立刻撤銷舊金鑰、產生新金鑰並更新到系統，接著檢查用量紀錄，最後從程式庫歷史、聊天紀錄與日誌中清掉外洩的金鑰並找出原因。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "API 金鑰可以寫在程式碼裡嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不建議。OpenAI 指出把金鑰提交到原始碼是常見的外洩途徑，建議改用環境變數或金鑰管理服務，並且不要放在瀏覽器或手機 App 裡。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "怎麼限制 API 金鑰外洩的損失？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "設定每月花費上限並開啟硬性執行、設定金鑰到期日並定期輪替、啟用 IP 允許清單，以及每把金鑰只開需要的權限。"
+          }
+        }
+      ]
     }
-   },
-   "datePublished": "2026-10-19T12:00:00+08:00",
-   "dateModified": "2026-10-19T12:00:00+08:00",
-   "url": "https://thinkbigtw.com/library/qa/ai-api-key-leak/",
-   "mainEntityOfPage": "https://thinkbigtw.com/library/qa/ai-api-key-leak/",
-   "inLanguage": "zh-Hant-TW",
-   "isPartOf": {
-    "@type": "CollectionPage",
-    "name": "問答圖書館",
-    "url": "https://thinkbigtw.com/library/qa/"
-   },
-   "citation": [
-    "https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety",
-    "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
-    "https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection",
-    "https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/"
-   ]
-  },
-  {
-   "@type": "FAQPage",
-   "@id": "https://thinkbigtw.com/library/qa/ai-api-key-leak/#faq",
-   "mainEntity": [
-    {
-     "@type": "Question",
-     "name": "AI 的 API 金鑰外洩會怎樣？公司要怎麼保管？",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "API 金鑰外洩，等於別人可以用你公司的帳號呼叫 AI：依 OpenAI 官方說明，可能造成資料損失、非預期的費用、額度被用光和服務中斷。發現外洩要立刻撤銷舊金鑰、換上新金鑰，再查用量紀錄。平常做到四件事：金鑰不寫在程式碼、不進版本庫、不在聊天裡傳；每個人或每個系統用自己的金鑰；設定到期日並定期輪替；設好花費上限。"
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "OpenAI 的 API 金鑰外洩會怎樣？",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "依 OpenAI 官方說明，外洩的金鑰讓別人在未經你同意下使用你帳號的額度，可能造成資料損失、非預期費用、額度用光和 API 服務中斷。"
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "發現 API 金鑰外洩要怎麼辦？",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "立刻撤銷舊金鑰、產生新金鑰並更新到系統，接著檢查用量紀錄，最後從程式庫歷史、聊天紀錄與日誌中清掉外洩的金鑰並找出原因。"
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "API 金鑰可以寫在程式碼裡嗎？",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "不建議。OpenAI 指出把金鑰提交到原始碼是常見的外洩途徑，建議改用環境變數或金鑰管理服務，並且不要放在瀏覽器或手機 App 裡。"
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "怎麼限制 API 金鑰外洩的損失？",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "設定每月花費上限並開啟硬性執行、設定金鑰到期日並定期輪替、啟用 IP 允許清單，以及每把金鑰只開需要的權限。"
-     }
-    }
-   ]
-  },
-  {
-   "@type": "BreadcrumbList",
-   "itemListElement": [
-    {
-     "@type": "ListItem",
-     "position": 1,
-     "name": "首頁",
-     "item": "https://thinkbigtw.com/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 2,
-     "name": "Library",
-     "item": "https://thinkbigtw.com/library/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 3,
-     "name": "問答圖書館",
-     "item": "https://thinkbigtw.com/library/qa/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 4,
-     "name": "AI API 金鑰外洩怎麼辦、平常怎麼管",
-     "item": "https://thinkbigtw.com/library/qa/ai-api-key-leak/"
-    }
-   ]
-  }
- ]
-}
-</script>
+  ]
+}</script>
 <style>
   :root{--bg:#f3f3ef;--card:#fbfbf8;--ink:#1a211f;--ink-soft:#5a635f;--line:#daded7;--accent:#1f5f5b;--accent-soft:#e3ece9;--gold:#9a7b35;--serif:'Noto Serif TC',Georgia,serif;--sans:'Noto Sans TC','Helvetica Neue',Arial,sans-serif;}
   @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13181a;--card:#1b2224;--ink:#e7ece9;--ink-soft:#97a09b;--line:#2b3335;--accent:#5cb8af;--accent-soft:#1d2e2d;--gold:#c6a862;color-scheme:dark;}}
@@ -201,7 +236,7 @@
     <span class="cat">企業資安</span>
     <span class="no">TB11</span>
   </div>
-  <h1 class="q">AI 的 API 金鑰外洩會怎樣？公司要怎麼保管？</h1>
+  <h1 class="q">AI 的 API 金鑰外洩會怎樣？公司要怎麼保管？</h1><p class="note">Think BIG 編輯部</p>
   <p class="byline">Think BIG 問答圖書館　·　<time datetime="2026-10-19T12:00:00+08:00">2026 年 10 月 19 日　星期一</time>
     ·　<a href="https://thinkbigtw.com/en/qa/ai-api-key-leak/" hreflang="en" style="color:var(--ink-soft)">English</a></p>
 
@@ -247,7 +282,6 @@
 <li><strong>交付前資安審查</strong>：每一套系統交付前，程式與設定都先過一道資安審查，其中包括確認金鑰不外露；沒通過不交付。</li>
 </ol>
 <p>詳見<a href="https://thinkbigtw.com/faq/">常見問題</a>與<a href="https://thinkbigtw.com/trust/">資安與治理</a>。</p>
-<p><em>brand-src</em>：Think BIG 服務的實際範圍，以雙方確認的內容為準。</p>
     <p class="brand-src">Think BIG 服務的實際範圍，以雙方確認的內容為準。</p>
   </section>
 

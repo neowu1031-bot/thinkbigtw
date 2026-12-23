@@ -28,46 +28,155 @@
 <meta name="twitter:title" content="On-Premises vs. Cloud AI Agents | Think BIG NEWS">
 <meta name="twitter:description" content="Can the data leave? That one question usually decides whether AI agents belong on company hardware or in the cloud.">
 <meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
-<script type="application/ld+json">
-{
+<script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "Organization",
+      "@id": "https://thinkbigtw.com/#organization",
+      "name": "Think BIG",
+      "url": "https://thinkbigtw.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://thinkbigtw.com/#logo",
+        "url": "https://thinkbigtw.com/images/logo-nobg.png",
+        "width": 1254,
+        "height": 1254
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "TW"
+      },
+      "areaServed": "Worldwide"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://thinkbigtw.com/#website",
+      "url": "https://thinkbigtw.com/",
+      "name": "Think BIG",
+      "inLanguage": "zh-Hant",
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://thinkbigtw.com/en/news/local-vs-cloud-ai-agent-20261019/#webpage",
+      "url": "https://thinkbigtw.com/en/news/local-vs-cloud-ai-agent-20261019/",
+      "name": "Why Do Some Companies Run AI Agents on Their Own Machines Instead of the Cloud? Start With One Question: Can the Data Leave? | Think BIG NEWS",
+      "description": "Companies run AI agents on their own hardware (on-premises) mostly because their data can't or shouldn't leave the building; the cloud wins on speed and zero hardware to manage. We look at how Taiwan's public-sector AI guideline, its personal data law, and cloud providers' terms frame the choice, plus the trade-offs we've learned deploying both on-premises and cloud AI agents.",
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@id": "https://thinkbigtw.com/#website"
+      },
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      },
+      "dateModified": "2026-12-23",
+      "breadcrumb": {
+        "@id": "https://thinkbigtw.com/en/news/local-vs-cloud-ai-agent-20261019/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://thinkbigtw.com/en/news/local-vs-cloud-ai-agent-20261019/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://thinkbigtw.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "THINK BIG",
+          "item": "https://thinkbigtw.com/en/news/local-vs-cloud-ai-agent-20261019/"
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://thinkbigtw.com/#editorial",
+      "name": "Think BIG 編輯部",
+      "parentOrganization": {
+        "@id": "https://thinkbigtw.com/#organization"
+      }
+    },
+    {
       "@type": "Article",
       "@id": "https://thinkbigtw.com/en/news/local-vs-cloud-ai-agent-20261019/#article",
-      "headline": "Why Do Some Companies Run AI Agents on Their Own Machines Instead of the Cloud? Start With One Question: Can the Data Leave?",
+      "headline": "THINK BIG",
       "description": "Companies run AI agents on their own hardware (on-premises) mostly because their data can't or shouldn't leave the building; the cloud wins on speed and zero hardware to manage. We look at how Taiwan's public-sector AI guideline, its personal data law, and cloud providers' terms frame the choice, plus the trade-offs we've learned deploying both on-premises and cloud AI agents.",
       "keywords": "on-premises AI agent, local AI agent, on-prem vs cloud AI, enterprise local LLM, keep data in-house, cloud AI data privacy, Taiwan generative AI guideline on-premises, Taiwan personal data protection act AI, local LLM cost, AI agent security",
-      "author": {"@type": "Organization", "name": "Think BIG Content Team", "url": "https://thinkbigtw.com/"},
-      "publisher": {"@type": "Organization", "@id": "https://thinkbigtw.com/#organization", "name": "Think BIG Make it Real CO., LTD.", "url": "https://thinkbigtw.com/", "logo": {"@type": "ImageObject", "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"}},
-      "datePublished": "2026-10-19T20:00:00+08:00",
-      "dateModified": "2026-10-19T20:00:00+08:00",
+      "author": {
+        "@id": "https://thinkbigtw.com/#editorial"
+      },
+      "publisher": {
+        "@id": "https://thinkbigtw.com/#organization"
+      },
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
       "url": "https://thinkbigtw.com/en/news/local-vs-cloud-ai-agent-20261019/",
-      "inLanguage": "en",
-      "isPartOf": {"@type": "Periodical", "name": "Think BIG NEWS", "url": "https://thinkbigtw.com/en/news/"}
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@id": "https://thinkbigtw.com/enterprise/#webpage"
+      },
+      "image": [
+        "https://thinkbigtw.com/assets/brand/thinkbig-og.jpg"
+      ],
+      "mainEntityOfPage": {
+        "@id": "https://thinkbigtw.com/en/news/local-vs-cloud-ai-agent-20261019/#webpage"
+      }
     },
     {
       "@type": "FAQPage",
       "@id": "https://thinkbigtw.com/en/news/local-vs-cloud-ai-agent-20261019/#faq",
       "mainEntity": [
-        {"@type": "Question", "name": "Why do some companies run AI agents on their own computers?", "acceptedAnswer": {"@type": "Answer", "text": "The most common reason is that their data can't or shouldn't leave the company: client contracts have confidentiality clauses, the data includes personal information, or an industry regulator has rules. On-premises deployment keeps the model and documents on company hardware, so questions never pass through an outside model provider."}},
-        {"@type": "Question", "name": "What's the difference between running an AI agent on-premises and in the cloud?", "acceptedAnswer": {"@type": "Answer", "text": "Where the data goes. On-premises, it's processed on the company's own hardware; in the cloud, questions and relevant document excerpts are sent to the model provider. The cloud launches faster and needs no hardware; on-premises needs ongoing maintenance, and hardware limits model capability."}},
-        {"@type": "Question", "name": "If it's installed locally, does that mean the data never leaves?", "acceptedAnswer": {"@type": "Answer", "text": "Not necessarily. Automatic updates, error reporting, remote maintenance, or a connection to an outside chat channel like LINE can all route data through outside services. Keeping data in-house takes more than a local model; you also need to check logs, backups, and every outside integration."}},
-        {"@type": "Question", "name": "Can Taiwan's government agencies use on-premises generative AI for confidential data?", "acceptedAnswer": {"@type": "Answer", "text": "Under point four of the Reference Guidelines for the Use of Generative AI by the Executive Yuan and Its Agencies, a generative AI model deployed in a closed, on-premises environment may be used according to classification level once the security of the system environment has been confirmed. Each agency's own rules still govern actual practice."}},
-        {"@type": "Question", "name": "Should a small business choose on-premises or cloud?", "acceptedAnswer": {"@type": "Answer", "text": "Ask three questions first: can the data leave the company, how heavy will usage be, and is anyone available to look after a machine? Sensitive data points to on-premises; a quick trial with low-sensitivity data can start in the cloud. If you have both kinds of data, a hybrid setup works, but classify your data first."}}
-      ]
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {"@type":"ListItem","position":1,"name":"Home","item":"https://thinkbigtw.com/"},
-        {"@type":"ListItem","position":2,"name":"News","item":"https://thinkbigtw.com/en/news/"},
-        {"@type":"ListItem","position":3,"name":"On-Premises vs. Cloud AI Agents","item":"https://thinkbigtw.com/en/news/local-vs-cloud-ai-agent-20261019/"}
+        {
+          "@type": "Question",
+          "name": "Why do some companies run AI agents on their own computers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The most common reason is that their data can't or shouldn't leave the company: client contracts have confidentiality clauses, the data includes personal information, or an industry regulator has rules. On-premises deployment keeps the model and documents on company hardware, so questions never pass through an outside model provider."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What's the difference between running an AI agent on-premises and in the cloud?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Where the data goes. On-premises, it's processed on the company's own hardware; in the cloud, questions and relevant document excerpts are sent to the model provider. The cloud launches faster and needs no hardware; on-premises needs ongoing maintenance, and hardware limits model capability."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "If it's installed locally, does that mean the data never leaves?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not necessarily. Automatic updates, error reporting, remote maintenance, or a connection to an outside chat channel like LINE can all route data through outside services. Keeping data in-house takes more than a local model; you also need to check logs, backups, and every outside integration."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can Taiwan's government agencies use on-premises generative AI for confidential data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Under point four of the Reference Guidelines for the Use of Generative AI by the Executive Yuan and Its Agencies, a generative AI model deployed in a closed, on-premises environment may be used according to classification level once the security of the system environment has been confirmed. Each agency's own rules still govern actual practice."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should a small business choose on-premises or cloud?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ask three questions first: can the data leave the company, how heavy will usage be, and is anyone available to look after a machine? Sensitive data points to on-premises; a quick trial with low-sensitivity data can start in the cloud. If you have both kinds of data, a hybrid setup works, but classify your data first."
+          }
+        }
       ]
     }
   ]
-}
-</script>
+}</script>
 <style>
   :root{--paper:#f5f1e6;--panel:#efe9db;--ink:#1c1915;--ink-soft:#575048;--rule:#c9bfa8;--accent:#9c2b1e;--accent-soft:#c6614f;--serif:'Noto Serif TC',Georgia,'Times New Roman',serif;--sans:'Noto Sans TC','Helvetica Neue',Arial,sans-serif;}
   @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#1a1815;--panel:#232019;--ink:#ece4d4;--ink-soft:#a79d8c;--rule:#433d31;--accent:#e08a5e;--accent-soft:#c6614f;color-scheme:dark;}}
@@ -112,7 +221,7 @@
   </div>
 
   <header class="masthead">
-    <h1>THINK BIG</h1>
+    <h1>THINK BIG</h1><p class="note">Think BIG 編輯部</p>
     <div class="news">NEWS</div>
     <div class="en">AI DEPLOYMENT FIELD NOTES</div>
   </header>
