@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7V41XYLLP5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}/*tb-consent*/(function(){var D='denied',G='granted',c=null;gtag('consent','default',{ad_storage:D,ad_user_data:D,ad_personalization:D,analytics_storage:D,wait_for_update:500,region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('consent','default',{ad_storage:G,ad_user_data:G,ad_personalization:G,analytics_storage:G});gtag('set','ads_data_redaction',true);try{c=localStorage.getItem('tb_consent')}catch(e){}if(c===G||c===D)gtag('consent','update',{ad_storage:c,ad_user_data:c,ad_personalization:c,analytics_storage:c});var s=document.createElement('script');s.src='/assets/consent.js';s.async=true;document.head.appendChild(s);})();
+  gtag('js', new Date());
+  gtag('config', 'G-7V41XYLLP5');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>When a scheduled AI job does not run, who finds out? | Think BIG NEWS</title>
+<meta name="description" content="Most alerts only cover jobs that fail. The harder case is a job that never ran: no execution means no error and no alert. Daily reports, backups, posts, and reconciliations that AI handles on a schedule are the ones most likely to stop quietly. This piece draws on two public documents and ends with a checklist a small business can use.">
+<link rel="canonical" href="https://thinkbigtw.com/en/news/scheduled-ai-job-did-not-run-20261224/">
+<link rel="alternate" hreflang="zh-Hant-TW" href="https://thinkbigtw.com/library/news/scheduled-ai-job-did-not-run-20261224/">
+<link rel="alternate" hreflang="en" href="https://thinkbigtw.com/en/news/scheduled-ai-job-did-not-run-20261224/">
+<link rel="alternate" hreflang="x-default" href="https://thinkbigtw.com/library/news/scheduled-ai-job-did-not-run-20261224/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://thinkbigtw.com/en/news/scheduled-ai-job-did-not-run-20261224/">
+<meta property="og:title" content="When a scheduled AI job does not run, who finds out? | Think BIG NEWS">
+<meta property="og:description" content="No error does not mean nothing happened.">
+<meta property="og:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
+<meta property="og:site_name" content="Think BIG!">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-24T20:00:00+08:00">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="When a Scheduled AI Job Does Not Run | Think BIG NEWS">
+<meta name="twitter:description" content="No error does not mean nothing happened.">
+<meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://thinkbigtw.com/en/news/scheduled-ai-job-did-not-run-20261224/#article",
+      "headline": "When a scheduled AI job does not run, who finds out?",
+      "description": "Most alerts only cover jobs that fail. The harder case is a job that never ran: no execution means no error and no alert. Daily reports, backups, posts, and reconciliations that AI handles on a schedule are the ones most likely to stop quietly. This piece draws on two public documents and ends with a checklist a small business can use.",
+      "keywords": "AI scheduled job monitoring, missed cron job, automation monitoring, heartbeat monitoring, AI operations, small business AI adoption",
+      "author": {
+        "@type": "Organization",
+        "name": "Think BIG Media",
+        "url": "https://thinkbigtw.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://thinkbigtw.com/#organization",
+        "name": "Think BIG",
+        "url": "https://thinkbigtw.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
+        }
+      },
+      "datePublished": "2026-12-24T20:00:00+08:00",
+      "dateModified": "2026-12-24T20:00:00+08:00",
+      "url": "https://thinkbigtw.com/en/news/scheduled-ai-job-did-not-run-20261224/",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@type": "Periodical",
+        "name": "Think BIG NEWS",
+        "url": "https://thinkbigtw.com/en/news/"
+      },
+      "citation": [
+        "https://healthchecks.io/docs/monitoring_cron_jobs/",
+        "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://thinkbigtw.com/en/news/scheduled-ai-job-did-not-run-20261224/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How is a missed run different from a failed run?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A failed run usually leaves an error that can trigger an alert. A missed run never executed, so there is no message; you catch it by noticing the expected output did not appear."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is heartbeat monitoring?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The job sends a signal each time it finishes. The monitoring side raises an alert if no signal arrives within the expected time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why set a grace time?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Jobs running a few minutes late is normal. A grace period avoids false alarms; only after it passes is the job treated as down."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will other schedulers disable themselves too?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not necessarily. The 60-day rule in the document is specific to public repositories on that platform. Read your own platform's documentation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "We have no technical staff. What do we do?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use the simplest version: assign one person per automated job to check the output at the expected time and redo it if it is missing. The table matters more than the tool."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://thinkbigtw.com/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Think BIG NEWS",
+          "item": "https://thinkbigtw.com/en/news/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "When a Scheduled AI Job Does Not Run",
+          "item": "https://thinkbigtw.com/en/news/scheduled-ai-job-did-not-run-20261224/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root{--paper:#f5f1e6;--panel:#efe9db;--ink:#1c1915;--ink-soft:#575048;--rule:#c9bfa8;--accent:#9c2b1e;--accent-soft:#c6614f;--serif:Georgia,'Times New Roman',serif;--sans:'Helvetica Neue',Arial,sans-serif;}
+  @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#1a1815;--panel:#232019;--ink:#ece4d4;--ink-soft:#a79d8c;--rule:#433d31;--accent:#e08a5e;--accent-soft:#c6614f;color-scheme:dark;}}
+  *{box-sizing:border-box}body{background:var(--paper);color:var(--ink);font-family:var(--serif);line-height:1.72;-webkit-font-smoothing:antialiased;margin:0}
+  .sheet{max-width:860px;margin:0 auto;padding-block:24px 56px;padding-left:20px;padding-right:20px}
+  .back-link{display:inline-block;font-family:var(--sans);font-size:13px;color:var(--accent-soft);text-decoration:none;margin-bottom:20px;letter-spacing:.04em}.back-link:hover{text-decoration:underline}
+  .topbar{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);border-bottom:1px solid var(--rule);padding-bottom:8px}
+  .masthead{text-align:center;padding:14px 0 6px}.masthead h1{font-weight:900;font-size:clamp(38px,11vw,78px);line-height:.92;margin:0;letter-spacing:.02em}
+  .masthead .news{font-family:var(--serif);font-weight:900;font-size:clamp(19px,5.2vw,32px);letter-spacing:.4em;padding-left:.4em;margin-top:4px;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:16px}
+  .masthead .news::before,.masthead .news::after{content:"";height:2px;width:clamp(26px,12vw,70px);background:var(--accent)}
+  .masthead .zh{font-family:var(--sans);font-weight:700;font-size:clamp(12px,3vw,15px);letter-spacing:.5em;color:var(--accent);margin-top:12px;padding-left:.5em}
+  .rule-double{border:0;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);height:4px;margin:10px 0 0}
+  .dateline{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;font-family:var(--sans);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);margin:8px 0 22px}.dateline span{white-space:nowrap}.dateline .dot{color:var(--accent)}
+  .kicker{font-family:var(--sans);font-weight:700;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);text-align:center;margin-bottom:10px}
+  .headline{font-weight:900;font-size:clamp(28px,6.6vw,46px);line-height:1.12;text-align:center;margin:0 auto;max-width:18em}
+  .byline{text-align:center;font-family:var(--sans);font-size:12px;letter-spacing:.06em;color:var(--ink-soft);margin:16px 0 4px}
+  .deck{font-weight:700;font-size:clamp(17px,3.6vw,20px);line-height:1.6;max-width:40em;margin:14px auto 4px;text-align:center;color:var(--ink)}
+  .head-rule{border:0;border-top:1px solid var(--rule);margin:22px auto 24px;max-width:120px}
+  .body{columns:2;column-gap:40px;column-rule:1px solid var(--rule);font-size:16px}.body>*{break-inside:avoid-column}.body p{margin:0 0 15px}
+  .body h2{font-weight:900;font-size:19px;line-height:1.3;margin:4px 0 10px;column-span:all;border-top:2px solid var(--ink);padding-top:10px}.body h2 .no{color:var(--accent);font-family:var(--sans);margin-right:.5em}
+  .lead::first-letter{initial-letter:2.6;font-weight:900;color:var(--accent);margin-right:8px;-webkit-initial-letter:2.6}.body strong{font-weight:700}
+  .firsthand{background:var(--panel);border-left:4px solid var(--accent);padding:16px 18px;margin:0 0 15px;break-inside:avoid-column;column-span:all}.firsthand p{margin:0 0 12px}.firsthand p:last-child{margin:0}.firsthand .lede{font-family:var(--sans);font-weight:700;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:8px}
+  .houseview{column-span:all;margin:28px 0 0;border:2px solid var(--accent);padding:20px 22px}.houseview .lede{font-family:var(--sans);font-weight:700;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:8px}.houseview h2{font-weight:900;font-size:20px;margin:0 0 12px;border-top:0;padding-top:0;column-span:none}.houseview p{margin:0 0 12px;font-size:15.5px}.houseview p:last-child{margin:0;color:var(--ink-soft)}
+  .faq{column-span:all;margin:28px 0 0;border:2px solid var(--ink);padding:20px 22px;background:var(--panel)}.faq h3{font-family:var(--sans);font-weight:700;font-size:13px;letter-spacing:.2em;text-transform:uppercase;margin:0 0 14px;color:var(--accent)}.faq dt{font-weight:700;font-size:16px;margin-top:14px}.faq dt:first-of-type{margin-top:0}.faq dd{margin:4px 0 0;font-size:15px;color:var(--ink-soft);line-height:1.68}
+  .sources{margin-top:26px;border-top:1px solid var(--rule);padding-top:14px;font-family:var(--sans);font-size:11.5px;color:var(--ink-soft);line-height:1.7}.sources .lede{font-weight:700;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:6px;color:var(--ink)}.sources a{color:var(--accent-soft);word-break:break-all}
+  .disclaimer{font-size:12px;color:var(--ink-soft);font-style:italic;margin-top:18px;line-height:1.7}
+  .colophon{text-align:center;margin-top:34px;padding-top:18px;border-top:3px double var(--ink);font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}.colophon b{color:var(--accent);letter-spacing:.14em}.colophon .brand{display:block;margin-top:10px;color:var(--ink);font-weight:700;font-family:var(--serif);letter-spacing:.08em;text-transform:none;font-size:13px}
+  .data-table{width:100%;border-collapse:collapse;font-size:14.5px;margin:0 0 15px;column-span:all}.data-table th,.data-table td{padding:7px 10px;border:1px solid var(--rule);vertical-align:top}.data-table th{background:var(--panel);font-family:var(--sans);font-weight:700;font-size:12px;text-align:left}.data-table td{line-height:1.65}
+  @media(max-width:640px){.body{columns:1;column-rule:0}.body h2{column-span:none}}a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+<link rel="stylesheet" href="/assets/generated/site-e284d01edacf.css">
+</head>
+<body>
+<!-- TB:NAV:START -->
+<nav id="tb-nav" aria-label="Main navigation"><a class="tb-logo" href="/en/" aria-label="Think BIG home"><img src="/assets/brand/thinkbig-dark.png" width="1509" height="327" alt="Think BIG"></a><div class="tb-links"><a href="/en/enterprise/">Enterprise</a><a href="/en/enterprise/departments/">AI Departments</a><a href="/en/services/seo-geo/">SEO / AEO / GEO</a><a href="/en/pricing/">Personal plans</a><a href="/en/enterprise/process/">Deployment Process</a><a href="/trust/">Security (Chinese)</a><a href="/en/guides/">Guides</a><a href="/portfolio/en/">Portfolio</a><a href="/en/news/">News</a><a href="/library/news/scheduled-ai-job-did-not-run-20261224/" lang="zh-Hant">中文</a></div><details class="tb-menu"><summary>Menu</summary><div class="tb-links"><a href="/en/enterprise/">Enterprise</a><a href="/en/enterprise/departments/">AI Departments</a><a href="/en/services/seo-geo/">SEO / AEO / GEO</a><a href="/en/pricing/">Personal plans</a><a href="/en/enterprise/process/">Deployment Process</a><a href="/trust/">Security (Chinese)</a><a href="/en/guides/">Guides</a><a href="/portfolio/en/">Portfolio</a><a href="/en/news/">News</a><a href="/library/news/scheduled-ai-job-did-not-run-20261224/" lang="zh-Hant">中文</a></div></details></nav>
+<!-- TB:NAV:END --><main>
+<article class="sheet">
+  <a class="back-link" href="/en/news/">&larr; Think BIG NEWS</a>
+  <div class="topbar">
+    <span>AI Deployment Field Notes &middot; Issue 040</span>
+    <span>THINKBIGTW.COM</span>
+  </div>
+  <header class="masthead">
+    <h1>THINK BIG</h1>
+    <div class="news">NEWS</div>
+    <div class="zh">AI 導入實測手記</div>
+  </header>
+  <hr class="rule-double">
+  <div class="dateline">
+    <span>December 24, 2026 &middot; Thursday</span>
+    <span class="dot">&middot;</span>
+    <span>AI Deployment Field Notes</span>
+    <span class="dot">&middot;</span>
+    <span>Issue 040</span>
+  </div>
+  <p class="kicker">Scheduled Jobs &middot; Heartbeat Monitoring &middot; Output Checks</p>
+  <h2 class="headline">When a scheduled AI job does not run, who finds out?</h2>
+  <p class="byline">Think BIG Media &nbsp;|&nbsp; December 24, 2026</p>
+  <p class="deck">Most alerts people set up for automation cover jobs that run and fail. The harder case is a job that never ran: nothing executed, so there is no error, and nobody is notified. Daily reports, backups, posts, and reconciliations that AI handles on a schedule are the ones most likely to stop quietly and be noticed days later. This piece draws on two public documents to show how a missed run happens and how to catch it.</p>
+  <hr class="head-rule">
+  <div class="body">
+<p style="column-span:all">(We cite two technical documents: a scheduled-job monitoring service's docs and GitHub's official Actions docs. Both are about scheduled jobs in general, not AI specifically; applying them to AI-run routine work is our own reading. Checked December 20, 2026.)</p>
+<h2><span class="no">One.</span> What the documents say: a missed run leaves no error</h2>
+<p>The Healthchecks documentation describes a common approach called heartbeat monitoring: each time the job finishes, it sends a request (a "ping") to the monitoring service, and if no ping arrives when expected, you get notified. [1]</p>
+<p>The page lists the failures this catches: [1]</p>
+<ul style="margin:0 0 15px;padding-left:1.4em">
+<li style="margin-bottom:6px"><strong>The whole machine is down:</strong> power loss, hardware failure, a network cut.</li>
+<li style="margin-bottom:6px"><strong>The scheduler is not running, or is misconfigured.</strong></li>
+<li style="margin-bottom:6px"><strong>The job runs but exits with a failure code.</strong></li>
+<li style="margin-bottom:6px"><strong>The job runs much longer than normal.</strong></li>
+</ul>
+<p>Why do it this way? Because "alert on error" alone misses the first two. If the machine is down or the scheduler never started, the program never gets the chance to report anything.</p>
+<p>Two practical details from the page: [1]</p>
+<ul style="margin:0 0 15px;padding-left:1.4em">
+<li style="margin-bottom:6px"><strong>Grace time:</strong> jobs are sometimes late, so set a grace period and treat the job as down only after it passes.</li>
+<li style="margin-bottom:6px"><strong>Several notification channels:</strong> the page recommends using more than one, so that if one alert is missed, another still reaches someone.</li>
+</ul>
+<p>The second source, GitHub's official documentation, notes that the scheduler itself can be unreliable: [2]</p>
+<ul style="margin:0 0 15px;padding-left:1.4em">
+<li style="margin-bottom:6px">Scheduled runs can be delayed during periods of high load; the page specifically mentions the start of every hour.</li>
+<li style="margin-bottom:6px">If the load is high enough, some queued jobs may be dropped.</li>
+<li style="margin-bottom:6px">In a public repository, scheduled workflows are automatically disabled when no repository activity has occurred in 60 days.</li>
+</ul>
+<h2><span class="no">Two.</span> What people say: an old problem that AI makes more common</h2>
+<p><strong>The operations view.</strong> Missed scheduled runs are an old problem, and heartbeat monitoring is a mature answer. These two documents cover scheduled jobs in general, not AI.</p>
+<p><strong>Cautions.</strong> The 60-day disabling rule applies to public repositories on that platform, not to every scheduler. The delay and drop behavior is that platform's own description; other environments work differently. Check how your own platform documents it.</p>
+<p><strong>Our read.</strong> AI makes this more common for two reasons. First, people are more willing to hand routine work to a schedule: daily reports, inbox sorting, backups, posting. Second, once such a job stops, nobody is watching the output every day, so it can stay stopped for a long time.</p>
+<section class="firsthand"><span class="lede">General guidance</span><h2 style="column-span:none;border-top:0;padding-top:0;margin-top:0">Three. Our notes (general guidance, no clients named)</h2>
+<p>These are general points we put together as recommendations. They do not describe any specific client, date, or system.</p>
+<p><strong>1. Check that the output exists, not that no error was raised.</strong> If a daily report should be there each morning and it is not, that is the alarm, whatever the job itself says.</p>
+<p><strong>2. The checker should not be the runner.</strong> If the runner stops, it cannot report on itself. A separate check looks for the output.</p>
+<p><strong>3. The checker must prove it is alive too.</strong> If it only speaks up when it finds something missing, you will not know when the checker itself breaks. Have it leave a regular "I ran" record, and treat a missing record as an alarm.</p>
+<p><strong>4. Someone has to pick it up.</strong> Notifying without taking over is not enough. Decide in advance who fills the gap, within how long, and how they report back.</p>
+</section>
+<h2><span class="no">Four.</span> What we suggest: a scheduled-job checklist</h2>
+<p>Fill in one row for each job that runs automatically. The jobs below are made up for illustration.</p>
+<table class="data-table">
+<thead><tr><th>Job (made up)</th><th>When output is due</th><th>Grace</th><th>Where to look</th><th>Who is told</th><th>Who takes over, and by when</th></tr></thead>
+<tbody>
+<tr><td>Daily backup</td><td>Before early morning</td><td>1 hour</td><td>New file at the backup location, not zero size</td><td>Owner and a backup person</td><td>Redo the same day</td></tr>
+<tr><td>Daily report</td><td>Before the workday starts</td><td>30 minutes</td><td>Today's report in the folder</td><td>Owner</td><td>Produce it by mid-morning</td></tr>
+<tr><td>Weekly outgoing post material</td><td>The day before posting</td><td>Half a day</td><td>Material in the staging folder</td><td>Content owner</td><td>Fill in before posting; if too late, mark as skipped</td></tr>
+<tr><td>Month-end reconciliation</td><td>Last working day of the month</td><td>1 day</td><td>Reconciliation file and difference list</td><td>Finance owner</td><td>Redo next day and record the reason</td></tr>
+</tbody>
+</table>
+<p>Three working rules:</p>
+<ol style="margin:0 0 15px;padding-left:1.4em">
+<li style="margin-bottom:6px"><strong>Make grace bigger than normal drift, but not so big that you find out too late.</strong></li>
+<li style="margin-bottom:6px"><strong>Use at least two channels, and name one person who owns the alert.</strong> If nobody watches either channel, there is no alert.</li>
+<li style="margin-bottom:6px"><strong>Check platform rules about automatic shutoff</strong>, such as how long a scheduler can sit idle before the platform disables it.</li>
+</ol>
+<p>In one line: <strong>no error does not mean nothing happened. Set an alert for what did not happen.</strong></p>
+<section class="houseview"><span class="lede">Editor's note · How Think BIG works: catching missed runs by checking the output</span>
+<p><em>(This is Think BIG's own practice position, separate from the reporting above.)</em></p>
+<p>Think BIG's position is that every automated AI job should have an independent output check, performed by a different role, with someone ready to take over when output is missing, and with the check itself leaving a record that it ran.</p>
+<p>This is only part of what we do, and other processes can be tailored to your needs.</p>
+</section>
+    <section class="faq">
+      <h3>Frequently Asked Questions</h3>
+      <dl>
+        <dt>Q1: How is a missed run different from a failed run?</dt>
+        <dd>A failed run usually leaves an error that can trigger an alert. A missed run never executed, so there is no message; you catch it by noticing the expected output did not appear. [1]</dd>
+        <dt>Q2: What is heartbeat monitoring?</dt>
+        <dd>The job sends a signal each time it finishes. The monitoring side raises an alert if no signal arrives within the expected time. [1]</dd>
+        <dt>Q3: Why set a grace time?</dt>
+        <dd>Jobs running a few minutes late is normal. A grace period avoids false alarms; only after it passes is the job treated as down. [1]</dd>
+        <dt>Q4: Will other schedulers disable themselves too?</dt>
+        <dd>Not necessarily. The 60-day rule in the document is specific to public repositories on that platform. Read your own platform's documentation. [2]</dd>
+        <dt>Q5: We have no technical staff. What do we do?</dt>
+        <dd>Use the simplest version: assign one person per automated job to check the output at the expected time and redo it if it is missing. The table matters more than the tool.</dd>
+      </dl>
+    </section>
+  </div>
+  <div class="sources">
+    <span class="lede">Sources</span>
+    Checked: 2026-12-20. Quotes are as reported on the source pages; the originals govern.<br>
+    [1] Healthchecks.io, "Monitoring Cron Jobs" (documentation). <a href="https://healthchecks.io/docs/monitoring_cron_jobs/" target="_blank" rel="noopener">healthchecks.io</a><br>
+    [2] GitHub Docs, "Events that trigger workflows" (official documentation, schedule section). <a href="https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows" target="_blank" rel="noopener">docs.github.com</a>
+  </div>
+  <p class="disclaimer">The "our notes," suggestions, and editor's note reflect Think BIG's own practice views and are not industry statistics or evidence of client results.</p>
+  <div class="colophon">
+    <b>THINK BIG NEWS</b> &nbsp;&middot;&nbsp; AI Deployment Field Notes
+    <span class="brand">Think BIG, Make it Real!　大想成業有限公司</span>
+  </div>
+</article>
+</main><script src="/nav.js" defer></script><!-- TB:FOOTER:START -->
+<footer id="tb-footer"><div><a class="tb-f-logo" href="/en/" aria-label="Think BIG home"><img src="/assets/brand/thinkbig-dark.png" width="1509" height="327" alt="Think BIG"></a><p>Enterprise AI Agent Deployment &amp; Governance.<br>Cloud AI Team &middot; On-premises deployment &middot; Workflow integration &middot; Annual operations</p><div class="tb-f-social"><a href="https://www.instagram.com/think_big_ai/" target="_blank" rel="noopener" aria-label="Instagram @think_big_ai"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a><a href="https://www.youtube.com/@think_big_ai_tw" target="_blank" rel="noopener noreferrer" aria-label="YouTube @think_big_ai_tw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg></a><a href="https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20to%20ask%20about%20your%20AI%20Agent%20services." target="_blank" rel="noopener noreferrer" aria-label="Think BIG on WhatsApp"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a></div></div><div class="tb-f-links"><a href="/en/enterprise/">Enterprise</a><a href="/en/enterprise/departments/">AI Departments</a><a href="/en/services/seo-geo/">SEO / AEO / GEO</a><a href="/en/pricing/">Personal plans</a><a href="/en/enterprise/process/">Deployment Process</a><a href="/trust/">Security (Chinese)</a><a href="/en/guides/">Guides</a><a href="/portfolio/en/">Portfolio</a><a href="/en/news/">News</a><a href="https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20to%20ask%20about%20your%20AI%20Agent%20services." target="_blank" rel="noopener noreferrer">Think BIG on WhatsApp &#x2197;</a><!-- TB:TELEGRAM:RESERVED --></div><div class="tb-copy"><span>&copy; 2026 Think BIG &middot; Taiwan<br>Think BIG Make it Real CO., LTD.｜Unified Business No. 62136066<br>B1-6, No. 167, Wuquan S. Rd., South Dist., Taichung City 402011, Taiwan｜AI@thinkbigtw.com</span><div class="tb-legal"><a href="/en/about/">About Think BIG</a><a href="/en/guides/glossary/">Glossary</a><a href="/en/privacy/">Privacy Policy</a><a href="#cookie-settings">Cookie settings</a><a href="/en/terms/">Terms of Service</a><a href="/en/contact/">Contact Us</a><a href="/en/faq/">FAQ</a><a href="/library/news/scheduled-ai-job-did-not-run-20261224/" lang="zh-Hant">中文</a></div></div></footer>
+<!-- TB:FOOTER:END -->
+</body>
+</html>
