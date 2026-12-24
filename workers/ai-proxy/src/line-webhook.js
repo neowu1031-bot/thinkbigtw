@@ -104,41 +104,97 @@ export function isBookingRequest(text) {
 
 // ──────────────────────────────────────────────
 // 研討會報名流程（#904 比照固定回覆、不進 AI）
+// 場次資料與 assets/seminar-schedule.js 保持相同欄位、worker 端計算。
 // ──────────────────────────────────────────────
 
-/**
- * 下一場場次設定（單一設定來源：換場只改此處）
- * KV key 供 GM 在開播前設定 YouTube 直播連結：seminar:youtube-link:{id}
- */
-export const SEMINAR_NEXT_SESSION = {
-  id: '20261230',
-  title: 'AI 時代的真正分水嶺',
-  date: '2026/12/30（週三）',
-  time: '20:00',
-  registrationUrl: 'https://thinkbigtw.com/seminar/?utm_source=line&utm_medium=chat&utm_campaign=seminar-1230',
-  // 場次結束時間：12/30 22:00 台灣時間 (UTC+8)
-  cutoffMs: new Date('2026-12-30T22:00:00+08:00').getTime(),
-};
-
-export const SEMINAR_INTRO_TEXT =
-  '首場「AI 時代的真正分水嶺」12/30（週三）20:00 台灣時間，YouTube 免費觀看。\n\n' +
-  '從使用 AI 工具，到擁有自己的 AI 團隊——這場說清楚這一步怎麼跨。\n\n' +
-  '按下方「我要報名」完成報名。';
-
-export const SEMINAR_SIGNUP_TEXT =
-  '報名好了！\n\n' +
-  '12/30 晚上，在這裡傳「研討會連結」就會收到觀看連結。\n\n' +
-  '想收參加禮和 Email 提醒，請填報名表（連結附在下方）。\n\n' +
-  '只記錄 LINE 識別碼（不可逆編碼），僅用於場次通知：thinkbigtw.com/privacy';
-
-export const SEMINAR_CANCEL_TEXT =
-  '好的，已幫您取消記錄。如果之後想再報名，直接傳「我要報名研討會」就可以喔！';
+export const SEMINAR_FIRST = '20261230';  // 第一場 YYYYMMDD
+export const SEMINAR_LAST  = '20270224';  // 最後一場 YYYYMMDD
+export const SEMINAR_TITLE = 'AI 時代的真正分水嶺';
+export const SEMINAR_WEEKDAY = 3;         // 0=日…3=週三
+export const SEMINAR_HOUR = 20;           // 台灣時間 20:00
 
 /** LINE quick reply 按鈕，傳送「我要報名」 */
 export const SEMINAR_QUICK_REPLY_ITEM = {
   type: 'action',
   action: { type: 'message', label: '我要報名', text: '我要報名' },
 };
+
+export const SEMINAR_CANCEL_TEXT =
+  '已經幫你取消了。之後想參加，再傳「我要報名研討會」就可以。';
+
+/**
+ * 下一場場次 ID（YYYYMMDD）。
+ * 當週三 20:00 前算當天；之後算下週。比第一場早回第一場。系列結束回 ''。
+ * 與 assets/seminar-schedule.js next() 邏輯一致。
+ */
+export function nextSeminarSession(nowMs = Date.now()) {
+  const tpe = new Date(nowMs + 8 * 3600 * 1000);       // 台灣時間（UTC+8 偏移）
+  let days = (SEMINAR_WEEKDAY - tpe.getUTCDay() + 7) % 7;
+  if (days === 0 && tpe.getUTCHours() >= SEMINAR_HOUR) days = 7;
+  const s = new Date(tpe.getTime() + days * 86400000)
+    .toISOString().slice(0, 10).replace(/-/g, '');
+  if (s < SEMINAR_FIRST) return SEMINAR_FIRST;
+  return s > SEMINAR_LAST ? '' : s;
+}
+
+/**
+ * 把場次 ID 轉成顯示用短日期，如 '12/30（週三）'。
+ */
+const ZH_WEEKDAY = ['日', '一', '二', '三', '四', '五', '六'];
+export function seminarSessionLabel(sessionId) {
+  if (!sessionId) return '';
+  const y = +sessionId.slice(0, 4);
+  const m = +sessionId.slice(4, 6);
+  const d = +sessionId.slice(6, 8);
+  const w = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+  return `${m}/${d}（週${ZH_WEEKDAY[w]}）`;
+}
+
+/** 場次報名頁 URL */
+export function seminarRegistrationUrl(sessionId) {
+  return `https://thinkbigtw.com/seminar/?utm_source=line&utm_medium=chat&utm_campaign=seminar-${sessionId}`;
+}
+
+/**
+ * KV 報名記錄到期的 Unix 秒數（場次當天 20:00 台灣 + 90 天）。
+ * 保存期限：場次結束後 90 天，與隱私政策一致。
+ */
+export function seminarExpireAt(sessionId) {
+  const y = +sessionId.slice(0, 4);
+  const m = +sessionId.slice(4, 6) - 1;
+  const d = +sessionId.slice(6, 8);
+  // 場次時間：20:00 台灣 = 12:00 UTC
+  const sessionUtcMs = Date.UTC(y, m, d, 12, 0, 0);
+  return Math.floor((sessionUtcMs + 90 * 86400 * 1000) / 1000);
+}
+
+/** KV 報名 key */
+export function seminarRegKey(sessionId, keyHash) {
+  return `seminar:reg:${sessionId}:${keyHash}`;
+}
+
+/** KV YouTube 連結 key（GM 開播前設定） */
+export function seminarYtKey(sessionId) {
+  return `seminar:youtube-link:${sessionId}`;
+}
+
+/**
+ * 統計場次已報名人數（處理 KV list 超過 1,000 筆分頁）。
+ */
+export async function getSeminarRegCount(kv, sessionId) {
+  const prefix = `seminar:reg:${sessionId}:`;
+  let count = 0;
+  let cursor = undefined;
+  for (;;) {
+    const opts = { prefix };
+    if (cursor) opts.cursor = cursor;
+    const r = await kv.list(opts);
+    count += r.keys.length;
+    if (r.list_complete) break;
+    cursor = r.cursor;
+  }
+  return count;
+}
 
 /**
  * 正規化文字供研討會觸發詞比對：
@@ -184,22 +240,102 @@ export function isSeminarCancelRequest(text) {
 }
 
 /**
- * 根據目前時間與 KV 設定，回傳研討會連結回覆文字。
- * GM 在開播前把 YouTube 直播連結 put 到 KV key: seminar:youtube-link:{session.id}。
- * @param {object} kv LINE_KV binding
- * @param {number} [nowMs] 當前時間（ms），供測試注入
+ * 研討會意圖回覆（動態日期）。系列已結束回空字串。
+ */
+export function getSeminarIntroText(nowMs = Date.now()) {
+  const sid = nextSeminarSession(nowMs);
+  if (!sid) return '';
+  const lbl = seminarSessionLabel(sid);
+  return `${lbl} 晚上 8 點，我們有一場免費線上研討會「${SEMINAR_TITLE}」，在 YouTube 播出。\n\n` +
+    `會講怎麼從自己用 AI，走到擁有一支 AI 團隊。\n\n` +
+    `想參加，按下面的「我要報名」就可以。`;
+}
+
+/**
+ * 報名確認回覆（動態日期）。
+ */
+export function getSeminarSignupText(sessionId) {
+  const lbl = seminarSessionLabel(sessionId);
+  const regUrl = seminarRegistrationUrl(sessionId);
+  return `報名好了！\n\n` +
+    `${lbl} 晚上 8 點前，在這裡傳「研討會連結」，就會收到觀看連結。\n\n` +
+    `想收 Email 提醒和參加禮，請再按下面填報名表。\n\n` +
+    `我們只記錄編碼過的 LINE 識別碼，用來統計人數和提供連結，場次結束 90 天後刪除。想取消就傳「取消報名」。隱私說明：thinkbigtw.com/privacy\n` +
+    regUrl;
+}
+
+/**
+ * 返回 sessionId 的前一場（往回 7 天）。
+ * 若前一場比 SEMINAR_FIRST 早，回 ''。
+ * series 已結束（nextSid = ''）時，回 SEMINAR_LAST。
+ */
+export function prevSeminarSession(nextSid) {
+  if (!nextSid) return SEMINAR_LAST;
+  const y = +nextSid.slice(0, 4), mo = +nextSid.slice(4, 6) - 1, d = +nextSid.slice(6, 8);
+  const prev = new Date(Date.UTC(y, mo, d) - 7 * 86400 * 1000);
+  const s = prev.toISOString().slice(0, 10).replace(/-/g, '');
+  return s >= SEMINAR_FIRST ? s : '';
+}
+
+/**
+ * 研討會連結回覆。
+ * - 上一場可看重播且下一場未開播：回重播 + 下一場提示（Fix #4）
+ * - 當場次活躍（20:00–22:00 台灣）：回 KV 連結或等待提示
+ * - 尚未有任何場次播過（系列首場前）：回等待提示
+ * - 系列已播完：回最後重播 + 感謝
+ * GM 在開播前 put KV key: seminar:youtube-link:{sessionId}
  */
 export async function getSeminarLinkReply(kv, nowMs = Date.now()) {
-  const session = SEMINAR_NEXT_SESSION;
-  if (nowMs >= session.cutoffMs) {
-    return `「${session.title}」這場已結束。下次場次請到 thinkbigtw.com/seminar/ 查看。`;
+  // 場次開播時間（20:00 台灣 = 12:00 UTC）
+  function startUtcMs(sid) {
+    const y = +sid.slice(0, 4), mo = +sid.slice(4, 6) - 1, d = +sid.slice(6, 8);
+    return Date.UTC(y, mo, d, 12, 0, 0);
   }
-  let link = null;
-  try { link = typeof kv?.get === 'function' ? await kv.get('seminar:youtube-link:' + session.id) : null; } catch {}
-  if (link) {
-    return `「${session.title}」${session.date} ${session.time} 開播，觀看連結：\n${link}`;
+  // 場次結束時間（22:00 台灣 = 14:00 UTC）
+  function cutoffUtcMs(sid) {
+    const y = +sid.slice(0, 4), mo = +sid.slice(4, 6) - 1, d = +sid.slice(6, 8);
+    return Date.UTC(y, mo, d, 14, 0, 0);
   }
-  return `首場「${session.title}」${session.date} ${session.time} 台灣時間開播，觀看連結開播前才放出，到時傳「研討會連結」就會收到喔！`;
+  async function fetchLink(sid) {
+    try { return sid && typeof kv?.get === 'function' ? await kv.get(seminarYtKey(sid)) : null; } catch { return null; }
+  }
+
+  const nextSid = nextSeminarSession(nowMs);
+  const prevSid = prevSeminarSession(nextSid);
+
+  if (nextSid && nowMs < cutoffUtcMs(nextSid)) {
+    // 在下一場的 cutoff 之前：有兩種情形
+    // (a) 沒有前一場（系列首場前）或現在正在播（開播後 cutoff 前）→ 給連結/等待
+    // (b) 在兩場之間（前一場結束但下一場未開始）→ 給重播 + 下一場提示
+    if (!prevSid || nowMs >= startUtcMs(nextSid)) {
+      // (a) 首場前或播出中
+      const link = await fetchLink(nextSid);
+      const lbl = seminarSessionLabel(nextSid);
+      if (link) return `「${SEMINAR_TITLE}」${lbl} 晚上 8 點開播，觀看連結：\n${link}`;
+      return `還沒開播喔！${lbl} 晚上 8 點開始，連結會在開播前放上來，到時再傳一次「研討會連結」就好。`;
+    }
+    // (b) 兩場之間：顯示上一場重播 + 下一場
+    const replayLink = await fetchLink(prevSid);
+    const lbl = seminarSessionLabel(nextSid);
+    const nextLbl = `下一場：${lbl} 晚上 8 點，到時傳「研討會連結」就好。`;
+    if (replayLink) {
+      return `上一場「${SEMINAR_TITLE}」已播完，可以在 YouTube 看重播：\n${replayLink}\n\n${nextLbl}`;
+    }
+    // 重播連結尚未設定，仍提示下一場
+    return `還沒開播喔！${lbl} 晚上 8 點開始，連結會在開播前放上來，到時再傳一次「研討會連結」就好。`;
+  }
+
+  // 場次剛結束或系列全部播完
+  const replayLink = await fetchLink(prevSid);
+  const nextLbl = nextSid
+    ? `下一場：${seminarSessionLabel(nextSid)} 晚上 8 點，到時傳「研討會連結」就好。`
+    : '本系列研討會已播完，更多場次請到 thinkbigtw.com/seminar/ 查看。';
+  if (replayLink) {
+    return `上一場「${SEMINAR_TITLE}」已播完，可以在 YouTube 看重播：\n${replayLink}\n\n${nextLbl}`;
+  }
+  return nextSid
+    ? `上一場已播完（重播連結正在確認中）。${nextLbl}`
+    : '本系列研討會已播完，更多場次請到 thinkbigtw.com/seminar/ 查看。';
 }
 
 // AI 判斷需要真人時的回覆信號
@@ -819,29 +955,46 @@ async function processEventInner(event, token, kv, env, ctx) {
 
   // 研討會意圖（短觸發詞，不進 AI；比照 #904 固定回覆）
   if (isSeminarIntent(userText)) {
-    await replyToLineWithQuickReply(token, replyToken, SEMINAR_INTRO_TEXT, SEMINAR_QUICK_REPLY_ITEM);
+    const introText = getSeminarIntroText(nowMs);
+    if (introText) {
+      await replyToLineWithQuickReply(token, replyToken, introText, SEMINAR_QUICK_REPLY_ITEM);
+    } else {
+      // 系列已結束
+      await sendFlexReply(token, replyToken, `「${SEMINAR_TITLE}」研討會系列已播完，請到 thinkbigtw.com/seminar/ 查看後續場次。`, { maxButtons: 0 });
+    }
     return;
   }
 
   // 研討會報名確認（quick reply 按鈕回傳「我要報名」）
   if (isSeminarSignupConfirm(userText)) {
-    // 存報名記錄（90 天 TTL = 7776000 秒）；只存 hash，不存明文 ID 或名稱
-    await kv.put('seminar:reg:' + SEMINAR_NEXT_SESSION.id + ':' + keyHash, '1', { expirationTtl: 7776000 });
-    // 傳報名確認 + 官網報名表連結（做成按鈕，thinkbigtw.com/seminar/ 由 sendFlexReply 轉按鈕）
-    await sendFlexReply(token, replyToken, SEMINAR_SIGNUP_TEXT + '\n' + SEMINAR_NEXT_SESSION.registrationUrl, { maxButtons: 1 });
+    const sid = nextSeminarSession(nowMs);
+    if (!sid) {
+      await sendFlexReply(token, replyToken, `「${SEMINAR_TITLE}」研討會系列已播完，請到 thinkbigtw.com/seminar/ 查看後續場次。`, { maxButtons: 0 });
+      return;
+    }
+    const kvKey = seminarRegKey(sid, keyHash);
+    // 重複報名：已存在就不再寫入（dedup），但仍回確認
+    const existing = await kv.get(kvKey).catch(() => null);
+    if (!existing) {
+      // 絕對到期時間：場次結束後 90 天
+      await kv.put(kvKey, '1', { expiration: seminarExpireAt(sid) });
+    }
+    const signupText = getSeminarSignupText(sid);
+    await sendFlexReply(token, replyToken, signupText, { maxButtons: 1 });
     return;
   }
 
   // 研討會連結
   if (isSeminarLinkRequest(userText)) {
-    const linkText = await getSeminarLinkReply(kv);
-    await sendFlexReply(token, replyToken, linkText, { maxButtons: 0 });
+    const linkText = await getSeminarLinkReply(kv, nowMs);
+    await sendFlexReply(token, replyToken, linkText, { maxButtons: 1 });
     return;
   }
 
   // 取消報名
   if (isSeminarCancelRequest(userText)) {
-    await kv.delete('seminar:reg:' + SEMINAR_NEXT_SESSION.id + ':' + keyHash);
+    const sid = nextSeminarSession(nowMs);
+    if (sid) await kv.delete(seminarRegKey(sid, keyHash)).catch(() => null);
     await sendFlexReply(token, replyToken, SEMINAR_CANCEL_TEXT, { maxButtons: 0 });
     return;
   }
