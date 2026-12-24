@@ -26,6 +26,7 @@ import { handleGroupEvent } from './line-group.js';
 import { PRIMARY_MODEL, FALLBACK_MODEL, runModel, logUnavailable } from './ai-models.js';
 import { guardReply } from './reply-guard.js';
 import { sendFlexReply, sendFlexPush, sendWelcomeFlex } from './line-flex.js';
+import { detectSecret, maskPII, SECRET_WARNING } from './input-mask.js';
 
 // ──────────────────────────────────────────────
 // 常數
@@ -687,7 +688,18 @@ async function processEventInner(event, token, kv, env, ctx) {
   const rawText = event.message.text;
   if (typeof rawText !== 'string' || !rawText.trim()) return;
 
-  const userText = sanitizeUserMessage(rawText).slice(0, 1200);
+  let userText = sanitizeUserMessage(rawText).slice(0, 1200);
+
+  // 金鑰遮罩：偵測到 API key / token 立即回警告，不送 AI、不存脈絡
+  {
+    const secretCheck = detectSecret(userText);
+    if (secretCheck.found) {
+      await sendFlexReply(token, replyToken, SECRET_WARNING, { maxButtons: 0 });
+      return;
+    }
+    // PII 遮蔽：身分證、信用卡號（email / 電話由報表層 maskSummaryPII 處理）
+    userText = maskPII(userText);
+  }
 
   // P1: Timestamp check（拒絕 ±5 分鐘以外的 event）
   if (typeof event.timestamp === 'number' && Math.abs(event.timestamp - Date.now()) > 300000) return;

@@ -2,6 +2,7 @@ import { retailExperience, employeeExperience } from './retail-experience.js';
 import { Converter as OpenCCConverter } from './vendor/opencc-cn2t.js';
 import { PRIMARY_MODEL, FALLBACK_MODEL, MODEL_CHAIN, runModel, logUnavailable } from './ai-models.js';
 import { guardReply } from './reply-guard.js';
+import { detectSecret, maskPII, SECRET_WARNING } from './input-mask.js';
 // 話題範圍（官網＋LINE 共用，不計入 KB token budget）
 export const SCOPE_RULE = `
 
@@ -198,6 +199,14 @@ async function chat(body, env) {
   if (!Array.isArray(messages) || !messages.length || messages.length > 20 || messages.at(-1)?.role !== 'user' ||
       messages.some(m => !m || !['user', 'assistant'].includes(m.role) || typeof m.content !== 'string' || !m.content.trim() || m.content.length > 1200)) {
     return json({ error: 'invalid_messages' }, 400);
+  }
+  // 金鑰遮罩：偵測到憑證立即回警告，不送 AI
+  {
+    const lastContent = messages.at(-1).content;
+    const secretCheck = detectSecret(lastContent);
+    if (secretCheck.found) return json({ reply: SECRET_WARNING }, 200);
+    // PII 遮蔽：身分證、信用卡號（email / 電話由報表層 maskSummaryPII 處理）
+    messages.at(-1).content = maskPII(lastContent);
   }
   const knowledgeFallback = selectKnowledge(messages);
   const knowledgePrimary = selectKnowledgePrimary(messages);
