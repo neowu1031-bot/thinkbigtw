@@ -44,7 +44,10 @@ import {
   SEMINAR_TITLE,
   SEMINAR_LIVE_FALLBACK_URL,
   SEMINAR_CANCEL_TEXT,
-  SEMINAR_QUICK_REPLY_ITEM,
+  seminarQuickReplyItem,
+  parseSeminarPostback,
+  cleanSeminarLink,
+  SEMINAR_NOTICE_TEXT,
   SEMINAR_WEEKDAY,
   SEMINAR_HOUR,
 } from './line-webhook.js';
@@ -220,6 +223,9 @@ test('getSeminarSignupText: starts with 報名好了！', () => {
 test('getSeminarSignupText: tells user to send 研討會連結 for link', () => {
   assert.ok(getSeminarSignupText('20261230').includes('研討會連結'));
 });
+test('getSeminarSignupText: 寫出報名到哪一場', () => {
+  assert.ok(getSeminarSignupText('20270106').includes('1/6（週三）'));
+});
 test('getSeminarSignupText: mentions 取消報名', () => {
   assert.ok(getSeminarSignupText('20261230').includes('取消報名'));
 });
@@ -364,12 +370,33 @@ test('SEMINAR_CANCEL_TEXT: mentions re-registration', () => {
 test('SEMINAR_CANCEL_TEXT: no emoji', () => {
   assert.ok(!/[\u{1F300}-\u{1FFFF}]/u.test(SEMINAR_CANCEL_TEXT));
 });
-test('SEMINAR_QUICK_REPLY_ITEM: correct LINE structure', () => {
-  assert.equal(SEMINAR_QUICK_REPLY_ITEM.type, 'action');
-  assert.equal(SEMINAR_QUICK_REPLY_ITEM.action.type, 'message');
-  assert.equal(SEMINAR_QUICK_REPLY_ITEM.action.label, '我要報名');
-  assert.equal(SEMINAR_QUICK_REPLY_ITEM.action.text, '我要報名');
-  assert.ok(SEMINAR_QUICK_REPLY_ITEM.action.label.length <= 20);
+test('seminarQuickReplyItem: postback 按鈕，資料綁場次', () => {
+  const item = seminarQuickReplyItem('20261230');
+  assert.equal(item.type, 'action');
+  assert.equal(item.action.type, 'postback');
+  assert.equal(item.action.label, '我要報名');
+  assert.equal(item.action.displayText, '我要報名');
+  assert.equal(item.action.data, 'seminar:signup:20261230');
+  assert.equal(parseSeminarPostback(item.action.data), '20261230');
+  assert.ok(item.action.data.length <= 300);
+});
+test('parseSeminarPostback: 格式不對一律 null', () => {
+  for (const bad of [undefined, null, 1, '', 'seminar:signup:', 'seminar:signup:2026123', 'seminar:signup:202612300',
+    'seminar:signup:20261230\n', ' seminar:signup:20261230', 'seminar:signup:2026123a', 'other:20261230', 'seminar:signup:20261230:x']) {
+    assert.equal(parseSeminarPostback(bad), null, JSON.stringify(bad));
+  }
+});
+test('cleanSeminarLink: 只收 https 的 YouTube 網址', () => {
+  assert.equal(cleanSeminarLink('https://youtu.be/abc123\n'), 'https://youtu.be/abc123');
+  assert.equal(cleanSeminarLink(' https://www.youtube.com/watch?v=abc123 '), 'https://www.youtube.com/watch?v=abc123');
+  for (const bad of [null, '', 'youtu.be/abc', 'http://youtu.be/abc', 'https://youtube.com.evil.example/watch?v=1',
+    'https://evil.example/?u=https://youtu.be/abc', 'https://user@youtu.be/abc', 'https://youtu.be:8443/abc',
+    'javascript:alert(1)', 'https://youtu.be/abc 另一段字', 'https://youtu.be/' + 'a'.repeat(200)]) {
+    assert.equal(cleanSeminarLink(bad), null, JSON.stringify(bad));
+  }
+});
+test('SEMINAR_NOTICE_TEXT: 與 LEX 定稿一致（公司名、場次、編碼、用途、90 天、不按不報名、權利連結）', () => {
+  assert.ok(SEMINAR_NOTICE_TEXT.startsWith('按「我要報名」後，Think BIG（大想成業有限公司）會記下您的場次和編碼過的 LINE 識別碼，用來統計人數、提供觀看連結，場次結束 90 天後刪除。不按就不會報名。\n您的權利與完整說明：https://thinkbigtw.com/privacy'));
 });
 
 // ──────────────────────────────────────────────
@@ -407,12 +434,21 @@ test('allSeminarSessions: all 7-day intervals', () => {
 // ──────────────────────────────────────────────
 // SSOT cross-check: line-webhook.js constants must match assets/seminar-schedule.js
 // ──────────────────────────────────────────────
-import {
-  SEMINAR_FIRST   as SCHED_FIRST,
-  SEMINAR_LAST    as SCHED_LAST,
-  SEMINAR_WEEKDAY as SCHED_WEEKDAY,
-  SEMINAR_HOUR    as SCHED_HOUR,
-} from '../../../assets/seminar-schedule.js';
+import { readFileSync } from 'node:fs';
+const SCHED_SRC = readFileSync(new URL('../../../assets/seminar-schedule.js', import.meta.url), 'utf8');
+function schedVar(name) {
+  const m = new RegExp(`\\bvar ${name} = ('?)([0-9]+)\\1;`).exec(SCHED_SRC);
+  assert.ok(m, `assets/seminar-schedule.js 找不到 var ${name}`);
+  return m[1] ? m[2] : Number(m[2]);
+}
+const SCHED_FIRST = schedVar('FIRST');
+const SCHED_LAST = schedVar('LAST');
+const SCHED_WEEKDAY = schedVar('WEEKDAY');
+const SCHED_HOUR = schedVar('HOUR');
+test('SSOT: assets/seminar-schedule.js 仍是瀏覽器可直接載入的一般 script（沒有 export）', () => {
+  assert.ok(!/^\s*export\s/m.test(SCHED_SRC));
+  assert.ok(SCHED_SRC.includes('root.TBSeminar'));
+});
 
 test('SSOT: SEMINAR_FIRST matches assets/seminar-schedule.js', () => {
   assert.equal(SEMINAR_FIRST, SCHED_FIRST, 'SEMINAR_FIRST mismatch — update line-webhook.js or assets/seminar-schedule.js');
@@ -427,19 +463,4 @@ test('SSOT: SEMINAR_WEEKDAY matches assets/seminar-schedule.js', () => {
 test('SSOT: SEMINAR_HOUR matches assets/seminar-schedule.js', () => {
   assert.equal(SEMINAR_HOUR, SCHED_HOUR,
     'SEMINAR_HOUR mismatch — update line-webhook.js or assets/seminar-schedule.js');
-});
-
-test('cancel deletes all sessions — not just live+next', async () => {
-  // 在 12/30 播出中時，分別替 12/30、1/6 兩場存好 KV 記錄
-  const kv = makeKv();
-  const hash = 'testhash';
-  for (const sid of allSeminarSessions()) {
-    await kv.put(seminarRegKey(sid, hash), '1');
-  }
-  // 模擬取消：直接呼叫 Promise.all delete
-  await Promise.all(allSeminarSessions().map(s => kv.delete(seminarRegKey(s, hash)).catch(() => null)));
-  // 所有場次都應被刪
-  for (const sid of allSeminarSessions()) {
-    assert.equal(await kv.get(seminarRegKey(sid, hash)), null, `${sid} should be deleted`);
-  }
 });

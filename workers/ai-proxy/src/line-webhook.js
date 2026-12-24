@@ -130,14 +130,49 @@ export const SEMINAR_TITLE = 'AI 時代的真正分水嶺';
 export const SEMINAR_WEEKDAY = 3;         // 0=日…3=週三
 export const SEMINAR_HOUR = 20;           // 台灣時間 20:00
 
-/** LINE quick reply 按鈕，傳送「我要報名」 */
-export const SEMINAR_QUICK_REPLY_ITEM = {
-  type: 'action',
-  action: { type: 'message', label: '我要報名', text: '我要報名' },
-};
+/**
+ * 場次改期或拿掉時，把舊的場次 ID 留在這裡：「取消報名」才刪得到舊場次的紀錄。
+ * 舊紀錄仍照原場次日期 +90 天自動到期。
+ */
+export const SEMINAR_RETIRED_SESSIONS = [];
+
+/**
+ * 個資告知（LEX 2026-12-24 定稿）。一定和「我要報名」按鈕放在同一則訊息。
+ * 連結用 privacy.html 加段落錨點：確定存在，點了直接到該段。
+ */
+export const SEMINAR_NOTICE_TEXT =
+  '按「我要報名」後，Think BIG（大想成業有限公司）會記下您的場次和編碼過的 LINE 識別碼，用來統計人數、提供觀看連結，場次結束 90 天後刪除。不按就不會報名。\n' +
+  '您的權利與完整說明：https://thinkbigtw.com/privacy.html#line-seminar-signup';
+
+const SEMINAR_POSTBACK_PREFIX = 'seminar:signup:';
+
+/**
+ * 「我要報名」按鈕（postback，資料綁場次）。
+ * 用 postback 而不是文字訊息：只有按下「附告知文字的那一則」的按鈕才會報名；
+ * 客人自己打「我要報名」不會留紀錄，只會再看到一次說明與按鈕。
+ */
+export function seminarQuickReplyItem(sessionId) {
+  return {
+    type: 'action',
+    action: { type: 'postback', label: '我要報名', data: SEMINAR_POSTBACK_PREFIX + sessionId, displayText: '我要報名' },
+  };
+}
+
+/** 解析 postback 資料；格式不對回 null。 */
+export function parseSeminarPostback(data) {
+  if (typeof data !== 'string') return null;
+  const m = /^seminar:signup:(\d{8})$/.exec(data);
+  return m ? m[1] : null;
+}
 
 export const SEMINAR_CANCEL_TEXT =
-  '已經幫你取消了。之後想參加，再傳「我要報名研討會」就可以。';
+  '已經幫你取消 LINE 上的研討會報名，報名紀錄刪掉了。之後想參加，再傳「我要報名研討會」就可以。';
+export const SEMINAR_CANCEL_FAILED_TEXT =
+  '剛剛取消沒有成功，報名紀錄可能還在。請再傳一次「取消報名」；還是不行的話，來信 AI@thinkbigtw.com，我們會幫你刪除。';
+export const SEMINAR_SIGNUP_FAILED_TEXT =
+  '剛剛沒有記錄成功，這次沒有報名到。請再傳一次「研討會」重新報名。';
+export const SEMINAR_ENDED_TEXT =
+  `「${SEMINAR_TITLE}」研討會系列已播完，請到 thinkbigtw.com/seminar/ 查看後續場次。`;
 
 /** 播出中無 KV 連結時的備用頁（頁面上有播放連結）*/
 export const SEMINAR_LIVE_FALLBACK_URL = 'https://thinkbigtw.com/seminar/';
@@ -210,6 +245,26 @@ export function seminarRegKey(sessionId, keyHash) {
 /** KV YouTube 連結 key（GM 開播前設定） */
 export function seminarYtKey(sessionId) {
   return `seminar:youtube-link:${sessionId}`;
+}
+
+/**
+ * 讀 GM 放進 KV 的觀看連結。只接受 https 的 YouTube 網址，其他一律當作沒設
+ * （打錯、多了換行、被放進別的網址，都不會送到客人手上）。
+ */
+export function cleanSeminarLink(raw) {
+  if (typeof raw !== 'string') return null;
+  const s = raw.trim();
+  if (!s || s.length > 200 || /\s/.test(s)) return null;
+  try {
+    const u = new URL(s);
+    if (u.protocol !== 'https:' || u.username || u.password || u.port) return null;
+    if (!['www.youtube.com', 'youtube.com', 'm.youtube.com', 'youtu.be'].includes(u.hostname)) return null;
+    return u.href;
+  } catch { return null; }
+}
+export async function getSeminarLink(kv, sessionId) {
+  if (!sessionId || typeof kv?.get !== 'function') return null;
+  try { return cleanSeminarLink(await kv.get(seminarYtKey(sessionId))); } catch { return null; }
 }
 
 /**
@@ -286,8 +341,7 @@ export function getSeminarIntroText(nowMs = Date.now()) {
   return `${lbl} 晚上 8 點，我們有一場免費線上研討會「${SEMINAR_TITLE}」，在 YouTube 播出。\n\n` +
     `會講怎麼從自己用 AI，走到擁有一支 AI 團隊。\n\n` +
     `想參加，按下面的「我要報名」就可以。\n\n` +
-    `按「我要報名」後，Think BIG（大想成業有限公司）會記下您的場次和編碼過的 LINE 識別碼，用來統計人數、提供觀看連結，場次結束 90 天後刪除。不按就不會報名。\n` +
-    `您的權利與完整說明：https://thinkbigtw.com/privacy`;
+    SEMINAR_NOTICE_TEXT;
 }
 
 /**
@@ -295,7 +349,7 @@ export function getSeminarIntroText(nowMs = Date.now()) {
  */
 export function getSeminarSignupText(sessionId) {
   const regUrl = seminarRegistrationUrl(sessionId);
-  return `報名好了！要拿觀看連結，請再傳「研討會連結」；我們不會主動傳訊息提醒。想取消就傳「取消報名」，這筆報名紀錄會刪除。\n` +
+  return `報名好了！場次是 ${seminarSessionLabel(sessionId)} 晚上 8 點。要拿觀看連結，請再傳「研討會連結」；我們不會主動傳訊息提醒。想取消就傳「取消報名」，這筆報名紀錄會刪除。\n` +
     regUrl;
 }
 
@@ -311,6 +365,9 @@ export function allSeminarSessions() {
   while (cur.getTime() <= lastMs) {
     sessions.push(cur.toISOString().slice(0, 10).replace(/-/g, ''));
     cur = new Date(cur.getTime() + 7 * 86400 * 1000);
+  }
+  for (const s of SEMINAR_RETIRED_SESSIONS) {
+    if (/^\d{8}$/.test(s) && !sessions.includes(s)) sessions.push(s);
   }
   return sessions;
 }
@@ -347,9 +404,7 @@ export function getSeminarLiveText(sessionId, link) {
  * GM 在開播前 put KV key: seminar:youtube-link:{sessionId}
  */
 export async function getSeminarLinkReply(kv, nowMs = Date.now()) {
-  async function fetchLink(sid) {
-    try { return sid && typeof kv?.get === 'function' ? await kv.get(seminarYtKey(sid)) : null; } catch { return null; }
-  }
+  const fetchLink = sid => getSeminarLink(kv, sid);
 
   // 狀態 1：播出中
   const liveSid = getLiveSession(nowMs);
@@ -423,6 +478,20 @@ export async function hashUserId(userId, pepper) {
   );
   const data = new TextEncoder().encode('line:uid:' + userId);
   const buf = await crypto.subtle.sign('HMAC', key, data);
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+/**
+ * 研討會報名紀錄專用的編碼：HMAC-SHA256(pepper, 'line:seminar:v1:' + userId)。
+ * 和客服用的 keyHash（'line:uid:'）分開，所以報名紀錄的編碼查不到 uidmap，
+ * 不能拿去 /line-push-answer 推播（LEX 2026-12-24 第 4 節第 6 點）。
+ * 沒有 pepper 就算不出來，也無法從編碼反推識別碼；但同一帳號永遠得到同一個編碼，仍屬個資。
+ */
+export async function seminarUserHash(userId, pepper) {
+  const key = await crypto.subtle.importKey(
+    'raw', new TextEncoder().encode(pepper), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']
+  );
+  const buf = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode('line:seminar:v1:' + userId));
   return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
 }
 
@@ -574,7 +643,7 @@ async function replyToLineWithQuickReply(token, replyToken, text, quickReplyItem
         messages: [{
           type: 'text',
           text: safeText,
-          quickReply: { items: [quickReplyItem] },
+          ...(quickReplyItem ? { quickReply: { items: [quickReplyItem] } } : {}),
         }],
       }),
     });
@@ -928,6 +997,46 @@ async function generateLineReply(messages, env) {
 }
 
 // ──────────────────────────────────────────────
+// 研討會：說明＋告知＋按鈕；按鈕報名
+// ──────────────────────────────────────────────
+
+/** 回研討會說明。有下一場才附「我要報名」按鈕，按鈕和個資告知一定在同一則。 */
+async function replySeminarIntro(token, replyToken, kv, nowMs) {
+  const nextSid = nextSeminarSession(nowMs);  // 播出中時已是下一場
+  const liveSid = getLiveSession(nowMs);
+  if (liveSid) {
+    const liveText = getSeminarLiveText(liveSid, await getSeminarLink(kv, liveSid));
+    if (!nextSid) { await replyToLine(token, replyToken, liveText); return; }
+    await replyToLineWithQuickReply(token, replyToken,
+      `${liveText}\n\n下一場 ${seminarSessionLabel(nextSid)} 也可以報名，按「我要報名」就好。\n\n${SEMINAR_NOTICE_TEXT}`,
+      seminarQuickReplyItem(nextSid));
+    return;
+  }
+  if (!nextSid) { await sendFlexReply(token, replyToken, SEMINAR_ENDED_TEXT, { maxButtons: 0 }); return; }
+  await replyToLineWithQuickReply(token, replyToken, getSeminarIntroText(nowMs), seminarQuickReplyItem(nextSid));
+}
+
+/**
+ * 按下「我要報名」。按鈕上的場次要等於現在開放報名的場次才寫入；
+ * 場次已經換了（按的是舊按鈕）就不寫，重新給一次說明、告知與新按鈕。
+ * 紀錄只有 key（場次＋報名專用編碼），值固定 '1'，到期日＝場次開播 +90 天。
+ */
+async function handleSeminarSignup(buttonSid, { token, replyToken, kv, userId, pepper, nowMs }) {
+  const sid = nextSeminarSession(nowMs);
+  if (!sid) { await sendFlexReply(token, replyToken, SEMINAR_ENDED_TEXT, { maxButtons: 0 }); return; }
+  if (buttonSid !== sid) { await replySeminarIntro(token, replyToken, kv, nowMs); return; }
+  try {
+    const kvKey = seminarRegKey(sid, await seminarUserHash(userId, pepper));
+    // 重複報名：已存在就不再寫（到期日不變），仍回確認
+    if (!(await kv.get(kvKey))) await kv.put(kvKey, '1', { expiration: seminarExpireAt(sid) });
+  } catch {
+    await sendFlexReply(token, replyToken, SEMINAR_SIGNUP_FAILED_TEXT, { maxButtons: 0 });
+    return;
+  }
+  await sendFlexReply(token, replyToken, getSeminarSignupText(sid), { maxButtons: 1 });
+}
+
+// ──────────────────────────────────────────────
 // 核心事件處理（內層，不含 event dedup）
 // ──────────────────────────────────────────────
 async function processEventInner(event, token, kv, env, ctx) {
@@ -951,8 +1060,9 @@ async function processEventInner(event, token, kv, env, ctx) {
     return;
   }
 
-  // message 事件（text/sticker/image 等）
-  if (type !== 'message') return;
+  // message 事件（text/sticker/image 等）；另外只收研討會「我要報名」按鈕的 postback，其他 postback 一律略過
+  const seminarPostbackSid = type === 'postback' ? parseSeminarPostback(event.postback?.data) : null;
+  if (type !== 'message' && !seminarPostbackSid) return;
   if (!userId) return;
 
   // P2: HMAC-SHA256 hash（pepper 必須設定，否則應在 handleLineWebhook 層已 503）
@@ -970,16 +1080,21 @@ async function processEventInner(event, token, kv, env, ctx) {
   }
 
   // 非文字 message（sticker/image）：標已讀後不進一步處理
-  if (event.message?.type !== 'text') return;
+  if (!seminarPostbackSid && event.message?.type !== 'text') return;
   if (!replyToken) return;
 
-  const rawText = event.message.text;
-  if (typeof rawText !== 'string' || !rawText.trim()) return;
-
-  const userText = sanitizeUserMessage(rawText).slice(0, 1200);
+  let userText = '';
+  if (!seminarPostbackSid) {
+    const rawText = event.message.text;
+    if (typeof rawText !== 'string' || !rawText.trim()) return;
+    userText = sanitizeUserMessage(rawText).slice(0, 1200);
+  }
 
   // P1: Timestamp check（拒絕 ±5 分鐘以外的 event）
   if (typeof event.timestamp === 'number' && Math.abs(event.timestamp - Date.now()) > 300000) return;
+
+  // 研討會按鈕：禮品客戶、身分查不到的都不處理（不回覆、不留紀錄、不送報告）
+  if (seminarPostbackSid && (isGift || profileFailed)) return;
 
   if (isGift) {
     const giftReportKey = 'giftreport:' + keyHash;
@@ -1018,8 +1133,25 @@ async function processEventInner(event, token, kv, env, ctx) {
     return;
   }
 
+  // 研討會「我要報名」按鈕：固定回覆，不寫 uidmap、不寫對話脈絡、不送報告
+  if (seminarPostbackSid) {
+    await handleSeminarSignup(seminarPostbackSid, { token, replyToken, kv, userId, pepper: env.LINE_HASH_PEPPER, nowMs });
+    return;
+  }
+
   // 6D: 記錄 uidmap，供 /line-push-answer 查找 userId
   ctx.waitUntil(kv.put('uidmap:' + keyHash, userId, { expirationTtl: 604800 }));
+
+  // 取消研討會報名：放在「已轉真人」之前，轉真人期間也刪得到；不寫 context、不送報告。
+  // 每一場都刪成功才回「已取消」，有一筆失敗就請客人再傳一次。
+  if (isSeminarCancelRequest(userText)) {
+    const regHash = await seminarUserHash(userId, env.LINE_HASH_PEPPER);
+    const results = await Promise.allSettled(
+      allSeminarSessions().map(s => kv.delete(seminarRegKey(s, regHash))));
+    const failed = results.some(r => r.status === 'rejected');
+    await sendFlexReply(token, replyToken, failed ? SEMINAR_CANCEL_FAILED_TEXT : SEMINAR_CANCEL_TEXT, { maxButtons: 0 });
+    return;
+  }
 
   // 私教等候／停止通知：放在「已轉真人」與 AI 之前，轉真人期間也回對。
   // 不寫 context、不送報告：不新增儲存，也不改變轉真人狀態。
@@ -1048,68 +1180,16 @@ async function processEventInner(event, token, kv, env, ctx) {
     return;
   }
 
-  // 研討會意圖（短觸發詞，不進 AI；比照 #904 固定回覆）
-  if (isSeminarIntent(userText)) {
-    const liveSid = getLiveSession(nowMs);
-    if (liveSid) {
-      // 播出中：先給直播連結，再附下一場報名資訊
-      let liveLink = null;
-      try { liveLink = await kv.get(seminarYtKey(liveSid)); } catch {}
-      const liveText = getSeminarLiveText(liveSid, liveLink);
-      const nextSid = nextSeminarSession(nowMs);  // 播出中時是下下場
-      const lexNotice = `\n\n按「我要報名」後，Think BIG（大想成業有限公司）會記下您的場次和編碼過的 LINE 識別碼，用來統計人數、提供觀看連結，場次結束 90 天後刪除。不按就不會報名。\n您的權利與完整說明：https://thinkbigtw.com/privacy`;
-      const appendText = nextSid
-        ? `\n\n下一場 ${seminarSessionLabel(nextSid)} 也可以報名，按「我要報名」就好。${lexNotice}`
-        : '';
-      await replyToLineWithQuickReply(token, replyToken, liveText + appendText, SEMINAR_QUICK_REPLY_ITEM);
-      return;
-    }
-    const introText = getSeminarIntroText(nowMs);
-    if (introText) {
-      await replyToLineWithQuickReply(token, replyToken, introText, SEMINAR_QUICK_REPLY_ITEM);
-    } else {
-      await sendFlexReply(token, replyToken, `「${SEMINAR_TITLE}」研討會系列已播完，請到 thinkbigtw.com/seminar/ 查看後續場次。`, { maxButtons: 0 });
-    }
+  // 研討會意圖（短觸發詞，不進 AI；比照 #904 固定回覆）。
+  // 客人自己打「我要報名」也走這裡：只回說明與按鈕，不留紀錄（按鈕才會報名）。
+  if (isSeminarIntent(userText) || isSeminarSignupConfirm(userText)) {
+    await replySeminarIntro(token, replyToken, kv, nowMs);
     return;
   }
 
-  // 研討會報名確認（quick reply 按鈕回傳「我要報名」）
-  if (isSeminarSignupConfirm(userText)) {
-    const sid = nextSeminarSession(nowMs);  // 播出中時 nextSeminarSession 已跳到下一場，正確
-    if (!sid) {
-      await sendFlexReply(token, replyToken, `「${SEMINAR_TITLE}」研討會系列已播完，請到 thinkbigtw.com/seminar/ 查看後續場次。`, { maxButtons: 0 });
-      return;
-    }
-    const kvKey = seminarRegKey(sid, keyHash);
-    // 重複報名：已存在就不再寫入（dedup），但仍回確認
-    const existing = await kv.get(kvKey).catch(() => null);
-    if (!existing) {
-      try {
-        await kv.put(kvKey, '1', { expiration: seminarExpireAt(sid) });
-      } catch {
-        // kv.put 失敗：告知用戶重試
-        await sendFlexReply(token, replyToken,
-          `剛剛沒有記錄成功，請再按一次「我要報名」，或直接填報名表：${seminarRegistrationUrl(sid)}`,
-          { maxButtons: 0 });
-        return;
-      }
-    }
-    const signupText = getSeminarSignupText(sid);
-    await sendFlexReply(token, replyToken, signupText, { maxButtons: 1 });
-    return;
-  }
-
-  // 研討會連結
+  // 研討會連結：純文字回覆（Flex 會把非官網網址拿掉，YouTube 連結送不到客人手上）
   if (isSeminarLinkRequest(userText)) {
-    const linkText = await getSeminarLinkReply(kv, nowMs);
-    await sendFlexReply(token, replyToken, linkText, { maxButtons: 1 });
-    return;
-  }
-
-  // 取消報名：刪除此帳號所有場次紀錄，全部完成後才回覆
-  if (isSeminarCancelRequest(userText)) {
-    await Promise.all(allSeminarSessions().map(s => kv.delete(seminarRegKey(s, keyHash)).catch(() => null)));
-    await sendFlexReply(token, replyToken, SEMINAR_CANCEL_TEXT, { maxButtons: 0 });
+    await replyToLine(token, replyToken, await getSeminarLinkReply(kv, nowMs));
     return;
   }
 
