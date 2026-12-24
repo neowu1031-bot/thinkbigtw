@@ -7,6 +7,13 @@ bad=[]
 src=(ROOT/'assets/seminar-schedule.js').read_text()
 first,last=(re.search(rf"var {k} = '(\d{{8}})'",src)[1] for k in ('FIRST','LAST'))
 iso=lambda s:f'{s[:4]}-{s[4:6]}-{s[6:]}'
+def check_form(f,s,needs):
+    # 送出元件：要有真的 <script src>、檔案存在、場次檔排在表單程式前面（12/24 首頁漏載，報名表送不出去）
+    got=[x.split('?')[0] for x in re.findall(r'<script\b[^>]*\bsrc="([^"]+)"',re.sub(r'(?s)<!--.*?-->','',s))]
+    for need in needs:
+        if need not in got:bad.append(f'{f}: 沒載入 {need}（報名表會送不出去）')
+        elif not (ROOT/need.lstrip('/')).is_file():bad.append(f'{f}: {need} 檔案不存在')
+    if all(n in got for n in needs) and [got.index(n) for n in needs]!=sorted(got.index(n) for n in needs):bad.append(f'{f}: 送出元件載入順序錯誤')
 for f in ('seminar/index.html','en/seminar/index.html'):
     s=(ROOT/f).read_text()
     g=json.loads(re.search(r'(?s)<script type="application/ld\+json">(.*?)</script>',s)[1])['@graph']
@@ -16,13 +23,13 @@ for f in ('seminar/index.html','en/seminar/index.html'):
     faq=next(n for n in g if n['@type']=='FAQPage')
     shown=[(q,a) for q,a in re.findall(r'<summary>([^<]*)</summary>\s*<p>([^<]*)</p>',s)]
     if shown!=[(q['name'],q['acceptedAnswer']['text']) for q in faq['mainEntity']]:bad.append(f'{f}: FAQPage 和畫面上的問答不同')
-    if '/assets/seminar-schedule.js' not in s:bad.append(f'{f}: 沒載入 seminar-schedule.js')
+    check_form(f,s,('/nav.js','/assets/tb-intake-outbox.js','/assets/seminar-schedule.js','/seminar/seminar.js'))
 home=(ROOT/'index.html').read_text()
-for need in ('/assets/seminar-schedule.js','/assets/tb-intake-outbox.js'):
-    if need not in home:bad.append(f'index.html: 沒載入 {need}（首頁報名表會送不出去）')
+check_form('index.html',home,('/assets/tb-intake-outbox.js','/assets/seminar-schedule.js'))
 last_start=iso(last)+'T20:00:00+08:00'
 if home.count(f'data-seminar-expiry="{last_start}"')!=1:bad.append('index.html: 報名區塊的截止時間不是最後一場')
 if (ROOT/'nav.js').read_text().count(f"new Date('{last_start}')")!=2:bad.append('nav.js: 公告或彈窗的截止時間不是最後一場')
+if "s.src = '/assets/tb-intake-outbox.js'" not in (ROOT/'nav.js').read_text():bad.append('nav.js: 沒載入 tb-intake-outbox.js（彈窗報名會送不出去）')
 # 任何頁面都不准寫死「首場 日期」或第一場日期（結構化資料、隱私權政策除外）
 stale=re.compile(r'首場[ ：:]*(?:20\d\d/)?\d{1,2}/\d{1,2}|first session,? (?:on )?[A-Z][a-z]{2} \d|[A-Z][a-z]{2} \d{1,2} first session')
 for p in [*ROOT.rglob('*.html'),ROOT/'nav.js',ROOT/'seminar/seminar.js',ROOT/'llms.txt']:
