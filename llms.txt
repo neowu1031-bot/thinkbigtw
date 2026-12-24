@@ -58,6 +58,9 @@ Think BIG 的服務由 TB FRAME（Assess／Build／Validate／Operate）串起�
 
 
 ## 問答圖書館（企業 AI）
+- [老闆叫我導入 AI，第一步要做什麼？](https://thinkbigtw.com/library/qa/boss-asked-me-to-adopt-ai/)
+- [中小企業導入 AI，哪個流程先做比較好？](https://thinkbigtw.com/library/qa/which-process-to-use-ai-first/)
+- [AI 研討會怎麼挑？報名前先看 6 件事](https://thinkbigtw.com/library/qa/how-to-choose-ai-webinar/)
 - [Library｜報導・問答圖書館](https://thinkbigtw.com/library/)：Think BIG NEWS 產業報導與問答圖書館（Q&A Library），AI 導入相關正確答案的整理集
 - [熊好學｜BearSay Mandarin 問答總覽](https://thinkbigtw.com/library/qa/bearsay/)：台灣華語、注音、繁體字的學習問答與品牌資料（中文）
 - [BearSay Mandarin Q&A Overview (English)](https://thinkbigtw.com/en/qa/bearsay/)：Taiwan Mandarin, zhuyin and Traditional characters
@@ -127,6 +130,9 @@ Think BIG 的服務由 TB FRAME（Assess／Build／Validate／Operate）串起�
 
 
 ## Q&A Library (Enterprise AI)
+- [My Boss Asked Me to Bring In AI. What Do I Do First?](https://thinkbigtw.com/en/qa/boss-asked-me-to-adopt-ai/)
+- [Which Process Should a Small Business Use AI for First?](https://thinkbigtw.com/en/qa/which-process-to-use-ai-first/)
+- [How Do You Choose an AI Webinar? Six Things to Check First](https://thinkbigtw.com/en/qa/how-to-choose-ai-webinar/)
 - [Q&A Library — Enterprise AI Security & Local LLMs](https://thinkbigtw.com/en/qa/)
 - [What Are the Risks When Employees Paste Company Data into ChatGPT, and How Should a Company Manage It?](https://thinkbigtw.com/en/qa/employees-chatgpt-company-data/)
 - [What Hardware Does a Company Need to Run a Local LLM, and How Much GPU Memory?](https://thinkbigtw.com/en/qa/local-llm-hardware-sizing/)
