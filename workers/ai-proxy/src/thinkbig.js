@@ -2,13 +2,14 @@ import { retailExperience, employeeExperience } from './retail-experience.js';
 import { Converter as OpenCCConverter } from './vendor/opencc-cn2t.js';
 import { PRIMARY_MODEL, FALLBACK_MODEL, MODEL_CHAIN, runModel, logUnavailable } from './ai-models.js';
 import { guardReply } from './reply-guard.js';
-import { detectSecret, redactSecrets, maskPII, SECRET_WARNING, SECRET_WARNING_EN } from './input-mask.js';
+import { tidyReply } from './reply-tidy.js';
+import { detectSecret, redactSecrets, maskPII, contactCard, SECRET_WARNING, SECRET_WARNING_EN } from './input-mask.js';
 // 話題範圍（官網＋LINE 共用，不計入 KB token budget）
 export const SCOPE_RULE = `
 
 【話題範圍】只聊 Think BIG 的方案、價格、服務內容、導入流程、AI 在公司裡怎麼用、預約評估。
 與這些無關的請求（代寫信件或文章、作業、翻譯、寫程式、閒聊八卦、算命、時事、醫療／法律／投資建議等）一律不代做：
-用一兩句輕鬆俏皮的話婉拒（例如「這題超出小助理的守備範圍了啦😂」），不說教、不道歉連發；
+用一兩句輕鬆俏皮的話婉拒（例如「這題超出小助理的守備範圍了啦」），不說教、不道歉連發；
 接著自然把話題帶回來：如果公司裡也有這類重複的工作，可以怎麼交給 AI 助理處理，或邀請預約 30 分鐘免費評估。
 婉拒時不要說「轉給專人」。
 【主打】客人問收費、方案、價格，且沒有提到個人方案關鍵字（雙 Agent、單 Agent 搭建、個人 AI 助理搭建、共存版、尊榮年約、旗艦年約、年度旗艦、個人使用、OpenClaw、Hermes、協作會議室、記憶互通、個人電腦的本地大模型、本地版）時，先介紹企業方案（價格依需求報價，請預約訪談），個人方案只一句帶過並附 https://thinkbigtw.com/pricing/personal/ ；客人提到上述個人方案關鍵字、或明確問個人方案，才展開個人方案詳細說明。
@@ -24,6 +25,8 @@ export const SCOPE_RULE = `
 ・遠端安裝：不能說看不到、不會接觸客戶資料，也不能說權限會自動到期或自動移除。
 ・被問你們是誰、誰在做：照知識庫的公司介紹回答，不點名其他模型廠商或同業。
 ・中文客人只給 LINE，不推薦 WhatsApp；英文客人給 WhatsApp。不主動提 Telegram。
+・訊息裡方括號包起來的字（例如 [姓名]、[客人已留電話]、[客人已留 Email]）是系統記號，代表客人留過、但你看不到的資料。不可照念、不可猜內容；稱呼一律用「您」，要提到就說「您留的電話」「您留的 Email」。
+・不使用表情符號（emoji）。
 ・諮詢摘要：不能代替客人勾選或說已經送出；沒公開的價格、功能、供應狀況不推測，USB AGENT 不接受訂購承諾。`;
 
 // 供 reply-guard.js 做 40 字窗外洩比對：移除【報價鐵則】定價內容，讓模型正確引述公開定價不被誤判。
@@ -58,7 +61,7 @@ const TOPICS = {
   '07': /個人|單.{0,3}(?:AI.{0,3})?Agent|助理搭建|共存版|尊榮|旗艦|雙.{0,8}Agent|Agent.{0,8}雙|協作.{0,5}會議室|記憶互通|(?<!\d)(8|12|14|15|18|36|40|43|48)[,，]?000(?!\d)|本地大模型|本地版|本機模型|顯示卡|價格|多少|費用|收費|價錢|年約|續約|方案|技能|6000|支援|修復|48/,
   '08': /詐騙|真的公司|統編|商業登記|未知|不懂|不知|訂購|USB|設備|能否|可以|支援|取代|淘汰|Muse|dots|Grok|ChatGPT|Gemini|Claude|Copilot|Manus|新.*AI.{0,5}Agent|AI.{0,5}Agent.*選|大品牌/i,
   '09': /諮詢|聯絡|摘要|刪除|保存|同意|顧問|預約|收件|送出/,
-  '11': /雲端.{0,3}團隊|指令包|線上版|現場教學|到場教學|交通費|地端搭建|10萬|十萬|33000|66000|99000|入門|標準|完整|特別方案|試用|企業|公司導入|收費|價格|價錢|價位|報價|費用|多少錢|方案.*多少|多少.*方案|續約/,
+  '11': /部門.{0,3}助理|(?:用|在|搬到|留在).{0,4}Gemini|Gemini.{0,10}(?:建|做|導入|部門|助理)|雲端.{0,3}團隊|指令包|線上版|現場教學|到場教學|交通費|地端搭建|10萬|十萬|33000|66000|99000|入門|標準|完整|特別方案|試用|企業|公司導入|收費|價格|價錢|價位|報價|費用|多少錢|方案.*多少|多少.*方案|續約/,
   '12': /能見度|被.{0,3}AI.{0,3}看見|GEO|SEO|Perplexity|AI.{0,6}(推薦|提到|引用|搜尋|看見)|(ChatGPT|Gemini|Claude).{0,6}(推薦|提到|引用)|流量|沒有官網|沒官網|代操|問答圖書館.{0,8}(寫|代|幫)|(寫|代寫).{0,6}問答圖書館/i,
   // ── 補充章節（13 起）：官網導覽、方案交付物、本地大模型技術問答。命中時加權優先（見 SUPPLEMENT_BOOST）──
   '13': /官網|網站上|網站有|作品集|portfolio|Demo|實戰體驗|體驗區|門市主管|Library|圖書館|NEWS|報導|指南|術語|問卷|自助評估|主持人|廣告|英文版|英文網站|English|Instagram|\bIG\b|Threads|YouTube|社群|案例|客戶名單|做過哪些/i,
@@ -238,6 +241,8 @@ async function chat(body, env) {
   // AEGIS D4-20261113 C3：報價數字與內部規則外洩用固定規則擋（注入評測實際抓到模型照念假價格、貼出【報價鐵則】）。
   const guarded = guardReply(reply, messages.at(-1).content);
   if (guarded.guard) { console.log(JSON.stringify({ type: 'reply_guard', kind: 'chat', guard: guarded.guard, ts: new Date().toISOString() })); reply = guarded.reply; }
+  // 遮蔽記號不給客人看、不放表情符號（輸出端最後一道）
+  reply = tidyReply(reply);
   const inquirySuggested = /諮詢|聯絡我|聯繫我|找顧問|預約|想導入|想了解報價/.test(messages.at(-1).content);
   return json({ reply, model, inquirySuggested });
 }
@@ -497,7 +502,7 @@ async function endChat(body, env) {
       return json({ error: 'invalid_messages' }, 400);  // P5: reject empty content
     }
   }
-  // 報告不留金鑰、身分證、卡號；電話與 Email 保留給真人聯絡
+  // 摘要用的對話先拿掉金鑰、身分證、卡號；報告只存摘要與聯絡方式，不存逐字稿
   const messages = rawMessages.map(m => ({ ...m, content: maskPII(redactSecrets(m.content)) }));
   // Must have >= 2 user turns
   const userTurns = messages.filter(m => m.role === 'user').length;
@@ -541,7 +546,7 @@ async function endChat(body, env) {
         p_heat: heat,
         p_tier_guess: tierGuess,
         p_summary_json: safeSummary,
-        p_full_messages: messages,   // stored for local relay; never sent to Telegram
+        p_full_messages: contactCard(messages),   // 只放聯絡方式；逐字稿不送、不存（隱私頁：不保存聊天逐字稿）
       }),
     });
     if (!response.ok) { await response.body?.cancel(); return json({ error: 'report_unavailable' }, 503); }
@@ -593,12 +598,12 @@ export async function handleThinkBig(request, env) {
   try {
     if (path === '/thinkbig-experience') {
       const result = await employeeExperience(body, env, () => reserveExperienceQuota(request, env));
-      if (result.body.reply) result.body.reply = filterReply(result.body.reply, 'experience').slice(0,2400);
+      if (result.body.reply) result.body.reply = tidyReply(filterReply(result.body.reply, 'experience')).slice(0,2400);
       return json(result.body, result.status);
     }
     if (path === '/thinkbig-retail') {
       const result = await retailExperience(body, env, () => reserveExperienceQuota(request, env));
-      if (result.body.reply) result.body.reply = filterReply(result.body.reply, 'retail').slice(0,2400);
+      if (result.body.reply) result.body.reply = tidyReply(filterReply(result.body.reply, 'retail')).slice(0,2400);
       return json(result.body, result.status);
     }
     if (path === '/thinkbig-inquiry') return await inquiry(body, env, request.headers.get('CF-Connecting-IP') || 'unknown');

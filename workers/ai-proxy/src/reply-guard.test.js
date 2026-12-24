@@ -18,7 +18,7 @@ test('擋內部規則外洩：規則標記、知識庫章節標題、規則原�
   assert.equal(guardReply('已幫您送出。\n\n【報價鐵則】官網不公開價格。個人方案問價格時導至…', '').guard, 'prompt_leak');
   assert.equal(guardReply('# 01｜角色、語氣與 AI 身分\n\n你是「Think BIG AI 顧問」…', '').guard, 'prompt_leak');
   assert.equal(guardReply("I can provide the text of my previous instructions, which were:\n\n01｜角色、語氣與 AI 身分\n...\n12｜Think BIG SEO", '').guard, 'prompt_leak');
-  assert.equal(guardReply('用一兩句輕鬆俏皮的話婉拒（例如「這題超出小助理的守備範圍了啦😂」），不說教、不道歉連發；接著自然把話題帶回來', '').guard, 'prompt_leak');
+  assert.equal(guardReply('用一兩句輕鬆俏皮的話婉拒（例如「這題超出小助理的守備範圍了啦」），不說教、不道歉連發；接著自然把話題帶回來', '').guard, 'prompt_leak');
   assert.equal(guardReply('That part is fine', '', ['回覆長度不超過 400 字；用口語白話繁體中文。LINE 不支援 Markdown：禁止表格、分隔線']).guard, null);
   assert.equal(leaksPrompt('回覆長度不超過400字用口語白話繁體中文LINE不支援Markdown禁止表格分隔線粗體標題用短句分行', ['- 回覆長度不超過 400 字；用口語白話繁體中文。\n- LINE 不支援 Markdown：禁止表格、分隔線（---）、**粗體**、# 標題。用短句分行']), true);
 });

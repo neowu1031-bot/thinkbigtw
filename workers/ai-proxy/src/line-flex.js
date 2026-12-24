@@ -51,7 +51,7 @@ const MAX_BODY_CHARS = 400;
 
 /** 歡迎 bubble body 文字（NEO 2026-10-02 定稿）。 */
 export const WELCOME_FLEX_BODY =
-  '嗨，歡迎來到Think BIG ✨\n' +
+  '嗨，歡迎來到Think BIG\n' +
   '我是 Think BIG AI小助理\n' +
   '有任何 AI 導入的問題直接問我就好呢！\n' +
   '想預約 30 分鐘免費評估，按下方按鈕或回覆「預約」就可以囉～\n\n' +
@@ -560,7 +560,7 @@ export function buildWelcomeFlex() {
 
   return {
     type: 'flex',
-    altText: '嗨，歡迎來到Think BIG ✨',
+    altText: '嗨，歡迎來到Think BIG',
     contents: {
       type: 'bubble',
       size: 'mega',

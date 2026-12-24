@@ -7,6 +7,10 @@
  *     maskPII()       遮身分證／居留證號、信用卡號
  *   第二層（只在送進 AI 的那一刻做，見 ai-models.js runModel）
  *     maskForAI()     再遮電話、Email、LINE ID、自報的姓名
+ *   報告（存進資料庫給真人看的那一份）
+ *     contactCard()   只留客人留下的聯絡方式，不留對話逐字稿
+ *   回覆（AI 的回答送給客人之前）
+ *     stripMaskLabels() 把 AI 照念出來的遮蔽記號拿掉
  *
  * 電話與 Email 不在第一層遮：客人留聯絡方式給真人的流程（報告、hasContact）要看得到。
  * 沒有自報句型的單獨人名（例如整句只有「王小明」）規則認不出來，不保證遮到。
@@ -95,10 +99,17 @@ const CARD_RULES = [
   [/^3(?:0|6|8|9)/, [14]], [/^35/, [16]], [/^6/, [16, 19]],
 ];
 
-/** 一串「數字＋空格／連字號」裡找卡號；後面接著有效期限或安全碼也找得到。 */
+// 前面寫明是訂單、發票這類編號，而且沒提到卡：不當成卡號（16 碼流水號有一成會剛好通過 Luhn）。
+const ORDER_HINT = /(?:訂單|單號|編號|序號|交易|物流|貨號|發票|order|invoice|tracking)[^0-9]{0,8}$/i;
+const CARD_HINT = /卡|card|visa|master|jcb|amex/i;
+const INVOICE_HINT = /(?:發票|收據|invoice|receipt)[^0-9A-Za-z]{0,8}$/i;
+const before = (n, at, len = 16) => n.slice(Math.max(0, at - len), at);
+
+/** 一串「數字＋空格／連字號／點／斜線／底線」裡找卡號；後面接著有效期限或安全碼也找得到。 */
 function cardRanges(n) {
   const out = [];
-  for (const run of n.matchAll(/(?<![A-Za-z0-9])\d(?:[\s-]{0,3}\d){12,}/g)) {
+  // 前面緊接英文字通常是編號（例如訂單 TB…），只有 visa、card 這類字後面才算卡號。
+  for (const run of n.matchAll(/(?:(?<![A-Za-z0-9])|(?<=visa|card|jcb|amex|master))\d(?:[\s./_-]{0,3}\d){12,}/gi)) {
     const at = [];   // 每個數字在原文的位置
     for (let i = 0; i < run[0].length; i++) if (/\d/.test(run[0][i])) at.push(run.index + i);
     for (let i = 0; i + 13 <= at.length; i++) {
@@ -111,6 +122,8 @@ function cardRanges(n) {
         if (last + 1 < at.length && at[last + 1] === at[last] + 1) continue;   // 要剛好停在一組數字的結尾
         const digits = at.slice(i, last + 1).map(p => n[p]).join('');
         if (_looksLikeSafe(digits) || !_luhn(digits)) continue;
+        const lead = before(n, at[i]);
+        if (ORDER_HINT.test(lead) && !CARD_HINT.test(lead)) continue;
         out.push([at[i], at[last] + 1, '[已遮蔽：付款資訊]']);
         i = last;
         break;
@@ -125,8 +138,10 @@ export function maskPII(text) {
   if (typeof text !== 'string') return text;
   const n = fold(text);
   const ranges = cardRanges(n);
-  // 身分證 [字母][1289]＋8 碼；舊式居留證 [字母][A-D]＋8 碼
-  for (const m of n.matchAll(/(?<![A-Za-z0-9])[A-Za-z][ -]?[1289A-Da-d]\d{8}(?!\d)/g)) {
+  // 身分證 [字母][1289]＋8 碼（中間可有空格或連字號）；舊式居留證 [字母][A-D]＋8 碼。前面緊接「ID」也算。
+  for (const m of n.matchAll(/(?:(?<![A-Za-z0-9])|(?<=id))[A-Za-z][ -]?(?:[1289](?:[ -]?\d){8}|[A-D]\d{8})(?!\d)/gi)) {
+    // 兩個字母＋8 碼跟發票號碼同一個樣子：前面寫明是發票就不遮。
+    if (/^[A-Za-z][ -]?[A-Za-z]/.test(m[0]) && INVOICE_HINT.test(before(n, m.index))) continue;
     ranges.push([m.index, m.index + m[0].length, '[已遮蔽：身分證]']);
   }
   return replaceRanges(text, ranges);
@@ -137,9 +152,15 @@ export function maskPII(text) {
 // ──────────────────────────────────────────────
 const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+/g;
 const PHONES = [
-  /(?<![\d])(?:\+?886[ .-]{0,2}\(?0?\)?|0)[ .-]?9(?:[ .-]{0,2}\d){8}(?!\d)/g,                                  // 手機
-  /(?<![\d])(?:\+?886[ .-]{0,2}\(?0?\)?[ .-]?|\(?0)[2-8](?:[ .()-]{0,2}\d){7,8}(?!\d)/g,                     // 市話
+  /(?<![\d])(?:(?:\+|00)?886[ .-]{0,2}\(?0?\)?|0)[ .-]?9(?:[ .-]{0,2}\d){8}(?!\d)/g,                           // 手機
+  /(?<![\d])\(?09\d{2}\)?(?:\s?[-/_*.,、]\s?|\s)?\d{3}(?:\s?[-/_*.,、]\s?|\s)?\d{3}(?!\d)/g,                  // 手機：括號、斜線、底線等分隔（只認 4-3-3，日期不會中）
+  /(?<![\d])(?:(?:\+|00)?886[ .-]{0,2}\(?0?\)?[ .-]?|\(?0)[2-8](?:[ .()-]{0,2}\d){7,8}(?!\d)/g,              // 市話
   /(?<![\d])\+\d{1,3}(?:[ .()-]{0,2}\d){7,12}(?!\d)/g,                                                         // 其他國碼
+  /(?<![\dA-Za-z-])(?:\+?1[ .-]?)?(?:\([2-9]\d{2}\)[ .-]?|[2-9]\d{2}[ .-])\d{3}[ .-]\d{4}(?!\d)/g,              // 美加：沒有加號的 3-3-4（一定要有分隔）
+];
+// 沒有區碼的市話：8 碼容易跟日期、統編撞，前面有「電話」這類字才算。
+const LOCAL_PHONES = [
+  /((?:電話|市話|專線|tel|phone)[^\d\n]{0,6})(\d{4}[ -]?\d{4})(?!\d)/gi,
 ];
 const LINE_IDS = [
   /(LINE\s*(?:(?:ID|帳號)\s*(?:是|為|[:=])?|[:=])\s*)(@?[A-Za-z0-9][\w.-]{3,})/gi,
@@ -177,6 +198,7 @@ export function maskForAI(text, { names = true } = {}) {
   };
   pass(EMAIL, '[客人已留 Email]');
   for (const re of PHONES) pass(re, '[客人已留電話]');
+  for (const re of LOCAL_PHONES) pass(re, '[客人已留電話]', 2);
   for (const re of LINE_IDS) pass(re, '[客人已留 LINE ID]', 2);
   if (names) for (const re of NAMES) pass(re, '[姓名]', 2);
   return out;
@@ -185,6 +207,54 @@ export function maskForAI(text, { names = true } = {}) {
 /** 系統提示不動，其餘每一則（含歷史）都遮。不改到傳入的陣列。 */
 export function maskMessagesForAI(messages, opts) {
   return messages.map(m => m.role === 'system' ? m : { ...m, content: maskForAI(m.content, opts) });
+}
+
+// ──────────────────────────────────────────────
+// 報告：只留聯絡方式，不留逐字稿
+// ──────────────────────────────────────────────
+
+/**
+ * 從客人說的話裡找出聯絡方式（電話、Email、LINE ID、自報的稱呼）。只看 role === 'user'。
+ * @returns {{ phones: string[], emails: string[], lineIds: string[], names: string[] }}
+ */
+export function extractContacts(messages) {
+  const found = { phones: [], emails: [], lineIds: [], names: [] };
+  const add = (list, v) => { v = v.trim().slice(0, 80); if (v && !isOwnContact(v) && !list.includes(v) && list.length < 5) list.push(v); };
+  for (const m of Array.isArray(messages) ? messages : []) {
+    if (!m || m.role !== 'user' || typeof m.content !== 'string') continue;
+    let n = fold(maskPII(redactSecrets(m.content)));
+    const take = (re, list, group = 0) => {
+      const ranges = [];
+      for (const x of n.matchAll(re)) {
+        const start = x.index + (group ? x[1].length : 0);
+        const value = group ? x[2] : x[0];
+        add(list, value);
+        ranges.push([start, start + value.length, ' ']);
+      }
+      n = replaceRanges(n, ranges);   // 找到的先拿掉，同一段不會被下一條規則再算一次
+    };
+    take(EMAIL, found.emails);
+    for (const re of PHONES) take(re, found.phones);
+    for (const re of LOCAL_PHONES) take(re, found.phones, 2);
+    for (const re of LINE_IDS) take(re, found.lineIds, 2);
+    for (const re of NAMES) take(re, found.names, 2);
+  }
+  return found;
+}
+
+/**
+ * 給真人看的報告只放這一張「聯絡方式」，不放對話逐字稿（隱私頁：不保存聊天逐字稿）。
+ * 沒留聯絡方式就回空陣列。格式沿用 [{ role, content }]，資料庫欄位與本機轉送程式不用改。
+ */
+export function contactCard(messages) {
+  const c = extractContacts(messages);
+  const parts = [];
+  if (c.names.length) parts.push('稱呼 ' + c.names.join('、'));
+  if (c.phones.length) parts.push('電話 ' + c.phones.join('、'));
+  if (c.emails.length) parts.push('Email ' + c.emails.join('、'));
+  if (c.lineIds.length) parts.push('LINE ID ' + c.lineIds.join('、'));
+  if (!parts.length) return [];
+  return [{ role: 'user', content: '客人留下的聯絡方式（系統從對話擷取；對話逐字稿不保存）：' + parts.join('；') }];
 }
 
 // ──────────────────────────────────────────────

@@ -1,4 +1,5 @@
 import { handleThinkBig } from './thinkbig.js';
+import { maskForAI, maskMessagesForAI } from './input-mask.js';
 import { withAiBudget, laneForPath, LANE_CUSTOMER } from './ai-budget.js';
 export { AiBudget } from './ai-budget.js';
 import { handleLineWebhook, handleLinePushAnswer, handleLineScheduled } from './line-webhook.js';
@@ -253,16 +254,18 @@ async function handleChat(request, env) {
   let reply = '';
   let modelUsed = 'llama-3.3-70b';
 
+  // 舊的 /chat 路徑也一樣：電話、Email、姓名、證件、卡號、金鑰遮掉才送 AI。
+  const safeMessages = maskMessagesForAI(messages.map(({ role, content }) => ({ role, content })));
   try {
     const aiRes = await env.AI.run('@cf/meta/llama-3.3-70b-instruct-fp8-fast', {
-      messages: [{ role: 'system', content: systemPrompt }, ...messages],
+      messages: [{ role: 'system', content: systemPrompt }, ...safeMessages],
       max_tokens: 600,
     });
     reply = aiRes.response || '';
   } catch (err) {
     try {
       const aiRes = await env.AI.run('@cf/meta/llama-3-8b-instruct', {
-        messages: [{ role: 'system', content: systemPrompt }, ...messages],
+        messages: [{ role: 'system', content: systemPrompt }, ...safeMessages],
         max_tokens: 500,
       });
       reply = aiRes.response || '';
@@ -1491,7 +1494,8 @@ async function handleIndustryDesign(request, env){
   if (request.method === 'OPTIONS') return new Response(null, { headers: CORS_HEADERS });
   try{
     const body = await request.json().catch(()=>({}));
-    const industry = (body && body.industry || '').trim();
+    // 這一欄會直接放進給 AI 的提示：先遮個資與金鑰，並限制長度。
+    const industry = maskForAI(String(body && body.industry || '').trim().slice(0, 200));
     if (!industry) return jsonResponse({ error: 'industry required' }, 400);
     const cacheKey = industry.toLowerCase();
     if (_industryCache.has(cacheKey)) return jsonResponse(_industryCache.get(cacheKey));
