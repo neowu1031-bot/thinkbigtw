@@ -45,6 +45,8 @@ import {
   SEMINAR_LIVE_FALLBACK_URL,
   SEMINAR_CANCEL_TEXT,
   SEMINAR_QUICK_REPLY_ITEM,
+  SEMINAR_WEEKDAY,
+  SEMINAR_HOUR,
 } from './line-webhook.js';
 
 // ─── helpers ──────────────────────────────────
@@ -402,6 +404,31 @@ test('allSeminarSessions: all 7-day intervals', () => {
 // ──────────────────────────────────────────────
 // cancel handler: deletes ALL sessions (LEX §4 item 4)
 // ──────────────────────────────────────────────
+// ──────────────────────────────────────────────
+// SSOT cross-check: line-webhook.js constants must match assets/seminar-schedule.js
+// ──────────────────────────────────────────────
+import {
+  SEMINAR_FIRST   as SCHED_FIRST,
+  SEMINAR_LAST    as SCHED_LAST,
+  SEMINAR_WEEKDAY as SCHED_WEEKDAY,
+  SEMINAR_HOUR    as SCHED_HOUR,
+} from '../../../assets/seminar-schedule.js';
+
+test('SSOT: SEMINAR_FIRST matches assets/seminar-schedule.js', () => {
+  assert.equal(SEMINAR_FIRST, SCHED_FIRST, 'SEMINAR_FIRST mismatch — update line-webhook.js or assets/seminar-schedule.js');
+});
+test('SSOT: SEMINAR_LAST matches assets/seminar-schedule.js', () => {
+  assert.equal(SEMINAR_LAST, SCHED_LAST, 'SEMINAR_LAST mismatch — update line-webhook.js or assets/seminar-schedule.js');
+});
+test('SSOT: SEMINAR_WEEKDAY matches assets/seminar-schedule.js', () => {
+  assert.equal(SEMINAR_WEEKDAY, SCHED_WEEKDAY,
+    'SEMINAR_WEEKDAY mismatch — update line-webhook.js or assets/seminar-schedule.js');
+});
+test('SSOT: SEMINAR_HOUR matches assets/seminar-schedule.js', () => {
+  assert.equal(SEMINAR_HOUR, SCHED_HOUR,
+    'SEMINAR_HOUR mismatch — update line-webhook.js or assets/seminar-schedule.js');
+});
+
 test('cancel deletes all sessions — not just live+next', async () => {
   // 在 12/30 播出中時，分別替 12/30、1/6 兩場存好 KV 記錄
   const kv = makeKv();
