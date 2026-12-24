@@ -1873,14 +1873,19 @@ test('loading — 要求真人時不顯示輸入中（固定文字立即回）',
 
 test('loading — LINE API 卡住時 2 秒逾時放棄，AI 回覆照送', async () => {
   const t0 = Date.now();
-  const { res, log } = await runLoadingCase({
-    message: { type: 'text', text: '方案怎麼選' }, userId: 'U_loading_hang', displayName: '一般用戶',
-    env: makeLoadingEnv(),
-    loadingImpl: () => new Promise(() => {}),   // 由下方 signal 中止
-  });
-  assert.equal(res.status, 200);
-  assert.ok(log.replied, 'loading 卡住時 AI 回覆仍應送出');
-  assert.ok(Date.now() - t0 < 6000, '不可無限等待');
+  // Node 22 的 AbortSignal.timeout 計時器不會撐住事件迴圈：沒有別的計時器時，整個測試檔會在這裡被取消
+  //（GitHub Actions 用 Node 22）。放一個一般計時器撐到逾時觸發，測完就清掉。
+  const keepAlive = setTimeout(() => {}, 10000);
+  try {
+    const { res, log } = await runLoadingCase({
+      message: { type: 'text', text: '方案怎麼選' }, userId: 'U_loading_hang', displayName: '一般用戶',
+      env: makeLoadingEnv(),
+      loadingImpl: () => new Promise(() => {}),   // 由下方 signal 中止
+    });
+    assert.equal(res.status, 200);
+    assert.ok(log.replied, 'loading 卡住時 AI 回覆仍應送出');
+    assert.ok(Date.now() - t0 < 6000, '不可無限等待');
+  } finally { clearTimeout(keepAlive); }
 });
 
 
