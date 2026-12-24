@@ -10,6 +10,8 @@
 //   主力 Llama 3.3 70B（Meta，美國）：事實題全對、最精簡、最快（精簡知識庫 p50 2.4 秒；整份核心知識庫 p50 5.6 秒）。
 //   備援 Mistral Small 3.1 24B（Mistral，法國）：事實題全對，略囉嗦。
 //   gpt-oss-120b 不採用：p50 11.5 秒、最慢 31 秒（超過時限）、20 題有 1 題整段輸出「!!!!」、愛畫表格、會自己補不存在的服務內容。
+import { maskMessagesForAI } from './input-mask.js';
+
 export const PRIMARY_MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
 export const FALLBACK_MODEL = '@cf/mistralai/mistral-small-3.1-24b-instruct';
 export const MODEL_CHAIN = [PRIMARY_MODEL, FALLBACK_MODEL];
@@ -88,6 +90,8 @@ export function logUnavailable(kind) {
 export async function runModel(env, model, messages, { max_tokens, temperature, timeoutMs, kind = 'chat' }) {
   let timer;
   const controller = new AbortController();
+  // 客人的電話、Email、姓名、證件、卡號、金鑰在這裡遮掉才送出；LINE、官網、摘要都經過這一個出口。
+  messages = maskMessagesForAI(messages);
   try {
     if (CHINA_VENDOR.test(model)) throw new Error('blocked_model');
     const result = await Promise.race([
