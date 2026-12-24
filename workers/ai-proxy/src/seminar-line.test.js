@@ -395,8 +395,8 @@ test('cleanSeminarLink: 只收 https 的 YouTube 網址', () => {
     assert.equal(cleanSeminarLink(bad), null, JSON.stringify(bad));
   }
 });
-test('SEMINAR_NOTICE_TEXT: 與 LEX 定稿一致（公司名、場次、編碼、用途、90 天、不按不報名、權利連結）', () => {
-  assert.ok(SEMINAR_NOTICE_TEXT.startsWith('按「我要報名」後，Think BIG（大想成業有限公司）會記下您的場次和編碼過的 LINE 識別碼，用來統計人數、提供觀看連結，場次結束 90 天後刪除。不按就不會報名。\n您的權利與完整說明：https://thinkbigtw.com/privacy'));
+test('SEMINAR_NOTICE_TEXT: 與 LEX 定稿一致（公司名、場次、編碼、用途只有統計報名人數、90 天、不報名也能看、權利連結）', () => {
+  assert.ok(SEMINAR_NOTICE_TEXT.startsWith('按「我要報名」後，Think BIG（大想成業有限公司）會記下您的場次和編碼過的 LINE 識別碼，用來統計報名人數，場次結束 90 天後刪除。不報名也能看，開播時傳「研討會連結」就好。\n您的權利與完整說明：https://thinkbigtw.com/privacy'));
 });
 
 // ──────────────────────────────────────────────

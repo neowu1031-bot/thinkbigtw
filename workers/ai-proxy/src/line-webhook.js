@@ -141,7 +141,7 @@ export const SEMINAR_RETIRED_SESSIONS = [];
  * 連結用 privacy.html 加段落錨點：確定存在，點了直接到該段。
  */
 export const SEMINAR_NOTICE_TEXT =
-  '按「我要報名」後，Think BIG（大想成業有限公司）會記下您的場次和編碼過的 LINE 識別碼，用來統計人數、提供觀看連結，場次結束 90 天後刪除。不按就不會報名。\n' +
+  '按「我要報名」後，Think BIG（大想成業有限公司）會記下您的場次和編碼過的 LINE 識別碼，用來統計報名人數，場次結束 90 天後刪除。不報名也能看，開播時傳「研討會連結」就好。\n' +
   '您的權利與完整說明：https://thinkbigtw.com/privacy.html#line-seminar-signup';
 
 const SEMINAR_POSTBACK_PREFIX = 'seminar:signup:';
@@ -166,9 +166,9 @@ export function parseSeminarPostback(data) {
 }
 
 export const SEMINAR_CANCEL_TEXT =
-  '已經幫你取消 LINE 上的研討會報名，報名紀錄刪掉了。之後想參加，再傳「我要報名研討會」就可以。';
+  '您在 LINE 上的研討會報名已取消，報名紀錄也刪除了。如果您也在官網或 ACCUPASS 報名，要另外取消。之後想參加，再傳「我要報名研討會」就可以。';
 export const SEMINAR_CANCEL_FAILED_TEXT =
-  '剛剛取消沒有成功，報名紀錄可能還在。請再傳一次「取消報名」；還是不行的話，來信 AI@thinkbigtw.com，我們會幫你刪除。';
+  '剛剛取消沒有成功，報名紀錄可能還在。請再傳一次「取消報名」；還是不行的話，請來信 AI@thinkbigtw.com，我們會在 14 天內處理並回覆您。';
 export const SEMINAR_SIGNUP_FAILED_TEXT =
   '剛剛沒有記錄成功，這次沒有報名到。請再傳一次「研討會」重新報名。';
 export const SEMINAR_ENDED_TEXT =
