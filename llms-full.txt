@@ -5770,6 +5770,13 @@ thinkbigtw.com
 
 Field notes written from our own deployment experience. One issue per week — the real problems behind the tools, lessons learned on-site, and what to confirm before you start.
 
+[Issue 040
+
+December 24, 2026 · AI Deployment Field Notes
+
+## When a scheduled AI job does not run, who finds out?
+
+No error does not mean nothing happened.](https://thinkbigtw.com/en/news/scheduled-ai-job-did-not-run-20261224/)
 [Issue 039
 
 December 22, 2026 · AI Deployment Field Notes
@@ -42485,3 +42492,285 @@ Every Wednesday 20:00 TWN  |  YouTube Live  |  First session Dec 30, 2026
 Register Free
 
 Or [register the Dec 30 session on Accupass](https://www.accupass.com/event/2612211500291727666873?utm_source=website&utm_medium=seminar_page_en&utm_campaign=seminar-1230)
+
+---
+
+URL: https://thinkbigtw.com/en/news/scheduled-ai-job-did-not-run-20261224/
+
+# When a scheduled AI job does not run, who finds out? | Think BIG NEWS
+
+[← Think BIG NEWS](https://thinkbigtw.com/en/news/)
+
+AI Deployment Field Notes · Issue 040
+THINKBIGTW.COM
+
+# THINK BIG
+
+NEWS
+
+AI 導入實測手記
+
+December 24, 2026 · Thursday
+·
+AI Deployment Field Notes
+·
+Issue 040
+
+Scheduled Jobs · Heartbeat Monitoring · Output Checks
+
+## When a scheduled AI job does not run, who finds out?
+
+Think BIG Media  |  December 24, 2026
+
+Most alerts people set up for automation cover jobs that run and fail. The harder case is a job that never ran: nothing executed, so there is no error, and nobody is notified. Daily reports, backups, posts, and reconciliations that AI handles on a schedule are the ones most likely to stop quietly and be noticed days later. This piece draws on two public documents to show how a missed run happens and how to catch it.
+
+(We cite two technical documents: a scheduled-job monitoring service's docs and GitHub's official Actions docs. Both are about scheduled jobs in general, not AI specifically; applying them to AI-run routine work is our own reading. Checked December 20, 2026.)
+
+## One.  What the documents say: a missed run leaves no error
+
+The Healthchecks documentation describes a common approach called heartbeat monitoring: each time the job finishes, it sends a request (a "ping") to the monitoring service, and if no ping arrives when expected, you get notified. [1]
+
+The page lists the failures this catches: [1]
+
+- The whole machine is down:  power loss, hardware failure, a network cut.
+
+- The scheduler is not running, or is misconfigured.
+
+- The job runs but exits with a failure code.
+
+- The job runs much longer than normal.
+
+Why do it this way? Because "alert on error" alone misses the first two. If the machine is down or the scheduler never started, the program never gets the chance to report anything.
+
+Two practical details from the page: [1]
+
+- Grace time:  jobs are sometimes late, so set a grace period and treat the job as down only after it passes.
+
+- Several notification channels:  the page recommends using more than one, so that if one alert is missed, another still reaches someone.
+
+The second source, GitHub's official documentation, notes that the scheduler itself can be unreliable: [2]
+
+- Scheduled runs can be delayed during periods of high load; the page specifically mentions the start of every hour.
+
+- If the load is high enough, some queued jobs may be dropped.
+
+- In a public repository, scheduled workflows are automatically disabled when no repository activity has occurred in 60 days.
+
+## Two.  What people say: an old problem that AI makes more common
+
+The operations view.  Missed scheduled runs are an old problem, and heartbeat monitoring is a mature answer. These two documents cover scheduled jobs in general, not AI.
+
+Cautions.  The 60-day disabling rule applies to public repositories on that platform, not to every scheduler. The delay and drop behavior is that platform's own description; other environments work differently. Check how your own platform documents it.
+
+Our read.  AI makes this more common for two reasons. First, people are more willing to hand routine work to a schedule: daily reports, inbox sorting, backups, posting. Second, once such a job stops, nobody is watching the output every day, so it can stay stopped for a long time.
+
+General guidance
+
+## Three. Our notes (general guidance, no clients named)
+
+These are general points we put together as recommendations. They do not describe any specific client, date, or system.
+
+1. Check that the output exists, not that no error was raised.  If a daily report should be there each morning and it is not, that is the alarm, whatever the job itself says.
+
+2. The checker should not be the runner.  If the runner stops, it cannot report on itself. A separate check looks for the output.
+
+3. The checker must prove it is alive too.  If it only speaks up when it finds something missing, you will not know when the checker itself breaks. Have it leave a regular "I ran" record, and treat a missing record as an alarm.
+
+4. Someone has to pick it up.  Notifying without taking over is not enough. Decide in advance who fills the gap, within how long, and how they report back.
+
+## Four.  What we suggest: a scheduled-job checklist
+
+Fill in one row for each job that runs automatically. The jobs below are made up for illustration.
+
+Job (made up) When output is due Grace Where to look Who is told Who takes over, and by when
+Daily backup Before early morning 1 hour New file at the backup location, not zero size Owner and a backup person Redo the same day
+
+Daily report Before the workday starts 30 minutes Today's report in the folder Owner Produce it by mid-morning
+
+Weekly outgoing post material The day before posting Half a day Material in the staging folder Content owner Fill in before posting; if too late, mark as skipped
+
+Month-end reconciliation Last working day of the month 1 day Reconciliation file and difference list Finance owner Redo next day and record the reason
+
+Three working rules:
+
+- Make grace bigger than normal drift, but not so big that you find out too late.
+
+- Use at least two channels, and name one person who owns the alert.  If nobody watches either channel, there is no alert.
+
+- Check platform rules about automatic shutoff , such as how long a scheduler can sit idle before the platform disables it.
+
+In one line: no error does not mean nothing happened. Set an alert for what did not happen.
+
+Editor's note · How Think BIG works: catching missed runs by checking the output
+
+(This is Think BIG's own practice position, separate from the reporting above.)
+
+Think BIG's position is that every automated AI job should have an independent output check, performed by a different role, with someone ready to take over when output is missing, and with the check itself leaving a record that it ran.
+
+This is only part of what we do, and other processes can be tailored to your needs.
+
+### Frequently Asked Questions
+
+Q1: How is a missed run different from a failed run?
+A failed run usually leaves an error that can trigger an alert. A missed run never executed, so there is no message; you catch it by noticing the expected output did not appear. [1]
+Q2: What is heartbeat monitoring?
+The job sends a signal each time it finishes. The monitoring side raises an alert if no signal arrives within the expected time. [1]
+Q3: Why set a grace time?
+Jobs running a few minutes late is normal. A grace period avoids false alarms; only after it passes is the job treated as down. [1]
+Q4: Will other schedulers disable themselves too?
+Not necessarily. The 60-day rule in the document is specific to public repositories on that platform. Read your own platform's documentation. [2]
+Q5: We have no technical staff. What do we do?
+Use the simplest version: assign one person per automated job to check the output at the expected time and redo it if it is missing. The table matters more than the tool.
+
+Sources
+    Checked: 2026-12-20. Quotes are as reported on the source pages; the originals govern.
+
+    [1] Healthchecks.io, "Monitoring Cron Jobs" (documentation). [healthchecks.io](https://healthchecks.io/docs/monitoring_cron_jobs/)
+
+    [2] GitHub Docs, "Events that trigger workflows" (official documentation, schedule section). [docs.github.com](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows)
+
+The "our notes," suggestions, and editor's note reflect Think BIG's own practice views and are not industry statistics or evidence of client results.
+
+THINK BIG NEWS   ·  AI Deployment Field Notes
+    Think BIG, Make it Real!　大想成業有限公司
+
+---
+
+URL: https://thinkbigtw.com/library/news/scheduled-ai-job-did-not-run-20261224/
+
+# 排程的 AI 工作沒跑，誰會發現？ | Think BIG NEWS
+
+[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
+
+AI 導入實測手記 · 第 040 期
+THINKBIGTW.COM
+
+# THINK BIG
+
+NEWS
+
+AI DEPLOYMENT FIELD NOTES
+
+2026 年 12 月 24 日　星期四
+·
+AI 導入實測手記
+·
+第 040 期
+
+排程監控 · 心跳監控 · 成果查核
+
+## 排程的 AI 工作沒跑，誰會發現？
+
+Think BIG 自媒體部  |  2026 年 12 月 24 日
+
+多數人替自動化設的通知，只管「跑了但出錯」。真正難發現的是「根本沒跑」：沒有執行，就沒有錯誤訊息，也就沒有人被通知。AI 每天自動做的日報、備份、發文、對帳，最怕的就是靜悄悄停掉，幾天後才有人發現。本文根據兩份公開文件，整理「沒跑」怎麼發生、怎麼偵測。
+
+（本文引用兩份技術文件：一份是排程監控服務的說明文件，一份是 GitHub Actions 的官方文件。兩份談的是一般排程工作，不是專為 AI 設計；我們把它們的原則套到「AI 自動做的例行工作」，套用的部分是我們的判讀。查核日期 2026 年 12 月 20 日。）
+
+## 一 現象：沒跑，不會有錯誤訊息
+
+排程監控服務 Healthchecks 的文件說，常見的做法是「心跳監控」：工作每次完成時，向監控服務送一個請求（ping）；如果預期的時間內沒有收到，就通知你。[1]
+
+這個做法能抓到的情況，文件列了幾種：[1]
+
+- 整台機器故障 ：停電、硬體壞掉、網路斷線。
+
+- 排程服務沒執行，或設定錯誤。
+
+- 工作有跑，但結束時回傳失敗。
+
+- 工作跑得比平常久很多。
+
+為什麼要這樣做？因為只靠「出錯才通知」，上面前兩種都抓不到：機器掛了、排程沒啟動，程式根本沒有機會報錯。
+
+文件還有兩個實用的細節：[1]
+
+- 寬限時間（grace time）：  工作晚一點是常態，所以要設一段寬限，超過才算異常。
+
+- 多種通知管道：  文件建議同時用幾種，例如某一條通知漏掉時，還有另一條。
+
+另一份來源是 GitHub 官方文件，講到排程本身也可能不準時：[2]
+
+- 排程事件在 GitHub Actions 負載高的時段可能延遲，文件特別提到每個整點開始是高負載時段。
+
+- 負載夠高時，部分排隊中的工作可能被丟棄。
+
+- 公開儲存庫如果 60 天沒有任何活動，排程工作流程會被自動停用。
+
+## 二 各方評價：這是老問題，AI 讓它更常出現
+
+一般維運的角度。  排程「沒跑」本來就是老問題，心跳監控是成熟做法。這兩份文件講的是一般排程，不是專為 AI 設計。
+
+要注意的地方。  上述 60 天自動停用，文件寫的是公開儲存庫，不是所有排程平台都這樣；高負載造成延遲或丟棄，也是該平台的說明，別的環境機制不同。使用前要查你自己用的平台怎麼寫。
+
+我們的判讀。  AI 讓這個問題更常出現，原因有兩個：第一，AI 讓人更敢把例行工作交給排程（日報、整理來信、備份、發文）；第二，這些工作一旦停了，常常沒有人天天在看結果，所以停很久才被發現。
+
+通則建議
+
+## 三、我們的心得（通則，不具名）
+
+以下是我們整理的通則，為建議，不描述任何特定客戶、日期或系統。
+
+1. 看「成果有沒有出現」，不要看「有沒有報錯」。  例如每天早上該有一份日報，到了時間沒看到，就算異常，不管執行端有沒有回報。
+
+2. 檢查者不要是執行者。  執行端自己停了，就不會替自己報告。由另一個獨立的檢查去看成果在不在。
+
+3. 檢查本身也要證明自己活著。  如果檢查只在「發現缺件」時才出聲，檢查壞了你也不會知道。定期留下「檢查有跑」的紀錄，沒有紀錄也算異常。
+
+4. 發現缺件後要有人接手。  只通知不接手，等於沒做。要事先寫好：誰負責補、多久內補、補完怎麼回報。
+
+## 四 我們的建議：一張排程查核表
+
+每個自動做的例行工作填一列。表內工作為虛構示意。
+
+工作（虛構） 預期何時有成果 寬限 看哪裡的成果 缺件通知誰 誰接手、多久內
+每日備份 每天清晨前 1 小時 備份位置有新檔、大小不是零 負責人與備援人員 當天補做
+
+每日報表 每天上班前 30 分鐘 資料夾有當天報表 負責人 當天上午補出
+
+每週對外貼文素材 發文前一天 半天 待發區有素材 內容負責人 發文前補齊，來不及就標示跳過
+
+月底對帳 每月最後一個工作日 1 天 對帳檔與差異清單 財務負責人 隔日補做並記錄原因
+
+做表時，遵守三個原則：
+
+- 寬限要比平常的誤差大，但別大到發現得太晚。
+
+- 通知至少兩條管道，且指定一個人認領。  兩條管道都沒人看，等於沒設。
+
+- 定期檢查「自動停用」這類平台規則。  例如你用的平台，閒置多久會把排程關掉。
+
+一句話：沒有錯誤訊息，不代表沒有事。要替「沒發生」設通知。
+
+編按 · Think BIG 的做法：用成果查核抓「沒跑」
+
+（以下是 Think BIG 的實作主張，與上方報導區隔。）
+
+Think BIG 主張，每個自動執行的 AI 工作都要有獨立的成果查核，由另一個角色確認成果在不在；缺件時有人接手，檢查本身也要留下運作紀錄。
+
+這只是其中幾件，其他流程也能依你的需求客製。
+
+### 常見問題
+
+Q1：排程工作「沒跑」跟「跑失敗」有什麼不同？
+跑失敗通常會留下錯誤訊息，可以被通知。沒跑是根本沒有執行，沒有訊息，所以要靠「預期的成果沒出現」來發現。[1]
+Q2：心跳監控是什麼？
+工作每次完成時送一個訊號給監控端，監控端在預期時間內沒收到就通知。[1]
+Q3：為什麼要設寬限時間？
+工作晚幾分鐘是常態，寬限能避免一點延遲就誤報。超過寬限才算異常。[1]
+Q4：我用的是別的排程平台，也會被自動停用嗎？
+不一定。文件寫的是 GitHub 公開儲存庫在 60 天沒有活動時的規則。你要查自己平台的說明。[2]
+Q5：沒有技術人員，怎麼做？
+用最簡單的版本：每個自動工作指定一個人，在預期時間看一次成果在不在，沒有就補做。表格比工具重要。
+
+參考來源
+    查核日期：2026-12-20。中文為本文摘譯，以原文為準。
+
+    [1] Healthchecks.io，〈Monitoring Cron Jobs〉（文件）。 [healthchecks.io](https://healthchecks.io/docs/monitoring_cron_jobs/)
+
+    [2] GitHub Docs，〈Events that trigger workflows〉（官方文件，schedule 段）。 [docs.github.com](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows)
+
+本文「我們的心得」、建議與編按為 Think BIG 的實作觀點，不作為產業統計或客戶成效證據。
+
+THINK BIG NEWS   ·  AI 導入實測手記
+    Think BIG, Make it Real!　大想成業有限公司
