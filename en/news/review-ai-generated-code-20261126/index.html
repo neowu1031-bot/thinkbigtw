@@ -183,9 +183,9 @@
   <hr class="rule-double">
   <div class="dateline">
     <span>November 26, 2026 &nbsp;&middot;&nbsp; Thursday</span>
-    <span class="dot">&#9670;</span>
+    <span class="dot">&middot;</span>
     <span>AI Deployment Field Notes</span>
-    <span class="dot">&#9670;</span>
+    <span class="dot">&middot;</span>
     <span>Issue 026</span>
   </div>
   <p class="kicker">AI-generated code &middot; code review &middot; secure development</p>
@@ -202,7 +202,7 @@
 <p class="lead"><strong>The benefit: assistance on clearly scoped work.</strong> GitHub recommends a clear problem statement, acceptance criteria, and context.[2] In our reading, assistance with changes and tests can make discussion more concrete. It does not establish that every output meets requirements.</p>
 <p><strong>The caution: security depends on context.</strong> OWASP emphasizes human understanding of business logic and complex permissions.[4] We recommend testing that an unauthorized account is refused, alongside a successful authorized request. Both paths must match the requirement.</p>
 <p>Automated checks and human review can work together. NIST PW.7 asks organizations to choose appropriate review or analysis methods and record findings and remediation.[3] Our view is to scale checks to risk, without accepting code simply because AI generated it or imposing identical burdens on every minor change.</p>
-<section class="firsthand"><span class="lede">&#9670; First-Hand Lessons</span><h2 style="column-span:none;border-top:0;padding-top:0;margin-top:0">Three. What We Learned in Practice</h2>
+<section class="firsthand"><span class="lede">First-Hand Lessons</span><h2 style="column-span:none;border-top:0;padding-top:0;margin-top:0">Three. What We Learned in Practice</h2>
 <p class="lead">These are questions we would ask during adoption. They are not an account of an incident involving AI-generated code or any particular client. </p>
 <p><strong>1. Who confirms the requirement?</strong> State who may do what, with which input, and what should happen. Narrow a request such as “automate this” until reviewers can recognize behavior outside scope.</p>
 <p><strong>2. Where does data go?</strong> Ask about file access, environment variables, keys, outbound connections, and added packages. An explanation accompanying a change does not remove the need to inspect the change itself.</p>
@@ -215,7 +215,7 @@
 <p><strong>4. Run meaningful functional and security tests.</strong> Following the direction of NIST PW.8, test successful, failed, and denied operations, retaining the environment and results.[3] Record unresolved failures and owners rather than a generic “tested” note.</p>
 <p><strong>5. Document approval and recovery.</strong> Give the approver the scope, open issues, and evidence. Confirm backups, recovery steps, and stopping conditions before production use. AI explanations can assist reading; an identifiable person still owns the decision.</p>
 <p>A handover can demonstrate a denied operation: have an unauthorized test account make the same request, verify rejection, and inspect whether the record explains the outcome without revealing secrets. Keep the scenario repeatable for later changes. If an environment prevents a check, label it untested and explain the possible impact rather than including it among passed checks. We recommend showing the approver passed, failed, and untested items together. The same reporting method applies to human-written code.</p>
-<section class="houseview"><span class="lede">&#9670; Editor&#x2019;s Note &middot; How Think BIG Approaches This: Keep Reviewable Evidence</span><h2>Keep requirements, changes, and acceptance results together.</h2><p><em>(The following is Think BIG&#x2019;s practical position, separate from the reporting above.)</em></p>
+<section class="houseview"><span class="lede">Editor&#x2019;s Note &middot; How Think BIG Approaches This: Keep Reviewable Evidence</span><h2>Keep requirements, changes, and acceptance results together.</h2><p><em>(The following is Think BIG&#x2019;s practical position, separate from the reporting above.)</em></p>
 <p class="lead">Think BIG’s position is to make changes, acceptance reasoning, and recovery understandable to the next maintainer. Review records should connect to requirements and test results.</p>
 <p>Generation speed is not a release criterion. Work involving secrets, permissions, or actions that are difficult to undo needs explicit approval boundaries and inspectable evidence.</p>
 </section>

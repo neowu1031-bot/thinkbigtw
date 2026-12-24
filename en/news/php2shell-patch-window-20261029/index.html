@@ -193,9 +193,9 @@
   <hr class="rule-double">
   <div class="dateline">
     <span>October 29, 2026 &nbsp;&middot;&nbsp; Thursday</span>
-    <span class="dot">&#9670;</span>
+    <span class="dot">&middot;</span>
     <span>Enterprise Security Notes</span>
-    <span class="dot">&#9670;</span>
+    <span class="dot">&middot;</span>
     <span>Issue 012</span>
   </div>
 
@@ -224,7 +224,7 @@
     <p>Bugs are being found and made public faster. Patching has to speed up to match.</p>
 
     <section class="firsthand">
-      <span class="lede">&#9670; First-Hand Lessons</span>
+      <span class="lede">First-Hand Lessons</span>
       <h2 style="column-span:none;border-top:0;padding-top:0;margin-top:0">Three. What We've Learned in Practice</h2>
       <p>These observations come from our work on systems and AI tool deployments. They are not industry statistics and don't describe any particular client.</p>
       <p><strong>1. "AI found the bug, so who fixes it?" is a common question.</strong> Finding and fixing are different jobs. Someone has to schedule the patch, restart services, and confirm the site still works. AI can help organize that work, but the responsibility has to sit with a named person.</p>
@@ -240,7 +240,7 @@
     <p>CISA also recommends monitoring for suspicious activity, such as PHP worker processes launching shells or downloading tools.[4] If you suspect a compromise, preserve logs and hand the matter to authorized responders.</p>
 
     <section class="houseview">
-      <span class="lede">&#9670; Editor's Note &middot; How Think BIG Approaches This: Make Patching Verifiable</span>
+      <span class="lede">Editor's Note &middot; How Think BIG Approaches This: Make Patching Verifiable</span>
       <h2>Inventory sheet, acceptance evidence, emergency patch agreement — built into every deployment.</h2>
       <p><em>(The following is Think BIG's own practice, kept separate from the reporting above.)</em></p>
       <p>When we deploy AI agents and the systems around them, the patch process ships with the deployment: an <strong>inventory sheet</strong> — site, runtime, package source, full version, owner, maintenance window, and backup and recovery method; <strong>acceptance evidence</strong> — version and configuration checks captured after updating and restarting, handed to the owner; an <strong>emergency patch agreement</strong> — contacts, approvers, and order of actions for critical advisories, documented in advance.</p>

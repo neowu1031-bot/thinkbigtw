@@ -222,7 +222,7 @@ Think BIG 的服務由 TB FRAME（Assess／Build／Validate／Operate）串起�
 - [旗艦年約](https://thinkbigtw.com/annual-flagship/)
 - [企業方案](https://thinkbigtw.com/enterprise/)
 
-English summary: Think BIG (Think BIG Co., Ltd.) is a Taiwan-based enterprise AI Agent integrator serving clients worldwide. Its TB FRAME methodology covers assessment, implementation, validation and ongoing governance, with a one-year operations retainer. Personal AI-assistant installation plans are also available. Local deployment can still send requests to approved external models or services; fully local processing requires local models and outbound network controls.
+English summary: Think BIG (Think BIG Make it Real CO., LTD.) is a Taiwan-based enterprise AI Agent integrator serving clients worldwide. Its TB FRAME methodology covers assessment, implementation, validation and ongoing governance, with a one-year operations retainer. Personal AI-assistant installation plans are also available. Local deployment can still send requests to approved external models or services; fully local processing requires local models and outbound network controls.
 
 ## English pages
 - [Think BIG (English home)](https://thinkbigtw.com/en/)：Enterprise AI Agent deployment and governance, Taiwan-based, serving clients worldwide

@@ -183,9 +183,9 @@
   <hr class="rule-double">
   <div class="dateline">
     <span>November 30, 2026 &nbsp;&middot;&nbsp; Monday</span>
-    <span class="dot">&#9670;</span>
+    <span class="dot">&middot;</span>
     <span>Local AI Field Notes</span>
-    <span class="dot">&#9670;</span>
+    <span class="dot">&middot;</span>
     <span>Issue 028</span>
   </div>
   <p class="kicker">AI agents &middot; long-term memory &middot; conversation compaction</p>
@@ -202,7 +202,7 @@
 <p class="lead"><strong>The benefit: continuity across work sessions.</strong> The documentation distinguishes current conversation state from cross-session records and retrieval.[1] Our reading is that deliberately selecting useful information creates room for continuity without asking operators to restate everything. Test the benefit on your own tasks.</p>
 <p><strong>The caution: a summary is not a transcript.</strong> Compaction selects information, and excessive compression can discard critical detail.[2] We recommend preserving original evidence and update dates for important decisions. A generated summary should not become an official policy or approval by default.</p>
 <p>Deletion scope matters too. Removing thread checkpoints addresses a particular storage layer.[3] We recommend inventorying long-term records, summaries, logs, and backups separately. A vanished chat display does not demonstrate removal of every copy, and a namespace alone does not establish authorization.</p>
-<section class="firsthand"><span class="lede">&#9670; First-Hand Lessons</span><h2 style="column-span:none;border-top:0;padding-top:0;margin-top:0">Three. What We Learned in Practice</h2>
+<section class="firsthand"><span class="lede">First-Hand Lessons</span><h2 style="column-span:none;border-top:0;padding-top:0;margin-top:0">Three. What We Learned in Practice</h2>
 <p class="lead">These notes come from our always-on AI agent deployment and maintenance records. They are not industry statistics or an account of any particular client.</p>
 <p><strong>1. Compaction is work too.</strong> As conversations accumulate, older content needs summarizing. We encountered slow compaction on a local model and a stalled conversation after a timeout. That observation does not describe every model’s performance.</p>
 <p><strong>2. Compact earlier and separate channels.</strong> Our response includes earlier compaction, timeouts, and separate conversations for different communication channels. Channel separation alone is not authentication or verified data isolation.</p>
@@ -215,7 +215,7 @@
 <p><strong>4. Test compaction and retrieval.</strong> Use a multi-turn task to check preservation of important conditions and authorized access across accounts. Document behavior when summarization fails, times out, or lacks supporting evidence.[2][3]</p>
 <p><strong>5. Exercise correction and deletion.</strong> Use test data to check correction, deletion, subsequent queries, and backup restoration. Record outcomes by storage layer, including unresolved copies or records subject to lawful retention, for appropriate review.</p>
 <p>A lifecycle test can use a fictional preference: save it, correct it, open a new conversation to check the update, then delete it and query again. Test access with a differently authorized account too. If old content returns, trace it to messages, a summary, or long-term storage instead of repeatedly telling the assistant to forget. This is our proposed acceptance design. Record the scope checked at each step; one unanswered query does not establish deletion across every storage layer.</p>
-<section class="houseview"><span class="lede">&#9670; Editor&#x2019;s Note &middot; How Think BIG Approaches This: Treat Memory as Maintained Data</span><h2>Keep purpose, sources, and a correction and retention process.</h2><p><em>(The following is Think BIG&#x2019;s practical position, separate from the reporting above.)</em></p>
+<section class="houseview"><span class="lede">Editor&#x2019;s Note &middot; How Think BIG Approaches This: Treat Memory as Maintained Data</span><h2>Keep purpose, sources, and a correction and retention process.</h2><p><em>(The following is Think BIG&#x2019;s practical position, separate from the reporting above.)</em></p>
 <p class="lead">Think BIG’s position is that AI memory needs a defined purpose and an owner. Retaining more is not the primary goal. Records need evidence, access boundaries, and a correction path.</p>
 <p>Our handover checklist should identify memory locations, update methods, and deletion checks. Work that needs continuity should be resumable, while data no longer needed should have a traceable handling process.</p>
 </section>

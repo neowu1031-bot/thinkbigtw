@@ -193,9 +193,9 @@
   <hr class="rule-double">
   <div class="dateline">
     <span>2026 年 10 月 27 日　星期二</span>
-    <span class="dot">&#9670;</span>
+    <span class="dot">&middot;</span>
     <span>本地 AI 實測筆記</span>
-    <span class="dot">&#9670;</span>
+    <span class="dot">&middot;</span>
     <span>第 011 期</span>
   </div>
 
@@ -221,7 +221,7 @@
     <p>兩邊其實不衝突。官方的前提一直是「機器放得下」：上下文可以開大，但要先算記憶體夠不夠，並確認模型沒有被擠到 CPU。[2]</p>
 
     <section class="firsthand">
-      <span class="lede">&#9670; 第一手心得</span>
+      <span class="lede">第一手心得</span>
       <h2 style="column-span:none;border-top:0;padding-top:0;margin-top:0">三、我們實際做的時候的心得</h2>
       <p>以下是我們部署本地 AI Agent 時的實作觀察，不是產業統計，也不代表任何特定案場。</p>
       <p><strong>1. 「AI 越來越慢，是不是顯卡太舊？」是常見的問題，但常見的答案是設定。</strong>我們常遇到的情況是：有人為了讓 AI「記得多一點」，把上下文一口氣拉到很高，結果記憶體放不下，模型部分跑到 CPU，回應時間明顯拉長。</p>
@@ -237,7 +237,7 @@
     <p>一句話：<strong>上下文可以開大，前提是機器放得下。</strong>放不下的時候，慢下來的會是整台電腦。</p>
 
     <section class="houseview">
-      <span class="lede">&#9670; 編按 &middot; Think BIG 的做法：讓設定值有根據</span>
+      <span class="lede">編按 &middot; Think BIG 的做法：讓設定值有根據</span>
       <h2>先量、再設。設定值要能說出「為什麼是這個數字」。</h2>
       <p><em>（以下是 Think BIG 的實作主張，與上方報導區隔。）</em></p>
       <p>我們部署本地 AI Agent 時，上下文長度不是憑感覺填的：<strong>依真實工作量定值</strong>——用客戶自己的工作內容實測輸入量，再決定上下文與並行數；<strong>交付時留證據</strong>——<code>ollama ps</code> 的 PROCESSOR、CONTEXT 兩欄截圖，連同設定值一起交給負責人；<strong>改設定要重驗</strong>——調整上下文、量化或並行數之後，用同一組工作重跑一次，確認速度和回答品質都還在可接受範圍。</p>

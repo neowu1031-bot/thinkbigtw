@@ -193,9 +193,9 @@
   <hr class="rule-double">
   <div class="dateline">
     <span>October 27, 2026 &nbsp; Tuesday</span>
-    <span class="dot">&#9670;</span>
+    <span class="dot">&middot;</span>
     <span>Local AI Deployment Notes</span>
-    <span class="dot">&#9670;</span>
+    <span class="dot">&middot;</span>
     <span>Issue 011</span>
   </div>
 
@@ -221,7 +221,7 @@
     <p>These views don&#x2019;t really conflict. The documentation&#x2019;s assumption throughout is that the model fits: open the context up, but check the memory budget first and confirm nothing has been pushed to the CPU.[2]</p>
 
     <section class="firsthand">
-      <span class="lede">&#9670; First-Hand Notes</span>
+      <span class="lede">First-Hand Notes</span>
       <h2 style="column-span:none;border-top:0;padding-top:0;margin-top:0">Three. What We&#x2019;ve Learned in Practice</h2>
       <p>These are observations from our own local AI agent deployments. They are not industry statistics and don&#x2019;t describe any specific site.</p>
       <p><strong>1. &#x201C;It&#x2019;s getting slower &#x2014; is the GPU too old?&#x201D; is a common question. The common answer is configuration.</strong> A pattern we see often: someone raises the context sharply so the AI &#x201C;remembers more,&#x201D; memory can&#x2019;t hold it, part of the model ends up on the CPU, and response times stretch out.</p>
@@ -237,7 +237,7 @@
     <p>In short: <strong>a big context is fine if the machine can hold it.</strong> If it can&#x2019;t, the whole computer slows down with it.</p>
 
     <section class="houseview">
-      <span class="lede">&#9670; Editor&#x2019;s Note &middot; How Think BIG Approaches This: Settings With a Reason Behind Them</span>
+      <span class="lede">Editor&#x2019;s Note &middot; How Think BIG Approaches This: Settings With a Reason Behind Them</span>
       <h2>Measure first, then set. Every setting should answer &#x201C;why this number?&#x201D;</h2>
       <p><em>(The following is Think BIG&#x2019;s own practice, kept separate from the reporting above.)</em></p>
       <p>When we deploy local AI agents, context length isn&#x2019;t a guess: <strong>set from real workloads</strong> &#x2014; we measure input size on the client&#x2019;s own tasks before fixing context length and parallelism; <strong>leave evidence at handover</strong> &#x2014; screenshots of the PROCESSOR and CONTEXT columns from <code>ollama ps</code>, handed to the owner with the settings; <strong>re-verify after changes</strong> &#x2014; after adjusting context, quantization, or parallelism, we rerun the same tasks to confirm speed and answer quality are still acceptable.</p>

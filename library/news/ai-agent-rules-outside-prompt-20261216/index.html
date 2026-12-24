@@ -193,9 +193,9 @@
   <hr class="rule-double">
   <div class="dateline">
     <span>2026 年 12 月 16 日　星期三</span>
-    <span class="dot">&#9670;</span>
+    <span class="dot">&middot;</span>
     <span>AI 導入實測手記</span>
-    <span class="dot">&#9670;</span>
+    <span class="dot">&middot;</span>
     <span>第 033 期</span>
   </div>
   <p class="kicker">AI Agent 權限 &middot; 最小權限 &middot; 越界測試</p>
@@ -214,7 +214,7 @@
 <p><strong>外部限制的價值。</strong> 權限規則和執行前檢查不看模型怎麼想。依 Claude Code 文件，拒絕規則符合時，即使執行前的掛勾程式回傳放行，呼叫仍然會被擋。[2]</p>
 <p><strong>外部限制也有邊界。</strong> 同一份文件提醒，針對指令文字寫的 Bash 規則，比對的是指令的寫法。例如拒絕 <code>rm *</code>，擋不到用完整路徑 <code>/bin/rm</code> 呼叫的同一個程式；文件說這類規則不是圍住那支程式的安全邊界，需要不依賴指令文字的限制時，要用沙箱。[2]</p>
 <p><strong>檢查程式壞掉時會怎樣，也要先問。</strong> Claude Code 的掛勾文件寫到，用來執行政策的指令型掛勾要用結束代碼 2；結束代碼 1 而且沒有有效的 JSON 輸出時，多數情況下屬於不阻擋的錯誤。多數事件在掛勾失敗或逾時時，動作照樣執行；要改成失敗就擋下，得另外設定 <code>onFailure: "block"</code>（需要 2.1.295 以上版本）。[4] 換句話說，一支路徑打錯的檢查程式，可能讓所有東西通過。</p>
-<section class="firsthand"><span class="lede">&#9670; 第一手心得</span><h2 style="column-span:none;border-top:0;padding-top:0;margin-top:0">三、我們實際做的時候的心得（第一手，不具名）</h2>
+<section class="firsthand"><span class="lede">第一手心得</span><h2 style="column-span:none;border-top:0;padding-top:0;margin-top:0">三、我們實際做的時候的心得（第一手，不具名）</h2>
 <p>以下是我們設定與測試 AI Agent 權限時的做法，不是產業統計，也不代表任何特定客戶。</p>
 <p><strong>1. 清單寫了，不等於生效。</strong> 我們在實測中遇過一種情況：啟動一個無人值守的工作時列了允許清單，但另一層設定放行得更寬，清單沒有發揮限制作用。後來改成不載入多餘的設定來源、清單以外一律拒絕，再拿越界動作實測，確認會被擋下。Claude Code 的指令列文件也寫明，<code>--allowedTools</code> 指的是哪些工具不用詢問就能執行，要限制能用哪些內建工具，用的是 <code>--tools</code>；它不影響 MCP 工具，那部分要另外拒絕。[5]</p>
 <p><strong>2. 放行一支程式，要看它能做到哪裡。</strong> 一支可以讀任意路徑、或把任意內容送出去的腳本，一旦放行，這兩件事就一起放行了。我們的做法是另外包一支只做指定動作、只收指定參數的小工具。</p>
@@ -242,7 +242,7 @@
 <li style="margin-bottom:6px">確認被擋時有紀錄、有人收到，Agent 停下來回報，不是換方法繼續試。</li>
 </ol>
 <p>一句話：<strong>提示詞說的是期望，權限決定的是結果。</strong></p>
-<section class="houseview"><span class="lede">&#9670; 編按 · Think BIG 的做法：規矩要能指出放在哪一層</span>
+<section class="houseview"><span class="lede">編按 · Think BIG 的做法：規矩要能指出放在哪一層</span>
 <p><em>（以下是 Think BIG 的實作主張，與上方報導區隔。）</em></p>
 <p>Think BIG 主張，每一條重要規矩都要說得出由誰執行、怎麼驗。舉幾個我們認為值得放進交接清單的項目：</p>
 <ul style="margin:0 0 15px;padding-left:1.4em">

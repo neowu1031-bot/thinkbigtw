@@ -183,9 +183,9 @@
   <hr class="rule-double">
   <div class="dateline">
     <span>2026 年 11 月 20 日　星期五</span>
-    <span class="dot">&#9670;</span>
+    <span class="dot">&middot;</span>
     <span>本地 AI 實測筆記</span>
-    <span class="dot">&#9670;</span>
+    <span class="dot">&middot;</span>
     <span>第 023 期</span>
   </div>
   <p class="kicker">本地 AI &middot; 系統備份 &middot; 還原演練</p>
@@ -202,7 +202,7 @@
 <p class="lead"><strong>支持停機備份的理由：狀態比較容易交代。</strong>對能安排維護時段的部署，我們傾向先停止會寫入資料的服務，再依確認過的程序備份。這是我們的操作選擇；PostgreSQL 對直接檔案複製的限制，不能擴大成所有資料庫都只能停機。[2]</p>
 <p><strong>支持線上備份的理由：服務仍要運作。</strong>SQLite 的 API 與 PostgreSQL 文件中的一致性快照，提供了不必一律長時間停機的路徑，但各自有條件。[2][3] 我們的判讀是，選哪一種方法要依資料庫與儲存架構，不應只因某個複製指令跑完就算完成。</p>
 <p>另一個取捨是方便與隔離。CISA 說明可存取的備份也可能遭勒索程式刪除或加密。[4] 因此我們建議把備份存取權限與日常操作分開考慮，同時確認負責人真的拿得到復原需要的資料。</p>
-<section class="firsthand"><span class="lede">&#9670; 第一手心得</span><h2 style="column-span:none;border-top:0;padding-top:0;margin-top:0">三、我們實際做的時候的心得</h2>
+<section class="firsthand"><span class="lede">第一手心得</span><h2 style="column-span:none;border-top:0;padding-top:0;margin-top:0">三、我們實際做的時候的心得</h2>
 <p class="lead">以下來自我們本地 AI 系統的部署與維運紀錄，不是產業統計，也不代表任何特定客戶。</p>
 <p><strong>1. 模型不是全部。</strong>我們的備份清單包含設定檔、排程、服務設定、資料庫快照、知識庫索引、AI Agent 記憶檔與對話紀錄。模型檔本身可重新下載的情況下，也要記下確切版本；不能只留一個容易混淆的名稱。</p>
 <p><strong>2. 升級前先做一致的備份。</strong>我們會先停服務再打包，讓這份備份對應到同一個停止寫入的時間點。這是我們的操作方式，不是要求所有系統照抄；有線上備份需求時，應另依所用資料庫確認方法。[2][3]</p>
@@ -215,7 +215,7 @@
 <p><strong>4. 在隔離環境還原。</strong>選定一份備份，記下還原步驟，再用已知問題檢查文件查詢、記憶讀取與服務啟動。測試時停用對外排程，確認不會重複執行正式工作；這是我們的演練建議。</p>
 <p><strong>5. 把結果交回負責人。</strong>保留備份時間點、實際用時、失敗項目與修正方式。若還原後仍缺設定，就把缺項補回清單；下一次演練使用更新後的步驟，不能只沿用上次的完成勾選。</p>
 <p>演練可以先選一項具體工作，例如查詢一份已知文件。先寫下預期答案與可存取帳號，再依文件還原，確認回覆所用資料、版本與權限都符合原來設定。若索引採重建方式，還要記錄重建所需的原始檔是否齊全。最後把還原結果與備份清單逐項對照：沒有列進備份、卻在還原時臨時找回的檔案，就是下一次要補的項目。這是我們建議的驗收方法，不能把服務能啟動直接寫成全部資料已復原。</p>
-<section class="houseview"><span class="lede">&#9670; 編按 &middot; Think BIG 的做法：把復原方式一起交付</span><h2>備份完成，要有可重做的還原紀錄。</h2><p><em>（以下是 Think BIG 的實作主張，與上方報導區隔。）</em></p>
+<section class="houseview"><span class="lede">編按 &middot; Think BIG 的做法：把復原方式一起交付</span><h2>備份完成，要有可重做的還原紀錄。</h2><p><em>（以下是 Think BIG 的實作主張，與上方報導區隔。）</em></p>
 <p class="lead">Think BIG 主張，交付本地 AI 時應一併交付備份範圍、復原順序與驗收題目。備份不是獨立於維運之外的附件，而是維護文件的一部分。</p>
 <p>我們重視的是另一位有授權的人能照文件重做。當系統改了設定、資料位置或排程，也應同步更新備份與還原說明，讓紀錄反映實際運作的樣子。</p>
 </section>
