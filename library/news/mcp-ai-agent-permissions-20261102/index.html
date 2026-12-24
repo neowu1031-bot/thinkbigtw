@@ -183,9 +183,9 @@
   <hr class="rule-double">
   <div class="dateline">
     <span>2026 年 11 月 2 日　星期一</span>
-    <span class="dot">&#9670;</span>
+    <span class="dot">&middot;</span>
     <span>企業資安實務</span>
-    <span class="dot">&#9670;</span>
+    <span class="dot">&middot;</span>
     <span>第 014 期</span>
   </div>
   <p class="kicker">MCP &middot; AI Agent &middot; 權限管理</p>
@@ -206,7 +206,7 @@
 <p>遇到跨系統工作，我們建議再確認撤權的責任鏈。停用 AI 端工具、關閉 MCP 連接與撤銷下游帳號，是不同的操作點；實際要做哪些，由連接架構決定。驗收時應請維護者示範停止入口，並用測試請求確認結果。若仍有未結束的工作，先留下待處理清單，再決定如何收尾。</p>
 <p>我們也建議避免只用管理員帳號展示成功畫面。請負責人指定一個權限較小的測試身分，實際跑允許與不允許的操作，把拒絕原因交給他確認。這樣的證據較能回答交付後的使用範圍，並讓新增權限有明確的比較基準。</p>
 <section class="firsthand">
-<span class="lede">&#9670; 第一手心得</span>
+<span class="lede">第一手心得</span>
 <h2 style="column-span:none;border-top:0;padding-top:0;margin-top:0">三、我們實際做的時候的心得</h2>
 <p>以下取自我們審查技能、外掛與 MCP 伺服器的做法，不是產業統計，也不描述特定對象。</p>
 <p><strong>1. 先看程式實際做什麼。</strong>我們會檢查來源、維護者、授權，以及是否讀環境變數或金鑰、對外連線、執行下載的程式。工具名稱寫「查詢」，仍要看實際呼叫範圍。</p>
@@ -220,7 +220,7 @@
 <p><strong>4. 測撤權與留紀錄。</strong>用測試資料跑讀取成功、越權失敗與撤權後失敗三種情境，記下時間、操作者與結果。紀錄不放完整金鑰，工具逾時也要能停止。[2][3]</p>
 <p>一句話：<strong>權限邊界要由系統拒絕與核准證據來證明。</strong></p>
 <section class="houseview">
-<span class="lede">&#9670; 編按 &middot; Think BIG 的做法：接通之後還要能收回</span>
+<span class="lede">編按 &middot; Think BIG 的做法：接通之後還要能收回</span>
 <h2>工具清單、核准條件、撤權測試一起交付。</h2>
 <p><em>（以下是 Think BIG 的實作主張，與上方報導區隔。）</em></p>
 <p>我們主張每個連接都留下用途、資料範圍與維護窗口，並把敏感操作的人工確認列為驗收項。新增工具或擴大權限時，重新審查變動部分。</p>

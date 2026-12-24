@@ -338,7 +338,7 @@
   function init() {
     /* Skip on /seminar/ itself to avoid redundancy */
     var path = location.pathname.replace(/index\.html?$/, '');
-    if (path === '/seminar/' || path === '/en/seminar/' || path.indexOf('/seminar/gift/') === 0) return;
+    if (path === '/seminar/' || path === '/en/seminar/' || path.indexOf('/seminar/gift/') === 0 || path.indexOf('/library/qa/') === 0 || path.indexOf('/bearsay/') === 0) return;
 
     /* Dismissed? */
     try {
@@ -433,7 +433,7 @@
 
   function shouldShow() {
     var path = location.pathname.replace(/index\.html?$/, '');
-    if (path === '/seminar/' || path === '/en/seminar/' || path === '/book/' || path === '/book/en/' || path.indexOf('/seminar/gift/') === 0 || path === '/webinar-kit/' || path === '/coach/' || path === '/coach') return false; /* /coach/ tells visitors it collects no email and has no form */
+    if (path === '/seminar/' || path === '/en/seminar/' || path === '/book/' || path === '/book/en/' || path.indexOf('/seminar/gift/') === 0 || path === '/webinar-kit/' || path === '/coach/' || path === '/coach' || path.indexOf('/library/qa/') === 0 || path.indexOf('/bearsay/') === 0) return false; /* skip on parenting/children content (non-target audience) */
     try {
       var val = localStorage.getItem(DISMISSED_KEY);
       if (val && Date.now() < parseInt(val, 10)) return false;

@@ -183,9 +183,9 @@
   <hr class="rule-double">
   <div class="dateline">
     <span>November 12, 2026 &nbsp;&middot;&nbsp; Thursday</span>
-    <span class="dot">&#9670;</span>
+    <span class="dot">&middot;</span>
     <span>AI Deployment Field Notes</span>
-    <span class="dot">&#9670;</span>
+    <span class="dot">&middot;</span>
     <span>Issue 019</span>
   </div>
   <p class="kicker">RAG &middot; Chunking &middot; Retrieval Quality</p>
@@ -205,7 +205,7 @@
 <p>Add explicit failure definitions: missing exceptions, treating an old version as current, or citing the wrong document. This gives document owners and engineers shared criteria beyond fluency or a retrieval score.</p>
 <p>Keep the original phrasing too. Rewriting conversational questions into document titles before every test can hide the terminology mismatch being tested. Save original and rewritten queries with their retrieval results before deciding whether to adopt query rewriting.</p>
 <section class="firsthand">
-<span class="lede">&#9670; First-Hand Lessons</span>
+<span class="lede">First-Hand Lessons</span>
 <h2 style="column-span:none;border-top:0;padding-top:0;margin-top:0">Three. What We Learned in Practice</h2>
 <p>These observations come from our RAG document and answer-quality work. They are not industry statistics or an account of any particular organization.</p>
 <p><strong>1. Inspect retrieved passages first.</strong> When an answer is poor, we check the retrieved material before analyzing generation. Chunks that are too large or small are among the causes we encounter; model capability is not always the problem.</p>
@@ -221,7 +221,7 @@
 <p><strong>5. Test missing answers too.</strong> Require an explicit evidence gap when support is insufficient. Independently test access permissions so retrieved content stays within authorization.[1]</p>
 <p><strong>Check that the model received the right material before judging its answer.</strong></p>
 <section class="houseview">
-<span class="lede">&#9670; Editor&#x2019;s Note &middot; How Think BIG Approaches This: Keep Failures as Repeatable Tests</span>
+<span class="lede">Editor&#x2019;s Note &middot; How Think BIG Approaches This: Keep Failures as Repeatable Tests</span>
 <h2>Save questions, passages, answers, and document versions together.</h2>
 <p><em>(The following is Think BIG&#x2019;s practical position, separate from the reporting above.)</em></p>
 <p>We recommend rerunning the same questions after knowledge-base changes. Failure records should identify the stage and document owner so future maintenance can build on prior work.</p>

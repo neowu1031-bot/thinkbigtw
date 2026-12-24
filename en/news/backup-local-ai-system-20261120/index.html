@@ -183,9 +183,9 @@
   <hr class="rule-double">
   <div class="dateline">
     <span>November 20, 2026 &nbsp;&middot;&nbsp; Friday</span>
-    <span class="dot">&#9670;</span>
+    <span class="dot">&middot;</span>
     <span>Local AI Field Notes</span>
-    <span class="dot">&#9670;</span>
+    <span class="dot">&middot;</span>
     <span>Issue 023</span>
   </div>
   <p class="kicker">local AI &middot; system backup &middot; recovery drills</p>
@@ -202,7 +202,7 @@
 <p class="lead"><strong>The case for stopping writes: a clearer state.</strong> Where maintenance windows are possible, we favor stopping writing services before a documented backup. This is our operational choice. PostgreSQL’s restrictions on direct copying do not mean every database requires an offline backup.[2]</p>
 <p><strong>The case for online backup: service continuity.</strong> SQLite’s API and PostgreSQL’s consistent-snapshot guidance offer conditional paths for working systems.[2][3] Our reading is that database and storage architecture should determine the method. A completed copy command is insufficient evidence by itself.</p>
 <p>Convenience also needs to be weighed against isolation. CISA notes that ransomware can delete or encrypt accessible backups.[4] We recommend reviewing backup access separately from everyday access while ensuring an authorized recovery owner can obtain what is needed.</p>
-<section class="firsthand"><span class="lede">&#9670; First-Hand Lessons</span><h2 style="column-span:none;border-top:0;padding-top:0;margin-top:0">Three. What We Learned in Practice</h2>
+<section class="firsthand"><span class="lede">First-Hand Lessons</span><h2 style="column-span:none;border-top:0;padding-top:0;margin-top:0">Three. What We Learned in Practice</h2>
 <p class="lead">These notes come from our local AI deployment and maintenance records. They are not industry statistics or an account of any particular client.</p>
 <p><strong>1. The model is one component.</strong> Our checklist includes configuration, schedules, service definitions, database snapshots, knowledge indexes, agent memory files, and conversation records. Where model files can be downloaded again, we still record the exact version rather than an ambiguous name.</p>
 <p><strong>2. Make a consistent backup before upgrades.</strong> Our recorded practice is to stop services before packaging the system, giving the backup a defined point with writes stopped. That is our method, not a universal prescription. Online requirements need a method appropriate to the database.[2][3]</p>
@@ -215,7 +215,7 @@
 <p><strong>4. Restore in isolation.</strong> Select a backup, record the steps, and use known questions to check retrieval, memory access, and service startup. Disable outbound scheduled actions during the drill to avoid repeating production work. This is our recommended test design.</p>
 <p><strong>5. Return results to the owner.</strong> Keep the recovery point, elapsed time, failures, and corrections. Add missing settings to the inventory. Use the revised procedure for the next drill instead of carrying forward an old completion check.</p>
 <p>A useful drill can start with one concrete task, such as retrieving a known document. Define the expected answer and authorized account, restore from the instructions, and check the source data, version, and permissions. If an index is rebuilt, confirm that all required originals exist. Compare the drill against the inventory: any file obtained ad hoc during recovery belongs on the next checklist. This is our proposed acceptance method; service startup alone does not establish complete recovery.</p>
-<section class="houseview"><span class="lede">&#9670; Editor&#x2019;s Note &middot; How Think BIG Approaches This: Deliver the Recovery Procedure</span><h2>A completed backup needs a repeatable restoration record.</h2><p><em>(The following is Think BIG&#x2019;s practical position, separate from the reporting above.)</em></p>
+<section class="houseview"><span class="lede">Editor&#x2019;s Note &middot; How Think BIG Approaches This: Deliver the Recovery Procedure</span><h2>A completed backup needs a repeatable restoration record.</h2><p><em>(The following is Think BIG&#x2019;s practical position, separate from the reporting above.)</em></p>
 <p class="lead">Think BIG’s position is to deliver backup scope, restoration order, and acceptance questions with a local AI system. Recovery belongs in the maintenance documentation.</p>
 <p>Another authorized person should be able to follow the procedure. Changes to configuration, data locations, or schedules should update the recovery instructions so they describe the system actually in use.</p>
 </section>

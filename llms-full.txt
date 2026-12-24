@@ -3904,9 +3904,9 @@ NEWS
 AI 導入實測手記
 
 December 2, 2026 · Wednesday
-◆
+·
 AI Deployment Field Notes
-◆
+·
 Issue 030
 
 AI Agent Attacks · Exposure Inventory · Small Business Security
@@ -3952,7 +3952,7 @@ Regular penetration tests Test your own infrastructure, yourself or through an e
 
 The 24-hour figure is the NCSC's recommendation to companies in Switzerland. It is not a legal requirement in Taiwan, and it is not a response-time commitment from us for any service. Our suggestion: if you cannot meet it, decide in advance whether the service will be restricted, taken offline, or watched by a named person while it waits.
 
-◆ First-hand notes
+First-hand notes
 
 ## Three. What We Do in Practice
 
@@ -3991,7 +3991,7 @@ Three reminders:
 
 In one sentence: know what you have open before you talk about how fast you can patch it.
 
-◆ Editor's note · How Think BIG approaches this: every entry point needs someone to claim it
+Editor's note · How Think BIG approaches this: every entry point needs someone to claim it
 
 ## Every external entry point needs a purpose, an owner, and a condition for closing it.
 
@@ -4047,9 +4047,9 @@ NEWS
 LOCAL AI FIELD NOTES
 
 November 30, 2026  ·  Monday
-◆
+·
 Local AI Field Notes
-◆
+·
 Issue 028
 
 AI agents · long-term memory · conversation compaction
@@ -4076,7 +4076,7 @@ The caution: a summary is not a transcript.  Compaction selects information, and
 
 Deletion scope matters too. Removing thread checkpoints addresses a particular storage layer.[3] We recommend inventorying long-term records, summaries, logs, and backups separately. A vanished chat display does not demonstrate removal of every copy, and a namespace alone does not establish authorization.
 
-◆ First-Hand Lessons
+First-Hand Lessons
 
 ## Three. What We Learned in Practice
 
@@ -4102,7 +4102,7 @@ These notes come from our always-on AI agent deployment and maintenance records.
 
 A lifecycle test can use a fictional preference: save it, correct it, open a new conversation to check the update, then delete it and query again. Test access with a differently authorized account too. If old content returns, trace it to messages, a summary, or long-term storage instead of repeatedly telling the assistant to forget. This is our proposed acceptance design. Record the scope checked at each step; one unanswered query does not establish deletion across every storage layer.
 
-◆ Editor’s Note · How Think BIG Approaches This: Treat Memory as Maintained Data
+Editor’s Note · How Think BIG Approaches This: Treat Memory as Maintained Data
 
 ## Keep purpose, sources, and a correction and retention process.
 
@@ -4154,9 +4154,9 @@ NEWS
 AI 導入實測手記
 
 December 16, 2026 · Wednesday
-◆
+·
 AI Deployment Field Notes
-◆
+·
 Issue 033
 
 AI Agent Permissions · Least Privilege · Boundary Tests
@@ -4187,7 +4187,7 @@ External limits have edges too.  The same page warns that a Bash rule matches th
 
 Ask what happens when the check itself breaks.  The hooks reference says a command hook meant to enforce a policy should use exit code 2. Exit code 1 without valid JSON output is, in most cases, a non-blocking error. On most events, a hook that fails or times out lets the action proceed, unless you set onFailure: "block"  (version 2.1.295 or later).[4] A check with a mistyped path can let everything through.
 
-◆ First-hand notes
+First-hand notes
 
 ## Three. What We See in Practice (First-Hand, Anonymized)
 
@@ -4230,7 +4230,7 @@ A boundary test list to run before launch and again on a schedule:
 
 In one line: a prompt states what you hope for; permissions decide what can happen.
 
-◆ Editor's Note · The Think BIG Approach: Every Rule Should Have a Named Layer
+Editor's Note · The Think BIG Approach: Every Rule Should Have a Named Layer
 
 (The following is Think BIG's practical position, separate from the reporting above.)
 
@@ -4301,9 +4301,9 @@ NEWS
 AI DEPLOYMENT FIELD NOTES
 
 November 22, 2026  ·  Sunday
-◆
+·
 AI Deployment Field Notes
-◆
+·
 Issue 024
 
 AI agents · usage limits · scheduling
@@ -4330,7 +4330,7 @@ The caution: distinguish progress from repetition.  OWASP recommends resource mo
 
 More retries do not automatically produce a more reliable service. AWS explains backoff and jitter, while emphasizing the need to consider safe repetition for actions with side effects.[4] We recommend different retry rules for reads and external writes, plus a recoverable state when work stops.
 
-◆ First-Hand Lessons
+First-Hand Lessons
 
 ## Three. What We Learned in Practice
 
@@ -4356,7 +4356,7 @@ These observations come from our always-on agent maintenance notes. They are not
 
 We suggest testing limits with a deliberately failing job: make a test dependency unavailable, verify that retries end as designed, and check that later schedules do not recreate the same work. Also run a successful job to confirm the limits allow normal operation. Retain both records so maintainers can distinguish an intentional stop from a new fault. For shared resources, test what happens to other authorized work when one job reaches its limit, rather than testing a single conversation alone.
 
-◆ Editor’s Note · How Think BIG Approaches This: Make Automated Work Easy to Hand Off
+Editor’s Note · How Think BIG Approaches This: Make Automated Work Easy to Hand Off
 
 ## Every scheduled job needs an owner and a purpose.
 
@@ -4408,9 +4408,9 @@ NEWS
 AI DEPLOYMENT FIELD NOTES
 
 Saturday, October 24, 2026
-◆
+·
 First-hand AI deployment notes
-◆
+·
 Issue 010
 
 AI Security · Automated Attacks · Permissions
@@ -4551,9 +4551,9 @@ NEWS
 LOCAL AI DEPLOYMENT NOTES
 
 October 27, 2026   Tuesday
-◆
+·
 Local AI Deployment Notes
-◆
+·
 Issue 011
 
 Local AI · Context Length · Memory Management
@@ -4586,7 +4586,7 @@ The case for counting the cost:  The FAQ explains that Flash Attention can signi
 
 These views don’t really conflict. The documentation’s assumption throughout is that the model fits: open the context up, but check the memory budget first and confirm nothing has been pushed to the CPU.[2]
 
-◆ First-Hand Notes
+First-Hand Notes
 
 ## Three. What We’ve Learned in Practice
 
@@ -4610,7 +4610,7 @@ These are observations from our own local AI agent deployments. They are not ind
 
 In short: a big context is fine if the machine can hold it.  If it can’t, the whole computer slows down with it.
 
-◆ Editor’s Note · How Think BIG Approaches This: Settings With a Reason Behind Them
+Editor’s Note · How Think BIG Approaches This: Settings With a Reason Behind Them
 
 ## Measure first, then set. Every setting should answer “why this number?”
 
@@ -4665,9 +4665,9 @@ NEWS
 被　AI　看見
 
 October 12, 2026 · Monday
-◆
+·
 First-hand observations on AI deployment
-◆
+·
 Issue 006
 
 AI Hallucinations · Verification Habits & Business Workflow
@@ -4705,7 +4705,7 @@ Changing the answer under pressure is its own problem.  Anthropic researchers at
 
 There is good news.  The OpenAI paper argues hallucinations aren’t inevitable, because models can abstain when uncertain. A 2024 study in Nature  proposed a detection method: ask the model the same question several times; if the meanings of the answers don’t agree, that’s a sign it may be making things up. ([Farquhar et al., Nature 2024](https://www.nature.com/articles/s41586-024-07421-0)) The broad consensus: hallucinations can be reduced and detected, but no current method makes them disappear.
 
-◆ First-hand notes
+First-hand notes
 
 ## 3. What happened to us
 
@@ -4739,7 +4739,7 @@ For businesses: build verification into the workflow
 
 Bottom line: sounding confident isn’t the same as being right.  Make verification a habit, and AI becomes genuinely useful.
 
-◆ Editor’s note · How Think BIG approaches this
+Editor’s note · How Think BIG approaches this
 
 ## Help AI describe you accurately. Help AI agents know what they don’t know.
 
@@ -4801,9 +4801,9 @@ NEWS
 AI 導入實測手記
 
 December 17, 2026 · Thursday
-◆
+·
 AI Deployment Field Notes
-◆
+·
 Issue 034
 
 Usage Alerts · Spend Caps · Stop-Loss Checklist
@@ -4857,7 +4857,7 @@ After a manual lift The cap won't trigger again that period unless you edit the 
 
 The last two are easy to miss. Lifting a cap restores the service. It does not fix the problem.
 
-◆ First-hand notes
+First-hand notes
 
 ## Three. What We See in Practice (First-Hand, Anonymized)
 
@@ -4900,7 +4900,7 @@ Then do three things:
 
 In one line: an alert tells you money is being spent; a cap stops only the part it can reach.
 
-◆ Editor's Note · The Think BIG Approach: Say What Stops and What Doesn't
+Editor's Note · The Think BIG Approach: Say What Stops and What Doesn't
 
 (The following is Think BIG's practical position, separate from the reporting above.)
 
@@ -4961,9 +4961,9 @@ NEWS
 AI DEPLOYMENT FIELD NOTES
 
 November 14, 2026  ·  Saturday
-◆
+·
 AI Deployment Field Notes
-◆
+·
 Issue 020
 
 Ambient AI · Event Triggers · Human Review
@@ -4994,7 +4994,7 @@ Define when a person needs an interruption: missing information, pending approva
 
 If a task lacks a clear event and completion condition, use conversation to clarify the workflow first. Once a person can describe its start, inputs, and outputs, move a bounded portion into the background. Not every task needs a schedule.
 
-◆ First-Hand Lessons
+First-Hand Lessons
 
 ## Three. What We Learned in Practice
 
@@ -5020,7 +5020,7 @@ These observations come from operating persistent AI agents. They are not indust
 
 Give background work a beginning, endpoint, and owner before expanding autonomy.
 
-◆ Editor’s Note · How Think BIG Approaches This: Background Work That Can Be Handed Over
+Editor’s Note · How Think BIG Approaches This: Background Work That Can Be Handed Over
 
 ## Deliver triggers, state records, approvals, and shutdown instructions together.
 
@@ -5072,9 +5072,9 @@ NEWS
 LOCAL AI FIELD NOTES
 
 November 20, 2026  ·  Friday
-◆
+·
 Local AI Field Notes
-◆
+·
 Issue 023
 
 local AI · system backup · recovery drills
@@ -5101,7 +5101,7 @@ The case for online backup: service continuity.  SQLite’s API and PostgreSQL�
 
 Convenience also needs to be weighed against isolation. CISA notes that ransomware can delete or encrypt accessible backups.[4] We recommend reviewing backup access separately from everyday access while ensuring an authorized recovery owner can obtain what is needed.
 
-◆ First-Hand Lessons
+First-Hand Lessons
 
 ## Three. What We Learned in Practice
 
@@ -5127,7 +5127,7 @@ These notes come from our local AI deployment and maintenance records. They are 
 
 A useful drill can start with one concrete task, such as retrieving a known document. Define the expected answer and authorized account, restore from the instructions, and check the source data, version, and permissions. If an index is rebuilt, confirm that all required originals exist. Compare the drill against the inventory: any file obtained ad hoc during recovery belongs on the next checklist. This is our proposed acceptance method; service startup alone does not establish complete recovery.
 
-◆ Editor’s Note · How Think BIG Approaches This: Deliver the Recovery Procedure
+Editor’s Note · How Think BIG Approaches This: Deliver the Recovery Procedure
 
 ## A completed backup needs a repeatable restoration record.
 
@@ -5179,9 +5179,9 @@ NEWS
 AI DEPLOYMENT FIELD NOTES
 
 November 18, 2026  ·  Wednesday
-◆
+·
 AI Deployment Field Notes
-◆
+·
 Issue 022
 
 C2PA · Content Credentials · AI disclosure
@@ -5210,7 +5210,7 @@ We support using credentials as one part of verification while retaining editori
 
 We suggest three review fields: provenance present in the file, checks actually performed by the validator, and facts independently checked by the editor. Do not let one field stand in for another. A recorded creation time still needs to be compared with the event date in the caption. This design makes the evidence boundary visible instead of adding an unexplained approval badge.[3]
 
-◆ First-Hand Lessons
+First-Hand Lessons
 
 ## Three. What We Learned in Practice
 
@@ -5234,7 +5234,7 @@ These are questions we would ask during adoption, not a completed C2PA deploymen
 
 For handover, run one test asset from original-file intake through inspection, editing, export, upload, and download, then have another editor inspect the final file. Record filenames and results. If only a screenshot is available, say the original was unavailable rather than reporting that no AI use was found. This proposed drill checks how the team handles unknowns. Public wording should match available evidence even under publication pressure.
 
-◆ Editor’s Note · How Think BIG Approaches This: Keep Evidence Before Publication
+Editor’s Note · How Think BIG Approaches This: Keep Evidence Before Publication
 
 ## Check disclosure, signatures, and facts separately.
 
@@ -5286,9 +5286,9 @@ NEWS
 被　AI　看見
 
 October 11, 2026 · Sunday
-◆
+·
 First-hand observations on AI deployment
-◆
+·
 Issue 005
 
 GEO Source Analysis · Local Brand Placement
@@ -5343,7 +5343,7 @@ What the platforms say.  OpenAI: ChatGPT search builds its index with OAI-Search
 
 Forum buzz can’t be manufactured.  Perplexity does cite forums and social media, but paying for forum recommendations is a dead end. Dcard permanently bans accounts used for word-of-mouth marketing or brand promotion, and an undisclosed paid endorsement in a consumer’s voice may violate Taiwan Fair Trade Commission rules on endorsement advertising. ([Dcard rules](https://www.dcard.tw/f/announcement/p/234243656), [Taiwan FTC guidelines](https://www.ftc.gov.tw/internet/main/doc/docDetail.aspx?uid=165&docid=13021)) What does work: posting genuinely useful content from your own named accounts.
 
-◆ First-hand notes
+First-hand notes
 
 ## 3. What we changed after reading the study
 
@@ -5378,7 +5378,7 @@ Four things that help with every AI:
 
 Bottom line: not every AI reads the same sources.  Find out which AI your customers ask, then put accurate information where that AI looks.
 
-◆ Editor’s note · How Think BIG approaches this
+Editor’s note · How Think BIG approaches this
 
 ## Measure first. Three AIs, three plans. Compliant channels only.
 
@@ -5437,9 +5437,9 @@ NEWS
 ENTERPRISE SECURITY NOTES
 
 November 16, 2026  ·  Monday
-◆
+·
 Enterprise Security Notes
-◆
+·
 Issue 021
 
 Voice Impersonation · Payment Verification · Business Procedures
@@ -5468,7 +5468,7 @@ Another FBI announcement describes voice and real-time video impersonation uses.
 
 Include executives in the exercise and have them explicitly accept callbacks and review delays. Staff cannot apply verification consistently if they are urged to bypass it. Record missing contacts, outdated directories, and incomplete documents as actions, with owners confirming corrections.
 
-◆ Deployment Checklist
+Deployment Checklist
 
 ## Three. Our Deployment Checklist
 
@@ -5496,7 +5496,7 @@ These are proposed preparation questions for businesses, not claims of victimiza
 
 A voice delivers a request; verification and approval authorize a payment.
 
-◆ Editor’s Note · How Think BIG Approaches This: Put Pause Authority in the Procedure
+Editor’s Note · How Think BIG Approaches This: Put Pause Authority in the Procedure
 
 ## Let staff verify requests and find the right escalation contact.
 
@@ -5548,9 +5548,9 @@ NEWS
 被　AI　看見
 
 October 13, 2026 · Tuesday
-◆
+·
 First-hand observations on AI deployment
-◆
+·
 Issue 007
 
 AI Deployment · Embedded Engineering · Small Business
@@ -5577,7 +5577,7 @@ Skeptics  raise three points: “Isn’t this just consulting?”  KDnuggets use
 
 Both sides are really describing the same thing: deploying AI takes someone working inside your processes to get the job done.  In Taiwan, that’s especially pressing: the country has more than 1.715 million SMEs, over 98% of all businesses, providing nearly 80% of jobs. ([Taiwan MoEA, 2025 SME White Paper](https://www.moea.gov.tw/MNS/populace/news/News.aspx?kind=1&menu_id=40&news_id=121491)) Most of them can’t afford a full-time FDE, but they need AI wired into their daily work all the same.
 
-◆ First-hand notes
+First-hand notes
 
 ## 3. What we've learned doing this work: the remote FDE
 
@@ -5612,7 +5612,7 @@ Watch out for Hard to recruit; needs someone to manage them Your point person mu
 
 Bottom line: AI deployment isn’t short on models. It’s short on people who wire them into the work.  If a full-time FDE isn’t in the budget, find an embedded-style team that owns the outcome.
 
-◆ Editor’s note · How Think BIG approaches this
+Editor’s note · How Think BIG approaches this
 
 ## Remote FDE: inside the workflow, frozen scope, delivered in 30 days, your assets.
 
@@ -5672,9 +5672,9 @@ NEWS
 被　AI　看見
 
 October 9, 2026 · Friday
-◆
+·
 First-hand observations on AI deployment
-◆
+·
 Issue 004
 
 GEO Measurement · AI Visibility
@@ -5711,7 +5711,7 @@ But don’t break the rules to measure.  Google’s spam policies prohibit unaut
 
 Official data is now available.  Bing Webmaster Tools launched an AI Performance report in public preview in February 2026, showing how often your pages are cited in Copilot and Bing AI summaries, which pages are cited, and how that changes over time. ([Bing Webmaster Blog](https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview))
 
-◆ First-hand notes
+First-hand notes
 
 ## 3. Three mistakes we made measuring our own AI visibility
 
@@ -5760,7 +5760,7 @@ If you’re evaluating a GEO vendor, ask five questions: How many questions, how
 
 Bottom line: AI answers are probabilities, not rankings.  One ask is luck. Doing it properly gives you data.
 
-◆ Editor’s note · How Think BIG approaches this
+Editor’s note · How Think BIG approaches this
 
 ## Honest numbers. Readable reports. Verifiable methods.
 
@@ -6088,9 +6088,9 @@ NEWS
 AI DEPLOYMENT FIELD NOTES
 
 November 6, 2026  ·  Friday
-◆
+·
 AI Deployment Field Notes
-◆
+·
 Issue 016
 
 ISO/IEC 42001:2023 · AI Governance · Management Systems
@@ -6121,7 +6121,7 @@ Begin with a bounded use, such as internal document Q&A. Ask which documents are
 
 For external descriptions, distinguish completed work from plans. Completed checks need records; open items need owners and actions. Planning around a standard should not be worded as completed independent certification. Keep the wording consistent with actual progress.
 
-◆ Deployment Checklist
+Deployment Checklist
 
 ## Three. Our Deployment Checklist
 
@@ -6147,7 +6147,7 @@ This section proposes questions for deployment preparation. It does not describe
 
 Build everyday management records that an independent reviewer can follow.
 
-◆ Editor’s Note · How Think BIG Approaches This: Responsibility Before Paperwork
+Editor’s Note · How Think BIG Approaches This: Responsibility Before Paperwork
 
 ## Connect uses, owners, checks, and improvements.
 
@@ -6199,9 +6199,9 @@ NEWS
 LOCAL AI FIELD NOTES
 
 November 16, 2026  ·  Monday
-◆
+·
 Local AI Field Notes
-◆
+·
 Issue 029
 
 Local LLMs · Reading Specs · Acceptance Testing
@@ -6260,7 +6260,7 @@ The case for acceptance testing:  Ollama's documentation says a longer context l
 
 The two views can coexist. The order is what matters: the vendor's specs help you decide whether a model belongs on the shortlist, and testing on your own machine decides whether you can tell a user "yes."
 
-◆ First-Hand Lessons
+First-Hand Lessons
 
 ## Three. What We Learned in Practice
 
@@ -6282,7 +6282,7 @@ These are the habits we follow when we evaluate local models. They are not indus
 
 In one sentence: the spec sheet tells you a model is worth trying; your machine and your documents tell you whether it works.
 
-◆ Editor’s Note · How Think BIG Approaches This
+Editor’s Note · How Think BIG Approaches This
 
 ## Leave a Record That Can Be Retested
 
@@ -6341,9 +6341,9 @@ NEWS
 SEEN BY AI
 
 Friday, October 3, 2026
-◆
+·
 First-hand observations on AI deployment
-◆
+·
 Issue 001
 
 AI Agent Deployment
@@ -6374,7 +6374,7 @@ The skeptical view  centres on three concerns: lock-in risk (model, data, and co
 
 These perspectives don't actually contradict each other. The optimists are talking about the value ; the skeptics are talking about how to deploy without stepping on a landmine . Whether you end up abandoning the tool almost always comes down to whether you addressed those three skeptic concerns before you started.
 
-◆ First-Hand Notes
+First-Hand Notes
 
 ## 3. What we learned from actually doing this
 
@@ -6396,7 +6396,7 @@ Can you predict the monthly cost?  Fixed fee, or does it scale with usage? A pla
 
 One line to close with: abandonment is decided before deployment, not by the tool.  Make sure you can switch models, that your data stays in your control, and that costs are predictable — and an AI Agent stops being a one-time experiment and starts being a genuine long-term collaborator.
 
-◆ Editorial · How Think BIG approaches this
+Editorial · How Think BIG approaches this
 
 ## What this architecture actually delivers
 
@@ -6454,9 +6454,9 @@ NEWS
 LOCAL AI FIELD NOTES
 
 October 31, 2026  ·  Saturday
-◆
+·
 Local AI Field Notes
-◆
+·
 Issue 013
 
 Local LLM · Model Selection · VRAM Management
@@ -6488,7 +6488,7 @@ The testing view:  The US National Institute of Standards and Technology's AI Ri
 
 Both views can coexist. Order is what matters: the spec sheet decides which candidates are on the list; testing decides which one you pick.
 
-◆ First-Hand Lessons
+First-Hand Lessons
 
 ## Three. What We've Learned in Practice
 
@@ -6514,7 +6514,7 @@ These observations come from our local AI agent deployments. They are not indust
 
 In short: choose a model by measuring it against your work, not by picking the biggest number on the spec sheet.
 
-◆ Editor’s Note · How Think BIG Approaches This: Selections You Can Retest
+Editor’s Note · How Think BIG Approaches This: Selections You Can Retest
 
 ## Task and metric sheet, acceptance test set, runtime evidence — delivered together.
 
@@ -6571,9 +6571,9 @@ NEWS
 SEEN BY AI
 
 Monday, October 5, 2026
-◆
+·
 First-hand observations on AI deployment
-◆
+·
 Issue 002
 
 Local AI Deployment
@@ -6606,7 +6606,7 @@ Hardware has to match the model.  If the model is larger than the available vide
 
 Both sides are pointing at the same thing: local AI can be excellent, but only after someone confirms it's actually running on the right hardware.
 
-◆ First-Hand Notes
+First-Hand Notes
 
 ## 3. What we learned from actually doing this
 
@@ -6634,7 +6634,7 @@ Make "confirm the GPU" a standing check.  Driver updates, software updates, and 
 
 One line to close with: when local AI is slow, suspect the configuration before the hardware.  In most cases, the machine is capable enough — it just hasn't been used correctly yet.
 
-◆ Editorial · How Think BIG approaches this
+Editorial · How Think BIG approaches this
 
 ## What "delivered and running well" actually means
 
@@ -6700,9 +6700,9 @@ NEWS
 AI DEPLOYMENT FIELD NOTES
 
 Monday, October 19, 2026
-◆
+·
 First-hand AI deployment notes
-◆
+·
 Issue 008
 
 On-Premises vs. Cloud · AI Agent Deployment · Data Security
@@ -6741,7 +6741,7 @@ On-premises comes with clear costs too: someone has to look after it  (the machi
 
 Both sides are right. The real question isn't "which side?" It's which side each type of data in your company belongs on.
 
-◆ First-hand notes
+First-hand notes
 
 ## 3. What we've learned doing this work
 
@@ -6776,7 +6776,7 @@ Watch out for Needs someone to maintain it; hardware caps model capability Terms
 
 Bottom line: ask whether the data can leave before you decide where your AI agent lives.
 
-◆ Editor's Note · How Think BIG Approaches This
+Editor's Note · How Think BIG Approaches This
 
 ## On-premises by default. Security reviewed before every launch.
 
@@ -6831,9 +6831,9 @@ NEWS
 ENTERPRISE SECURITY NOTES
 
 November 2, 2026  ·  Monday
-◆
+·
 Enterprise Security Notes
-◆
+·
 Issue 014
 
 MCP · AI Agents · Access Control
@@ -6866,7 +6866,7 @@ For cross-system work, map revocation responsibilities. Disabling the AI tool, d
 
 We also recommend acceptance with a restricted test identity, beyond an administrator’s successful demonstration. Run both permitted and denied actions and have the owner review the reasons. This establishes a usable baseline for future access changes.
 
-◆ First-Hand Lessons
+First-Hand Lessons
 
 ## Three. What We Learned in Practice
 
@@ -6890,7 +6890,7 @@ These points come from our review practice for skills, plugins, and MCP servers.
 
 Demonstrate permission boundaries with rejection tests and approval records.
 
-◆ Editor’s Note · How Think BIG Approaches This: Connections You Can Revoke
+Editor’s Note · How Think BIG Approaches This: Connections You Can Revoke
 
 ## Deliver the tool inventory, approval conditions, and revocation tests together.
 
@@ -6942,9 +6942,9 @@ NEWS
 LOCAL AI FIELD NOTES
 
 November 4, 2026  ·  Wednesday
-◆
+·
 Local AI Field Notes
-◆
+·
 Issue 015
 
 Windows · Unicode Paths · Local AI
@@ -6975,7 +6975,7 @@ Use a comparison table: tool and model, startup directory, execution account, an
 
 If the English-directory test does not help, return to the logs and investigate other causes. Avoid further bulk moves or rebuilding every account because of this case. Preserve unsuccessful tests too so another maintainer can continue.
 
-◆ First-Hand Lessons
+First-Hand Lessons
 
 ## Three. What We Learned in Practice
 
@@ -7001,7 +7001,7 @@ These observations come from one Windows deployment and maintenance record. They
 
 Let logs guide the investigation and controlled comparisons guide the change.
 
-◆ Editor’s Note · How Think BIG Approaches This: Document the Paths
+Editor’s Note · How Think BIG Approaches This: Document the Paths
 
 ## Give the next maintainer a usable map of the installation.
 
@@ -7053,9 +7053,9 @@ NEWS
 LOCAL AI FIELD NOTES
 
 November 24, 2026  ·  Tuesday
-◆
+·
 Local AI Field Notes
-◆
+·
 Issue 025
 
 local AI · host cooling · power management
@@ -7082,7 +7082,7 @@ The caution: attended use differs from unattended operation.  Ventilation guidan
 
 Noise should be evaluated on site. We recommend checking normal and intensive work at the intended seating distance for interference with calls, meetings, and reading. Do not assign a universal decibel figure or rank vendors. Before moving a host into a cabinet to reduce noise, review ventilation and access.[1]
 
-◆ First-Hand Lessons
+First-Hand Lessons
 
 ## Three. What We Learned in Practice
 
@@ -7108,7 +7108,7 @@ These notes come from our local AI host maintenance records. They are not indust
 
 For site handover, separate readiness before work from completion after hours. Check boot, connectivity, the model service, and a known task for readiness; check power, schedules, and notifications for overnight operation. Assign rechecks after cleaning, moving equipment, or changing desks. This is a proposed operating procedure, not a request for staff to open hardware or alter wiring. Have maintainers resolve unclear site or power conditions before choosing a location and operating arrangement.
 
-◆ Editor’s Note · How Think BIG Approaches This: Document the Physical Setup
+Editor’s Note · How Think BIG Approaches This: Document the Physical Setup
 
 ## Assign power checks and verify completed work.
 
@@ -7160,9 +7160,9 @@ NEWS
 ENTERPRISE SECURITY NOTES
 
 October 29, 2026  ·  Thursday
-◆
+·
 Enterprise Security Notes
-◆
+·
 Issue 012
 
 PHP2Shell · Enterprise Security · Patch Management
@@ -7201,7 +7201,7 @@ CISA's alert says it had not observed successful exploitation as of publication,
 
 Bugs are being found and made public faster. Patching has to speed up to match.
 
-◆ First-Hand Lessons
+First-Hand Lessons
 
 ## Three. What We've Learned in Practice
 
@@ -7225,7 +7225,7 @@ These observations come from our work on systems and AI tool deployments. They a
 
 CISA also recommends monitoring for suspicious activity, such as PHP worker processes launching shells or downloading tools.[4] If you suspect a compromise, preserve logs and hand the matter to authorized responders.
 
-◆ Editor's Note · How Think BIG Approaches This: Make Patching Verifiable
+Editor's Note · How Think BIG Approaches This: Make Patching Verifiable
 
 ## Inventory sheet, acceptance evidence, emergency patch agreement — built into every deployment.
 
@@ -7285,9 +7285,9 @@ NEWS
 LOCAL AI FIELD NOTES
 
 November 8, 2026  ·  Sunday
-◆
+·
 Local AI Field Notes
-◆
+·
 Issue 017
 
 Version Management · AI Agents · Update Acceptance
@@ -7318,7 +7318,7 @@ Add an unchanged-components field to the change record. If packages changed whil
 
 Before closing the maintenance window, have a user repeat the ordinary workflow. Engineering checks startup; the user checks data access, tools, and schedules. Record both outcomes and keep unverified items open even after the version number changes.
 
-◆ First-Hand Lessons
+First-Hand Lessons
 
 ## Three. What We Learned in Practice
 
@@ -7344,7 +7344,7 @@ These observations come from AI agent deployment and maintenance records. They a
 
 Pinning establishes a baseline; operations also needs updates, acceptance, and recovery.
 
-◆ Editor’s Note · How Think BIG Approaches This: Comparable Changes
+Editor’s Note · How Think BIG Approaches This: Comparable Changes
 
 ## Keep versions, backups, and acceptance results together.
 
@@ -7396,9 +7396,9 @@ NEWS
 AI DEPLOYMENT FIELD NOTES
 
 November 12, 2026  ·  Thursday
-◆
+·
 AI Deployment Field Notes
-◆
+·
 Issue 019
 
 RAG · Chunking · Retrieval Quality
@@ -7429,7 +7429,7 @@ Add explicit failure definitions: missing exceptions, treating an old version as
 
 Keep the original phrasing too. Rewriting conversational questions into document titles before every test can hide the terminology mismatch being tested. Save original and rewritten queries with their retrieval results before deciding whether to adopt query rewriting.
 
-◆ First-Hand Lessons
+First-Hand Lessons
 
 ## Three. What We Learned in Practice
 
@@ -7457,7 +7457,7 @@ These observations come from our RAG document and answer-quality work. They are 
 
 Check that the model received the right material before judging its answer.
 
-◆ Editor’s Note · How Think BIG Approaches This: Keep Failures as Repeatable Tests
+Editor’s Note · How Think BIG Approaches This: Keep Failures as Repeatable Tests
 
 ## Save questions, passages, answers, and document versions together.
 
@@ -7509,9 +7509,9 @@ NEWS
 AI DEPLOYMENT FIELD NOTES
 
 November 26, 2026  ·  Thursday
-◆
+·
 AI Deployment Field Notes
-◆
+·
 Issue 026
 
 AI-generated code · code review · secure development
@@ -7538,7 +7538,7 @@ The caution: security depends on context.  OWASP emphasizes human understanding 
 
 Automated checks and human review can work together. NIST PW.7 asks organizations to choose appropriate review or analysis methods and record findings and remediation.[3] Our view is to scale checks to risk, without accepting code simply because AI generated it or imposing identical burdens on every minor change.
 
-◆ First-Hand Lessons
+First-Hand Lessons
 
 ## Three. What We Learned in Practice
 
@@ -7564,7 +7564,7 @@ These are questions we would ask during adoption. They are not an account of an 
 
 A handover can demonstrate a denied operation: have an unauthorized test account make the same request, verify rejection, and inspect whether the record explains the outcome without revealing secrets. Keep the scenario repeatable for later changes. If an environment prevents a check, label it untested and explain the possible impact rather than including it among passed checks. We recommend showing the approver passed, failed, and untested items together. The same reporting method applies to human-written code.
 
-◆ Editor’s Note · How Think BIG Approaches This: Keep Reviewable Evidence
+Editor’s Note · How Think BIG Approaches This: Keep Reviewable Evidence
 
 ## Keep requirements, changes, and acceptance results together.
 
@@ -7616,9 +7616,9 @@ NEWS
 被　AI　看見
 
 October 7, 2026 · Wednesday
-◆
+·
 First-hand observations on AI deployment
-◆
+·
 Issue 003
 
 SEO · GEO · AI Visibility
@@ -7658,7 +7658,7 @@ Research: real effects, no stable formula.  The paper that coined the term, “G
 
 Platform rules are getting sharper.  Google’s spam policies now explicitly list attempts to manipulate generative AI responses as a spam technique, and mass-producing low-value pages falls under scaled content abuse. Hidden text and page farms aimed at AI are a dead end.
 
-◆ First-hand notes
+First-hand notes
 
 ## 3. Our own website: Google is warming up, AI still rarely mentions us
 
@@ -7690,7 +7690,7 @@ Measure each channel on its own terms.  Use Search Console for Google; for Copil
 
 Bottom line: SEO lets AI find you. GEO gets AI to say your name.  Same foundation, different finish line.
 
-◆ Editor’s note · How Think BIG approaches this
+Editor’s note · How Think BIG approaches this
 
 ## One audit. Both sides. Built into every piece of content.
 
@@ -7755,9 +7755,9 @@ NEWS
 AI DEPLOYMENT FIELD NOTES
 
 November 28, 2026  ·  Saturday
-◆
+·
 AI Deployment Field Notes
-◆
+·
 Issue 027
 
 Artificial Intelligence Basic Act · AI governance · data management
@@ -7784,7 +7784,7 @@ The caution: summaries cannot decide individual cases.  Under Article 5, high-ri
 
 Also distinguish government regulatory adjustment from a business grace period. The implementation plan discusses government reviews of laws and administrative measures.[2] We do not interpret that as permission to defer existing obligations. Specific cases need qualified legal review of the facts and effective provisions. This article is for reference and is not legal advice.
 
-◆ First-Hand Lessons
+First-Hand Lessons
 
 ## Three. What We Learned in Practice
 
@@ -7810,7 +7810,7 @@ These are questions we would ask during adoption, not a completed legal-complian
 
 The inventory should distinguish confirmed legal requirements from voluntary internal controls. For the former, record the provision, applicability reasoning, and reviewer; for the latter, describe the risk and procedure. Do not present internal recommendations as statutory duties. This distinction helps identify what needs reassessment when rules change.
 
-◆ Editor’s Note · How Think BIG Approaches This: Make Governance Maintainable
+Editor’s Note · How Think BIG Approaches This: Make Governance Maintainable
 
 ## Document purpose and ownership, then check applicable requirements.
 
@@ -7862,9 +7862,9 @@ NEWS
 ENTERPRISE SECURITY NOTES
 
 November 10, 2026  ·  Tuesday
-◆
+·
 Enterprise Security Notes
-◆
+·
 Issue 018
 
 AI Skills · Supply Chain · Installation Review
@@ -7895,7 +7895,7 @@ A review need not end with a bare pass or rejection. It can specify a test direc
 
 If nobody can review the scripts, narrow the pilot and request inspectable files and behavior explanations. AI can help identify questions, but its favorable judgment alone should not close a review the approver cannot explain.
 
-◆ First-Hand Lessons
+First-Hand Lessons
 
 ## Three. What We Learned in Practice
 
@@ -7921,7 +7921,7 @@ These points come from our review practice for skills, plugins, and MCP servers.
 
 Review the capabilities a skill receives and how they can be withdrawn.
 
-◆ Editor’s Note · How Think BIG Approaches This: Every Component Needs a History
+Editor’s Note · How Think BIG Approaches This: Every Component Needs a History
 
 ## Keep purpose, version, access, and shutdown instructions together.
 
@@ -8653,7 +8653,7 @@ Booking a free 30-minute assessment.  Controller: Think BIG (Think BIG Make it R
 
 Planning guide request (/checklist/).  When you fill in your email address and name at /checklist/ and tick the consent box, Think BIG (Think BIG Make it Real CO., LTD.) will: ① email you the "AI Company Department Build Plan" (the document you requested); ② send you Think BIG AI-adoption news, event and service information by email afterwards (marketing). Purpose ② is disclosed before you submit; it takes effect when you tick consent and press Send. We keep your data until you unsubscribe or ask us to delete it. After you unsubscribe from marketing, we stop sending marketing emails and keep only your email address on a do-not-contact list; all other data is deleted within 14 days. After unsubscribing from marketing, ① (the guide) is still sent if delivery has not yet occurred; to stop that too, reply "unsubscribe all". Every email includes an unsubscribe option; unsubscribing is free, effective within 2 business days. Email is required; without it we cannot send the guide. Recipients and regions as described in Section 4 of this policy; we use an email service provider to send. Tracking pixels (e.g. Meta Pixel, loaded only with your consent) will not receive your email address. We use AI tools to process and respond; providers as listed in Section 4. For enquiries, corrections or deletion, contact AI@thinkbigtw.com ; we will respond within 14 days.
 
-Online seminar “AI 時代的真正分水嶺” (weekly on Wednesdays from 30 December 2026).  The data collector is Think BIG Co., Ltd. (大想成業有限公司, Taiwan Business ID 62136066). You can sign up in two ways: the form at /seminar/ (or /en/seminar/) on our website, or the ACCUPASS event page for each session.
+Online seminar “AI 時代的真正分水嶺” (weekly on Wednesdays from 30 December 2026).  The data collector is Think BIG Make it Real CO., LTD. (大想成業有限公司, Taiwan Business ID 62136066). You can sign up in two ways: the form at /seminar/ (or /en/seminar/) on our website, or the ACCUPASS event page for each session.
 
 Website sign-ups:  we collect your name, email and chosen session (required); company and job title, and the question you most want answered (optional); and whether and when you ticked each of the two boxes, with the form version. We use them to (1) send the emails for the session you signed up for (see “Emails we send” below); (2) use the optional fields to prepare seminar Q&A and understand attendees’ needs; and (3) only if you also ticked “I am happy to receive future AI updates from Think BIG”, email you news about AI adoption, events and our services (marketing). Not ticking it does not affect your sign-up. Retention: if you did not tick that box, your sign-up data is deleted within 90 days after the session you signed up for. If you did, we keep it until you unsubscribe or ask us to delete it; after you unsubscribe we keep only your email address on our do-not-contact list and delete the rest within 14 days.
 
@@ -23596,9 +23596,9 @@ NEWS
 AI DEPLOYMENT FIELD NOTES
 
 2026 年 12 月 2 日　星期三
-◆
+·
 AI 導入實測手記
-◆
+·
 第 030 期
 
 AI Agent 攻擊 · 對外服務盤點 · 中小企業資安
@@ -23644,7 +23644,7 @@ BACS 列的六項建議 [1]
 
 「24 小時」是 BACS 給瑞士企業的建議，不是台灣的法規要求，也不是本公司對任何服務的時限承諾。做不到時，至少要事先決定：等待更新的這段時間，這個服務要限制來源、暫時下線，還是由誰盯著。後面這句是我們的建議。
 
-◆ 第一手心得
+第一手心得
 
 ## 三、我們實際做的時候的心得
 
@@ -23683,7 +23683,7 @@ BACS 列的六項建議 [1]
 
 一句話：先知道自己開了什麼，才談得上多快補起來。
 
-◆ 編按 · Think BIG 的做法：把對外入口當成要有人認領的清單
+編按 · Think BIG 的做法：把對外入口當成要有人認領的清單
 
 ## 每個對外入口，都要有用途、有負責人、有關閉條件。
 
@@ -23739,9 +23739,9 @@ NEWS
 LOCAL AI FIELD NOTES
 
 2026 年 11 月 30 日　星期一
-◆
+·
 本地 AI 實測筆記
-◆
+·
 第 028 期
 
 AI Agent · 長期記憶 · 對話壓縮
@@ -23768,7 +23768,7 @@ Think BIG 自媒體部  |  2026 年 11 月 30 日
 
 另一個保留是刪除範圍。文件中的刪除對話檢查點，是特定儲存層的操作。[3] 我們的建議是另外盤點長期資料、摘要、日誌與備份；不能從「畫面上的聊天不見了」推論所有副本都已處理，也不能把命名空間直接當成權限驗證。
 
-◆ 第一手心得
+第一手心得
 
 ## 三、我們實際做的時候的心得
 
@@ -23794,7 +23794,7 @@ Think BIG 自媒體部  |  2026 年 11 月 30 日
 
 驗收時可以用一筆虛構的測試偏好走完整個生命週期：先讓系統記下，再更正內容，開新對話確認讀到新版，最後刪除並重新查詢。另用不同權限的測試帳號確認讀取界線。若答案仍出現舊內容，就回頭查它來自原始訊息、摘要還是長期儲存，而不是反覆對 AI 說忘記它。這是我們建議的驗收設計；每一步都要留下實際查到的範圍，不能把一次沒有回答當成所有儲存層都已清除的證據。
 
-◆ 編按 · Think BIG 的做法：把記憶當成可維護的資料
+編按 · Think BIG 的做法：把記憶當成可維護的資料
 
 ## 有來源、有用途，也有到期與更正方式。
 
@@ -23846,9 +23846,9 @@ NEWS
 AI DEPLOYMENT FIELD NOTES
 
 2026 年 12 月 16 日　星期三
-◆
+·
 AI 導入實測手記
-◆
+·
 第 033 期
 
 AI Agent 權限 · 最小權限 · 越界測試
@@ -23879,7 +23879,7 @@ OWASP 在《大型語言模型應用十大風險》2025 年版把「過度代理
 
 檢查程式壞掉時會怎樣，也要先問。  Claude Code 的掛勾文件寫到，用來執行政策的指令型掛勾要用結束代碼 2；結束代碼 1 而且沒有有效的 JSON 輸出時，多數情況下屬於不阻擋的錯誤。多數事件在掛勾失敗或逾時時，動作照樣執行；要改成失敗就擋下，得另外設定 onFailure: "block" （需要 2.1.295 以上版本）。[4] 換句話說，一支路徑打錯的檢查程式，可能讓所有東西通過。
 
-◆ 第一手心得
+第一手心得
 
 ## 三、我們實際做的時候的心得（第一手，不具名）
 
@@ -23922,7 +23922,7 @@ OWASP 在《大型語言模型應用十大風險》2025 年版把「過度代理
 
 一句話：提示詞說的是期望，權限決定的是結果。
 
-◆ 編按 · Think BIG 的做法：規矩要能指出放在哪一層
+編按 · Think BIG 的做法：規矩要能指出放在哪一層
 
 （以下是 Think BIG 的實作主張，與上方報導區隔。）
 
@@ -23993,9 +23993,9 @@ NEWS
 AI DEPLOYMENT FIELD NOTES
 
 2026 年 11 月 22 日　星期日
-◆
+·
 AI 導入實測手記
-◆
+·
 第 024 期
 
 AI Agent · 用量上限 · 排程管理
@@ -24022,7 +24022,7 @@ OWASP《生成式 AI 應用風險》2025 年版的 LLM10，把不受控的推論
 
 重試也不是越多越穩。AWS 說明退避與隨機延遲可用來分散請求，但有副作用的操作還須考慮能否安全重做。[4] 我們的立場是，對外寫入與單純查詢要有不同的重試規則，停止後也要留下可接手的狀態。
 
-◆ 第一手心得
+第一手心得
 
 ## 三、我們實際做的時候的心得
 
@@ -24048,7 +24048,7 @@ OWASP《生成式 AI 應用風險》2025 年版的 LLM10，把不受控的推論
 
 建議用一個刻意失敗的測試工作驗收限制：讓外部測試服務暫時無法回應，觀察重試是否按規則結束，並確認後續排程不會再建立相同工作。接著用成功工作確認正常流程沒有被限制擋住。這兩份紀錄一起交給維護人員，才容易判斷日後的停止究竟是預期控制，還是新故障。若多項工作共用資源，也應確認一項任務達到限制時，其他已獲授權的工作如何處理；別只測單一對話。
 
-◆ 編按 · Think BIG 的做法：讓自動工作可以交接
+編按 · Think BIG 的做法：讓自動工作可以交接
 
 ## 每一項排程，都要有人知道它為何存在。
 
@@ -24100,9 +24100,9 @@ NEWS
 AI DEPLOYMENT FIELD NOTES
 
 2026 年 10 月 24 日　星期六
-◆
+·
 AI 導入實測手記
-◆
+·
 第 010 期
 
 AI 資安 · 自動化攻擊 · 權限治理
@@ -24243,9 +24243,9 @@ NEWS
 LOCAL AI DEPLOYMENT NOTES
 
 2026 年 10 月 27 日　星期二
-◆
+·
 本地 AI 實測筆記
-◆
+·
 第 011 期
 
 本地 AI · 上下文長度 · 記憶體管理
@@ -24278,7 +24278,7 @@ Think BIG 自媒體部  |  2026 年 10 月 27 日
 
 兩邊其實不衝突。官方的前提一直是「機器放得下」：上下文可以開大，但要先算記憶體夠不夠，並確認模型沒有被擠到 CPU。[2]
 
-◆ 第一手心得
+第一手心得
 
 ## 三、我們實際做的時候的心得
 
@@ -24302,7 +24302,7 @@ Think BIG 自媒體部  |  2026 年 10 月 27 日
 
 一句話：上下文可以開大，前提是機器放得下。 放不下的時候，慢下來的會是整台電腦。
 
-◆ 編按 · Think BIG 的做法：讓設定值有根據
+編按 · Think BIG 的做法：讓設定值有根據
 
 ## 先量、再設。設定值要能說出「為什麼是這個數字」。
 
@@ -24357,9 +24357,9 @@ NEWS
 AI VISIBILITY FIELD NOTES
 
 2026 年 10 月 12 日　星期一
-◆
+·
 AI 導入第一手觀察
-◆
+·
 第 006 期
 
 AI 幻覺 · 查證習慣與企業流程
@@ -24401,7 +24401,7 @@ Think BIG 自媒體部  |  2026 年 10 月 12 日
 
 樂觀的一面也有根據。  OpenAI 的論文認為幻覺不是無解，因為模型可以在不確定時選擇不回答。《Nature》2024 年刊登的研究提出一種偵測方法：讓模型對同一題回答好幾次，如果答案的意思彼此對不上，就是可能在亂編的訊號。（[Farquhar 等，Nature 2024](https://www.nature.com/articles/s41586-024-07421-0)）各方的共識大致是：幻覺可以減少、可以偵測，但目前沒有一種做法能讓它完全消失。
 
-◆ 第一手紀錄
+第一手紀錄
 
 ## 三、我們實際遇到的事
 
@@ -24435,7 +24435,7 @@ Think BIG 自媒體部  |  2026 年 10 月 12 日
 
 一句話收尾：AI 講得有自信，不代表講得對。  把查證變成習慣，AI 才會真的幫上忙。
 
-◆ 編按 · Think BIG 的做法：這套架構帶來什麼
+編按 · Think BIG 的做法：這套架構帶來什麼
 
 ## 讓 AI 正確描述你。讓 AI Agent 知道自己不知道什麼。
 
@@ -24476,7 +24476,7 @@ Q5：怎麼查一家台灣公司實際登記的營業項目？
 
 本文為 Think BIG 產業觀察與第一手經驗整理，引用之研究與官方文件均標註來源；研究數據以各原文所載之年份、測試條件為準，模型評測數字會隨版本更新而變動。文中提到的 AI 聊天工具不具名，內容不針對任何公司或產品。
 
-THINK BIG NEWS   ·  AI 導入的第一手觀察
+THINK BIG NEWS   ·  AI 導入實測手記
     Think BIG, Make it Real!　大想成業有限公司
 
 ---
@@ -24497,9 +24497,9 @@ NEWS
 AI DEPLOYMENT FIELD NOTES
 
 2026 年 12 月 17 日　星期四
-◆
+·
 AI 導入實測手記
-◆
+·
 第 034 期
 
 用量通知 · 花費上限 · 停損自查
@@ -24553,7 +24553,7 @@ Google Cloud 的預算文件寫明，只通知的預算（alerts-only budget）�
 
 最後兩項最容易被忽略。解除上限是讓服務恢復，不是把問題修好。
 
-◆ 第一手心得
+第一手心得
 
 ## 三、我們實際做的時候的心得（第一手，不具名）
 
@@ -24596,7 +24596,7 @@ Google Cloud 的預算文件寫明，只通知的預算（alerts-only budget）�
 
 一句話：通知告訴你正在花錢，上限只擋它管得到的那一段。
 
-◆ 編按 · Think BIG 的做法：停損要寫清楚停了什麼、沒停什麼
+編按 · Think BIG 的做法：停損要寫清楚停了什麼、沒停什麼
 
 （以下是 Think BIG 的實作主張，與上方報導區隔。）
 
@@ -24657,9 +24657,9 @@ NEWS
 AI DEPLOYMENT FIELD NOTES
 
 2026 年 11 月 14 日　星期六
-◆
+·
 AI 導入實測手記
-◆
+·
 第 020 期
 
 常駐型 AI · 事件觸發 · 人工確認
@@ -24690,7 +24690,7 @@ LangChain 在 2025 年 1 月發表〈Introducing ambient agents〉，描述一�
 
 若原本工作沒有明確事件與完成條件，我們建議先用對話工具整理流程。能由人清楚說出起點、輸入與輸出後，再挑一小段改成背景工作；不必為了使用常駐功能，硬把每項工作都排成自動任務。
 
-◆ 第一手心得
+第一手心得
 
 ## 三、我們實際做的時候的心得
 
@@ -24716,7 +24716,7 @@ LangChain 在 2025 年 1 月發表〈Introducing ambient agents〉，描述一�
 
 一句話：先讓背景工作有起點、終點與負責人，再增加自主程度。
 
-◆ 編按 · Think BIG 的做法：常駐也要可交接
+編按 · Think BIG 的做法：常駐也要可交接
 
 ## 觸發表、狀態紀錄、核准與停止方式一起交付。
 
@@ -24768,9 +24768,9 @@ NEWS
 LOCAL AI FIELD NOTES
 
 2026 年 11 月 20 日　星期五
-◆
+·
 本地 AI 實測筆記
-◆
+·
 第 023 期
 
 本地 AI · 系統備份 · 還原演練
@@ -24797,7 +24797,7 @@ SQLite 官方提供線上備份 API，用來建立資料庫快照，並說明傳
 
 另一個取捨是方便與隔離。CISA 說明可存取的備份也可能遭勒索程式刪除或加密。[4] 因此我們建議把備份存取權限與日常操作分開考慮，同時確認負責人真的拿得到復原需要的資料。
 
-◆ 第一手心得
+第一手心得
 
 ## 三、我們實際做的時候的心得
 
@@ -24823,7 +24823,7 @@ SQLite 官方提供線上備份 API，用來建立資料庫快照，並說明傳
 
 演練可以先選一項具體工作，例如查詢一份已知文件。先寫下預期答案與可存取帳號，再依文件還原，確認回覆所用資料、版本與權限都符合原來設定。若索引採重建方式，還要記錄重建所需的原始檔是否齊全。最後把還原結果與備份清單逐項對照：沒有列進備份、卻在還原時臨時找回的檔案，就是下一次要補的項目。這是我們建議的驗收方法，不能把服務能啟動直接寫成全部資料已復原。
 
-◆ 編按 · Think BIG 的做法：把復原方式一起交付
+編按 · Think BIG 的做法：把復原方式一起交付
 
 ## 備份完成，要有可重做的還原紀錄。
 
@@ -24875,9 +24875,9 @@ NEWS
 AI DEPLOYMENT FIELD NOTES
 
 2026 年 11 月 18 日　星期三
-◆
+·
 AI 導入實測手記
-◆
+·
 第 022 期
 
 C2PA · 內容憑證 · AI 生成標示
@@ -24906,7 +24906,7 @@ Think BIG 自媒體部  |  2026 年 11 月 18 日
 
 我們建議審稿表不要只留「有／沒有憑證」的勾選。可以分成三欄：檔案提供了哪些來源資料、驗證工具實際確認了哪些項目、編輯另行核對了哪些事實。三欄之間不能互相代填。例如來源工具記錄了建立時間，仍要核對照片配文所說的事件日期。這樣設計，是為了讓審稿人知道目前證據的範圍，而不是增加一個看似正式、卻沒人理解的合格章。[3]
 
-◆ 第一手心得
+第一手心得
 
 ## 三、我們實際做的時候的心得
 
@@ -24930,7 +24930,7 @@ Think BIG 自媒體部  |  2026 年 11 月 18 日
 
 實際交接時，可以用一份測試素材走完流程：收取原檔、查看憑證、編輯匯出、上傳後下載，再由另一位編輯核對最終檔案。每一步記下檔名與處理結果；若只剩截圖，就明寫「未取得原始檔」，不要寫「未發現 AI」。這是我們建議的演練方式，目的是確認團隊如何處理未知資訊。最後的公開說明，應對應真正拿得到的證據，不因為趕著發布就把未知改成肯定。
 
-◆ 編按 · Think BIG 的做法：發布前留下證據
+編按 · Think BIG 的做法：發布前留下證據
 
 ## 標示、簽章與事實，分開確認。
 
@@ -24982,9 +24982,9 @@ NEWS
 AI VISIBILITY FIELD NOTES
 
 2026 年 10 月 11 日　星期日
-◆
+·
 AI 導入第一手觀察
-◆
+·
 第 005 期
 
 GEO 來源分析 · 在地品牌佈局
@@ -25039,7 +25039,7 @@ ChatGPT 有沒有上網查，決定了你能不能影響它。  聖加侖大學 
 
 論壇聲量不能用「做」的。  Perplexity 確實會引用論壇和社群，但在論壇代發推薦文是死路：Dcard 官方公告把口碑操作、品牌推廣的業配帳號列為永久停權對象；以消費者口吻推薦卻沒揭露利益關係，也可能違反公平會的薦證廣告規範。（[Dcard 公告](https://www.dcard.tw/f/announcement/p/234243656)、[公平會薦證廣告規範](https://www.ftc.gov.tw/internet/main/doc/docDetail.aspx?uid=165&docid=13021)）能做的，是用自己具名的帳號，在社群上講真話、給乾貨。
 
-◆ 第一手紀錄
+第一手紀錄
 
 ## 三、我們看完這份研究後，做了哪些調整
 
@@ -25074,7 +25074,7 @@ Perplexity 評測站、官網、論壇與社群、影音 自家具名的社群�
 
 一句話收尾：不是每個 AI 都讀同一份資料。  先知道你的客人問哪個 AI，再把正確的資訊放到它會看的地方。
 
-◆ 編按 · Think BIG 的做法：這套架構帶來什麼
+編按 · Think BIG 的做法：這套架構帶來什麼
 
 ## 按 AI 分流。先量再佈局。合規渠道只用這些。
 
@@ -25112,7 +25112,7 @@ Q5：在地中小企業該先做哪一件事？
 
 本文為 Think BIG 產業觀察與第一手做法整理，引用之研究與官方文件均標註來源；研究數據以原文所載之時間、平台、題目類型與測試條件為準，不代表所有產業。自家做法只呈現方向與相對進度，不揭露絕對數字。文中引用之研究不代表其作者對本文立場的認可，內容不針對任何公司或產品。
 
-THINK BIG NEWS   ·  AI 導入的第一手觀察
+THINK BIG NEWS   ·  AI 導入實測手記
     Think BIG, Make it Real!　大想成業有限公司
 
 ---
@@ -25133,9 +25133,9 @@ NEWS
 ENTERPRISE SECURITY NOTES
 
 2026 年 11 月 16 日　星期一
-◆
+·
 企業資安實務
-◆
+·
 第 021 期
 
 語音冒名 · 付款核實 · 企業流程
@@ -25164,7 +25164,7 @@ FBI 另一份生成式 AI 詐騙公告列出語音與即時視訊冒名的可能
 
 我們也建議讓主管事先參與演練，明確接受經辦回撥與等待覆核。流程若只要求員工提高警覺，卻在真正查證時催促跳過，會讓執行者無所適從。演練後應把找不到窗口、通訊錄過期與文件不齊等缺口列成待辦，再由負責人確認修正結果。
 
-◆ 導入檢查清單
+導入檢查清單
 
 ## 三、我們導入時的檢查清單
 
@@ -25192,7 +25192,7 @@ FBI 另一份生成式 AI 詐騙公告列出語音與即時視訊冒名的可能
 
 一句話：聲音只是訊息來源，付款依據要回到核實與核准。
 
-◆ 編按 · Think BIG 的做法：把停止權寫進流程
+編按 · Think BIG 的做法：把停止權寫進流程
 
 ## 讓經辦可以查證，也知道該找誰。
 
@@ -25244,9 +25244,9 @@ NEWS
 AI VISIBILITY FIELD NOTES
 
 2026 年 10 月 13 日　星期二
-◆
+·
 AI 導入第一手觀察
-◆
+·
 第 007 期
 
 AI 落地 · 派駐式導入 · 中小企業
@@ -25275,7 +25275,7 @@ FDE 是 Forward Deployed Engineer 的縮寫，直譯是「前線派駐工程師�
 
 兩邊其實說的是同一件事：AI 落地需要有人進到你的流程裡把事情做完 ，問題只在誰來做、用什麼方式做、花多少錢做。台灣超過 171.5 萬家中小企業，占全體企業 98% 以上，提供近八成就業機會（[經濟部《2025 中小企業白皮書》](https://www.moea.gov.tw/MNS/populace/news/News.aspx?kind=1&menu_id=40&news_id=121491)），大多沒有預算養一位專職 FDE，但同樣需要有人把 AI 接進日常工作。
 
-◆ 第一手紀錄
+第一手紀錄
 
 ## 三、我們實際做的時候的心得：遠端 FDE
 
@@ -25312,7 +25312,7 @@ Think BIG 幫企業導入 AI Agent，做的就是 FDE 那一段：進到你的�
 
 要不要找人來做，先看自己公司的流程能不能講清楚。[《AI 時代的真正分水嶺》免費研討會](https://thinkbigtw.com/seminar/)每週三 20:00 播出，用詢價當例子，把一段流程拆開來看。
 
-◆ 編按 · Think BIG 的做法：這套架構帶來什麼
+編按 · Think BIG 的做法：這套架構帶來什麼
 
 ## 遠端 FDE：進到流程裡做、範圍凍結 30 天交付、資產是你的。
 
@@ -25351,7 +25351,7 @@ Q5：遠端導入 AI Agent 安全嗎？
 
 本文為 Think BIG 產業觀察與第一手實作整理，引用之官方文件與報導均標註來源；職缺數字為各來源公布之分析結果，本文不引用未經查證的薪資數字。文中提到的公司以描述代稱、連結附於來源，內容不評價任何公司或產品。我們的第一手經驗全不具名。
 
-THINK BIG NEWS   ·  AI 導入的第一手觀察
+THINK BIG NEWS   ·  AI 導入實測手記
     Think BIG, Make it Real!　大想成業有限公司
 
 ---
@@ -25372,9 +25372,9 @@ NEWS
 被　AI　看見
 
 2026 年 10 月 9 日　星期五
-◆
-AI 導入的第一手觀察
-◆
+·
+AI 導入實測手記
+·
 第 004 期
 
 GEO 量測 · AI 能見度
@@ -25413,7 +25413,7 @@ AI 不一定會上網查。  ChatGPT 有 57.8% 的回答完全沒有附引用，
 
 官方數據也開始出現。  Bing Webmaster Tools 在 2026 年 2 月推出 AI Performance 報表（公開預覽），可以看到內容在 Copilot 與 Bing 的 AI 摘要中被引用的次數與頁面，以及隨時間的變化。（來源：[Bing 網站管理員部落格](https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview)）
 
-◆ 第一手手記
+第一手手記
 
 ## 三、我們自己量的時候，踩過的三個坑
 
@@ -25464,7 +25464,7 @@ AI 不一定會上網查。  ChatGPT 有 57.8% 的回答完全沒有附引用，
 
 一句話收尾：AI 的回答是機率，不是名次。  量一次是運氣，量對了才是數據。
 
-◆ 編按 · Think BIG 的做法
+編按 · Think BIG 的做法
 
 ## 量得誠實、看得懂、可以驗證
 
@@ -25502,14 +25502,14 @@ Bing Webmaster Tools 在 2026 年 2 月推出 AI Performance 報表（公開預�
 
 本文為 Think BIG 產業觀察與第一手量測心得整理，引用之研究與官方文件均標註來源；研究數字以原文所載之時間、平台與測試條件為準。文中量測只呈現方法與相對觀察，不揭露絕對數字。文中提到的 AI 工具不具名，內容不針對任何公司或產品。
 
-THINK BIG NEWS 　·　AI 導入的第一手觀察
+THINK BIG NEWS 　·　AI 導入實測手記
     Think BIG, Make it Real!　大想成業有限公司
 
 ---
 
 URL: https://thinkbigtw.com/library/news/
 
-# Think BIG NEWS｜AI 導入的第一手觀察
+# Think BIG NEWS｜AI 導入實測手記
 
 [← Library](https://thinkbigtw.com/library/)
 
@@ -25524,7 +25524,7 @@ NEWS
 
 AI Agent 導入的第一手觀察。從實際部署經驗出發，每期一篇——談工具背後的問題、踩坑心得，以及你導入前該問清楚的事。
 
-THINK BIG NEWS 　·　AI 導入的第一手觀察
+THINK BIG NEWS 　·　AI 導入實測手記
     Think BIG, Make it Real!　大想成業有限公司
 
 ---
@@ -25545,9 +25545,9 @@ NEWS
 AI DEPLOYMENT FIELD NOTES
 
 2026 年 11 月 6 日　星期五
-◆
+·
 AI 導入實測手記
-◆
+·
 第 016 期
 
 ISO/IEC 42001:2023 · AI 治理 · 管理系統
@@ -25578,7 +25578,7 @@ ISO 的解說把治理內容整理為責任、風險、資料與系統管理、�
 
 對外描述制度時，我們也建議逐句區分事實與計畫。已執行的檢查要能拿出紀錄，尚未完成的項目要標示負責人與待辦；使用「依標準方向規劃」時，也不要讓讀者誤以為已經通過獨立驗證。文件的用語應和實際進度一致。
 
-◆ 導入檢查清單
+導入檢查清單
 
 ## 三、我們導入時的檢查清單
 
@@ -25604,7 +25604,7 @@ ISO 的解說把治理內容整理為責任、風險、資料與系統管理、�
 
 一句話：先把管理做成日常紀錄，再讓外部查核看得懂。
 
-◆ 編按 · Think BIG 的做法：先有責任，再談文件
+編按 · Think BIG 的做法：先有責任，再談文件
 
 ## 用途、負責人、檢查與改善要連在一起。
 
@@ -25656,9 +25656,9 @@ NEWS
 LOCAL AI FIELD NOTES
 
 2026 年 11 月 16 日　星期一
-◆
+·
 本地 AI 實測筆記
-◆
+·
 第 029 期
 
 本地大模型 · 規格解讀 · 導入驗收
@@ -25717,7 +25717,7 @@ Think BIG 自媒體部  |  2026 年 11 月 16 日
 
 兩種思路可以並存，順序比較重要：廠商的規格，讓你決定這個模型值不值得放進候選；在你自己機器上的驗收，才決定你能不能對使用者說「可以」。
 
-◆ 第一手心得
+第一手心得
 
 ## 三、我們實際做的時候的心得
 
@@ -25739,7 +25739,7 @@ Think BIG 自媒體部  |  2026 年 11 月 16 日
 
 一句話：規格表告訴你這個模型值得試，你的機器和你的文件才告訴你能不能用。
 
-◆ 編按 · Think BIG 的做法
+編按 · Think BIG 的做法
 
 ## 驗收要留下可重測的紀錄
 
@@ -25798,9 +25798,9 @@ NEWS
 被　AI　看見
 
 2026 年 10 月 3 日　星期五
-◆
-AI 導入的第一手觀察
-◆
+·
+AI 導入實測手記
+·
 創刊號
 
 AI AGENT 導入
@@ -25831,7 +25831,7 @@ AI Agent（能自己動手完成任務的 AI 助理）過去一年從「嚐鮮�
 
 這兩種聲音其實不矛盾。看好的是「價值」，保留的是「怎麼導入才不會踩雷」。棄不棄養，往往取決於導入前有沒有把這三個擔憂先處理掉。
 
-◆ 第一手手記
+第一手手記
 
 ## 三、我們實際做的時候的心得
 
@@ -25855,7 +25855,7 @@ AI Agent（能自己動手完成任務的 AI 助理）過去一年從「嚐鮮�
 
 一句話收尾：棄不棄養，決定在導入前，不在工具本身。 先確保「可換模型、資料落地、費用可控」，AI Agent 就會從一次性的嚐鮮，變成真的幫你省時間的長期夥伴。
 
-◆ 編按 · Think BIG 的做法
+編按 · Think BIG 的做法
 
 ## 這套架構實際帶來什麼
 
@@ -25889,7 +25889,7 @@ Q：第三方技能或外掛要注意什麼？
 
 本文為 Think BIG 產業實測手記，根據第一手部署經驗整理，內容不代表任何特定廠商立場，亦不針對任何公司或產品。
 
-THINK BIG NEWS 　·　AI 導入的第一手觀察
+THINK BIG NEWS 　·　AI 導入實測手記
     Think BIG, Make it Real!　大想成業有限公司
 
 ---
@@ -25910,9 +25910,9 @@ NEWS
 LOCAL AI FIELD NOTES
 
 2026 年 10 月 31 日　星期六
-◆
+·
 本地 AI 實測筆記
-◆
+·
 第 013 期
 
 本地大模型 · 模型選型 · 顯示記憶體管理
@@ -25944,7 +25944,7 @@ Ollama 官方文件說，上下文長度設大會增加執行模型所需的記�
 
 兩種思路可以並存，順序比較重要：規格決定「有哪些候選」，實測決定「選哪一個」。
 
-◆ 第一手心得
+第一手心得
 
 ## 三、我們實際做的時候的心得
 
@@ -25970,7 +25970,7 @@ Ollama 官方文件說，上下文長度設大會增加執行模型所需的記�
 
 一句話：選模型是用工作去量，不是看參數表挑最大的。
 
-◆ 編按 · Think BIG 的做法：選型要能重測
+編按 · Think BIG 的做法：選型要能重測
 
 ## 任務指標表、驗收題組、執行證據——交付時一起給。
 
@@ -26027,9 +26027,9 @@ NEWS
 被　AI　看見
 
 2026 年 10 月 5 日　星期一
-◆
-AI 導入的第一手觀察
-◆
+·
+AI 導入實測手記
+·
 第 002 期
 
 本機部署 AI · 實測手記
@@ -26068,7 +26068,7 @@ Ollama 官方 GitHub 上有使用者回報，模型會「偶爾不用 GPU、整�
 
 兩邊其實說的是同一件事：本地 AI 可以很好用，但前提是有人確認它真的在用該用的硬體 。
 
-◆ 第一手手記
+第一手手記
 
 ## 三、我們實際做的時候的心得
 
@@ -26098,7 +26098,7 @@ Think BIG 幫人把 AI Agent 裝在本機時，「GPU 沒在動」是我們最�
 
 一句話收尾：本地 AI 慢，先懷疑設定，再懷疑電腦。 多數時候，你的電腦夠用，只是還沒被用上。
 
-◆ 編按 · Think BIG 的做法：這套架構帶來什麼
+編按 · Think BIG 的做法：這套架構帶來什麼
 
 ## 交付前有證據，不是口頭說「裝好了」
 
@@ -26132,7 +26132,7 @@ Ollama 預設是 4096 個 token。要調大可以，但每加大一級都會多�
 
 本文為 Think BIG 產業實測手記，根據第一手部署經驗整理，內容不代表任何特定廠商立場，亦不針對任何公司或產品。引用之官方文件與社群回報均標註來源；各工具指令與預設值以官方文件最新版本為準。
 
-THINK BIG NEWS 　·　AI 導入的第一手觀察
+THINK BIG NEWS 　·　AI 導入實測手記
     Think BIG, Make it Real!　大想成業有限公司
 
 ---
@@ -26153,9 +26153,9 @@ NEWS
 AI VISIBILITY FIELD NOTES
 
 2026 年 10 月 19 日　星期一
-◆
+·
 AI 導入第一手觀察
-◆
+·
 第 008 期
 
 地端 vs 雲端 · AI Agent 部署 · 資料安全
@@ -26194,7 +26194,7 @@ Think BIG 自媒體部  |  2026 年 10 月 19 日
 
 兩邊其實都對。真正的問題不是「選哪一邊」，而是公司裡每一類資料，各自適合放在哪一邊。
 
-◆ 第一手紀錄
+第一手紀錄
 
 ## 三、我們實際做的時候的心得
 
@@ -26229,7 +26229,7 @@ Think BIG 幫企業部署 AI Agent，地端與雲端兩種都做。以下是不�
 
 一句話收尾：先問資料能不能出門，再決定 AI Agent 住哪裡。
 
-◆ 編按 · Think BIG 的做法：這套架構帶來什麼
+編按 · Think BIG 的做法：這套架構帶來什麼
 
 ## 地端主權，資安先行。上線前每次都過審查。
 
@@ -26263,7 +26263,7 @@ Q5：中小企業該選地端還是雲端？
 
 本文為 Think BIG 產業觀察與第一手實作整理，引用之法規、官方文件與廠商條款均標註來源，條款內容以各來源最新版本為準。文中提到的公司以描述代稱、連結附於來源，內容不評價任何公司或產品。本文不構成法律意見，涉及個資與合約的判斷請洽專業人士。我們的第一手經驗全不具名。
 
-THINK BIG NEWS   ·  AI 導入的第一手觀察
+THINK BIG NEWS   ·  AI 導入實測手記
     Think BIG, Make it Real!　大想成業有限公司
 
 ---
@@ -26284,9 +26284,9 @@ NEWS
 ENTERPRISE SECURITY NOTES
 
 2026 年 11 月 2 日　星期一
-◆
+·
 企業資安實務
-◆
+·
 第 014 期
 
 MCP · AI Agent · 權限管理
@@ -26319,7 +26319,7 @@ MCP 是 Model Context Protocol。其工具規格讓伺服器公開可由模型�
 
 我們也建議避免只用管理員帳號展示成功畫面。請負責人指定一個權限較小的測試身分，實際跑允許與不允許的操作，把拒絕原因交給他確認。這樣的證據較能回答交付後的使用範圍，並讓新增權限有明確的比較基準。
 
-◆ 第一手心得
+第一手心得
 
 ## 三、我們實際做的時候的心得
 
@@ -26343,7 +26343,7 @@ MCP 是 Model Context Protocol。其工具規格讓伺服器公開可由模型�
 
 一句話：權限邊界要由系統拒絕與核准證據來證明。
 
-◆ 編按 · Think BIG 的做法：接通之後還要能收回
+編按 · Think BIG 的做法：接通之後還要能收回
 
 ## 工具清單、核准條件、撤權測試一起交付。
 
@@ -26395,9 +26395,9 @@ NEWS
 LOCAL AI FIELD NOTES
 
 2026 年 11 月 4 日　星期三
-◆
+·
 本地 AI 實測筆記
-◆
+·
 第 015 期
 
 Windows · 中文路徑 · 本地 AI
@@ -26428,7 +26428,7 @@ Think BIG 自媒體部  |  2026 年 11 月 4 日
 
 如果英文目錄測試沒有改善，我們建議回到原始日誌，另查其他原因。不要繼續大搬資料，也不要只因為本文案例就要求所有人重建帳號。把成功與失敗的測試都留下來，才方便後續維護者接手。
 
-◆ 第一手心得
+第一手心得
 
 ## 三、我們實際做的時候的心得
 
@@ -26454,7 +26454,7 @@ Think BIG 自媒體部  |  2026 年 11 月 4 日
 
 一句話：先讓日誌指路，再讓對照測試決定要改哪裡。
 
-◆ 編按 · Think BIG 的做法：把路徑列入部署文件
+編按 · Think BIG 的做法：把路徑列入部署文件
 
 ## 讓下一位維護者知道程式到底放在哪裡。
 
@@ -26506,9 +26506,9 @@ NEWS
 LOCAL AI FIELD NOTES
 
 2026 年 11 月 24 日　星期二
-◆
+·
 本地 AI 實測筆記
-◆
+·
 第 025 期
 
 本地 AI · 主機散熱 · 電源管理
@@ -26535,7 +26535,7 @@ Think BIG 自媒體部  |  2026 年 11 月 24 日
 
 噪音則應交給現場測試。我們建議在預定座位距離，觀察一般工作及集中處理時是否妨礙通話、會議與閱讀；不要自行給所有機器套用同一個分貝值，也不拿不同公司設備做排名。若想搬進櫃內降低聲音，仍先核對通風與維護空間。[1]
 
-◆ 第一手心得
+第一手心得
 
 ## 三、我們實際做的時候的心得
 
@@ -26561,7 +26561,7 @@ Think BIG 自媒體部  |  2026 年 11 月 24 日
 
 現場交接時，可以把檢查拆成「上班前能否開始工作」與「下班後能否持續完成」兩段。前者確認開機、連線、模型服務與一個已知測試工作；後者確認電源、預定排程及異常通知。再約定清潔、移動設備或調整座位後由誰重新檢查。這是我們建議的日常程序，不是要求操作人自行拆機或改接電路。若環境或供電條件不明，交由設備維護人員確認，再決定主機的位置與運作安排。
 
-◆ 編按 · Think BIG 的做法：把現場條件寫進維運文件
+編按 · Think BIG 的做法：把現場條件寫進維運文件
 
 ## 有人照看電源，也有人確認工作完成。
 
@@ -26613,9 +26613,9 @@ NEWS
 ENTERPRISE SECURITY NOTES
 
 2026 年 10 月 29 日　星期四
-◆
+·
 企業資安實務
-◆
+·
 第 012 期
 
 PHP2Shell · 企業資安 · 漏洞修補
@@ -26654,7 +26654,7 @@ CISA 的告警寫到，截至發布時尚未觀察到這組漏洞遭成功利用
 
 漏洞被找到、被公開的速度變快了，企業修補的速度也得跟上。
 
-◆ 第一手心得
+第一手心得
 
 ## 三、我們實際做的時候的心得
 
@@ -26678,7 +26678,7 @@ CISA 的告警寫到，截至發布時尚未觀察到這組漏洞遭成功利用
 
 另外，CISA 建議監控可疑活動，例如 PHP worker 程序啟動 shell 或下載工具。[4] 若懷疑已被入侵，先保全紀錄，交給有授權的處置人員。
 
-◆ 編按 · Think BIG 的做法：讓修補可以驗收
+編按 · Think BIG 的做法：讓修補可以驗收
 
 ## 盤點表、驗收證據、緊急修補約定——交付前就準備好。
 
@@ -26738,9 +26738,9 @@ NEWS
 LOCAL AI FIELD NOTES
 
 2026 年 11 月 8 日　星期日
-◆
+·
 本地 AI 實測筆記
-◆
+·
 第 017 期
 
 版本管理 · AI Agent · 更新驗收
@@ -26771,7 +26771,7 @@ Think BIG 自媒體部  |  2026 年 11 月 8 日
 
 維護時段結束前，也可以請實際使用人用原本工作走一遍。工程檢查確認服務能啟動，使用人再確認讀得到資料、工具回應與排程符合預期。兩邊都留下結果，尚未驗證的項目則持續追蹤，不因為版本號已改就結案。
 
-◆ 第一手心得
+第一手心得
 
 ## 三、我們實際做的時候的心得
 
@@ -26797,7 +26797,7 @@ Think BIG 自媒體部  |  2026 年 11 月 8 日
 
 一句話：固定版本是起點，能更新、能驗收、能回復才是維運。
 
-◆ 編按 · Think BIG 的做法：每次變更都能對照
+編按 · Think BIG 的做法：每次變更都能對照
 
 ## 把版本表、備份與驗收結果留在一起。
 
@@ -26849,9 +26849,9 @@ NEWS
 AI DEPLOYMENT FIELD NOTES
 
 2026 年 11 月 12 日　星期四
-◆
+·
 AI 導入實測手記
-◆
+·
 第 019 期
 
 RAG · 切塊 · 檢索品質
@@ -26882,7 +26882,7 @@ RAG 是檢索增強生成：先從資料中找出相關內容，再交給模型�
 
 題組也要保留原始問法。若每次測試前都先把口語問題改寫成文件標題，就可能把原本要驗證的用語落差藏起來。我們建議同時保留原問句與改寫版本，分別記錄檢索結果，再決定是否採用查詢改寫。
 
-◆ 第一手心得
+第一手心得
 
 ## 三、我們實際做的時候的心得
 
@@ -26910,7 +26910,7 @@ RAG 是檢索增強生成：先從資料中找出相關內容，再交給模型�
 
 一句話：先確認 AI 讀對材料，再判斷它有沒有答對。
 
-◆ 編按 · Think BIG 的做法：把錯誤留成可重測的題目
+編按 · Think BIG 的做法：把錯誤留成可重測的題目
 
 ## 問題、段落、答案與文件版本一起保存。
 
@@ -26962,9 +26962,9 @@ NEWS
 AI DEPLOYMENT FIELD NOTES
 
 2026 年 11 月 26 日　星期四
-◆
+·
 AI 導入實測手記
-◆
+·
 第 026 期
 
 AI 程式碼 · 程式審查 · 安全開發
@@ -26991,7 +26991,7 @@ Think BIG 自媒體部  |  2026 年 11 月 26 日
 
 自動檢查與人工審查也不必二選一。NIST 的 PW.7 建議組織決定適用的審查或分析方式，記錄發現與修正。[3] 我們認為檢查項目應依風險安排，不能只因為程式由 AI 起草就一律接受，也不需要把所有小改動都套上相同負擔。
 
-◆ 第一手心得
+第一手心得
 
 ## 三、我們實際做的時候的心得
 
@@ -27017,7 +27017,7 @@ Think BIG 自媒體部  |  2026 年 11 月 26 日
 
 交接時也可以選一個拒絕情境做示範：讓沒有授權的測試帳號提出同一個請求，確認系統拒絕，並查看紀錄是否足以說明原因、又沒有露出機密內容。接著將相同情境留成可重做的測試，供後續修改使用。若某項檢查因環境不足而未執行，就明寫未測與可能影響，不將它混在通過清單裡。我們建議讓核准者同時看到已通過、未通過及未測的項目，才能依完整資訊決定是否交付。這套表達方式同樣適用於人工寫的程式。
 
-◆ 編按 · Think BIG 的做法：讓修改有可核對的依據
+編按 · Think BIG 的做法：讓修改有可核對的依據
 
 ## 需求、變更與驗收結果，一起留下來。
 
@@ -27069,9 +27069,9 @@ NEWS
 被　AI　看見
 
 2026 年 10 月 7 日　星期三
-◆
-AI 導入的第一手觀察
-◆
+·
+AI 導入實測手記
+·
 第 003 期
 
 SEO · GEO · AI 能見度
@@ -27113,7 +27113,7 @@ Copilot 的說法：AI 會逐段挑內容。  Microsoft 的官方文章說明，
 
 平台的紅線也越來越清楚。  Google 的垃圾內容政策已明文把「試圖操縱 Google 搜尋中生成式 AI 的回答」列為違規手法；大量產出低價值頁面也屬於「大規模濫用內容」。想靠隱藏文字、灌頁面騙 AI，是走錯方向。
 
-◆ 第一手手記
+第一手手記
 
 ## 三、我們自己的官網：Google 有起色，AI 還是很少提我們
 
@@ -27143,7 +27143,7 @@ AI 對我們的描述，甚至會錯。  我們曾問某個 AI 聊天工具我�
 
 一句話收尾：SEO 讓 AI 找得到你，GEO 讓 AI 說得出你。  兩件事地基一樣，終點不一樣。
 
-◆ 編按 · Think BIG 的做法
+編按 · Think BIG 的做法
 
 ## 這套架構實際帶來什麼
 
@@ -27185,7 +27185,7 @@ Q5：怎麼知道 AI 有沒有提到我的公司？
 
 本文為 Think BIG 產業觀察與第一手實作整理，引用之官方文件與研究均標註來源；各平台規則與功能以官方文件最新版本為準。文中官網數據只呈現相對變化與趨勢。文中提到的 AI 聊天工具不具名，內容不針對任何公司或產品。
 
-THINK BIG NEWS 　·　AI 導入的第一手觀察
+THINK BIG NEWS 　·　AI 導入實測手記
     Think BIG, Make it Real!　大想成業有限公司
 
 ---
@@ -27206,9 +27206,9 @@ NEWS
 AI DEPLOYMENT FIELD NOTES
 
 2026 年 11 月 28 日　星期六
-◆
+·
 AI 導入實測手記
-◆
+·
 第 027 期
 
 人工智慧基本法 · AI 治理 · 資料管理
@@ -27235,7 +27235,7 @@ Think BIG 自媒體部  |  2026 年 11 月 28 日
 
 也要區分法規調適與企業緩衝期。行政院施行規劃提到政府的法規與行政措施調適工作。[2] 我們不把它解讀為企業可暫停遵守既有法律。涉及個案，應請法律專業人員依事實與有效條文確認；本文供參考，不構成法律意見。
 
-◆ 第一手心得
+第一手心得
 
 ## 三、我們實際做的時候的心得
 
@@ -27261,7 +27261,7 @@ Think BIG 自媒體部  |  2026 年 11 月 28 日
 
 盤點表也應區分「已確認的法規要求」與「公司自行採用的管理做法」。前者附上條號、適用理由與確認人；後者說明希望處理的風險及操作方式。兩類內容都可以維護，但不應把內部建議寫成法定義務。這樣後續規範變動時，才知道哪些判斷需要重新確認。
 
-◆ 編按 · Think BIG 的做法：把治理做成可以維護的紀錄
+編按 · Think BIG 的做法：把治理做成可以維護的紀錄
 
 ## 用途與責任寫清楚，再核對適用要求。
 
@@ -27313,9 +27313,9 @@ NEWS
 ENTERPRISE SECURITY NOTES
 
 2026 年 11 月 10 日　星期二
-◆
+·
 企業資安實務
-◆
+·
 第 018 期
 
 AI 技能 · 供應鏈 · 安裝審查
@@ -27346,7 +27346,7 @@ Anthropic 在 2025 年 10 月發表 Agent Skills 工程文章，說明技能可�
 
 若團隊找不到有能力閱讀腳本的人，我們建議先縮小導入範圍，請維護者提供可檢查的檔案與行為說明。不要把看不懂的程式交給另一個 AI 說安全就結案；AI 可以協助找疑點，核准的人仍要能說明依據。
 
-◆ 第一手心得
+第一手心得
 
 ## 三、我們實際做的時候的心得
 
@@ -27372,7 +27372,7 @@ Anthropic 在 2025 年 10 月發表 Agent Skills 工程文章，說明技能可�
 
 一句話：審查的是技能實際拿到的能力，以及日後怎麼收回。
 
-◆ 編按 · Think BIG 的做法：每個元件都要有來歷
+編按 · Think BIG 的做法：每個元件都要有來歷
 
 ## 用途、版本、權限與停止方式一起留檔。
 

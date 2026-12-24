@@ -223,9 +223,9 @@
   <hr class="rule-double">
   <div class="dateline">
     <span>Monday, October 5, 2026</span>
-    <span class="dot">&#9670;</span>
+    <span class="dot">&middot;</span>
     <span>First-hand observations on AI deployment</span>
-    <span class="dot">&#9670;</span>
+    <span class="dot">&middot;</span>
     <span>Issue 002</span>
   </div>
 
@@ -250,7 +250,7 @@
     <p>Both sides are pointing at the same thing: local AI can be excellent, but only after someone confirms it's actually running on the right hardware.</p>
 
     <div class="firsthand">
-      <span class="lede">&#9670; First-Hand Notes</span>
+      <span class="lede">First-Hand Notes</span>
       <h2 style="column-span:none;border-top:0;padding-top:0;margin-top:0">3. What we learned from actually doing this</h2>
       <p><strong>"Looks fine" is the most dangerous state.</strong> We had a machine where the model was installed, conversations worked, and nothing reported an error — but every response took one to four minutes, with occasional timeouts. We spent considerable time adjusting other settings before finally checking: the model had been running 100% on the CPU. The GPU was untouched. We now check GPU utilization before touching anything else.</p>
       <p><strong>One metric is all you need.</strong> <code>ollama ps</code> shows the PROCESSOR column — 100% GPU, 100% CPU, or a split. The API also returns video RAM usage (<code>size_vram</code>). <strong>If <code>size_vram</code> is zero, the model is on CPU,</strong> regardless of what everything else looks like. We screenshot this number before every delivery.</p>
@@ -268,7 +268,7 @@
     <p>One line to close with: <strong>when local AI is slow, suspect the configuration before the hardware.</strong> In most cases, the machine is capable enough — it just hasn't been used correctly yet.</p>
 
     <section class="houseview">
-      <span class="lede">&#9670; Editorial &middot; How Think BIG approaches this</span>
+      <span class="lede">Editorial &middot; How Think BIG approaches this</span>
       <h2>What "delivered and running well" actually means</h2>
       <p>When we deploy a local AI Agent on a client's machine, "GPU actually running" is a mandatory pre-delivery check — not something we do only when a problem surfaces. Our delivery standard includes:</p>
       <p><strong>Evidence before handoff, not a verbal "it's installed."</strong> We confirm which hardware the model is using and record the video RAM consumption. We also run a task that calls a tool — not just a chat response — and verify the response time. Screenshots are kept as delivery documentation.</p>

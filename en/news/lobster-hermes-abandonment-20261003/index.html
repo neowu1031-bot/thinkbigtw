@@ -214,9 +214,9 @@
   <hr class="rule-double">
   <div class="dateline">
     <span>Friday, October 3, 2026</span>
-    <span class="dot">&#9670;</span>
+    <span class="dot">&middot;</span>
     <span>First-hand observations on AI deployment</span>
-    <span class="dot">&#9670;</span>
+    <span class="dot">&middot;</span>
     <span>Issue 001</span>
   </div>
 
@@ -240,7 +240,7 @@
     <p>These perspectives don't actually contradict each other. The optimists are talking about the <em>value</em>; the skeptics are talking about <em>how to deploy without stepping on a landmine</em>. Whether you end up abandoning the tool almost always comes down to whether you addressed those three skeptic concerns before you started.</p>
 
     <div class="firsthand">
-      <span class="lede">&#9670; First-Hand Notes</span>
+      <span class="lede">First-Hand Notes</span>
       <h2 style="column-span:none;border-top:0;padding-top:0;margin-top:0">3. What we learned from actually doing this</h2>
       <p><strong>"Running" doesn't mean "running well."</strong> We deployed a local AI setup on one machine that looked fine — it answered questions — but every single response took one to four minutes, sometimes timing out entirely. After a long diagnostic detour, we found the model had been running entirely on the CPU. The GPU was doing nothing. Now we check GPU utilization before we change anything else.</p>
       <p><strong>One verifiable metric is all you need.</strong> For Ollama-based setups, <code>ollama ps</code> shows the PROCESSOR column (100% GPU, 100% CPU, or a split). The API also returns video RAM usage (<code>size_vram</code>). <strong>If video RAM usage is zero, it's running entirely on CPU</strong> — regardless of how normal things look. We screenshot this number before every delivery.</p>
@@ -255,7 +255,7 @@
     <p>One line to close with: <strong>abandonment is decided before deployment, not by the tool.</strong> Make sure you can switch models, that your data stays in your control, and that costs are predictable — and an AI Agent stops being a one-time experiment and starts being a genuine long-term collaborator.</p>
 
     <section class="houseview">
-      <span class="lede">&#9670; Editorial &middot; How Think BIG approaches this</span>
+      <span class="lede">Editorial &middot; How Think BIG approaches this</span>
       <h2>What this architecture actually delivers</h2>
       <p>The three questions above are precisely what we lock down at the start of every deployment. The architecture we use delivers three concrete outcomes:</p>
       <p><strong>1. No single-model lock-in; API costs stay predictable.</strong> The underlying model is interchangeable — switch to a lower-cost model when saving budget, switch to a higher-capability model when the task demands it. The same assistant can cost dramatically different amounts from month to month, and you control it.</p>
