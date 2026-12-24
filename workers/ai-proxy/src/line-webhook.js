@@ -349,7 +349,8 @@ export function getSeminarIntroText(nowMs = Date.now()) {
  */
 export function getSeminarSignupText(sessionId) {
   const regUrl = seminarRegistrationUrl(sessionId);
-  return `報名好了！場次是 ${seminarSessionLabel(sessionId)} 晚上 8 點。要拿觀看連結，請再傳「研討會連結」；我們不會主動傳訊息提醒。想取消就傳「取消報名」，這筆報名紀錄會刪除。\n` +
+  return `報名好了！場次是 ${seminarSessionLabel(sessionId)} 晚上 8 點。要拿觀看連結，請再傳「研討會連結」；我們不會在 LINE 主動傳訊息提醒。想取消就傳「取消報名」，這筆 LINE 報名紀錄會刪除。\n\n` +
+    `到這裡就報名成功了，下面的表單不填也算數。想另外用 Email 收觀看連結的人，再按「填報名表」（選填）。\n` +
     regUrl;
 }
 
@@ -392,7 +393,7 @@ export function prevSeminarSession(nextSid) {
 export function getSeminarLiveText(sessionId, link) {
   const lbl = seminarSessionLabel(sessionId);
   if (link) return `「${SEMINAR_TITLE}」${lbl} 正在播出，點這裡看：\n${link}`;
-  return `「${SEMINAR_TITLE}」${lbl} 正在播出！觀看連結在頁面上：\n${SEMINAR_LIVE_FALLBACK_URL}`;
+  return `「${SEMINAR_TITLE}」${lbl} 正在播出！連結還沒放上來，請過幾分鐘再傳一次「研討會連結」。場次說明：\n${SEMINAR_LIVE_FALLBACK_URL}`;
 }
 
 /**
@@ -410,6 +411,7 @@ export async function getSeminarLinkReply(kv, nowMs = Date.now()) {
   const liveSid = getLiveSession(nowMs);
   if (liveSid) {
     const link = await fetchLink(liveSid);
+    if (!link) console.error(JSON.stringify({ event: 'seminar_live_link_missing', session: liveSid }));
     return getSeminarLiveText(liveSid, link);
   }
 
@@ -1008,7 +1010,7 @@ async function replySeminarIntro(token, replyToken, kv, nowMs) {
     const liveText = getSeminarLiveText(liveSid, await getSeminarLink(kv, liveSid));
     if (!nextSid) { await replyToLine(token, replyToken, liveText); return; }
     await replyToLineWithQuickReply(token, replyToken,
-      `${liveText}\n\n下一場 ${seminarSessionLabel(nextSid)} 也可以報名，按「我要報名」就好。\n\n${SEMINAR_NOTICE_TEXT}`,
+      `${liveText}\n\n要報名下一場 ${seminarSessionLabel(nextSid)} 的話，按「我要報名」就好。\n\n${SEMINAR_NOTICE_TEXT}`,
       seminarQuickReplyItem(nextSid));
     return;
   }
@@ -1030,6 +1032,7 @@ async function handleSeminarSignup(buttonSid, { token, replyToken, kv, userId, p
     // 重複報名：已存在就不再寫（到期日不變），仍回確認
     if (!(await kv.get(kvKey))) await kv.put(kvKey, '1', { expiration: seminarExpireAt(sid) });
   } catch {
+    console.error(JSON.stringify({ event: 'seminar_signup_failed', session: sid }));   // 不記識別碼與編碼
     await sendFlexReply(token, replyToken, SEMINAR_SIGNUP_FAILED_TEXT, { maxButtons: 0 });
     return;
   }
@@ -1093,8 +1096,14 @@ async function processEventInner(event, token, kv, env, ctx) {
   // P1: Timestamp check（拒絕 ±5 分鐘以外的 event）
   if (typeof event.timestamp === 'number' && Math.abs(event.timestamp - Date.now()) > 300000) return;
 
-  // 研討會按鈕：禮品客戶、身分查不到的都不處理（不回覆、不留紀錄、不送報告）
-  if (seminarPostbackSid && (isGift || profileFailed)) return;
+  // 研討會按鈕：禮品客戶不處理（不回覆、不留紀錄、不送報告）
+  if (seminarPostbackSid && isGift) return;
+  // 身分查不到：不留紀錄，但要告訴客人沒報到，不能按了沒反應
+  if (seminarPostbackSid && profileFailed) {
+    console.error(JSON.stringify({ event: 'seminar_signup_profile_failed' }));
+    await sendFlexReply(token, replyToken, SEMINAR_SIGNUP_FAILED_TEXT, { maxButtons: 0 });
+    return;
+  }
 
   if (isGift) {
     const giftReportKey = 'giftreport:' + keyHash;
@@ -1149,6 +1158,7 @@ async function processEventInner(event, token, kv, env, ctx) {
     const results = await Promise.allSettled(
       allSeminarSessions().map(s => kv.delete(seminarRegKey(s, regHash))));
     const failed = results.some(r => r.status === 'rejected');
+    if (failed) console.error(JSON.stringify({ event: 'seminar_cancel_failed' }));   // 個資刪除沒成功，要查得到
     await sendFlexReply(token, replyToken, failed ? SEMINAR_CANCEL_FAILED_TEXT : SEMINAR_CANCEL_TEXT, { maxButtons: 0 });
     return;
   }
