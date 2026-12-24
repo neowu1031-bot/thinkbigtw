@@ -43,7 +43,7 @@ export const LINE_LOADING_SECONDS = 30;
 const WELCOME_TEXT =
   '嗨，歡迎私訊 Think BIG 喔\n\n' +
   '我是 Think BIG 小助理（AI），有任何 AI 導入的問題直接問我就好呢！\n\n' +
-  '對話由 AI 回覆，並供內部服務品質分析：thinkbigtw.com/privacy\n\n' +
+  '對話由 AI 回覆。結束後，摘要和你留下的聯絡方式會傳給我們，用於回覆與後續聯繫，保存 1 年：thinkbigtw.com/privacy.html\n\n' +
   '想了解更多：\n' +
   '・官網：https://thinkbigtw.com\n' +
   '・方案介紹：https://thinkbigtw.com/pricing/\n' +
