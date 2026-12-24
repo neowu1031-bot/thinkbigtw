@@ -7,6 +7,13 @@ bad=[]
 src=(ROOT/'assets/seminar-schedule.js').read_text()
 first,last=(re.search(rf"var {k} = '(\d{{8}})'",src)[1] for k in ('FIRST','LAST'))
 iso=lambda s:f'{s[:4]}-{s[4:6]}-{s[6:]}'
+# 停播場次：官網和 LINE 客服要一樣，不然 LINE 會開放報名停播的那一場
+skip=sorted(re.findall(r"'(\d{8})'",re.search(r"var SKIP = \[(.*?)\]",src)[1]))
+wsrc=(ROOT/'workers/ai-proxy/src/line-webhook.js').read_text()
+wm=re.search(r"export const SEMINAR_SKIP\s*=\s*\[(.*?)\]",wsrc)
+if not wm or sorted(re.findall(r"'(\d{8})'",wm[1]))!=skip:bad.append('workers/ai-proxy/src/line-webhook.js: SEMINAR_SKIP 和 seminar-schedule.js 的 SKIP 不同')
+for k,v in (('SEMINAR_FIRST',first),('SEMINAR_LAST',last)):
+    if not re.search(rf"export const {k}\s*=\s*'{v}'",wsrc):bad.append(f'workers/ai-proxy/src/line-webhook.js: {k} 和 seminar-schedule.js 不同')
 def check_form(f,s,needs):
     # 送出元件：要有真的 <script src>、檔案存在、場次檔排在表單程式前面（12/24 首頁漏載，報名表送不出去）
     got=[x.split('?')[0] for x in re.findall(r'<script\b[^>]*\bsrc="([^"]+)"',re.sub(r'(?s)<!--.*?-->','',s))]

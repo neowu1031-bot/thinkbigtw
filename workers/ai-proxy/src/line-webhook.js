@@ -128,6 +128,9 @@ export function isBookingRequest(text) {
 
 export const SEMINAR_FIRST = '20261230';  // 第一場 YYYYMMDD
 export const SEMINAR_LAST  = '20270224';  // 最後一場 YYYYMMDD
+// 停播場次：要和 assets/seminar-schedule.js 的 SKIP 一樣（scripts/check-seminar.py 會比對）。
+// 停播那一週 LINE 不開放報名、不說「正在播出」，直接帶到下一場。
+export const SEMINAR_SKIP  = ['20270210'];
 export const SEMINAR_TITLE = 'AI 時代的真正分水嶺';
 export const SEMINAR_WEEKDAY = 3;         // 0=日…3=週三
 export const SEMINAR_HOUR = 20;           // 台灣時間 20:00
@@ -189,7 +192,7 @@ export function getLiveSession(nowMs = Date.now()) {
   const h = tpe.getUTCHours();
   if (h < SEMINAR_HOUR || h >= SEMINAR_HOUR + 2) return null;
   const s = tpe.toISOString().slice(0, 10).replace(/-/g, '');
-  if (s < SEMINAR_FIRST || s > SEMINAR_LAST) return null;
+  if (s < SEMINAR_FIRST || s > SEMINAR_LAST || SEMINAR_SKIP.includes(s)) return null;
   return s;
 }
 
@@ -202,10 +205,17 @@ export function nextSeminarSession(nowMs = Date.now()) {
   const tpe = new Date(nowMs + 8 * 3600 * 1000);       // 台灣時間（UTC+8 偏移）
   let days = (SEMINAR_WEEKDAY - tpe.getUTCDay() + 7) % 7;
   if (days === 0 && tpe.getUTCHours() >= SEMINAR_HOUR) days = 7;
-  const s = new Date(tpe.getTime() + days * 86400000)
+  let s = new Date(tpe.getTime() + days * 86400000)
     .toISOString().slice(0, 10).replace(/-/g, '');
   if (s < SEMINAR_FIRST) return SEMINAR_FIRST;
+  for (let i = 0; i < 10 && SEMINAR_SKIP.includes(s); i++) s = shiftSeminarWeek(s, 1);   // 停播就往後一週
   return s > SEMINAR_LAST ? '' : s;
+}
+
+/** 場次 ID 往前或往後移幾週。 */
+function shiftSeminarWeek(sessionId, weeks) {
+  const ms = Date.UTC(+sessionId.slice(0, 4), +sessionId.slice(4, 6) - 1, +sessionId.slice(6, 8)) + weeks * 7 * 86400 * 1000;
+  return new Date(ms).toISOString().slice(0, 10).replace(/-/g, '');
 }
 
 /**
@@ -382,9 +392,8 @@ export function allSeminarSessions() {
  */
 export function prevSeminarSession(nextSid) {
   if (!nextSid) return SEMINAR_LAST;
-  const y = +nextSid.slice(0, 4), mo = +nextSid.slice(4, 6) - 1, d = +nextSid.slice(6, 8);
-  const prev = new Date(Date.UTC(y, mo, d) - 7 * 86400 * 1000);
-  const s = prev.toISOString().slice(0, 10).replace(/-/g, '');
+  let s = shiftSeminarWeek(nextSid, -1);
+  for (let i = 0; i < 10 && SEMINAR_SKIP.includes(s); i++) s = shiftSeminarWeek(s, -1);   // 停播那場沒有重播
   return s >= SEMINAR_FIRST ? s : '';
 }
 
