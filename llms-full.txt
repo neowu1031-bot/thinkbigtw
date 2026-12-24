@@ -8620,7 +8620,7 @@ Unsubscribe and restore records.  When you unsubscribe, or write to us asking to
 
 ## 4. Who receives it, and where
 
-We use these service providers: ECPay (payments and e-invoices, Taiwan), Google LLC (analytics, cloud and email), Cloudflare, Inc. (website, security, Workers AI), Supabase Inc. (database), Meta Platforms, Inc. (ad measurement, only while ads run), and Anthropic PBC and OpenAI (AI tools used for remote work and for preparing proposals, Section 8 ), plus Upwork, Fiverr, Wise, PayPal, Payoneer or your bank when you pay or are hired through them. Data may be processed in Taiwan and in the United States and other countries where these providers operate. We do not sell your personal data and do not share it with others except as described here or as required by law.
+We use these service providers: ECPay (payments and e-invoices, Taiwan), Google LLC (analytics, cloud and email), Cloudflare, Inc. (website, security, Workers AI), Supabase Inc. (database), Meta Platforms, Inc. (ad measurement, only while ads run), and Anthropic PBC and OpenAI (AI tools used for remote work, business AI setup and preparing proposals, Section 8 ), plus Upwork, Fiverr, Wise, PayPal, Payoneer or your bank when you pay or are hired through them. Data may be processed in Taiwan and in the United States and other countries where these providers operate. We do not sell your personal data and do not share it with others except as described here or as required by law.
 
 ## 5. Cookies and analytics
 
@@ -8716,6 +8716,8 @@ Your choice AI tools are how we deliver the Services, so we cannot offer a versi
 
 Services use AI tools as described. For clients in the EU/EEA or the UK, commands, their output and explanations you provide may also be sent to these providers in the United States and may contain small amounts of personal data. We do not start work involving such data until a data processing agreement and any required transfer terms are signed; see Section 10.
 
+Business AI setup (for example, Cloud AI Team) : Please remove personal data from the company information sheet and examples before sending them to us. We check them and replace the company name with a code before they are processed by the AI tools listed above. If we find that personal data remains, we stop using it, delete our copies and notify the client. We use our own accounts, not the client’s business-plan accounts. Before the client provides any material, we state in writing whether the “use content for model training” setting is on or off. Cancellation, termination and the processing of personal data on the client’s behalf are governed by the contract.
+
 ## 9. How long we keep data
 
 We keep personal data for the periods in the table below. For anything not listed, we keep it until the purpose ends or you ask us to delete it, unless the law requires a longer period or a contract with you says otherwise. When the period ends or the purpose no longer exists, we delete the data or stop using it, as Article 11 of Taiwan's Personal Data Protection Act requires. We handle deletion requests within 14 days; data the law requires us to keep (such as accounting records) is kept for the legal period but not used for anything else.
@@ -8762,6 +8764,8 @@ Seminar sign-ups on LINE (session, coded LINE identifier) Deleted automatically 
 Website and security service access logs (such as IP addresses) About 3 to 7 days, under Cloudflare’s log retention settings
 
 Children's photos for custom storybooks Under the separate notice and consent form provided before ordering; this table does not apply
+
+Company information sheets and examples provided by a client for business AI setup Deleted when the engagement ends, unless the contract says otherwise. Content already sent to AI tool providers is kept and deleted under their own policies.
 
 ## 10. Your rights
 
@@ -19361,9 +19365,17 @@ Q2：TB 會不會拿我們的帳號密碼？
 
 不會。TB 的 AI 工具只用貴公司管理員建立的 API 金鑰或服務帳號，金鑰由貴公司自己開、自己輸入，不用傳給 TB。AI 工具不登入任何人的帳號。只能用個人帳號設定的部分，由貴公司的人自己貼上；如果約定由 TB 人員操作，帳號只給那一位本人使用。你隨時可以停用，結案當天收回。
 
-Q3：資料會放在哪裡？會不會被搬到 TB 那邊？
+Q3：資料會放在哪裡？會不會給 TB？
 
-資料留在貴公司自己的 AI 工作區（貴公司的 ChatGPT、Claude 或 Copilot 工作區），TB 不把資料搬到 TB 自己的系統。TB 只操作設定頁，測試一律用去識別的範例資料；貴公司的真實檔案由貴公司端直接上傳到自己的工作區，不用傳給 TB。我們建置和維護時會用 AI 工具（目前是 Claude Code 和 Codex，服務商在美國）。我們下的指令、執行結果，和你提供給我們的說明與範例，會傳到服務商處理；錯誤訊息、檔名或排程名稱裡，可能帶到少量你的資料。我們不主動開啟你的文件和對話紀錄；要看才能排除問題時，會先說明要看什麼，並取得你的書面同意。密碼和金鑰由你自己輸入，請不要傳給我們。提供資料前，請先拿掉個資和機密。TB 作業時若接觸到個人資料，依合約附約的委託處理條款辦理（處理範圍、安全措施、事故通報、結案刪除）。資料分級表標成紅色的資料不放上雲端。
+部門專案建在貴公司自己的 AI 工作區，正式檔案由你們自己上傳，不用給我們。
+
+建置前，我們會請你給一份公司資料表和幾則例子，例如價目、常見問答、品牌規則。給之前，請先拿掉個資和機密。我們會先檢查，再把公司名稱換成代號，才交給 AI 工具處理；不過從產品或價格，還是可能猜得出是哪家公司。
+
+我們用的 AI 工具，目前是 Claude Code 和 Codex，服務商在美國。用的是我們自己的帳號，不是 Q1 說的商用版。帳號有沒有開「內容用於模型訓練」，你給資料之前，我們會先用書面告訴你。服務商會照自己的規定保存一段時間；我們刪掉手上的檔案後，他們那邊可能還會留一陣子。
+
+如果約定由我們連線操作，我們下的指令和執行結果也會傳過去，裡面可能帶到檔名、錯誤訊息這類少量資料。我們不會主動打開你的文件和對話紀錄；要看才能排除問題時，會先說明要看什麼，並取得你的書面同意。
+
+密碼和金鑰請不要傳給我們。資料分級表標成紅色的資料，不放上雲端，也不要給我們。會碰到個資的案子，處理方式會寫在合約附約裡。
 
 Q4：我們公司沒有人懂 AI，做得起來嗎？
 
@@ -40935,7 +40947,7 @@ URL: https://thinkbigtw.com/privacy.html
 
 - 地區:台灣,以及本公司所使用雲端服務與 AI 工具服務商之伺服器所在地(包括美國)。
 
-- 對象:本公司,以及為完成服務所必要之受託處理者,包括綠界科技股份有限公司(金流與電子發票)、Google LLC(分析、雲端與電子郵件服務)、Cloudflare, Inc.(網站、資安與 AI 模型服務)、Supabase Inc.(資料庫服務)、Meta Platforms, Inc.(廣告成效追蹤，投放期間適用)、Anthropic PBC 與 OpenAI(遠端安裝施作及企劃書整理所用 AI 工具,見第十二節 )。除法令要求或前述必要範圍外,本公司不會將您的個人資料提供予第三人。
+- 對象:本公司,以及為完成服務所必要之受託處理者,包括綠界科技股份有限公司(金流與電子發票)、Google LLC(分析、雲端與電子郵件服務)、Cloudflare, Inc.(網站、資安與 AI 模型服務)、Supabase Inc.(資料庫服務)、Meta Platforms, Inc.(廣告成效追蹤，投放期間適用)、Anthropic PBC 與 OpenAI(遠端安裝施作、企業 AI 建置及企劃書整理所用 AI 工具,見第十二節 )。除法令要求或前述必要範圍外,本公司不會將您的個人資料提供予第三人。
 
 - 方式:以自動化系統或其他合於法令之方式蒐集、處理及利用。
 
@@ -40987,6 +40999,8 @@ LINE 官方帳號的研討會報名紀錄（場次、LINE 識別碼的編碼） 
 網站與資安服務的存取紀錄(IP 位址等) 依 Cloudflare 服務的紀錄保存設定,約 3 至 7 天
 
 客製童書的兒童照片 依訂購前提供的專屬告知與同意書,不適用本表
+
+企業 AI 建置時，客戶提供的公司資料表與範例 合作結束時刪除；合約另有約定者，從其約定。已傳送至 AI 工具服務商的內容，由服務商依其政策保存與刪除
 
 ## 四、Cookie 與追蹤技術
 
@@ -41157,6 +41171,8 @@ AI 工具與服務商 Anthropic Claude Code(Anthropic PBC,美國)、OpenAI Codex
 您的權利 查詢、閱覽、複製、補充或更正、停止蒐集處理利用、刪除,本公司於 14 日內處理。
 
 不提供的影響 本服務必須以 AI 工具施作;不接受者,訂購不成立(訂購前)或依[服務條款第四條](https://thinkbigtw.com/terms.html#refund)取消(開工前)。
+
+企業 AI 建置（例如雲端 AI 團隊） ：客戶提供的公司資料表與範例，請先移除個人資料。本公司檢查並將公司名稱換成代號後，才交給上表的 AI 工具處理。內容若仍含個人資料，本公司發現後會停止使用、刪除手上的副本並通知客戶。本公司使用自己的帳號，不是客戶的商用版帳號；帳號「內容用於模型訓練」的設定狀態，會在客戶提供資料前以書面告知。取消、終止與委託處理個人資料的方式，依雙方合約。
 
 ## 十三、聯絡我們
 
