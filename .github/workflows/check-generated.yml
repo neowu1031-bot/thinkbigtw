@@ -57,6 +57,9 @@ jobs:
       - name: English news/QA pages carry no Chinese-site chrome (LINE, zh footer label)
         run: python3 scripts/check-en-chrome.py
 
+      - name: Privacy page launch date is filled in (no placeholder) and the six dates match
+        run: python3 scripts/set-privacy-launch-date.py --check
+
       - name: Seminar schedule — one source, no hard-coded session dates, homepage form loads its scripts
         run: python3 scripts/check-seminar.py
 

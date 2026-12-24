@@ -9,6 +9,10 @@ The placeholder TBLAUNCHDATE must appear exactly 6 times across the two
 privacy pages (3 each). The script exits with an error if the count is
 wrong or the two files are out of sync. Run from the repo root.
 
+Check (CI runs this on every PR; it fails while the placeholder is still there,
+so the page cannot be merged with "TBLAUNCHDATE" showing to visitors):
+    python3 scripts/set-privacy-launch-date.py --check
+
 The 6 places are:
   privacy.html:        dateModified (JSON-LD), 更新日期, 自TBLAUNCHDATE起
   en/privacy/index.html: dateModified (JSON-LD), Last updated, From TBLAUNCHDATE
@@ -26,7 +30,47 @@ PLACEHOLDER = "TBLAUNCHDATE"
 FILES = ["privacy.html", "en/privacy/index.html"]
 EXPECTED_TOTAL = 6
 
+def check():
+    """CI 用：兩頁都不能留佔位字，六處日期要是同一天。失敗回 1。"""
+    zh = Path(FILES[0]).read_text(encoding="utf-8")
+    en = Path(FILES[1]).read_text(encoding="utf-8")
+    bad = []
+    for f, text in ((FILES[0], zh), (FILES[1], en)):
+        if PLACEHOLDER in text:
+            bad.append(f"{f}: still contains {PLACEHOLDER}. Run: python3 scripts/set-privacy-launch-date.py YYYY-MM-DD")
+    llms = Path("llms-full.txt")
+    if llms.exists() and PLACEHOLDER in llms.read_text(encoding="utf-8"):
+        bad.append(f"llms-full.txt: still contains {PLACEHOLDER}. Run: python3 scripts/build-llms-full.py")
+    if not bad:
+        found = {}
+        def grab(name, text, pattern, long_form=False):
+            m = re.findall(pattern, text)
+            if len(m) != 1:
+                bad.append(f"{name}: expected exactly 1 match, found {len(m)}")
+                return
+            try:
+                found[name] = (datetime.strptime(m[0], "%B %d, %Y") if long_form else datetime.strptime(m[0], "%Y-%m-%d")).date()
+            except ValueError:
+                bad.append(f"{name}: not a valid date: {m[0]}")
+        grab("privacy.html dateModified", zh, r'"dateModified": "([^"]+)"')
+        grab("privacy.html 更新日期", zh, r"更新日期：(\d{4}-\d{2}-\d{2})")
+        grab("privacy.html 自…起", zh, r"自(\d{4}-\d{2}-\d{2})起，本公司不保存整段對話")
+        grab("en dateModified", en, r'"dateModified": "([^"]+)"')
+        grab("en Last updated", en, r"Last updated: ([A-Z][a-z]+ \d{1,2}, \d{4})", long_form=True)
+        grab("en From…", en, r"From (\d{4}-\d{2}-\d{2}), we do not keep the full conversation")
+        if not bad and len(set(found.values())) != 1:
+            bad.append("the six dates differ: " + ", ".join(f"{k}={v}" for k, v in found.items()))
+    if bad:
+        for b in bad:
+            print("FAIL privacy launch date: " + b, file=sys.stderr)
+        sys.exit(1)
+    print(f"PASS privacy launch date: {next(iter(found.values()))} in 6 places")
+
+
 def main():
+    if len(sys.argv) == 2 and sys.argv[1] == "--check":
+        check()
+        return
     if len(sys.argv) != 2:
         print("Usage: set-privacy-launch-date.py YYYY-MM-DD", file=sys.stderr)
         sys.exit(1)
@@ -92,7 +136,8 @@ def main():
     print("Next steps:")
     print("  1. Run: python3 scripts/build-llms-full.py")
     print("  2. Run: python3 scripts/build-llms-full.py --check")
-    print("  3. Commit privacy.html + en/privacy/index.html + llms-full.txt")
+    print("  3. Run: python3 scripts/set-privacy-launch-date.py --check")
+    print("  4. Commit privacy.html + en/privacy/index.html + llms-full.txt")
 
 if __name__ == "__main__":
     main()
