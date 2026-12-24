@@ -268,20 +268,34 @@ export function getSeminarIntroText(nowMs = Date.now()) {
   const lbl = seminarSessionLabel(sid);
   return `${lbl} 晚上 8 點，我們有一場免費線上研討會「${SEMINAR_TITLE}」，在 YouTube 播出。\n\n` +
     `會講怎麼從自己用 AI，走到擁有一支 AI 團隊。\n\n` +
-    `想參加，按下面的「我要報名」就可以。`;
+    `想參加，按下面的「我要報名」就可以。\n\n` +
+    `按「我要報名」後，Think BIG（大想成業有限公司）會記下您的場次和編碼過的 LINE 識別碼，用來統計人數、提供觀看連結，場次結束 90 天後刪除。不按就不會報名。\n` +
+    `您的權利與完整說明：https://thinkbigtw.com/privacy`;
 }
 
 /**
  * 報名確認回覆（動態日期）。
  */
 export function getSeminarSignupText(sessionId) {
-  const lbl = seminarSessionLabel(sessionId);
   const regUrl = seminarRegistrationUrl(sessionId);
-  return `報名好了！\n\n` +
-    `${lbl} 晚上 8 點前，在這裡傳「研討會連結」，就會收到觀看連結。\n\n` +
-    `想收 Email 提醒和參加禮，請再按下面填報名表。\n\n` +
-    `我們只記錄編碼過的 LINE 識別碼，用來統計人數和提供連結，場次結束 90 天後刪除。想取消就傳「取消報名」。隱私說明：thinkbigtw.com/privacy\n` +
+  return `報名好了！要拿觀看連結，請再傳「研討會連結」；我們不會主動傳訊息提醒。想取消就傳「取消報名」，這筆報名紀錄會刪除。\n` +
     regUrl;
+}
+
+/**
+ * 枚舉全部場次（SEMINAR_FIRST 到 SEMINAR_LAST，每 7 天一場）。
+ * 用於取消報名時刪除所有場次紀錄。
+ */
+export function allSeminarSessions() {
+  const sessions = [];
+  const [fy, fm, fd] = [+SEMINAR_FIRST.slice(0, 4), +SEMINAR_FIRST.slice(4, 6) - 1, +SEMINAR_FIRST.slice(6, 8)];
+  const lastMs = Date.UTC(+SEMINAR_LAST.slice(0, 4), +SEMINAR_LAST.slice(4, 6) - 1, +SEMINAR_LAST.slice(6, 8));
+  let cur = new Date(Date.UTC(fy, fm, fd));
+  while (cur.getTime() <= lastMs) {
+    sessions.push(cur.toISOString().slice(0, 10).replace(/-/g, ''));
+    cur = new Date(cur.getTime() + 7 * 86400 * 1000);
+  }
+  return sessions;
 }
 
 /**
@@ -977,8 +991,9 @@ async function processEventInner(event, token, kv, env, ctx) {
       try { liveLink = await kv.get(seminarYtKey(liveSid)); } catch {}
       const liveText = getSeminarLiveText(liveSid, liveLink);
       const nextSid = nextSeminarSession(nowMs);  // 播出中時是下下場
+      const lexNotice = `\n\n按「我要報名」後，Think BIG（大想成業有限公司）會記下您的場次和編碼過的 LINE 識別碼，用來統計人數、提供觀看連結，場次結束 90 天後刪除。不按就不會報名。\n您的權利與完整說明：https://thinkbigtw.com/privacy`;
       const appendText = nextSid
-        ? `\n\n下一場 ${seminarSessionLabel(nextSid)} 也可以報名，按「我要報名」就好。`
+        ? `\n\n下一場 ${seminarSessionLabel(nextSid)} 也可以報名，按「我要報名」就好。${lexNotice}`
         : '';
       await replyToLineWithQuickReply(token, replyToken, liveText + appendText, SEMINAR_QUICK_REPLY_ITEM);
       return;
@@ -1025,12 +1040,9 @@ async function processEventInner(event, token, kv, env, ctx) {
     return;
   }
 
-  // 取消報名（播出中：同時取消本場與下一場）
+  // 取消報名：刪除此帳號所有場次紀錄，全部完成後才回覆
   if (isSeminarCancelRequest(userText)) {
-    const liveSid = getLiveSession(nowMs);
-    const nextSid = nextSeminarSession(nowMs);
-    if (liveSid) await kv.delete(seminarRegKey(liveSid, keyHash)).catch(() => null);
-    if (nextSid) await kv.delete(seminarRegKey(nextSid, keyHash)).catch(() => null);
+    await Promise.all(allSeminarSessions().map(s => kv.delete(seminarRegKey(s, keyHash)).catch(() => null)));
     await sendFlexReply(token, replyToken, SEMINAR_CANCEL_TEXT, { maxButtons: 0 });
     return;
   }

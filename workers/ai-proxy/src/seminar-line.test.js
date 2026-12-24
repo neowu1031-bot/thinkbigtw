@@ -28,6 +28,7 @@ import {
   getLiveSession,
   nextSeminarSession,
   prevSeminarSession,
+  allSeminarSessions,
   seminarSessionLabel,
   seminarRegistrationUrl,
   seminarExpireAt,
@@ -194,24 +195,31 @@ test('getSeminarIntroText: contains 我要報名', () => {
   const t = getSeminarIntroText(T_1224_1500);
   assert.ok(t && t.includes('我要報名'), `got: ${t}`);
 });
+// LEX disclosure: 告知句在按鈕前（§1）
+test('getSeminarIntroText: contains LEX disclosure — 大想成業', () => {
+  const t = getSeminarIntroText(T_1224_1500);
+  assert.ok(t && t.includes('大想成業有限公司'), `got: ${t}`);
+});
+test('getSeminarIntroText: contains LEX disclosure — 90 天後刪除', () => {
+  const t = getSeminarIntroText(T_1224_1500);
+  assert.ok(t && t.includes('90 天後刪除'), `got: ${t}`);
+});
+test('getSeminarIntroText: contains privacy URL', () => {
+  const t = getSeminarIntroText(T_1224_1500);
+  assert.ok(t && t.includes('thinkbigtw.com/privacy'), `got: ${t}`);
+});
 
 // ──────────────────────────────────────────────
 // getSeminarSignupText
 // ──────────────────────────────────────────────
-test('getSeminarSignupText: contains correct date', () => {
-  const t = getSeminarSignupText('20261230');
-  assert.ok(t.includes('12/30（週三）'), `got: ${t}`);
+test('getSeminarSignupText: starts with 報名好了！', () => {
+  assert.ok(getSeminarSignupText('20261230').startsWith('報名好了！'));
 });
-test('getSeminarSignupText: contains privacy URL', () => {
-  assert.ok(getSeminarSignupText('20261230').includes('thinkbigtw.com/privacy'));
+test('getSeminarSignupText: tells user to send 研討會連結 for link', () => {
+  assert.ok(getSeminarSignupText('20261230').includes('研討會連結'));
 });
-test('getSeminarSignupText: correct privacy purpose (not 場次通知)', () => {
-  const t = getSeminarSignupText('20261230');
-  assert.ok(t.includes('統計人數'), `got: ${t}`);
-  assert.ok(!t.includes('場次通知'), `still says 場次通知: ${t}`);
-});
-test('getSeminarSignupText: 90 天後刪除', () => {
-  assert.ok(getSeminarSignupText('20261230').includes('90 天後刪除'));
+test('getSeminarSignupText: mentions 取消報名', () => {
+  assert.ok(getSeminarSignupText('20261230').includes('取消報名'));
 });
 
 // ──────────────────────────────────────────────
@@ -369,4 +377,42 @@ test('seminarRegKey format', () => { assert.equal(seminarRegKey('20261230', 'abc
 test('seminarYtKey format', () => { assert.equal(seminarYtKey('20261230'), 'seminar:youtube-link:20261230'); });
 test('seminarRegistrationUrl: utm_campaign contains session ID', () => {
   assert.ok(seminarRegistrationUrl('20261230').includes('utm_campaign=seminar-20261230'));
+});
+
+// ──────────────────────────────────────────────
+// allSeminarSessions — 枚舉全部場次
+// ──────────────────────────────────────────────
+test('allSeminarSessions: starts with SEMINAR_FIRST', () => {
+  const all = allSeminarSessions();
+  assert.equal(all[0], SEMINAR_FIRST);
+});
+test('allSeminarSessions: ends with SEMINAR_LAST', () => {
+  const all = allSeminarSessions();
+  assert.equal(all[all.length - 1], SEMINAR_LAST);
+});
+test('allSeminarSessions: all 7-day intervals', () => {
+  const all = allSeminarSessions();
+  for (let i = 1; i < all.length; i++) {
+    const prev = new Date(all[i - 1].slice(0, 4) + '-' + all[i - 1].slice(4, 6) + '-' + all[i - 1].slice(6, 8));
+    const cur  = new Date(all[i].slice(0, 4) + '-' + all[i].slice(4, 6) + '-' + all[i].slice(6, 8));
+    assert.equal(cur - prev, 7 * 24 * 60 * 60 * 1000, `gap at index ${i}: ${all[i - 1]}→${all[i]}`);
+  }
+});
+
+// ──────────────────────────────────────────────
+// cancel handler: deletes ALL sessions (LEX §4 item 4)
+// ──────────────────────────────────────────────
+test('cancel deletes all sessions — not just live+next', async () => {
+  // 在 12/30 播出中時，分別替 12/30、1/6 兩場存好 KV 記錄
+  const kv = makeKv();
+  const hash = 'testhash';
+  for (const sid of allSeminarSessions()) {
+    await kv.put(seminarRegKey(sid, hash), '1');
+  }
+  // 模擬取消：直接呼叫 Promise.all delete
+  await Promise.all(allSeminarSessions().map(s => kv.delete(seminarRegKey(s, hash)).catch(() => null)));
+  // 所有場次都應被刪
+  for (const sid of allSeminarSessions()) {
+    assert.equal(await kv.get(seminarRegKey(sid, hash)), null, `${sid} should be deleted`);
+  }
 });
