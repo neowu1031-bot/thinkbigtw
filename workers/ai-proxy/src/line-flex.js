@@ -89,6 +89,7 @@ export function urlToLabel(url) {
       if (path.startsWith('/pricing/'))         return '個人方案';
       if (path.startsWith('/portfolio/'))       return '導入案例';
       if (path.startsWith('/contact/'))         return '預約需求訪談';
+      if (path.startsWith('/seminar/'))         return '填報名表';
       return '官網'; // 其他 thinkbigtw.com 路徑
     }
 

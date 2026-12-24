@@ -102,6 +102,106 @@ export function isBookingRequest(text) {
   return BOOKING_KEYWORDS.test(text);
 }
 
+// ──────────────────────────────────────────────
+// 研討會報名流程（#904 比照固定回覆、不進 AI）
+// ──────────────────────────────────────────────
+
+/**
+ * 下一場場次設定（單一設定來源：換場只改此處）
+ * KV key 供 GM 在開播前設定 YouTube 直播連結：seminar:youtube-link:{id}
+ */
+export const SEMINAR_NEXT_SESSION = {
+  id: '20261230',
+  title: 'AI 時代的真正分水嶺',
+  date: '2026/12/30（週三）',
+  time: '20:00',
+  registrationUrl: 'https://thinkbigtw.com/seminar/?utm_source=line&utm_medium=chat&utm_campaign=seminar-1230',
+  // 場次結束時間：12/30 22:00 台灣時間 (UTC+8)
+  cutoffMs: new Date('2026-12-30T22:00:00+08:00').getTime(),
+};
+
+export const SEMINAR_INTRO_TEXT =
+  '首場「AI 時代的真正分水嶺」12/30（週三）20:00 台灣時間，YouTube 免費觀看。\n\n' +
+  '從使用 AI 工具，到擁有自己的 AI 團隊——這場說清楚這一步怎麼跨。\n\n' +
+  '按下方「我要報名」完成報名。';
+
+export const SEMINAR_SIGNUP_TEXT =
+  '報名好了！\n\n' +
+  '12/30 晚上，在這裡傳「研討會連結」就會收到觀看連結。\n\n' +
+  '想收參加禮和 Email 提醒，請填報名表（連結附在下方）。\n\n' +
+  '只記錄 LINE 識別碼（不可逆編碼），僅用於場次通知：thinkbigtw.com/privacy';
+
+export const SEMINAR_CANCEL_TEXT =
+  '好的，已幫您取消記錄。如果之後想再報名，直接傳「我要報名研討會」就可以喔！';
+
+/** LINE quick reply 按鈕，傳送「我要報名」 */
+export const SEMINAR_QUICK_REPLY_ITEM = {
+  type: 'action',
+  action: { type: 'message', label: '我要報名', text: '我要報名' },
+};
+
+/**
+ * 正規化文字供研討會觸發詞比對：
+ * 全形→半形、移除空白（中文句子無詞間空格）、去末尾標點、轉小寫。
+ * 注意：不用於 AI 或 PII 處理，純供觸發詞比對。
+ */
+export function normForSeminar(text) {
+  return String(text)
+    .replace(/[\uff01-\uff5e]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0))
+    .replace(/[\s\u3000]+/g, '')
+    .replace(/[！!？?。.,、～~\n\r]+$/, '')
+    .toLowerCase();
+}
+
+/**
+ * 觸發條件：整則訊息的核心意思就是「我要報名研討會」。
+ * 長句裡順帶提到「研討會」→ 交 AI，不誤攔。
+ */
+export function isSeminarIntent(text) {
+  const n = normForSeminar(text);
+  return (
+    /^(免費)?研討會$/.test(n) ||
+    /^(免費)?研討會報名$/.test(n) ||
+    /^我(要|想)(報名|參加)(研討會|免費研討會)$/.test(n) ||
+    /^(報名|參加)(研討會|免費研討會)$/.test(n)
+  );
+}
+
+/** quick reply 按鈕回傳「我要報名」 */
+export function isSeminarSignupConfirm(text) {
+  return normForSeminar(text) === '我要報名';
+}
+
+/** 用戶要求場次連結 */
+export function isSeminarLinkRequest(text) {
+  return normForSeminar(text) === '研討會連結';
+}
+
+/** 用戶取消報名 */
+export function isSeminarCancelRequest(text) {
+  const n = normForSeminar(text);
+  return /^取消(研討會)?報名$/.test(n) || n === '不要報名了';
+}
+
+/**
+ * 根據目前時間與 KV 設定，回傳研討會連結回覆文字。
+ * GM 在開播前把 YouTube 直播連結 put 到 KV key: seminar:youtube-link:{session.id}。
+ * @param {object} kv LINE_KV binding
+ * @param {number} [nowMs] 當前時間（ms），供測試注入
+ */
+export async function getSeminarLinkReply(kv, nowMs = Date.now()) {
+  const session = SEMINAR_NEXT_SESSION;
+  if (nowMs >= session.cutoffMs) {
+    return `「${session.title}」這場已結束。下次場次請到 thinkbigtw.com/seminar/ 查看。`;
+  }
+  let link = null;
+  try { link = typeof kv?.get === 'function' ? await kv.get('seminar:youtube-link:' + session.id) : null; } catch {}
+  if (link) {
+    return `「${session.title}」${session.date} ${session.time} 開播，觀看連結：\n${link}`;
+  }
+  return `首場「${session.title}」${session.date} ${session.time} 台灣時間開播，觀看連結開播前才放出，到時傳「研討會連結」就會收到喔！`;
+}
+
 // AI 判斷需要真人時的回覆信號
 const AI_HUMAN_SIGNAL = /需要真人|轉接人工|安排顧問聯繫|顧問會主動聯繫/;
 
@@ -271,6 +371,30 @@ async function replyToLine(token, replyToken, text) {
       signal: AbortSignal.timeout(8000),
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
       body: JSON.stringify({ replyToken, messages: [{ type: 'text', text: safeText }] }),
+    });
+    await res.body?.cancel();
+  } catch { /* P3: never throw */ }
+}
+
+/**
+ * 回覆純文字訊息並附加單一 quick reply 按鈕。
+ * 失敗靜默（P3）。
+ */
+async function replyToLineWithQuickReply(token, replyToken, text, quickReplyItem) {
+  const safeText = text.slice(0, 1000);
+  try {
+    const res = await fetch(LINE_REPLY_URL, {
+      method: 'POST',
+      signal: AbortSignal.timeout(8000),
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      body: JSON.stringify({
+        replyToken,
+        messages: [{
+          type: 'text',
+          text: safeText,
+          quickReply: { items: [quickReplyItem] },
+        }],
+      }),
     });
     await res.body?.cancel();
   } catch { /* P3: never throw */ }
@@ -690,6 +814,35 @@ async function processEventInner(event, token, kv, env, ctx) {
     await saveContext(kv, keyHash, sessionCtx);
     ctx.waitUntil(submitLineReport(env, sessionCtx.sessionId, sessionCtx.messages, true));
     await sendFlexReply(token, replyToken, HUMAN_TRANSFER_REPEAT_TEXT, { maxButtons: 0 });
+    return;
+  }
+
+  // 研討會意圖（短觸發詞，不進 AI；比照 #904 固定回覆）
+  if (isSeminarIntent(userText)) {
+    await replyToLineWithQuickReply(token, replyToken, SEMINAR_INTRO_TEXT, SEMINAR_QUICK_REPLY_ITEM);
+    return;
+  }
+
+  // 研討會報名確認（quick reply 按鈕回傳「我要報名」）
+  if (isSeminarSignupConfirm(userText)) {
+    // 存報名記錄（90 天 TTL = 7776000 秒）；只存 hash，不存明文 ID 或名稱
+    await kv.put('seminar:reg:' + SEMINAR_NEXT_SESSION.id + ':' + keyHash, '1', { expirationTtl: 7776000 });
+    // 傳報名確認 + 官網報名表連結（做成按鈕，thinkbigtw.com/seminar/ 由 sendFlexReply 轉按鈕）
+    await sendFlexReply(token, replyToken, SEMINAR_SIGNUP_TEXT + '\n' + SEMINAR_NEXT_SESSION.registrationUrl, { maxButtons: 1 });
+    return;
+  }
+
+  // 研討會連結
+  if (isSeminarLinkRequest(userText)) {
+    const linkText = await getSeminarLinkReply(kv);
+    await sendFlexReply(token, replyToken, linkText, { maxButtons: 0 });
+    return;
+  }
+
+  // 取消報名
+  if (isSeminarCancelRequest(userText)) {
+    await kv.delete('seminar:reg:' + SEMINAR_NEXT_SESSION.id + ':' + keyHash);
+    await sendFlexReply(token, replyToken, SEMINAR_CANCEL_TEXT, { maxButtons: 0 });
     return;
   }
 
