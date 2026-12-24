@@ -8620,7 +8620,7 @@ Unsubscribe and restore records.  When you unsubscribe, or write to us asking to
 
 ## 4. Who receives it, and where
 
-We use these service providers: ECPay (payments and e-invoices, Taiwan), Google LLC (analytics, cloud and email), Cloudflare, Inc. (website, security, Workers AI), Supabase Inc. (database), Meta Platforms, Inc. (ad measurement, only while ads run), and Anthropic PBC and OpenAI (AI tools used for remote work and for preparing proposals, Section 8 ), plus Upwork, Fiverr, Wise, PayPal, Payoneer or your bank when you pay or are hired through them. Data may be processed in Taiwan and in the United States and other countries where these providers operate. We do not sell your personal data and do not share it with others except as described here or as required by law.
+We use these service providers: ECPay (payments and e-invoices, Taiwan), Google LLC (analytics, cloud and email), Cloudflare, Inc. (website, security, Workers AI), Supabase Inc. (database), Meta Platforms, Inc. (ad measurement, only while ads run), and Anthropic PBC and OpenAI (AI tools used for remote work, business AI setup and preparing proposals, Section 8 ), plus Upwork, Fiverr, Wise, PayPal, Payoneer or your bank when you pay or are hired through them. Data may be processed in Taiwan and in the United States and other countries where these providers operate. We do not sell your personal data and do not share it with others except as described here or as required by law.
 
 ## 5. Cookies and analytics
 
@@ -8716,6 +8716,8 @@ Your choice AI tools are how we deliver the Services, so we cannot offer a versi
 
 Services use AI tools as described. For clients in the EU/EEA or the UK, commands, their output and explanations you provide may also be sent to these providers in the United States and may contain small amounts of personal data. We do not start work involving such data until a data processing agreement and any required transfer terms are signed; see Section 10.
 
+Business AI setup (for example, Cloud AI Team) : Please remove personal data from the company information sheet and examples before sending them to us. We check them and replace the company name with a code before they are processed by the AI tools listed above. If we find that personal data remains, we stop using it, delete our copies and notify the client. We use our own accounts, not the client’s business-plan accounts. Before the client provides any material, we state in writing whether the “use content for model training” setting is on or off. Cancellation, termination and the processing of personal data on the client’s behalf are governed by the contract.
+
 ## 9. How long we keep data
 
 We keep personal data for the periods in the table below. For anything not listed, we keep it until the purpose ends or you ask us to delete it, unless the law requires a longer period or a contract with you says otherwise. When the period ends or the purpose no longer exists, we delete the data or stop using it, as Article 11 of Taiwan's Personal Data Protection Act requires. We handle deletion requests within 14 days; data the law requires us to keep (such as accounting records) is kept for the legal period but not used for anything else.
@@ -8762,6 +8764,8 @@ Seminar sign-ups on LINE (session, coded LINE identifier) Deleted automatically 
 Website and security service access logs (such as IP addresses) About 3 to 7 days, under Cloudflare’s log retention settings
 
 Children's photos for custom storybooks Under the separate notice and consent form provided before ordering; this table does not apply
+
+Company information sheets and examples provided by a client for business AI setup Deleted when the engagement ends, unless the contract says otherwise. Content already sent to AI tool providers is kept and deleted under their own policies.
 
 ## 10. Your rights
 
@@ -19118,13 +19122,13 @@ START WITH YOUR DOCUMENTS
 
 URL: https://thinkbigtw.com/enterprise/cloud-ai-team/
 
-# 雲端 AI 團隊建置｜用 ChatGPT、Claude、Gemini、Copilot 建部門 AI 助理｜Think BIG
+# 雲端 AI 團隊建置｜用 ChatGPT、Claude、Copilot 建部門 AI 助理｜Think BIG
 
 企業使用｜雲端
 
 # 雲端 AI 團隊建置
 
-用貴公司已經在付費的 ChatGPT、Claude、Gemini 或 Copilot，替每個部門建一支自己的 AI 助理
+用貴公司已經在付費的 ChatGPT、Claude 或 Copilot，替每個部門建一支自己的 AI 助理
 
 你只要由管理員建立一組公司的 API 金鑰或服務帳號，並提供資料、驗收。建置、設定、維運由 TB 的 AI 工具執行，由具名負責人負責。只能在網頁工作區設定的部分，我們把內容和步驟準備好，由你的同事貼上。
 
@@ -19138,14 +19142,14 @@ URL: https://thinkbigtw.com/enterprise/cloud-ai-team/
 
 ## 支援哪幾家雲端 AI，各建出什麼
 
-每個案子選一家 當底座。席位和訂閱費由貴公司直接付給平台，TB 不轉售。只支援下列四家的商用版 ；員工個人的免費或個人付費帳號不在服務範圍內。
+每個案子選一家 當底座。席位和訂閱費由貴公司直接付給平台，TB 不轉售。支援下列平台的商用版 ，其中 Gemini 要先個別評估；員工個人的免費或個人付費帳號不在服務範圍內。
 
 貴公司使用的平台（需要的方案） 每個部門建出的 AI 助理 中方案的自動化串接
 ChatGPT Business  或 ChatGPT Enterprise 1 支 workspace agent（可接貴公司已啟用的 Google Drive、Slack、SharePoint 等應用程式），加 1 個部門專案（Projects）放常用資料與指令 workspace agents 搭配應用程式與排程
 
 Claude Team  或 Claude Enterprise 1 個部門共用專案（Projects：專案指令＋專案知識），搭配組織管理員啟用的連接器（例如 Google Drive、Gmail、Slack） 連接器
 
-Gemini （Google Workspace 商務版內含） 1 組 Gemini 技能（skills），從 Google Workspace Studio 分享給部門同仁，搭配共用雲端硬碟資料夾。現在仍可用 Gems，但 Google 已公告 Gems 逐步改為 skills，商用版最早 2027-03-01 起停用 Gems，TB 建置一律以 skills 為準 Google Workspace Studio
+Gemini （Google Workspace 商務版內含） 個別評估。Gemini 的技能（skills）目前只支援英文，舊的 Gems 商用版最早 2027-03-01 起停用。我們先看你的部門要做什麼，再告訴你適不適合現在做 評估後說明
 
 Microsoft 365 Copilot Business （授權條件以微軟官方為準） 1 支用 Copilot Studio 建立的內部 agent Power Automate（依貴公司微軟授權而定）
 
@@ -19279,7 +19283,7 @@ Pack C
 
 跨平台搬家
 
-不留在 ChatGPT，改搬到 Claude（Projects）、Gemini（技能 skills）或 Microsoft 365 Copilot（Copilot Studio agent）。目的平台的席位由貴公司自行訂閱。
+不留在 ChatGPT，改搬到 Claude（Projects）或 Microsoft 365 Copilot（Copilot Studio agent）。想搬到 Gemini，先個別評估。目的平台的席位由貴公司自行訂閱。
 
 先說清楚： 一般方案的工作區在 12/11 之後已經沒有介面上的遷移路徑，要靠貴公司自己保留的原始指令和知識檔來重建；這些資料都沒有留下來的話，TB 無法找回舊的 GPT，會改成依你的工作內容從頭建置並另外報價。
 
@@ -19361,9 +19365,17 @@ Q2：TB 會不會拿我們的帳號密碼？
 
 不會。TB 的 AI 工具只用貴公司管理員建立的 API 金鑰或服務帳號，金鑰由貴公司自己開、自己輸入，不用傳給 TB。AI 工具不登入任何人的帳號。只能用個人帳號設定的部分，由貴公司的人自己貼上；如果約定由 TB 人員操作，帳號只給那一位本人使用。你隨時可以停用，結案當天收回。
 
-Q3：資料會放在哪裡？會不會被搬到 TB 那邊？
+Q3：資料會放在哪裡？會不會給 TB？
 
-資料留在貴公司自己的 AI 工作區（貴公司的 ChatGPT、Claude、Gemini 或 Copilot 工作區），TB 不把資料搬到 TB 自己的系統。TB 只操作設定頁，測試一律用去識別的範例資料；貴公司的真實檔案由貴公司端直接上傳到自己的工作區，不用傳給 TB。我們建置和維護時會用 AI 工具（目前是 Claude Code 和 Codex，服務商在美國）。我們下的指令、執行結果，和你提供給我們的說明與範例，會傳到服務商處理；錯誤訊息、檔名或排程名稱裡，可能帶到少量你的資料。我們不主動開啟你的文件和對話紀錄；要看才能排除問題時，會先說明要看什麼，並取得你的書面同意。密碼和金鑰由你自己輸入，請不要傳給我們。提供資料前，請先拿掉個資和機密。TB 作業時若接觸到個人資料，依合約附約的委託處理條款辦理（處理範圍、安全措施、事故通報、結案刪除）。資料分級表標成紅色的資料不放上雲端。
+部門專案建在貴公司自己的 AI 工作區，正式檔案由你們自己上傳，不用給我們。
+
+建置前，我們會請你給一份公司資料表和幾則例子，例如價目、常見問答、品牌規則。給之前，請先拿掉個資和機密。我們會先檢查，再把公司名稱換成代號，才交給 AI 工具處理；不過從產品或價格，還是可能猜得出是哪家公司。
+
+我們用的 AI 工具，目前是 Claude Code 和 Codex，服務商在美國。用的是我們自己的帳號，不是 Q1 說的商用版。帳號有沒有開「內容用於模型訓練」，你給資料之前，我們會先用書面告訴你。服務商會照自己的規定保存一段時間；我們刪掉手上的檔案後，他們那邊可能還會留一陣子。
+
+如果約定由我們連線操作，我們下的指令和執行結果也會傳過去，裡面可能帶到檔名、錯誤訊息這類少量資料。我們不會主動打開你的文件和對話紀錄；要看才能排除問題時，會先說明要看什麼，並取得你的書面同意。
+
+密碼和金鑰請不要傳給我們。資料分級表標成紅色的資料，不放上雲端，也不要給我們。會碰到個資的案子，處理方式會寫在合約附約裡。
 
 Q4：我們公司沒有人懂 AI，做得起來嗎？
 
@@ -20424,7 +20436,7 @@ Claude Team／Enterprise
 以長文件閱讀、寫作、分析為主的團隊
 
 Gemini（Google Workspace）
-每個部門一組 Gemini 技能（skills），搭配共用雲端硬碟
+每個部門一組 Gemini 技能（skills），搭配共用雲端硬碟（技能目前只支援英文；建置服務個別評估）
 Workspace Studio
 已經在用 Gmail、Google 文件、Google 雲端硬碟
 
@@ -20487,7 +20499,7 @@ Power Automate
 
 - 組織 API 金鑰或服務帳號 ：由公司管理員建立，設用量上限，隨時可以撤銷。
 
-Think BIG 提供 ChatGPT、Claude、Gemini 與 Microsoft Copilot 的導入建置服務，預設由 Think BIG 代操作：公司只需要開立專用席位、由管理員輸入自己的密碼完成授權、提供範例資料與資料分級，最後驗收。建置與測試使用去識別的範例資料；授權範圍、紀錄留存與撤銷方式寫在書面合約裡，公司可以隨時停用席位。
+Think BIG 提供 ChatGPT、Claude 與 Microsoft Copilot 的導入建置服務，Gemini 個別評估，預設由 Think BIG 代操作：公司只需要開立專用席位、由管理員輸入自己的密碼完成授權、提供範例資料與資料分級，最後驗收。建置與測試使用去識別的範例資料；授權範圍、紀錄留存與撤銷方式寫在書面合約裡，公司可以隨時停用席位。
 
 ## 資安與個資要注意什麼？
 
@@ -20545,11 +20557,11 @@ Think BIG
 
 ### Think BIG 是 OpenAI、Anthropic、Google 或微軟的官方合作夥伴或經銷商嗎？
 
-不是。Think BIG 是獨立服務商，提供 ChatGPT、Claude、Gemini 與 Microsoft Copilot 的導入建置服務，不轉售席位。授權請向各平台官方或其經銷商購買，Think BIG 負責建置。
+不是。Think BIG 是獨立服務商，提供 ChatGPT、Claude 與 Microsoft Copilot 的導入建置服務，Gemini 個別評估，不轉售席位。授權請向各平台官方或其經銷商購買，Think BIG 負責建置。
 
 ### 公司已經在用 Google Workspace，該選哪一家？
 
-通常先看 Gemini。Gemini 已整合在 Gmail、Google 文件與雲端硬碟裡，每個部門可以用 Gemini 的技能（skills）建專屬助理，延伸使用的轉換成本最低。若公司以長文件分析為主，也可以評估 Claude Team。
+先看你們要 AI 做什麼。Gemini 已經放在 Gmail、Google 文件和雲端硬碟裡，寫信、整理文件可以直接用。要替每個部門建專屬助理，目前要多看一件事：Gemini 的技能（skills）只支援英文，舊的 Gems 商用版最早 2027-03-01 起停用。需要現在就用中文建部門助理，可以評估 ChatGPT Business 或 Claude Team；想留在 Gemini，我們先個別評估。
 
 ### 員工用個人帳號處理公司資料不行嗎？
 
@@ -20703,7 +20715,7 @@ D. 想趁機改用其他平台
 
 如果公司原本只是用 ChatGPT 個人帳號做 GPT，這次退場是重新決定「公司要用哪一套 AI」的時機。判斷方式很直接：
 
-- 公司已經在用 Google Workspace（Gmail、Google 文件）：可以考慮 Gemini 的技能（skills）。Google 已公告 Gems 將逐步改為 skills，商用版最早 2027-03-01 起不能再建立、編輯或使用 Gems（[Google 官方說明](https://knowledge.workspace.google.com/admin/generative-ai/gemini-app/about-the-transition-to-skills)，查詢日 2026-12-23），新建的助理建議直接用 skills，避免再搬一次。
+- 公司已經在用 Google Workspace（Gmail、Google 文件）：可以考慮 Gemini 的技能（skills）。Google 已公告 Gems 將逐步改為 skills，商用版最早 2027-03-01 起不能再建立、編輯或使用 Gems（[Google 官方說明](https://knowledge.workspace.google.com/admin/generative-ai/gemini-app/about-the-transition-to-skills)，查詢日 2026-12-23），新建的助理建議直接用 skills，避免再搬一次。技能目前只支援英文，請先確認部門用得上。
 
 - 公司已經在用 Microsoft 365（Outlook、Teams、SharePoint）：可以考慮 Microsoft 365 Copilot 與 Copilot Studio。
 
@@ -20753,7 +20765,7 @@ Enterprise 工作區先請管理員確認能否用 ChatGPT Admin 外掛程式遷
 
 ## 需要有人幫公司處理？
 
-Think BIG 提供 ChatGPT、Claude、Gemini 與 Microsoft Copilot 的導入建置服務，包含自訂 GPT 的遷移後補設定、重建與改用其他平台。做完你會拿到：每支助理的設定說明、換模型後重跑的 20 題測試結果（答對與否與回答秒數）、一支教學影片與一份使用說明。其他流程也能依你的需求客製。做法是由公司開立一個 Think BIG 專用席位，費用由公司直接付給平台或其經銷商；Think BIG 用這個席位完成設定與測試，不使用任何員工的個人帳號，公司可以隨時停用。重建前需要公司保留的原指令與知識檔；費用依助理數量與是否需要重接 actions 報價。
+Think BIG 提供 ChatGPT、Claude 與 Microsoft Copilot 的導入建置服務，Gemini 個別評估。服務包含自訂 GPT 的遷移後補設定、重建與改用其他平台。做完你會拿到：每支助理的設定說明、換模型後重跑的 20 題測試結果（答對與否與回答秒數）、一支教學影片與一份使用說明。其他流程也能依你的需求客製。做法是由公司開立一個 Think BIG 專用席位，費用由公司直接付給平台或其經銷商；Think BIG 用這個席位完成設定與測試，不使用任何員工的個人帳號，公司可以隨時停用。重建前需要公司保留的原指令與知識檔；費用依助理數量與是否需要重接 actions 報價。
 
 [預約諮詢，說明你的 GPT 狀況](https://thinkbigtw.com/contact/?utm_source=guide&utm_medium=article&utm_campaign=cloud_ai_team_gpt_migration)
 
@@ -20775,7 +20787,7 @@ URL: https://thinkbigtw.com/guides/gemini-workspace-setup/
 
 # Google Workspace 的 Gemini 怎麼建部門 AI 助理？Gems 改為 skills 的時程與做法
 
-已經在用 Google Workspace 的公司，現在替部門建 Gemini 助理，應該直接建成技能（skills），不要再新建 Gems。Google 已公告 Gems 會逐步改為 skills；Business 與 Enterprise 版最早從 2027 年 3 月 1 日起，使用者將不能再建立、編輯或使用 Gems。在那之前，現有的 Gems 仍可以用。
+已經在用 Google Workspace 的公司，現在替部門建 Gemini 助理，應該直接建成技能（skills），不要再新建 Gems。技能目前只支援英文提示和指示，用中文工作的部門，請先小範圍試過再決定。Google 已公告 Gems 會逐步改為 skills；Business 與 Enterprise 版最早從 2027 年 3 月 1 日起，使用者將不能再建立、編輯或使用 Gems。在那之前，現有的 Gems 仍可以用。
 
 以下依 Google 官方說明「About the transition from Gems to skills」整理（頁尾標示更新日 2026-12-17），查詢日 2026-12-23。官方表示會在自動轉換開始前至少 30 天公布完整細節，處理前請以[官方頁面](https://knowledge.workspace.google.com/admin/generative-ai/gemini-app/about-the-transition-to-skills)為準。
 
@@ -20875,7 +20887,7 @@ Google Workspace Studio 是 Workspace 裡建立自動化流程的地方；依官
 
 ## 員工不會設定怎麼辦？
 
-可以交給 Think BIG 代操作。Think BIG 提供 Gemini 的導入建置服務：公司在自己的 Workspace，為 Think BIG 指定的一位執行人員開一個具名的使用者帳號（只給那一位人員使用，不多人共用），授權費由公司直接付給 Google 或其經銷商，公司隨時可以停用；Think BIG 用這個帳號建好各部門的 skills、共用資料夾結構與權限，測試一律用去識別的範例資料；需要管理員權限的設定（例如開啟 skills），由公司管理員本人操作，Think BIG 在視訊中指引。作業中若接觸到個人資料，依合約的委託處理條款辦理。現有 Gems 的轉換也一起處理：盤點哪些還有人在用、在 Workspace Studio 重建、逐一測試。
+Gemini 的建置，我們採個別評估。技能（skills）目前只支援英文，Google 也公告商用版的 Gems 最早 2027-03-01 起停用，不是每家公司都適合現在做。你可以先告訴我們有幾個部門、現在有沒有在用 Gems，我們看過再回覆適不適合；適合才報價。需要管理員權限的設定，一律由公司管理員自己操作。
 
 做完你會拿到：每個部門的 skills 設定說明、20 題測試結果（答對與否與回答秒數）、每部門一支逐項功能的教學影片與一份使用說明；3 個部門以上另含一次現場教學，2 個部門線上版為線上教學。費用依部門數與人數報價。
 
@@ -20899,7 +20911,7 @@ Gemini app 裡的 Gems 會自動轉成未啟用的草稿 skills，保留名稱�
 
 ## 想把 Gemini 在公司裡建好？
 
-告訴我們公司有幾個部門、多少人、現在有沒有在用 Gems，Think BIG 會依部門數與人數提出建置建議與報價。
+告訴我們公司有幾個部門、多少人、現在有沒有在用 Gems，我們先評估適不適合現在做，再回覆你。
 
 [預約諮詢](https://thinkbigtw.com/contact/?utm_source=guide&utm_medium=article&utm_campaign=cloud_ai_team_gemini)
 
@@ -40935,7 +40947,7 @@ URL: https://thinkbigtw.com/privacy.html
 
 - 地區:台灣,以及本公司所使用雲端服務與 AI 工具服務商之伺服器所在地(包括美國)。
 
-- 對象:本公司,以及為完成服務所必要之受託處理者,包括綠界科技股份有限公司(金流與電子發票)、Google LLC(分析、雲端與電子郵件服務)、Cloudflare, Inc.(網站、資安與 AI 模型服務)、Supabase Inc.(資料庫服務)、Meta Platforms, Inc.(廣告成效追蹤，投放期間適用)、Anthropic PBC 與 OpenAI(遠端安裝施作及企劃書整理所用 AI 工具,見第十二節 )。除法令要求或前述必要範圍外,本公司不會將您的個人資料提供予第三人。
+- 對象:本公司,以及為完成服務所必要之受託處理者,包括綠界科技股份有限公司(金流與電子發票)、Google LLC(分析、雲端與電子郵件服務)、Cloudflare, Inc.(網站、資安與 AI 模型服務)、Supabase Inc.(資料庫服務)、Meta Platforms, Inc.(廣告成效追蹤，投放期間適用)、Anthropic PBC 與 OpenAI(遠端安裝施作、企業 AI 建置及企劃書整理所用 AI 工具,見第十二節 )。除法令要求或前述必要範圍外,本公司不會將您的個人資料提供予第三人。
 
 - 方式:以自動化系統或其他合於法令之方式蒐集、處理及利用。
 
@@ -40987,6 +40999,8 @@ LINE 官方帳號的研討會報名紀錄（場次、LINE 識別碼的編碼） 
 網站與資安服務的存取紀錄(IP 位址等) 依 Cloudflare 服務的紀錄保存設定,約 3 至 7 天
 
 客製童書的兒童照片 依訂購前提供的專屬告知與同意書,不適用本表
+
+企業 AI 建置時，客戶提供的公司資料表與範例 合作結束時刪除；合約另有約定者，從其約定。已傳送至 AI 工具服務商的內容，由服務商依其政策保存與刪除
 
 ## 四、Cookie 與追蹤技術
 
@@ -41157,6 +41171,8 @@ AI 工具與服務商 Anthropic Claude Code(Anthropic PBC,美國)、OpenAI Codex
 您的權利 查詢、閱覽、複製、補充或更正、停止蒐集處理利用、刪除,本公司於 14 日內處理。
 
 不提供的影響 本服務必須以 AI 工具施作;不接受者,訂購不成立(訂購前)或依[服務條款第四條](https://thinkbigtw.com/terms.html#refund)取消(開工前)。
+
+企業 AI 建置（例如雲端 AI 團隊） ：客戶提供的公司資料表與範例，請先移除個人資料。本公司檢查並將公司名稱換成代號後，才交給上表的 AI 工具處理。內容若仍含個人資料，本公司發現後會停止使用、刪除手上的副本並通知客戶。本公司使用自己的帳號，不是客戶的商用版帳號；帳號「內容用於模型訓練」的設定狀態，會在客戶提供資料前以書面告知。取消、終止與委託處理個人資料的方式，依雙方合約。
 
 ## 十三、聯絡我們
 
