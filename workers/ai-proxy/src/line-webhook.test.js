@@ -29,6 +29,9 @@ import {
   startLoadingAnimation,
   LINE_LOADING_SECONDS,
   getOooNote,
+  coachWaitIntent,
+  COACH_WAIT_TEXT,
+  COACH_STOP_TEXT,
 } from './line-webhook.js';
 
 // ──────────────────────────────────────────────
@@ -1934,6 +1937,128 @@ test('LINE AI 客服：主力出錯就換備援 Mistral', async () => {
 });
 
 // ──────────────────────────────────────────────
+// 測試：AI 私教課等候／停止通知固定回覆
+// ──────────────────────────────────────────────
+const COACH_WAIT_INPUTS = [
+  '我在等 AI 私教課', '我在等AI私教課', '  我在等 AI 私教課 \n', '　我在等　ＡＩ　私教課。', '我在等 ai 私教課！', '「我在等 AI 私教課」', '我在等 AI 私教課～😊',
+];
+const COACH_STOP_INPUTS = [
+  '停止通知', ' 停止通知 ', '　停止通知。', '停止通知!', '停止通知！！', '「停止通知」', '停止 通知', '請停止通知', '取消通知', '停止私教課開課通知，謝謝',
+  '停止 AI 私教課的開課通知', '你好，停止通知', '停止通知我', '停止通知了', '我不想收到通知', '不想再收到 AI 私教課的開課通知了',
+];
+const COACH_NEGATIVE_INPUTS = [
+  '你們會停止通知嗎', '你們會停止通知嗎？', '不要停止通知', '請不要停止通知', '為什麼停止通知', '停止通知後還能再收到嗎', '怎麼停止通知',
+  '別停止通知', '請勿停止通知', '取消停止通知', '我不想收到通知嗎', '為什麼我收不到通知', '我想收到通知', '不想收到付款通知', '取消預約通知',
+  '停止', '通知', '取消預約', '私教課多少錢', 'AI 私教課什麼時候開', '我不在等 AI 私教課', '我在等 AI 私教課的報價', '我在等 AI 私教課，請問多少錢', '我在等你們回覆', '',
+];
+
+test('coachWaitIntent — 兩句與變體命中', () => {
+  for (const s of COACH_WAIT_INPUTS) assert.equal(coachWaitIntent(s), 'wait', JSON.stringify(s));
+  for (const s of COACH_STOP_INPUTS) assert.equal(coachWaitIntent(s), 'stop', JSON.stringify(s));
+});
+
+test('coachWaitIntent — 一般句子不誤中', () => {
+  for (const s of COACH_NEGATIVE_INPUTS) assert.equal(coachWaitIntent(s), null, JSON.stringify(s));
+  assert.equal(coachWaitIntent(undefined), null);
+});
+
+async function runCoachCase(text, { humanTransferred = false, badSignature = false, displayName = '一般用戶', humanOnly } = {}) {
+  const kv = makeKvStub();
+  const userId = 'U_coach_test';
+  const keyHash = await hashUserId(userId, TEST_PEPPER);
+  if (humanTransferred) {
+    await kv.put('ctx:' + keyHash, JSON.stringify({
+      sessionId: 'sess-coach', startedAt: Date.now() - 10000, lastAt: Date.now() - 5000,
+      messages: [{ role: 'user', content: '人工客服' }], humanTransferred: true,
+    }));
+  }
+  const ctxBefore = await kv.get('ctx:' + keyHash);
+  const bodyStr = JSON.stringify({ events: [{
+    type: 'message', message: { type: 'text', text }, source: { type: 'user', userId }, replyToken: 'r_coach', webhookEventId: 'evt_coach',
+  }] });
+  const sig = await makeSignature(badSignature ? 'wrong_secret' : 'mysecret', new TextEncoder().encode(bodyStr));
+  const out = { replies: [], aiCalls: 0, reports: 0, fetches: 0, logs: [] };
+  const env = makeLoadingEnv({
+    LINE_KV: kv, LINE_HUMAN_ONLY_NAMES: humanOnly,
+    INQUIRY_SUPABASE_URL: 'https://supabase.example.com', INQUIRY_SUPABASE_SERVICE_ROLE_KEY: 'service_key',
+    AI: { run: async () => { out.aiCalls++; return { response: '個人方案適合個人使用' }; } },
+  });
+  const origFetch = globalThis.fetch;
+  const origConsole = { log: console.log, error: console.error, warn: console.warn };
+  for (const k of Object.keys(origConsole)) console[k] = (...a) => { out.logs.push(a.map(String).join(' ')); };
+  globalThis.fetch = async (url, opts) => {
+    out.fetches++;
+    if (url.includes('/v2/bot/message/reply')) out.replies.push(JSON.parse(opts.body).messages);
+    if (url.includes('submit_thinkbig_chat_report')) out.reports++;
+    return { ok: true, status: 200, body: { cancel: async () => {} }, json: async () => ({ displayName }) };
+  };
+  const ctx = makeCtxStub();
+  try {
+    out.res = await handleLineWebhook(makeRequest('POST', bodyStr, sig), env, ctx);
+    await ctx._flush();
+  } finally {
+    globalThis.fetch = origFetch;
+    Object.assign(console, origConsole);
+  }
+  out.ctxBefore = ctxBefore;
+  out.ctxAfter = await kv.get('ctx:' + keyHash);
+  out.kvDump = JSON.stringify([...kv._raw.entries()]);
+  return out;
+}
+
+/** 收集 Flex 內所有 text 與按鈕，用來確認內文一字不差、沒有按鈕。 */
+function flexParts(node, acc = { texts: [], buttons: 0 }) {
+  if (Array.isArray(node)) node.forEach(n => flexParts(n, acc));
+  else if (node && typeof node === 'object') {
+    if (node.type === 'button') acc.buttons++;
+    if (node.type === 'text' && typeof node.text === 'string') acc.texts.push(node.text);
+    Object.values(node).forEach(v => flexParts(v, acc));
+  }
+  return acc;
+}
+
+for (const humanTransferred of [false, true]) {
+  for (const [text, expected] of [['我在等 AI 私教課', COACH_WAIT_TEXT], ['　停止通知。', COACH_STOP_TEXT]]) {
+    test(`私教固定回覆 — 「${text.trim()}」${humanTransferred ? '（轉真人期間）' : ''}`, async () => {
+      const out = await runCoachCase(text, { humanTransferred });
+      assert.equal(out.res.status, 200);
+      assert.equal(out.replies.length, 1, '只回一則');
+      const parts = flexParts(out.replies[0]);
+      const squash = s => s.replace(/\s/g, '');
+      assert.ok(squash(parts.texts.join('')).includes(squash(expected)), `內文應一字不差：${parts.texts.join('|')}`);
+      assert.equal(parts.buttons, 0, '不帶按鈕');
+      assert.equal(out.aiCalls, 0, '不呼叫 AI');
+      assert.equal(out.reports, 0, '不送報告');
+      assert.equal(out.ctxAfter, out.ctxBefore, '不寫對話脈絡、不改轉真人狀態');
+      assert.ok(!out.kvDump.includes(text.trim()), '客人訊息不存進 KV');
+      assert.deepEqual(out.logs, [], '不寫 log');
+    });
+  }
+}
+
+test('私教固定回覆 — 誤中反例照舊：一般句子進 AI；轉真人期間回原本文字', async () => {
+  const normal = await runCoachCase('你們會停止通知嗎');
+  assert.ok(normal.aiCalls > 0, '應交給 AI');
+  assert.ok(!JSON.stringify(normal.replies).includes('2 個工作日'));
+  const transferred = await runCoachCase('你們會停止通知嗎', { humanTransferred: true });
+  assert.ok(JSON.stringify(transferred.replies).includes('您的訊息已轉給人工客服'));
+});
+
+test('私教固定回覆 — 簽章錯誤仍回 401，不回覆也不連外', async () => {
+  for (const text of ['我在等 AI 私教課', '停止通知']) {
+    const out = await runCoachCase(text, { badSignature: true });
+    assert.equal(out.res.status, 401);
+    assert.equal(out.fetches, 0);
+    assert.equal(out.aiCalls, 0);
+  }
+});
+
+test('私教固定回覆 — 只由真人回覆的客人仍不自動回', async () => {
+  const out = await runCoachCase('停止通知', { displayName: FAKE_GIFT_NAME_1, humanOnly: FAKE_GIFT_NAMES_ENV });
+  assert.equal(out.replies.length, 0);
+  assert.equal(out.aiCalls, 0);
+});
+
 // H1（AEGIS D4 2026-12-24）：輪次 1 的通知不能被資料表的 user_turns >= 2 拒收
 // ──────────────────────────────────────────────
 async function runLineTexts(texts, { displayName = '一般用戶', ai = async () => ({ response: '好的' }), db = chatReportDb } = {}) {
