@@ -21,7 +21,7 @@
  */
 
 import { createBookingToken } from './booking.js';
-import { selectKnowledge, trimHistory, cleanReply, generateChatSummary, toTraditionalTW, SCOPE_RULE, maskSummaryPII } from './thinkbig.js';
+import { selectKnowledge, trimHistory, cleanReply, generateChatSummary, pickSummaryFields, toTraditionalTW, SCOPE_RULE, maskSummaryPII } from './thinkbig.js';
 import { handleGroupEvent } from './line-group.js';
 import { PRIMARY_MODEL, FALLBACK_MODEL, runModel, logUnavailable } from './ai-models.js';
 import { guardReply } from './reply-guard.js';
@@ -97,6 +97,23 @@ export const BOOKING_PAGE_URL = 'https://thinkbigtw.com/book/';
 export function getBookingLinkText(token) {
   return '好的～幫你安排 30 分鐘免費線上評估 📅\n點下方「選擇預約時間」，挑你方便的日期和時段，再留稱呼跟 Email 就完成囉！\n' +
     BOOKING_PAGE_URL + (token ? '?t=' + token : '');
+}
+// AI 私教課等候名單（官網 /coach/ 請客人傳這兩句）：回固定文字，不進 AI。
+export const COACH_WAIT_TEXT =
+  '收到，謝謝你等 AI 私教課。\n開課時，我們會在這個 LINE 聊天室通知你。\n\n開課時間和費用還沒公布。不想收到通知，回「停止通知」就可以。';
+export const COACH_STOP_TEXT =
+  '收到，我們會在 2 個工作日內停止 AI 私教課的開課通知，處理好會在這裡回覆你。\n\n之後想再收到，傳「我在等 AI 私教課」就可以。';
+/**
+ * 整句比對（^…$）：先統一全半形與大小寫、去掉空白標點，再比對，避免誤中「你們會停止通知嗎」這類句子。
+ * @returns {'wait'|'stop'|null}
+ */
+export function coachWaitIntent(text) {
+  const t = String(text ?? '').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+  if (/^(?:你好|您好|哈囉|嗨)?(?:請|我要|我想|幫我|請幫我|麻煩)?(?:停止|取消)(?:ai)?(?:私教課?)?的?(?:開課)?通知我?了?(?:謝謝)?$/.test(t)) return 'stop';
+  // 回覆 A 寫「不想收到通知」，客人可能照樣說；漏接會進 AI，可能被回成「已停止」。
+  if (/^(?:你好|您好|哈囉|嗨)?我?(?:不想|不要)再?收到?(?:ai)?(?:私教課?)?的?(?:開課)?通知了?(?:謝謝)?$/.test(t)) return 'stop';
+  if (/^(?:你好|您好|哈囉|嗨)?我(?:也)?在等ai私教(?:線上)?課(?:程)?(?:謝謝)?$/.test(t)) return 'wait';
+  return null;
 }
 export function isBookingRequest(text) {
   return BOOKING_KEYWORDS.test(text);
@@ -376,6 +393,23 @@ async function checkGiftStatus(token, userId, keyHash, env, ctx, kv) {
 // 對話報告（沿用 thinkbig_chat_reports 管線）
 // ──────────────────────────────────────────────
 
+/**
+ * 報告輪次。資料表 thinkbig_chat_reports 有 check (user_turns >= 2)（supabase/migrations/20260928），
+ * 送 1 會整筆被拒收：禮品客戶、需回覆、第一句就要真人這三種通知因此漏送（AEGIS D4 2026-12-24 H1）。
+ * 所以欄位至少補到 2，真實輪次由程式寫進 summary_json.actual_turns。
+ * AI 摘要裡的 actual_turns 不在 pickSummaryFields 白名單，收不進來。資料表放寬成 >= 1 之後可以拿掉補值。
+ */
+function reportTurns(actual) {
+  return { columnTurns: Math.max(2, actual), actualTurns: actual };
+}
+
+/**
+ * 每小時 20 筆的上限由資料庫函式擋：超過時 HTTP 仍是 200，內容回 "rate_limited"、沒有存進去，不能當成功。
+ */
+async function isRateLimited(response) {
+  try { return (await response.json()) === 'rate_limited'; } catch { return false; }
+}
+
 async function submitGiftCustomerReport(env, sessionId, displayName, userText) {
   if (!env.INQUIRY_SUPABASE_URL || !env.INQUIRY_SUPABASE_SERVICE_ROLE_KEY) return;
   let url;
@@ -384,6 +418,7 @@ async function submitGiftCustomerReport(env, sessionId, displayName, userText) {
     if (url.protocol !== 'https:' || url.username || url.password) return;
   } catch { return; }
 
+  const turns = reportTurns(1);
   const summaryJson = {
     need_one_line: `GIFT客戶傳訊息（身分已遮蔽）`,
     heat: 'high',
@@ -396,6 +431,7 @@ async function submitGiftCustomerReport(env, sessionId, displayName, userText) {
     source: 'line',
     needs_human: true,
     gift_customer: true,
+    actual_turns: turns.actualTurns,
   };
 
   try {
@@ -408,7 +444,7 @@ async function submitGiftCustomerReport(env, sessionId, displayName, userText) {
       },
       body: JSON.stringify({
         p_id: sessionId,
-        p_user_turns: 1,
+        p_user_turns: turns.columnTurns,
         p_has_contact: false,
         p_is_test: false,
         p_heat: 'high',
@@ -417,7 +453,12 @@ async function submitGiftCustomerReport(env, sessionId, displayName, userText) {
         p_full_messages: [{ role: 'user', content: userText.slice(0, 1200) }],
       }),
     });
-    if (!response.ok) await response.body?.cancel();
+    if (!response.ok) {
+      console.error(`submitGiftCustomerReport failed: ${response.status}`);
+      await response.body?.cancel();
+    } else if (await isRateLimited(response)) {
+      console.error('submitGiftCustomerReport failed: rate_limited');
+    }
   } catch { /* 靜默失敗 */ }
 }
 
@@ -431,17 +472,22 @@ async function submitLineReport(env, sessionId, messages, needsHuman) {
 
   const userTurns = messages.filter(m => m.role === 'user').length;
   if (userTurns < 1) return;
+  // 一般聊天只有 1 輪：不送摘要（避免通知變多、佔掉每小時上限）。要真人的 1 輪照送。
+  // 回 'skipped' 讓 Cron 保留 context：客人稍後再傳第二句時對話接得上，滿 2 輪才送。
+  if (!needsHuman && userTurns < 2) return 'skipped';
 
   const fullText = messages.filter(m => m.role === 'user').map(m => m.content).join(' ');
   const hasContact = /[^\s@]+@[^\s@]+|\+?\d[\d ()-]{7,}|LINE\s*ID/i.test(fullText);
 
-  const rawSummary = await generateChatSummary(messages, env);
+  const rawSummary = pickSummaryFields(await generateChatSummary(messages, env));
   const summaryJson = rawSummary || {
     need_one_line: '（無法生成摘要）', heat: 'low', tier_guess: '不適用',
     questions: [], answers_quality: '', next_step: '', kb_gap: '', industry_scale: '',
   };
   summaryJson.source = 'line';
   if (needsHuman) summaryJson.needs_human = true;
+  const turns = reportTurns(userTurns);
+  summaryJson.actual_turns = turns.actualTurns;
 
   const heat = ['high', 'medium', 'low'].includes(summaryJson.heat) ? summaryJson.heat : 'low';
   const tierGuess = typeof summaryJson.tier_guess === 'string' ? summaryJson.tier_guess.slice(0, 60) : '';
@@ -457,7 +503,7 @@ async function submitLineReport(env, sessionId, messages, needsHuman) {
     },
     body: JSON.stringify({
       p_id: sessionId,
-      p_user_turns: userTurns,
+      p_user_turns: turns.columnTurns,
       p_has_contact: hasContact,
       p_is_test: false,
       p_heat: heat,
@@ -470,7 +516,12 @@ async function submitLineReport(env, sessionId, messages, needsHuman) {
     const msg = await response.text().catch(() => '');
     throw new Error(`submitLineReport: ${response.status} ${msg.slice(0, 100)}`);
   }
-  await response.body?.cancel();
+  // 要真人的報告被上限擋下 → 丟例外，context 留著，由 handleLineScheduled 既有的重試再送
+  if (needsHuman && await isRateLimited(response)) {
+    console.error('submitLineReport failed: rate_limited');
+    throw new Error('submitLineReport: rate_limited');
+  }
+  if (!response.bodyUsed) await response.body?.cancel();
 }
 
 /**
@@ -489,6 +540,7 @@ async function submitNeedsAnswerReport(env, keyHash, userQuestion) {
     .replace(/\+?\d[\d ()-]{8,}/g, '[phone]')
     .replace(/[A-Za-z][12]\d{8}/g, '[id]');
 
+  const turns = reportTurns(1);
   const summaryJson = {
     need_one_line: '答不出來的問題（待專人確認）',
     heat: 'medium',
@@ -501,6 +553,7 @@ async function submitNeedsAnswerReport(env, keyHash, userQuestion) {
     source: 'line',
     needs_answer: true,
     key_hash: keyHash,
+    actual_turns: turns.actualTurns,
   };
 
   try {
@@ -513,7 +566,7 @@ async function submitNeedsAnswerReport(env, keyHash, userQuestion) {
       },
       body: JSON.stringify({
         p_id: generateUUID(),
-        p_user_turns: 1,
+        p_user_turns: turns.columnTurns,
         p_has_contact: false,
         p_is_test: false,
         p_heat: 'medium',
@@ -522,7 +575,12 @@ async function submitNeedsAnswerReport(env, keyHash, userQuestion) {
         p_full_messages: [{ role: 'user', content: maskedQ.slice(0, 1200) }],
       }),
     });
-    if (!response.ok) await response.body?.cancel();
+    if (!response.ok) {
+      console.error(`submitNeedsAnswerReport failed: ${response.status}`);
+      await response.body?.cancel();
+    } else if (await isRateLimited(response)) {
+      console.error('submitNeedsAnswerReport failed: rate_limited');
+    }
   } catch { /* 靜默失敗 */ }
 }
 
@@ -673,6 +731,14 @@ async function processEventInner(event, token, kv, env, ctx) {
 
   // 6D: 記錄 uidmap，供 /line-push-answer 查找 userId
   ctx.waitUntil(kv.put('uidmap:' + keyHash, userId, { expirationTtl: 604800 }));
+
+  // 私教等候／停止通知：放在「已轉真人」與 AI 之前，轉真人期間也回對。
+  // 不寫 context、不送報告：不新增儲存，也不改變轉真人狀態。
+  const coachIntent = coachWaitIntent(userText);
+  if (coachIntent) {
+    await sendFlexReply(token, replyToken, coachIntent === 'stop' ? COACH_STOP_TEXT : COACH_WAIT_TEXT, { maxButtons: 0 });
+    return;
+  }
 
   // 載入或建立對話脈絡
   let sessionCtx = await loadContext(kv, keyHash);
@@ -885,7 +951,8 @@ export async function handleLineScheduled(env) {
         if (userMsgCount >= 1) {
           // #4a: 先送 Supabase，成功才刪除
           try {
-            await submitLineReport(env, sessionId, messages, humanTransferred || false);
+            const result = await submitLineReport(env, sessionId, messages, humanTransferred || false);
+            if (result === 'skipped') continue; // 1 輪的一般聊天：不送也不刪，等第二句或 KV 到期
           } catch {
             // 報告失敗：不刪除 context，等下次 Cron 重試（CTX_STORE_TTL=7200 足夠）
             continue;
