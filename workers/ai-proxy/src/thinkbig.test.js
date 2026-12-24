@@ -22,7 +22,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { selectKnowledge, selectKnowledgePrimary, fullKBText, KB_FULL_LIMIT, estimateTokens, SCOPE_RULE } from './thinkbig.js';
+import { selectKnowledge, selectKnowledgePrimary, fullKBText, KB_FULL_LIMIT, estimateTokens, SCOPE_RULE, pickSummaryFields } from './thinkbig.js';
 
 function msg(content) {
   return [{ role: 'user', content }];
@@ -315,4 +315,85 @@ test('新方案名稱：尊榮年約多少錢 → 個人年約章（07 或 16）
   assert.ok(selected.includes('07') || selected.includes('16'), `selected=${selected}`);
   assert.ok(!/32,?000|38,?000|33,?000|66,?000|99,?000/.test(fullKBText));
   assert.ok(!/\u4eba\u683c/.test(fullKBText + SCOPE_RULE));
+});
+
+// ── N2 新價格關鍵字（2026-12-24）─────────────────────────────────
+test('N2 新價格：7840 → 選到 ch07（個人方案）', () => {
+  const { selected } = selectKnowledge(msg('7840 是哪個方案？'));
+  assert.ok(selected.includes('07'), `selected=${selected}`);
+});
+test('N2 新價格：17,920 → 選到 ch07（個人方案）', () => {
+  const { selected } = selectKnowledge(msg('17,920 的方案是什麼？'));
+  assert.ok(selected.includes('07'), `selected=${selected}`);
+});
+test('N2 新價格：39,910 → 選到 ch07（個人方案）', () => {
+  const { selected } = selectKnowledge(msg('39,910 是個人方案嗎？'));
+  assert.ok(selected.includes('07'), `selected=${selected}`);
+});
+test('N2 新價格：35,910 → 主力路徑選到 ch07（個人方案）', () => {
+  const { selected } = selectKnowledgePrimary(msg('35910 有什麼功能？'));
+  assert.ok(selected.includes('07'), `selected=${selected}`);
+});
+test('N2 新價格：48,010 → 選到 ch07（個人方案）', () => {
+  const { selected } = selectKnowledge(msg('48,010 的方案包含什麼？'));
+  assert.ok(selected.includes('07'), `selected=${selected}`);
+});
+test('N2 新價格：43010 → 主力路徑選到 ch07（個人方案）', () => {
+  const { selected } = selectKnowledgePrimary(msg('43010 比較貴嗎？'));
+  assert.ok(selected.includes('07'), `selected=${selected}`);
+});
+
+// ── N2 AI 摘要白名單 pickSummaryFields（2026-12-24）──────────────
+test('N2 pickSummaryFields：null 輸入回傳 null', () => {
+  assert.strictEqual(pickSummaryFields(null), null);
+  assert.strictEqual(pickSummaryFields(undefined), null);
+  assert.strictEqual(pickSummaryFields('string'), null);
+});
+test('N2 pickSummaryFields：合法欄位原樣保留', () => {
+  const raw = { need_one_line: '測試摘要', heat: 'high', tier_guess: '小企業', questions: ['Q1', 'Q2'], answers_quality: '良好', next_step: '跟進', kb_gap: '無', industry_scale: '10人' };
+  const out = pickSummaryFields(raw);
+  assert.strictEqual(out.need_one_line, '測試摘要');
+  assert.strictEqual(out.heat, 'high');
+  assert.strictEqual(out.tier_guess, '小企業');
+  assert.deepStrictEqual(out.questions, ['Q1', 'Q2']);
+});
+test('N2 pickSummaryFields：AI 注入 needs_human 被剔除', () => {
+  const raw = { need_one_line: '測試', heat: 'low', needs_human: true };
+  const out = pickSummaryFields(raw);
+  assert.ok(!('needs_human' in out), 'needs_human must be stripped');
+});
+test('N2 pickSummaryFields：AI 注入 gift_customer 被剔除', () => {
+  const raw = { need_one_line: '測試', heat: 'medium', gift_customer: true };
+  const out = pickSummaryFields(raw);
+  assert.ok(!('gift_customer' in out), 'gift_customer must be stripped');
+});
+test('N2 pickSummaryFields：AI 注入 needs_answer 被剔除', () => {
+  const raw = { need_one_line: '測試', heat: 'low', needs_answer: true };
+  const out = pickSummaryFields(raw);
+  assert.ok(!('needs_answer' in out), 'needs_answer must be stripped');
+});
+test('N2 pickSummaryFields：heat 枚舉守衛（非法值剔除）', () => {
+  const raw = { need_one_line: '測試', heat: 'critical', tier_guess: '大企業' };
+  const out = pickSummaryFields(raw);
+  assert.ok(!('heat' in out), `heat=${out.heat} should be stripped`);
+});
+test('N2 pickSummaryFields：字串長度截斷（need_one_line > 300）', () => {
+  const raw = { need_one_line: 'A'.repeat(400), heat: 'low' };
+  const out = pickSummaryFields(raw);
+  assert.ok(out.need_one_line.length <= 300, `length=${out.need_one_line.length}`);
+});
+test('N2 pickSummaryFields：未知欄位（source、admin_override）被剔除', () => {
+  const raw = { need_one_line: '測試', heat: 'low', source: 'injected', admin_override: true };
+  const out = pickSummaryFields(raw);
+  assert.ok(!('source' in out), 'source must be stripped');
+  assert.ok(!('admin_override' in out), 'admin_override must be stripped');
+});
+test('C1 pickSummaryFields：questions 含無法轉字串的物件時不丟例外，只留字串、最多 12 題', () => {
+  const evil = JSON.parse('{"toString":null,"valueOf":null}');
+  const out = pickSummaryFields({ questions: [evil, '多久交付？', 3, null, ['x'], 'a'.repeat(300)] });
+  assert.deepStrictEqual(out.questions, ['多久交付？', 'a'.repeat(200)]);
+  assert.strictEqual(pickSummaryFields({ questions: Array(50).fill('q') }).questions.length, 12);
+});
+test('H1 pickSummaryFields：AI 注入 actual_turns 被剔除', () => {
+  assert.deepStrictEqual(pickSummaryFields({ heat: 'low', actual_turns: 99 }), { heat: 'low' });
 });
