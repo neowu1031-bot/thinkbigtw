@@ -58,6 +58,9 @@ Think BIG 的服務由 TB FRAME（Assess／Build／Validate／Operate）串起�
 
 
 ## 問答圖書館（企業 AI）
+- [AI 做完的工作，誰來檢查？怎麼排檢查的人](https://thinkbigtw.com/library/qa/who-checks-ai-work/)
+- [不會寫程式，可以管理 AI 嗎？非工程背景要會的 5 件事](https://thinkbigtw.com/library/qa/manage-ai-without-coding/)
+- [AI 工具和 AI 團隊差在哪？公司現在需要哪一種](https://thinkbigtw.com/library/qa/ai-tool-vs-ai-team/)
 - [老闆叫我導入 AI，第一步要做什麼？](https://thinkbigtw.com/library/qa/boss-asked-me-to-adopt-ai/)
 - [中小企業導入 AI，哪個流程先做比較好？](https://thinkbigtw.com/library/qa/which-process-to-use-ai-first/)
 - [AI 研討會怎麼挑？報名前先看 6 件事](https://thinkbigtw.com/library/qa/how-to-choose-ai-webinar/)
@@ -130,6 +133,9 @@ Think BIG 的服務由 TB FRAME（Assess／Build／Validate／Operate）串起�
 
 
 ## Q&A Library (Enterprise AI)
+- [Who Should Check Work Done by AI? How to Set Up Review](https://thinkbigtw.com/en/qa/who-checks-ai-work/)
+- [Can You Manage AI Without Coding? Five Skills You Need](https://thinkbigtw.com/en/qa/manage-ai-without-coding/)
+- [AI Tools vs an AI Team: What Is the Difference?](https://thinkbigtw.com/en/qa/ai-tool-vs-ai-team/)
 - [My Boss Asked Me to Bring In AI. What Do I Do First?](https://thinkbigtw.com/en/qa/boss-asked-me-to-adopt-ai/)
 - [Which Process Should a Small Business Use AI for First?](https://thinkbigtw.com/en/qa/which-process-to-use-ai-first/)
 - [How Do You Choose an AI Webinar? Six Things to Check First](https://thinkbigtw.com/en/qa/how-to-choose-ai-webinar/)
@@ -235,7 +241,7 @@ English summary: Think BIG (Think BIG Co., Ltd.) is a Taiwan-based enterprise AI
 ## Think BIG NEWS（報導索引・Index）
 - [Think BIG NEWS 報導總覽](https://thinkbigtw.com/library/news/)
 - [Think BIG NEWS (English index)](https://thinkbigtw.com/en/news/)
-- [AI 導入後沒人用？問題多半不在 AI——從員工每天真的會做的那一件事反推](https://thinkbigtw.com/library/news/ai-adoption-nobody-uses-20261021/)
+- [AI 導入失敗、沒人用怎麼辦？5 個原因與補救步驟](https://thinkbigtw.com/library/news/ai-adoption-nobody-uses-20261021/)
 - [AI 的「記憶」設太大，反而把整台電腦拖垮——上下文長度要怎麼抓](https://thinkbigtw.com/library/news/ai-context-length-too-large-20261027/)
 - [AI 講錯還很有自信，怎麼辦？——我們被 AI 說成「跟 AI 無關的公司」之後學到的事](https://thinkbigtw.com/library/news/ai-hallucination-20261012/)
 - [ChatGPT 回答台灣問題時，引用的都是誰？——在地品牌該把資訊放哪裡](https://thinkbigtw.com/library/news/chatgpt-tw-citations-20261011/)
@@ -251,7 +257,7 @@ English summary: Think BIG (Think BIG Co., Ltd.) is a Taiwan-based enterprise AI
 - [AI 加入找漏洞的行列，修補時間跟著被壓縮——PHP2Shell 給企業 IT 的功課](https://thinkbigtw.com/library/news/php2shell-patch-window-20261029/)
 - [AI 工具自動更新是方便還是風險？——常駐服務要固定版本，也要安排修補](https://thinkbigtw.com/library/news/pin-versions-ai-tools-20261108/)
 - [Google 排得上去，為什麼 ChatGPT 還是不提你？SEO 和 GEO 差在哪｜Think BIG NEWS](https://thinkbigtw.com/library/news/seo-geo-difference-20261007/)
-- [Rolled Out AI and Nobody Uses It? The Problem Usually Isn't the AI. Work Backward From the One Task Employees Actually Do Every Day](https://thinkbigtw.com/en/news/ai-adoption-nobody-uses-20261021/)
+- [Why AI Projects Fail: 5 Causes and How to Recover](https://thinkbigtw.com/en/news/ai-adoption-nobody-uses-20261021/)
 - [Give Your Local AI Too Much "Memory" and It Can Drag Down the Whole Machine — How to Size the Context Length](https://thinkbigtw.com/en/news/ai-context-length-too-large-20261027/)
 - [Confidently Wrong: What We Learned When an AI Said Our AI Company Had Nothing to Do with AI](https://thinkbigtw.com/en/news/ai-hallucination-20261012/)
 - [Who Does ChatGPT Cite When It Answers Questions About Taiwan? Where Local Brands Should Put Their Information](https://thinkbigtw.com/en/news/chatgpt-tw-citations-20261011/)
