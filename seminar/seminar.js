@@ -10,31 +10,6 @@ function uuid4() {
   });
 }
 
-function nextSeminarDate() {
-  /* Returns YYYYMMDD of next Wednesday 20:00 Taipei (UTC+8).
-     If today IS Wednesday and TPE time < 20:00, returns today; otherwise next Wednesday. */
-  var now = new Date();
-  var tpe = new Date(now.getTime() + 8 * 3600 * 1000);
-  var d = tpe.getUTCDay(); /* 0=Sun … 3=Wed … 6=Sat */
-  var h = tpe.getUTCHours();
-  var daysToWed;
-  if (d === 3 && h < 20) {
-    daysToWed = 0;
-  } else {
-    daysToWed = (3 - d + 7) % 7;
-    if (daysToWed === 0) daysToWed = 7; /* Wednesday after 20:00 → next week */
-  }
-  var nextWed = new Date(tpe.getTime() + daysToWed * 24 * 3600 * 1000);
-  var y = nextWed.getUTCFullYear();
-  var mo = String(nextWed.getUTCMonth() + 1).padStart(2, '0');
-  var dy = String(nextWed.getUTCDate()).padStart(2, '0');
-  var s = y + '' + mo + '' + dy;
-  /* AEGIS D4 12/22: seminar_mail only mails real sessions (first 2026-12-30, last 2027-02-24); earlier dates -> first session, after last -> '' (closed) */
-  if (s < '20261230') s = '20261230';
-  if (s > '20270224') s = '';
-  return s;
-}
-
 /* ── Video click-to-load ─────────────────────────────────────────────────── */
 (function () {
   var cover = document.querySelector('.seminar-video-cover[data-yt]');
@@ -102,23 +77,39 @@ function nextSeminarDate() {
     };
   }
 
+  /* 場次選項的值＝下一場日期 */
+  function showSession() {
+    var s = TBSeminar.next();
+    form.querySelector('input[name="sr_session"]').value = s;
+    form.querySelector('[data-seminar-next]').textContent = s ? TBSeminar.label(s, en) : (en ? 'Registration for this series has closed' : '本系列研討會報名已截止');
+    if (!s) submitBtn.disabled = true;
+  }
+  if (typeof TBSeminar !== 'undefined') showSession();
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var data = validate();
     if (!data) return;
 
-    var sessDate = nextSeminarDate();
+    /* 場次一律由 /assets/seminar-schedule.js 決定；頁面開著跨過開播時間，送出前會重新確認一次 */
+    if (typeof TBSeminar === 'undefined') { setStatus(en ? 'Script not ready, please refresh' : '元件載入中，請重新整理再試', true); return; }
+    var sessDate = TBSeminar.next();
+    var radio = form.querySelector('input[name="sr_session"]');
+    if (sessDate && radio.value !== sessDate) {
+      showSession();
+      setStatus(en ? 'The session has changed to ' + TBSeminar.label(sessDate, true) + '. Please submit again to confirm.' : '場次已更新為 ' + TBSeminar.label(sessDate) + '，請確認後再送出一次', true);
+      return;
+    }
     if (!sessDate) { setStatus(en ? 'Registration for this series has closed' : '本系列研討會報名已截止', true); return; }
     submitBtn.disabled = true;
     setStatus(en ? 'Submitting…' : '送出中…');
 
-    var sessionLabel = data.session === '1230' ? (en ? 'Dec 30 first session' : '首場：12/30') : (en ? 'later session' : '後續場次');
     var needLines = [
       'consent_version: seminar-v1-20261223',
       'entry: page'
     ];
     if (data.consentTb) needLines.push('\u540c\u610f\u884c\u92b7\u901a\u77e5\uff1a\u662f'); /* 同意行銷通知：是 */
-    var sessionInfo = '[' + (en ? 'Seminar ' : '\u7814\u8a0e\u6703') + sessionLabel + ']' + (data.question ? ' ' + data.question : '');
+    var sessionInfo = '[' + (en ? 'Seminar ' : '\u7814\u8a0e\u6703 ') + TBSeminar.label(sessDate, en) + ']' + (data.question ? ' ' + data.question : '');
     needLines.push(sessionInfo);
 
     var payload = {

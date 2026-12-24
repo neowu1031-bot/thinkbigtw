@@ -307,13 +307,20 @@
   else init();
 })();
 
-/* ── Seminar announcement bar (2026-12-23 → 2027-02-28) ─────────────────── */
+/* ── Seminar announcement bar (2026-12-23 → 2027-02-24) ─────────────────── */
 (function () {
   'use strict';
-  var EXPIRY = new Date('2027-03-01T00:00:00+08:00');
+  var EXPIRY = new Date('2027-02-24T20:00:00+08:00') /* 最後一場開播 */;
   var DISMISSED_KEY = 'tbbar_dismissed';
 
   if (new Date() >= EXPIRY) return;
+
+  /* 場次日期唯一來源，彈窗要用 */
+  if (typeof TBSeminar === 'undefined' && !document.querySelector('script[src^="/assets/seminar-schedule.js"]')) {
+    var sch = document.createElement('script');
+    sch.src = '/assets/seminar-schedule.js';
+    document.head.appendChild(sch);
+  }
 
   /* Inject tb-intake-outbox.js once per page (also needed by popup) */
   if (!document.getElementById('tb-intake-outbox-js')) {
@@ -347,8 +354,8 @@
 
     var msg = document.createElement('p');
     msg.innerHTML = en
-      ? '<strong>Free Online Seminar</strong>: The Real Divide in the AI Era &mdash; Wed 20:00 TWN, first session Dec 30'
-      : '<strong>免費線上研討會</strong>：AI 時代的真正分水嶺 &mdash; 每週三 20:00，首場 12/30';
+      ? '<strong>Free Online Seminar</strong>: The Real Divide in the AI Era &mdash; Wednesdays 20:00 Taiwan time'
+      : '<strong>免費線上研討會</strong>：AI 時代的真正分水嶺 &mdash; 每週三 20:00';
 
     var cta = document.createElement('a');
     cta.href = en ? '/en/seminar/' : '/seminar/';
@@ -403,10 +410,10 @@
   else init();
 })();
 
-/* ── Seminar popup modal (2026-12-23 → 2027-02-28) ──────────────────────── */
+/* ── Seminar popup modal (2026-12-23 → 2027-02-24) ──────────────────────── */
 (function () {
   'use strict';
-  var EXPIRY = new Date('2027-03-01T00:00:00+08:00');
+  var EXPIRY = new Date('2027-02-24T20:00:00+08:00') /* 最後一場開播 */;
   var DISMISSED_KEY = 'tbsm_dismissed';
   var YT_ID = 'B9MdCIg39c4';
 
@@ -418,21 +425,6 @@
       var r = Math.random() * 16 | 0, v = c === 'x' ? r : (r & 0x3 | 0x8);
       return v.toString(16);
     });
-  }
-
-  function nextSeminarDate() {
-    var now = new Date();
-    var tpe = new Date(now.getTime() + 8 * 3600 * 1000);
-    var d = tpe.getUTCDay(), h = tpe.getUTCHours();
-    var daysToWed;
-    if (d === 3 && h < 20) { daysToWed = 0; }
-    else { daysToWed = (3 - d + 7) % 7; if (daysToWed === 0) daysToWed = 7; }
-    var nextWed = new Date(tpe.getTime() + daysToWed * 24 * 3600 * 1000);
-    var s = nextWed.getUTCFullYear() + '' + String(nextWed.getUTCMonth() + 1).padStart(2, '0') + '' + String(nextWed.getUTCDate()).padStart(2, '0');
-    /* AEGIS D4 12/22: seminar_mail only mails real sessions (first 2026-12-30, last 2027-02-24); earlier dates -> first session, after last -> '' (closed) */
-    if (s < '20261230') s = '20261230';
-    if (s > '20270224') s = '';
-    return s;
   }
 
   function isEnglish() {
@@ -604,7 +596,7 @@
     h2.textContent = en ? 'Free Online Seminar' : '免費線上研討會';
     var timeP = document.createElement('p');
     timeP.className = 'tbsm-time';
-    timeP.textContent = en ? 'Every Wed 20:00 TWN · First session Dec 30, 2026 · YouTube Live' : '每週三 20:00 ｜ 首場 12/30 ｜ YouTube 首播';
+    timeP.textContent = en ? 'Every Wednesday 20:00 Taiwan time · YouTube premiere · In Mandarin' : '每週三 20:00 ｜ YouTube 首播';
     formWrap.appendChild(h2);
     formWrap.appendChild(timeP);
 
@@ -642,10 +634,10 @@
     radioGroup.setAttribute('role', 'radiogroup'); radioGroup.setAttribute('aria-labelledby', 'tbsm-session-lbl');
     function radioOpt(val, labelTxt) {
       var l = document.createElement('label');
-      var r = document.createElement('input'); r.type = 'radio'; r.name = 'sr_session'; r.value = val; if (val === '1230') r.required = true;
+      var r = document.createElement('input'); r.type = 'radio'; r.name = 'sr_session'; r.value = val; r.required = true;
       l.appendChild(r); l.appendChild(document.createTextNode(' ' + labelTxt)); return l;
     }
-    radioGroup.appendChild(radioOpt('1230', en ? 'Dec 30 (Wed) 20:00 TWN — first session' : '12/30（三）首場 20:00'));
+    radioGroup.appendChild(radioOpt(TBSeminar.next(), TBSeminar.label(TBSeminar.next(), en)));
     sessionField.appendChild(sessionLbl); sessionField.appendChild(radioGroup);
     form.appendChild(sessionField);
 
@@ -692,19 +684,24 @@
       if (!sessionEl) { statusP.textContent = en ? 'Please select a session' : '請選擇場次'; return; }
       if (!notifyEl.checked) { notifyEl.focus(); statusP.textContent = en ? 'Please accept the reminder emails' : '請勾選同意接收通知信'; return; }
 
-      var sessDate = nextSeminarDate();
+      var sessDate = TBSeminar.next();
       if (!sessDate) { statusP.textContent = en ? 'Registration for this series has closed' : '本系列研討會報名已截止'; return; }
+      if (sessionEl.value !== sessDate) {
+        /* 視窗開著跨過開播時間：先換成新場次，請使用者確認再送 */
+        sessionEl.value = sessDate;
+        sessionEl.parentNode.lastChild.textContent = ' ' + TBSeminar.label(sessDate, en);
+        statusP.textContent = en ? 'The session has changed to ' + TBSeminar.label(sessDate, true) + '. Please submit again to confirm.' : '場次已更新為 ' + TBSeminar.label(sessDate) + '，請確認後再送出一次';
+        return;
+      }
       submitBtn.disabled = true;
       statusP.textContent = en ? 'Submitting…' : '送出中…';
 
-      var sess = sessionEl.value;
-      var sessLabel = sess === '1230' ? (en ? 'Dec 30 first session' : '首場：12/30') : (en ? 'later session' : '後續場次');
       var needLines = [
         'consent_version: seminar-v1-20261223',
         'entry: popup'
       ];
       if (tbinfoEl && tbinfoEl.checked) needLines.push('\u540c\u610f\u884c\u92b7\u901a\u77e5\uff1a\u662f');
-      needLines.push('[' + (en ? 'Seminar ' : '\u7814\u8a0e\u6703') + sessLabel + ']');
+      needLines.push('[' + (en ? 'Seminar ' : '\u7814\u8a0e\u6703 ') + TBSeminar.label(sessDate, en) + ']');
 
       var payload = {
         id: uuid4(),
@@ -728,7 +725,7 @@
           form.style.display = 'none';
           successDiv.classList.add('visible');
           successDiv.style.display = 'block';
-          if (typeof gtag === 'function') gtag('event', 'seminar_signup', { session: sess, source: 'popup' });
+          if (typeof gtag === 'function') gtag('event', 'seminar_signup', { session: sessDate, source: 'popup' });
           try { localStorage.setItem(DISMISSED_KEY, Date.now() + 60 * 24 * 60 * 60 * 1000); } catch (err) {}
         } else {
           statusP.textContent = r.message || (en ? 'Submission failed, please try again' : '送出失敗，請稍後重試');
@@ -747,6 +744,7 @@
 
   function showModal() {
     if (!shouldShow()) return;
+    if (typeof TBSeminar === 'undefined' || !TBSeminar.next()) return; /* 場次檔沒載到或全部播完就不跳窗 */
     var en = isEnglish();
     injectStyles();
     var parts = buildModal(en);
