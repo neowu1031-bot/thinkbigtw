@@ -3725,14 +3725,14 @@ Browse Q&A →](https://thinkbigtw.com/library/qa/)
 
 URL: https://thinkbigtw.com/en/news/ai-adoption-nobody-uses-20261021/
 
-# Rolled Out AI and Nobody Uses It? The Problem Usually Isn't the AI. Work Backward From the One Task Employees Actually Do Every Day | Think BIG NEWS
+# Why AI Projects Fail: 5 Causes and How to Recover | Think BIG NEWS
 
 [← Think BIG NEWS](https://thinkbigtw.com/en/news/)
 
 Field Notes · Issue 009
 THINKBIGTW.COM
 
-# THINK BIG
+THINK BIG
 
 NEWS
 
@@ -3746,11 +3746,11 @@ Issue 009
 
 AI Adoption · Stalled Rollouts · Usage Rate
 
-## Rolled Out AI and Nobody Uses It? The Problem Usually Isn't the AI. Work Backward From the One Task Employees Actually Do Every Day
+# Why AI Projects Fail: 5 Causes and How to Recover
 
-Think BIG Content Team  |  October 21, 2026
+Think BIG Content Team  |  October 21, 2026  |  Last updated December 24, 2026
 
-When AI rollouts go unused, it's rarely because the model isn't smart enough. More often, nobody decided what it was for, nobody showed employees how to use it, and it never made it into the daily work. The fix: work backward from one task employees actually do every day.
+Most failed AI rollouts trace back to one of five things: no specific task, no training, a tool outside daily work, answers nobody trusts, or no owner. Do not change tools yet. Pick one task people do every day and rebuild from there over four weeks.
 
 ## 1.  What's happening: bought, installed, activated, and then ignored
 
@@ -3796,9 +3796,47 @@ Think BIG deploys AI agents for businesses and keeps reviewing usage logs after 
 
 Our biggest takeaway: whether an AI rollout succeeds is often decided before the work begins.  Get clear on which one task the AI is for, and most of the later problems disappear.
 
-## 4.  Our recommendations: answer these five questions before you roll out
+## 4.  Five causes, how to spot them and what to fix
 
-1. What's the most time-consuming, most annoying task employees do every day?  Ask the front line directly, not just managers. 2. Does that task follow rules?  Work with documentation and standard answers is the best first job for an AI agent. 3. What happens if the answer is wrong?  Start with tasks where mistakes are manageable. For high-stakes work like external quotes or legal judgments, have the AI draft and a person confirm. 4. Where will employees use it?  Put it inside tools they already use, and open as few new entry points as possible. 5. Who reviews the logs and adds material?  Name one internal point person. They don't need to be technical, but they need to know the process and be able to make decisions.
+Find the row that sounds like your company. Most teams match more than one, so start with the first row that applies. The list comes from the surveys above and our own deployment experience.
+
+Cause What you see Fix first No specific task People ask, “What should I use it for?” Choose one weekly task and write one sentence about what “done” means
+
+No training A few people use it; the rest tried once Have a colleague show that one task with real material for 20 minutes
+
+Outside daily work People must open another site and copy text across Put it in a tool they already use, or cut the copying steps
+
+Answers are not trusted People redo the work from scratch Show sources, and test with 10 cases whose answers you know
+
+No owner The same error is still there a month later Name one person to read the log and fix rules every week
+
+## 5.  A four-week recovery plan
+
+These timings are our suggestion. The point is to repair one task, not relaunch everything.
+
+Week Do this Look for 1 Ask five people who stopped using it why. Read the log if there is one The most common reason
+
+2 Choose one task. Remove everything else from the instructions A new user can start in five minutes
+
+3 Let three people use it on real work. Fix rules daily Fewer repeated errors
+
+4 Compare time and errors with the old way, including checking Decide to widen, change or stop
+
+Stopping is a valid result. If week four shows no gain, write down why and choose another task.
+
+A made-up example:  a 30-person distributor bought AI accounts for everyone, and two months later only four people used them. In interviews, sales staff said they did not know what to ask. The company chose one task, looking up product specifications, and loaded only the current catalogue. Three salespeople tested it for a week and flagged two outdated pages. After those were fixed, they kept using it because it saved them a call to the warehouse.
+
+## 6.  Before the next rollout: five questions
+
+- What's the most time-consuming, most annoying task employees do every day?  Ask the front line directly, not just managers.
+
+- Does that task follow rules?  Work with documentation and standard answers is the best first job for an AI agent.
+
+- What happens if the answer is wrong?  Start with tasks where mistakes are manageable. For high-stakes work like external quotes or legal judgments, have the AI draft and a person confirm.
+
+- Where will employees use it?  Put it inside tools they already use, and open as few new entry points as possible.
+
+- Who reviews the logs and adds material?  Name one internal point person. They don't need to be technical, but they need to know the process and be able to make decisions.
 
 Start with features Work backward from one task
 Starting point What the tool can do What frustrates employees every day
@@ -3825,12 +3863,12 @@ We don't promise sales results. We promise to wire AI into your actual work and 
 
 ### FAQ
 
-Q1: Why don't employees use AI after the company rolls it out?
-The most common reason isn't that the AI isn't smart enough. It's that nobody decided which task the AI was for, nobody taught employees how to use it, and it never became part of the daily workflow. Answers without sources and hard-to-find entry points also make employees give up after a try or two.
+Q1: Why do AI projects fail in companies?
+Usually because no specific task was chosen, people were not trained, the tool sat outside daily work, answers were not trusted, or nobody owned it. Model quality matters, but it is often not the first cause.
 Q2: What's the biggest barrier to AI adoption for small businesses in Taiwan?
 According to media reports on the 2025 Survey on AI Use Among Small and Medium Enterprises, commissioned by Taiwan's Small and Medium Enterprise and Startup Administration and conducted by the Industrial Technology Research Institute, the top challenge SMEs cite when considering AI is "no clear use case yet," followed by not understanding AI, high costs, talent shortages, and difficulty measuring results.
-Q3: Where should an AI rollout start?
-With one task: find work employees repeat every day, whose rules can be written down, and where a wrong answer is manageable, such as looking up product specs or internal policies. Get that task used every day, then expand to a second.
+Q3: Should we switch tools after a failed AI rollout?
+Not yet. Ask the people who stopped using it why, then rebuild one task over a few weeks. Switch only if a clear task, good source material and training still give results that are not good enough.
 Q4: How can you tell whether an AI rollout actually worked?
 Don't judge by the demo. Build acceptance questions in the words employees really use, and confirm that answers are correct, cite sources, and say "I don't know" when nothing is found. After handover, keep reviewing usage logs to see whether people use it and which questions get weak answers.
 Q5: Will employees avoid AI because they're worried about their jobs?
@@ -5970,7 +6008,7 @@ Microsoft's latest investigation documents attackers using AI to accelerate exis
 
 October 21, 2026 · AI Adoption
 
-## Rolled Out AI and Nobody Uses It? The Problem Usually Isn't the AI. Work Backward From the One Task Employees Actually Do Every Day
+## Why AI Projects Fail: 5 Causes and How to Recover
 
 Taiwan SMEs' biggest barrier is "no clear use case." BCG found 74% haven't seen results. MIT preliminary report: learning gap. The fix isn't a smarter model — work backward from one task employees actually do every day.](https://thinkbigtw.com/en/news/ai-adoption-nobody-uses-20261021/)
 [Issue 008
@@ -11815,7 +11853,7 @@ TB01
 
 # What Are the Risks When Employees Paste Company Data into ChatGPT, and How Should a Company Manage It?
 
-Think BIG Q&A Library  ·  2026-10-19
+Think BIG Q&A Library  ·  2026-10-19   ·  Last updated 2026-12-24
       ·  [中文](https://thinkbigtw.com/library/qa/employees-chatgpt-company-data/)
 
 The short answer
@@ -11824,13 +11862,13 @@ The risk has two layers. Once data is pasted, it sits on the provider's servers 
 
 ## 1. Where does pasted data go?
 
-When an employee presses send, the text goes to the provider's servers. Whether it is then stored or used for training depends on the plan. Official documentation as of 2026-10-19:
+When an employee presses send, the text goes to the provider's servers. Whether it is then stored or used for training depends on the plan. Official documentation as of 2026-12-24:
 
 Usage
 Used for model training?
 Retention
 ChatGPT personal accounts (Free, Go, Plus, Pro)
-The user turns "Improve the model for everyone" on or off in Data controls; when off, new chats are not used for training
+On by default. The user can turn off "Improve the model for everyone" in Data controls; new chats are then not used for training, but sending a thumbs up or down may still allow that conversation to be used
 Chats stay in history; Temporary Chats may be retained up to 30 days for safety
 
 ChatGPT Business, Enterprise and other managed workspaces
@@ -11890,6 +11928,38 @@ Generally not pasted; de-identify first and confirm the use fits the collection 
 
 Finally, explain the why. Most leaks are not malicious; employees simply do not know where the text goes.
 
+## 4. A company AI policy template: eight lines to adapt
+
+New Zealand’s government guide for small businesses suggests that an AI policy cover approved tools, information that must not be entered, human review and how AI outputs are recorded. We turned those points, plus what we consider necessary, into one page. Replace the brackets and have your legal or data protection contact read it.
+
+- Tools:  use only [tool names], signed in with a company account. Ask [role] before using anything else.
+
+- Never paste:  passwords, keys, ID numbers, medical records, unpublished financial figures or files marked confidential by a customer.
+
+- Internal data:  allowed only in the company workspace.
+
+- Personal data:  remove names, phone numbers and addresses first. If you cannot, ask [role].
+
+- Review:  a person reads anything sent to a customer. That person answers for it.
+
+- Not allowed:  letting AI pay, sign, delete data or publish without approval.
+
+- Mistakes:  if you paste something you should not have, tell [role] the same day. Prompt reporting is not punished.
+
+- Updates:  [role] reviews this page every quarter, or when a tool changes its terms.
+
+## 5. Example: the same request, safer
+
+This is a made-up example.  A customer service colleague wants help replying to a complaint.
+
+What was pasted What to paste instead Full name, mobile number, home address and order number “Customer A”, no contact details, order number removed
+
+The entire email thread Only the two sentences that describe the problem
+
+“Write a reply” “Draft a reply under 120 words. Apologise for the late delivery. Do not promise compensation.”
+
+The answer is just as useful, because AI does not need to know who the customer is. Add the name back in your own system before sending.
+
 Brand information | Think BIG
 
 ## How Think BIG handles "can this data leave the company?"
@@ -11908,13 +11978,13 @@ The actual scope of Think BIG's services follows what both parties confirm.
 
 ## FAQ
 
-Q1: If employees use ChatGPT for company data, will it be used for training? It depends on the plan. On ChatGPT personal accounts, the user decides whether "Improve the model for everyone" is on. ChatGPT Business, Enterprise and other managed workspaces are not used for training by default, per OpenAI. OpenAI API data has not been used for training by default since March 1, 2023. Q2: If training is off, is the data safe? Not entirely. No training is not the same as no retention: OpenAI API abuse monitoring logs are kept up to 30 days by default, and ChatGPT Temporary Chats may be kept up to 30 days. For truly confidential data, ask whether it may leave the company at all. Q3: Should a company ban ChatGPT outright? A ban alone tends not to hold. It works better to name approved tools and accounts, classify data into public, internal, confidential, and personal data with clear rules for each, and give confidential data an alternative that stays inside the company. Q4: Does pasting customer data into AI violate Taiwan's Personal Data Protection Act? It can, depending on the data and the purpose. Article 5 says collection, processing, and use of personal data must not exceed what the specific purpose requires, and Article 20 says non-government entities must use personal data within the necessary scope of the specific purpose of collection. If pasting data into AI serves a purpose beyond the one it was collected for, that may be a problem. Confirm the use fits the collection purpose, and de-identify where possible.
+Q1: If employees use ChatGPT for company data, will it be used for training? It depends on the plan. On ChatGPT personal accounts, the user decides whether "Improve the model for everyone" is on. ChatGPT Business, Enterprise and other managed workspaces are not used for training by default, per OpenAI. OpenAI API data has not been used for training by default since March 1, 2023. Q2: If training is off, is the data safe? Not entirely. No training is not the same as no retention: OpenAI API abuse monitoring logs are kept up to 30 days by default, and ChatGPT Temporary Chats may be kept up to 30 days. For truly confidential data, ask whether it may leave the company at all. Q3: Should a company ban ChatGPT outright? A ban alone tends not to hold. It works better to name approved tools and accounts, classify data into public, internal, confidential, and personal data with clear rules for each, and give confidential data an alternative that stays inside the company. Q4: Does pasting customer data into AI violate Taiwan's Personal Data Protection Act? It can, depending on the data and the purpose. Article 5 says collection, processing, and use of personal data must not exceed what the specific purpose requires, and Article 20 says non-government entities must use personal data within the necessary scope of the specific purpose of collection. If pasting data into AI serves a purpose beyond the one it was collected for, that may be a problem. Confirm the use fits the collection purpose, and de-identify where possible. Q5: What should we do if someone already pasted confidential data? Stop and tell the responsible person. Record what was pasted, when, and which account was used, then delete the chat. Change any password or key it contained. If personal data was involved, ask your legal contact whether the people affected must be told.
 
-Sources (checked 2026-10-19)
+Sources (checked 2026-12-24)
 
 - OpenAI Help Center, Data controls in ChatGPT ("Improve the model for everyone", Temporary Chat up to 30 days, managed workspaces not used for training by default): [help.openai.com](https://help.openai.com/en/articles/7730893-data-controls-faq)
 
-- OpenAI API, Your data (API data not used for training since 2023-03-01; abuse monitoring logs up to 30 days): [platform.openai.com](https://platform.openai.com/docs/guides/your-data)
+- OpenAI API, Your data (API data not used for training since 2023-03-01; abuse monitoring logs up to 30 days): [developers.openai.com](https://developers.openai.com/api/docs/guides/your-data)
 
 - Anthropic Privacy Center, Is my data used for model training? (commercial products not used for training by default): [privacy.claude.com](https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training)
 
@@ -11925,6 +11995,8 @@ Sources (checked 2026-10-19)
 - Enforcement Rules of the Personal Data Protection Act (Article 8, supervision of commissioned parties): [law.moj.gov.tw](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050022)
 
 - Executive Yuan, Reference Guidelines for the Use of Generative AI by the Executive Yuan and Its Agencies (cabinet meeting, 2023-08-31): [www.ey.gov.tw](https://www.ey.gov.tw/Page/448DE008087A1971/40c1a925-121d-4b6b-8f40-7e9e1a5401f2)
+
+- New Zealand Government, business.govt.nz, How to implement AI in your business (updated 30 March 2026): [www.business.govt.nz](https://www.business.govt.nz/operations/getting-started-with-ai/how-to-implement-ai-in-your-business)
 
 This article summarizes public official documents, laws, and security standards to help companies evaluate AI adoption. It is not legal advice. For Taiwan law, the latest text on the Laws & Regulations Database prevails; external documents, prices, and specifications follow their original sources. The actual scope of Think BIG’s services depends on what both parties confirm.
 
@@ -23341,14 +23413,14 @@ Library
 
 URL: https://thinkbigtw.com/library/news/ai-adoption-nobody-uses-20261021/
 
-# AI 導入後沒人用？問題多半不在 AI——從員工每天真的會做的那一件事反推 | Think BIG NEWS
+# AI 導入失敗、沒人用怎麼辦？5 個原因與補救步驟｜Think BIG NEWS
 
 [← Think BIG NEWS](https://thinkbigtw.com/library/news/)
 
 AI 導入實測手記 · 第 009 期
 THINKBIGTW.COM
 
-# THINK BIG
+THINK BIG
 
 NEWS
 
@@ -23362,11 +23434,11 @@ AI 導入實測手記
 
 AI 導入 · 落地卡關 · 使用率
 
-## AI 導入後沒人用？問題多半不在 AI——從員工每天真的會做的那一件事反推
+# AI 導入失敗、沒人用怎麼辦？5 個原因與補救步驟
 
-Think BIG 自媒體部  |  2026 年 10 月 21 日
+Think BIG 自媒體部  |  2026 年 10 月 21 日  |  最後更新 2026 年 12 月 24 日
 
-AI 導入後沒人用，多半不是模型不夠聰明，而是沒先想清楚要拿它做什麼、沒教員工用，也沒放進每天的工作裡。解法是從員工每天真的會做的一件事反推。
+AI 導入失敗，多半出在五件事：沒選定工作、沒教、沒放進每天的流程、答案不敢用、沒人負責。先不要換工具，挑一件大家每天都做的事，用四週重新做起來。
 
 ## 一 現象：買了、裝了、開通了，然後沒人用
 
@@ -23412,9 +23484,47 @@ Think BIG 幫企業部署 AI Agent，交付後也會持續看使用紀錄。以�
 
 做了這段時間，我們最深的體會是：AI 導入的成敗，常常在開工前就決定了。 先把「要拿 AI 做哪一件事」講清楚，後面的問題會少一大半。
 
-## 四 我們的建議：導入前先回答這五個問題
+## 四 5 個常見原因：怎麼看出來，先改什麼
 
-1. 員工每天最花時間、又最煩的工作是什麼？ 直接去問第一線，不要只問主管。2. 這件事有沒有規則可循？ 有文件、有標準答案的工作，最適合先交給 AI Agent。3. 答錯會怎樣？ 先挑答錯代價可控的工作。對外報價、法務判斷這類高風險工作，先讓 AI 擬稿、人工確認。4. 員工會在哪裡用？ 盡量放進員工已經在用的工具裡，少開新入口。5. 誰負責看紀錄、補資料？ 指定一位內部窗口，不需要懂技術，但要懂流程、能拍板。
+找找看哪一列像你們公司。多數公司會中不只一項，從最上面符合的那一項開始改。這份清單整理自上面的調查，以及我們自己部署的經驗。
+
+原因 看得到的現象 先改什麼 沒選定要做哪件事 同事問「所以我要拿它做什麼？」 選一件每週都做的工作，用一句話寫出做到什麼算完成
+
+沒有教 少數人在用，其他人試一次就停 請會用的同事拿真實資料示範這一件事，20 分鐘就好
+
+沒放進每天的工作 要另外開網站，再把文字貼來貼去 放進大家已經在用的工具，或減少複製貼上的次數
+
+答案不敢用 同事還是從頭自己做一遍 附上出處，用 10 題已知答案的題目測給大家看
+
+沒有人負責 同一個錯，一個月後還在 指定一個人，每週看紀錄、改規則
+
+## 五 四週補救計畫
+
+時程是我們的建議。重點是先救回一件事，不是全部重新上線。
+
+週次 做什麼 看什麼 第 1 週 問五位已經不用的同事為什麼停；有紀錄就一起看 最多人講的那個原因
+
+第 2 週 只留一件工作，其他功能先從說明裡拿掉 新同事五分鐘內能上手
+
+第 3 週 請三個人用在真實工作上，每天修規則 重複的錯有沒有變少
+
+第 4 週 和舊做法比時間、比錯誤，檢查的時間也要算 決定擴大、修改或停止
+
+停止也是一種結果。第四週看不到好處，就把原因寫下來，換一件事再試。
+
+舉一個虛構的例子： 一家 30 人的經銷商替全員買了 AI 帳號，兩個月後只剩四個人在用。訪談後發現，業務不知道可以問什麼。公司改成只做一件事：查產品規格，而且只放最新版型錄。三位業務試了一週，抓出兩頁過期資料；修好之後大家繼續用，因為不用再打電話問倉庫。
+
+## 六 下一次導入前，先回答這五個問題
+
+- 員工每天最花時間、又最煩的工作是什麼？ 直接去問第一線，不要只問主管。
+
+- 這件事有沒有規則可循？ 有文件、有標準答案的工作，最適合先交給 AI Agent。
+
+- 答錯會怎樣？ 先挑答錯代價可控的工作。對外報價、法務判斷這類高風險工作，先讓 AI 擬稿、人工確認。
+
+- 員工會在哪裡用？ 盡量放進員工已經在用的工具裡，少開新入口。
+
+- 誰負責看紀錄、補資料？ 指定一位內部窗口，不需要懂技術，但要懂流程、能拍板。
 
 先堆功能 從一件事反推
 起點 工具能做什麼 員工每天在煩什麼
@@ -23441,12 +23551,12 @@ Think BIG 幫企業部署 AI Agent，交付後也會持續看使用紀錄。以�
 
 ### 常見問題
 
-Q1：為什麼公司導入 AI 之後，員工還是不用？
-最常見的原因不是 AI 不夠聰明，而是沒有先想清楚要拿 AI 做哪一件事、沒有教員工怎麼用，也沒有把 AI 放進員工每天的工作流程裡。答案沒附出處、入口太難找，也會讓員工試一兩次就放棄。
+Q1：AI 導入為什麼會失敗？
+最常見的是沒選定要做哪件事、沒教員工、沒放進每天的工作、答案不敢用，或沒有人負責。模型好壞有影響，但通常不是第一個原因。
 Q2：台灣中小企業導入 AI 最大的障礙是什麼？
 據媒體報導的經濟部中小及新創企業署委託工研院〈2025 年中小企業 AI 運用現況調查〉，中小企業考慮導入 AI 時，最大的挑戰是「尚無明確應用需求」，其次是對 AI 不理解、導入成本高、人才短缺與成效難以評估。
-Q3：導入 AI 該從哪裡開始？
-從一件事開始：找出員工每天重複做、規則寫得出來、答錯代價可控的工作，例如查產品規格或查內部規定。先讓這件事天天有人用，再擴大到第二件。
+Q3：AI 導入失敗了，要換工具重來嗎？
+先不要。先問停用的同事為什麼停，再用幾週把一件事重新做好。工作選清楚了、資料是對的、也教過了，結果還是不夠好，再考慮換工具。
 Q4：怎麼判斷 AI 導入到底有沒有成功？
 不要只看展示效果。用員工平常真的會問的問法做驗收題，確認回答正確、附出處、查不到會說不知道；交付後持續看使用紀錄，觀察有沒有人用、哪些問題答不好。
 Q5：員工會不會因為擔心工作被搶走而不想用 AI？
@@ -31042,7 +31152,7 @@ TB01
 
 # 員工把公司資料貼進 ChatGPT，會有什麼風險？公司該怎麼管？
 
-Think BIG 問答圖書館　·　2026 年 10 月 19 日　星期一
+Think BIG 問答圖書館　·　2026 年 10 月 19 日　星期一 　·　最後更新 2026 年 12 月 24 日
     ·　[English](https://thinkbigtw.com/en/qa/employees-chatgpt-company-data/)
 
 先說答案
@@ -31051,13 +31161,13 @@ Think BIG 問答圖書館　·　2026 年 10 月 19 日　星期一
 
 ## 一、 資料貼出去之後去了哪裡
 
-員工在聊天視窗按下送出，那段文字就送到服務商的伺服器處理。之後會不會被保存、會不會拿去訓練模型，要看員工用的是哪一種方案。下面整理官方文件的寫法（2026-10-19 查證）：
+員工在聊天視窗按下送出，那段文字就送到服務商的伺服器處理。之後會不會被保存、會不會拿去訓練模型，要看員工用的是哪一種方案。下面整理官方文件的寫法（2026-12-24 查證）：
 
 用法
 會不會拿去訓練模型
 保存
 ChatGPT 個人帳號（Free、Go、Plus、Pro）
-由使用者自己在「資料控管」裡開或關「為所有人改進模型」；關掉之後，新的對話不會拿去訓練
+預設是開的。使用者可以在「資料控管」關掉「為所有人改進模型」，之後新的對話不會拿去訓練；但按讚或倒讚送出回饋時，那段對話仍可能被拿去訓練
 對話留在歷史紀錄；「臨時對話」為了安全可能保存最多 30 天
 
 ChatGPT Business、Enterprise 等公司工作區
@@ -31117,6 +31227,40 @@ API 輸入與輸出預設在 30 天內刪除，有例外
 
 最後，規定寫好後要讓員工知道為什麼。多數外洩不是惡意，是員工不知道那段文字會送到哪裡。
 
+## 四、 公司 AI 使用規範範本：8 條，可以照改
+
+紐西蘭政府給中小企業的指南建議，公司的 AI 規範要寫到：可以用哪些工具、哪些資訊不能輸入、什麼時候要由人檢查，以及 AI 產出怎麼留紀錄。我們把這些重點和實務上需要的幾條，整理成一頁。把括號換成你們公司的內容，再請法務或個資窗口看過。
+
+- 可用工具： 只用【工具名稱】，並用公司帳號登入。想用其他工具，先問【職稱】。
+
+- 不能貼的： 密碼、金鑰、身分證字號、病歷、未公開的財務數字、客戶標明機密的文件。
+
+- 內部資料： 只能放在公司工作區使用。
+
+- 個人資料： 先拿掉姓名、電話、地址。拿不掉就先問【職稱】。
+
+- 檢查： 要給客人的內容，一定由人看過再送，看的人負責。
+
+- 不能讓 AI 自己做的： 付款、簽約、刪除資料、對外發布。
+
+- 貼錯了： 當天告訴【職稱】，主動回報不處罰。
+
+- 更新： 【職稱】每季看一次，工具改條款時也要看。
+
+規範越短越有人讀。八條印成一張，貼在常用工具旁邊，比二十頁的文件有用。
+
+## 五、 舉例：同一個需求，換一種貼法
+
+以下是虛構的例子。 客服同事想請 AI 幫忙回一封客訴。
+
+原本貼的 改成這樣貼 客人全名、手機、住址、訂單編號 寫「客人 A」，不附聯絡方式，拿掉訂單編號
+
+整串往來信件 只貼描述問題的那兩句
+
+「幫我回這封信」 「擬一封 120 字以內的回覆，為晚到貨道歉，不承諾賠償」
+
+AI 不需要知道客人是誰，也能把信寫好。寄出前，再到自己的系統裡把稱呼補回去。
+
 品牌資訊｜Think BIG
 
 ## Think BIG 怎麼處理「資料能不能離開公司」
@@ -31135,13 +31279,13 @@ Think BIG 服務的實際範圍，以雙方確認的內容為準。
 
 ## 常見問題
 
-Q1：員工用 ChatGPT 處理公司資料，會被拿去訓練嗎？ 看方案。ChatGPT 個人帳號由使用者自己決定要不要開「為所有人改進模型」；ChatGPT Business、Enterprise 等公司工作區，官方寫明預設不拿來訓練；OpenAI API 自 2023 年 3 月 1 日起預設不拿來訓練。 Q2：關掉訓練，資料就安全了嗎？ 不完全。「不訓練」不等於「不保存」：例如 OpenAI API 的濫用監控紀錄預設最多保存 30 天，ChatGPT 臨時對話也可能保存最多 30 天。真正機密的資料，要問的是能不能離開公司。 Q3：公司要全面禁止員工用 ChatGPT 嗎？ 不建議只靠禁止。比較有效的做法是指定公司核准的工具和帳號、把資料分成公開、內部、機密、個資四級並寫清楚哪一級能貼到哪裡，再給機密資料一個不會送出公司的替代工具。 Q4：貼客戶資料進 AI 會違反個資法嗎？ 有可能，要看資料內容和用途。個人資料保護法第 5 條規定，個資的蒐集、處理、利用不得超出特定目的的必要範圍；第 20 條也規定，非公務機關利用個資應在蒐集時的特定目的必要範圍內。如果貼進 AI 的用途超出當初蒐集的目的，就可能有問題。貼之前先確認用途符合蒐集目的，能去識別化就先去識別化。
+Q1：員工用 ChatGPT 處理公司資料，會被拿去訓練嗎？ 看方案。ChatGPT 個人帳號由使用者自己決定要不要開「為所有人改進模型」；ChatGPT Business、Enterprise 等公司工作區，官方寫明預設不拿來訓練；OpenAI API 自 2023 年 3 月 1 日起預設不拿來訓練。 Q2：關掉訓練，資料就安全了嗎？ 不完全。「不訓練」不等於「不保存」：例如 OpenAI API 的濫用監控紀錄預設最多保存 30 天，ChatGPT 臨時對話也可能保存最多 30 天。真正機密的資料，要問的是能不能離開公司。 Q3：公司要全面禁止員工用 ChatGPT 嗎？ 不建議只靠禁止。比較有效的做法是指定公司核准的工具和帳號、把資料分成公開、內部、機密、個資四級並寫清楚哪一級能貼到哪裡，再給機密資料一個不會送出公司的替代工具。 Q4：貼客戶資料進 AI 會違反個資法嗎？ 有可能，要看資料內容和用途。個人資料保護法第 5 條規定，個資的蒐集、處理、利用不得超出特定目的的必要範圍；第 20 條也規定，非公務機關利用個資應在蒐集時的特定目的必要範圍內。如果貼進 AI 的用途超出當初蒐集的目的，就可能有問題。貼之前先確認用途符合蒐集目的，能去識別化就先去識別化。 Q5：已經把機密資料貼進去了，怎麼辦？ 先停下來，告訴負責的人。記下貼了什麼、什麼時間、用哪個帳號，再刪掉那段對話；內容裡有密碼或金鑰就立刻更換。牽涉個資時，請法務確認要不要通知當事人。
 
-參考來源（連結於 2026-10-19 查證）
+參考來源（連結於 2026-12-24 查證）
 
 - OpenAI Help Center〈Data controls in ChatGPT〉（為所有人改進模型、臨時對話最多 30 天、公司工作區預設不訓練）：[help.openai.com](https://help.openai.com/en/articles/7730893-data-controls-faq)
 
-- OpenAI API〈Your data〉（2023-03-01 起 API 資料不訓練、濫用監控紀錄最多 30 天）：[platform.openai.com](https://platform.openai.com/docs/guides/your-data)
+- OpenAI API〈Your data〉（2023-03-01 起 API 資料不訓練、濫用監控紀錄最多 30 天）：[developers.openai.com](https://developers.openai.com/api/docs/guides/your-data)
 
 - Anthropic Privacy Center〈Is my data used for model training?〉（商用產品預設不訓練）：[privacy.claude.com](https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training)
 
@@ -31152,6 +31296,8 @@ Q1：員工用 ChatGPT 處理公司資料，會被拿去訓練嗎？ 看方案�
 - 個人資料保護法施行細則（第 8 條，委託者的監督義務）｜全國法規資料庫：[law.moj.gov.tw](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050022)
 
 - 行政院〈行政院及所屬機關（構）使用生成式 AI 參考指引〉（2023-08-31 院會）：[www.ey.gov.tw](https://www.ey.gov.tw/Page/448DE008087A1971/40c1a925-121d-4b6b-8f40-7e9e1a5401f2)
+
+- 紐西蘭政府 business.govt.nz，How to implement AI in your business（2026-03-30 更新）：[www.business.govt.nz](https://www.business.govt.nz/operations/getting-started-with-ai/how-to-implement-ai-in-your-business)
 
 本文整理公開的官方文件、法規與資安標準，供企業評估 AI 導入時參考，不構成法律意見；法規以全國法規資料庫最新條文為準，外部文件、價格與規格以各原始出處最新版本為準。Think BIG 服務的實際範圍，依雙方確認的內容而定。
 

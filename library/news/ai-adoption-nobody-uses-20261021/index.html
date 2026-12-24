@@ -11,61 +11,128 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI 導入後沒人用？問題多半不在 AI——從員工每天真的會做的那一件事反推 | Think BIG NEWS</title>
-<meta name="description" content="公司導入 AI 之後，員工還是照舊做事，最常見的原因不是模型不夠聰明，而是沒有先回答「要拿 AI 做什麼」、沒教、也沒放進員工每天的工作裡。本文整理國內外調查怎麼看導入卡關，以及我們部署 AI Agent 時「從一件事反推」的第一手做法。">
+<title>AI 導入失敗、沒人用怎麼辦？5 個原因與補救步驟｜Think BIG NEWS</title>
+<meta name="description" content="AI 導入失敗，多半是沒選定要做哪件事、沒教員工、沒放進每天的工作裡。整理 5 個常見原因、怎麼看出來、先改什麼，附四週補救計畫與國內外調查來源。">
 <link rel="canonical" href="https://thinkbigtw.com/library/news/ai-adoption-nobody-uses-20261021/">
 <link rel="alternate" hreflang="zh-Hant-TW" href="https://thinkbigtw.com/library/news/ai-adoption-nobody-uses-20261021/">
 <link rel="alternate" hreflang="en" href="https://thinkbigtw.com/en/news/ai-adoption-nobody-uses-20261021/">
 <link rel="alternate" hreflang="x-default" href="https://thinkbigtw.com/library/news/ai-adoption-nobody-uses-20261021/">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://thinkbigtw.com/library/news/ai-adoption-nobody-uses-20261021/">
-<meta property="og:title" content="AI 導入後沒人用？問題多半不在 AI | Think BIG NEWS">
-<meta property="og:description" content="買了、裝了、開通了，然後沒人用——中小企業 AI 導入最大卡關是「尚無明確應用需求」，BCG 調查 74% 未見成效，MIT 初步報告指向學習落差。解法：從一件事反推。">
+<meta property="og:title" content="AI 導入失敗、沒人用怎麼辦？5 個原因與補救步驟｜Think BIG NEWS">
+<meta property="og:description" content="AI 導入失敗，多半是沒選定要做哪件事、沒教員工、沒放進每天的工作裡。整理 5 個常見原因、怎麼看出來、先改什麼，附四週補救計畫與國內外調查來源。">
 <meta property="og:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
 <meta property="og:site_name" content="Think BIG!">
 <meta property="og:locale" content="zh_TW">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="AI 導入後沒人用？問題多半不在 AI | Think BIG NEWS">
-<meta name="twitter:description" content="從一件事反推，不要從一堆功能開始。員工每天做的那件事，才是 AI 該從哪裡進去的答案。">
+<meta name="twitter:title" content="AI 導入失敗、沒人用怎麼辦？5 個原因與補救步驟｜Think BIG NEWS">
+<meta name="twitter:description" content="AI 導入失敗，多半是沒選定要做哪件事、沒教員工、沒放進每天的工作裡。整理 5 個常見原因、怎麼看出來、先改什麼，附四週補救計畫與國內外調查來源。">
 <meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Article",
-      "@id": "https://thinkbigtw.com/library/news/ai-adoption-nobody-uses-20261021/#article",
-      "headline": "AI 導入後沒人用？問題多半不在 AI——從員工每天真的會做的那一件事反推",
-      "description": "公司導入 AI 之後，員工還是照舊做事，最常見的原因不是模型不夠聰明，而是沒有先回答「要拿 AI 做什麼」、沒教、也沒放進員工每天的工作裡。本文整理國內外調查怎麼看導入卡關，以及我們部署 AI Agent 時「從一件事反推」的第一手做法。",
-      "keywords": "AI 導入沒人用, AI 導入失敗原因, 員工不用 AI, 企業 AI 導入, 中小企業 AI 導入, AI Agent 導入, AI 落地, AI 導入 教育訓練, 尚無明確應用需求, AI 導入 驗收",
-      "author": {"@type": "Organization", "name": "Think BIG 自媒體部", "url": "https://thinkbigtw.com/"},
-      "publisher": {"@type": "Organization", "@id": "https://thinkbigtw.com/#organization", "name": "大想成業有限公司", "url": "https://thinkbigtw.com/", "logo": {"@type": "ImageObject", "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"}},
-      "datePublished": "2026-10-21T20:00:00+08:00",
-      "dateModified": "2026-10-21T20:00:00+08:00",
-      "url": "https://thinkbigtw.com/library/news/ai-adoption-nobody-uses-20261021/",
-      "inLanguage": "zh-Hant-TW",
-      "isPartOf": {"@type": "Periodical", "name": "Think BIG NEWS", "url": "https://thinkbigtw.com/library/news/"}
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://thinkbigtw.com/library/news/ai-adoption-nobody-uses-20261021/#faq",
-      "mainEntity": [
-        {"@type": "Question", "name": "為什麼公司導入 AI 之後，員工還是不用？", "acceptedAnswer": {"@type": "Answer", "text": "最常見的原因不是 AI 不夠聰明，而是沒有先想清楚要拿 AI 做哪一件事、沒有教員工怎麼用，也沒有把 AI 放進員工每天的工作流程裡。答案沒附出處、入口太難找，也會讓員工試一兩次就放棄。"}},
-        {"@type": "Question", "name": "台灣中小企業導入 AI 最大的障礙是什麼？", "acceptedAnswer": {"@type": "Answer", "text": "據媒體報導的經濟部中小及新創企業署委託工研院〈2025 年中小企業 AI 運用現況調查〉，中小企業考慮導入 AI 時，最大的挑戰是「尚無明確應用需求」，其次是對 AI 不理解、導入成本高、人才短缺與成效難以評估。"}},
-        {"@type": "Question", "name": "導入 AI 該從哪裡開始？", "acceptedAnswer": {"@type": "Answer", "text": "從一件事開始：找出員工每天重複做、規則寫得出來、答錯代價可控的工作，例如查產品規格或查內部規定。先讓這件事天天有人用，再擴大到第二件。"}},
-        {"@type": "Question", "name": "怎麼判斷 AI 導入到底有沒有成功？", "acceptedAnswer": {"@type": "Answer", "text": "不要只看展示效果。用員工平常真的會問的問法做驗收題，確認回答正確、附出處、查不到會說不知道；交付後持續看使用紀錄，觀察有沒有人用、哪些問題答不好。"}},
-        {"@type": "Question", "name": "員工會不會因為擔心工作被搶走而不想用 AI？", "acceptedAnswer": {"@type": "Answer", "text": "有可能，所以溝通很重要。建議先從員工最煩、最花時間的重複性工作下手，讓 AI 幫他們省時間，而不是一開始就碰需要他們專業判斷的工作。員工看到 AI 幫自己減輕負擔，接受度通常會比較高。"}}
-      ]
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {"@type":"ListItem","position":1,"name":"首頁","item":"https://thinkbigtw.com/"},
-        {"@type":"ListItem","position":2,"name":"Think BIG NEWS","item":"https://thinkbigtw.com/library/news/"},
-        {"@type":"ListItem","position":3,"name":"AI 導入後沒人用？問題多半不在 AI","item":"https://thinkbigtw.com/library/news/ai-adoption-nobody-uses-20261021/"}
-      ]
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://thinkbigtw.com/library/news/ai-adoption-nobody-uses-20261021/#article",
+   "headline": "AI 導入失敗、沒人用怎麼辦？5 個原因與補救步驟",
+   "description": "AI 導入失敗，多半是沒選定要做哪件事、沒教員工、沒放進每天的工作裡。整理 5 個常見原因、怎麼看出來、先改什麼，附四週補救計畫與國內外調查來源。",
+   "keywords": "AI 導入沒人用, AI 導入失敗原因, 員工不用 AI, 企業 AI 導入, 中小企業 AI 導入, AI Agent 導入, AI 落地, AI 導入 教育訓練, 尚無明確應用需求, AI 導入 驗收",
+   "author": {
+    "@type": "Organization",
+    "name": "Think BIG 自媒體部",
+    "url": "https://thinkbigtw.com/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://thinkbigtw.com/#organization",
+    "name": "大想成業有限公司",
+    "url": "https://thinkbigtw.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
     }
-  ]
+   },
+   "datePublished": "2026-10-21T20:00:00+08:00",
+   "dateModified": "2026-12-24T12:00:00+08:00",
+   "url": "https://thinkbigtw.com/library/news/ai-adoption-nobody-uses-20261021/",
+   "inLanguage": "zh-Hant-TW",
+   "isPartOf": {
+    "@type": "Periodical",
+    "name": "Think BIG NEWS",
+    "url": "https://thinkbigtw.com/library/news/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://thinkbigtw.com/library/news/ai-adoption-nobody-uses-20261021/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "AI 導入為什麼會失敗？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "最常見的是沒選定要做哪件事、沒教員工、沒放進每天的工作、答案不敢用，或沒有人負責。模型好壞有影響，但通常不是第一個原因。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "台灣中小企業導入 AI 最大的障礙是什麼？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "據媒體報導的經濟部中小及新創企業署委託工研院〈2025 年中小企業 AI 運用現況調查〉，中小企業考慮導入 AI 時，最大的挑戰是「尚無明確應用需求」，其次是對 AI 不理解、導入成本高、人才短缺與成效難以評估。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "AI 導入失敗了，要換工具重來嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "先不要。先問停用的同事為什麼停，再用幾週把一件事重新做好。工作選清楚了、資料是對的、也教過了，結果還是不夠好，再考慮換工具。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "怎麼判斷 AI 導入到底有沒有成功？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "不要只看展示效果。用員工平常真的會問的問法做驗收題，確認回答正確、附出處、查不到會說不知道；交付後持續看使用紀錄，觀察有沒有人用、哪些問題答不好。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "員工會不會因為擔心工作被搶走而不想用 AI？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "有可能，所以溝通很重要。建議先從員工最煩、最花時間的重複性工作下手，讓 AI 幫他們省時間，而不是一開始就碰需要他們專業判斷的工作。員工看到 AI 幫自己減輕負擔，接受度通常會比較高。"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "首頁",
+     "item": "https://thinkbigtw.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Think BIG NEWS",
+     "item": "https://thinkbigtw.com/library/news/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "AI 導入失敗、沒人用怎麼辦？5 個原因與補救步驟",
+     "item": "https://thinkbigtw.com/library/news/ai-adoption-nobody-uses-20261021/"
+    }
+   ]
+  }
+ ]
 }
 </script>
 <style>
@@ -75,7 +142,7 @@
   .sheet{max-width:860px;margin:0 auto;padding-block:24px 56px;padding-left:20px;padding-right:20px}
   .back-link{display:inline-block;font-family:var(--sans);font-size:13px;color:var(--accent-soft);text-decoration:none;margin-bottom:20px;letter-spacing:.04em}.back-link:hover{text-decoration:underline}
   .topbar{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);border-bottom:1px solid var(--rule);padding-bottom:8px}
-  .masthead{text-align:center;padding:14px 0 6px}.masthead h1{font-weight:900;font-size:clamp(38px,11vw,78px);line-height:.92;margin:0;letter-spacing:.02em;text-wrap:balance}
+  .masthead{text-align:center;padding:14px 0 6px}.masthead .mh{font-weight:900;font-size:clamp(38px,11vw,78px);line-height:.92;margin:0;letter-spacing:.02em;text-wrap:balance}
   .masthead .news{font-family:var(--serif);font-weight:900;font-size:clamp(19px,5.2vw,32px);letter-spacing:.4em;padding-left:.4em;margin-top:4px;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:16px}
   .masthead .news::before,.masthead .news::after{content:"";height:2px;width:clamp(26px,12vw,70px);background:var(--accent)}
   .masthead .en{font-family:var(--sans);font-weight:700;font-size:clamp(12px,3vw,15px);letter-spacing:.5em;color:var(--accent);margin-top:12px;padding-left:.5em}
@@ -112,7 +179,7 @@
   </div>
 
   <header class="masthead">
-    <h1>THINK BIG</h1>
+    <p class="mh">THINK BIG</p>
     <div class="news">NEWS</div>
     <div class="en">AI DEPLOYMENT FIELD NOTES</div>
   </header>
@@ -126,9 +193,9 @@
   </div>
 
   <p class="kicker">AI 導入 · 落地卡關 · 使用率</p>
-  <h2 class="headline">AI 導入後沒人用？問題多半不在 AI——從員工每天真的會做的那一件事反推</h2>
-  <p class="byline">Think BIG 自媒體部 &nbsp;|&nbsp; 2026 年 10 月 21 日</p>
-  <p class="deck">AI 導入後沒人用，多半不是模型不夠聰明，而是沒先想清楚要拿它做什麼、沒教員工用，也沒放進每天的工作裡。解法是從員工每天真的會做的一件事反推。</p>
+  <h1 class="headline">AI 導入失敗、沒人用怎麼辦？5 個原因與補救步驟</h1>
+  <p class="byline">Think BIG 自媒體部 &nbsp;|&nbsp; 2026 年 10 月 21 日 &nbsp;|&nbsp; 最後更新 2026 年 12 月 24 日</p>
+  <p class="deck">AI 導入失敗，多半出在五件事：沒選定工作、沒教、沒放進每天的流程、答案不敢用、沒人負責。先不要換工具，挑一件大家每天都做的事，用四週重新做起來。</p>
   <hr class="head-rule">
 
   <div class="body">
@@ -159,8 +226,33 @@
       <p>做了這段時間，我們最深的體會是：<strong>AI 導入的成敗，常常在開工前就決定了。</strong>先把「要拿 AI 做哪一件事」講清楚，後面的問題會少一大半。</p>
     </section>
 
-    <h2><span class="no">四</span>我們的建議：導入前先回答這五個問題</h2>
-    <p><strong>1. 員工每天最花時間、又最煩的工作是什麼？</strong>直接去問第一線，不要只問主管。<strong>2. 這件事有沒有規則可循？</strong>有文件、有標準答案的工作，最適合先交給 AI Agent。<strong>3. 答錯會怎樣？</strong>先挑答錯代價可控的工作。對外報價、法務判斷這類高風險工作，先讓 AI 擬稿、人工確認。<strong>4. 員工會在哪裡用？</strong>盡量放進員工已經在用的工具裡，少開新入口。<strong>5. 誰負責看紀錄、補資料？</strong>指定一位內部窗口，不需要懂技術，但要懂流程、能拍板。</p>
+    <h2><span class="no">四</span>5 個常見原因：怎麼看出來，先改什麼</h2>
+    <p>找找看哪一列像你們公司。多數公司會中不只一項，從最上面符合的那一項開始改。這份清單整理自上面的調查，以及我們自己部署的經驗。</p>
+    <div class="tbl" style="column-span:all"><table><thead><tr><th>原因</th><th>看得到的現象</th><th>先改什麼</th></tr></thead><tbody>
+<tr><td data-label="原因">沒選定要做哪件事</td><td data-label="看得到的現象">同事問「所以我要拿它做什麼？」</td><td data-label="先改什麼">選一件每週都做的工作，用一句話寫出做到什麼算完成</td></tr>
+<tr><td data-label="原因">沒有教</td><td data-label="看得到的現象">少數人在用，其他人試一次就停</td><td data-label="先改什麼">請會用的同事拿真實資料示範這一件事，20 分鐘就好</td></tr>
+<tr><td data-label="原因">沒放進每天的工作</td><td data-label="看得到的現象">要另外開網站，再把文字貼來貼去</td><td data-label="先改什麼">放進大家已經在用的工具，或減少複製貼上的次數</td></tr>
+<tr><td data-label="原因">答案不敢用</td><td data-label="看得到的現象">同事還是從頭自己做一遍</td><td data-label="先改什麼">附上出處，用 10 題已知答案的題目測給大家看</td></tr>
+<tr><td data-label="原因">沒有人負責</td><td data-label="看得到的現象">同一個錯，一個月後還在</td><td data-label="先改什麼">指定一個人，每週看紀錄、改規則</td></tr>
+</tbody></table></div>
+    <h2><span class="no">五</span>四週補救計畫</h2>
+    <p>時程是我們的建議。重點是先救回一件事，不是全部重新上線。</p>
+    <div class="tbl" style="column-span:all"><table><thead><tr><th>週次</th><th>做什麼</th><th>看什麼</th></tr></thead><tbody>
+<tr><td data-label="週次">第 1 週</td><td data-label="做什麼">問五位已經不用的同事為什麼停；有紀錄就一起看</td><td data-label="看什麼">最多人講的那個原因</td></tr>
+<tr><td data-label="週次">第 2 週</td><td data-label="做什麼">只留一件工作，其他功能先從說明裡拿掉</td><td data-label="看什麼">新同事五分鐘內能上手</td></tr>
+<tr><td data-label="週次">第 3 週</td><td data-label="做什麼">請三個人用在真實工作上，每天修規則</td><td data-label="看什麼">重複的錯有沒有變少</td></tr>
+<tr><td data-label="週次">第 4 週</td><td data-label="做什麼">和舊做法比時間、比錯誤，檢查的時間也要算</td><td data-label="看什麼">決定擴大、修改或停止</td></tr>
+</tbody></table></div>
+    <p>停止也是一種結果。第四週看不到好處，就把原因寫下來，換一件事再試。</p>
+    <p><strong>舉一個虛構的例子：</strong>一家 30 人的經銷商替全員買了 AI 帳號，兩個月後只剩四個人在用。訪談後發現，業務不知道可以問什麼。公司改成只做一件事：查產品規格，而且只放最新版型錄。三位業務試了一週，抓出兩頁過期資料；修好之後大家繼續用，因為不用再打電話問倉庫。</p>
+    <h2><span class="no">六</span>下一次導入前，先回答這五個問題</h2>
+    <ol>
+<li><strong>員工每天最花時間、又最煩的工作是什麼？</strong>直接去問第一線，不要只問主管。</li>
+<li><strong>這件事有沒有規則可循？</strong>有文件、有標準答案的工作，最適合先交給 AI Agent。</li>
+<li><strong>答錯會怎樣？</strong>先挑答錯代價可控的工作。對外報價、法務判斷這類高風險工作，先讓 AI 擬稿、人工確認。</li>
+<li><strong>員工會在哪裡用？</strong>盡量放進員工已經在用的工具裡，少開新入口。</li>
+<li><strong>誰負責看紀錄、補資料？</strong>指定一位內部窗口，不需要懂技術，但要懂流程、能拍板。</li>
+</ol>
     <table>
       <thead><tr><th></th><th>先堆功能</th><th>從一件事反推</th></tr></thead>
       <tbody>
@@ -184,12 +276,12 @@
     <section class="faq">
       <h3>常見問題</h3>
       <dl>
-        <dt>Q1：為什麼公司導入 AI 之後，員工還是不用？</dt>
-        <dd>最常見的原因不是 AI 不夠聰明，而是沒有先想清楚要拿 AI 做哪一件事、沒有教員工怎麼用，也沒有把 AI 放進員工每天的工作流程裡。答案沒附出處、入口太難找，也會讓員工試一兩次就放棄。</dd>
+        <dt>Q1：AI 導入為什麼會失敗？</dt>
+        <dd>最常見的是沒選定要做哪件事、沒教員工、沒放進每天的工作、答案不敢用，或沒有人負責。模型好壞有影響，但通常不是第一個原因。</dd>
         <dt>Q2：台灣中小企業導入 AI 最大的障礙是什麼？</dt>
         <dd>據媒體報導的經濟部中小及新創企業署委託工研院〈2025 年中小企業 AI 運用現況調查〉，中小企業考慮導入 AI 時，最大的挑戰是「尚無明確應用需求」，其次是對 AI 不理解、導入成本高、人才短缺與成效難以評估。</dd>
-        <dt>Q3：導入 AI 該從哪裡開始？</dt>
-        <dd>從一件事開始：找出員工每天重複做、規則寫得出來、答錯代價可控的工作，例如查產品規格或查內部規定。先讓這件事天天有人用，再擴大到第二件。</dd>
+        <dt>Q3：AI 導入失敗了，要換工具重來嗎？</dt>
+        <dd>先不要。先問停用的同事為什麼停，再用幾週把一件事重新做好。工作選清楚了、資料是對的、也教過了，結果還是不夠好，再考慮換工具。</dd>
         <dt>Q4：怎麼判斷 AI 導入到底有沒有成功？</dt>
         <dd>不要只看展示效果。用員工平常真的會問的問法做驗收題，確認回答正確、附出處、查不到會說不知道；交付後持續看使用紀錄，觀察有沒有人用、哪些問題答不好。</dd>
         <dt>Q5：員工會不會因為擔心工作被搶走而不想用 AI？</dt>
