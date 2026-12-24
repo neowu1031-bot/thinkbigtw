@@ -632,3 +632,25 @@ test('T41: sendFlexReply 帶 quickReplies → 訊息附 quickReply 按鈕', asyn
   globalThis.fetch = orig;
   assert.deepEqual(sent.quickReply.items.map(i => i.action.text), ['平日上午', '週末']);
 });
+
+// ── 歡迎詞的個資告知（LEX 2026-12-24）：客人實際收到的那一則要帶，不能只改沒人用的常數 ──
+test('歡迎 Flex 帶個資告知與隱私頁連結；純文字備援也帶', async () => {
+  const { buildWelcomeFlex, sendWelcomeFlex, WELCOME_PRIVACY_NOTICE, WELCOME_PLAIN_TEXT } = await import('./line-flex.js');
+  for (const k of ['摘要', '聯絡方式', '保存 1 年']) assert.ok(WELCOME_PRIVACY_NOTICE.includes(k), k);
+  const flex = JSON.stringify(buildWelcomeFlex());
+  assert.ok(flex.includes(WELCOME_PRIVACY_NOTICE), 'Flex 歡迎詞沒有個資告知');
+  assert.ok(flex.includes('https://thinkbigtw.com/privacy.html'));
+  assert.ok(WELCOME_PLAIN_TEXT.includes(WELCOME_PRIVACY_NOTICE) && WELCOME_PLAIN_TEXT.includes('thinkbigtw.com/privacy.html'));
+  // Flex 被 LINE 拒收時，改送的純文字也要有告知
+  const sent = []; const orig = globalThis.fetch;
+  globalThis.fetch = async (_u, opts) => { sent.push(JSON.parse(opts.body).messages[0]); return sent.length === 1
+    ? { ok: false, status: 400, text: async () => 'bad', body: { cancel: async () => {} } }
+    : { ok: true, status: 200, body: { cancel: async () => {} } }; };
+  try { await sendWelcomeFlex('token', 'r1'); } finally { globalThis.fetch = orig; }
+  assert.equal(sent.length, 2);
+  assert.equal(sent[1].type, 'text');
+  assert.ok(sent[1].text.includes(WELCOME_PRIVACY_NOTICE));
+  // 沒人用的舊歡迎詞不留在 line-webhook.js
+  const { readFileSync } = await import('node:fs');
+  assert.ok(!readFileSync(new URL('./line-webhook.js', import.meta.url), 'utf8').includes('WELCOME_TEXT'));
+});
