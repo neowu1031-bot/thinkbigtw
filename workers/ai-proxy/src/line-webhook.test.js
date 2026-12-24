@@ -113,6 +113,19 @@ function makeRequest(method, body, xLineSig) {
 }
 
 // ──────────────────────────────────────────────
+// 輔助：假資料庫，照 supabase/migrations/20260928_thinkbig_chat_reports.sql 的 check 限制拒收
+// （2026-12-24 以前假資料庫一律回成功，所以輪次 1 被拒收測不出來）
+// ──────────────────────────────────────────────
+function chatReportDb(opts, accepted = []) {
+  const row = JSON.parse(opts.body);
+  const ok = Number.isInteger(row.p_user_turns) && row.p_user_turns >= 2
+    && ['high', 'medium', 'low'].includes(row.p_heat) && row.p_tier_guess.length <= 60;
+  if (ok) accepted.push(row);
+  return { ok, status: ok ? 200 : 400, text: async () => (ok ? '"accepted"' : 'violates check constraint'),
+    json: async () => (ok ? 'accepted' : {}), body: { cancel: async () => {} } };
+}
+
+// ──────────────────────────────────────────────
 // 虛構測試用 GIFT 名稱（不含任何真實客戶資料）
 // ──────────────────────────────────────────────
 const FAKE_GIFT_NAME_1 = 'Alice Test';
@@ -311,7 +324,7 @@ test('handleLineWebhook — 「預約」三步：問時段（快速按鈕）→ 
     }
     if (url.includes('submit_thinkbig_chat_report')) {
       reportPayload = JSON.parse(opts.body);
-      return { ok: true, body: { cancel: async () => {} } };
+      return chatReportDb(opts);
     }
     return { ok: false, body: { cancel: async () => {} } };
   };
@@ -355,7 +368,7 @@ test('handleLineWebhook — 傳「真人」仍直接轉真人', async () => {
   globalThis.fetch = async (url, opts) => {
     if (url.includes('/v2/bot/message/reply')) { const m = JSON.parse(opts.body).messages?.[0]; repliedText = m?.type === 'flex' ? m?.altText : m?.text; return { ok: true, body: { cancel: async () => {} } }; }
     if (url.includes('/v2/bot/profile')) return { ok: true, body: { cancel: async () => {} }, json: async () => ({ displayName: '一般用戶' }) };
-    if (url.includes('submit_thinkbig_chat_report')) { reportPayload = JSON.parse(opts.body); return { ok: true, body: { cancel: async () => {} } }; }
+    if (url.includes('submit_thinkbig_chat_report')) { reportPayload = JSON.parse(opts.body); return chatReportDb(opts); }
     return { ok: false, body: { cancel: async () => {} } };
   };
   const env = { LINE_CHANNEL_SECRET: secret, LINE_CHANNEL_ACCESS_TOKEN: 'token', LINE_KV: makeKvStub(), LINE_HASH_PEPPER: TEST_PEPPER, AI: { run: async () => ({ response: 'x' }) }, MINIMAX_API_KEY: null, INQUIRY_SUPABASE_URL: 'https://supabase.example.com', INQUIRY_SUPABASE_SERVICE_ROLE_KEY: 'service_key' };
@@ -408,7 +421,7 @@ test('handleLineWebhook — 已轉真人後新訊息儲存 context 並更新報�
     }
     if (url.includes('submit_thinkbig_chat_report')) {
       reportPayload = JSON.parse(opts.body);
-      return { ok: true, body: { cancel: async () => {} } };
+      return chatReportDb(opts);
     }
     return { ok: false, body: { cancel: async () => {} } };
   };
@@ -607,7 +620,7 @@ test('handleLineWebhook — GIFT 客戶不呼叫 AI、不 reply、送報告（#8
     }
     if (url.includes('submit_thinkbig_chat_report')) {
       reportPayload = JSON.parse(opts.body); // capture only, assert below
-      return { ok: true, body: { cancel: async () => {} } };
+      return chatReportDb(opts);
     }
     return { ok: false, body: { cancel: async () => {} } };
   };
@@ -705,7 +718,7 @@ test('handleLineWebhook — Profile API 失敗時 fail-closed：不呼叫 AI，�
       return { ok: true, body: { cancel: async () => {} } };
     }
     if (url.includes('submit_thinkbig_chat_report')) {
-      return { ok: true, body: { cancel: async () => {} } };
+      return chatReportDb(opts);
     }
     return { ok: false, body: { cancel: async () => {} } };
   };
@@ -956,6 +969,7 @@ test('handleLineScheduled — 閒置 context 送報告後刪除', async () => {
     messages: [
       { role: 'user', content: '你好' },
       { role: 'assistant', content: 'AI 回覆' },
+      { role: 'user', content: '想了解方案' },
     ],
     humanTransferred: false,
     lastAt: idleTime,
@@ -966,7 +980,7 @@ test('handleLineScheduled — 閒置 context 送報告後刪除', async () => {
   globalThis.fetch = async (url, opts) => {
     if (url.includes('submit_thinkbig_chat_report')) {
       reportPayload = JSON.parse(opts.body);
-      return { ok: true, body: { cancel: async () => {} } };
+      return chatReportDb(opts);
     }
     return { ok: false, body: { cancel: async () => {} } };
   };
@@ -995,7 +1009,7 @@ test('handleLineScheduled — Supabase 失敗時不刪除 context（等重試）
   await kv.put('ctx:idle002', JSON.stringify({
     sessionId: 'sess-idle2',
     startedAt: idleTime,
-    messages: [{ role: 'user', content: '你好' }],
+    messages: [{ role: 'user', content: '你好' }, { role: 'user', content: '在嗎' }],
     humanTransferred: false,
     lastAt: idleTime,
   }));
@@ -1468,7 +1482,7 @@ test('F3: 轉真人 → messages[0].type === "flex"（無按鈕）', async () =>
       return { ok: true, body: { cancel: async () => {} }, json: async () => ({ displayName: 'HumanUser' }) };
     }
     if (url.includes('/v2/bot/message/reply')) { msgType = getMsgType(opts.body); }
-    if (url.includes('submit_thinkbig_chat_report')) { return { ok: true, body: { cancel: async () => {} } }; }
+    if (url.includes('submit_thinkbig_chat_report')) { return chatReportDb(opts); }
     return { ok: true, body: { cancel: async () => {} } };
   };
   const env = {
@@ -1508,7 +1522,7 @@ test('F4: 一般 AI 回覆 → messages[0].type === "flex"（帶意圖按鈕）'
       msgType = getMsgType(opts.body);
       sentFlex = JSON.parse(opts.body).messages?.[0];
     }
-    if (url.includes('submit_thinkbig_chat_report')) { return { ok: true, body: { cancel: async () => {} } }; }
+    if (url.includes('submit_thinkbig_chat_report')) { return chatReportDb(opts); }
     return { ok: true, body: { cancel: async () => {} } };
   };
   const env = {
@@ -1580,7 +1594,7 @@ test('F6: GIFT 用戶不收任何回覆（Flex 或純文字）', async () => {
       return { ok: true, body: { cancel: async () => {} }, json: async () => ({ displayName: 'GiftUser' }) };
     }
     if (url.includes('/v2/bot/message/reply')) { replySent = true; }
-    if (url.includes('submit_thinkbig_chat_report')) { return { ok: true, body: { cancel: async () => {} } }; }
+    if (url.includes('submit_thinkbig_chat_report')) { return chatReportDb(opts); }
     return { ok: true, body: { cancel: async () => {} } };
   };
   const env = {
@@ -1653,7 +1667,7 @@ test('F7: 11/24 23:59（台灣時間）轉真人回覆含美東提示', async ()
       return { ok: true, body: { cancel: async () => {} }, json: async () => ({ displayName: 'DGUser1' }) };
     }
     if (url.includes('/v2/bot/message/reply')) { replyBody = opts.body; }
-    if (url.includes('submit_thinkbig_chat_report')) { return { ok: true, body: { cancel: async () => {} } }; }
+    if (url.includes('submit_thinkbig_chat_report')) { return chatReportDb(opts); }
     return { ok: true, body: { cancel: async () => {} } };
   };
   const env = {
@@ -1697,7 +1711,7 @@ test('F8: 11/28 00:00（台灣時間）轉真人回覆不含任何提示', async
       return { ok: true, body: { cancel: async () => {} }, json: async () => ({ displayName: 'DGUser2' }) };
     }
     if (url.includes('/v2/bot/message/reply')) { replyBody = opts.body; }
-    if (url.includes('submit_thinkbig_chat_report')) { return { ok: true, body: { cancel: async () => {} } }; }
+    if (url.includes('submit_thinkbig_chat_report')) { return chatReportDb(opts); }
     return { ok: true, body: { cancel: async () => {} } };
   };
   const env = {
@@ -1876,7 +1890,7 @@ test('handleLineWebhook — 傳「人工客服」轉人工並回覆會安排時�
   globalThis.fetch = async (url, opts) => {
     if (url.includes('/v2/bot/message/reply')) { const m = JSON.parse(opts.body).messages?.[0]; repliedText = m?.type === 'flex' ? m?.altText : m?.text; return { ok: true, body: { cancel: async () => {} } }; }
     if (url.includes('/v2/bot/profile')) return { ok: true, body: { cancel: async () => {} }, json: async () => ({ displayName: '一般用戶' }) };
-    if (url.includes('submit_thinkbig_chat_report')) { reportPayload = JSON.parse(opts.body); return { ok: true, body: { cancel: async () => {} } }; }
+    if (url.includes('submit_thinkbig_chat_report')) { reportPayload = JSON.parse(opts.body); return chatReportDb(opts); }
     return { ok: false, body: { cancel: async () => {} } };
   };
   const env = { LINE_CHANNEL_SECRET: secret, LINE_CHANNEL_ACCESS_TOKEN: 'token', LINE_KV: makeKvStub(), LINE_HASH_PEPPER: TEST_PEPPER, AI: { run: async () => ({ response: 'x' }) }, MINIMAX_API_KEY: null, INQUIRY_SUPABASE_URL: 'https://supabase.example.com', INQUIRY_SUPABASE_SERVICE_ROLE_KEY: 'service_key' };
@@ -1917,4 +1931,138 @@ test('LINE AI 客服：主力出錯就換備援 Mistral', async () => {
   assert.equal(res.status, 200);
   assert.deepEqual(models, [PRIMARY_MODEL, FALLBACK_MODEL]);
   assert.ok(log.replied && log.replied.includes('企業方案依需求報價'));
+});
+
+// ──────────────────────────────────────────────
+// H1（AEGIS D4 2026-12-24）：輪次 1 的通知不能被資料表的 user_turns >= 2 拒收
+// ──────────────────────────────────────────────
+async function runLineTexts(texts, { displayName = '一般用戶', ai = async () => ({ response: '好的' }), db = chatReportDb } = {}) {
+  const secret = 'mysecret', accepted = [], errors = [], kv = makeKvStub();
+  const env = {
+    LINE_CHANNEL_SECRET: secret, LINE_CHANNEL_ACCESS_TOKEN: 'token', LINE_KV: kv, LINE_HASH_PEPPER: TEST_PEPPER,
+    LINE_HUMAN_ONLY_NAMES: FAKE_GIFT_NAMES_ENV, AI: { run: ai },
+    INQUIRY_SUPABASE_URL: 'https://supabase.example.com', INQUIRY_SUPABASE_SERVICE_ROLE_KEY: 'service_key',
+  };
+  const origFetch = globalThis.fetch, origError = console.error;
+  console.error = (...a) => errors.push(a.join(' '));
+  globalThis.fetch = async (url, opts) => {
+    if (url.includes('submit_thinkbig_chat_report')) return db(opts, accepted);
+    if (url.includes('/v2/bot/profile')) {
+      if (!displayName) throw new Error('network error');
+      return { ok: true, body: { cancel: async () => {} }, json: async () => ({ displayName }) };
+    }
+    return { ok: true, body: { cancel: async () => {} } };
+  };
+  try {
+    for (const [i, text] of texts.entries()) {
+      const bodyStr = JSON.stringify({ events: [{ type: 'message', message: { type: 'text', text },
+        source: { type: 'user', userId: 'U_h1' }, replyToken: 'r' + i, webhookEventId: 'evt_h1_' + i }] });
+      const ctx = makeCtxStub();
+      const res = await handleLineWebhook(makeRequest('POST', bodyStr, await makeSignature(secret, new TextEncoder().encode(bodyStr))), env, ctx);
+      assert.equal(res.status, 200);
+      await ctx._flush();
+    }
+  } finally { globalThis.fetch = origFetch; console.error = origError; }
+  return { accepted, errors };
+}
+
+test('H1 輪次 1：禮品客戶通知進得了資料庫', async () => {
+  const { accepted, errors } = await runLineTexts(['我的訂單呢'], { displayName: FAKE_GIFT_NAME_1 });
+  assert.equal(accepted.length, 1);
+  assert.equal(accepted[0].p_user_turns, 2);
+  assert.equal(accepted[0].p_summary_json.actual_turns, 1);
+  assert.equal(accepted[0].p_summary_json.gift_customer, true);
+  assert.deepEqual(errors, []);
+});
+
+test('H1 輪次 1：需回覆通知進得了資料庫（讀不到名稱、AI 答不出來兩條路）', async () => {
+  const a = await runLineTexts(['你好'], { displayName: null });
+  const b = await runLineTexts(['合約細節可以改嗎'], { ai: async () => ({ response: '這題我幫您轉給專人確認一下喔' }) });
+  for (const { accepted } of [a, b]) {
+    assert.equal(accepted.length, 1);
+    assert.equal(accepted[0].p_user_turns, 2);
+    assert.equal(accepted[0].p_summary_json.actual_turns, 1);
+    assert.equal(accepted[0].p_summary_json.needs_answer, true);
+  }
+});
+
+test('H1 輪次 1：第一句就要真人，通知進得了資料庫；AI 硬塞 actual_turns 與壞 questions 都不影響', async () => {
+  const ai = async () => ({ response: '{"need_one_line":"找真人","heat":"high","actual_turns":99,"questions":[{"toString":null,"valueOf":null},"在嗎"]}' });
+  const { accepted } = await runLineTexts(['真人'], { ai });
+  assert.equal(accepted.length, 1);
+  assert.equal(accepted[0].p_user_turns, 2);
+  assert.equal(accepted[0].p_summary_json.actual_turns, 1);
+  assert.equal(accepted[0].p_summary_json.needs_human, true);
+  assert.deepEqual(accepted[0].p_summary_json.questions, ['在嗎']);
+});
+
+test('H1 三輪以上照實際數字送，不補也不減', async () => {
+  const { accepted } = await runLineTexts(['你好', '想了解企業方案', '真人']);
+  assert.equal(accepted.length, 1);
+  assert.equal(accepted[0].p_user_turns, 3);
+  assert.equal(accepted[0].p_summary_json.actual_turns, 3);
+});
+
+test('H1 資料庫拒收時，禮品與需回覆各印一行函式名＋狀態碼，不印內容', async () => {
+  const db = () => ({ ok: false, status: 503, body: { cancel: async () => {} } });
+  const gift = await runLineTexts(['秘密訂單內容'], { displayName: FAKE_GIFT_NAME_1, db });
+  const ask = await runLineTexts(['秘密問題內容'], { displayName: null, db });
+  assert.deepEqual(gift.errors, ['submitGiftCustomerReport failed: 503']);
+  assert.deepEqual(ask.errors, ['submitNeedsAnswerReport failed: 503']);
+});
+
+// ──────────────────────────────────────────────
+// 1 輪一般聊天不送摘要；每小時上限（HTTP 200 + "rate_limited"）不當成功
+// ──────────────────────────────────────────────
+async function runCron(kv, db) {
+  const accepted = [], errors = [], calls = { db: 0, ai: 0 };
+  const origFetch = globalThis.fetch, origError = console.error;
+  console.error = (...a) => errors.push(a.join(' '));
+  globalThis.fetch = async (url, opts) => { calls.db++; return db(opts, accepted); };
+  try {
+    await handleLineScheduled({ LINE_KV: kv, INQUIRY_SUPABASE_URL: 'https://supabase.example.com',
+      INQUIRY_SUPABASE_SERVICE_ROLE_KEY: 'service_key', AI: { run: async () => { calls.ai++; return { response: '{"heat":"low"}' }; } } });
+  } finally { globalThis.fetch = origFetch; console.error = origError; }
+  return { accepted, errors, calls };
+}
+const idleCtx = (over) => { const t = Date.now() - 40 * 60 * 1000;
+  return JSON.stringify({ sessionId: 's', startedAt: t, lastAt: t, humanTransferred: false, messages: [{ role: 'user', content: '你好' }], ...over }); };
+const rateLimitedDb = () => new Response('"rate_limited"', { status: 200 });
+
+test('1 輪一般聊天：不產摘要、不打資料庫、context 保留；要真人的 1 輪照送並刪除', async () => {
+  const kv = makeKvStub();
+  await kv.put('ctx:chat', idleCtx({}));
+  const a = await runCron(kv, chatReportDb);
+  assert.deepEqual([a.calls.db, a.calls.ai, a.accepted.length], [0, 0, 0]);
+  assert.ok(await kv.get('ctx:chat'), 'context 要留著，第二句才接得上');
+  await kv.put('ctx:human', idleCtx({ sessionId: 'h', humanTransferred: true }));
+  const b = await runCron(kv, chatReportDb);
+  assert.deepEqual(b.accepted.map(r => [r.p_id, r.p_user_turns, r.p_summary_json.needs_human]), [['h', 2, true]]);
+  assert.equal(await kv.get('ctx:human'), null);
+});
+
+test('上限：要真人的報告被擋 → 記錯誤、context 留著，下一輪 Cron 重送成功才刪', async () => {
+  const kv = makeKvStub();
+  await kv.put('ctx:human', idleCtx({ sessionId: 'h', humanTransferred: true }));
+  const a = await runCron(kv, rateLimitedDb);
+  assert.deepEqual(a.errors, ['submitLineReport failed: rate_limited']);
+  assert.ok(await kv.get('ctx:human'));
+  const b = await runCron(kv, () => new Response('"accepted"', { status: 200 }));
+  assert.deepEqual([b.errors, b.calls.db], [[], 1]);
+  assert.equal(await kv.get('ctx:human'), null);
+});
+
+test('上限：禮品與需回覆被擋 → 各記一行，不印內容；正常與 duplicate 不記', async () => {
+  const gift = await runLineTexts(['秘密訂單內容'], { displayName: FAKE_GIFT_NAME_1, db: rateLimitedDb });
+  const ask = await runLineTexts(['秘密問題內容'], { displayName: null, db: rateLimitedDb });
+  assert.deepEqual(gift.errors, ['submitGiftCustomerReport failed: rate_limited']);
+  assert.deepEqual(ask.errors, ['submitNeedsAnswerReport failed: rate_limited']);
+  for (const v of ['"accepted"', '"duplicate"', 'not json']) {
+    const r = await runLineTexts(['你好'], { displayName: null, db: () => new Response(v, { status: 200 }) });
+    assert.deepEqual(r.errors, []);
+  }
+});
+
+test('上限：即時轉真人被擋 → webhook 仍回 200，背景送件報錯而不是當成功', async () => {
+  await assert.rejects(runLineTexts(['真人'], { db: rateLimitedDb }), /rate_limited/);   // 背景工作的例外，webhook 已回 200
 });
