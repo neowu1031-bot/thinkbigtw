@@ -29,6 +29,10 @@ for p in [*ROOT.rglob('*.html'),ROOT/'nav.js',ROOT/'seminar/seminar.js',ROOT/'ll
     if any(x in p.parts for x in ('node_modules','.git','_site')) or p.name=='privacy.html':continue
     s=re.sub(r'(?s)<p class="seminar-accupass" data-seminar-until=.*?</p>','',p.read_text())
     if m:=stale.search(s):bad.append(f'{p.relative_to(ROOT)}: 寫死的場次日期「{m[0]}」')
+# 客服知識與 llms.txt 寫的最後一場要和場次檔一致
+ymd=f'{last[:4]}/{int(last[4:6])}/{int(last[6:])}'
+for f in ('data/agent-kb/23-seminar.md','llms.txt'):
+    if f'{ymd}' not in (ROOT/f).read_text():bad.append(f'{f}: 沒寫本系列最後一場 {ymd}（過期後客服仍會說每週三有場次）')
 # 場次推算
 js="""require(process.argv[1]);const n=t=>TBSeminar.next(new Date(t));const out=[
 ['2026-12-24T15:00:00+08:00','F'],['2026-12-30T19:59:59+08:00','F'],['2026-12-30T20:00:00+08:00','20270106'],
