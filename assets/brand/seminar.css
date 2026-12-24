@@ -34,6 +34,10 @@ a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible{o
 /* ── CTA band ─── */
 .seminar-cta-band{background:#191a1d;color:#f7f6f2;padding-block:36px 44px}
 .seminar-lead{font-size:clamp(18px,2.2vw,26px);margin-bottom:10px;max-width:none}
+.seminar-answer{font-size:17px;line-height:1.8;color:#e4e0dc;margin-bottom:12px;max-width:46em}
+.seminar-agenda{margin:0;padding-left:1.3em;display:grid;gap:12px;max-width:46em}
+.seminar-agenda+p{margin-top:24px}
+.seminar-section p a{color:#91344f;text-underline-offset:3px}
 .seminar-time{color:#a09ba0;font-size:14px;margin-bottom:28px}
 .button,.cta-primary{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 32px;background:#eea4bb;color:#191a1d;border:1px solid transparent;border-radius:6px;text-decoration:none;font-weight:700;font-size:17px;white-space:nowrap;transition:background .15s}
 .button:hover,.cta-primary:hover{background:#f3bfd0}
@@ -105,3 +109,4 @@ details[open] .seminar-faq summary::after,
   .takeaways{grid-template-columns:repeat(3,1fr);gap:32px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.seminar-final p{margin-inline:auto}

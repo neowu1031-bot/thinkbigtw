@@ -1,0 +1,42 @@
+"""研討會場次一致性檢查：場次只准寫在 assets/seminar-schedule.js。
+什麼時候用：改場次、改 /seminar/ 頁、改 nav.js 公告或彈窗之後；CI 每個 PR 也會跑。"""
+import json,re,subprocess,sys
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+bad=[]
+src=(ROOT/'assets/seminar-schedule.js').read_text()
+first,last=(re.search(rf"var {k} = '(\d{{8}})'",src)[1] for k in ('FIRST','LAST'))
+iso=lambda s:f'{s[:4]}-{s[4:6]}-{s[6:]}'
+for f in ('seminar/index.html','en/seminar/index.html'):
+    s=(ROOT/f).read_text()
+    g=json.loads(re.search(r'(?s)<script type="application/ld\+json">(.*?)</script>',s)[1])['@graph']
+    ev=next(n for n in g if n['@type']=='EventSeries')
+    if ev['eventSchedule']['startDate']!=iso(first) or ev['eventSchedule']['endDate']!=iso(last) or not ev['startDate'].startswith(iso(first)) or not ev['endDate'].startswith(iso(last)):
+        bad.append(f'{f}: EventSeries 日期和 seminar-schedule.js 不同')
+    faq=next(n for n in g if n['@type']=='FAQPage')
+    shown=[(q,a) for q,a in re.findall(r'<summary>([^<]*)</summary>\s*<p>([^<]*)</p>',s)]
+    if shown!=[(q['name'],q['acceptedAnswer']['text']) for q in faq['mainEntity']]:bad.append(f'{f}: FAQPage 和畫面上的問答不同')
+    if '/assets/seminar-schedule.js' not in s:bad.append(f'{f}: 沒載入 seminar-schedule.js')
+home=(ROOT/'index.html').read_text()
+for need in ('/assets/seminar-schedule.js','/assets/tb-intake-outbox.js'):
+    if need not in home:bad.append(f'index.html: 沒載入 {need}（首頁報名表會送不出去）')
+last_start=iso(last)+'T20:00:00+08:00'
+if home.count(f'data-seminar-expiry="{last_start}"')!=1:bad.append('index.html: 報名區塊的截止時間不是最後一場')
+if (ROOT/'nav.js').read_text().count(f"new Date('{last_start}')")!=2:bad.append('nav.js: 公告或彈窗的截止時間不是最後一場')
+# 任何頁面都不准寫死「首場 日期」或第一場日期（結構化資料、隱私權政策除外）
+stale=re.compile(r'首場[ ：:]*(?:20\d\d/)?\d{1,2}/\d{1,2}|first session,? (?:on )?[A-Z][a-z]{2} \d|[A-Z][a-z]{2} \d{1,2} first session')
+for p in [*ROOT.rglob('*.html'),ROOT/'nav.js',ROOT/'seminar/seminar.js',ROOT/'llms.txt']:
+    if any(x in p.parts for x in ('node_modules','.git','_site')) or p.name=='privacy.html':continue
+    s=re.sub(r'(?s)<p class="seminar-accupass" data-seminar-until=.*?</p>','',p.read_text())
+    if m:=stale.search(s):bad.append(f'{p.relative_to(ROOT)}: 寫死的場次日期「{m[0]}」')
+# 場次推算
+js="""require(process.argv[1]);const n=t=>TBSeminar.next(new Date(t));const out=[
+['2026-12-24T15:00:00+08:00','F'],['2026-12-30T19:59:59+08:00','F'],['2026-12-30T20:00:00+08:00','20270106'],
+['2027-01-05T23:59:00+08:00','20270106'],['2027-01-07T00:00:00+08:00','20270113'],['2027-01-06T03:00:00+08:00','20270106'],
+['2027-02-24T19:59:00+08:00','L'],['2027-02-24T20:00:00+08:00','']].filter(([t,w])=>n(t)!==(w==='F'?TBSeminar.first:w==='L'?TBSeminar.last:w));
+if(TBSeminar.label('20270106')!=='2027/1/6（三）20:00'||TBSeminar.label('20270106',true)!=='Wed, Jan 6, 2027, 20:00 Taiwan time')out.push('label');
+if(out.length){console.error(JSON.stringify(out));process.exit(1)}"""
+r=subprocess.run(['node','-e',js,str(ROOT/'assets/seminar-schedule.js')],capture_output=True,text=True)
+if r.returncode:bad.append('場次推算錯誤 '+r.stderr.strip()[:300])
+if bad:sys.exit('FAIL seminar\n- '+'\n- '.join(bad))
+print(f'PASS seminar: {iso(first)}～{iso(last)}')
