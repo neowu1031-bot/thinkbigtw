@@ -1,3 +1,4 @@
+import { maskMessagesForAI } from './input-mask.js';
 import {departmentRoles, departmentTools, departmentLabels} from './department-demos.js';
 // Public demo: deterministic calculation, bounded language-model advice, no external actions.
 export function calculateRetail(metrics, target) {
@@ -18,7 +19,7 @@ export async function retailExperience(body, env, beforeAI = async () => null) {
   let timer;
   try {
     const response = await Promise.race([
-      env.AI.run('@cf/meta/llama-3.3-70b-instruct-fp8-fast', {messages:[{role:'system',content:system},...messages.map(({role,content})=>({role,content}))],max_tokens:1400,temperature:0.2}),
+      env.AI.run('@cf/meta/llama-3.3-70b-instruct-fp8-fast', {messages:[{role:'system',content:system},...maskMessagesForAI(messages.map(({role,content})=>({role,content})),{names:false})],max_tokens:1400,temperature:0.2}),
       new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('timeout')),45000);})
     ]);
     const reply = typeof response?.response === 'string' ? response.response.replace(/<think>[\s\S]*?<\/think>/g,'').trim().slice(0,2400) : '';
@@ -83,7 +84,7 @@ export function executeSandboxPlan(role, plan) {
 }
 async function runEmployeeAI(env,messages,max_tokens,timeoutMs=10000) {
  let timer;
- try {return await Promise.race([env.AI.run('@cf/meta/llama-3.3-70b-instruct-fp8-fast',{messages,max_tokens,temperature:0.2}),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('timeout')),timeoutMs);})]);}
+ try {return await Promise.race([env.AI.run('@cf/meta/llama-3.3-70b-instruct-fp8-fast',{messages:maskMessagesForAI(messages,{names:false}),max_tokens,temperature:0.2}),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('timeout')),timeoutMs);})]);}
  finally {clearTimeout(timer);}
 }
 // 僅容錯輸出包裝；工具白名單、參數型別與次數仍由 executeSandboxPlan 驗證。

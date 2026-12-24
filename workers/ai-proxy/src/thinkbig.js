@@ -2,6 +2,7 @@ import { retailExperience, employeeExperience } from './retail-experience.js';
 import { Converter as OpenCCConverter } from './vendor/opencc-cn2t.js';
 import { PRIMARY_MODEL, FALLBACK_MODEL, MODEL_CHAIN, runModel, logUnavailable } from './ai-models.js';
 import { guardReply } from './reply-guard.js';
+import { detectSecret, redactSecrets, maskPII, SECRET_WARNING, SECRET_WARNING_EN } from './input-mask.js';
 // 話題範圍（官網＋LINE 共用，不計入 KB token budget）
 export const SCOPE_RULE = `
 
@@ -199,6 +200,9 @@ async function chat(body, env) {
       messages.some(m => !m || !['user', 'assistant'].includes(m.role) || typeof m.content !== 'string' || !m.content.trim() || m.content.length > 1200)) {
     return json({ error: 'invalid_messages' }, 400);
   }
+  // 這一句有金鑰：回警告，不送 AI。歷史裡的金鑰與個資由 runModel 出口遮。
+  const lastText = messages.at(-1).content;
+  if (detectSecret(lastText).found) return json({ reply: wantsEnglish(lastText) ? SECRET_WARNING_EN : SECRET_WARNING });
   const knowledgeFallback = selectKnowledge(messages);
   const knowledgePrimary = selectKnowledgePrimary(messages);
   const started = Date.now();
@@ -481,18 +485,20 @@ export async function generateChatSummary(messages, env) {
 }
 
 async function endChat(body, env) {
-  const { session_id, messages } = body || {};
+  const { session_id, messages: rawMessages } = body || {};
   // Validate session_id (UUID v4)
   if (typeof session_id !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(session_id)) {
     return json({ error: 'invalid_session_id' }, 400);
   }
-  if (!Array.isArray(messages) || messages.length > 40) return json({ error: 'invalid_messages' }, 400);
+  if (!Array.isArray(rawMessages) || rawMessages.length > 40) return json({ error: 'invalid_messages' }, 400);
   // Enforce message validity (treat all content as plain text strings)
-  for (const m of messages) {
+  for (const m of rawMessages) {
     if (!m || !['user', 'assistant'].includes(m.role) || typeof m.content !== 'string' || !m.content.trim() || m.content.length > 1200) {
       return json({ error: 'invalid_messages' }, 400);  // P5: reject empty content
     }
   }
+  // 報告不留金鑰、身分證、卡號；電話與 Email 保留給真人聯絡
+  const messages = rawMessages.map(m => ({ ...m, content: maskPII(redactSecrets(m.content)) }));
   // Must have >= 2 user turns
   const userTurns = messages.filter(m => m.role === 'user').length;
   if (userTurns < 2) return json({ accepted: false, reason: 'too_short' });

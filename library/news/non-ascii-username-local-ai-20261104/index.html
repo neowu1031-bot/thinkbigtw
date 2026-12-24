@@ -183,9 +183,9 @@
   <hr class="rule-double">
   <div class="dateline">
     <span>2026 年 11 月 4 日　星期三</span>
-    <span class="dot">&#9670;</span>
+    <span class="dot">&middot;</span>
     <span>本地 AI 實測筆記</span>
-    <span class="dot">&#9670;</span>
+    <span class="dot">&middot;</span>
     <span>第 015 期</span>
   </div>
   <p class="kicker">Windows &middot; 中文路徑 &middot; 本地 AI</p>
@@ -205,7 +205,7 @@
 <p>我們建議把排查紀錄寫成對照表：相同的工具與模型，各在哪個目錄啟動、由哪個帳號執行、哪一步失敗。一次改太多項，就很難知道哪項調整與結果相關；若必須一起更動，報告也應如實註明，避免把多項處置的結果都歸功於英文路徑。</p>
 <p>如果英文目錄測試沒有改善，我們建議回到原始日誌，另查其他原因。不要繼續大搬資料，也不要只因為本文案例就要求所有人重建帳號。把成功與失敗的測試都留下來，才方便後續維護者接手。</p>
 <section class="firsthand">
-<span class="lede">&#9670; 第一手心得</span>
+<span class="lede">第一手心得</span>
 <h2 style="column-span:none;border-top:0;padding-top:0;margin-top:0">三、我們實際做的時候的心得</h2>
 <p>以下取自我們的一次 Windows 部署與維運紀錄，不是產業統計，也不描述特定對象。</p>
 <p><strong>1. 一開始看起來像顯示卡問題。</strong>程式與模型放在含中文帳號的使用者目錄底下，模型可以跑，但只用 CPU、回應很慢。我們調整多個顯示卡相關環境變數，症狀沒有改善。</p>
@@ -220,7 +220,7 @@
 <p><strong>4. 用原本工作驗收。</strong>同一個模型、同一個問題，在修改前後確認執行裝置、錯誤紀錄與重開機後的服務狀態。驗收不是只看「能開啟」，也要看原先的故障有沒有消失。</p>
 <p>一句話：<strong>先讓日誌指路，再讓對照測試決定要改哪裡。</strong></p>
 <section class="houseview">
-<span class="lede">&#9670; 編按 &middot; Think BIG 的做法：把路徑列入部署文件</span>
+<span class="lede">編按 &middot; Think BIG 的做法：把路徑列入部署文件</span>
 <h2>讓下一位維護者知道程式到底放在哪裡。</h2>
 <p><em>（以下是 Think BIG 的實作主張，與上方報導區隔。）</em></p>
 <p>我們主張交付文件同時記錄實體目錄、連結、啟動帳號與排程，避免只留下桌面捷徑。所有調整都應有還原方式，不直接搬動整個使用者資料夾。</p>

@@ -183,9 +183,9 @@
   <hr class="rule-double">
   <div class="dateline">
     <span>November 2, 2026 &nbsp;&middot;&nbsp; Monday</span>
-    <span class="dot">&#9670;</span>
+    <span class="dot">&middot;</span>
     <span>Enterprise Security Notes</span>
-    <span class="dot">&#9670;</span>
+    <span class="dot">&middot;</span>
     <span>Issue 014</span>
   </div>
   <p class="kicker">MCP &middot; AI Agents &middot; Access Control</p>
@@ -206,7 +206,7 @@
 <p>For cross-system work, map revocation responsibilities. Disabling the AI tool, disconnecting MCP, and revoking a downstream account are different control points; the required combination depends on the architecture. Ask the maintainer to demonstrate shutdown and test the result. Track unfinished work before deciding how to close it.</p>
 <p>We also recommend acceptance with a restricted test identity, beyond an administrator’s successful demonstration. Run both permitted and denied actions and have the owner review the reasons. This establishes a usable baseline for future access changes.</p>
 <section class="firsthand">
-<span class="lede">&#9670; First-Hand Lessons</span>
+<span class="lede">First-Hand Lessons</span>
 <h2 style="column-span:none;border-top:0;padding-top:0;margin-top:0">Three. What We Learned in Practice</h2>
 <p>These points come from our review practice for skills, plugins, and MCP servers. They are not industry statistics or an account of any particular organization.</p>
 <p><strong>1. Read what the program actually does.</strong> We check its source, maintainer, license, access to environment variables or keys, outbound connections, and execution of downloaded code. A tool labeled “search” still needs a review of its actual operations.</p>
@@ -220,7 +220,7 @@
 <p><strong>4. Test revocation and record results.</strong> With test data, check permitted access, denied access, and failure after revocation. Record time, actor, and outcome without logging full credentials. Set tool-call timeouts too.[2][3]</p>
 <p><strong>Demonstrate permission boundaries with rejection tests and approval records.</strong></p>
 <section class="houseview">
-<span class="lede">&#9670; Editor&#x2019;s Note &middot; How Think BIG Approaches This: Connections You Can Revoke</span>
+<span class="lede">Editor&#x2019;s Note &middot; How Think BIG Approaches This: Connections You Can Revoke</span>
 <h2>Deliver the tool inventory, approval conditions, and revocation tests together.</h2>
 <p><em>(The following is Think BIG&#x2019;s practical position, separate from the reporting above.)</em></p>
 <p>Our position is that every integration should have a documented purpose, data scope, and maintenance contact. Human confirmation for sensitive operations belongs in acceptance. Review the changed components whenever a tool or permission is added.</p>

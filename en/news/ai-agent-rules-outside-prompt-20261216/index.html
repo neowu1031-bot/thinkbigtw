@@ -193,9 +193,9 @@
   <hr class="rule-double">
   <div class="dateline">
     <span>December 16, 2026 &middot; Wednesday</span>
-    <span class="dot">&#9670;</span>
+    <span class="dot">&middot;</span>
     <span>AI Deployment Field Notes</span>
-    <span class="dot">&#9670;</span>
+    <span class="dot">&middot;</span>
     <span>Issue 033</span>
   </div>
   <p class="kicker">AI Agent Permissions &middot; Least Privilege &middot; Boundary Tests</p>
@@ -214,7 +214,7 @@
 <p><strong>What external limits are good for.</strong> Permission rules do not depend on what the model concludes. Per the Claude Code documentation, a matching deny rule blocks a call even when a pre-execution hook returns allow.[2]</p>
 <p><strong>External limits have edges too.</strong> The same page warns that a Bash rule matches the text of a command. A deny rule on <code>rm *</code>, for example, does not stop the same program called as <code>/bin/rm</code>. The documentation says such a rule is not a security boundary around the program, and points to sandboxing for enforcement that doesn't depend on command text.[2]</p>
 <p><strong>Ask what happens when the check itself breaks.</strong> The hooks reference says a command hook meant to enforce a policy should use exit code 2. Exit code 1 without valid JSON output is, in most cases, a non-blocking error. On most events, a hook that fails or times out lets the action proceed, unless you set <code>onFailure: "block"</code> (version 2.1.295 or later).[4] A check with a mistyped path can let everything through.</p>
-<section class="firsthand"><span class="lede">&#9670; First-hand notes</span><h2 style="column-span:none;border-top:0;padding-top:0;margin-top:0">Three. What We See in Practice (First-Hand, Anonymized)</h2>
+<section class="firsthand"><span class="lede">First-hand notes</span><h2 style="column-span:none;border-top:0;padding-top:0;margin-top:0">Three. What We See in Practice (First-Hand, Anonymized)</h2>
 <p>These are practices from setting up and testing AI agent permissions. They are not industry statistics and do not describe any specific client.</p>
 <p><strong>1. A list on paper may not be in force.</strong> In testing, we ran into a case where an unattended job was started with an allowlist, but another layer of settings permitted more, and the list did not restrict anything. We changed the setup so the extra settings sources are not loaded and anything outside the list is refused, then tested with out-of-bounds actions and confirmed they were blocked. The CLI reference also states that <code>--allowedTools</code> lists tools that run without a permission prompt; to restrict which built-in tools are available, use <code>--tools</code>; it does not affect MCP tools, which must be denied separately.[5]</p>
 <p><strong>2. Allowing a program means allowing what it can reach.</strong> If a script can read any path or send any content, approving it approves both. Our approach is to wrap it in a small tool that performs one defined action and accepts only defined arguments.</p>
@@ -244,7 +244,7 @@
 <li style="margin-bottom:6px">Confirm that a block is logged, someone is told, and the agent stops and reports instead of trying another route.</li>
 </ol>
 <p>In one line: <strong>a prompt states what you hope for; permissions decide what can happen.</strong></p>
-<section class="houseview"><span class="lede">&#9670; Editor's Note · The Think BIG Approach: Every Rule Should Have a Named Layer</span>
+<section class="houseview"><span class="lede">Editor's Note · The Think BIG Approach: Every Rule Should Have a Named Layer</span>
 <p><em>(The following is Think BIG's practical position, separate from the reporting above.)</em></p>
 <p>Think BIG holds that for every important rule, you should be able to say what enforces it and how you check it. A few items we think belong on a handover list:</p>
 <ul style="margin:0 0 15px;padding-left:1.4em">

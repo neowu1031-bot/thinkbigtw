@@ -190,9 +190,9 @@
   <hr class="rule-double">
   <div class="dateline">
     <span>November 16, 2026 &nbsp;&middot;&nbsp; Monday</span>
-    <span class="dot">&#9670;</span>
+    <span class="dot">&middot;</span>
     <span>Local AI Field Notes</span>
-    <span class="dot">&#9670;</span>
+    <span class="dot">&middot;</span>
     <span>Issue 029</span>
   </div>
   <p class="kicker">Local LLMs &middot; Reading Specs &middot; Acceptance Testing</p>
@@ -225,7 +225,7 @@
 <p class="lead"><strong>The case for reading the specs:</strong> the post handles "will it fit" by splitting storage into three tiers, and it mentions use on a laptop with 48GB of memory.[1] For teams that want to run large models locally, that means "fits" is no longer a single number, and the architecture description deserves a careful read.</p>
 <p><strong>The case for acceptance testing:</strong> Ollama's documentation says a longer context length raises the memory a model needs, that you should confirm you have enough VRAM before raising it, and that for best performance you should avoid offloading to the CPU. The <code>ollama ps</code> PROCESSOR column shows the split.[2] The NIST AI Risk Management Framework (AI RMF 1.0), under MEASURE 2.3, says performance should be demonstrated under conditions similar to the deployment setting, with the measurements documented.[3]</p>
 <p>The two views can coexist. The order is what matters: the vendor's specs help you decide whether a model belongs on the shortlist, and testing on your own machine decides whether you can tell a user "yes."</p>
-<section class="firsthand"><span class="lede">&#9670; First-Hand Lessons</span><h2 style="column-span:none;border-top:0;padding-top:0;margin-top:0">Three. What We Learned in Practice</h2>
+<section class="firsthand"><span class="lede">First-Hand Lessons</span><h2 style="column-span:none;border-top:0;padding-top:0;margin-top:0">Three. What We Learned in Practice</h2>
 <p class="lead">These are the habits we follow when we evaluate local models. They are not industry statistics and do not describe any particular client.</p>
 <p><strong>1. If we haven't tested on a machine in the same class as the client's, we don't tell the client it will work.</strong> The memory figure on a spec sheet often differs from what you see during long use. The gap usually comes from context length, other programs running at the same time, and the class of the machine.</p>
 <p><strong>2. "It runs" and "it's usable" are different things.</strong> A model can load and answer its first prompt, and still slow down after hours of continuous use. Time to first token and slowdown over long sessions need to be measured separately.</p>
@@ -236,7 +236,7 @@
 <p><strong>2. Test on the target machine.</strong> Use the context length you will actually use, with the programs you normally keep open, and measure three things: peak memory, time to first token, and slowdown after long use. Record the machine model, memory size, context length, and test duration.[2][3]</p>
 <p><strong>3. Treat vendor benchmarks as leads, and check with a small sample of your own documents.</strong> Public benchmarks test someone else's questions. Take ten to twenty documents or questions you really handle, run them through, and have the person who owns that work review the results.</p>
 <p>In one sentence: <strong>the spec sheet tells you a model is worth trying; your machine and your documents tell you whether it works.</strong></p>
-<section class="houseview"><span class="lede">&#9670; Editor&#x2019;s Note &middot; How Think BIG Approaches This</span><h2>Leave a Record That Can Be Retested</h2>
+<section class="houseview"><span class="lede">Editor&#x2019;s Note &middot; How Think BIG Approaches This</span><h2>Leave a Record That Can Be Retested</h2>
 <p><em>(The following is Think BIG's practical position, separate from the reporting above.)</em></p>
 <p>When we evaluate a local model for a company, we deliver more than "it's installed." A few examples:</p>
 <p><strong>Machine test record:</strong> peak memory, time to first token, and slowdown over continuous use, measured on a machine in the same class as yours and delivered with the test conditions.</p>

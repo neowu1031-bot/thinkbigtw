@@ -141,7 +141,7 @@ function uuid4() {
         successEl.classList.add('visible');
         if (typeof gtag === 'function') gtag('event', 'seminar_signup', { session: data.session, entry: 'page' });
       } else {
-        setStatus(r.message || (en ? 'Submission failed, please try again' : '送出失敗，請稍後重試'), true);
+        setStatus(en ? 'Submission error. Please check your details and try again.' : (r.message || '送出失敗，請稍後重試'), true);
         submitBtn.disabled = false;
       }
     });

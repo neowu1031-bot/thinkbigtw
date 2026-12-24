@@ -183,9 +183,9 @@
   <hr class="rule-double">
   <div class="dateline">
     <span>2026 年 11 月 12 日　星期四</span>
-    <span class="dot">&#9670;</span>
+    <span class="dot">&middot;</span>
     <span>AI 導入實測手記</span>
-    <span class="dot">&#9670;</span>
+    <span class="dot">&middot;</span>
     <span>第 019 期</span>
   </div>
   <p class="kicker">RAG &middot; 切塊 &middot; 檢索品質</p>
@@ -205,7 +205,7 @@
 <p>我們建議在測試表再加一欄「怎樣算答錯」：漏掉例外、把舊版當現行、引用別份文件，分開記錄。這是為了讓文件維護者與工程人員看同一題時有共同判準，不會一個只看文字流暢、另一個只看檢索分數。</p>
 <p>題組也要保留原始問法。若每次測試前都先把口語問題改寫成文件標題，就可能把原本要驗證的用語落差藏起來。我們建議同時保留原問句與改寫版本，分別記錄檢索結果，再決定是否採用查詢改寫。</p>
 <section class="firsthand">
-<span class="lede">&#9670; 第一手心得</span>
+<span class="lede">第一手心得</span>
 <h2 style="column-span:none;border-top:0;padding-top:0;margin-top:0">三、我們實際做的時候的心得</h2>
 <p>以下取自我們處理 RAG 文件與回答問題時的觀察，不是產業統計，也不描述特定對象。</p>
 <p><strong>1. 先看檢索回來的段落。</strong>我們遇到答不準時，會先看找回的內容對不對，再看模型如何回答。常見原因包括切塊太大或太小，並非每次都是模型不夠聰明。</p>
@@ -221,7 +221,7 @@
 <p><strong>5. 把找不到也列為驗收。</strong>要求系統在沒有足夠依據時說明缺口，不拼出貌似完整的答案。另測使用者權限，確認能查到的內容都在授權範圍內。[1]</p>
 <p>一句話：<strong>先確認 AI 讀對材料，再判斷它有沒有答對。</strong></p>
 <section class="houseview">
-<span class="lede">&#9670; 編按 &middot; Think BIG 的做法：把錯誤留成可重測的題目</span>
+<span class="lede">編按 &middot; Think BIG 的做法：把錯誤留成可重測的題目</span>
 <h2>問題、段落、答案與文件版本一起保存。</h2>
 <p><em>（以下是 Think BIG 的實作主張，與上方報導區隔。）</em></p>
 <p>我們主張每次調整知識庫，都能用相同題組檢查。錯誤紀錄應指出失敗環節與文件負責人，讓後續維護能沿用，而不是每次重新猜原因。</p>

@@ -26,6 +26,7 @@ import { handleGroupEvent } from './line-group.js';
 import { PRIMARY_MODEL, FALLBACK_MODEL, runModel, logUnavailable } from './ai-models.js';
 import { guardReply } from './reply-guard.js';
 import { sendFlexReply, sendFlexPush, sendWelcomeFlex } from './line-flex.js';
+import { detectSecret, redactSecrets, maskPII, SECRET_WARNING } from './input-mask.js';
 
 // ──────────────────────────────────────────────
 // 常數
@@ -1087,10 +1088,15 @@ async function processEventInner(event, token, kv, env, ctx) {
   if (!replyToken) return;
 
   let userText = '';
+  let hasSecret = false;
   if (!seminarPostbackSid) {
     const rawText = event.message.text;
     if (typeof rawText !== 'string' || !rawText.trim()) return;
-    userText = sanitizeUserMessage(rawText).slice(0, 1200);
+    const cleaned = sanitizeUserMessage(rawText);
+    hasSecret = detectSecret(cleaned).found;
+    // 先遮再截斷；從這裡往下（脈絡、報告、AI）都沒有金鑰、身分證、卡號原文。
+    // 電話與 Email 留著給真人聯絡，送 AI 前才遮（ai-models.js runModel）。
+    userText = maskPII(redactSecrets(cleaned)).slice(0, 1200);
   }
 
   // P1: Timestamp check（拒絕 ±5 分鐘以外的 event）
@@ -1186,7 +1192,13 @@ async function processEventInner(event, token, kv, env, ctx) {
     }
     await saveContext(kv, keyHash, sessionCtx);
     ctx.waitUntil(submitLineReport(env, sessionCtx.sessionId, sessionCtx.messages, true));
-    await sendFlexReply(token, replyToken, HUMAN_TRANSFER_REPEAT_TEXT, { maxButtons: 0 });
+    await sendFlexReply(token, replyToken, hasSecret ? SECRET_WARNING : HUMAN_TRANSFER_REPEAT_TEXT, { maxButtons: 0 });
+    return;
+  }
+
+  // 貼了金鑰：回警告，不送 AI、不存脈絡。放在禮品客戶、身分查核、次數上限之後，不搶它們的處理。
+  if (hasSecret) {
+    await sendFlexReply(token, replyToken, SECRET_WARNING, { maxButtons: 0 });
     return;
   }
 

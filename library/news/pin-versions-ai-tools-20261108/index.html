@@ -183,9 +183,9 @@
   <hr class="rule-double">
   <div class="dateline">
     <span>2026 年 11 月 8 日　星期日</span>
-    <span class="dot">&#9670;</span>
+    <span class="dot">&middot;</span>
     <span>本地 AI 實測筆記</span>
-    <span class="dot">&#9670;</span>
+    <span class="dot">&middot;</span>
     <span>第 017 期</span>
   </div>
   <p class="kicker">版本管理 &middot; AI Agent &middot; 更新驗收</p>
@@ -205,7 +205,7 @@
 <p>我們建議在變更單上另留「本次沒有更新什麼」的欄位。例如套件升級了，模型與外部連接仍維持原設定，就清楚記下範圍。若測試出問題，維護者才知道應從哪組差異開始比對，而不是把整個系統重新安裝一次。</p>
 <p>維護時段結束前，也可以請實際使用人用原本工作走一遍。工程檢查確認服務能啟動，使用人再確認讀得到資料、工具回應與排程符合預期。兩邊都留下結果，尚未驗證的項目則持續追蹤，不因為版本號已改就結案。</p>
 <section class="firsthand">
-<span class="lede">&#9670; 第一手心得</span>
+<span class="lede">第一手心得</span>
 <h2 style="column-span:none;border-top:0;padding-top:0;margin-top:0">三、我們實際做的時候的心得</h2>
 <p>以下取自我們的 AI Agent 部署與維運紀錄，不是產業統計，也不描述特定對象。</p>
 <p><strong>1. 大版本更新可能連資料一起改。</strong>我們遇過升級後舊資料遷移衝突，服務反覆重啟；也遇過新版設定格式改變，舊設定被自動清掉。只確認程式下載完成，看不到這些後續影響。</p>
@@ -220,7 +220,7 @@
 <p><strong>4. 設修補責任與追蹤。</strong>指定公告檢查人、例行維護時段及重大漏洞的加速處理窗口。升級後驗證服務、資料與工作流程，再關閉變更單，呼應 NIST 的安裝後驗證原則。[4]</p>
 <p>一句話：<strong>固定版本是起點，能更新、能驗收、能回復才是維運。</strong></p>
 <section class="houseview">
-<span class="lede">&#9670; 編按 &middot; Think BIG 的做法：每次變更都能對照</span>
+<span class="lede">編按 &middot; Think BIG 的做法：每次變更都能對照</span>
 <h2>把版本表、備份與驗收結果留在一起。</h2>
 <p><em>（以下是 Think BIG 的實作主張，與上方報導區隔。）</em></p>
 <p>我們主張將更新視為有責任人的變更，不讓長期運作的服務自行在夜間改版。日常維護與緊急修補各有入口，並保留可重跑的工作測試。</p>

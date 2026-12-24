@@ -338,7 +338,7 @@
   function init() {
     /* Skip on /seminar/ itself to avoid redundancy */
     var path = location.pathname.replace(/index\.html?$/, '');
-    if (path === '/seminar/' || path === '/en/seminar/' || path.indexOf('/seminar/gift/') === 0) return;
+    if (path === '/seminar/' || path === '/en/seminar/' || path.indexOf('/seminar/gift/') === 0 || path.indexOf('/library/qa/') === 0 || path.indexOf('/bearsay/') === 0) return;
 
     /* Dismissed? */
     try {
@@ -433,7 +433,7 @@
 
   function shouldShow() {
     var path = location.pathname.replace(/index\.html?$/, '');
-    if (path === '/seminar/' || path === '/en/seminar/' || path === '/book/' || path === '/book/en/' || path.indexOf('/seminar/gift/') === 0 || path === '/webinar-kit/' || path === '/coach/' || path === '/coach') return false; /* /coach/ tells visitors it collects no email and has no form */
+    if (path === '/seminar/' || path === '/en/seminar/' || path === '/book/' || path === '/book/en/' || path.indexOf('/seminar/gift/') === 0 || path === '/webinar-kit/' || path === '/coach/' || path === '/coach' || path.indexOf('/library/qa/') === 0 || path.indexOf('/bearsay/') === 0) return false; /* skip on parenting/children content (non-target audience) */
     try {
       var val = localStorage.getItem(DISMISSED_KEY);
       if (val && Date.now() < parseInt(val, 10)) return false;
@@ -656,7 +656,7 @@
     /* Privacy micro-notice */
     var privDiv = document.createElement('p'); privDiv.className = 'tbsm-privacy';
     privDiv.innerHTML = en
-      ? 'Personal data notice: Think BIG Co., Ltd. collects your name and email to send the emails for the session you sign up for (confirmation, viewing link, and an attendee-gift email whose video includes our AI build-out plans and attendee-only pricing, sent once per session); marketing only if you tick the second box. Data is deleted within 90 days after your session unless you opt in. Unsubscribe any time by replying &ldquo;unsubscribe&rdquo;. <a href="/en/privacy/#seminar">Full notice</a>.'
+      ? 'Personal data notice: Think BIG Make it Real CO., LTD. collects your name and email to send the emails for the session you sign up for (confirmation, viewing link, and an attendee-gift email whose video includes our AI build-out plans and attendee-only pricing, sent once per session); marketing only if you tick the second box. Data is deleted within 90 days after your session unless you opt in. Unsubscribe any time by replying &ldquo;unsubscribe&rdquo;. <a href="/en/privacy/#seminar">Full notice</a>.'
       : '個資告知：大想成業有限公司（Think BIG）蒐集你的稱呼與 Email，用來寄送你報名那一場的報名確認、觀看連結與參加禮信（參加禮影片包含方案說明與研討會參加者限定價格，每場只寄一次）；只有勾選第二個框才會寄後續 AI 資訊。沒勾選者在該場結束後 90 天內刪除。回信寫「取消報名」即可停止。<a href="/privacy.html#seminar">完整個資告知</a>。';
     form.appendChild(privDiv);
 

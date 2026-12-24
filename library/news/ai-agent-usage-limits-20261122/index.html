@@ -183,9 +183,9 @@
   <hr class="rule-double">
   <div class="dateline">
     <span>2026 年 11 月 22 日　星期日</span>
-    <span class="dot">&#9670;</span>
+    <span class="dot">&middot;</span>
     <span>AI 導入實測手記</span>
-    <span class="dot">&#9670;</span>
+    <span class="dot">&middot;</span>
     <span>第 024 期</span>
   </div>
   <p class="kicker">AI Agent &middot; 用量上限 &middot; 排程管理</p>
@@ -202,7 +202,7 @@
 <p class="lead"><strong>支持較大執行空間的理由：有些工作需要探索。</strong>上述多 Agent 報告描述的研究任務，需要隨中間結果改變方向。[1] 我們的判讀是，把所有工作都壓到很短的單次回合，可能不符合任務本身；限制應依工作種類設計。</p>
 <p><strong>保留的理由：有用的探索與空轉要能分辨。</strong>OWASP 建議觀察資源分配與異常用量，而不只限制單一輸入。[2] 我們因此建議，同時看完成項目、重複步驟與停止原因；不能只以總 token 多少判斷品質，也不能因為回答尚未完成就無限放行。</p>
 <p>重試也不是越多越穩。AWS 說明退避與隨機延遲可用來分散請求，但有副作用的操作還須考慮能否安全重做。[4] 我們的立場是，對外寫入與單純查詢要有不同的重試規則，停止後也要留下可接手的狀態。</p>
-<section class="firsthand"><span class="lede">&#9670; 第一手心得</span><h2 style="column-span:none;border-top:0;padding-top:0;margin-top:0">三、我們實際做的時候的心得</h2>
+<section class="firsthand"><span class="lede">第一手心得</span><h2 style="column-span:none;border-top:0;padding-top:0;margin-top:0">三、我們實際做的時候的心得</h2>
 <p class="lead">以下來自我們常駐型 AI Agent 的維運紀錄，不是產業統計，也不代表任何特定客戶。</p>
 <p><strong>1. 沒人傳訊息，仍然會呼叫模型。</strong>心跳檢查、自動整理記憶等排程，會在沒人注意時持續使用額度或運算資源。盤點不能只問誰在聊天，還要逐項看背景工作。這是我們記錄到的現象，不是宣稱所有框架都有相同預設。</p>
 <p><strong>2. 先列清單，再關閉不需要的項目。</strong>我們會逐項列出自動排程、關掉用不到的、設定上限。我們沒有一套通用的上限數字，也不估算節省比例。</p>
@@ -215,7 +215,7 @@
 <p><strong>4. 測試停止與通知。</strong>刻意觸發上限，檢查是否停止新增任務、如何處理已送出的工作，以及誰收到通知。通知文字應包括任務編號、最後完成步驟與待確認動作，方便人工接續。</p>
 <p><strong>5. 定期檢查背景用量。</strong>以工作目的對照排程紀錄，尋找重複觸發與持續失敗的項目。上限調整要有人核准並記下理由，避免每次任務失敗都只是把限制放大。[2]</p>
 <p>建議用一個刻意失敗的測試工作驗收限制：讓外部測試服務暫時無法回應，觀察重試是否按規則結束，並確認後續排程不會再建立相同工作。接著用成功工作確認正常流程沒有被限制擋住。這兩份紀錄一起交給維護人員，才容易判斷日後的停止究竟是預期控制，還是新故障。若多項工作共用資源，也應確認一項任務達到限制時，其他已獲授權的工作如何處理；別只測單一對話。</p>
-<section class="houseview"><span class="lede">&#9670; 編按 &middot; Think BIG 的做法：讓自動工作可以交接</span><h2>每一項排程，都要有人知道它為何存在。</h2><p><em>（以下是 Think BIG 的實作主張，與上方報導區隔。）</em></p>
+<section class="houseview"><span class="lede">編按 &middot; Think BIG 的做法：讓自動工作可以交接</span><h2>每一項排程，都要有人知道它為何存在。</h2><p><em>（以下是 Think BIG 的實作主張，與上方報導區隔。）</em></p>
 <p class="lead">Think BIG 主張，常駐 AI Agent 的交接文件應包含排程清單、限制範圍、停止方式與接手人。把「何時停」寫清楚，是任務設計的一部分。</p>
 <p>我們希望自動工作能被檢視、暫停與追查。當任務超出預期，先留下目前進度與待確認事項，再由負責人決定下一步；不能讓停止原因消失在背景紀錄裡。</p>
 </section>

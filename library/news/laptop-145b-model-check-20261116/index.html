@@ -190,9 +190,9 @@
   <hr class="rule-double">
   <div class="dateline">
     <span>2026 年 11 月 16 日　星期一</span>
-    <span class="dot">&#9670;</span>
+    <span class="dot">&middot;</span>
     <span>本地 AI 實測筆記</span>
-    <span class="dot">&#9670;</span>
+    <span class="dot">&middot;</span>
     <span>第 029 期</span>
   </div>
   <p class="kicker">本地大模型 &middot; 規格解讀 &middot; 導入驗收</p>
@@ -225,7 +225,7 @@
 <p class="lead"><strong>看規格的思路</strong>：公告把「放不放得下」拆成三層儲存來處理，也提到可在 48GB 記憶體的筆電上使用。[1] 對想在本地跑大模型的團隊，這代表「放得下」不再只有一個數字，值得認真看架構說明。</p>
 <p><strong>看驗收的思路</strong>：Ollama 的文件說，上下文長度開越大，執行模型需要的記憶體越多，調大前要確認顯示記憶體夠用；為了效能，也要避免模型被卸載到 CPU，可以用 <code>ollama ps</code> 的 PROCESSOR 欄確認。[2] 美國 NIST 的《AI 風險管理框架》（AI RMF 1.0）在 MEASURE 2.3 寫到，系統效能應在接近部署環境的條件下量測，並記錄下來。[3]</p>
 <p>兩種思路可以並存，順序比較重要：廠商的規格，讓你決定這個模型值不值得放進候選；在你自己機器上的驗收，才決定你能不能對使用者說「可以」。</p>
-<section class="firsthand"><span class="lede">&#9670; 第一手心得</span><h2 style="column-span:none;border-top:0;padding-top:0;margin-top:0">三、我們實際做的時候的心得</h2>
+<section class="firsthand"><span class="lede">第一手心得</span><h2 style="column-span:none;border-top:0;padding-top:0;margin-top:0">三、我們實際做的時候的心得</h2>
 <p class="lead">以下是我們評估本地模型時的做法，不是產業統計，也不代表任何特定客戶。</p>
 <p><strong>1. 沒在客戶同等級的機器上實測過，我們就不先對客戶說可以。</strong> 規格表上的記憶體數字，和長時間使用時的實際數字常有落差。落差通常來自上下文長度、同時開著的其他程式，以及機器本身的等級。</p>
 <p><strong>2. 「跑得起來」和「用得下去」是兩件事。</strong> 模型載入成功、第一句話答得出來，不代表連續用幾個小時還一樣快。首字要等多久、用久了會不會降速，都要另外量。</p>
@@ -236,7 +236,7 @@
 <p><strong>2. 在目標機器上實測。</strong> 用你實際要用的上下文長度、同時開著平常會開的程式，量三件事：峰值記憶體、首字等待時間、長時間使用後的降速。記錄機器型號、記憶體大小、上下文長度與測試時長。[2][3]</p>
 <p><strong>3. 廠商跑分當線索，用自己的文件小樣本驗。</strong> 公開跑分測的是別人的題目。拿十到二十份你真正會處理的文件或問題，跑一遍，由負責這件事的人看結果。</p>
 <p>一句話：<strong>規格表告訴你這個模型值得試，你的機器和你的文件才告訴你能不能用。</strong></p>
-<section class="houseview"><span class="lede">&#9670; 編按 &middot; Think BIG 的做法</span><h2>驗收要留下可重測的紀錄</h2>
+<section class="houseview"><span class="lede">編按 &middot; Think BIG 的做法</span><h2>驗收要留下可重測的紀錄</h2>
 <p><em>（以下是 Think BIG 的實作主張，與上方報導區隔。）</em></p>
 <p>我們幫企業評估本地模型時，交付的不只是「裝好了」。舉幾個例子：</p>
 <p><strong>機器實測紀錄</strong>：在與你同等級的機器上，量出峰值記憶體、首字等待時間與連續使用後的降速，連同測試條件一起交付。</p>

@@ -183,9 +183,9 @@
   <hr class="rule-double">
   <div class="dateline">
     <span>November 22, 2026 &nbsp;&middot;&nbsp; Sunday</span>
-    <span class="dot">&#9670;</span>
+    <span class="dot">&middot;</span>
     <span>AI Deployment Field Notes</span>
-    <span class="dot">&#9670;</span>
+    <span class="dot">&middot;</span>
     <span>Issue 024</span>
   </div>
   <p class="kicker">AI agents &middot; usage limits &middot; scheduling</p>
@@ -202,7 +202,7 @@
 <p class="lead"><strong>The case for execution room: exploration takes work.</strong> The research report describes tasks whose direction changes as evidence arrives.[1] Our reading is that forcing every task into a very short run can conflict with the work. Limits should reflect the task.</p>
 <p><strong>The caution: distinguish progress from repetition.</strong> OWASP recommends resource monitoring as well as input controls.[2] We suggest tracking completed steps, repeated actions, and stop reasons. Token totals alone do not measure quality, and an unfinished answer does not justify an open-ended run.</p>
 <p>More retries do not automatically produce a more reliable service. AWS explains backoff and jitter, while emphasizing the need to consider safe repetition for actions with side effects.[4] We recommend different retry rules for reads and external writes, plus a recoverable state when work stops.</p>
-<section class="firsthand"><span class="lede">&#9670; First-Hand Lessons</span><h2 style="column-span:none;border-top:0;padding-top:0;margin-top:0">Three. What We Learned in Practice</h2>
+<section class="firsthand"><span class="lede">First-Hand Lessons</span><h2 style="column-span:none;border-top:0;padding-top:0;margin-top:0">Three. What We Learned in Practice</h2>
 <p class="lead">These observations come from our always-on agent maintenance notes. They are not industry statistics or an account of any particular client.</p>
 <p><strong>1. No chat messages does not mean no model calls.</strong> Heartbeat checks and automatic memory maintenance can continue consuming quota or compute unnoticed. Our inventory includes background work as well as chat activity. This does not imply that every framework has identical defaults.</p>
 <p><strong>2. Inventory, disable, then limit.</strong> We list automatic jobs, turn off unnecessary ones, and apply limits. We do not have a universal threshold or a savings percentage, so we make neither claim.</p>
@@ -215,7 +215,7 @@
 <p><strong>4. Test stops and notifications.</strong> Deliberately reach a limit. Check whether new work stops, how in-flight work is handled, and who is notified. Include a task identifier, the last completed step, and actions still requiring confirmation.</p>
 <p><strong>5. Review background usage.</strong> Compare schedules with purpose and look for duplicate triggers or persistent failures. Assign approval and a reason for limit changes instead of expanding the allowance whenever a task fails.[2]</p>
 <p>We suggest testing limits with a deliberately failing job: make a test dependency unavailable, verify that retries end as designed, and check that later schedules do not recreate the same work. Also run a successful job to confirm the limits allow normal operation. Retain both records so maintainers can distinguish an intentional stop from a new fault. For shared resources, test what happens to other authorized work when one job reaches its limit, rather than testing a single conversation alone.</p>
-<section class="houseview"><span class="lede">&#9670; Editor&#x2019;s Note &middot; How Think BIG Approaches This: Make Automated Work Easy to Hand Off</span><h2>Every scheduled job needs an owner and a purpose.</h2><p><em>(The following is Think BIG&#x2019;s practical position, separate from the reporting above.)</em></p>
+<section class="houseview"><span class="lede">Editor&#x2019;s Note &middot; How Think BIG Approaches This: Make Automated Work Easy to Hand Off</span><h2>Every scheduled job needs an owner and a purpose.</h2><p><em>(The following is Think BIG&#x2019;s practical position, separate from the reporting above.)</em></p>
 <p class="lead">Think BIG’s position is to include schedules, limit scope, stopping procedures, and handoff owners in the operating documentation. A stopping rule belongs in the task design.</p>
 <p>Automated work should be inspectable, pausable, and traceable. When work exceeds expectations, preserve progress and unresolved actions so the owner can decide what happens next.</p>
 </section>

@@ -193,9 +193,9 @@
   <hr class="rule-double">
   <div class="dateline">
     <span>2026 年 10 月 31 日　星期六</span>
-    <span class="dot">&#9670;</span>
+    <span class="dot">&middot;</span>
     <span>本地 AI 實測筆記</span>
-    <span class="dot">&#9670;</span>
+    <span class="dot">&middot;</span>
     <span>第 013 期</span>
   </div>
 
@@ -220,7 +220,7 @@
     <p>兩種思路可以並存，順序比較重要：規格決定「有哪些候選」，實測決定「選哪一個」。</p>
 
     <section class="firsthand">
-      <span class="lede">&#9670; 第一手心得</span>
+      <span class="lede">第一手心得</span>
       <h2 style="column-span:none;border-top:0;padding-top:0;margin-top:0">三、我們實際做的時候的心得</h2>
       <p>以下是我們部署本地 AI Agent 時的觀察，不是產業統計，也不代表任何特定客戶。</p>
       <p><strong>1. 「應該裝哪個模型？」是最常見的問題之一，但它沒有單一答案。</strong>要先問的是：這台機器主要做什麼？回客服信、整理會議紀錄、查內部文件、寫程式，對回應速度、上下文長度、回答品質的要求都不一樣。</p>
@@ -237,7 +237,7 @@
     <p>一句話：<strong>選模型是用工作去量，不是看參數表挑最大的。</strong></p>
 
     <section class="houseview">
-      <span class="lede">&#9670; 編按 &middot; Think BIG 的做法：選型要能重測</span>
+      <span class="lede">編按 &middot; Think BIG 的做法：選型要能重測</span>
       <h2>任務指標表、驗收題組、執行證據——交付時一起給。</h2>
       <p><em>（以下是 Think BIG 的實作主張，與上方報導區隔。）</em></p>
       <p>我們幫人選本地模型時，交付的不只是「裝好的模型」：<strong>任務與指標表</strong>——每種工作在意什麼、門檻多少，由負責人確認；<strong>驗收題組</strong>——用客戶自己的問題與標準答案，連同測試方式一起交付，之後換模型可以照同一組重測；<strong>執行證據</strong>——<code>ollama ps</code> 的 PROCESSOR、CONTEXT 欄位與速度紀錄，作為交付時的依據。</p>
