@@ -441,7 +441,7 @@
 
   function shouldShow() {
     var path = location.pathname.replace(/index\.html?$/, '');
-    if (path === '/seminar/' || path === '/en/seminar/' || path === '/book/' || path === '/book/en/' || path.indexOf('/seminar/gift/') === 0 || path === '/webinar-kit/') return false;
+    if (path === '/seminar/' || path === '/en/seminar/' || path === '/book/' || path === '/book/en/' || path.indexOf('/seminar/gift/') === 0 || path === '/webinar-kit/' || path === '/coach/' || path === '/coach') return false; /* /coach/ tells visitors it collects no email and has no form */
     try {
       var val = localStorage.getItem(DISMISSED_KEY);
       if (val && Date.now() < parseInt(val, 10)) return false;
