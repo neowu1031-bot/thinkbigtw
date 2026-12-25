@@ -57,5 +57,28 @@ jobs:
       - name: English news/QA pages carry no Chinese-site chrome (LINE, zh footer label)
         run: python3 scripts/check-en-chrome.py
 
+      - name: Privacy page launch date is filled in (no placeholder) and the six dates match
+        run: python3 scripts/set-privacy-launch-date.py --check
+
       - name: Seminar schedule — one source, no hard-coded session dates, homepage form loads its scripts
         run: python3 scripts/check-seminar.py
+
+  # Worker 單元測試：PR 與 main 都要跑。部署前另外在 deploy-worker.yml 再跑一次。
+  worker-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+
+      - name: AI proxy worker tests (customer-service masking, LINE, chat)
+        working-directory: ./workers/ai-proxy
+        run: node --test src/*.test.js
+
+      - name: Payment worker tests
+        working-directory: ./workers/payment-subscription
+        run: node --test test/*.test.js

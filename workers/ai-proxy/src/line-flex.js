@@ -51,13 +51,20 @@ const MAX_BODY_CHARS = 400;
 
 /** 歡迎 bubble body 文字（NEO 2026-10-02 定稿）。 */
 export const WELCOME_FLEX_BODY =
-  '嗨，歡迎來到Think BIG ✨\n' +
+  '嗨，歡迎來到Think BIG\n' +
   '我是 Think BIG AI小助理\n' +
   '有任何 AI 導入的問題直接問我就好呢！\n' +
   '想預約 30 分鐘免費評估，按下方按鈕或回覆「預約」就可以囉～\n\n' +
   '期待我們為你打開更深一層的AI領域\n' +
   '幫助你走在科技的最前線\n' +
   '讓我們一起Make it Real!';
+
+/** 歡迎詞下方的個資告知（LEX 2026-12-24 定稿）。客人開始輸入之前就要看得到，Flex 與純文字備援都要帶。 */
+export const WELCOME_PRIVACY_NOTICE =
+  '對話由 AI 回覆。結束後，摘要和你留下的聯絡方式會傳給我們，用於回覆與後續聯繫，保存 1 年。';
+export const WELCOME_PRIVACY_URL = 'https://thinkbigtw.com/privacy.html';
+/** Flex 送不出去時的純文字歡迎詞：同樣帶告知與隱私頁網址。 */
+export const WELCOME_PLAIN_TEXT = WELCOME_FLEX_BODY + '\n\n' + WELCOME_PRIVACY_NOTICE + '隱私說明：thinkbigtw.com/privacy.html';
 
 // ──────────────────────────────────────────────
 // URL 偵測與移除（確定性程式處理，不靠 prompt）
@@ -535,11 +542,12 @@ export function buildWelcomeFlex() {
       },
       {
         type: 'text',
-        text: '對話由 AI 回覆・隱私說明 →',
+        text: WELCOME_PRIVACY_NOTICE + '隱私說明 →',
+        wrap: true,
         size: 'xxs',
-        color: '#aaaaaa',
+        color: '#767676',
         margin: 'lg',
-        action: { type: 'uri', uri: 'https://thinkbigtw.com/privacy.html' },
+        action: { type: 'uri', uri: WELCOME_PRIVACY_URL },
       },
     ],
   };
@@ -560,7 +568,7 @@ export function buildWelcomeFlex() {
 
   return {
     type: 'flex',
-    altText: '嗨，歡迎來到Think BIG ✨',
+    altText: '嗨，歡迎來到Think BIG',
     contents: {
       type: 'bubble',
       size: 'mega',
@@ -642,7 +650,7 @@ export async function sendFlexReply(token, replyToken, replyText, options = {}) 
   }
 }
 
-/** 送出歡迎 Flex（follow 事件專用）；失敗降回 WELCOME_FLEX_BODY 純文字。 */
+/** 送出歡迎 Flex（follow 事件專用）；失敗降回 WELCOME_PLAIN_TEXT 純文字（含個資告知）。 */
 export async function sendWelcomeFlex(token, replyToken) {
   const flex = buildWelcomeFlex();
 
@@ -658,9 +666,9 @@ export async function sendWelcomeFlex(token, replyToken) {
       return { sent: 'flex' };
     }
     const errText = await res.text().catch(() => '');
-    return _sendPlainReply(token, replyToken, WELCOME_FLEX_BODY, `flex_${res.status}:${errText.slice(0, 80)}`);
+    return _sendPlainReply(token, replyToken, WELCOME_PLAIN_TEXT, `flex_${res.status}:${errText.slice(0, 80)}`);
   } catch (e) {
-    return _sendPlainReply(token, replyToken, WELCOME_FLEX_BODY, String(e).slice(0, 80));
+    return _sendPlainReply(token, replyToken, WELCOME_PLAIN_TEXT, String(e).slice(0, 80));
   }
 }
 

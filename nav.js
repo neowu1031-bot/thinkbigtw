@@ -335,10 +335,14 @@
     return (document.documentElement.getAttribute('lang') || '').toLowerCase().indexOf('en') === 0;
   }
 
+  /* 親子與熊好學問答頁：非研討會目標受眾，不顯示研討會橫幅（企業與上班族問答頁照常顯示） */
+  var QA_PARENTING = ['addressing-people-in-taiwan','afraid-of-doctor-shots','afraid-of-the-dark','ai-speaking-practice-safe-for-kids','ai-voice-vs-live-conversation','app-guarantee-claims-parents-check','app-time-and-screen-time-for-kids','bearsay','bedtime-reading-routine','bilingual-children-language-delay','bilingual-picture-books','body-safety-for-kids','career-awareness-kids','check-pronunciation-with-moe-dictionary','child-own-account-or-parent-account','child-voice-recording-personal-data','daily-practice-spaced-review','dialogic-reading-at-home','dinosaur-loving-kids','early-math-picture-books','ebooks-vs-print-books-kids','feelings-picture-books','gift-from-grandparents','guoyu-huayu-zhongwen-putonghua','home-bookshelf-for-kids','instagram-age-13-kids-daily-word','kids-asking-why','kids-in-app-purchase-refund-taiwan','kids-learning-app-privacy-checklist','kids-lying-honesty','kids-who-cant-sit-still-reading','kids-who-dont-like-reading','kuai-vs-yuan-money','learn-language-from-video','library-card-for-kids','mandarin-measure-words-basics','mandarin-tones-zhuyin-marks','minguo-year-conversion','mixing-languages-at-home','new-immigrant-family-reading','new-sibling-preparation','non-native-parent-teach-mandarin','overseas-family-data-across-borders','overseas-kids-learn-mandarin-resources','picture-books-by-age','polite-phrases-sorry-excuse-me','potty-training-picture-books','practice-speaking-at-home','read-aloud-voice-tips','reading-same-book-again','screen-time-under-5','self-care-skills-picture-books','separation-anxiety-preschool','sharing-kids-photos-online','sibling-conflicts','taiwan-baby-milestone-customs','taiwan-festivals-for-kids','taiwan-native-animals-for-kids','taiwan-place-name-romanization','taiwan-themed-picture-book','taiwanese-taigi-or-mandarin','talking-about-death-with-kids','vehicles-loving-kids','when-to-start-second-language','world-map-for-kids','yi-bu-tone-change','zhuyin-or-pinyin-for-kids','zhuyin-picture-book'];
+  function isQaParenting(path) { var m = path.match(/^\/library\/qa\/([^/]+)\//); return m ? QA_PARENTING.indexOf(m[1]) >= 0 : false; }
+
   function init() {
     /* Skip on /seminar/ itself to avoid redundancy */
     var path = location.pathname.replace(/index\.html?$/, '');
-    if (path === '/seminar/' || path === '/en/seminar/' || path.indexOf('/seminar/gift/') === 0 || path.indexOf('/library/qa/') === 0 || path.indexOf('/bearsay/') === 0) return;
+    if (path === '/seminar/' || path === '/en/seminar/' || path.indexOf('/seminar/gift/') === 0 || path.indexOf('/bearsay/') === 0 || isQaParenting(path)) return;
 
     /* Dismissed? */
     try {
@@ -427,13 +431,16 @@
     });
   }
 
+  var QA_PARENTING2 = ['addressing-people-in-taiwan','afraid-of-doctor-shots','afraid-of-the-dark','ai-speaking-practice-safe-for-kids','ai-voice-vs-live-conversation','app-guarantee-claims-parents-check','app-time-and-screen-time-for-kids','bearsay','bedtime-reading-routine','bilingual-children-language-delay','bilingual-picture-books','body-safety-for-kids','career-awareness-kids','check-pronunciation-with-moe-dictionary','child-own-account-or-parent-account','child-voice-recording-personal-data','daily-practice-spaced-review','dialogic-reading-at-home','dinosaur-loving-kids','early-math-picture-books','ebooks-vs-print-books-kids','feelings-picture-books','gift-from-grandparents','guoyu-huayu-zhongwen-putonghua','home-bookshelf-for-kids','instagram-age-13-kids-daily-word','kids-asking-why','kids-in-app-purchase-refund-taiwan','kids-learning-app-privacy-checklist','kids-lying-honesty','kids-who-cant-sit-still-reading','kids-who-dont-like-reading','kuai-vs-yuan-money','learn-language-from-video','library-card-for-kids','mandarin-measure-words-basics','mandarin-tones-zhuyin-marks','minguo-year-conversion','mixing-languages-at-home','new-immigrant-family-reading','new-sibling-preparation','non-native-parent-teach-mandarin','overseas-family-data-across-borders','overseas-kids-learn-mandarin-resources','picture-books-by-age','polite-phrases-sorry-excuse-me','potty-training-picture-books','practice-speaking-at-home','read-aloud-voice-tips','reading-same-book-again','screen-time-under-5','self-care-skills-picture-books','separation-anxiety-preschool','sharing-kids-photos-online','sibling-conflicts','taiwan-baby-milestone-customs','taiwan-festivals-for-kids','taiwan-native-animals-for-kids','taiwan-place-name-romanization','taiwan-themed-picture-book','taiwanese-taigi-or-mandarin','talking-about-death-with-kids','vehicles-loving-kids','when-to-start-second-language','world-map-for-kids','yi-bu-tone-change','zhuyin-or-pinyin-for-kids','zhuyin-picture-book'];
+  function isQaParentingPath(path) { var m = path.match(/^\/library\/qa\/([^/]+)\//); return m ? QA_PARENTING2.indexOf(m[1]) >= 0 : false; }
+
   function isEnglish() {
     return (document.documentElement.getAttribute('lang') || '').toLowerCase().indexOf('en') === 0;
   }
 
   function shouldShow() {
     var path = location.pathname.replace(/index\.html?$/, '');
-    if (path === '/seminar/' || path === '/en/seminar/' || path === '/book/' || path === '/book/en/' || path.indexOf('/seminar/gift/') === 0 || path === '/webinar-kit/' || path === '/coach/' || path === '/coach' || path.indexOf('/library/qa/') === 0 || path.indexOf('/bearsay/') === 0) return false; /* skip on parenting/children content (non-target audience) */
+    if (path === '/seminar/' || path === '/en/seminar/' || path === '/book/' || path === '/book/en/' || path.indexOf('/seminar/gift/') === 0 || path === '/webinar-kit/' || path === '/coach/' || path === '/coach' || path.indexOf('/bearsay/') === 0 || isQaParentingPath(path)) return false; /* skip on parenting/children content (non-target audience) */
     try {
       var val = localStorage.getItem(DISMISSED_KEY);
       if (val && Date.now() < parseInt(val, 10)) return false;

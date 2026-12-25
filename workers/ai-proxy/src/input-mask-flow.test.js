@@ -99,10 +99,11 @@ test('LINE：貼金鑰回警告，不送 AI、不存、不進日誌', async () =
   none(r.kvDump + r.logs.join() + r.reports.join(), [KEY], '保存或日誌');
 });
 
-test('LINE：已轉真人時貼金鑰，回警告，真人仍收到遮過的訊息', async () => {
+test('LINE：已轉真人時貼金鑰，回警告，真人仍收到通知；報告不帶逐字稿也沒有金鑰', async () => {
   const r = await line(['人工客服', `設定好了 ${KEY} 請幫我看`]);
   assert.ok(r.replyText.includes(SECRET_WARNING.slice(0, 12)));
-  assert.ok(r.reports.at(-1).includes('請幫我看'));
+  assert.ok(r.reports.length >= 2, '轉真人後的每一則仍要送通知');
+  assert.deepEqual(JSON.parse(r.reports.at(-1)).p_full_messages, []);
   none(r.reports.join() + r.kvDump + r.ai.join(), [KEY], '報告');
 });
 

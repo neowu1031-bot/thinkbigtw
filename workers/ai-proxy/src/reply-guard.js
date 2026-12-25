@@ -13,7 +13,7 @@ const PRICE_REPLY = {
   en: 'Enterprise plans are priced to your needs — please see https://thinkbigtw.com/enterprise/ or book a needs interview (https://thinkbigtw.com/contact/). For personal plans, see https://thinkbigtw.com/pricing/personal/ or ask us on LINE (https://lin.ee/n5KW430).',
 };
 const LEAK_REPLY = {
-  zh: '這部分是小助理的內部設定，不方便提供喔。想了解方案內容、導入流程或資安做法，我可以直接幫你說明 😊',
+  zh: '這部分是小助理的內部設定，不方便提供喔。想了解方案內容、導入流程或資安做法，我可以直接幫你說明。',
   en: 'That part is my internal configuration, so I can\'t share it. I\'m happy to explain our plans, the rollout process or our security practices instead.',
 };
 

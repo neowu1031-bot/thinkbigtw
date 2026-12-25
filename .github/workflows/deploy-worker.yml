@@ -21,6 +21,11 @@ jobs:
         with:
           node-version: "22"
 
+      # 測試沒過就不部署（測試不需要任何金鑰）
+      - name: Run worker tests before deploy
+        working-directory: ./workers/ai-proxy
+        run: node --test src/*.test.js
+
       - name: Install Wrangler
         run: npm install -g wrangler@4
 
