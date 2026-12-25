@@ -5826,9 +5826,9 @@ Field notes written from our own deployment experience. One issue per week — t
 
 December 26, 2026 · AI Deployment Field Notes
 
-## Meeting AI tools claim "local-first, no bot": does your data really stay local?
+## Meeting AI tools claim “local-first, no bot”: does your data really stay local?
 
-"Local-first" does not mean the whole product runs locally. Trace each of the three stages.](https://thinkbigtw.com/en/news/meeting-ai-local-first-data-path-20261226/)
+“Local-first” does not mean the whole product runs locally. Trace each of the three stages.](https://thinkbigtw.com/en/news/meeting-ai-local-first-data-path-20261226/)
 [Issue 040
 
 December 24, 2026 · AI Deployment Field Notes
@@ -42758,7 +42758,7 @@ BIG 是 Think BIG 用 AI 生成的虛擬人物，不對應任何真實人物。�
 
 URL: https://thinkbigtw.com/en/news/meeting-ai-local-first-data-path-20261226/
 
-# Meeting AI tools claim "local-first, no bot": does your data really stay local? | Think BIG NEWS
+# Meeting AI tools claim “local-first, no bot”: does your data really stay local? | Think BIG NEWS
 
 [← Think BIG NEWS](https://thinkbigtw.com/en/news/)
 
@@ -42769,7 +42769,7 @@ THINKBIGTW.COM
 
 NEWS
 
-AI 導入實測手記
+AI Deployment Field Notes
 
 December 26, 2026 · Saturday
 ·
@@ -42779,17 +42779,17 @@ Issue 041
 
 Data Path · Local-First · Pre-Adoption Checklist
 
-## Meeting AI tools claim "local-first, no bot": does your data really stay local?
+## Meeting AI tools claim “local-first, no bot”: does your data really stay local?
 
-Think BIG Media  |  December 26, 2026
+Think BIG Media  |  December 26, 2026
 
-"Local-first" and "no bot" are easy to hear as "nothing leaves your machine." Meeting note tools actually have three stages: recording, transcript, and summary. Where each stage is stored, who processes it, and whether it crosses the network can vary independently. Tracing all three paths before you adopt a tool is more reliable than trusting the marketing language.
+“Local-first” and “no bot” are easy to hear as “nothing leaves your machine.” Meeting note tools actually have three stages: recording, transcript, and summary. Where each stage is stored, who processes it, and whether it crosses the network can vary independently. Tracing all three paths before you adopt a tool is more reliable than trusting the marketing language.
 
 (The facts in this article come from the self-description on the GitHub page of one open-source meeting notes project. We have not installed or tested it; every detail here is what the project itself says. The project may update its documentation, so the original page governs. Facts checked December 20, 2026; transcription details re-checked December 26, 2026. To avoid misleading anyone, this article does not compare, recommend, or rate the safety of this tool. The project link is in the sources section for your own review.)
 
-## One.  What the docs say: "local" covers different things in different stages
+## One.  What the docs say: “local” covers different things in different stages
 
-The project describes itself as a "local-first, open-source meeting AI notepad." Reading the page carefully, the description varies by stage: [1]
+The project describes itself as a “local-first, open-source meeting AI notepad.” Reading the page carefully, the description varies by stage: [1]
 
 - Storage:  Notes and transcripts are stored in a local database; recordings are local files. Local recording and note-taking require no account.
 
@@ -42797,17 +42797,17 @@ The project describes itself as a "local-first, open-source meeting AI notepad."
 
 - Summary and chat:  Can be connected to a local model service, or you can supply your own API key to an external service. A hosted path is also available, in which case content is processed by a cloud model.
 
-- What the page says goes to the vendor's servers:  If you use web search in an authenticated session, the query goes to the vendor's hosted service. When you share notes, the title, meeting time, participants, and summary are sent; audio is included only if you explicitly opt in to sharing it.
+- What the page says goes to the vendor’s servers:  If you use web search in an authenticated session, the query goes to the vendor’s hosted service. When you share notes, the title, meeting time, participants, and summary are sent; audio is included only if you explicitly opt in to sharing it.
 
 - Paid features:  Hosted AI, encrypted cloud sync, and sharing are part of the paid tier.
 
-The point is not whether this tool is good or bad. It is that in one product, under one "local-first" label, the recording, transcript, and summary can each take a different path. Which path your data takes depends on which settings you choose. [1]
+The point is not whether this tool is good or bad. It is that in one product, under one “local-first” label, the recording, transcript, and summary can each take a different path.  Which path your data takes depends on which settings you choose. [1]
 
 ## Two.  What to make of this
 
-The project's own account.  It clearly states which parts stay local and which parts may be sent out. That is an honest disclosure. This is based on the documentation; we have not verified actual behavior and have not done packet inspection. [1]
+The project’s own account.  It clearly states which parts stay local and which parts may be sent out. That is an honest disclosure. This is based on the documentation; we have not verified actual behavior and have not done packet inspection. [1]
 
-Where users commonly get confused.  "No bot" means the tool does not add a bot participant to your meeting call to record it. It does not mean the summary bypasses the cloud. "Local storage" means where the files are saved, not that every subsequent processing step runs locally. These are our own readings, not claims the project makes.
+Where users commonly get confused.  “No bot” means the tool does not add a bot participant to your meeting call to record it. It does not mean the summary bypasses the cloud. “Local storage” means where the files are saved, not that every subsequent processing step runs locally. These are our own readings, not claims the project makes.
 
 Something to watch.  Open-source projects commonly have a community edition and a commercial edition with different features. The page describes the community edition as MIT-licensed, with some enterprise components under a commercial license. Before using it, confirm which edition you are running and which features belong to which edition. [1]
 
@@ -42821,7 +42821,7 @@ These are general points we have put together as recommendations. They do not de
 
 2. Look at the settings, not just the product name.  In the same product, different switches send data to different places. When you adopt a tool, screenshot your actual settings; every time you change them, run the check again.
 
-3. Look at the defaults, not just the capabilities.  "Can run fully local" and "defaults to fully local" are different things. If the default is cloud, data leaves your machine whenever nobody changes the setting.
+3. Look at the defaults, not just the capabilities.  “Can run fully local” and “defaults to fully local” are different things. If the default is cloud, data leaves your machine whenever nobody changes the setting.
 
 4. Assign someone to confirm and keep a record.  Name one person who confirms the data paths before adoption, re-confirms after every version update or settings change, and writes down the date.
 
@@ -42831,50 +42831,53 @@ Fill in one copy for each meeting note tool you are considering. The table is a 
 
 Stage Where stored Who processes it Does it cross the network? Your setting Confirmed by & date
 Recording
+
 Transcript
+
 Summary and chat
+
 Sharing and sync features
 
 Three working rules:
 
-- Every cell needs a source.  Write down which documentation page or settings screen you checked, not "I heard."
+- Every cell needs a source.  Write down which documentation page or settings screen you checked, not “I heard.”
 
-- "Unknown" is a valid answer.  If you cannot fill a cell, mark it unknown and do not guess. Do not use the tool for real meetings until unknowns are resolved.
+- “Unknown” is a valid answer.  If you cannot fill a cell, mark it unknown and do not guess. Do not use the tool for real meetings until unknowns are resolved.
 
 - Test with non-sensitive content first.  For meetings involving customer data, personnel matters, or financial details, run a trial with a non-sensitive meeting before deciding whether to proceed.
 
-In one line: "Local" describes one stage at a time, not the whole product. Confirm each stage separately.
+In one line: “Local” describes one stage at a time, not the whole product. Confirm each stage separately.
 
-Editor's note · How Think BIG works: tracing data paths in three stages
+Editor’s note · How Think BIG works: tracing data paths in three stages
 
-(This is Think BIG's own practice position, separate from the reporting above.)
+(This is Think BIG’s own practice position, separate from the reporting above.)
 
-Think BIG's position is that before adopting any AI tool that handles meeting content, you should confirm the data path for each of the three stages — recording, transcript, and summary — and document both the findings and the settings in use at the time. When content includes personal data, run a trial with non-sensitive material first.
+Think BIG’s position is that before adopting any AI tool that handles meeting content, you should confirm the data path for each of the three stages — recording, transcript, and summary — and document both the findings and the settings in use at the time. When content includes personal data, run a trial with non-sensitive material first.
 
 This is only part of what we do, and other processes can be tailored to your needs.
 
 ### Frequently Asked Questions
 
-Q1: Does "local storage" mean my meeting content never leaves my computer?
+Q1: Does “local storage” mean my meeting content never leaves my computer?
 Not necessarily. Storage location is only one of the three stages. Transcription and summarization may run locally or be sent to a cloud service, depending on which settings you choose. [1]
-Q2: What does "no bot" mean?
+Q2: What does “no bot” mean?
 It usually means the tool does not add a bot participant to your meeting call to record it. Where your data goes after recording is a separate question.
 Q3: Are open-source tools safer?
 Open source lets you inspect the code, but that does not mean data cannot leave your machine, nor that your settings are correct. Safety depends on your actual configuration and the resulting data paths.
 Q4: We have no technical staff. How do we check?
-Use the checklist above. For each cell, find the tool's documentation or settings screen. Fill in what you find; mark anything you cannot determine as "unknown" and ask the vendor for a written answer.
+Use the checklist above. For each cell, find the tool’s documentation or settings screen. Fill in what you find; mark anything you cannot determine as “unknown” and ask the vendor for a written answer.
 Q5: Can we use these tools for meetings containing personal data or client secrets?
-Confirm all three data paths meet your requirements first, and run a trial with non-sensitive meeting content before committing. For anything involving personal data, follow applicable privacy law and your company's policies; consult legal counsel or a compliance adviser if needed.
+Confirm all three data paths meet your requirements first, and run a trial with non-sensitive meeting content before committing. For anything involving personal data, follow applicable privacy law and your company’s policies; consult legal counsel or a compliance adviser if needed.
 
 Sources
     Facts checked: 2026-12-20; transcription details re-checked 2026-12-26. Descriptions are as stated on the source page; the original governs.
 
     [1] fastrepl / anarlog, GitHub project README (project self-description; we have not installed or tested it). [github.com/fastrepl/anarlog](https://github.com/fastrepl/anarlog)
 
-The "our notes," suggestions, and editor's note reflect Think BIG's own practice views and are not industry statistics or evidence of client results.
+The “our notes,” suggestions, and editor’s note reflect Think BIG’s own practice views and are not industry statistics or evidence of client results.
 
-THINK BIG NEWS   ·  AI Deployment Field Notes
-    Think BIG, Make it Real!　大想成業有限公司
+THINK BIG NEWS   ·  AI Deployment Field Notes
+    Think BIG, Make it Real!
 
 ---
 
@@ -42903,13 +42906,13 @@ AI 導入實測手記
 
 ## 會議錄音 AI 標榜「本機存放、免機器人」，資料真的都不出去嗎？
 
-Think BIG 自媒體部  |  2026 年 12 月 26 日
+Think BIG 自媒體部  |  2026 年 12 月 26 日
 
 「本機優先」「不加機器人」聽起來像資料都留在你的電腦。但會議記錄 AI 其實有三個環節：錄音、逐字稿、摘要。每個環節存哪、誰處理、有沒有出網路，可能各走各的路。導入前把三條線各畫一次，比相信宣傳詞可靠。
 
 （本文事實取自一個開源會議筆記專案 GitHub 頁面上的自我說明，我們沒有安裝、沒有實測，所有描述都是「專案自己說的」。專案內容會更新，以原頁為準。查核日期 2026 年 12 月 20 日，轉錄方式於 12 月 26 日重新核對。為避免誤導，本文不評比、不推薦、不評斷哪個比較安全，專案連結放在來源欄供自行查閱。）
 
-## 一  現象：同一句「本機」，涵蓋的範圍不一樣
+## 一 現象：同一句「本機」，涵蓋的範圍不一樣
 
 這個專案的說明頁，把自己定位成「本機優先、開源的會議 AI 筆記」。細讀內容，會發現它對不同環節的說法並不相同：[1]
 
@@ -42923,9 +42926,9 @@ Think BIG 自媒體部  |  2026 年 12 月 26 日
 
 - 付費功能：  託管 AI、加密雲端同步與分享屬付費版。
 
-重點不在它做得好不好，而在於：同一個產品、同一句「本機優先」，錄音、逐字稿、摘要可以走完全不同的路。你選哪個設定，資料就走哪條路。[1]
+重點不在它做得好不好，而在於：同一個產品、同一句「本機優先」，錄音、逐字稿、摘要可以走完全不同的路。  你選哪個設定，資料就走哪條路。[1]
 
-## 二  各方評價
+## 二 各方評價
 
 專案自己的說法。  它清楚寫了哪些在本機、哪些會送出，這部分有誠實揭露。這是文件自述，我們沒有驗證實際行為，也沒有做封包檢查。[1]
 
@@ -42947,14 +42950,17 @@ Think BIG 自媒體部  |  2026 年 12 月 26 日
 
 4. 要有人負責確認，並留下紀錄。  指定一個人，導入前確認、換版本或換設定後重確認，寫下確認日期。
 
-## 四  我們的建議：導入前檢查表
+## 四 我們的建議：導入前檢查表
 
 每個要導入的會議記錄工具填一份。表內為示意格式，欄位請依你的工具填寫。
 
 環節 存放位置 誰處理 有沒有出網路 你用的設定 確認人與日期
 錄音檔
+
 逐字稿
+
 摘要與對話
+
 分享、同步功能
 
 填表時，遵守三個原則：
@@ -42991,11 +42997,11 @@ Q5：含個資或客戶機密的會議，可以用嗎？
 參考來源
     查核日期：2026-12-20（轉錄方式 2026-12-26 重新核對）。中文為本文摘譯，以原文為準。
 
-    [1] fastrepl／anarlog，GitHub 專案說明頁（README，專案自述；我們沒有安裝或實測）。[github.com/fastrepl/anarlog](https://github.com/fastrepl/anarlog)
+    [1] fastrepl／anarlog，GitHub 專案說明頁（README，專案自述；我們沒有安裝或實測）。 [github.com/fastrepl/anarlog](https://github.com/fastrepl/anarlog)
 
 本文「我們的心得」、建議與編按為 Think BIG 的實作觀點，不作為產業統計或客戶成效證據。
 
-THINK BIG NEWS   ·  AI 導入實測手記
+THINK BIG NEWS   ·  AI 導入實測手記
     Think BIG, Make it Real!　大想成業有限公司
 
 ---
