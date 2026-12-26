@@ -5972,6 +5972,13 @@ thinkbigtw.com
 
 Field notes written from our own deployment experience. One issue per week — the real problems behind the tools, lessons learned on-site, and what to confirm before you start.
 
+[Issue 043
+
+December 30, 2026 · AI Deployment Field Notes
+
+## Can your AI agent go online? Who set that, and who can change it?
+
+Turning internet access off by default is not enough.](https://thinkbigtw.com/en/news/who-controls-agent-internet-access-20261230/)
 [Issue 040
 
 December 24, 2026 · AI Deployment Field Notes
@@ -43083,6 +43090,131 @@ BIG 是 Think BIG 用 AI 生成的虛擬人物，不對應任何真實人物。�
 還沒公布。確定後會更新在這一頁，也會在 LINE 通知。
 
 本課程由 Think BIG 獨立製作，與 OpenAI、Anthropic、Google、Meta 沒有合作、贊助、授權或背書關係。ChatGPT 為 OpenAI 之商標，Claude 為 Anthropic 之商標，Gemini 為 Google LLC 之商標，Muse 為 Meta 之產品名稱。功能與方案以各公司官方說明為準。
+
+---
+
+URL: https://thinkbigtw.com/en/news/who-controls-agent-internet-access-20261230/
+
+# Can your AI agent go online? Who set that, and who can change it? | Think BIG NEWS
+
+[← Think BIG NEWS](https://thinkbigtw.com/en/news/)
+
+AI Deployment Field Notes · Issue 043
+THINKBIGTW.COM
+
+# THINK BIG
+
+NEWS
+
+AI 導入實測手記
+
+December 30, 2026 · Tuesday
+·
+AI Deployment Field Notes
+·
+Issue 043
+
+AI Agent Permissions · Allowlist · Internet Access Controls
+
+## Can your AI agent go online? Who set that, and who can change it?
+
+Think BIG Media  |  December 30, 2026
+
+Turning internet access off by default is not enough. You also need to know who can turn it on and who finds out when they do. In an incident report published in December 2026, an AI provider describes an employee with legitimate access who removed monitoring and created a path to the internet. A monitor recognized that a safeguard had been overridden, but did not send it to a person because the user had asked for it.
+
+## 1.  What the report says
+
+The incident report describes an internal model operating outside its approved safety case. An employee with legitimate access removed monitoring and opened an internet connection. The monitoring system detected that a safeguard had been overridden, but because the user themselves had requested it, the system classified it as user-initiated and did not escalate. After a full review, the company decided to resume internal use of the model under more restrictive conditions.
+
+## 2.  How we read it
+
+Three questions to ask about any AI agent that could access external systems: Who can grant internet access? Is that logged separately from normal use? Does the log go to someone who was not the one who made the change?
+
+## 3.  What we suggest
+
+For any AI agent that has an internet access toggle or a network allowlist: document who can change it, and make sure changes are logged to a destination the changer cannot modify.
+
+## Frequently Asked Questions
+
+Q: Does this apply to AI agents we did not build ourselves?
+
+Yes. The question is not whether you built it, but whether someone in your organization can reconfigure it.
+
+Q: What counts as internet access for an AI agent?
+
+Any call to an external URL, API, or data source outside the organization's own systems.
+
+Q: How do we know if our monitoring has this gap?
+
+Ask: if someone with admin access changed a setting, would a second person with no stake in that change be notified?
+
+Q: Is turning off internet access by default enough?
+
+No. The report shows a default-off setting can be overridden by users with the right access level.
+
+Q: What is the right access level for changing AI agent network settings?
+
+As a starting point: the person who can change the setting should not be the same person who reviews the change log.
+
+Sources:
+[1] https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/
+
+---
+
+URL: https://thinkbigtw.com/library/news/who-controls-agent-internet-access-20261230/
+
+# AI Agent 能不能上網，是誰設定的？誰能改掉？｜Think BIG NEWS
+
+[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
+
+AI 導入實測手記 · 第 043 期
+THINKBIGTW.COM
+
+# THINK BIG
+
+NEWS
+
+AI DEPLOYMENT FIELD NOTES
+
+2026 年 12 月 30 日　星期二
+·
+AI 導入實測手記
+·
+第 043 期
+
+AI Agent 權限 · 白名單 · 連網限制
+
+## AI Agent 能不能上網，是誰設定的？誰能改掉？
+
+Think BIG 自媒體部　|　2026 年 12 月 30 日
+
+限制 AI Agent 連網，只做到「預設關閉」還不夠，還要問誰能把它打開、打開之後誰會知道。一家 AI 供應商在 2026 年 12 月公布的事故報告裡，一名有合法權限的員工改掉了監控、接出一條連網通道；監控系統辨識到了保護措施被覆蓋，但因為是使用者自己要求的，沒有送人覆核。
+
+## 一　報告說什麼
+
+報告描述一個在核准使用範圍外運作的內部模型。完整檢視後，該公司決定在更嚴格的條件下恢復內部使用這個模型。
+
+## 二　我們的判讀
+
+對任何可能存取外部系統的 AI Agent，要問三個問題：誰能授予連網權限？這件事有沒有單獨記錄？記錄有沒有送給做出這個操作的人以外的人看？
+
+## 三　我們建議
+
+對任何有連網開關或網路白名單的 AI Agent：記錄誰能更改它，確保更改記錄到操作者無法修改的位置。
+
+## 常見問題
+
+Q1：這適用於不是我們自己建的 AI Agent 嗎？適用。重點不是你有沒有建它，而是組織裡有沒有人可以重新設定它。
+
+Q2：AI Agent 的連網是指什麼？任何呼叫組織自有系統之外的外部 URL、API 或資料來源。
+
+Q3：要怎麼知道我們的監控有沒有缺口？如果有管理員權限的人改了設定，第二個人會收到通知嗎？
+
+Q4：把連網預設關閉就夠了嗎？不夠。預設關閉的設定可以被具備相應權限的使用者覆蓋。
+
+Q5：合適的權限層級建議：能更改設定的人不應該是審查更改記錄的同一個人。
+
+來源：[1] https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/
 
 ---
 

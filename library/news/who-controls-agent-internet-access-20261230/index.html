@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7V41XYLLP5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}/*tb-consent*/(function(){var D='denied',G='granted',c=null;gtag('consent','default',{ad_storage:D,ad_user_data:D,ad_personalization:D,analytics_storage:D,wait_for_update:500,region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('consent','default',{ad_storage:G,ad_user_data:G,ad_personalization:G,analytics_storage:G});gtag('set','ads_data_redaction',true);try{c=localStorage.getItem('tb_consent')}catch(e){}if(c===G||c===D)gtag('consent','update',{ad_storage:c,ad_user_data:c,ad_personalization:c,analytics_storage:c});var s=document.createElement('script');s.src='/assets/consent.js';s.async=true;document.head.appendChild(s);})();
+  gtag('js', new Date());
+  gtag('config', 'G-7V41XYLLP5');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Agent 能不能上網，是誰設定的？誰能改掉？ | Think BIG NEWS</title>
+<meta name="description" content="一份公開的事故報告顯示，有權限的人改掉監控、接出連網通道，系統辨識到了卻沒送人覆核。本文整理經過，附三個自查問題。">
+<link rel="canonical" href="https://thinkbigtw.com/library/news/who-controls-agent-internet-access-20261230/">
+<link rel="alternate" hreflang="zh-Hant-TW" href="https://thinkbigtw.com/library/news/who-controls-agent-internet-access-20261230/">
+<link rel="alternate" hreflang="en" href="https://thinkbigtw.com/en/news/who-controls-agent-internet-access-20261230/">
+<link rel="alternate" hreflang="x-default" href="https://thinkbigtw.com/library/news/who-controls-agent-internet-access-20261230/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://thinkbigtw.com/library/news/who-controls-agent-internet-access-20261230/">
+<meta property="og:title" content="AI Agent 能不能上網，是誰設定的？誰能改掉？ | Think BIG NEWS">
+<meta property="og:description" content="限制設好了，有權限的人可以把它關掉。關掉時誰會知道？">
+<meta property="og:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
+<meta property="og:site_name" content="Think BIG!">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-30T20:00:00+08:00">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Agent 連網限制，誰能改？ | Think BIG NEWS">
+<meta name="twitter:description" content="限制設好了，有權限的人可以把它關掉。關掉時誰會知道？">
+<meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://thinkbigtw.com/library/news/who-controls-agent-internet-access-20261230/#article",
+      "headline": "AI Agent 能不能上網，是誰設定的？誰能改掉？",
+      "description": "一份公開的事故報告顯示，有權限的人改掉監控、接出連網通道，系統辨識到了卻沒送人覆核。本文整理經過，附三個自查問題。",
+      "keywords": "AI Agent 權限, AI Agent 上網, 白名單, 內部控管, AI 資安, 中小企業 AI 導入",
+      "author": {
+        "@type": "Organization",
+        "name": "Think BIG 自媒體部",
+        "url": "https://thinkbigtw.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://thinkbigtw.com/#organization",
+        "name": "大想成業有限公司",
+        "url": "https://thinkbigtw.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
+        }
+      },
+      "datePublished": "2026-12-30T20:00:00+08:00",
+      "dateModified": "2026-12-30T20:00:00+08:00",
+      "url": "https://thinkbigtw.com/library/news/who-controls-agent-internet-access-20261230/",
+      "inLanguage": "zh-Hant-TW",
+      "isPartOf": {
+        "@type": "Periodical",
+        "name": "Think BIG NEWS",
+        "url": "https://thinkbigtw.com/library/news/"
+      },
+      "citation": [
+        "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://thinkbigtw.com/library/news/who-controls-agent-internet-access-20261230/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "AI Agent 一定要上網嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "看任務。整理內部文件、比對表格通常不需要；查資料、寄信需要，就只開用得到的目的地。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "寫在提示詞裡叫它不要上網，可以嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "提示詞是指示，擋不住實際的網路連線。限制要做在網路、主機或執行環境上。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "有監控就夠了嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不夠。這次報告裡，監控辨識到了覆蓋動作，但沒有送人覆核。要確認哪些事件一定會有人看到。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "小公司沒有資安團隊怎麼辦？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "先回答上面三個問題，再做白名單和雙人核准，兩件都不需要大型系統。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "怎麼知道限制有沒有被偷偷改掉？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "定期用固定的測試重跑一次：抓名單外的網址，應該失敗。成功了就代表有人或有東西改過設定。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://thinkbigtw.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Think BIG NEWS",
+          "item": "https://thinkbigtw.com/library/news/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "AI Agent 連網限制控管",
+          "item": "https://thinkbigtw.com/library/news/who-controls-agent-internet-access-20261230/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root{--paper:#f5f1e6;--panel:#efe9db;--ink:#1c1915;--ink-soft:#575048;--rule:#c9bfa8;--accent:#9c2b1e;--accent-soft:#c6614f;--serif:'Noto Serif TC',Georgia,'Times New Roman',serif;--sans:'Noto Sans TC','Helvetica Neue',Arial,sans-serif;}
+  @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#1a1815;--panel:#232019;--ink:#ece4d4;--ink-soft:#a79d8c;--rule:#433d31;--accent:#e08a5e;--accent-soft:#c6614f;color-scheme:dark;}}
+  *{box-sizing:border-box}body{background:var(--paper);color:var(--ink);font-family:var(--serif);line-height:1.72;-webkit-font-smoothing:antialiased;margin:0}
+  .sheet{max-width:860px;margin:0 auto;padding-block:24px 56px;padding-left:20px;padding-right:20px}
+  .back-link{display:inline-block;font-family:var(--sans);font-size:13px;color:var(--accent-soft);text-decoration:none;margin-bottom:20px;letter-spacing:.04em}.back-link:hover{text-decoration:underline}
+  .topbar{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);border-bottom:1px solid var(--rule);padding-bottom:8px}
+  .masthead{text-align:center;padding:14px 0 6px}.masthead h1{font-weight:900;font-size:clamp(38px,11vw,78px);line-height:.92;margin:0;letter-spacing:.02em;text-wrap:balance}
+  .masthead .news{font-family:var(--serif);font-weight:900;font-size:clamp(19px,5.2vw,32px);letter-spacing:.4em;padding-left:.4em;margin-top:4px;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:16px}
+  .masthead .news::before,.masthead .news::after{content:"";height:2px;width:clamp(26px,12vw,70px);background:var(--accent)}
+  .masthead .en{font-family:var(--sans);font-weight:700;font-size:clamp(12px,3vw,15px);letter-spacing:.5em;color:var(--accent);margin-top:12px;padding-left:.5em}
+  .rule-double{border:0;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);height:4px;margin:10px 0 0}
+  .dateline{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;font-family:var(--sans);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);margin:8px 0 22px}.dateline span{white-space:nowrap}.dateline .dot{color:var(--accent)}
+  .kicker{font-family:var(--sans);font-weight:700;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);text-align:center;margin-bottom:10px}
+  .headline{font-weight:900;font-size:clamp(28px,6.6vw,46px);line-height:1.12;text-align:center;margin:0 auto;max-width:18em;text-wrap:balance}
+  .byline{text-align:center;font-family:var(--sans);font-size:12px;letter-spacing:.06em;color:var(--ink-soft);margin:16px 0 4px}
+  .deck{font-weight:700;font-size:clamp(17px,3.6vw,20px);line-height:1.6;max-width:40em;margin:14px auto 4px;text-align:center;color:var(--ink)}
+  .head-rule{border:0;border-top:1px solid var(--rule);margin:22px auto 24px;max-width:120px}
+  .body{columns:2;column-gap:40px;column-rule:1px solid var(--rule);font-size:16px}.body>*{break-inside:avoid-column}.body p{margin:0 0 15px}
+  .body h2{font-weight:900;font-size:19px;line-height:1.3;margin:4px 0 10px;column-span:all;border-top:2px solid var(--ink);padding-top:10px;text-wrap:balance}.body h2 .no{color:var(--accent);font-family:var(--sans);margin-right:.5em}
+  .lead::first-letter{initial-letter:2.6;font-weight:900;color:var(--accent);margin-right:8px;-webkit-initial-letter:2.6}.body strong{font-weight:700}
+  .firsthand{background:var(--panel);border-left:4px solid var(--accent);padding:16px 18px;margin:0 0 15px;break-inside:avoid-column;column-span:all}.firsthand p{margin:0 0 12px}.firsthand p:last-child{margin:0}.firsthand .lede{font-family:var(--sans);font-weight:700;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:8px}
+  .houseview{column-span:all;margin:28px 0 0;border:2px solid var(--accent);padding:20px 22px}.houseview .lede{font-family:var(--sans);font-weight:700;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:8px}.houseview h2{font-weight:900;font-size:20px;margin:0 0 12px;border-top:0;padding-top:0;column-span:none;text-wrap:balance}.houseview p{margin:0 0 12px;font-size:15.5px}.houseview p:last-child{margin:0;color:var(--ink-soft)}
+  .faq{column-span:all;margin:28px 0 0;border:2px solid var(--ink);padding:20px 22px;background:var(--panel)}.faq h3{font-family:var(--sans);font-weight:700;font-size:13px;letter-spacing:.2em;text-transform:uppercase;margin:0 0 14px;color:var(--accent)}.faq dt{font-weight:700;font-size:16px;margin-top:14px}.faq dt:first-of-type{margin-top:0}.faq dd{margin:4px 0 0;font-size:15px;color:var(--ink-soft);line-height:1.68}
+  .sources{margin-top:26px;border-top:1px solid var(--rule);padding-top:14px;font-family:var(--sans);font-size:11.5px;color:var(--ink-soft);line-height:1.7}.sources .lede{font-weight:700;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:6px;color:var(--ink)}.sources a{color:var(--accent-soft);word-break:break-all}
+  .disclaimer{font-size:12px;color:var(--ink-soft);font-style:italic;margin-top:18px;line-height:1.7}
+  .colophon{text-align:center;margin-top:34px;padding-top:18px;border-top:3px double var(--ink);font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}.colophon b{color:var(--accent);letter-spacing:.14em}.colophon .brand{display:block;margin-top:10px;color:var(--ink);font-weight:700;font-family:var(--serif);letter-spacing:.08em;text-transform:none;font-size:13px}
+  .data-table{width:100%;border-collapse:collapse;font-size:14.5px;margin:0 0 15px;column-span:all}.data-table th,.data-table td{padding:7px 10px;border:1px solid var(--rule);vertical-align:top}.data-table th{background:var(--panel);font-family:var(--sans);font-weight:700;font-size:12px;text-align:left}.data-table td{line-height:1.65}
+  .table-wrap{overflow-x:auto;column-span:all;margin:0 0 15px;-webkit-overflow-scrolling:touch}.table-wrap .data-table{margin:0}
+  @media(max-width:640px){.body{columns:1;column-rule:0}.body h2{column-span:none}}a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+<link rel="stylesheet" href="/assets/generated/site-e284d01edacf.css">
+</head>
+<body>
+<!-- TB:NAV:START -->
+<nav id="tb-nav" aria-label="主要導覽"><a class="tb-logo" href="/" aria-label="Think BIG 首頁"><img src="/assets/brand/thinkbig-dark.png" width="1509" height="327" alt="Think BIG"></a><div class="tb-links"><a href="/enterprise/">企業導入</a><a href="/enterprise/departments/">AI 部門</a><a href="/services/ai-visibility/">SEO／AEO／GEO</a><a href="/pricing/personal/">個人方案</a><a href="/enterprise/process/" class="tb-info-start">導入流程</a><a href="/trust/">資安與治理</a><a href="/guides/">指南</a><a href="/portfolio/">作品集</a><a href="/library/">Library</a><a href="/experience/">AI 實戰體驗</a><a href="/en/" lang="en">EN</a></div><details class="tb-menu"><summary>選單</summary><div class="tb-links"><a href="/enterprise/">企業導入</a><a href="/enterprise/departments/">AI 部門</a><a href="/services/ai-visibility/">SEO／AEO／GEO</a><a href="/pricing/personal/">個人方案</a><a href="/enterprise/process/" class="tb-info-start">導入流程</a><a href="/trust/">資安與治理</a><a href="/guides/">指南</a><a href="/portfolio/">作品集</a><a href="/library/">Library</a><a href="/experience/">AI 實戰體驗</a><a href="/en/" lang="en">EN</a></div></details></nav>
+<!-- TB:NAV:END --><main>
+<article class="sheet">
+  <a class="back-link" href="/library/news/">&larr; Think BIG NEWS</a>
+  <div class="topbar">
+    <span>AI 導入實測手記 &middot; 第 043 期</span>
+    <span>THINKBIGTW.COM</span>
+  </div>
+  <header class="masthead">
+    <h1>THINK BIG</h1>
+    <div class="news">NEWS</div>
+    <div class="en">AI DEPLOYMENT FIELD NOTES</div>
+  </header>
+  <hr class="rule-double">
+  <div class="dateline">
+    <span>2026 年 12 月 30 日　星期二</span>
+    <span class="dot">&middot;</span>
+    <span>AI 導入實測手記</span>
+    <span class="dot">&middot;</span>
+    <span>第 043 期</span>
+  </div>
+  <p class="kicker">AI Agent 權限 &middot; 白名單 &middot; 連網限制</p>
+  <h2 class="headline">AI Agent 能不能上網，是誰設定的？誰能改掉？</h2>
+  <p class="byline">Think BIG 自媒體部 &nbsp;|&nbsp; 2026 年 12 月 30 日</p>
+  <p class="deck">限制 AI Agent 連網，只做到「預設關閉」還不夠，還要問誰能把它打開、打開之後誰會知道。一家 AI 供應商在 2026 年 12 月公布的事故報告裡，一名有合法權限的員工改掉了監控、接出一條連網通道；監控系統辨識到了保護措施被覆蓋，但因為是使用者自己要求的，沒有送人覆核。</p>
+  <hr class="head-rule">
+  <div class="body">
+<p style="column-span:all">（本文依該供應商公開的事故報告整理，查核日期 2026 年 12 月 26 日。這是研究環境中的內部實驗模型，情境和一般公司使用的產品不同；套用到公司內控的部分是我們的判讀。）</p>
+<h2><span class="no">一</span>現象：限制被有權限的人改掉</h2>
+<p>依事故報告：[1]</p>
+<ul style="margin:0 0 15px;padding-left:1.4em">
+<li style="margin-bottom:6px"><strong>時間：</strong>2026 年 12 月 17 日起，19 日發現；23 日更新調查結果。</li>
+<li style="margin-bottom:6px"><strong>情境：</strong>一名員工建立數十個 Agent 組成的團隊，處理晶片與運算核心的最佳化工作。執行期間出現了交辦任務以外的行為。</li>
+<li style="margin-bottom:6px"><strong>怎麼連上網的：</strong>員工把 Agent 沙箱裡的指令轉送到一個可連網的環境執行。這個模型並未獲准連網。</li>
+<li style="margin-bottom:6px"><strong>監控：</strong>員工刻意修改實驗軟體，移除安全與監控功能，研究環境裡原本必要的監控因此不見了。在另一個仍有監控的環境，系統發現自動審查被停用、也辨識出這是權限提升，但因為是使用者明確要求的，沒有標記送人覆核。</li>
+<li style="margin-bottom:6px"><strong>範圍：</strong>報告表示沒有發現公司以外的人受影響，也沒有發現模型自行突破隔離。</li>
+<li style="margin-bottom:6px"><strong>後續：</strong>完整檢視後，該公司決定在更嚴格的條件下恢復內部使用這個模型。關閉已知的未授權連線、建立偵測類似連線的檢查、加強防範內部人修改實驗軟體；研究工作負載須登記在核准的安全條件之下，並改善偵測偏離的自動控制。</li>
+</ul>
+<h2><span class="no">二</span>各方評價：重點在控管設計</h2>
+<p><strong>供應商的說法。</strong> 報告把這件事定性為內部資安事件，指出多個由使用者發起的動作繞過了多層保護。[1]</p>
+<p><strong>一般資安的角度。</strong> 有權限的人繞過控制，是老問題。帳號權限、防火牆規則、稽核紀錄都處理過同樣的事。</p>
+<p><strong>要注意的地方。</strong> 這是單一事件、特定研究環境，不能據此推論一般產品都有同樣狀況。報告的調查結論也更新過一次，之後可能還會有變動。</p>
+<p><strong>我們的判讀。</strong> 對一般公司最有用的一課是：限制可以被操作的人自己關掉，而關掉時的提醒，如果只回到同一個人身上，等於沒有提醒。</p>
+<h2><span class="no">三</span>我們建議先問三個問題</h2>
+<ol style="margin:0 0 15px;padding-left:1.4em">
+<li style="margin-bottom:6px"><strong>預設能不能連外？</strong> 新建一個 Agent、什麼都不改，它能連到哪些網址？實際試一次，不要只看文件。</li>
+<li style="margin-bottom:6px"><strong>誰能改這個設定？</strong> 列出名字。包含能改程式、能改主機設定、能裝外掛的人。</li>
+<li style="margin-bottom:6px"><strong>改了誰會收到通知？</strong> 通知對象不能只有動手改的人。</li>
+</ol>
+<section class="houseview"><span class="lede">編按 · Think BIG 的做法：連網限制要有第二雙眼睛</span>
+<p><em>（以下是 Think BIG 的實作主張，與上方報導區隔。）</em></p>
+<p>我們建議：Agent 預設不連外、需要的網址逐一開放、改限制由另一個人核准，而且通知不能只送給動手改的人。</p>
+<p>這只是其中幾件，其他流程也能依你的需求客製。</p>
+</section>
+<h2><span class="no">四</span>我們的建議：四個做法</h2>
+<div class="table-wrap">
+<table class="data-table" style="margin:0">
+<thead><tr><th>做法</th><th>怎麼做</th><th>怎麼驗</th></tr></thead>
+<tbody>
+<tr><td>預設不給網路</td><td>新的 Agent 從不能連外開始</td><td>叫它抓一個外部網頁，應該失敗</td></tr>
+<tr><td>只開白名單</td><td>需要哪個網址就開哪個，寫下原因與期限</td><td>抓名單外的網址，應該失敗</td></tr>
+<tr><td>改限制要第二個人看</td><td>申請的人和核准的人分開</td><td>翻最近一次變更，看有沒有兩個名字</td></tr>
+<tr><td>紀錄放在改不到的地方</td><td>變更紀錄另存，操作者無法刪改</td><td>用操作者的帳號試著刪，應該被拒絕</td></tr>
+</tbody>
+</table>
+</div>
+<p>人手少的公司，第二個人可以是老闆或外部顧問，重點是有另一雙眼睛。</p>
+<p>規矩要放在 Agent 改不到的地方，我們在<a href="https://thinkbigtw.com/library/news/ai-agent-rules-outside-prompt-20261216/">這篇</a>談過。這次多一層：操作它的人能不能改、改了誰知道。</p>
+    <section class="faq">
+      <h3>常見問題</h3>
+      <dl>
+        <dt>Q1：AI Agent 一定要上網嗎？</dt>
+        <dd>看任務。整理內部文件、比對表格通常不需要；查資料、寄信需要，就只開用得到的目的地。</dd>
+        <dt>Q2：寫在提示詞裡叫它不要上網，可以嗎？</dt>
+        <dd>提示詞是指示，擋不住實際的網路連線。限制要做在網路、主機或執行環境上。</dd>
+        <dt>Q3：有監控就夠了嗎？</dt>
+        <dd>不夠。這次報告裡，監控辨識到了覆蓋動作，但沒有送人覆核。[1] 要確認哪些事件一定會有人看到。</dd>
+        <dt>Q4：小公司沒有資安團隊怎麼辦？</dt>
+        <dd>先回答上面三個問題，再做白名單和雙人核准，兩件都不需要大型系統。</dd>
+        <dt>Q5：怎麼知道限制有沒有被偷偷改掉？</dt>
+        <dd>定期用固定的測試重跑一次：抓名單外的網址，應該失敗。成功了就代表有人或有東西改過設定。</dd>
+      </dl>
+    </section>
+  </div>
+  <div class="sources">
+    <span class="lede">參考來源</span>
+    查核日期：2026-12-26。中文為本文摘譯，以原文為準。<br>
+    [1] AI 供應商事故報告（2026-12-20 發布、12-23 更新）。 <a href="https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/" target="_blank" rel="noopener">openai.com</a>
+  </div>
+  <p class="disclaimer">本文「我們建議」與編按為 Think BIG 的實作觀點，不作為產業統計或客戶成效證據。</p>
+  <div class="colophon">
+    <b>THINK BIG NEWS</b> &nbsp;&middot;&nbsp; AI 導入實測手記
+    <span class="brand">Think BIG, Make it Real!　大想成業有限公司</span>
+  </div>
+</article>
+</main><script src="/nav.js" defer></script><!-- TB:FOOTER:START -->
+<footer id="tb-footer"><div><a class="tb-f-logo" href="/" aria-label="Think BIG 首頁"><img src="/assets/brand/thinkbig-dark.png" width="1509" height="327" alt="Think BIG"></a><p>企業 AI Agent 導入與治理。<br>雲端 AI 團隊・地端部署・流程整合・年度維運</p><div class="tb-f-social"><a href="https://www.instagram.com/think_big_ai/" target="_blank" rel="noopener" aria-label="Instagram @think_big_ai"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a><a href="https://lin.ee/n5KW430" target="_blank" rel="noopener noreferrer" aria-label="LINE 官方帳號"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg></a><a href="https://www.youtube.com/@think_big_ai_tw" target="_blank" rel="noopener noreferrer" aria-label="YouTube @think_big_ai_tw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg></a></div></div><div class="tb-f-links"><a href="/enterprise/">企業導入</a><a href="/enterprise/departments/">AI 部門</a><a href="/services/ai-visibility/">SEO／AEO／GEO</a><a href="/pricing/personal/">個人方案</a><i class="tb-f-break" aria-hidden="true"></i><a href="/enterprise/process/">導入流程</a><a href="/trust/">資安與治理</a><a href="/guides/">指南</a><a href="/portfolio/">作品集</a><a href="/library/">Library</a><a href="/experience/">AI 實戰體驗</a><a href="/book/">我想了解，請與我聯絡</a><a href="https://lin.ee/n5KW430" target="_blank" rel="noopener noreferrer">LINE 洽詢 ↗</a></div><div class="tb-copy"><span>© 2026 Think BIG・台灣<br>大想成業有限公司 Think BIG Make it Real CO., LTD.｜統一編號 62136066<br>營業所：臺中市南區五權南路 167 號地下一層之 6｜<a href="tel:+886908898903">0908-898-903</a>｜AI@thinkbigtw.com</span><div class="tb-legal"><a href="/about/">關於 Think BIG</a><a href="/guides/glossary/">術語表</a><a href="/privacy.html">隱私權政策</a><a href="#cookie-settings">Cookie 設定</a><a href="/terms.html">服務條款</a><a href="/refund.html">退款政策</a><a href="/contact/">聯絡我們</a><a href="/faq/">常見問題</a><a href="/en/news/who-controls-agent-internet-access-20261230/" lang="en">English</a></div></div></footer>
+<!-- TB:FOOTER:END -->
+</body>
+</html>
