@@ -461,3 +461,12 @@ footer p[style*="color:#888"]{color:#b9b6bd!important}
 .tier-grid{margin-top:22px!important}
 .ctas>.button{margin-block:0!important}
 .cta>:is(p,h2){margin-left:0!important}
+.container>section{padding-block:36px!important}
+.section .phase-list{gap:20px!important}
+.section .phase{padding-block:22px!important}
+.section .sec-head{margin-bottom:20px!important}
+main:has(>.cta-section:last-child){padding-bottom:0!important}
+.cta-section :is(p,.wrap):last-child{margin-bottom:0!important}
+main>.cta{padding-inline:max(20px,calc((100% - 1160px)/2))!important;text-align:left!important}
+main>.cta :is(.actions,.buttons,div,p,h2){justify-content:flex-start!important;text-align:left!important;margin-inline:0!important}
+@media(max-width:600px){table.np-stack tr{padding-inline:14px!important}}

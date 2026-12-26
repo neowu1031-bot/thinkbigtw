@@ -120,6 +120,26 @@
       });
     });
     heads.forEach(function (h, i) { h.classList.toggle('np-keep', plan[i]); });
+    /* Keep a short Latin word such as "AI" with the phrase it opens. */
+    heads.forEach(function (h, i) {
+      var tie = h.querySelector(':scope > .np-tie');
+      if (!tie && plan[i] && h.childNodes.length === 1 && h.firstChild.nodeType === 3) {
+        var m = /[\uff0c\u3002\uff1b\uff1a\uff1f\uff01]([A-Za-z]{1,3} [^\s\uff0c\u3002\uff1b\uff1a\uff1f\uff01]+)/.exec(h.firstChild.data);
+        if (m) {
+          var rest = h.firstChild.splitText(m.index + 1);
+          rest.splitText(m[1].length);
+          tie = doc.createElement('span');
+          tie.className = 'np-tie';
+          h.insertBefore(tie, rest);
+          tie.appendChild(rest);
+        }
+      }
+      if (tie) {
+        var s = getComputedStyle(h);
+        pen.font = s.fontWeight + ' ' + s.fontSize + ' ' + s.fontFamily;
+        tie.style.whiteSpace = plan[i] && pen.measureText(tie.textContent).width * 1.03 <= h.clientWidth ? 'nowrap' : '';
+      }
+    });
   }
 
   function init() {
