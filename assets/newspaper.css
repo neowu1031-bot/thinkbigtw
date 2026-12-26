@@ -516,8 +516,8 @@ html:not(#np-0),:root:not(#np-0) body{background:var(--np-bg)!important}
 :root:not(#np-0) .enterprise-start .section-head{display:block!important;width:auto!important;max-width:860px!important;margin-inline:0!important}
 :root:not(#np-0) .section-head>:is(p,.intro){margin-inline:0!important;justify-self:start!important}
 :root:not(#np-0) .home-hero .home-copy{padding-left:0!important}
-:root:not(#np-0) p.cta-line{display:block!important;background:var(--np-bg-alt)!important;color:var(--np-text)!important;border:0!important;border-top:var(--np-rule-thick)!important;border-bottom:var(--np-border)!important;padding:16px 18px!important}
-:root:not(#np-0) p.cta-line a{color:var(--np-accent-h)!important}
+:root:not(#np-0) p.cta-line.cta-line.cta-line{display:block!important;background:var(--np-bg-alt)!important;color:var(--np-text)!important;border:0!important;border-top:var(--np-rule-thick)!important;border-bottom:var(--np-border)!important;padding:16px 18px!important}
+:root:not(#np-0) p.cta-line.cta-line.cta-line a{color:var(--np-accent-h)!important}
 :root:not(#np-0) .chat-main:has(>.employee-picker:not([hidden])){padding-inline:0!important}
 :root:not(#np-0) :is(.note,.disclaimer,.fine,small):not(.home-overlay *){color:var(--np-text-muted)!important}
 :root:not(#np-0) :where(main,.container,article,.wrap,body>section) :is(.cta-btn,.btn,.button).tb-hover-link:not(.ghost,.outline,.white,.alt){color:#fff!important}
