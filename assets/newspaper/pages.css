@@ -475,7 +475,7 @@ main>.cta :is(.actions,.buttons,div,p,h2){justify-content:flex-start!important;t
   table.np-stack tr:has(+.np-cont){border-bottom:0!important;margin-bottom:0!important;padding-bottom:0!important}
   table.np-stack .np-cont{border-top:0!important;padding-top:10px!important}
   table.np-stack [rowspan]{font-size:17px!important;padding-bottom:6px!important}
-  .q.q.q{font-size:26px!important;line-height:1.35!important}
+  h1.q.q.q{font-size:26px!important;line-height:1.35!important}
   .seminar-hero.seminar-hero{padding-top:14px!important}
   .seminar-hero .seminar-kicker{margin-bottom:6px!important}
   .seminar-hero h1.seminar-title,.seminar-hero [id=seminar-title]{margin-bottom:0!important}
@@ -496,3 +496,9 @@ main>.cta :is(.actions,.buttons,div,p,h2){justify-content:flex-start!important;t
 .masthead:has(.np-plate-h){align-items:center!important}
 .personal-hero-grid.np-solo.np-solo{grid-template-columns:minmax(0,1fr)!important}
 .s-hero:has(>.np-solo){padding-top:0!important}.np-solo.np-solo{padding-top:16px!important}.np-solo .tb-hero-copy{padding-top:0!important}
+/* 26. Phone details */
+[id=sr-form]{display:grid!important;gap:16px!important}
+@media(max-width:600px){
+  .ov-list.ov-list li{flex-wrap:wrap!important;gap:4px 14px!important}
+  .ov-list.ov-list li .pr{white-space:normal!important;text-align:left!important}
+}

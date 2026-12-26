@@ -552,7 +552,7 @@ html:not(#np-0),:root:not(#np-0) body{background:var(--np-bg)!important}
 :root:not(#np-0) table.np-stack tr:has(+.np-cont){border-bottom:0!important;margin-bottom:0!important;padding-bottom:0!important}
 :root:not(#np-0) table.np-stack .np-cont{border-top:0!important;padding-top:10px!important}
 :root:not(#np-0) table.np-stack [rowspan]{font-size:17px!important;padding-bottom:6px!important}
-:root:not(#np-0) .q.q.q{font-size:26px!important;line-height:1.35!important}
+:root:not(#np-0) h1.q.q.q{font-size:26px!important;line-height:1.35!important}
 :root:not(#np-0) .seminar-hero.seminar-hero{padding-top:14px!important}
 :root:not(#np-0) .seminar-hero .seminar-kicker{margin-bottom:6px!important}
 :root:not(#np-0) .seminar-hero h1.seminar-title,:root:not(#np-0) .seminar-hero [id=seminar-title]{margin-bottom:0!important}
@@ -578,4 +578,10 @@ html:not(#np-0),:root:not(#np-0) body{background:var(--np-bg)!important}
 :root:not(#np-0) .s-hero:has(>.np-solo){padding-top:0!important}
 :root:not(#np-0) .np-solo.np-solo{padding-top:16px!important}
 :root:not(#np-0) .np-solo .tb-hero-copy{padding-top:0!important}
+:root:not(#np-0) [id=sr-form]{display:grid!important;gap:16px!important}
+@media(max-width:600px){
+:root:not(#np-0) .ov-list.ov-list li{flex-wrap:wrap!important;gap:4px 14px!important}
+:root:not(#np-0) .ov-list.ov-list li .pr{white-space:normal!important;text-align:left!important}
+
+}
 
