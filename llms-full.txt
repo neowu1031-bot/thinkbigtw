@@ -5972,6 +5972,13 @@ thinkbigtw.com
 
 Field notes written from our own deployment experience. One issue per week — the real problems behind the tools, lessons learned on-site, and what to confirm before you start.
 
+[Issue 044
+
+January 1, 2027 · AI Deployment Field Notes
+
+## New Year week: could your automated report print the wrong year and week?
+
+It can, if the year and the week number come from different rules.](https://thinkbigtw.com/en/news/year-boundary-week-number-bug-20270101/)
 [Issue 040
 
 December 24, 2026 · AI Deployment Field Notes
@@ -43083,6 +43090,162 @@ BIG 是 Think BIG 用 AI 生成的虛擬人物，不對應任何真實人物。�
 還沒公布。確定後會更新在這一頁，也會在 LINE 通知。
 
 本課程由 Think BIG 獨立製作，與 OpenAI、Anthropic、Google、Meta 沒有合作、贊助、授權或背書關係。ChatGPT 為 OpenAI 之商標，Claude 為 Anthropic 之商標，Gemini 為 Google LLC 之商標，Muse 為 Meta 之產品名稱。功能與方案以各公司官方說明為準。
+
+---
+
+URL: https://thinkbigtw.com/en/news/year-boundary-week-number-bug-20270101/
+
+# New Year week: could your automated report print the wrong year and week? | Think BIG NEWS
+
+[← Think BIG NEWS](https://thinkbigtw.com/en/news/)
+
+AI Deployment Field Notes · Issue 044
+THINKBIGTW.COM
+
+# THINK BIG
+
+NEWS
+
+AI 導入實測手記
+
+January 1, 2027 · Friday
+·
+AI Deployment Field Notes
+·
+Issue 044
+
+ISO Week Numbers · Year Boundary · Automation Tests
+
+## New Year week: could your automated report print the wrong year and week?
+
+Think BIG Media  |  January 1, 2027
+
+It can, if the year and the week number come from different rules. January 1 to 3, 2027 belong to week 53 of 2026 in the ISO week system. Join the calendar year to the ISO week number and you get 2027-W53, which is wrong. Weekly reports, backup file names, and schedules that work out "last week" can be checked today.
+
+## 1.  On New Year's Day, the year and the week do not match
+
+ISO weeks start on Monday, and week 1 is the week containing January 4. Python's official documentation lists the ISO year (%G) separately from the calendar year (%Y), and uses %G with the ISO week number %V.
+
+| Date | %Y-W%V (wrong) | %G-W%V (right) |
+|------|----------------|----------------|
+| Fri 2027-01-01 | 2027-W53 | 2026-W53 |
+| Mon 2027-01-04 | 2027-W01 | 2027-W01 |
+
+The spreadsheet WEEKNUM function uses different rules by default. For ISO week numbers, use return type 21.
+
+## 2.  What we suggest: five places to check today
+
+1. File names and report titles — look for %Y used together with %V.
+2. How "last week" is worked out — week number minus 1 gives week 0 in week 1.
+3. Years typed into templates, including other calendar systems.
+4. Dates in prompts — have your program pass today's date in.
+5. Ranges that cross months and years.
+
+## 3.  Year-boundary test table
+
+| Test date | What to check |
+|-----------|---------------|
+| 2026-12-31 | Year-week is 2026-W53 |
+| 2027-01-01 | Still 2026-W53, not 2027-W53 |
+| 2027-01-04 | Becomes 2027-W01; "last week" is 2026-W53 |
+| 2027-01-05 | "Last month" is December 2026 |
+
+## Frequently Asked Questions
+
+Q: Why is January 1, 2027 in week 53 of 2026?
+
+ISO weeks start on Monday, and week 1 must contain January 4. Week 1 of 2027 starts on January 4, so the days before it belong to the last week of 2026.
+
+Q: What is the difference between %Y and %G?
+
+%Y is the calendar year; %G is the ISO week-numbering year. Pair %V with %G.
+
+Q: Why does the spreadsheet week differ from my script?
+
+WEEKNUM uses another rule by default. For ISO week numbers, use return type 21.
+
+Q: Is this only a New Year problem?
+
+The wrong year appears only around the year boundary, but last-week and last-month logic is worth checking at the start of each month and year.
+
+Q: We have no developers. How do we check?
+
+Open this week's report and backup folder. If you see 2027-W53 in the names or titles, it needs fixing.
+
+Sources:
+[1] Python documentation, datetime module. https://docs.python.org/3/library/datetime.html
+[2] WEEKNUM function documentation. https://support.microsoft.com/en-us/office/weeknum-function-e5c43a03-b4ab-426c-b411-b18c13c75340
+
+---
+
+URL: https://thinkbigtw.com/library/news/year-boundary-week-number-bug-20270101/
+
+# 跨年這週，自動化報表會不會寫錯年份和週次？｜Think BIG NEWS
+
+[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
+
+AI 導入實測手記 · 第 044 期
+THINKBIGTW.COM
+
+# THINK BIG
+
+NEWS
+
+AI DEPLOYMENT FIELD NOTES
+
+2027 年 1 月 1 日　星期五
+·
+AI 導入實測手記
+·
+第 044 期
+
+ISO 週數 · 跨年 · 自動化測試
+
+## 跨年這週，自動化報表會不會寫錯年份和週次？
+
+Think BIG 自媒體部　|　2027 年 1 月 1 日
+
+會，如果年份和週次取自兩套不同的算法。2027 年 1 月 1 日到 3 日，在 ISO 週制裡屬於 2026 年第 53 週。把「曆年」和「ISO 週數」直接拼起來，會得到 2027-W53，這是錯的。週報、備份檔名、判斷「上週」的排程，今天就可以檢查一次。
+
+## 一　元旦那天，年和週對不上
+
+ISO 週制的一週從星期一開始，第 1 週是含 1 月 4 日的那一週。Python 官方文件把 ISO 年（%G）和曆年（%Y）分開列，並寫明兩者不能互換；ISO 週數（%V）要搭配 %G。
+
+| 日期 | %Y-W%V（錯） | %G-W%V（對） |
+|------|-------------|-------------|
+| 2027-01-01（五） | 2027-W53 | 2026-W53 |
+| 2027-01-04（一） | 2027-W01 | 2027-W01 |
+
+試算表的 WEEKNUM 函數預設用不同算法。需要 ISO 週數時，改用回傳類型 21。
+
+## 二　我們建議今天檢查五個地方
+
+1. 檔名與週報標題的年週寫法。2. 「上週」怎麼算。3. 範本裡寫死的年份（含民國年）。4. 提示詞裡的日期。5. 跨月跨年的區間。
+
+## 三　跨年測試表
+
+| 測試日期 | 要看什麼 |
+|---------|---------|
+| 2026-12-31 | 年週是 2026-W53 |
+| 2027-01-01 | 仍是 2026-W53，不是 2027-W53 |
+| 2027-01-04 | 變成 2027-W01；「上週」是 2026-W53 |
+| 2027-01-05 | 「上個月」是 2026 年 12 月 |
+
+## 常見問題
+
+Q1：為什麼 2027 年 1 月 1 日算在 2026 年第 53 週？ISO 週制以星期一起算，第 1 週要含 1 月 4 日。2027 年的第 1 週從 1 月 4 日開始，之前幾天屬於 2026 年最後一週。
+
+Q2：%Y 和 %G 差在哪？%Y 是曆年，%G 是 ISO 週年。用到 %V 時要配 %G。
+
+Q3：試算表的週次為什麼和程式不一樣？WEEKNUM 預設用另一套算法，需要 ISO 週數時改用回傳類型 21。
+
+Q4：只有跨年會出問題嗎？年份錯置只在跨年前後幾天，但上週上個月的區間每月初都值得看。
+
+Q5：沒有程式人員怎麼檢查？打開這週的週報和備份資料夾，看年份週次是否合理。出現 2027-W53 就要修。
+
+來源：
+[1] https://docs.python.org/3/library/datetime.html
+[2] https://support.microsoft.com/en-us/office/weeknum-function-e5c43a03-b4ab-426c-b411-b18c13c75340
 
 ---
 
