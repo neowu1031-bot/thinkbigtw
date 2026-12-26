@@ -7,6 +7,9 @@
   var doc = document, root = doc.documentElement;
   var en = (root.lang || '').toLowerCase().indexOf('en') === 0;
 
+  /* Parts with their own layout: site frame, dialogs, application demos. */
+  var OUT = '.np-masthead,#tb-nav,#tb-footer,dialog,#tb-ai-dialog,.erp-wrap,.phone';
+
   function mount() {
     if (!doc.querySelector('link[href*="/assets/newspaper"]')) {
       var l = doc.createElement('link');
@@ -85,8 +88,8 @@
 
   /* Three or more columns do not fit a phone: label each cell so CSS can stack rows. */
   function stackTables() {
-    doc.querySelectorAll(':is(main, article, body > .container, body > .wrap) table').forEach(function (t) {
-      if (t.closest('.erp-wrap,.phone') || t.querySelector('[rowspan],[colspan]') || !t.rows.length) return;
+    doc.querySelectorAll('body table').forEach(function (t) {
+      if (t.closest(OUT) || t.querySelector('[rowspan],[colspan]') || !t.rows.length) return;
       var head = t.rows[0], names = [].map.call(head.cells, function (c) { return c.textContent.trim(); });
       if (names.length < 3 || head.querySelector('td')) return;
       if (!t.tHead) head.classList.add('np-headrow');
@@ -100,15 +103,20 @@
   /* Break Chinese headings at punctuation, unless one phrase is wider than the column. */
   function phrases() {
     var pen = doc.createElement('canvas').getContext('2d');
-    var heads = [].filter.call(doc.querySelectorAll(':is(main, article, body > .container, body > .wrap) :is(h1,h2,h3,.q,.issue-title)'), function (h) {
-      return /[\u4e00-\u9fff]/.test(h.textContent) && !h.closest('.erp-wrap,.phone');
+    var heads = [].filter.call(doc.querySelectorAll('body :is(h1,h2,h3,.q,.issue-title)'), function (h) {
+      return /[\u4e00-\u9fff]/.test(h.textContent) && !h.closest(OUT);
     });
     var plan = heads.map(function (h) {
       var s = getComputedStyle(h);
       pen.font = s.fontWeight + ' ' + s.fontSize + ' ' + s.fontFamily;
       var room = h.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight);
+      function wide(x) { return pen.measureText(x.trim()).width * 1.03 > room; }
+      /* A lone "AI" on the first line reads worse than a break inside the phrase. */
+      if (h.innerText.split(/(?<=[\uff0c\u3002\u3001\uff1b\uff1a\uff1f\uff01\u2014\uff5c])/).some(function (x) {
+        return wide(x) && x.trim().split(/\s/)[0].length < 4;
+      })) return false;
       return room > 0 && h.innerText.split(/(?<=[\uff0c\u3002\u3001\uff1b\uff1a\uff1f\uff01\u2014\uff5c\s])/).every(function (x) {
-        return pen.measureText(x.trim()).width * 1.03 <= room;
+        return !wide(x);
       });
     });
     heads.forEach(function (h, i) { h.classList.toggle('np-keep', plan[i]); });
