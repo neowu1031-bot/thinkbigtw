@@ -521,11 +521,15 @@ html:not(#np-0),:root:not(#np-0) body{background:var(--np-bg)!important}
 :root:not(#np-0) .chat-main:has(>.employee-picker:not([hidden])){padding-inline:0!important}
 :root:not(#np-0) :is(.note,.disclaimer,.fine,small):not(.home-overlay *){color:var(--np-text-muted)!important}
 :root:not(#np-0) :where(main,.container,article,.wrap,body>section) :is(.cta-btn,.btn,.button).tb-hover-link:not(.ghost,.outline,.white,.alt){color:#fff!important}
-:root:not(#np-0) :where(main,.container,article,.wrap,body>section) :is(p,span):is([style*="color:#888"],[style*="color:#e8422a"]){color:var(--np-text-sub)!important}
+:root:not(#np-0) :where(main,.container,article,.wrap,body>section) :is(p,span):is([style*="color:#888"],[style*="color:#e8422a"]):not(footer *){color:var(--np-text-sub)!important}
 @media(max-width:600px){
 :root:not(#np-0) table td,:root:not(#np-0) table th{overflow-wrap:anywhere}
 
 }
 :root:not(#np-0) :where(main,.container,article,.wrap,body>section) a[style*="color:rgba(255,255,255"]{color:var(--np-accent-h)!important}
 :root:not(#np-0) .tier ul li::before,:root:not(#np-0) .results-list li::before,:root:not(#np-0) .self-list li::before,:root:not(#np-0) .plan li::before{content:"\2014"!important;color:var(--np-accent-h)!important;flex:none;font-weight:700}
+:root:not(#np-0) footer p[style*="color:#888"]{color:#b9b6bd!important}
+:root:not(#np-0) .tier-grid{margin-top:22px!important}
+:root:not(#np-0) .ctas>.button{margin-block:0!important}
+:root:not(#np-0) .cta>:is(p,h2){margin-left:0!important}
 

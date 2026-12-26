@@ -453,7 +453,11 @@ p.cta-line a{color:var(--np-accent-h)!important}
 .chat-main:has(>.employee-picker:not([hidden])){padding-inline:0!important}
 :is(.note,.disclaimer,.fine,small):not(.home-overlay *){color:var(--np-text-muted)!important}
 :where(main,.container,article,.wrap,body>section) :is(.cta-btn,.btn,.button).tb-hover-link:not(.ghost,.outline,.white,.alt){color:#fff!important}
-:where(main,.container,article,.wrap,body>section) :is(p,span):is([style*="color:#888"],[style*="color:#e8422a"]){color:var(--np-text-sub)!important}
+:where(main,.container,article,.wrap,body>section) :is(p,span):is([style*="color:#888"],[style*="color:#e8422a"]):not(footer *){color:var(--np-text-sub)!important}
 @media(max-width:600px){table td,table th{overflow-wrap:anywhere}}
 :where(main,.container,article,.wrap,body>section) a[style*="color:rgba(255,255,255"]{color:var(--np-accent-h)!important}
 .tier ul li::before,.results-list li::before,.self-list li::before,.plan li::before{content:"\2014"!important;color:var(--np-accent-h)!important;flex:none;font-weight:700}
+footer p[style*="color:#888"]{color:#b9b6bd!important}
+.tier-grid{margin-top:22px!important}
+.ctas>.button{margin-block:0!important}
+.cta>:is(p,h2){margin-left:0!important}
