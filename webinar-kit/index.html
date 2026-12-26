@@ -61,6 +61,26 @@
 .wk-section table{width:100%;border-collapse:collapse;font-size:0.9rem;margin:16px 0}
 .wk-section table th,.wk-section table td{border:1px solid #e0e0e0;padding:8px 10px;text-align:left;vertical-align:top}
 .wk-section table th{background:#f8f8f8;font-weight:700}
+@media(max-width:480px){
+.wk-scroll table{min-width:0;width:100%}
+.wk-section table th,.wk-section table td{word-break:break-word;white-space:normal}
+#section-1a .wk-scroll table th:first-child,#section-1a .wk-scroll table td:first-child{width:58%}
+#section-1a .wk-scroll table th:last-child,#section-1a .wk-scroll table td:last-child{width:42%}
+#section-1 table.grade thead,#section-4 .wk-scroll table.chk thead,#section-4a .wk-scroll table.grade thead{display:none}
+#section-1 table.grade tbody,#section-4 .wk-scroll table.chk tbody,#section-4a .wk-scroll table.grade tbody{display:block;width:100%}
+#section-1 table.grade tr,#section-4 .wk-scroll table.chk tr,#section-4a .wk-scroll table.grade tr{display:block;margin-bottom:10px;border:1px solid #ddd;border-radius:8px;overflow:hidden}
+#section-1 table.grade td,#section-4 .wk-scroll table.chk td,#section-4a .wk-scroll table.grade td{display:block;width:100%;box-sizing:border-box;border:none;border-bottom:1px solid #f0f0f0;padding:7px 12px}
+#section-1 table.grade td:last-child,#section-4 .wk-scroll table.chk td:last-child,#section-4a .wk-scroll table.grade td:last-child{border-bottom:none}
+#section-1 table.grade td:nth-child(1)::before{content:"得分";font-weight:700;display:block;font-size:.72rem;color:#888;margin-bottom:2px}
+#section-1 table.grade td:nth-child(2)::before{content:"代表什麼";font-weight:700;display:block;font-size:.72rem;color:#888;margin-bottom:2px}
+#section-1 table.grade td:nth-child(3)::before{content:"建議";font-weight:700;display:block;font-size:.72rem;color:#888;margin-bottom:2px}
+#section-4 .wk-scroll table.chk td:nth-child(1)::before{content:"檢查";font-weight:700;display:block;font-size:.72rem;color:#888;margin-bottom:2px}
+#section-4 .wk-scroll table.chk td:nth-child(2)::before{content:"我們怎麼做";font-weight:700;display:block;font-size:.72rem;color:#888;margin-bottom:2px}
+#section-4 .wk-scroll table.chk td:nth-child(3)::before{content:"像什麼";font-weight:700;display:block;font-size:.72rem;color:#888;margin-bottom:2px}
+#section-4a .wk-scroll table.grade td:nth-child(1)::before{content:"服務";font-weight:700;display:block;font-size:.72rem;color:#888;margin-bottom:2px}
+#section-4a .wk-scroll table.grade td:nth-child(2)::before{content:"預設";font-weight:700;display:block;font-size:.72rem;color:#888;margin-bottom:2px}
+#section-4a .wk-scroll table.grade td:nth-child(3)::before{content:"怎麼關";font-weight:700;display:block;font-size:.72rem;color:#888;margin-bottom:2px}
+}
 </style>
 </head>
 <body>
