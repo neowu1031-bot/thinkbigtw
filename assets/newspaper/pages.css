@@ -251,15 +251,15 @@ main .seminar-video .seminar-video-cover .sv-play{border-radius:50%!important}
 }
 
 /* 18. One page grid: every block starts on the masthead's left edge */
-main :is(.wrap,.container,.fx,.sheet,.cg,.seminar-wrap,.coach-wrap,.sm-gift-wrap,.lib-hero,.lib-sections,.wk-hero,.wk-toc,.wk-pdf-cta,.wk-sections,.wk-get-quote,.wk-footer-note),
+:where(main,.container,article,.wrap,[id^=tb-survey]) :is(.wrap,.container,.fx,.sheet,.cg,.seminar-wrap,.coach-wrap,.sm-gift-wrap,.lib-hero,.lib-sections,.wk-hero,.wk-toc,.wk-pdf-cta,.wk-sections,.wk-get-quote,.wk-footer-note),
 main:is(.wrap,.container,.pp,.ac),body>:is(.wrap,.container,.foot),body>.container>article{box-sizing:border-box!important;width:min(1160px,calc(100% - 40px))!important;max-width:1160px!important;margin-inline:auto!important;padding-inline:0!important}
 :is(.wrap,.container,.cg,.sheet,.seminar-wrap,.coach-wrap) :is(.wrap,.container,.sheet,.cg),body>.container>article{width:100%!important}
 main>:is(section,div):not(.wrap,.container,.cg,.seminar-wrap,.coach-wrap,.sm-gift-wrap,.tb-entry,.lib-hero,.lib-sections,.wk-hero,.wk-toc,.wk-pdf-cta,.wk-sections,.wk-get-quote,.pp-top,.pp-sec,.vid,.cta):not(:has(>:is(.wrap,.container,.fx,.seminar-wrap,.coach-wrap))):not(main:is(.pp,.ac,.chat-main)>*){box-sizing:border-box!important;width:100%!important;max-width:none!important;margin-inline:0!important;padding-inline:max(20px,calc((100% - 1160px)/2))!important}
 main:is(.wrap,.pp,.ac){padding-top:24px!important}
 .wrap,.sheet,.container{padding-top:0}
 body>.wrap,main>.wrap:has(>.back-link,>.mast,>.masthead),main>article.wrap{padding-top:24px!important}
-main .section,main .home-section,main .pp-sec,main .seminar-section,main .coach-section{padding-block:36px!important;margin-block:0!important;max-width:none!important}
-main .section-head,main .closing,main .section-heading{text-align:left!important;margin-inline:0!important;max-width:none!important}
+:where(main,.container,article,.wrap,[id^=tb-survey]) .section,:where(main,.container,article,.wrap,[id^=tb-survey]) .home-section,:where(main,.container,article,.wrap,[id^=tb-survey]) .pp-sec,:where(main,.container,article,.wrap,[id^=tb-survey]) .seminar-section,:where(main,.container,article,.wrap,[id^=tb-survey]) .coach-section{padding-block:36px!important;margin-block:0!important;max-width:none!important}
+:where(main,.container,article,.wrap,[id^=tb-survey]) .section-head,:where(main,.container,article,.wrap,[id^=tb-survey]) .closing,:where(main,.container,article,.wrap,[id^=tb-survey]) .section-heading{text-align:left!important;margin-inline:0!important;max-width:none!important}
 .sheet>*,article.wrap>*,main.ac>*,body>.wrap>*,.art-body>*,.cg>*{max-width:720px}
 
 /* Reading pages gain a side column on wide screens: sources or related reading */
@@ -304,26 +304,26 @@ main .section-head,main .closing,main .section-heading{text-align:left!important
 :where(body) :is(.s-hero,.hero):not(.s-doors){border-bottom:var(--np-rule-thick)}
 :where(body) .s-hero .tb-hero-copy{border-bottom:0!important}
 :where(body) :is(.hero,.sec-head,.lib-hero,.section-head,.closing) :is(h1,h2,p,.eyebrow,.deck,.sub,.hero-cta,.hero-actions){margin-left:0!important;margin-right:0!important;text-align:left!important;justify-content:flex-start!important}
-main .eyebrow,main .fx-eyebrow,main .lib-card-label,main .door-label,main .t-label,main .card-label,main .cat-eyebrow{display:block;margin:0 0 10px!important;font-family:var(--np-sans)!important;font-size:13px!important;font-weight:700!important;letter-spacing:.06em!important;color:var(--np-accent-h)!important}
+:where(main,.container,article,.wrap,[id^=tb-survey]) .eyebrow,:where(main,.container,article,.wrap,[id^=tb-survey]) .fx-eyebrow,:where(main,.container,article,.wrap,[id^=tb-survey]) .lib-card-label,:where(main,.container,article,.wrap,[id^=tb-survey]) .door-label,:where(main,.container,article,.wrap,[id^=tb-survey]) .t-label,:where(main,.container,article,.wrap,[id^=tb-survey]) .card-label,:where(main,.container,article,.wrap,[id^=tb-survey]) .cat-eyebrow{display:block;margin:0 0 10px!important;font-family:var(--np-sans)!important;font-size:13px!important;font-weight:700!important;letter-spacing:.06em!important;color:var(--np-accent-h)!important}
 /* headings break at punctuation when every phrase fits its line (class set by newspaper.js) */
 :where(main,.container,article,.wrap,[id^=tb-survey]) :is(h1,h2,h3,.q,.issue-title){overflow-wrap:break-word;text-wrap:balance}
 .np-keep.np-keep.np-keep{word-break:keep-all!important}
 /* leftover white, grey and tinted fills */
-main :is(.agent-entry,.factor,.door,.quiz,.picker,.tier,.lead-card,.definition,.fact-card,.incl,.est,.diagnosis,.method-map>li,.department-index a,.department,.package,.quiz-options label,.grade-box,.roi-chart,.roi-result,.consult-form,.fx-form,.lib-card,.plan-card,.price-block,.upsell-note,.wk-toc,.wk-pdf-cta,.risk-do div,.mcp-node,.mcp-bg,.flow-node,.mcp-agent-card,.mcp-hub,.mcp-tool,.mcp-tool-layer h3,.plan-paths article,.conclusion,.page-toc a,.path-card,.evidence,.hero-card,[id=result],.review-dialog,.pf-card,.pf-item,.pf-list>*,.pf-jump a,.portfolio-card,.employee-list button,.experience-cta,.cta-section,.pf-tag,.start-card),
-main :is(.s-hero,.s-doors,.s-gray,.s-pain,.s-flow,.s-results,.fx-hero,.fx-sec,.section,.cat-hero,[id=faq] details,.faq details,.governance-model,.governance-model *,.team-map,.brief-form,.personal-entry,.home-surface,.home-experience,.comparison td,.anchor,.band),
-main :is(table,tbody tr,tbody th,td),body>.foot,.wrap .channel-opt label,.wrap .time-check-opt label{background:transparent!important;color:var(--np-text)!important}
-main :is(.agent-entry,.factor,.door,.lead-card,.consult-form,.fx-form,.lib-card,.plan-card,.price-block,.grade-box,.roi-chart,.roi-result,.path-card,.wk-pdf-cta,.wk-toc,.hero-card,.pf-card,.pf-list>*,.portfolio-card,.employee-list button,.diagnosis,.definition,.upsell-note){border:0!important;border-top:var(--np-rule-thick)!important;border-bottom:var(--np-border)!important;padding:18px 0!important}
-main :is(.home-experience,.hero-card,.governance-model,.home-surface) :is(h1,h2,h3,p,li,span,strong,small,div){color:var(--np-text)!important}
-main .hero-card{transform:none!important;rotate:none!important}
-main :is(.consult-form,.fx-form,.grade-box){max-width:720px!important}
-main :is(.ac pre,pre,blockquote,.ac .cta,main .cta,.band,.anchor,.def,.wk-qid),main.ac :is(pre,.cta){background:var(--np-bg-alt)!important;color:var(--np-text)!important;border-left:0!important}
+:where(main,.container,article,.wrap,[id^=tb-survey]) :is(.agent-entry,.factor,.door,.quiz,.picker,.tier,.lead-card,.definition,.fact-card,.incl,.est,.diagnosis,.method-map>li,.department-index a,.department,.package,.quiz-options label,.grade-box,.roi-chart,.roi-result,.consult-form,.fx-form,.lib-card,.plan-card,.price-block,.upsell-note,.wk-toc,.wk-pdf-cta,.risk-do div,.mcp-node,.mcp-bg,.flow-node,.mcp-agent-card,.mcp-hub,.mcp-tool,.mcp-tool-layer h3,.plan-paths article,.conclusion,.page-toc a,.path-card,.evidence,.hero-card,[id=result],.review-dialog,.pf-card,.pf-item,.pf-list>*,.pf-jump a,.portfolio-card,.employee-list button,.experience-cta,.cta-section,.pf-tag,.start-card),
+:where(main,.container,article,.wrap,[id^=tb-survey]) :is(.s-hero,.s-doors,.s-gray,.s-pain,.s-flow,.s-results,.fx-hero,.fx-sec,.section,.cat-hero,[id=faq] details,.faq details,.governance-model,.governance-model *,.team-map,.brief-form,.personal-entry,.home-surface,.home-experience,.comparison td,.anchor,.band),
+:where(main,.container,article,.wrap,[id^=tb-survey]) :is(table,tbody tr,tbody th,td),body>.foot,.wrap .channel-opt label,.wrap .time-check-opt label{background:transparent!important;color:var(--np-text)!important}
+:where(main,.container,article,.wrap,[id^=tb-survey]) :is(.agent-entry,.factor,.door,.lead-card,.consult-form,.fx-form,.lib-card,.plan-card,.price-block,.grade-box,.roi-chart,.roi-result,.path-card,.wk-pdf-cta,.wk-toc,.hero-card,.pf-card,.pf-list>*,.portfolio-card,.employee-list button,.diagnosis,.definition,.upsell-note){border:0!important;border-top:var(--np-rule-thick)!important;border-bottom:var(--np-border)!important;padding:18px 0!important}
+:where(main,.container,article,.wrap,[id^=tb-survey]) :is(.home-experience,.hero-card,.governance-model,.home-surface) :is(h1,h2,h3,p,li,span,strong,small,div){color:var(--np-text)!important}
+:where(main,.container,article,.wrap,[id^=tb-survey]) .hero-card{transform:none!important;rotate:none!important}
+:where(main,.container,article,.wrap,[id^=tb-survey]) :is(.consult-form,.fx-form,.grade-box){max-width:720px!important}
+:where(main,.container,article,.wrap,[id^=tb-survey]) :is(.ac pre,pre,blockquote,.ac .cta,:where(main,.container,article,.wrap,[id^=tb-survey]) .cta,.band,.anchor,.def,.wk-qid),main.ac :is(pre,.cta){background:var(--np-bg-alt)!important;color:var(--np-text)!important;border-left:0!important}
 main.ac pre{padding:16px 18px!important;white-space:pre-wrap;font-family:var(--np-sans)!important;font-size:17px!important}
 main.ac .cta{border-top:var(--np-rule-thick)!important;padding:18px 20px!important}
-main :is(.shopee-buy a,.home-button,.fx-btn,.wk-btn-pdf,.wk-btn-quote,.btn,.cta-btn,.pp-btn):not(.ghost,.outline,.pp-btn-ghost,.contact-btn,.white,.alt,.btn-outline){background:var(--np-accent)!important;color:#fff!important;border:1px solid var(--np-accent)!important}
-main :is(.shopee-buy a,.home-button,.fx-btn,.wk-btn-pdf,.wk-btn-quote,.btn,.cta-btn,.pp-btn):not(.ghost,.outline,.pp-btn-ghost,.contact-btn,.white,.alt,.btn-outline):hover{background:var(--np-accent-h)!important}
-main :is(.cta-btn.ghost,.cta-btn.white,.btn-white,.btn-outline,.home-button.alt,.pp-btn-ghost,.button.outline){background:transparent!important;color:var(--np-text)!important;border:1px solid var(--np-text)!important}
-main .home-button .tb-tag{background:none!important;border:0!important;color:inherit!important;padding:0!important}
-main .home-button.alt *{color:inherit!important}
+:where(main,.container,article,.wrap,[id^=tb-survey]) :is(.shopee-buy a,.home-button,.fx-btn,.wk-btn-pdf,.wk-btn-quote,.btn,.cta-btn,.pp-btn):not(.ghost,.outline,.pp-btn-ghost,.contact-btn,.white,.alt,.btn-outline){background:var(--np-accent)!important;color:#fff!important;border:1px solid var(--np-accent)!important}
+:where(main,.container,article,.wrap,[id^=tb-survey]) :is(.shopee-buy a,.home-button,.fx-btn,.wk-btn-pdf,.wk-btn-quote,.btn,.cta-btn,.pp-btn):not(.ghost,.outline,.pp-btn-ghost,.contact-btn,.white,.alt,.btn-outline):hover{background:var(--np-accent-h)!important}
+:where(main,.container,article,.wrap,[id^=tb-survey]) :is(.cta-btn.ghost,.cta-btn.white,.btn-white,.btn-outline,.home-button.alt,.pp-btn-ghost,.button.outline){background:transparent!important;color:var(--np-text)!important;border:1px solid var(--np-text)!important}
+:where(main,.container,article,.wrap,[id^=tb-survey]) .home-button .tb-tag{background:none!important;border:0!important;color:inherit!important;padding:0!important}
+:where(main,.container,article,.wrap,[id^=tb-survey]) .home-button.alt *{color:inherit!important}
 .enterprise-subnav{padding-inline:max(20px,calc((100% - 1160px)/2))!important}
 .enterprise-subnav .local-title{padding-left:0!important}
 #tb-nav.np-nav a.np-lang[aria-current]{font-weight:500!important;box-shadow:none!important}
@@ -339,39 +339,72 @@ main .home-button.alt *{color:inherit!important}
 .tb-hero-copy.tb-hero-copy,.page-hero.page-hero,.art-header.art-header{display:block!important;text-align:left!important}
 .tb-hero-copy.tb-hero-copy>*,.page-hero.page-hero>*,.art-header.art-header>*{margin-inline:0!important;text-align:left!important;transform:none!important}
 .tb-hero-copy.tb-hero-copy>:is(.button,.cta-btn,.text-link){margin-top:12px!important}
-main :is(.mid-cta-card,.tb-seminar-cta,.cta-section,.quote,.lead-card,.pf-cta){background:var(--np-bg-alt)!important;border:0!important;border-top:var(--np-rule-thick)!important;border-bottom:var(--np-border)!important;color:var(--np-text)!important;padding:22px 24px!important;text-align:left!important}
-main :is(.mid-cta-card,.tb-seminar-cta,.cta-section,.quote,.lead-card,.pf-cta) :is(h1,h2,h3,p,span,strong,b,li,div):not(.cta-btn *,.button *){color:var(--np-text)!important;margin-inline:0!important;text-align:left!important}
-main .tb-seminar-cta a,main .cta-section .btn-white{background:var(--np-accent)!important;color:#fff!important;border:1px solid var(--np-accent)!important}
-main .cta-section{max-width:1160px!important;margin-inline:auto!important}
-main .cta-section .btn-line{border:1px solid var(--np-text)!important;color:var(--np-text)!important}
-main .phase-no,main .np-num{opacity:1!important;color:var(--np-accent-h)!important}
-main .home-eyebrow{color:var(--np-accent-h)!important;font-size:13px!important}
-main .opt{color:var(--np-text-muted)!important}
-main .pf-work-img-note{color:#fff!important;background:rgba(17,17,24,.86)!important;font-size:12px!important}
+:where(main,.container,article,.wrap,[id^=tb-survey]) :is(.mid-cta-card,.tb-seminar-cta,.cta-section,.quote,.lead-card,.pf-cta){background:var(--np-bg-alt)!important;border:0!important;border-top:var(--np-rule-thick)!important;border-bottom:var(--np-border)!important;color:var(--np-text)!important;padding:22px 24px!important;text-align:left!important}
+:where(main,.container,article,.wrap,[id^=tb-survey]) :is(.mid-cta-card,.tb-seminar-cta,.cta-section,.quote,.lead-card,.pf-cta) :is(h1,h2,h3,p,span,strong,b,li,div):not(.cta-btn *,.button *){color:var(--np-text)!important;margin-inline:0!important;text-align:left!important}
+:where(main,.container,article,.wrap,[id^=tb-survey]) .tb-seminar-cta a,:where(main,.container,article,.wrap,[id^=tb-survey]) .cta-section .btn-white{background:var(--np-accent)!important;color:#fff!important;border:1px solid var(--np-accent)!important}
+:where(main,.container,article,.wrap,[id^=tb-survey]) .cta-section{max-width:1160px!important;margin-inline:auto!important}
+:where(main,.container,article,.wrap,[id^=tb-survey]) .cta-section .btn-line{border:1px solid var(--np-text)!important;color:var(--np-text)!important}
+:where(main,.container,article,.wrap,[id^=tb-survey]) .phase-no,:where(main,.container,article,.wrap,[id^=tb-survey]) .np-num{opacity:1!important;color:var(--np-accent-h)!important}
+:where(main,.container,article,.wrap,[id^=tb-survey]) .home-eyebrow{color:var(--np-accent-h)!important;font-size:13px!important}
+:where(main,.container,article,.wrap,[id^=tb-survey]) .opt{color:var(--np-text-muted)!important}
+:where(main,.container,article,.wrap,[id^=tb-survey]) .pf-work-img-note{color:#fff!important;background:rgba(17,17,24,.86)!important;font-size:12px!important}
 /* one gutter: nested containers never add a second offset */
-main .hero>.wrap,main .s-hero>.container{padding-inline:0!important}
-main .wrap.wrap .wrap,main .container.container .container{width:100%!important;max-width:none!important}
+:where(main,.container,article,.wrap,[id^=tb-survey]) .hero>.wrap,:where(main,.container,article,.wrap,[id^=tb-survey]) .s-hero>.container{padding-inline:0!important}
+:where(main,.container,article,.wrap,[id^=tb-survey]) .wrap.wrap .wrap,:where(main,.container,article,.wrap,[id^=tb-survey]) .container.container .container{width:100%!important;max-width:none!important}
 /* vertical rhythm */
-main :is(.s-hero,.s-doors,.s-gray,.s-pain,.s-flow,.s-results,.s-specs,.s-faq,.s-addons,.section,.fx-sec,.fx-hero,.coach-section,.pf-section,.wk-section,.phase-section,.home-section){padding-block:36px!important;margin-block:0!important}
-main .closing,main .pf-cta{margin-block:28px!important}
+:where(main,.container,article,.wrap,[id^=tb-survey]) :is(.s-hero,.s-doors,.s-gray,.s-pain,.s-flow,.s-results,.s-specs,.s-faq,.s-addons,.section,.fx-sec,.fx-hero,.coach-section,.pf-section,.wk-section,.phase-section,.home-section){padding-block:36px!important;margin-block:0!important}
+:where(main,.container,article,.wrap,[id^=tb-survey]) .closing,:where(main,.container,article,.wrap,[id^=tb-survey]) .pf-cta{margin-block:28px!important}
 /* wrapping instead of sideways scrolling */
-main .page-toc{flex-wrap:wrap!important;overflow:visible!important;justify-content:flex-start!important;margin-inline:0!important}
-main .plan-row{flex-wrap:wrap!important;overflow:visible!important}
+:where(main,.container,article,.wrap,[id^=tb-survey]) .page-toc{flex-wrap:wrap!important;overflow:visible!important;justify-content:flex-start!important;margin-inline:0!important}
+:where(main,.container,article,.wrap,[id^=tb-survey]) .plan-row{flex-wrap:wrap!important;overflow:visible!important}
 /* smallest type on labels; cautions stay the smallest line on the page */
-main :is(dt,.n,.v-sub,.crumb,.tb-crumb,.crumb *,.tb-crumb *,.tag,.pf-tag,.tl-when,small,.eyebrow,.pricing-on-req):not(.erp-wrap *,.phone *){font-size:13px!important}
+:where(main,.container,article,.wrap,[id^=tb-survey]) :is(dt,.n,.v-sub,.crumb,.tb-crumb,.crumb *,.tb-crumb *,.tag,.pf-tag,.tl-when,small,.eyebrow,.pricing-on-req):not(.erp-wrap *,.phone *){font-size:13px!important}
 .enterprise-subnav a:not(.local-title){font-size:14px!important}
 @media(max-width:600px){
   .enterprise-subnav{padding:8px 20px!important;min-height:0!important}
   .enterprise-subnav>div{flex-wrap:wrap!important;justify-content:flex-start!important;gap:0 18px!important}
   .enterprise-subnav .local-consult{padding:0!important}
-  main .plan-row{display:grid!important;grid-template-columns:1fr!important;width:auto!important}
-  main .plan-row>*{width:auto!important;min-width:0!important;max-width:none!important}
-  main :is(.result,.who,.price-start-note,.body-copy,.est,.fx-lede,.define,.sub,.seminar-kicker,.fine):not(.erp-wrap *,.phone *){font-size:16px!important;line-height:1.75!important}
-  main table.np-stack,main table.np-stack :is(tbody,tr,td,th[scope=row]){display:block!important;width:100%!important;min-width:0!important;box-sizing:border-box!important}
-  main table.np-stack{border:0!important;border-top:var(--np-rule-thick)!important}
-  main table.np-stack thead,main table.np-stack .np-headrow{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important}
-  main table.np-stack tr{padding:12px 0!important;border-bottom:var(--np-border)!important}
-  main table.np-stack :is(td,tbody th){border:0!important;padding:3px 0!important;background:none!important;text-align:left!important;white-space:normal!important}
-  main table.np-stack [data-np-th]::before{content:attr(data-np-th);display:block;font:600 13px/1.6 var(--np-sans);color:var(--np-text-muted)}
-  main :is(.tbl-wrap,.compare-wrap,.wk-scroll):has(>.np-stack){overflow:visible!important}
+  :where(main,.container,article,.wrap,[id^=tb-survey]) .plan-row{display:grid!important;grid-template-columns:1fr!important;width:auto!important}
+  :where(main,.container,article,.wrap,[id^=tb-survey]) .plan-row>*{width:auto!important;min-width:0!important;max-width:none!important}
+  :where(main,.container,article,.wrap,[id^=tb-survey]) :is(.result,.who,.price-start-note,.body-copy,.est,.fx-lede,.define,.sub,.seminar-kicker,.fine):not(.erp-wrap *,.phone *){font-size:16px!important;line-height:1.75!important}
+  :where(main,.container,article,.wrap,[id^=tb-survey]) table.np-stack,:where(main,.container,article,.wrap,[id^=tb-survey]) table.np-stack :is(tbody,tr,td,th[scope=row]){display:block!important;width:100%!important;min-width:0!important;box-sizing:border-box!important}
+  :where(main,.container,article,.wrap,[id^=tb-survey]) table.np-stack{border:0!important;border-top:var(--np-rule-thick)!important}
+  :where(main,.container,article,.wrap,[id^=tb-survey]) table.np-stack thead,:where(main,.container,article,.wrap,[id^=tb-survey]) table.np-stack .np-headrow{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important}
+  :where(main,.container,article,.wrap,[id^=tb-survey]) table.np-stack tr{padding:12px 0!important;border-bottom:var(--np-border)!important}
+  :where(main,.container,article,.wrap,[id^=tb-survey]) table.np-stack :is(td,tbody th){border:0!important;padding:3px 0!important;background:none!important;text-align:left!important;white-space:normal!important}
+  :where(main,.container,article,.wrap,[id^=tb-survey]) table.np-stack [data-np-th]::before{content:attr(data-np-th);display:block;font:600 13px/1.6 var(--np-sans);color:var(--np-text-muted)}
+  :where(main,.container,article,.wrap,[id^=tb-survey]) :is(.tbl-wrap,.compare-wrap,.wk-scroll):has(>.np-stack){overflow:visible!important}
 }
+
+/* 23. Review round 5 */
+.contact-btn,.pp-btn{box-sizing:border-box}
+.about-sections p>.pp-btn{display:inline-flex!important;align-items:center;min-height:46px;padding:0 20px!important;margin:0!important;text-decoration:none!important;font-weight:700!important}
+.about-sections p>.pp-btn-ghost,.about-sections p>.pp-btn:not(.pp-btn-ghost){color:#fff!important}
+.about-sections p>.pp-btn+span{color:var(--np-text-muted)!important}
+:is(.pp-ctas,.pp-cta,.pp-actions,.pp-btns){gap:10px!important}
+.pp-btn+.pp-btn{margin-left:0!important}
+:has(>.pp-btn+.pp-btn){display:flex;flex-wrap:wrap;gap:10px!important}
+.chapter-nav{justify-content:flex-start!important;margin-inline:0!important;padding-inline:0!important;flex-wrap:wrap!important}
+.tb-hero-copy .ctas{display:flex!important;flex-wrap:wrap;gap:10px;justify-content:flex-start!important;margin:18px 0!important}
+.tb-hero-copy .definition{border:0!important;border-top:var(--np-border)!important;padding:14px 0 0!important}
+.cat-fig{margin:24px 0 0!important;max-width:none!important}
+.cat-fig table{width:100%!important}
+caption{text-align:left!important;padding:0 0 8px;font-weight:700}
+.demo-section{max-width:860px!important;margin-inline:0!important;padding-inline:0!important}
+.demo-section :is(.section-head,.demo-video),.start-hero{margin-inline:0!important;padding-inline:0!important}
+.demo-video{width:100%!important;height:auto!important}
+.employee-picker{box-sizing:border-box!important;width:min(1160px,calc(100% - 40px))!important;max-width:1160px!important;margin-inline:auto!important;padding-inline:0!important}
+.takeaways:has(>:nth-child(4):last-child){grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))!important}
+.portfolio-intro{padding-top:28px!important}
+.project-card{background:transparent!important}
+.scenarios button,.workspace form,.workspace [id=result],.lab form{background:transparent!important;border:var(--np-border)!important;color:var(--np-text)!important}
+.scenarios button[aria-pressed=true]{background:var(--np-bg-alt)!important;border:1px solid var(--np-text)!important}
+.lab{width:min(1160px,calc(100% - 40px))!important;max-width:1160px!important;margin-inline:auto!important;padding-inline:0!important}
+.tier li::before{color:var(--np-accent-h)!important}
+.coach-ai-disclosure{margin-top:16px!important}
+.quote p[lang=en]{font-family:var(--np-serif)!important}
+.project-card :is(h2,h3,strong){color:var(--np-text)!important}
+:where(main,.container,article,.wrap) :is(h1,h2,h3,h4,.pp-price,.price,.price-start){font-variant-numeric:lining-nums}
+.tb-hero-copy>:is(.button,.cta-btn){padding:12px 22px!important;display:inline-flex!important}
+.price-start{font-family:var(--np-serif)!important;font-size:1.5rem!important;font-weight:700!important;letter-spacing:0!important;color:var(--np-text)!important}
+@media(max-width:600px){caption{display:block!important;width:100%!important;white-space:nowrap}}
