@@ -33,7 +33,10 @@
     var day = Math.round((Date.UTC(p.year, p.month - 1, p.day) - Date.UTC(p.year, 0, 0)) / 864e5);
     var roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'][p.year - 2026] || String(p.year - 2025);
     doc.querySelectorAll('.np-date').forEach(function (e) {
-      e.textContent = en ? long + ' \u00b7 Taipei' : long + ' \u00b7 民國 ' + (p.year - 1911) + ' 年 ' + p.month + ' 月 ' + p.day + ' 日';
+      e.textContent = long;
+      var i = doc.createElement('i'); /* second calendar, dropped on narrow screens */
+      i.textContent = en ? ' \u00b7 Taipei' : ' \u00b7 民國 ' + (p.year - 1911) + ' 年 ' + p.month + ' 月 ' + p.day + ' 日';
+      e.appendChild(i);
     });
     doc.querySelectorAll('.np-issue').forEach(function (e) {
       e.textContent = 'Vol. ' + roman + ' \u00b7 No. ' + ('00' + day).slice(-3);
@@ -63,7 +66,7 @@
      on screen, can be paused, and stay still when reduced motion is requested. */
   function movingPhotos() {
     var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    doc.querySelectorAll('main video[loop][muted]:not([controls]):not(#fig1-video)').forEach(function (v) {
+    doc.querySelectorAll('main video[loop][muted]:not([controls]):not(#fig1-video):not(.home-video)').forEach(function (v) {
       var stopped = still;
       v.muted = true;
       if (still) { v.removeAttribute('autoplay'); v.pause(); }
@@ -82,6 +85,47 @@
     });
   }
 
-  function init() { mount(); dateline(); menus(); movingPhotos(); }
+  /* Three or more columns do not fit a phone: label each cell so CSS can stack rows. */
+  function stackTables() {
+    doc.querySelectorAll('main table').forEach(function (t) {
+      if (t.closest('.erp-wrap,.phone') || t.querySelector('[rowspan],[colspan]') || !t.rows.length) return;
+      var head = t.rows[0], names = [].map.call(head.cells, function (c) { return c.textContent.trim(); });
+      if (names.length < 3 || head.querySelector('td')) return;
+      if (!t.tHead) head.classList.add('np-headrow');
+      [].slice.call(t.rows, 1).forEach(function (r) {
+        [].forEach.call(r.cells, function (c, i) { if (i && names[i]) c.setAttribute('data-np-th', names[i]); });
+      });
+      t.classList.add('np-stack');
+    });
+  }
+
+  /* Break Chinese headings at punctuation, unless one phrase is wider than the column. */
+  function phrases() {
+    var pen = doc.createElement('canvas').getContext('2d');
+    var heads = [].filter.call(doc.querySelectorAll('main :is(h1,h2,h3,.q,.issue-title), .wrap > :is(h1,h2)'), function (h) {
+      return /[\u4e00-\u9fff]/.test(h.textContent) && !h.closest('.erp-wrap,.phone');
+    });
+    var plan = heads.map(function (h) {
+      var s = getComputedStyle(h);
+      pen.font = s.fontWeight + ' ' + s.fontSize + ' ' + s.fontFamily;
+      var room = h.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight);
+      return room > 0 && h.innerText.split(/(?<=[\uff0c\u3002\u3001\uff1b\uff1a\uff1f\uff01\u2014\uff5c\s])/).every(function (x) {
+        return pen.measureText(x.trim()).width * 1.03 <= room;
+      });
+    });
+    heads.forEach(function (h, i) { h.classList.toggle('np-keep', plan[i]); });
+  }
+
+  function init() {
+    mount(); dateline(); menus(); movingPhotos(); stackTables();
+    if (doc.querySelector('link[href*="/assets/newspaper-chrome.css"]')) return;
+    phrases();
+    var width = innerWidth, timer;
+    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(phrases);
+    addEventListener('resize', function () {
+      if (innerWidth === width) return;
+      width = innerWidth; clearTimeout(timer); timer = setTimeout(phrases, 60);
+    });
+  }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init); else init();
 })();
