@@ -233,7 +233,7 @@
       /* Site-wide hover enhancement adds position:relative + an underline layer to links; keep the dock fixed. */
       'a.tb-line-dock{position:fixed!important;text-decoration:none!important}',
       '.tb-line-dock .tb-hover-underline,.tb-line-dock .tb-hover-halo{display:none!important}',
-      '.tb-line-dock.is-hidden{opacity:0;transform:translateY(12px);pointer-events:none}',
+      '.tb-line-dock.is-hidden,.tb-line-dock.is-waiting{visibility:hidden;opacity:0;transform:translateY(12px);pointer-events:none}',
       'body:has(#tb-ai-launcher) .tb-line-dock{right:64px}',
       'body.tb-dock-on{padding-bottom:68px}',
       '}',
@@ -266,6 +266,14 @@
       if (e.target.matches && e.target.matches('input,textarea,select')) a.classList.add('is-hidden');
     });
     document.addEventListener('focusout', function () { a.classList.remove('is-hidden'); });
+    /* Seminar page: the first screen keeps its own button clear; the dock follows once it has scrolled away. */
+    var first = document.querySelector('.seminar-cta-band .cta-primary');
+    if (first && 'IntersectionObserver' in window) {
+      a.classList.add('is-waiting');
+      new IntersectionObserver(function (e) {
+        a.classList.toggle('is-waiting', e[0].isIntersecting || e[0].boundingClientRect.top > 0);
+      }).observe(first);
+    }
   }
 
   function addBriefingEntry(path) {

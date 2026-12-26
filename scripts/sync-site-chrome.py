@@ -171,6 +171,13 @@ def build_newspaper():
    if not CHECK:p.write_text(text)
 # Bump when assets/newspaper/ changes in a way that must not wait for caches.
 NP_VERSION='20261226'
+LEGAL=re.compile(r'<p>(?=[^<]*(?:之商標|為各該公司之商標))')
+def np_marks(s):
+ """Brand image in the news nameplate, hidden duplicate brand lines, small legal text. Wording is unchanged."""
+ s=re.sub(r'(<header class="masthead">\s*)<(h1|p)(?: class="mh")?>THINK BIG</\2>',r'\1<\2 class="np-plate-h"><img src="/assets/brand/thinkbig-light.png" width="1509" height="327" alt=""><span class="np-vh">THINK BIG</span></\2>',s)
+ s=s.replace('<p class="eyebrow">THINK BIG</p>','<p class="eyebrow np-vh">THINK BIG</p>')
+ return LEGAL.sub('<p class="np-fine">',s)
+
 def np_head(s,home=False):
  """Put the shared stylesheet last in <head> and the behaviour script beside it."""
  s=re.sub(r'\n?<link\b[^>]*href="/assets/newspaper(?:-chrome)?\.css[^"]*"[^>]*>','',s)
@@ -272,7 +279,7 @@ for p in ROOT.rglob('*.html'):
   if not has_style(s,'/assets/brand/chrome.css'):s=s.replace('</head>','<link rel="stylesheet" href="/assets/brand/chrome.css">\n</head>')
   if not has_style(s,'/assets/homesplit/apple.css'):s=s.replace('</head>','<link rel="stylesheet" href="/assets/homesplit/apple.css">\n</head>')
   if '/nav.js' not in s:s=s.replace('</body>','<script src="/nav.js" defer></script>\n</body>')
-  s=np_head(s)
+  s=np_marks(np_head(s))
  if s != original:
   changed.append(rel)
   if not CHECK:p.write_text(s)

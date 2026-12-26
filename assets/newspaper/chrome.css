@@ -100,3 +100,7 @@ a.skip-link:focus,a.home-skip:focus,a.skip:focus{top:8px!important;position:fixe
 #tb-footer .tb-f-social a{border-radius:0!important;width:44px!important;height:44px!important;padding:10px!important}
 @media print{.np-masthead-topbar,#tb-nav.np-nav,#tb-seminar-bar{display:none!important}}
 @media(max-width:900px){#tb-footer:not([role]){padding-bottom:84px!important}}
+
+/* read by assistive technology and search, not drawn */
+.np-vh{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
+[id=sm-home-form] input:not([type=checkbox]){min-height:44px;border:1px solid #77757C!important;border-radius:0!important;background:#FBFAF7!important}

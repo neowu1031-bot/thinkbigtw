@@ -88,17 +88,80 @@
     });
   }
 
-  /* Three or more columns do not fit a phone: label each cell so CSS can stack rows. */
+  /* Three or more columns do not fit a phone: label each cell so CSS can stack rows.
+     Merged cells are followed column by column; a row that continues a merged first
+     cell stays inside that group. */
   function stackTables() {
     doc.querySelectorAll('body table').forEach(function (t) {
-      if (t.closest(OUT) || t.querySelector('[rowspan],[colspan]') || !t.rows.length) return;
+      if (t.closest(OUT) || !t.rows.length) return;
       var head = t.rows[0], names = [].map.call(head.cells, function (c) { return c.textContent.trim(); });
-      if (names.length < 3 || head.querySelector('td')) return;
+      if (names.length < 3 || head.querySelector('td,[rowspan],[colspan]')) return;
       if (!t.tHead) head.classList.add('np-headrow');
+      var held = []; /* rows still covered by a merged cell, per column */
       [].slice.call(t.rows, 1).forEach(function (r) {
-        [].forEach.call(r.cells, function (c, i) { if (i && names[i]) c.setAttribute('data-np-th', names[i]); });
+        var col = 0, go = held[0] > 0;
+        function skip() { while (held[col] > 0) { held[col] -= 1; col += 1; } }
+        [].forEach.call(r.cells, function (c) {
+          skip();
+          if (col && names[col] && c.colSpan === 1) c.setAttribute('data-np-th', names[col]);
+          for (var k = 0; k < c.colSpan; k += 1) { held[col] = c.rowSpan - 1; col += 1; }
+        });
+        skip();
+        r.classList.toggle('np-cont', go);
       });
       t.classList.add('np-stack');
+    });
+  }
+
+  /* Word boundaries for phrases that are wider than the column. Particles stay with
+     the word before them, short modifiers with the word after them. */
+  var words = window.Intl && Intl.Segmenter ? new Intl.Segmenter('zh-Hant', { granularity: 'word' }) : null;
+  var PHRASE = /(?<=[\uff0c\u3002\u3001\uff1b\uff1a\uff1f\uff01\u2014\uff5c\s])/;
+  function cuts(text) {
+    var out = [], prev = '';
+    Array.from(words.segment(text)).forEach(function (w) {
+      var x = w.segment;
+      if (prev && !/^[\s的了嗎呢吧啊們後前上中下裡內外時等者性化度率式法型類版用得著過到出起來去\u3001-\u3003\u3009\u300b\u300d\u300f\u3011\uff01\uff09\uff0c\uff1a\uff1b\uff1f\u2014\u2026]/.test(x) &&
+          !/[\s\u3008\u300a\u300c\u300e\u3010\uff08\u2014]$/.test(prev) &&
+          !/^[不未無非可再最更很要會能都也就先該還各每這那哪怎一二兩三四五六七八九十幾第別把被讓給跟和與或在從向對用有是做叫誰]$/.test(prev)) out.push(w.index);
+      prev = x;
+    });
+    return out;
+  }
+  /* Kept on one line: product names, numbers with their counters, short quotes, set terms. */
+  var TIE = /「[^」]{1,6}」|地端版|地端(?! )|雲端版|第二語言|數學啟蒙|差在哪|(?:雲端 |地端 )?(?:[用讓把被和跟在前的] ?){0,2}[A-Za-z][\w.+-]*(?: [A-Za-z][\w.+-]*| \d+)*(?: [嗎的])?|\d+ [\u4e00-\u9fff]{1,2}/g;
+  function cutWords(h, wide, split) {
+    var walk = doc.createTreeWalker(h, 4), list = [], n;
+    while ((n = walk.nextNode())) list.push(n);
+    list.forEach(function (node) {
+      var text = node.data, base = 0, stops = [], ties = [], box = doc.createDocumentFragment(), at = 0;
+      text.split(PHRASE).forEach(function (x) {
+        if (split && (h.children.length || wide(x))) cuts(x).forEach(function (i) { stops.push(base + i); });
+        base += x.length;
+      });
+      text.replace(TIE, function (m) { if (!wide(m)) ties.push([arguments[arguments.length - 2], m.length]); return m; });
+      function add(end) {
+        stops.forEach(function (i) {
+          if (i <= at || i >= end) return;
+          box.append(text.slice(at, i), mark('wbr'));
+          at = i;
+        });
+        box.append(text.slice(at, end));
+        at = end;
+      }
+      function mark(tag) { var e = doc.createElement(tag); e.className = 'np-w'; return e; }
+      ties.forEach(function (t) {
+        add(t[0]);
+        if (stops.indexOf(t[0]) > -1) box.append(mark('wbr'));
+        var e = mark('np-w'); /* own tag: page styles for heading spans must not apply */
+        e.style.whiteSpace = 'nowrap';
+        e.textContent = text.substr(t[0], t[1]);
+        box.append(e);
+        at = t[0] + t[1];
+        if (stops.indexOf(at) > -1) box.append(mark('wbr'));
+      });
+      add(text.length);
+      node.replaceWith(box);
     });
   }
 
@@ -108,11 +171,17 @@
     var heads = [].filter.call(doc.querySelectorAll('body :is(h1,h2,h3,.q,.issue-title)'), function (h) {
       return /[\u4e00-\u9fff]/.test(h.textContent) && !h.closest(OUT);
     });
-    var plan = heads.map(function (h) {
+    heads.forEach(function (h) {
+      var old = h.querySelectorAll('.np-w');
+      if (old.length) { old.forEach(function (w) { w.replaceWith.apply(w, w.childNodes); }); h.normalize(); }
+    });
+    var narrow = [];
+    var plan = heads.map(function (h, i) {
       var s = getComputedStyle(h);
       pen.font = s.fontWeight + ' ' + s.fontSize + ' ' + s.fontFamily;
       var room = h.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight);
       function wide(x) { return pen.measureText(x.trim()).width * 1.03 > room; }
+      narrow[i] = wide;
       /* A lone "AI" on the first line reads worse than a break inside the phrase. */
       if (h.innerText.split(/(?<=[\uff0c\u3002\u3001\uff1b\uff1a\uff1f\uff01\u2014\uff5c])/).some(function (x) {
         return wide(x) && x.trim().split(/\s/)[0].length < 4;
@@ -121,7 +190,6 @@
         return !wide(x);
       });
     });
-    heads.forEach(function (h, i) { h.classList.toggle('np-keep', plan[i]); });
     /* Keep a short Latin word such as "AI" with the phrase it opens. */
     heads.forEach(function (h, i) {
       var tie = h.querySelector(':scope > .np-tie');
@@ -141,6 +209,15 @@
         pen.font = s.fontWeight + ' ' + s.fontSize + ' ' + s.fontFamily;
         tie.style.whiteSpace = plan[i] && pen.measureText(tie.textContent).width * 1.03 <= h.clientWidth ? 'nowrap' : '';
       }
+    });
+    heads.forEach(function (h, i) {
+      var on = words && h.clientWidth > 0;
+      if (on) {
+        var s = getComputedStyle(h);
+        pen.font = s.fontWeight + ' ' + s.fontSize + ' ' + s.fontFamily;
+        cutWords(h, narrow[i], !plan[i]);
+      }
+      h.classList.toggle('np-keep', plan[i] || !!on);
     });
   }
 
