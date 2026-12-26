@@ -269,6 +269,7 @@ body{
 .np-seminar-bar{
   display:flex;align-items:center;gap:10px;flex-wrap:wrap;
   padding:7px 0;
+  border-top:var(--np-rule-thick);
   border-bottom:var(--np-border);
 }
 .np-seminar-bar-label{
@@ -1128,16 +1129,16 @@ html{overflow-x:hidden;}
   <div class="np-frontpage" id="front-page">
     <div class="np-container">
 
-      <div class="np-label-bar">
-        <span class="np-label-tag">Front Page</span>
-        <span class="np-label-sub">頭版 &nbsp;&middot;&nbsp; AI Agent Integration &middot; Taiwan</span>
-      </div>
-
       <!-- 研討會公告條：場次過期後由 seminar-schedule.js 隱藏 -->
       <div class="np-seminar-bar" data-seminar-until="2027-02-24T20:00:00+08:00">
         <span class="np-seminar-bar-label">研討會</span>
         <span class="np-seminar-bar-text"><span data-seminar-next>每週三 20:00</span>｜免費線上研討會｜AI 時代的真正分水嶺</span>
         <a class="np-seminar-bar-cta" href="/seminar/">免費報名</a>
+      </div>
+
+      <div class="np-label-bar">
+        <span class="np-label-tag">Front Page</span>
+        <span class="np-label-sub">頭版 &nbsp;&middot;&nbsp; AI Agent Integration &middot; Taiwan</span>
       </div>
 
       <h2 class="np-front-headline animate-in">讓 AI 成為企業<br>真正的工作力。</h2>
