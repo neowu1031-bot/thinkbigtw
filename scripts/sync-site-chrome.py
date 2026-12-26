@@ -48,6 +48,7 @@ def get_zh_dest(rel):
   if rr==prefix:return ZH_BACK[prefix]
   if rr.startswith(prefix):return _zh_counterpart(rel) or ZH_BACK[prefix]
  if rr in ('en/','portfolio/en/'):return ZH_BACK[rr]
+ if rel.endswith('/en/index.html') and (ROOT/rel[:-13]/'index.html').exists():return '/'+rel[:-13]
  return _zh_counterpart(rel) or '/'
 
 def _zh_counterpart(rel):
@@ -103,7 +104,7 @@ SECTIONS=[
 ]
 PRIMARY={'zh':[('企業導入','/enterprise/'),('個人方案','/pricing/personal/'),('SEO / GEO','/services/ai-visibility/'),('AI 部門','/enterprise/departments/'),('Library','/library/')],
  'en':[('Enterprise','/en/enterprise/'),('Personal plans','/en/pricing/'),('SEO / GEO','/en/services/seo-geo/'),('AI Departments','/en/enterprise/departments/'),('News','/en/news/')]}
-MORE={'zh':[('導入流程','/enterprise/process/'),('資安與治理','/trust/'),('指南','/guides/'),('作品集','/portfolio/')],
+MORE={'zh':[('導入流程','/enterprise/process/'),('資安與治理','/trust/'),('指南','/guides/'),('作品集','/portfolio/'),('AI 實戰體驗','/experience/')],
  'en':[('Deployment Process','/en/enterprise/process/'),('Security (Chinese)','/trust/'),('Guides','/en/guides/'),('Portfolio','/portfolio/en/')]}
 HOME_CTA=''' onclick="gtag('event','click_cta',{cta_id:'nav_top',page_section:'nav'})"'''
 def section_of(rel,lang):
@@ -228,7 +229,7 @@ def has_style(raw, source):
  return any(source in bundles.get(href,[]) for href in re.findall(r'href=["\']([^"\']+)["\']',raw))
 
 # English page path prefixes (relative to ROOT)
-EN_PREFIXES=('en/','portfolio/en/','portfolio/erp-demo/en/','portfolio/ai-agent/en/','portfolio/ai-agent/deck/en/')
+EN_PREFIXES=('en/','book/en/','portfolio/en/','portfolio/erp-demo/en/','portfolio/ai-agent/en/','portfolio/ai-agent/deck/en/')
 
 # Operational tools, meeting/admin pages and historical English sales microsite
 # keep their application layout. Brand image metadata is updated separately.
@@ -246,7 +247,8 @@ for p in ROOT.rglob('*.html'):
  s=re.sub(r'\n?<!-- TB:NAV:START -->.*?<!-- TB:NAV:END -->\s*','',s,flags=re.S)
  s=re.sub(r'\n?<!-- TB:FOOTER:START -->.*?<!-- TB:FOOTER:END -->\s*','',s,flags=re.S)
  s=re.sub(r'<footer\b[^>]*\bid="tb-footer".*?</footer>','',s,flags=re.S)
- is_english=any(rel.startswith(pre) for pre in EN_PREFIXES)
+ # The page's own language decides too, so a new English page cannot be missed here.
+ is_english=any(rel.startswith(pre) for pre in EN_PREFIXES) or bool(re.search(r'<html\b[^>]*\blang=["\']en\b',s))
  is_homepage=(rel=='index.html')
  if is_english:
   # Remove any legacy standalone English nav elements left in page body
