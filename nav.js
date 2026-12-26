@@ -269,15 +269,19 @@
       if (e.target.matches && e.target.matches('input,textarea,select')) a.classList.add('is-hidden');
     });
     document.addEventListener('focusout', function () { a.classList.remove('is-hidden'); });
-    /* Forms: while any part of one is on screen the dock and the helper button step aside,
-       so they cannot sit on a field or the submit button. */
+    /* Forms: while one reaches into the lowest third of the screen, where the dock sits, the dock
+       and the helper button step aside, so they cannot cover a field or the submit button. */
     var forms = [];
     document.querySelectorAll('form,input:not([type=hidden]),select,textarea').forEach(function (e) {
       if (e.closest('#tb-nav,#tb-ai-dialog,#tbsm-modal')) return;
       var box = e.closest('form');
       /* Fields outside a form: watch the block that also holds their button. */
-      if (!box) for (box = e.parentElement; box.parentElement && !box.matches('section,fieldset,main,body') && !box.querySelector('button'); box = box.parentElement);
-      if (!box.matches('main,body') && forms.indexOf(box) < 0) forms.push(box);
+      if (!box) {
+        box = e.parentElement;
+        while (!box.matches('section,fieldset') && !box.querySelector('button') && !box.parentElement.matches('main,body') &&
+               !box.parentElement.querySelector('form,section')) box = box.parentElement;
+      }
+      if (forms.indexOf(box) < 0) forms.push(box);
     });
     if (forms.length && 'IntersectionObserver' in window) {
       var near = [];
@@ -287,7 +291,7 @@
           if (e.isIntersecting) near.push(e.target);
         });
         document.body.classList.toggle('tb-form-near', near.length > 0);
-      });
+      }, { rootMargin: '-66% 0px 0px 0px' });
       forms.forEach(function (f) { watch.observe(f); });
     }
     /* Seminar page: the first screen keeps its own button clear; the dock follows once it has scrolled away. */
