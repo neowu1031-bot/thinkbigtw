@@ -465,4 +465,22 @@ html:not(#np-0),:root:not(#np-0) body{background:var(--np-bg)!important}
 :root:not(#np-0) .tb-hero-copy .promise{max-width:720px!important}
 :root:not(#np-0) .sec-k{margin:0 0 8px!important;font:700 13px/1.6 var(--np-sans)!important;letter-spacing:.06em!important;color:var(--np-accent-h)!important}
 :root:not(#np-0) .personal-directory,:root:not(#np-0) .personal-hero-grid,:root:not(#np-0) [id=pick],:root:not(#np-0) [id=tiers],:root:not(#np-0) [id=addons],:root:not(#np-0) [id=compare],:root:not(#np-0) [id=faq]{padding-block:32px!important;margin-block:0!important}
+:root:not(#np-0) .article-layout{padding-top:0!important}
+:root:not(#np-0) .article-layout aside nav a{font-size:15px!important;color:var(--np-text-sub)!important;text-decoration:none!important}
+:root:not(#np-0) .article-layout article>section{padding-block:24px!important;border-top:var(--np-border)!important}
+:root:not(#np-0) .article-layout article>section:first-child{border-top:0!important;padding-top:0!important}
+@media(max-width:760px){
+:root:not(#np-0) .article-layout{display:block!important}
+:root:not(#np-0) .article-layout aside{position:static!important;margin:0 0 20px!important;padding:14px 0!important;border-bottom:var(--np-border)!important}
+:root:not(#np-0) .article-layout aside nav{display:flex!important;flex-wrap:wrap!important;gap:4px 18px!important}
+:root:not(#np-0) .article-layout aside nav a{min-height:36px;display:inline-flex;align-items:center}
+
+}
+@media(max-width:600px){
+:root:not(#np-0) .np-stack tr>:first-child{font-weight:700!important}
+:root:not(#np-0) :has(>.np-stack){overflow:visible!important}
+:root:not(#np-0) .enterprise-subnav>div{gap:0 20px!important;width:100%!important}
+:root:not(#np-0) .enterprise-subnav a:not(.local-title){min-height:36px!important;padding:0!important}
+
+}
 

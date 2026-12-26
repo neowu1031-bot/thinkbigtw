@@ -413,3 +413,15 @@ caption{text-align:left!important;padding:0 0 8px;font-weight:700}
 .tb-hero-copy .promise{max-width:720px!important}
 .sec-k{margin:0 0 8px!important;font:700 13px/1.6 var(--np-sans)!important;letter-spacing:.06em!important;color:var(--np-accent-h)!important}
 .personal-directory,.personal-hero-grid,[id=pick],[id=tiers],[id=addons],[id=compare],[id=faq]{padding-block:32px!important;margin-block:0!important}
+/* Article pages with a section list beside the text (rag, fde, method pages) */
+.article-layout{padding-top:0!important}
+.article-layout aside nav a{font-size:15px!important;color:var(--np-text-sub)!important;text-decoration:none!important}
+.article-layout article>section{padding-block:24px!important;border-top:var(--np-border)!important}
+.article-layout article>section:first-child{border-top:0!important;padding-top:0!important}
+@media(max-width:760px){.article-layout{display:block!important}.article-layout aside{position:static!important;margin:0 0 20px!important;padding:14px 0!important;border-bottom:var(--np-border)!important}.article-layout aside nav{display:flex!important;flex-wrap:wrap!important;gap:4px 18px!important}.article-layout aside nav a{min-height:36px;display:inline-flex;align-items:center}}
+@media(max-width:600px){
+  .np-stack tr>:first-child{font-weight:700!important}
+  :has(>.np-stack){overflow:visible!important}
+  .enterprise-subnav>div{gap:0 20px!important;width:100%!important}
+  .enterprise-subnav a:not(.local-title){min-height:36px!important;padding:0!important}
+}

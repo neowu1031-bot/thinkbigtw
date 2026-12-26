@@ -6,13 +6,13 @@ THINK BIG
 
 # 關於 Think BIG
 
-Think BIG（大想成業有限公司）是總部位於台灣、服務全球的企業 AI Agent 導入商。我們從守護企業資安出發，以 TB FRAME（我們的四階段導入方法：評估、建置、驗證、維運）把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機），並提供一年陪跑維運。選地端版時，模型與文件都在公司設備內處理；選雲端輔助版時，問題與檢索到的文件段落會送到模型廠商處理。我們扮演企業的遠端 FDE（Forward Deployed Engineer，前沿部署工程師）團隊：從聽懂需求、建置知識庫與 AI Agent、上線，到後續維運，一手包辦；另有個人 AI 助理搭建方案。
+Think BIG（大想成業有限公司）是總部位於台灣、服務全球的企業 AI Agent 導入商。我們從守護企業資安出發，以 TB FRAME（我們的四階段導入方法：評估、建置、驗證、維運）把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）；地端搭建含一年維運，雲端 AI 團隊的每月維護由你在驗收後決定要不要辦。選地端版時，模型與文件都在公司設備內處理；選雲端輔助版時，問題與檢索到的文件段落會送到模型廠商處理。我們用遠端前線部署工程師（Forward Deployed Engineer，FDE）的做法：從聽懂需求、建置知識庫與 AI Agent，到上線和約定的維護，都由 AI 工具執行、具名負責人負責；另有個人 AI 助理搭建方案。
 
 地端部署不等於所有連線都在本機。若使用雲端模型或外部服務，相關請求仍會送出；需要資料不出公司時，須確認本機模型、外連限制與可用功能。
 
 ## 公司與服務範圍
 
-Think BIG 的公司全名為大想成業有限公司，統一編號 62136066，總部位於台灣，服務範圍涵蓋全球。服務包含企業 AI Agent 導入、流程整合、資料與權限設計、情境驗收及年度治理與維運；另提供個人 AI 助理搭建與維護方案。
+Think BIG 的公司全名為大想成業有限公司，統一編號 62136066，總部位於台灣，服務範圍涵蓋全球。服務包含企業 AI Agent 導入、流程整合、資料與權限設計、情境驗收及維運；另提供個人 AI 助理搭建與維護方案。
 
 ## 負責人與團隊
 
@@ -22,7 +22,7 @@ AI Agent 負責建置、測試與維運的執行工作；範圍、核准與責�
 
 ## 以 TB FRAME 管理交付
 
-Assess 評估定義、Build 架構建置、Validate 驗證交付、Operate 治理維運，是導入方法的四個階段。TB READINESS（導入前自評，先確認流程、資料與準備條件）  提供初步自評；TB DELIVERY（依確認的範圍建置、測試並交付 AI 工作流程）  涵蓋導入建置；TB CONTINUITY（導入後一年的維護、問題追蹤與使用調整）  銜接年度治理與維運。企業服務依確認的範圍個別報價；TB READINESS、TB DELIVERY、TB CONTINUITY 三個服務階段各於範圍凍結與資料到位後 30 天內交付。
+Assess 評估定義、Build 架構建置、Validate 驗證交付、Operate 治理維運，是導入方法的四個階段。TB READINESS（導入前自評，先確認流程、資料與準備條件）  提供初步自評；TB DELIVERY（依確認的範圍建置、測試並交付 AI 工作流程）  涵蓋導入建置；TB CONTINUITY（導入後依合約進行的維護、問題追蹤與使用調整）  銜接後續治理與維運。企業服務依確認的範圍個別報價；TB DELIVERY 在範圍談定，帳號、設備和資料備齊後 30 天內交付，驗收時間另計。
 
 [閱讀階段交付物與覆核責任](https://thinkbigtw.com/enterprise/process/)
 
@@ -1200,13 +1200,13 @@ Think BIG (Think BIG Make it Real CO., LTD.) is a Taiwan-based enterprise AI age
 
 ## Who we are
 
-Think BIG (Think BIG Make it Real CO., LTD.) is an enterprise AI Agent deployment provider headquartered in Taiwan and serving clients worldwide. We start from keeping company data secure and build AI Agents inside the company's own environment (company equipment, or a cloud host registered to the company) with TB FRAME, our four-phase deployment method (assess, build, validate, operate), plus one year of hands-on maintenance. With the on-premises option, models and documents are processed on company equipment; with the cloud-assisted option, questions and retrieved document passages are sent to the model provider. We act as a remote FDE (Forward Deployed Engineer) team for the company: from understanding the need, building the knowledge base and AI Agents, and going live, to ongoing operations, handled end to end. Personal AI assistant setup plans are also available.
+Think BIG (Think BIG Make it Real CO., LTD.) is an enterprise AI Agent deployment provider headquartered in Taiwan and serving clients worldwide. We start from keeping company data secure and build AI Agents inside the company's own environment (company equipment, or a cloud host registered to the company) with TB FRAME, our four-phase deployment method (assess, build, validate, operate). On-premises projects include one year of maintenance; for Cloud AI Team plans, monthly maintenance is optional after acceptance. With the on-premises option, models and documents are processed on company equipment; with the cloud-assisted option, questions and retrieved document passages are sent to the model provider. We work the way a forward deployed engineer (FDE) does, remotely: from understanding the need and building the knowledge base and AI Agents to going live and the agreed maintenance. AI tools carry out the work, and a named person at Think BIG is responsible for it. Personal AI assistant setup plans are also available.
 
 On-premises does not mean every connection stays on the machine.  If cloud models or external services are used, those requests still leave the device. When data must stay inside the company, local models, outbound restrictions and available features need to be confirmed first.
 
 ## Company and scope of service
 
-Legal name: Think BIG Make it Real CO., LTD. (in Chinese, 大想成業有限公司), Taiwan Business ID 62136066, headquartered in Taiwan and serving clients worldwide. Services include enterprise AI Agent deployment, workflow integration, data and permission design, scenario acceptance, and annual governance and operations. Personal AI assistant setup and maintenance plans are also offered.
+Legal name: Think BIG Make it Real CO., LTD. (in Chinese, 大想成業有限公司), Taiwan Business ID 62136066, headquartered in Taiwan and serving clients worldwide. Services include enterprise AI Agent deployment, workflow integration, data and permission design, scenario acceptance, and ongoing maintenance. Personal AI assistant setup and maintenance plans are also offered.
 
 ## Leadership and team
 
@@ -1216,7 +1216,7 @@ The agents carry out building, testing and operations; scope, approvals and acco
 
 ## Delivery managed with TB FRAME
 
-Assess (define), Build (architecture and build), Validate (acceptance and handover) and Operate (governance and operations) are the four phases of our method. TB READINESS (a pre-deployment self-assessment that confirms workflows, data and preparation) gives a first read; TB DELIVERY (building, testing and delivering the AI workflow within the confirmed scope) covers the build; TB CONTINUITY (one year of maintenance, issue tracking and usage adjustments after deployment) carries on into annual governance and operations. Enterprise services are quoted individually for the confirmed scope; all three plans are delivered within 30 days once scope is frozen and data is in place.
+Assess (define), Build (architecture and build), Validate (acceptance and handover) and Operate (governance and operations) are the four phases of our method. TB READINESS (a pre-deployment self-assessment that confirms workflows, data and preparation) gives a first read; TB DELIVERY (building, testing and delivering the AI workflow within the confirmed scope) covers the build; TB CONTINUITY (maintenance, issue tracking and usage adjustments after deployment, as agreed in the contract) carries on into ongoing governance and operations. Enterprise services are quoted individually for the confirmed scope; TB DELIVERY is completed within 30 days once the scope is agreed and accounts, equipment and data are ready; acceptance testing is separate.
 
 [Read about phase deliverables and review responsibilities (Chinese)](https://thinkbigtw.com/enterprise/process/)
 
@@ -1712,6 +1712,8 @@ Cloud or local model
 
 New hires ask about policies, customer service looks up price lists, managers check reports. Answers come with sources; if nothing is found, it hands the question back to a person to confirm instead of guessing.
 
+Let AI expand what your business can do.  Hand repetitive work to AI, and the same people can make time for orders, new services and the projects that keep getting put off.
+
 Priced to your needs (hardware not included)
 
 ## Purchase protection
@@ -1720,7 +1722,7 @@ Priced to your needs (hardware not included)
 
 - Process: We assess first, then quote.
 
-- Delivery and operations: Four-phase TB FRAME delivery (assess, build, validate, operate) and one year of maintenance. Delivered within 30 days once scope is frozen and data is in place.
+- Delivery and operations: Delivered within 30 days once the scope is agreed and your accounts, equipment and data are ready; acceptance testing is separate. On-premises projects include one year of maintenance. For cloud plans, monthly maintenance is your choice after acceptance, with a minimum of six monthly terms and no charge if you skip it.
 
 [Book a free 30-minute assessment](https://thinkbigtw.com/en/enterprise/start/)[WhatsApp us](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20to%20ask%20about%20your%20AI%20Agent%20services.)
 
@@ -1858,7 +1860,7 @@ A system nobody knows how to use is no better than no system. So for every full 
 
 - One live online training session : all departments together. Online only; on-site training is not available for overseas clients.
 
-- Monthly maintenance : required, minimum 6 billing periods (6 months), with the fee listed in your quote.
+- Monthly maintenance : your choice after acceptance. If you add it, the minimum is 6 billing periods (6 months); if you skip it, there is no charge. The fee is listed in your quote.
 
 ### [Cloud AI Team (page in Chinese)](https://thinkbigtw.com/enterprise/cloud-ai-team/): 2-department online plan (best for up to 11 people)
 
@@ -1866,7 +1868,7 @@ A system nobody knows how to use is no better than no system. So for every full 
 
 - Live online training : online only; on-site training is not available for overseas clients.
 
-- Monthly maintenance : required, minimum 6 billing periods (6 months), with the fee listed in your quote.
+- Monthly maintenance : your choice after acceptance. If you add it, the minimum is 6 billing periods (6 months); if you skip it, there is no charge. The fee is listed in your quote.
 
 For both cloud options, you pay AI platform subscriptions and usage fees directly to the platform; they are not part of our service fee. Think BIG is an independent service provider and is not affiliated with, sponsored by or endorsed by these platforms.
 
@@ -1919,6 +1921,8 @@ If it's legal and you can think of it, we'll do our best to build it. For anythi
 - [Company knowledge base (RAG)](https://thinkbigtw.com/en/enterprise/rag/)
 
 - [Start an assessment](https://thinkbigtw.com/en/enterprise/start/)
+
+- [How we work inside your workflow (FDE)](https://thinkbigtw.com/en/enterprise/fde/)
 
 ---
 
@@ -1993,6 +1997,148 @@ Plans range from a focused single-department deployment to a full multi-departme
 ## Start with a self-assessment to identify the right plan for your business.
 
 [Self-assessment: find the right plan ›](https://thinkbigtw.com/en/enterprise/start/)
+
+---
+
+URL: https://thinkbigtw.com/en/enterprise/fde/
+
+# Remote Forward Deployed Engineer (FDE) Service | Think BIG
+
+Enterprise | Remote forward deployed engineer (FDE)
+
+# Let AI expand what your business can do
+
+Hand repetitive work to AI first, and the same people can make time to take orders, try new services and start the projects that keep getting put off.
+We act as your outside AI department: we connect AI to daily work and teach your team to use it.
+
+[Book a free 30-minute assessment](https://thinkbigtw.com/book/en/)[WhatsApp us](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20to%20ask%20about%20your%20AI%20Agent%20services.)
+
+Sections
+
+## How the business gets bigger
+
+First, free up time.  Hand lookups, form sorting and first drafts to AI.
+
+Then spend that time where you want to grow.  For example:
+
+- Sales spends less time hunting for old files and more time answering customers.
+
+- Customer service starts from a draft reply, and has time to organize the questions people ask most.
+
+- You can set aside time to try out that new service you have been meaning to launch.
+
+These are examples of use. How much time you save, and where you spend it, depends on your workflow and how you use the system. We work through it together in the assessment.
+
+## What is an FDE?
+
+A forward deployed engineer (FDE) works directly with a customer, looks at how the work really happens, and connects AI to the company's data and systems until it is usable. Large companies send engineers to the customer's site. We work remotely, so smaller companies can use the same approach.
+
+To be clear from the start: we do not station people at your office. AI tools carry out the work, and a named person at Think BIG sets the scope and is responsible for what we deliver.
+
+[Read our overview of where the role came from and the debate around it ›](https://thinkbigtw.com/en/news/fde-outsourced-engineer-20261013/)
+
+## How we work
+
+1 | Interview and see the real workflow
+Over video, your team walks us through a normal day: where information comes from, who checks it and where things get stuck. We list the computers, accounts and AI subscriptions you already have, and reuse what works.
+
+2 | Pick the work AI can take on now
+We start with work that repeats, has documents to refer to and can be checked. Judgment and accountability stay with people. What is in scope and what is not gets written down before we start.
+
+3 | Build the knowledge base and department AI
+We turn policies, price lists and procedures into material AI can look up, then set up an AI assistant for each department. For cloud plans, we prepare the content and steps, and your staff complete the setup with our guidance over video. On-premises systems are installed by us remotely.
+
+4 | Teach your team
+Each department gets a training video and a user guide, and everyone joins one training session together. We use your everyday work as the examples.
+
+5 | Maintenance after launch
+On-premises and cloud work differently. The next section lists them side by side.
+
+## What each option includes
+
+On-premises (the model runs on your company's computers) Cloud (on your company's own AI platform) Interviews and setup Remote Remote; your staff complete the setup step by step
+
+Training in Taiwan One on-site session included, travel in the quote Three or more departments: one on-site session included, travel in the quote. Two-department plan: online, on-site training can be added
+
+Training outside Taiwan One live online session Live online
+
+Maintenance One year included. Renewing for the second year is your choice, with no automatic charge Not included. After acceptance you can add monthly maintenance, minimum six monthly terms; no charge if you skip it
+
+You provide A computer that can stay on; we go over the specifications in the assessment A business subscription to the AI platform, paid directly to the platform
+
+For late rescheduling or extra on-site sessions, any cost is agreed with you first.
+
+## What you get
+
+- AI assistant settings for each department, and the company material it can look up
+
+- One training video per department, covering each skill and showing measured response times
+
+- One user guide per department: instructions, examples and common questions
+
+- [Test questions and results, checked item by item at acceptance](https://thinkbigtw.com/en/guides/ai-acceptance/)
+
+- For cloud plans, a platform inventory, a data classification table and an administrator checklist
+
+Accounts and data stay in your company's name. We deliver within 30 days once the scope is agreed and your accounts, equipment and data are ready. Acceptance testing is separate.
+
+## Is this right for you?
+
+A good fit
+
+- Your team spends a lot of time looking things up, sorting files and answering the same questions
+
+- You want to take on more work or launch a new service but cannot find the hours
+
+- You have someone who knows the workflow and can make decisions as our contact
+
+Not yet a fit
+
+- You need someone on call in your office every day
+
+- Your workflow is still changing, or there are no documents for AI to refer to
+
+- You want AI to make decisions without anyone checking
+
+Not sure? We will tell you plainly in the assessment whether now is the right time.
+
+## Three ways to do it
+
+Buy software Hire an engineer Think BIG remote FDE Good for Simple needs that existing features cover Many systems to build over the long term Handing work from a few departments to AI first
+
+Strength You can start right away Always there, knows the company, adjusts anytime Interviews, setup and training done together
+
+You provide Staff time to set it up and learn it Time and budget to recruit, pay and manage One contact who supplies information and confirms decisions
+
+Keep in mind May not match your workflow There has to be enough work to keep them Not based at your office; work outside the scope is quoted separately
+
+You can combine them. If the software you have already does the job, we will suggest getting the most out of it first.
+
+## FAQ
+
+What is an FDE, and how is it different from a consultant? FDE stands for forward deployed engineer: someone who works directly with a customer to connect AI, data and existing workflows into a system people can actually use. Consultants usually deliver analysis and recommendations. An FDE builds the thing and gets it into your team's hands.
+
+Will you station someone at our office? No. Interviews, setup and maintenance are done remotely. In Taiwan, on-premises projects and cloud plans covering three or more departments include one on-site training session, with travel already in the quote. The two-department cloud plan is taught online, and on-site training can be added. Training for clients outside Taiwan is always online. If you need someone at a desk in your office every day, hiring your own engineer is the better choice.
+
+Who actually does the work? AI tools do. A named person at Think BIG sets the scope and authorizes the work before the tools start, and we are responsible for what we deliver. The name is written into your contract, so you know who to contact.
+
+How will our team's work change with AI? AI starts with lookups, sorting and first drafts. Judgment calls, commitments to customers, payments and contracts still go through your team. How you use the time that opens up is your decision.
+
+Where does our data go? It depends on which option you choose. With cloud, your data sits in the AI platform you subscribe to and is processed by that provider. With on-premises, the model runs on your own computer, although any cloud service or outside tool you use will still send that part out. We also do our work with AI tools, so the descriptions and examples you give us, along with commands and results from remote work, are processed by AI providers in the United States and may carry small amounts of your data. Please share only examples that are cleared to leave your company or have personal data removed, and enter passwords and keys yourself. We go through the details item by item before you sign.
+[See our security and governance approach (Chinese)](https://thinkbigtw.com/trust/)
+
+How long does it take? We deliver within 30 days once the scope is agreed and your accounts, equipment and data are ready. Acceptance testing is separate.
+
+Who maintains it afterward? The two options work differently. On-premises projects include one year of maintenance; renewing for the second year is your choice, and we never charge you automatically. Cloud plans do not include maintenance. After acceptance you can add monthly maintenance, with a minimum of six monthly terms, and there is no charge if you skip it. The maintenance scope is written into your contract.
+
+## Pick one task and see whether AI can take it on
+
+The assessment is free, takes 30 minutes and is held remotely. Bring one task your team repeats every day. No need to prepare files.
+We quote by number of departments and scope, and you are not asked to sign anything during the assessment.
+
+[Book a free 30-minute assessment](https://thinkbigtw.com/book/en/)[WhatsApp us](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20to%20ask%20about%20your%20AI%20Agent%20services.)
+
+Results depend on how the system is used. Think BIG is an independent service provider with no partnership, sponsorship or endorsement from [OpenAI](https://openai.com/business/forward-deployed-engineering/) or any other AI platform. FDE definition reference: [OpenAI](https://openai.com/business/forward-deployed-engineering/).
 
 ---
 
@@ -2225,7 +2371,7 @@ Pricing
 
 ## How are enterprise projects priced?
 
-Enterprise plans are priced to your needs (hardware not included). Three delivery options: on-premises deployment, [Cloud AI Team (page in Chinese)](https://thinkbigtw.com/enterprise/cloud-ai-team/) for 3+ departments, Cloud AI Team 2-department online edition. On-premises deployment has three knowledge-base tiers: Starter, Standard, and Complete. Training videos and training formats vary by delivery option. Maintenance also differs: on-premises deployment includes first-year maintenance, and renewal from Year 2 is optional, decided by you and never charged automatically; both Cloud AI Team plans require monthly maintenance for at least 6 billing periods (6 months). Book a needs call for a quote; we send your quote after the call. Payment methods are as stated in your quote. AI model usage fees are paid by you directly to the model provider.
+Enterprise plans are priced to your needs (hardware not included). Three delivery options: on-premises deployment, [Cloud AI Team (page in Chinese)](https://thinkbigtw.com/enterprise/cloud-ai-team/) for 3+ departments, Cloud AI Team 2-department online edition. On-premises deployment has three knowledge-base tiers: Starter, Standard, and Complete. Training videos and training formats vary by delivery option. Maintenance also differs: on-premises deployment includes first-year maintenance, and renewal from Year 2 is optional, decided by you and never charged automatically; for both Cloud AI Team plans, monthly maintenance is your choice after acceptance; the minimum is 6 billing periods (6 months), and there is no charge if you skip it. Book a needs call for a quote; we send your quote after the call. Payment methods are as stated in your quote. AI model usage fees are paid by you directly to the model provider.
 
 Fixed-price services
 
@@ -2643,7 +2789,7 @@ Confirm service fees, equipment, model usage costs, and third-party services ite
 
 ## Think BIG's Delivery and Governance Basis
 
-Think BIG organizes assessment, build, validation, and operations through TB FRAME (our four-stage deployment method: Assess, Build, Validate, Operate) , with a year of continuity support through TB CONTINUITY (one year of maintenance, issue tracking, and usage adjustments after deployment) . Capability statements are grounded in actual change logs, daily check runs, and evidence verification. Client identities, data, and screenshots are not used as external marketing material.
+Think BIG organizes assessment, build, validation, and operations through TB FRAME (our four-stage deployment method: Assess, Build, Validate, Operate) , with ongoing support through TB CONTINUITY (maintenance, issue tracking, and usage adjustments after deployment, as agreed in the contract) . Capability statements are grounded in actual change logs, daily check runs, and evidence verification. Client identities, data, and screenshots are not used as external marketing material.
 
 Think BIG Editorial · 26 September 2026
 
@@ -2712,9 +2858,9 @@ An AI Agent deployment build service covering process inventory, data and permis
 
 In a Think BIG deployment, build scope and acceptance responsibilities are confirmed before work begins.
 
-### TB CONTINUITY (one year of maintenance, issue tracking, and usage adjustments after deployment)
+### TB CONTINUITY (maintenance, issue tracking, and usage adjustments after deployment, as agreed in the contract)
 
-An annual AI Agent governance and operations service providing one year of continuity, issue tracking, maintenance checks, and change records within the agreed scope.
+An AI Agent governance and operations service providing issue tracking, maintenance checks, and change records within the agreed scope. On-premises projects include one year of maintenance; for Cloud AI Team plans, monthly maintenance is optional after acceptance.
 
 In a Think BIG deployment, the service contact, maintenance scope, and expansion handling are written into the agreement.
 
@@ -2967,7 +3113,7 @@ INSIGHTS & ADVISORY
 # AI Implementation Decisions
 Start with a Clear Evaluation Framework.
 
-Think BIG is a Taiwan-based enterprise AI Agent deployment firm serving clients globally. We start from enterprise data security and deploy AI Agents inside your company's own environment — using TB FRAME (our four-stage deployment methodology: Assess, Build, Validate, Operate) on company equipment or company-owned cloud infrastructure — with one year of ongoing operations support. On-premises option: models and documents are processed entirely on company equipment. Cloud-assisted option: queries and retrieved document segments are sent to the model provider for processing. We act as your company's remote FDE (Forward Deployed Engineer) team: from understanding requirements, building knowledge bases and AI Agents, and going live, to ongoing operations — end to end. Personal AI assistant installation plans are also available.
+Think BIG is a Taiwan-based enterprise AI Agent deployment firm serving clients globally. We start from enterprise data security and deploy AI Agents inside your company's own environment — using TB FRAME (our four-stage deployment methodology: Assess, Build, Validate, Operate) on company equipment or company-owned cloud infrastructure. On-premises projects include one year of maintenance; for Cloud AI Team plans, monthly maintenance is optional after acceptance. On-premises option: models and documents are processed entirely on company equipment. Cloud-assisted option: queries and retrieved document segments are sent to the model provider for processing. We work the way a forward deployed engineer (FDE) does, remotely: from understanding requirements and building knowledge bases and AI Agents to going live and the agreed maintenance. AI tools carry out the work, and a named person at Think BIG is responsible for it. Personal AI assistant installation plans are also available.
 
 On-premises deployment does not mean all connections are local. When cloud models or external services are used, relevant requests are still transmitted. When data must stay entirely in-house, confirm local model selection, outbound restrictions, and available functionality.
 
@@ -3547,6 +3693,8 @@ AI THAT WORKS. FOR YOUR BUSINESS.
 
 # Replies, lookups, reports: hand them to your AI assistant.
 
+Let AI expand what your business can do. Hand over the repetitive work and make time for what you want to grow.
+
 Cloud or local AI models — your choice.
 Go local and the AI model runs on your own machines.
 
@@ -3555,7 +3703,7 @@ Go local and the AI model runs on your own machines.
 
 [Book a free 30-minute assessment →](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20to%20book%20a%20free%2030-minute%20assessment.)
 
-Delivered within 30 days once scope is frozen and data is in place. Enterprise pages are currently in Chinese; ask us on WhatsApp for an English walkthrough.
+Delivered within 30 days once the scope is agreed and accounts, equipment and data are ready; acceptance testing is separate. Questions? Ask us on WhatsApp.
 
 AI-generated virtual host — not a real person
 
@@ -3579,9 +3727,9 @@ Ongoing operations
 
 ABOUT THINK BIG
 
-## An enterprise AI Agent deployment team, based in Taiwan.
+## An enterprise AI Agent deployment company, based in Taiwan.
 
-Think BIG (Think BIG Make it Real CO., LTD.) is an enterprise AI Agent deployment provider headquartered in Taiwan and serving clients worldwide. Starting from security, we build AI Agents inside the company's own environment (company equipment, or a cloud host registered to the company) with TB FRAME, our four-phase deployment method (assess, build, validate, operate), and provide one year of hands-on maintenance. With the on-premises option, models and documents are processed on company equipment; with the cloud-assisted option, questions and retrieved document passages are sent to the model provider. We act as a remote FDE (Forward Deployed Engineer) team for the company: from understanding the need, building the knowledge base and AI Agents, and going live, to ongoing operations, handled end to end. Personal AI assistant setup plans are also available.
+Think BIG (Think BIG Make it Real CO., LTD.) is an enterprise AI Agent deployment provider headquartered in Taiwan and serving clients worldwide. Starting from security, we build AI Agents inside the company's own environment (company equipment, or a cloud host registered to the company) with TB FRAME, our four-phase deployment method (assess, build, validate, operate). On-premises projects include one year of maintenance; for Cloud AI Team plans, monthly maintenance is optional after acceptance. With the on-premises option, models and documents are processed on company equipment; with the cloud-assisted option, questions and retrieved document passages are sent to the model provider. We work the way a forward deployed engineer (FDE) does, remotely: from understanding the need and building the knowledge base and AI Agents to going live and the agreed maintenance. AI tools carry out the work, and a named person at Think BIG is responsible for it. Personal AI assistant setup plans are also available.
 
 On-premises does not mean every connection stays on the machine.  If cloud models or external services are used, those requests still leave the device. When data must stay inside the company, local models, outbound restrictions and available features need to be confirmed first.
 
@@ -3780,7 +3928,7 @@ First-hand notes
 
 ## 3. What we've learned doing this work
 
-Think BIG deploys AI agents for businesses and provides repairs, monitoring and security patches in the first year. Here's what we've learned, with no client details:
+Think BIG deploys AI agentsfor businesses. For on-premises projects, the one year of maintenance covers repairs, monitoring and security patches. Here's what we've learned, with no client details:
 
 1. Unused systems all show similar symptoms.  Employees stick with the old way. They ask once, get a wrong answer, and never ask again. The entry point is buried behind several logins. Nobody knows what to ask. Answers come without sources, so people don't dare rely on them. Permissions are misconfigured, so people can't see documents they should. These are not always model problems.
 
@@ -3849,7 +3997,7 @@ After handover Nobody reviews logs; usage fades Weekly log reviews and new mater
 
 Bottom line: if nobody uses your AI, don't swap the AI first. Swap the question.
 
-Further reading: if nobody inside your company can own the work of wiring AI into your processes, see [Think BIG NEWS Issue 007, "What Is a Forward Deployed Engineer?"](https://thinkbigtw.com/en/news/fde-outsourced-engineer-20261013/), on how small businesses can fill that gap with an embedded-style approach. To go through dividing work with AI alongside your colleagues, join our [free online seminar in Mandarin](https://thinkbigtw.com/en/seminar/), every Wednesday at 20:00 Taiwan time.
+Further reading: if nobody inside your company can own the work of wiring AI into your processes, see [Think BIG NEWS Issue 007, "What Is a Forward Deployed Engineer?"](https://thinkbigtw.com/en/news/fde-outsourced-engineer-20261013/), on how small businesses can fill that gap with a remote FDE approach. To go through dividing work with AI alongside your colleagues, join our [free online seminar in Mandarin](https://thinkbigtw.com/en/seminar/), every Wednesday at 20:00 Taiwan time.
 
 Editor's Note · How Think BIG Approaches This
 
@@ -3857,7 +4005,7 @@ Editor's Note · How Think BIG Approaches This
 
 (The following reflects Think BIG's own position and is separate from the neutral reporting above.)
 
-We act as a company's remote FDE (embedded engineering) team, using TB FRAME, our four-stage method (assess, build, verify, maintain), to wire AI agents into your work: Start with one task:  during assessment, we identify the one rule-based task employees actually do every day, then decide what the AI agent will and won't do. Frozen scope, delivery within 30 days:  scope and acceptance questions are written down before work starts, and delivery happens within 30 days once scope is frozen and data is in place. Acceptance in your employees' words:  we test against known answers before handover; answers cite sources, and the agent says "I don't know" when it can't find something. First year of maintenance:  all three plans include first-year maintenance, covering repairs, monitoring and security patches. The number of document updates depends on the plan.
+We work the way a forward deployed engineer (FDE) does, remotely: AI tools carry out the work, and a named person is responsible for it. We use TB FRAME, our four-stage method (assess, build, verify, maintain), to wire AI agents into your work: Start with one task:  during assessment, we identify the one rule-based task employees actually do every day, then decide what the AI agent will and won't do. Frozen scope, delivery within 30 days:  scope and acceptance questions are written down before work starts, and delivery happens within 30 days once the scope is agreed and accounts, equipment and data are ready; acceptance testing is separate. Acceptance in your employees' words:  we test against known answers before handover; answers cite sources, and the agent says "I don't know" when it can't find something. Training and maintenance:  on-premises projects include one training session (on site in Taiwan, online elsewhere) and one year of maintenance covering repairs, monitoring and security patches; the number of document updates depends on the plan. For cloud plans, monthly maintenance is your choice after acceptance, with a minimum of six monthly terms and no charge if you skip it.
 
 We don't promise sales results. We promise to wire AI into your actual work and let you see that it's running.
 
@@ -5581,7 +5729,7 @@ First-hand notes
 
 ## 3. What we've learned doing this work: the remote FDE
 
-When Think BIG deploys AI agents for businesses, we do the FDE part: work inside your systems and data to connect AI to your workflows, then test, hand over, and maintain it. The difference is we work as remote FDEs : operating on your machines or cloud environment through secure remote access instead of stationing someone on site. Here’s what we’ve learned, with no client details:
+When Think BIG deploys AI agents for businesses, we do the FDE part: work inside your systems and data to connect AI to your workflows, then test, hand over, and maintain it. The difference is that we work remotely  instead of stationing someone on site. For on-premises projects, we work on your computers through secure remote access. For cloud plans, we prepare the content and steps, and your staff paste in the settings with our guidance over video; by default we do not need an account. AI tools carry out the work, and a named person sets the scope and is responsible for it. Here’s what we’ve learned, with no client details:
 
 1. Take inventory before building anything.  Many companies already have computers, cloud accounts, and some AI subscriptions. We always inventory existing equipment and accounts first, and reuse what works instead of buying twice.
 
@@ -5593,7 +5741,7 @@ When Think BIG deploys AI agents for businesses, we do the FDE part: work inside
 
 5. Accept on evidence, not on “it’s done.”  For example: a local model confirmed to be running on the GPU, answers include citations, and the agent says “I don’t know” when it can’t find something. Each backed by test results, not a demo.
 
-6. Make it visible after handover.  Once live, the system is monitored continuously and problems trigger alerts rather than failing silently. The worst failure mode for an AI agent is looking like it’s running when it stopped days ago.
+6. Make it visible after handover.  Once live, someone needs to be able to see how the system is doing, so it does not fail silently. The one year of maintenance for on-premises projects covers monitoring and troubleshooting; cloud clients who add monthly maintenance get a monthly usage report. The worst failure mode for an AI agent is looking like it’s running when it stopped days ago.
 
 Our biggest takeaway: an FDE’s value isn’t about being physically on site. It’s about someone owning the outcome.
 
@@ -5601,16 +5749,16 @@ Our biggest takeaway: an FDE’s value isn’t about being physically on site. I
 
 1. Pick one workflow before you pick a tool.  For example, auto-replies to common customer questions, or search across internal documents. The more specific the goal, the easier it is to verify. 2. Name one internal point person.  They don’t need to be technical, but they need to know the process, make decisions, and supply data. 3. Get the scope and acceptance questions in writing.  Agree up front on what’s in, what’s out, and which questions will be used to sign off. 4. Keep accounts, data, and systems in your own name.  Whoever you hire, make sure what’s delivered belongs to you. 5. Ask how it will be maintained after handover.  Who monitors it, how you’ll be notified, and how fast they respond. An AI agent isn’t install-and-forget software.
 
-Hire a full-time FDE Remote, embedded-style deployment
+Hire a full-time FDE Remote FDE deployment
 Best for Companies running several AI workflows needing long-term in-house development Small and mid-sized businesses starting with one or a few workflows
 
-On site Yes No; work happens over secure remote access
+On site Yes Not stationed on site; some plans in Taiwan include one on-site training session
 
 Scope Grows with the company’s needs Frozen up front; next steps evaluated after delivery
 
 Watch out for Hard to recruit; needs someone to manage them Your point person must supply data and make decisions
 
-Bottom line: AI deployment isn’t short on models. It’s short on people who wire them into the work.  If a full-time FDE isn’t in the budget, find an embedded-style team that owns the outcome.
+Bottom line: AI deployment isn’t short on models. It’s short on people who wire them into the work.  If a full-time FDE isn’t in the budget, find a provider that can get it done remotely, with a named person responsible.
 
 Editor’s note · How Think BIG approaches this
 
@@ -5618,11 +5766,11 @@ Editor’s note · How Think BIG approaches this
 
 (The following reflects Think BIG’s own position and is separate from the neutral reporting above.)
 
-We position ourselves as a remote FDE (embedded engineering) team : delivering the work large companies use FDEs for, in a form small and mid-sized businesses can afford.
+We position ourselves as a remote FDE service : delivering the work large companies use FDEs for, in a form small and mid-sized businesses can afford.
 
 Inside the workflow:  We don’t hand over a recommendations deck and leave. We connect AI agents to your data and processes until they actually work. Frozen scope, delivery within 30 days:  Scope and acceptance questions are written down before work starts, and delivery happens within 30 days once scope is frozen and data is in place. Your assets:  Accounts, cloud resources, and data stay in your name, and the model can be chosen to fit your needs and changed later.
 
-Evidence-based acceptance, monitored operation:  We test against known answers before handover, then monitor continuously with proactive alerts.
+Evidence-based acceptance, clear maintenance terms:  We test against known answers before handover. After that, on-premises projects include one year of maintenance, and cloud clients can add monthly maintenance. The scope is written into the contract.
 
 We don’t promise sales results. We promise to wire AI into your actual work and let you see that it’s running.
 
@@ -5635,7 +5783,7 @@ According to the company that developed the title, consultants typically provide
 Q3: Why have FDE job postings surged recently?
 Companies want to use AI but lack people who can connect it to their own data and workflows. According to an analysis by Indeed and the Financial Times , FDE job postings grew more than 800% from January to September 2025, and in 2026 several large cloud and software companies launched dedicated deployment units.
 Q4: How can a small business deploy AI without budget for an FDE?
-Start with one specific workflow, name an internal point person, and work with an embedded-style team that can operate remotely. Get the scope and acceptance questions in writing before work begins, keep accounts and data in your own name, and clarify how monitoring and maintenance will work after handover.
+Start with one specific workflow, name an internal point person, and work with a provider that can operate remotely and names a responsible person. Get the scope and acceptance questions in writing before work begins, keep accounts and data in your own name, and clarify how monitoring and maintenance will work after handover.
 Q5: Is remote AI agent deployment safe?
 It depends on how it’s done. Confirm that remote access is secure, that accounts and data are in your company’s name, that the AI’s ability to send email or publish is blocked during testing, and that monitoring and alerts are in place after handover. All of this should be agreed before work starts.
 
@@ -5650,6 +5798,8 @@ Sources
     Taiwan MoEA, 2025 SME White Paper press release: [moea.gov.tw](https://www.moea.gov.tw/MNS/populace/news/News.aspx?kind=1&menu_id=40&news_id=121491)
 
 This article combines industry reporting with Think BIG’s first-hand practice. All cited official documents and reports are linked; hiring figures reflect each source’s published analysis, and we don’t cite unverified salary figures. Companies are described rather than named in the text, with links in the sources; nothing here evaluates any company or product. Our first-hand experience is shared without client details.
+
+[See how our FDE service works](https://thinkbigtw.com/en/enterprise/fde/)
 
 THINK BIG NEWS   ·  First-hand observations on AI deployment
     Think BIG, Make it Real!   Think BIG Make it Real CO., LTD.
@@ -6784,7 +6934,7 @@ Editor's Note · How Think BIG Approaches This
 
 We start from protecting our clients' security and build AI agents on the company's own machines. All three plans offer two deployment options: On-premises edition  — the model and documents are processed on your company's machines, and questions don't pass through an outside model provider. If you add outside channels such as LINE, messages through those channels pass through that service; we list every item for you before rollout. Cloud-assisted edition  — model API access is set up under your company's own account. Questions and retrieved document excerpts are sent to the model provider for processing, under that provider's terms of service. It suits companies whose data policies allow it, that want to launch fast, and that don't want to manage hardware.
 
-Security review before every launch:  every launch goes through a security review of code and configuration first, and nothing ships until it passes. Third-party packages are version-pinned, keys stay out of version control, and cloud accounts are opened in your company's name. Delivery within 30 days:  delivery happens within 30 days once scope is frozen and the data is in place, with the first year of maintenance included.
+Security review before every launch:  every launch goes through a security review of code and configuration first, and nothing ships until it passes. Third-party packages are version-pinned, keys stay out of version control, and cloud accounts are opened in your company's name. Delivery within 30 days:  delivery happens within 30 days once the scope is agreed and accounts, equipment and data are ready; acceptance testing is separate. On-premises projects include one year of maintenance; for Cloud AI Team plans, monthly maintenance is optional after acceptance.
 
 Nobody can promise perfect security. What we do is review it, step by step.
 
@@ -8202,7 +8352,7 @@ URL: https://thinkbigtw.com/en/pricing/
 # Start from your company's work.
 Then choose how to deploy.
 
-Think BIG (Think BIG Make it Real CO., LTD.) is an enterprise AI Agent deployment provider headquartered in Taiwan and serving clients worldwide. With TB FRAME, our four-phase deployment methodology (Assess, Build, Validate, Operate), we help companies run AI Agents on their own hardware, keep data inside the company, and provide one year of hands-on maintenance. We also offer personal AI assistant installation plans.
+Think BIG (Think BIG Make it Real CO., LTD.) is an enterprise AI Agent deployment provider headquartered in Taiwan and serving clients worldwide. With TB FRAME, our four-phase deployment methodology (Assess, Build, Validate, Operate), we help companies run AI Agents on their own hardware or on their own cloud AI platform. On-premises projects include one year of maintenance; for Cloud AI Team plans, monthly maintenance is optional after acceptance. We also offer personal AI assistant installation plans.
 
 On-premises deployment does not mean every connection stays on the machine. If cloud models or external services are used, those requests still leave the device. When data must stay inside the company, local models, outbound restrictions and available features need to be confirmed first.
 
@@ -18665,6 +18815,8 @@ Think BIG 幫公司遠端安裝多部門 AI Agent：公司文件建知識庫，�
 
 新人問規章、客服查價目、主管看報表，答案附出處；查不到就交回給人確認，不亂猜。
 
+讓 AI 擴大你的事業體。  重複的工作交給 AI，同樣的人可以騰出時間接單、試新服務，做一直排不進來的事。
+
 依需求訪談報價（不含硬體）
 
 ## 購買保障
@@ -18673,7 +18825,7 @@ Think BIG 幫公司遠端安裝多部門 AI Agent：公司文件建知識庫，�
 
 - 流程： 先評估再報價。
 
-- 交付與維運： 以 TB FRAME 四階段完成評估、建置、驗收與一年維運，範圍凍結與資料到位後 30 天內交付。
+- 交付與維運： 範圍談定，帳號、設備和資料備齊後 30 天內交付，驗收時間另計。地端搭建含一年維運；雲端方案的每月維護在驗收後由你決定，最短 6 期，不辦就不收費。
 
 [預約 30 分鐘免費評估](https://thinkbigtw.com/enterprise/start/)[LINE 洽詢](https://lin.ee/n5KW430)[我想了解，請與我聯絡](https://thinkbigtw.com/book/)
 
@@ -18871,6 +19023,8 @@ Think BIG 幫公司遠端安裝多部門 AI Agent：公司文件建知識庫，�
 
 - [預約評估](https://thinkbigtw.com/enterprise/start/)
 
+- [我們怎麼進到你的流程裡做（FDE）](https://thinkbigtw.com/enterprise/fde/)
+
 ---
 
 URL: https://thinkbigtw.com/enterprise/process/
@@ -18914,7 +19068,7 @@ OPERATE
 
 ### 治理維運
 
-交付物 一年陪跑、維護紀錄、變更驗證與改善待辦。
+交付物 依約定範圍的維護紀錄、變更驗證與改善待辦。
 
 TB FRAME
 
@@ -18962,7 +19116,7 @@ TB FRAME
 
 階段交付物 維護與變更紀錄、問題追蹤、改善待辦、必要的操作說明更新。
 
-決策與覆核責任 透過 TB CONTINUITY（導入後一年的維護、問題追蹤與使用調整）  年度治理與維運，於約定中明列維護範圍、第三方費用、擴充需求及終止交接責任。
+決策與覆核責任 透過 TB CONTINUITY（導入後依合約進行的維護、問題追蹤與使用調整）  年度治理與維運，於約定中明列維護範圍、第三方費用、擴充需求及終止交接責任。
 
 PLANNING WORKSHEET
 
@@ -19007,6 +19161,146 @@ TB FRAME（我們的四階段導入方法：評估、建置、驗證、維運）
 維運與交接責任 誰回報問題？誰核准變更？設定與紀錄怎麼交接？
 
 Think BIG · thinkbigtw.com · 企業導入討論範本
+
+---
+
+URL: https://thinkbigtw.com/enterprise/fde/
+
+# FDE 前線部署工程師服務｜讓 AI 擴大你的事業體 | Think BIG
+
+企業導入｜遠端前線部署工程師（Forward Deployed Engineer，FDE）
+
+# 讓 AI 擴大你的事業體
+
+重複的工作先交給 AI，同樣的人可以騰出時間接單、試新服務，把一直排不進來的事做起來。
+我們當你公司的外部 AI 部門，把 AI 接進每天的工作，也教會同事怎麼用。
+
+[預約 30 分鐘免費評估](https://thinkbigtw.com/book/)[LINE 洽詢](https://lin.ee/n5KW430)
+
+章節
+
+## 事業怎麼變大
+
+先把時間省下來。  查資料、整理表單、打草稿，先交給 AI。
+
+再把時間用在你想做大的地方。  例如：
+
+- 業務少找一點舊檔案，把時間拿去回客戶。
+
+- 客服先拿到回覆草稿，有空整理客人常問的問題。
+
+- 想開很久的新服務，可以排時間先試做。
+
+這些是用法舉例。能省多少時間、要用在哪裡，看你的流程和使用情況，評估時一起排。
+
+## FDE 是什麼
+
+FDE（前線部署工程師）直接跟客戶一起工作，看真實流程，把 AI 接進資料和系統，做到真的能用。大公司會把工程師派進客戶現場。我們以遠端進行，讓中小企業也用得到這套做法。
+
+先跟你說清楚：我們不派人長駐，實際動手的是 AI 工具，由我們具名的負責人核定範圍，並對交付內容負責。
+
+[想看 FDE 的由來和各方看法，讀這篇整理 ›](https://thinkbigtw.com/library/news/fde-outsourced-engineer-20261013/)
+
+## 我們怎麼做
+
+1｜訪談，看真實流程
+用視訊請同事講一次平常怎麼做事：資料從哪來、誰確認、卡在哪裡。先盤點你已經有的電腦、帳號和 AI 訂閱，能用的就用。
+
+2｜挑出現在就能交給 AI 的工作
+重複、有文件可查、結果能檢查的先做。需要判斷和負責的，留給人。要做什麼、不做什麼，寫清楚才開工。
+
+3｜建[知識庫](https://thinkbigtw.com/enterprise/rag/)和[部門 AI](https://thinkbigtw.com/enterprise/departments/)
+把公司規章、價目、作業說明整理成 AI 查得到的資料，再替每個部門設定 AI 助理。雲端方案由我們備好內容和步驟，你的同事在視訊說明下完成設定；地端搭建由我們遠端安裝。
+
+4｜教會同事
+每個部門一支教學影片、一份使用說明，再安排一次大家一起上的教學。用你們平常的工作當例子來教。
+
+5｜上線後的維護
+地端和雲端不一樣，下一段分開列給你看。
+
+## 地端和雲端，包含什麼
+
+地端搭建（模型裝在你公司的電腦） 雲端方案（用你公司自己的 AI 平台） 訪談、建置 遠端 遠端，設定由你的同事照步驟完成
+
+教學 含一次現場教學，交通費含在報價內 3 個部門以上：含一次現場教學，交通費含在報價內。2 個部門線上版：線上教學，現場教學可另外選購
+
+維護 含一年維運。第二年要不要續約由你決定，不自動扣款 不含。驗收通過後可以選購每月維護，最短 6 期；不辦就不收費
+
+你要準備 一台能一直開著的電腦，規格評估時一起看 AI 平台的商用版訂閱，費用直接付給平台
+
+現場教學限台灣，海外客戶線上教學。臨時改期或想加場，費用先談好、你同意才收。
+
+## 你會拿到什麼
+
+- 每個部門的 AI 助理設定，以及它可以查的公司資料
+
+- 每個部門一支逐項技能教學影片，標出實測的回答時間
+
+- 每個部門一份使用說明：指令、範例、常見問題
+
+- 測試題和測試結果，[照清單逐項驗收](https://thinkbigtw.com/guides/ai-acceptance/)
+
+- 雲端方案另有平台盤點、資料分級表和管理員設定檢查表
+
+帳號和資料都在你公司名下。範圍談定，帳號、設備和資料備齊後，30 天內交付，驗收時間另計。
+
+## 適合你嗎
+
+適合
+
+- 同事每天花不少時間查資料、整理、回答一樣的問題
+
+- 想接更多案子或開新服務，手上卻騰不出時間
+
+- 有一位熟悉流程、能做決定的同事當窗口
+
+先不適合
+
+- 需要有人每天在公司待命
+
+- 流程還沒固定，或還沒有可以給 AI 查的文件
+
+- 希望 AI 自己做決定，不需要人確認
+
+不確定也沒關係，評估時會直接告訴你該不該現在做。
+
+## 三種做法怎麼選
+
+自己買軟體 自己請工程師 Think BIG 遠端 FDE 適合 需求單純，現成功能就夠 長期有很多系統要開發 想先把幾個部門的工作交給 AI
+
+好處 馬上能開始 人在公司，熟悉內部，隨時可調整 訪談、建置、教學一起做
+
+要準備 同事自己設定和摸索 招募、薪資和帶人的時間 一位窗口，提供資料並確認
+
+要注意 不一定合你的流程 工作量要夠，人才留得住 不長駐；超出範圍另外報價
+
+三種可以搭配。軟體已經夠用的話，我們會請你先把它用好。
+
+## 常見問題
+
+FDE 是什麼？跟顧問差在哪？ FDE 是 Forward Deployed Engineer 的縮寫，中文叫前線部署工程師：直接跟客戶一起工作，把 AI、資料和原本的流程接成真的能用的系統。顧問通常交出分析和建議；FDE 要把東西做出來，讓同事用得到。
+
+你們會派人長駐我們公司嗎？ 不會。訪談、建置和維護都以遠端進行。在台灣，地端搭建和 3 個部門以上的雲端方案含一次現場教學，交通費已含在報價內；2 個部門的雲端線上版是線上教學，想要現場教學可以另外選購。海外客戶一律線上教學。如果你需要有人每天坐在公司裡，自己聘一位工程師會更適合。
+
+實際動手的是誰？ 是 AI 工具。我們具名的負責人先核定範圍、授權，AI 工具才動工；交付的內容由我們負責。姓名會寫在合約裡，你知道要找誰。
+
+導入 AI 之後，同事的工作會怎麼變？ AI 先接查資料、整理和打草稿；判斷、對外承諾、付款和簽約，仍由你的同事確認。騰出來的時間要用在哪裡，由你決定。
+
+我們的資料會傳到哪裡？ 看你選哪一種。選雲端，資料放在你自己訂閱的 AI 平台，由平台商處理；選地端，模型在你自己的電腦上運算，但用到雲端服務或外部工具時，那一段仍會連出去。另外，我們用 AI 工具施作，你給我們的說明和範例，以及遠端施作時的指令與執行結果，會傳給位於美國的 AI 服務商處理，也可能帶到少量資料。所以請只給可以外傳、或已經去除個資的範例，密碼和金鑰由你自己輸入。細節會在簽約前逐項說明。
+[看我們的資安與治理做法](https://thinkbigtw.com/trust/)
+
+多久會做好？ 範圍談定，帳號、設備和資料也備齊後，30 天內交付，驗收時間另計。
+
+做好之後誰維護？ 兩種做法不一樣。地端搭建含一年維運，第二年要不要續約由你決定，不會自動扣款。雲端方案不含維運，驗收通過後你可以選購每月維護；辦了最短 6 期（6 個月），不辦就不收費。維護範圍都寫在合約裡。
+
+## 先挑一件事，看看 AI 能不能接手
+
+30 分鐘免費評估，遠端進行。帶著一件每天都在重複的工作來就好，不用先整理檔案。
+費用依部門數和範圍報價，評估當下不要求簽約。
+
+[預約 30 分鐘免費評估](https://thinkbigtw.com/book/)[LINE 洽詢](https://lin.ee/n5KW430)
+
+實際效果依使用情況而定。Think BIG 為獨立服務商，與 [OpenAI](https://openai.com/zh-Hant/business/forward-deployed-engineering/) 等 AI 平台無合作、贊助或背書關係。FDE 定義參考：[OpenAI](https://openai.com/zh-Hant/business/forward-deployed-engineering/)、[INSIDE](https://www.inside.com.tw/article/41983-fde-ai-forward-deployed-engineers-ai-talent-war)。
 
 ---
 
@@ -19105,7 +19399,7 @@ Think BIG 的客服知識流程先以核准的服務與治理文件界定可回�
 
 同樣的方式可用於業務查詢核准的產品資料，或讓行銷核對品牌文件。先讓單一流程的回答與例外處理可驗證，再評估擴充。可查看[客服 AI Agent 的能力與人工責任](https://thinkbigtw.com/enterprise/departments/#service)。
 
-Think BIG（大想成業有限公司）是總部位於台灣、服務全球的企業 AI Agent 導入商。我們從守護企業資安出發，以 TB FRAME（我們的四階段導入方法：評估、建置、驗證、維運）把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機），並提供一年陪跑維運。選地端版時，模型與文件都在公司設備內處理；選雲端輔助版時，問題與檢索到的文件段落會送到模型廠商處理。我們扮演企業的遠端 FDE（Forward Deployed Engineer，前沿部署工程師）團隊：從聽懂需求、建置知識庫與 AI Agent、上線，到後續維運，一手包辦；另有個人 AI 助理安裝方案。
+Think BIG（大想成業有限公司）是總部位於台灣、服務全球的企業 AI Agent 導入商。我們從守護企業資安出發，以 TB FRAME（我們的四階段導入方法：評估、建置、驗證、維運）把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）；地端搭建含一年維運，雲端 AI 團隊的每月維護由你在驗收後決定要不要辦。選地端版時，模型與文件都在公司設備內處理；選雲端輔助版時，問題與檢索到的文件段落會送到模型廠商處理。我們用遠端前線部署工程師（Forward Deployed Engineer，FDE）的做法：從聽懂需求、建置知識庫與 AI Agent，到上線和約定的維護，都由 AI 工具執行、具名負責人負責；另有個人 AI 助理安裝方案。
 
 ## 延伸閱讀與技術來源
 
@@ -19345,7 +19639,7 @@ TB 建置與測試 TB 準備內容，用虛構公司資料先跑每部門 20 題
 
 8
 
-驗收，進入每月維護。
+驗收；要不要辦每月維護，由你決定。
 
 貴公司要做的事有四件：開好平台帳號並完成設定、提供拿掉個資的資料、把我們準備好的內容貼進工作區、驗收。
 
@@ -20228,7 +20522,7 @@ IN THIS ARTICLE
 
 ## Think BIG 的交付與治理依據
 
-Think BIG 以 TB FRAME（我們的四階段導入方法：評估、建置、驗證、維運）  組織評估、建置、驗證與維運，並透過 TB CONTINUITY（導入後一年的維護、問題追蹤與使用調整）  延續一年陪跑。能力說明以實際的變更登記、每日巡檢及證據查核為依據；客戶身分、資料與截圖不作為對外展示素材。
+Think BIG 以 TB FRAME（我們的四階段導入方法：評估、建置、驗證、維運）  組織評估、建置、驗證與維運，並透過 TB CONTINUITY（導入後依合約進行的維護、問題追蹤與使用調整）  延續後續維護。能力說明以實際的變更登記、每日巡檢及證據查核為依據；客戶身分、資料與截圖不作為對外展示素材。
 
 Think BIG 編輯部 · 2026 年 9 月 26 日
 
@@ -20993,9 +21287,9 @@ AI Agent 導入建置服務，涵蓋流程盤點、資料與權限設計、AI Ag
 
 在 Think BIG 導入中，建置範圍與驗收責任會在開始前確認。
 
-### TB CONTINUITY（導入後一年的維護、問題追蹤與使用調整）
+### TB CONTINUITY（導入後依合約進行的維護、問題追蹤與使用調整）
 
-AI Agent 年度治理與維運服務，依約定範圍提供一年陪跑、問題追蹤、維護檢查與變更紀錄。
+AI Agent 治理與維運服務，依約定範圍提供問題追蹤、維護檢查與變更紀錄。
 
 在 Think BIG 導入中，服務窗口、維護範圍及擴充需求的處理方式寫入約定。
 
@@ -21252,7 +21546,7 @@ INSIGHTS & ADVISORY
 # AI 導入決策，
 始於明確的評估框架。
 
-Think BIG（大想成業有限公司）是總部位於台灣、服務全球的企業 AI Agent 導入商。我們從守護企業資安出發，以 TB FRAME（我們的四階段導入方法：評估、建置、驗證、維運）把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機），並提供一年陪跑維運。選地端版時，模型與文件都在公司設備內處理；選雲端輔助版時，問題與檢索到的文件段落會送到模型廠商處理。我們扮演企業的遠端 FDE（Forward Deployed Engineer，前沿部署工程師）團隊：從聽懂需求、建置知識庫與 AI Agent、上線，到後續維運，一手包辦；另有個人 AI 助理安裝方案。
+Think BIG（大想成業有限公司）是總部位於台灣、服務全球的企業 AI Agent 導入商。我們從守護企業資安出發，以 TB FRAME（我們的四階段導入方法：評估、建置、驗證、維運）把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）；地端搭建含一年維運，雲端 AI 團隊的每月維護由你在驗收後決定要不要辦。選地端版時，模型與文件都在公司設備內處理；選雲端輔助版時，問題與檢索到的文件段落會送到模型廠商處理。我們用遠端前線部署工程師（Forward Deployed Engineer，FDE）的做法：從聽懂需求、建置知識庫與 AI Agent，到上線和約定的維護，都由 AI 工具執行、具名負責人負責；另有個人 AI 助理安裝方案。
 
 地端部署不等於所有連線都在本機。若使用雲端模型或外部服務，相關請求仍會送出；需要資料不出公司時，須確認本機模型、外連限制與可用功能。
 
@@ -22031,7 +22325,7 @@ URL: https://thinkbigtw.com/
 # 台灣企業 AI Agent 導入與治理 你公司的
 外部 AI 部門
 
-建在你的環境，含一年維運。
+讓 AI 擴大你的事業體。重複的工作交給 AI，騰出時間做你想做大的事。
 
 [預約免費評估](https://thinkbigtw.com/book/)
 往下閱讀頭版
@@ -22046,17 +22340,17 @@ Front Page
 ## 讓 AI 成為企業
 真正的工作力。
 
-企業 AI Agent 導入、地端與雲端部署、知識庫、流程整合與年度維運。資安優先，建在你自己的環境裡。
+企業 AI Agent 導入、地端與雲端部署、知識庫、流程整合與維運。資安優先，建在你自己的環境裡。
 
 AI Agent Integration
 
 ### 企業 AI 導入的第一步，從評估開始
 
-Think BIG 以 TB FRAME 四階段方法論協助企業完成 AI Agent 導入：評估需求、建置環境、逐項驗收、一年維運陪跑。
+Think BIG 以 TB FRAME 四階段方法論協助企業完成 AI Agent 導入：評估需求、建置環境、逐項驗收，再依你選的做法維護。
 
 無論是財務自動化、客服 24 小時回覆、還是業務流程整合，AI Agent 建在你指定的設備或雲端主機上，資料放在你的環境，權限由你控管。
 
-By Think BIG Engineering Team · thinkbigtw.com
+By Think BIG · thinkbigtw.com
 
 [預約免費評估](https://thinkbigtw.com/enterprise/start/)
 [探索 AI 實戰體驗](https://thinkbigtw.com/experience/)
@@ -22074,9 +22368,14 @@ Services  ·  服務導覽
 
 [企業導入
 
-AI Agent 建在公司設備或雲端主機，知識庫、流程自動化、一年維運
+AI Agent 建在公司設備或雲端主機，知識庫、流程自動化、同事教學
 
 了解企業方案](https://thinkbigtw.com/enterprise/)
+[FDE 前線部署
+
+看懂你的流程，把 AI 接進每天的工作，再教會同事。
+
+了解做法](https://thinkbigtw.com/enterprise/fde/)
 [個人方案
 
 裝在自己電腦上的 AI 助理，雲端或本地大模型，多種規格可選
@@ -22124,15 +22423,15 @@ TB FRAME
 
 30 天內
 
-範圍凍結後 30 天內完成建置與驗收
+範圍談定，帳號、設備和資料備齊後 30 天內交付，驗收時間另計
 
 來源: thinkbigtw.com/enterprise/
 
-維運期
+地端維運
 
 一年
 
-交付後一年維運陪跑，包含更新與問題排除
+地端搭建含一年維運；雲端方案的每月維護在驗收後自由選購，最短 6 期
 
 來源: thinkbigtw.com/enterprise/
 
@@ -22152,7 +22451,7 @@ TB FRAME
 
 ### 企業 AI 導入
 
-AI Agent 建在公司設備或雲端，整合知識庫、流程自動化，全程由 TB 工程團隊負責。
+AI Agent 建在公司設備或雲端，整合知識庫、流程自動化，由 AI 工具執行、具名負責人負責。
 
 - 部署在你指定的環境，資料權限由你控管
 
@@ -22160,9 +22459,9 @@ AI Agent 建在公司設備或雲端，整合知識庫、流程自動化，全�
 
 - 財務、業務、客服等部門 Agent
 
-- TB FRAME 四階段交付，30 天內完成
+- 範圍談定，帳號、設備和資料備齊後 30 天內交付
 
-- 一年維運陪跑
+- 地端含一年維運；雲端每月維護可選購
 
 [了解企業方案](https://thinkbigtw.com/enterprise/)
 
@@ -22264,13 +22563,13 @@ Technology
 
 ### 維運
 
-一年維運陪跑，模型更新、問題排除、功能微調，確保 AI 持續正常運作。
+上線後照約定的範圍排除問題、調整設定。地端含一年維運，雲端每月維護可選購。
 
-- 一年維運合約
+- 地端：一年維運
 
-- 月度狀態報告
+- 雲端選購每月維護：每月用量報表
 
-- 優先技術支援
+- 維護範圍寫進合約
 
 B1
 讀者服務  ·  Classifieds & Reader Services
@@ -23498,7 +23797,7 @@ Think BIG 自媒體部  |  2026 年 10 月 21 日  |  最後更新 2026 年 
 
 ## 三、我們實際做的時候的心得
 
-Think BIG 幫企業部署 AI Agent，第一年提供修復、監控與安全修補。以下是不具名的通用經驗：
+Think BIG 幫企業部署 AI Agent，地端搭建的一年維運含修復、監控與安全修補。以下是不具名的通用經驗：
 
 1. 沒人用的系統，症狀都很像。 員工繼續用舊方法；問一次答錯就不再問；入口藏在要登入好幾層的地方；大家不知道該問什麼；答案沒附出處，員工不敢直接用；權限設錯，該看到的文件看不到。這些不一定是模型的問題。
 
@@ -23567,7 +23866,7 @@ Think BIG 幫企業部署 AI Agent，第一年提供修復、監控與安全修�
 
 一句話收尾：AI 導入沒人用，先別換 AI，先換問題。
 
-延伸閱讀：如果公司內部沒有人能負責把 AI 接進流程，可以參考 [Think BIG NEWS 第 007 期〈FDE 是什麼？〉](https://thinkbigtw.com/library/news/fde-outsourced-engineer-20261013/)，談中小企業怎麼用派駐式做法補上這一段。想跟同事一起聽懂「從一件事開始」，可以參加[我們每週三 20:00 的免費線上研討會](https://thinkbigtw.com/seminar/)。
+延伸閱讀：如果公司內部沒有人能負責把 AI 接進流程，可以參考 [Think BIG NEWS 第 007 期〈FDE 是什麼？〉](https://thinkbigtw.com/library/news/fde-outsourced-engineer-20261013/)，談中小企業怎麼用遠端 FDE 的做法補上這一段。想跟同事一起聽懂「從一件事開始」，可以參加[我們每週三 20:00 的免費線上研討會](https://thinkbigtw.com/seminar/)。
 
 編按 · Think BIG 的做法：這套架構帶來什麼
 
@@ -23575,7 +23874,7 @@ Think BIG 幫企業部署 AI Agent，第一年提供修復、監控與安全修�
 
 （以下是 Think BIG 自己的立場，與上方中立報導區隔。）
 
-我們扮演企業的遠端 FDE（派駐式工程）團隊，用 TB FRAME 四階段（評估、建置、驗證、維運）把 AI Agent 接進你的工作：先問一件事： 評估階段先找出員工每天真的會做、規則清楚的那一件事，再決定 AI Agent 要做什麼、不做什麼。範圍凍結、30 天內交付： 開工前寫清楚範圍與驗收題；範圍凍結與資料到位後 30 天內交付。用員工的問法驗收： 交付前用已知答案實測，回答附出處，查不到會說不知道。第一年維運： 三種方案都含第一年維護服務，範圍包含修復、監控與安全修補；文件更新次數依方案約定。
+我們用遠端前線部署工程師（Forward Deployed Engineer，FDE）的做法，由 AI 工具執行、具名負責人負責，照 TB FRAME 四階段（評估、建置、驗證、維運）把 AI Agent 接進你的工作：先問一件事： 評估階段先找出員工每天真的會做、規則清楚的那一件事，再決定 AI Agent 要做什麼、不做什麼。範圍凍結、30 天內交付： 開工前寫清楚範圍與驗收題；範圍談定，帳號、設備和資料備齊後 30 天內交付，驗收時間另計。用員工的問法驗收： 交付前用已知答案實測，回答附出處，查不到會說不知道。教學與維護： 地端搭建含一次現場教學和一年維運，範圍包含修復、監控與安全修補，文件更新次數依方案約定。雲端方案的每月維護在驗收後由你決定要不要辦，最短 6 期，不辦就不收費。
 
 我們不承諾業績，承諾的是把 AI 真正接進你的工作，並且讓你看得到它在動。
 
@@ -25256,7 +25555,7 @@ THINK BIG NEWS   ·  企業資安實務
 
 URL: https://thinkbigtw.com/library/news/fde-outsourced-engineer-20261013/
 
-# FDE 是什麼？為什麼 AI 落地最缺的是「派駐工程師」——中小企業沒有預算養 FDE 怎麼辦 | Think BIG NEWS
+# FDE 是什麼？為什麼 AI 落地最缺的是「前線部署工程師」——中小企業沒有預算養 FDE 怎麼辦 | Think BIG NEWS
 
 [← Think BIG NEWS](https://thinkbigtw.com/library/news/)
 
@@ -25275,9 +25574,9 @@ AI 導入第一手觀察
 ·
 第 007 期
 
-AI 落地 · 派駐式導入 · 中小企業
+AI 落地 · 遠端 FDE · 中小企業
 
-## FDE 是什麼？為什麼 AI 落地最缺的是「派駐工程師」——中小企業沒有預算養 FDE 怎麼辦
+## FDE 是什麼？為什麼 AI 落地最缺的是「前線部署工程師」——中小企業沒有預算養 FDE 怎麼辦
 
 Think BIG 自媒體部  |  2026 年 10 月 13 日
 
@@ -25285,7 +25584,7 @@ FDE 是進到客戶系統和資料裡、把 AI 真正接進流程的工程師。
 
 ## 一、 現象：AI 圈最熱門的職稱，是一個「派出去」的工程師
 
-FDE 是 Forward Deployed Engineer 的縮寫，直譯是「前線派駐工程師」。「前線派駐」（forward-deployed）原本是美國軍事用語。（[Wikipedia：Forward deployed engineer](https://en.wikipedia.org/wiki/Forward_Deployed_Engineer)）
+FDE 是 Forward Deployed Engineer 的縮寫，中文叫「前線部署工程師」。「前線部署」（forward-deployed）原本是美國軍事用語。（[Wikipedia：Forward deployed engineer](https://en.wikipedia.org/wiki/Forward_Deployed_Engineer)）
 
 這個職稱由一家美國數據分析軟體公司發展起來。該公司 2019 年在官方部落格說明兩種工程師的差別：一般工程師負責開發產品平台，一個功能服務很多家客戶；FDE 則把平台部署到客戶那裡，針對一家客戶的關鍵問題，動用很多種能力去解決，成敗看的是對客戶目標的實際影響。文中特別說明，FDE 不是顧問：顧問通常給一次性的分析或建議，FDE 是實際部署軟體、和客戶一起建立能長期運作的解法，做的工程工作也多得多。（[Dev versus Delta，2019](https://blog.palantir.com/dev-versus-delta-demystifying-engineering-roles-at-palantir-ad44c2a6e87)）
 
@@ -25305,7 +25604,7 @@ FDE 是 Forward Deployed Engineer 的縮寫，直譯是「前線派駐工程師�
 
 ## 三、我們實際做的時候的心得：遠端 FDE
 
-Think BIG 幫企業導入 AI Agent，做的就是 FDE 那一段：進到你的系統和資料裡，把 AI 接進流程、驗收、交付、維護。差別在於，我們是遠端派駐 ：透過安全的遠端連線在你的機器或雲端環境作業，不用人長駐現場。以下是不具名的通用經驗：
+Think BIG 幫企業導入 AI Agent，做的就是 FDE 那一段：進到你的系統和資料裡，把 AI 接進流程、驗收、交付、維護。差別在於，我們以遠端進行 ，不長駐現場。地端搭建用安全的遠端連線在你的電腦上施作；雲端方案由我們備好內容和步驟，你的同事在視訊說明下自己貼上設定，預設不用給我們帳號。實際動手的是 AI 工具，由具名負責人核定範圍並負責。以下是不具名的通用經驗：
 
 1. 先盤點，再動手。  很多公司其實已經有電腦、有雲端帳號、有某些 AI 訂閱。我們建置前一定先盤點既有設備和帳號，能用的就用，不重複花錢。
 
@@ -25317,7 +25616,7 @@ Think BIG 幫企業導入 AI Agent，做的就是 FDE 那一段：進到你的�
 
 5. 驗收看證據，不看口頭說「好了」。  例如：本地模型真的有用到顯卡、回答有附出處、查不到時會說不知道。這些都用實測結果留證據，不是看展示效果。
 
-6. 交付後要能被看見。  系統上線後持續監控，出狀況要主動告警，不能安靜地壞掉。AI Agent 最怕的是「看起來在跑，其實早就停了」。
+6. 交付後要能被看見。  系統上線後要有人看得到它的狀況，不能安靜地壞掉。地端的一年維運含監控與異常排查；雲端選購每月維護，會有每月用量報表。AI Agent 最怕的是「看起來在跑，其實早就停了」。
 
 做了這段時間，我們最深的體會是：FDE 的價值不在「人在不在現場」，而在「有沒有人對結果負責」。
 
@@ -25325,16 +25624,16 @@ Think BIG 幫企業導入 AI Agent，做的就是 FDE 那一段：進到你的�
 
 1. 先挑一個流程，不要先挑工具。  例如「客服常見問題自動回覆」或「內部文件查詢」。目標越具體，越容易驗收。2. 內部指定一位窗口。  不需要懂技術，但要懂流程、能拍板、能提供資料。3. 要求書面的範圍與驗收題。  開工前就確認要做什麼、不做什麼，以及用哪些問題驗收。這是避免專案無限延長的最好保護。4. 帳號、資料、系統放在自己名下。  不管找誰做，都要確認交付後東西是你的。5. 問清楚交付後怎麼維護。  誰監控、出問題怎麼通知、多久回應。AI Agent 不是裝好就沒事的軟體。
 
-自己聘一位 FDE 遠端派駐式導入
+自己聘一位 FDE 遠端 FDE 導入
 適合 有多條 AI 流程、需要長期內部開發的公司 先導入一到幾條流程的中小企業
 
-人在現場 是 否，透過安全遠端連線作業
+人在現場 是 不長駐；部分方案含一次現場教學
 
 範圍 隨公司需求持續擴大 先凍結範圍，交付後再評估下一步
 
 要注意 招募難、要有人帶 內部窗口要能提供資料與決策
 
-一句話收尾：AI 落地缺的不是模型，是把它接進流程的人。  養不起專職 FDE，就找能對結果負責的派駐式團隊。
+一句話收尾：AI 落地缺的不是模型，是把它接進流程的人。  養不起專職 FDE，就找能遠端把事情做完、有具名負責人的導入商。
 
 要不要找人來做，先看自己公司的流程能不能講清楚。[《AI 時代的真正分水嶺》免費研討會](https://thinkbigtw.com/seminar/)每週三 20:00 播出，用詢價當例子，把一段流程拆開來看。
 
@@ -25344,24 +25643,24 @@ Think BIG 幫企業導入 AI Agent，做的就是 FDE 那一段：進到你的�
 
 （以下是 Think BIG 自己的立場，與上方中立報導區隔。）
 
-我們把自己定位成遠端 FDE（派駐式工程） ：把大公司用 FDE 做的那一段，用中小企業負擔得起的方式提供。
+我們把自己定位成遠端 FDE（前線部署工程師） ：把大公司用 FDE 做的那一段，用中小企業負擔得起的方式提供。
 
 進到流程裡做：  不是交一份建議書就走，而是實際把 AI Agent 接進你的資料和工作流程，做到能用。範圍凍結、30 天內交付：  開工前寫清楚範圍與驗收題；範圍凍結與資料到位後 30 天內交付。資產是你的：  帳號、雲端資源、資料一律在你名下，模型可以依需求選擇、之後也能更換。
 
-有證據的驗收、有監控的維護：  交付前用已知答案實測，交付後持續監控、主動告警。
+有證據的驗收、講清楚的維護：  交付前用已知答案實測。交付後，地端含一年維運，雲端每月維護可選購，範圍寫在合約裡。
 
 我們不承諾業績，承諾的是把 AI 真正接進你的工作，並且讓你看得到它在動。
 
 ### FAQ
 
 Q1：FDE 是什麼？
-FDE 是 Forward Deployed Engineer 的縮寫，中文可譯為「前線派駐工程師」。他們代表軟體或 AI 公司，進到客戶的系統和資料裡，把產品實際部署、客製並接進業務流程，成敗看的是客戶目標有沒有達成，而不是交出一份報告。
+FDE 是 Forward Deployed Engineer 的縮寫，中文可譯為「前線部署工程師」。他們代表軟體或 AI 公司，進到客戶的系統和資料裡，把產品實際部署、客製並接進業務流程，成敗看的是客戶目標有沒有達成，而不是交出一份報告。
 Q2：FDE 和顧問有什麼不同？
 依最早發展這個職稱的公司官方說明，顧問通常提供一次性的分析或建議，FDE 則是實際部署軟體、和客戶一起建立能長期運作的解法，做的工程工作也多得多。也有評論認為兩者界線正在模糊，但「把系統真正做起來」是 FDE 的核心。
 Q3：為什麼 FDE 職缺最近大增？
 因為企業想用 AI，卻缺少把 AI 接進自己資料和流程的人。根據 Indeed 與《金融時報》的分析，2025 年 1 到 9 月 FDE 職缺刊登數成長超過 800%；2026 年也有多家大型雲端與軟體公司成立專門的派駐或導入部門。
 Q4：中小企業沒有預算聘 FDE，怎麼導入 AI？
-可以先挑一個具體流程、指定內部窗口，找能遠端作業的派駐式團隊導入。開工前要求書面範圍與驗收題，確認帳號與資料放在自己名下，並問清楚交付後的監控與維護方式。
+可以先挑一個具體流程、指定內部窗口，找能遠端作業、有具名負責人的導入商。開工前要求書面範圍與驗收題，確認帳號與資料放在自己名下，並問清楚交付後的監控與維護方式。
 Q5：遠端導入 AI Agent 安全嗎？
 重點在做法。建議確認幾件事：遠端連線方式是否安全、帳號與資料是否在企業自己名下、測試期間是否先封住 AI 對外寄信或發文的能力、交付後是否有監控與告警。這些都應該在開工前講清楚。
 
@@ -25376,6 +25675,8 @@ Q5：遠端導入 AI Agent 安全嗎？
     經濟部《2025 中小企業白皮書》新聞稿：[moea.gov.tw](https://www.moea.gov.tw/MNS/populace/news/News.aspx?kind=1&menu_id=40&news_id=121491)
 
 本文為 Think BIG 產業觀察與第一手實作整理，引用之官方文件與報導均標註來源；職缺數字為各來源公布之分析結果，本文不引用未經查證的薪資數字。文中提到的公司以描述代稱、連結附於來源，內容不評價任何公司或產品。我們的第一手經驗全不具名。
+
+[看我們的 FDE 服務怎麼進行](https://thinkbigtw.com/enterprise/fde/)
 
 THINK BIG NEWS   ·  AI 導入實測手記
     Think BIG, Make it Real!　大想成業有限公司
@@ -26263,7 +26564,7 @@ Think BIG 幫企業部署 AI Agent，地端與雲端兩種都做。以下是不�
 
 我們從守護企業資安出發，把 AI Agent 建在公司自己的機器上。三種方案都可以選兩種部署方式：地端版 ——模型與文件在你公司的機器上處理，問答不經過外部模型廠商；若加開 LINE 等外部通路，相關訊息會經過該服務，導入前逐項列給你看。雲端輔助版 ——用公司自己的帳號申請模型 API，問題與檢索到的文件段落會送到模型廠商處理，適合資料政策允許、想快速上線、不想管硬體的公司。
 
-上線前資安審查：  每一次上線，程式與設定都先過一道資安審查，沒通過就不上線；第三方套件固定版本、金鑰不進版本庫、雲端帳號開在你公司名下。30 天內交付：  範圍凍結與資料到位後 30 天內完成，並含第一年維運。
+上線前資安審查：  每一次上線，程式與設定都先過一道資安審查，沒通過就不上線；第三方套件固定版本、金鑰不進版本庫、雲端帳號開在你公司名下。30 天內交付：  範圍談定，帳號、設備和資料備齊後 30 天內交付，驗收時間另計。地端含一年維運，雲端每月維護可選購。
 
 資安沒有人能打包票，我們做的是一道一道的審查。
 
@@ -39304,7 +39605,7 @@ Not install-and-leave. Four phases, each with defined deliverables and acceptanc
 
 - 03 Validate  — Test against the written acceptance criteria. Output: acceptance record.
 
-- 04 Operate  — One year of governance and maintenance: issue tracking, maintenance checks, and usage adjustments — all logged.
+- 04 Operate  — Maintenance as agreed in the contract: issue tracking, maintenance checks, and usage adjustments — all logged.
 
 RESULTS
 
@@ -39329,7 +39630,7 @@ TB FRAME phases
 
 1yr
 
-Annual operations support
+Maintenance included, on-premises
 
 Start with one thing. Make it work. Then expand.
 
@@ -39357,7 +39658,7 @@ OVERVIEW
 
 ### 企業 AI Agent 導入
 
-從成熟度評估（Assess）、架構建置（Build）、情境驗收（Validate）到年度治理維運（Operate），以 TB FRAME 四階段管理交付，確保可回溯、可查核。
+從成熟度評估（Assess）、架構建置（Build）、情境驗收（Validate）到治理維運（Operate），以 TB FRAME 四階段管理交付，確保可回溯、可查核。
 
 ### 個人 AI 助理
 
@@ -39616,7 +39917,7 @@ DELIVERY
 
 - 03 Validate 驗證交付  — 依書面驗收條件逐項測試，產出驗收紀錄。
 
-- 04 Operate 治理維運  — 一年陪跑，問題追蹤、維護檢查與使用調整有紀錄可查。
+- 04 Operate 治理維運  — 依約定範圍維護，問題追蹤、維護檢查與使用調整有紀錄可查。
 
 RESULTS
 
@@ -39641,7 +39942,7 @@ TB FRAME 導入階段
 
 1yr
 
-年度維運陪跑
+地端搭建含維運
 
 從一件事開始，先做成功再擴展。
 
@@ -40499,7 +40800,7 @@ URL: https://thinkbigtw.com/pricing/
 
 # 先從公司的工作，選導入方式。
 
-Think BIG（大想成業有限公司）是總部位於台灣、服務全球的企業 AI Agent 導入商，以 TB FRAME（我們的四階段導入方法：評估、建置、驗證、維運）方法論協助企業把 AI Agent 部署在公司自己的設備上、資料留在公司內，並提供一年陪跑維運；我們扮演企業的遠端 FDE（Forward Deployed Engineer，前沿部署工程師）團隊：從聽懂需求、建置知識庫與 AI Agent、上線，到後續維運，一手包辦；另有個人 AI 助理安裝方案。
+Think BIG（大想成業有限公司）是總部位於台灣、服務全球的企業 AI Agent 導入商，以 TB FRAME（我們的四階段導入方法：評估、建置、驗證、維運）方法論協助企業把 AI Agent 部署在公司設備，或公司自己的雲端 AI 平台；地端搭建含一年維運，雲端 AI 團隊的每月維護由你在驗收後決定要不要辦；我們用遠端前線部署工程師（Forward Deployed Engineer，FDE）的做法：從聽懂需求、建置知識庫與 AI Agent，到上線和約定的維護，都由 AI 工具執行、具名負責人負責；另有個人 AI 助理安裝方案。
 
 地端部署不等於所有連線都在本機。若使用雲端模型或外部服務，相關請求仍會送出；需要資料不出公司時，須確認本機模型、外連限制與可用功能。
 
@@ -42059,7 +42360,7 @@ AI GOVERNANCE & DATA SOVEREIGNTY
 
 Think BIG 是台灣 AI Agent 導入商。地端版模型與文件在公司設備內處理；雲端輔助版把問題和檢索段落送模型廠商。使用外部服務仍會送出請求。
 
-Think BIG（大想成業有限公司）是總部位於台灣、服務全球的企業 AI Agent 導入商。我們從守護企業資安出發，以 TB FRAME（我們的四階段導入方法：評估、建置、驗證、維運）把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機），並提供一年陪跑維運。選地端版時，模型與文件都在公司設備內處理；選雲端輔助版時，問題與檢索到的文件段落會送到模型廠商處理。我們扮演企業的遠端 FDE（Forward Deployed Engineer，前沿部署工程師）團隊：從聽懂需求、建置知識庫與 AI Agent、上線，到後續維運，一手包辦；另有個人 AI 助理搭建方案。
+Think BIG（大想成業有限公司）是總部位於台灣、服務全球的企業 AI Agent 導入商。我們從守護企業資安出發，以 TB FRAME（我們的四階段導入方法：評估、建置、驗證、維運）把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）；地端搭建含一年維運，雲端 AI 團隊的每月維護由你在驗收後決定要不要辦。選地端版時，模型與文件都在公司設備內處理；選雲端輔助版時，問題與檢索到的文件段落會送到模型廠商處理。我們用遠端前線部署工程師（Forward Deployed Engineer，FDE）的做法：從聽懂需求、建置知識庫與 AI Agent，到上線和約定的維護，都由 AI 工具執行、具名負責人負責；另有個人 AI 助理搭建方案。
 
 地端部署不等於所有連線都在本機。若使用雲端模型或外部服務，相關請求仍會送出；需要資料不出公司時，須確認本機模型、外連限制與可用功能。
 

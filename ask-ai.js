@@ -22,7 +22,9 @@
   dialog.innerHTML = '<div class="ai-sheet-handle" aria-hidden="true"></div><header class="ai-header"><div class="ai-identity"><img class="ai-avatar" src="/assets/brand/ai-avatar.png" width="40" height="40" alt="" aria-hidden="true"><div><h2 id="tb-ai-title">AI 顧問</h2><p>Think BIG AI 顧問</p></div></div><button class="ai-close" type="button" aria-label="關閉 AI 顧問"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></header><div class="ai-log" role="log" aria-live="polite" aria-relevant="additions" aria-label="對話紀錄" tabindex="0"></div><div class="ai-tools"><button type="button" class="ai-inquiry-open">整理諮詢摘要 <span aria-hidden="true">↗</span></button><a href="/privacy.html#ai-inquiry" target="_blank" rel="noopener">隱私說明</a></div><form class="ai-composer"><label class="ai-sr-only" for="tb-ai-input">輸入問題</label><div class="ai-input-row"><textarea id="tb-ai-input" rows="1" maxlength="1200" placeholder="想了解什麼？" enterkeyhint="send" required></textarea><button class="ai-send" type="submit" aria-label="送出問題">'+arrow+'</button></div><p class="ai-disclaimer">回覆由 AI 產生，請勿輸入密碼或機密</p><p class="ai-processing">自由提問使用外部 AI 服務</p><p class="ai-privacy-note">對話結束後，摘要和你留下的聯絡方式會自動傳給 Think BIG，用於回覆與後續聯繫，保存 1 年。<a href="/privacy.html#ai-inquiry" target="_blank" rel="noopener">隱私說明</a></p><p id="tb-ai-status" role="status"></p></form>';
   document.body.append(launcher, dialog);
   // M10: set English UI strings for English pages
-  if (document.documentElement.lang === 'en' || location.pathname.startsWith('/en/')) {
+  if (/^en\b/i.test(document.documentElement.lang) || location.pathname.startsWith('/en/')) {
+    launcher.querySelector('span').textContent = 'AI Assistant';
+    launcher.setAttribute('aria-label', 'Open the Think BIG AI Assistant');
     dialog.querySelector('#tb-ai-title').textContent = 'AI Assistant';
     dialog.querySelector('.ai-identity p').textContent = 'Think BIG AI Assistant';
     dialog.querySelector('.ai-close').setAttribute('aria-label', 'Close AI Assistant');
