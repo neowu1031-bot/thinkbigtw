@@ -1,6 +1,6 @@
 # Think BIG｜企業 AI Agent 導入（總部台灣・服務全球）
 
-> Think BIG（大想成業有限公司）是總部位於台灣、服務全球的企業 AI Agent 導入商，從守護企業資安出發，以 TB FRAME（我們的四階段導入方法：評估、建置、驗證、維運）把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機），並提供一年陪跑維運。選地端版時，模型與文件都在公司設備內處理；選雲端輔助版時，問題與檢索到的文件段落會送到模型廠商處理；我們扮演企業的遠端 FDE（Forward Deployed Engineer，前沿部署工程師）團隊：從聽懂需求、建置知識庫與 AI Agent、上線，到後續維運，一手包辦；另有個人 AI 助理搭建方案。更新：2026-12-23。
+> Think BIG（大想成業有限公司）是總部位於台灣、服務全球的企業 AI Agent 導入商，從守護企業資安出發，以 TB FRAME（我們的四階段導入方法：評估、建置、驗證、維運）把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）；地端搭建含一年維運，雲端 AI 團隊的每月維護由你在驗收後決定要不要辦。選地端版時，模型與文件都在公司設備內處理；選雲端輔助版時，問題與檢索到的文件段落會送到模型廠商處理；我們用遠端前線部署工程師（Forward Deployed Engineer，FDE）的做法：從聽懂需求、建置知識庫與 AI Agent，到上線和約定的維護，都由 AI 工具執行、具名負責人負責；另有個人 AI 助理搭建方案。更新：2026-12-23。
 
 地端部署不等於所有連線都在本機。若使用雲端模型或外部服務，相關請求仍會送出；需要資料不出公司時，須確認本機模型、外連限制與可用功能。
 
@@ -51,7 +51,7 @@ Think BIG 的服務由 TB FRAME（Assess／Build／Validate／Operate）串起�
 - Q：導入適用性是否取決於企業規模？ A：適用性主要取決於流程可定義程度、資料可用性與驗收責任。可先界定單一工作流程進行評估，再依驗證結果規劃擴充；僅需個人助理的需求另有個人方案。
 - Q：導入進度如何規劃與管理？ A：TB FRAME 以評估定義、架構建置、驗證交付與治理維運四階段管理導入。進度依工作範圍、資料整備、系統權限及驗收條件共同確認，以階段交付物追蹤；各方案於範圍凍結與資料到位後 30 天內交付。
 - Q：企業服務如何界定報價範圍？ A：依流程範圍、部署設備、串接需求與維護責任個別報價。導入服務、設備、第三方軟體及模型用量費分項列示，供企業確認採購範圍與後續成本。
-- Q：TB CONTINUITY 包含哪些維運責任？ A：TB CONTINUITY｜AI Agent 年度治理與維運，提供一年陪跑，涵蓋約定範圍內的問題追蹤、維護檢查、變更紀錄與使用調整。服務窗口、責任邊界及新增需求處理方式於合約中確認。
+- Q：TB CONTINUITY 包含哪些維運責任？ A：TB CONTINUITY｜AI Agent 治理與維運。地端搭建含一年維運；雲端方案的每月維護在驗收後自由選購，最短 6 期。涵蓋約定範圍內的問題追蹤、維護檢查、變更紀錄與使用調整。服務窗口、責任邊界及新增需求處理方式於合約中確認。
 - Q：AI Agent 的自主操作權限如何控管？ A：依最小權限原則配置資料與操作範圍。對外發送、花費及正式系統異動須經指定負責人核准；AI Agent 提供工作產物與執行證據，人員保留關鍵決策權。
 - Q：既有工具與模型能否持續沿用？ A：先盤點既有系統介面、帳號權限與相容性，再評估整合範圍。更換模型時須重新驗證流程與輸出品質，既有配置能否沿用依實際測試結果確認。
 
@@ -213,6 +213,7 @@ English summary: Think BIG (Think BIG Co., Ltd.) is a Taiwan-based enterprise AI
 
 ## English pages
 - [Think BIG (English home)](https://thinkbigtw.com/en/)：Enterprise AI Agent deployment and governance, Taiwan-based, serving clients worldwide
+- [FDE (Forward Deployed Engineer) Service (English)](https://thinkbigtw.com/en/enterprise/fde/)：How we work inside your workflow; on-premises includes one year of maintenance, cloud monthly maintenance is optional
 - [About Think BIG (English)](https://thinkbigtw.com/en/about/)：Who we are, the company and scope of service, leadership and team, TB FRAME delivery and governance principles
 - [Contact Think BIG (English)](https://thinkbigtw.com/en/contact/)：Email and WhatsApp
 - [Terms of Service (English)](https://thinkbigtw.com/en/terms/)：Services, delivery with AI tools, cancellation and refunds, liability, governing law
@@ -232,7 +233,7 @@ English summary: Think BIG (Think BIG Co., Ltd.) is a Taiwan-based enterprise AI
 - [AI 的「記憶」設太大，反而把整台電腦拖垮——上下文長度要怎麼抓](https://thinkbigtw.com/library/news/ai-context-length-too-large-20261027/)
 - [AI 講錯還很有自信，怎麼辦？——我們被 AI 說成「跟 AI 無關的公司」之後學到的事](https://thinkbigtw.com/library/news/ai-hallucination-20261012/)
 - [ChatGPT 回答台灣問題時，引用的都是誰？——在地品牌該把資訊放哪裡](https://thinkbigtw.com/library/news/chatgpt-tw-citations-20261011/)
-- [FDE 是什麼？為什麼 AI 落地最缺的是「派駐工程師」——中小企業沒有預算養 FDE 怎麼辦](https://thinkbigtw.com/library/news/fde-outsourced-engineer-20261013/)
+- [FDE 是什麼？為什麼 AI 落地最缺的是「前線部署工程師」——中小企業沒有預算養 FDE 怎麼辦](https://thinkbigtw.com/library/news/fde-outsourced-engineer-20261013/)
 - [問 AI 一次就下結論？AI 的回答是機率，不是名次——GEO 該怎麼量才算數｜Think BIG NEWS](https://thinkbigtw.com/library/news/geo-measurement-20261009/)
 - [ISO/IEC 42001 是什麼？——企業管理 AI，要留下哪些決定與證據](https://thinkbigtw.com/library/news/iso-42001-ai-management-20261106/)
 - [AI Agent 怎麼導入才不會被綁死？先問清楚三件事｜Think BIG NEWS](https://thinkbigtw.com/library/news/lobster-hermes-abandonment-20261003/)
