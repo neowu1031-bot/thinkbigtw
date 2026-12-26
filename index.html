@@ -124,6 +124,33 @@ body{
   color:var(--np-text-muted);
 }
 
+/* 研討會公告條 */
+.np-seminar-bar{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:7px 0;
+  border-top:var(--np-rule-thick);
+  border-bottom:var(--np-border);
+}
+.np-seminar-bar[hidden]{display:none;}
+.np-seminar-bar-label{
+  flex-shrink:0;
+  background:var(--np-accent);color:#fff;
+  font-family:var(--np-sans);font-size:11px;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;
+  padding:2px 8px;white-space:nowrap;
+}
+.np-seminar-bar-text{
+  flex:1;min-width:0;
+  font-family:var(--np-sans);font-size:13px;color:var(--np-text);
+}
+.np-seminar-bar-cta{
+  flex-shrink:0;
+  font-family:var(--np-sans);font-size:13px;font-weight:600;
+  color:var(--np-accent);text-decoration:none;
+  border-bottom:1px solid var(--np-accent);white-space:nowrap;
+}
+.np-seminar-bar-cta:hover{color:var(--np-accent-h);border-color:var(--np-accent-h);}
+
 /* ══════════════════════════════
    FRONT PAGE HERO
    ══════════════════════════════ */
@@ -881,6 +908,13 @@ html{overflow-x:hidden;}
   <!-- ── FRONT PAGE ── -->
   <div class="np-frontpage" id="front-page">
     <div class="np-container">
+
+      <!-- 研討會公告條：場次過期後由 seminar-schedule.js 隱藏 -->
+      <div class="np-seminar-bar" data-seminar-until="2027-02-24T20:00:00+08:00">
+        <span class="np-seminar-bar-label">研討會</span>
+        <span class="np-seminar-bar-text"><span data-seminar-next>每週三 20:00</span>｜免費線上研討會｜AI 時代的真正分水嶺</span>
+        <a class="np-seminar-bar-cta" href="/seminar/">免費報名</a>
+      </div>
 
       <div class="np-label-bar">
         <span class="np-label-tag">Front Page</span>
