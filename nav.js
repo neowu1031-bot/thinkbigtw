@@ -233,9 +233,12 @@
       /* Site-wide hover enhancement adds position:relative + an underline layer to links; keep the dock fixed. */
       'a.tb-line-dock{position:fixed!important;text-decoration:none!important}',
       '.tb-line-dock .tb-hover-underline,.tb-line-dock .tb-hover-halo{display:none!important}',
-      '.tb-line-dock.is-hidden,.tb-line-dock.is-waiting{visibility:hidden;opacity:0;transform:translateY(12px);pointer-events:none}',
+      '.tb-line-dock.is-hidden,.tb-line-dock.is-waiting,.tb-form-near .tb-line-dock,.tb-form-near #tb-ai-launcher{visibility:hidden;opacity:0;transform:translateY(12px);pointer-events:none}',
       'body:has(#tb-ai-launcher) .tb-line-dock{right:64px}',
       'body.tb-dock-on{padding-bottom:68px}',
+      /* The room under the last line belongs to the footer, so its colour runs to the edge. */
+      'body.tb-dock-on:has(>#tb-footer){padding-bottom:0}',
+      'body.tb-dock-on>#tb-footer{padding-bottom:calc(84px + env(safe-area-inset-bottom))}',
       '}',
       '.tb-briefing-cta{display:block;margin:32px 0 0;padding:18px 20px;border:1px solid rgba(127,127,127,.38);border-radius:14px;text-align:left}',
       '.tb-briefing-cta .tb-bc-k{display:block;font:500 11px/1.4 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.18em;text-transform:uppercase;opacity:.72;margin-bottom:6px}',
@@ -266,6 +269,27 @@
       if (e.target.matches && e.target.matches('input,textarea,select')) a.classList.add('is-hidden');
     });
     document.addEventListener('focusout', function () { a.classList.remove('is-hidden'); });
+    /* Forms: while any part of one is on screen the dock and the helper button step aside,
+       so they cannot sit on a field or the submit button. */
+    var forms = [];
+    document.querySelectorAll('form,input:not([type=hidden]),select,textarea').forEach(function (e) {
+      if (e.closest('#tb-nav,#tb-ai-dialog,#tbsm-modal')) return;
+      var box = e.closest('form');
+      /* Fields outside a form: watch the block that also holds their button. */
+      if (!box) for (box = e.parentElement; box.parentElement && !box.matches('section,fieldset,main,body') && !box.querySelector('button'); box = box.parentElement);
+      if (!box.matches('main,body') && forms.indexOf(box) < 0) forms.push(box);
+    });
+    if (forms.length && 'IntersectionObserver' in window) {
+      var near = [];
+      var watch = new IntersectionObserver(function (list) {
+        list.forEach(function (e) {
+          near = near.filter(function (f) { return f !== e.target; });
+          if (e.isIntersecting) near.push(e.target);
+        });
+        document.body.classList.toggle('tb-form-near', near.length > 0);
+      });
+      forms.forEach(function (f) { watch.observe(f); });
+    }
     /* Seminar page: the first screen keeps its own button clear; the dock follows once it has scrolled away. */
     var first = document.querySelector('.seminar-cta-band .cta-primary');
     if (first && 'IntersectionObserver' in window) {
@@ -521,7 +545,7 @@
       '.tbsm-form-wrap h2{font-size:20px;font-weight:700;margin:0 0 4px;color:#191a1d;',
       'letter-spacing:-.02em;}',
       '.tbsm-form-wrap .tbsm-time{font-size:13px;color:#777;margin:0 0 16px;}',
-      '.tbsm-form{display:grid;gap:14px;}',
+      '.tbsm-form{display:grid;gap:16px;}',
       '.tbsm-field{display:flex;flex-direction:column;gap:5px;}',
       '.tbsm-field label{font-size:13.5px;font-weight:650;color:#191a1d;}',
       '.tbsm-field input[type="text"],.tbsm-field input[type="email"]{width:100%;',
