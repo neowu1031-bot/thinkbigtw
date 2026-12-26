@@ -521,7 +521,7 @@ html:not(#np-0),:root:not(#np-0) body{background:var(--np-bg)!important}
 :root:not(#np-0) .chat-main:has(>.employee-picker:not([hidden])){padding-inline:0!important}
 :root:not(#np-0) :is(.note,.disclaimer,.fine,small):not(.home-overlay *){color:var(--np-text-muted)!important}
 :root:not(#np-0) :where(main,.container,article,.wrap,body>section) :is(.cta-btn,.btn,.button).tb-hover-link:not(.ghost,.outline,.white,.alt){color:#fff!important}
-:root:not(#np-0) :where(main,.container,article,.wrap,body>section) :is(p,span)[style*="color:#"]:not(.cta-btn *,.button *,.sv-title,.sv-sub){color:var(--np-text-sub)!important}
+:root:not(#np-0) :where(main,.container,article,.wrap,body>section) :is(p,span):is([style*="color:#888"],[style*="color:#e8422a"]){color:var(--np-text-sub)!important}
 @media(max-width:600px){
 :root:not(#np-0) table td,:root:not(#np-0) table th{overflow-wrap:anywhere}
 

@@ -453,6 +453,6 @@ p.cta-line a{color:var(--np-accent-h)!important}
 .chat-main:has(>.employee-picker:not([hidden])){padding-inline:0!important}
 :is(.note,.disclaimer,.fine,small):not(.home-overlay *){color:var(--np-text-muted)!important}
 :where(main,.container,article,.wrap,body>section) :is(.cta-btn,.btn,.button).tb-hover-link:not(.ghost,.outline,.white,.alt){color:#fff!important}
-:where(main,.container,article,.wrap,body>section) :is(p,span)[style*="color:#"]:not(.cta-btn *,.button *,.sv-title,.sv-sub){color:var(--np-text-sub)!important}
+:where(main,.container,article,.wrap,body>section) :is(p,span):is([style*="color:#888"],[style*="color:#e8422a"]){color:var(--np-text-sub)!important}
 @media(max-width:600px){table td,table th{overflow-wrap:anywhere}}
 :where(main,.container,article,.wrap,body>section) a[style*="color:rgba(255,255,255"]{color:var(--np-accent-h)!important}
