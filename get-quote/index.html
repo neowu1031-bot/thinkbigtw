@@ -464,9 +464,17 @@
   /* 研討會勾選 */
   var webinarCb = document.getElementById('q-webinar');
 
-  /* 自動偵測 utm_campaign=seminar01 並勾選（只在方案有效時執行）*/
+  /* 自動偵測研討會來源並勾選（只在方案有效時執行）
+   * 觸發條件：utm_campaign=seminar01（YouTube 說明欄 / 官網研討會頁）
+   *           utm_campaign=sales_video（參加禮影片片尾 QR）
+   *           utm_campaign=seminar_pack（資料包 PDF QR）
+   *           utm_source=seminar（其他研討會來源）
+   * 若要改期限，同步更新 PROMO_END 與上方 PROMO_ACTIVE 變數即可。 */
   var utmCampaignGlobal = new URLSearchParams(location.search).get('utm_campaign') || '';
-  if (PROMO_ACTIVE && utmCampaignGlobal === 'seminar01' && webinarCb) {
+  var utmSourceGlobal = new URLSearchParams(location.search).get('utm_source') || '';
+  var SEMINAR_CAMPAIGNS = ['seminar01', 'sales_video', 'seminar_pack'];
+  if (PROMO_ACTIVE && webinarCb &&
+      (SEMINAR_CAMPAIGNS.indexOf(utmCampaignGlobal) !== -1 || utmSourceGlobal === 'seminar')) {
     webinarCb.checked = true;
   }
 
