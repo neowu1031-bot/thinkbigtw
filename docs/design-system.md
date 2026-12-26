@@ -319,13 +319,19 @@ Western Broadsheet Editorial — 西方大報質感：留白、細欄線、襯�
 - **Body 內文**：`'Inter', 'Noto Sans TC', 'PingFang TC', sans-serif`（沿用現有字型）
 - 中文內文與大標維持中文；報紙「框架語言」（版名、日期列、欄標、標籤）為中英並列
 
-### 10.4 報頭規範（Masthead）
+### 10.4 報頭規範（Masthead）與共用層
 
-- 報名：**Think BIG Make it Real**（公司英文名，不另取報名）
-- 副欄：TAIWAN EDITION · AI Agent Integration & Governance
-- 版次列：Vol. I · No. 001
-- 日期列：December 9, 2026 · 民國 115 年 12 月 9 日（中英並列）
-- 禁止：blackletter 字形、仿真實報社名稱或版型（NYT/WSJ/FT 等）
+- 全站只有一個報頭，來源是 `scripts/sync-site-chrome.py` 的 `masthead()`，首頁與內頁同一份
+- 內容：版次列、置中大 Logo、期號（`Vol.`＝年份減 2025 的羅馬數字，`No.`＝當年第幾天）、當天日期（台北時間）
+- 日期與期號由 `/assets/newspaper.js` 填入，HTML 裡不寫死
+- 報頭下方黑底白字的版名，由網址決定，對照表是同一支程式的 `SECTIONS`
+- 樣式原始檔：`assets/newspaper/chrome.css`（報頭、導覽、頁尾）、`assets/newspaper/pages.css`（內頁）
+- 產出檔（不要手改）：`assets/newspaper.css`、`assets/newspaper-chrome.css`、`assets/newspaper.js`
+- 新頁套用：執行 `python3 scripts/sync-site-chrome.py <檔案>`；手寫頁也可以只在 `<head>` 加一行
+  `<script src="/assets/newspaper.js" defer></script>`，報頭、導覽與樣式會自動補上
+- 改樣式後要更新 `NP_VERSION`，避免讀到快取舊檔
+- 照片一律低彩、細框；無聲循環影片只在畫面內播放、可暫停，減少動態時停在封面
+- 禁止：blackletter 字形、仿真實報社名稱或版型
 
 ### 10.5 版面標籤（Section Labels）
 

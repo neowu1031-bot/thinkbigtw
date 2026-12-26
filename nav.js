@@ -5,6 +5,16 @@
   if (window.__tbNavLoaded) return;
   window.__tbNavLoaded = true;
 
+  /* New pages that load nav.js but were built without the shared masthead
+     (older drafts, scheduled articles) receive it here. Application pages keep
+     their own layout. */
+  if (!/^\/(bearsay|print|tbos|v2|meeting)\//.test(location.pathname) &&
+      !document.querySelector('script[src*="/assets/newspaper.js"]')) {
+    var np = document.createElement('script');
+    np.src = '/assets/newspaper.js';
+    document.head.appendChild(np);
+  }
+
   /* ── Language toggle ─────────────────────────────────────────────────── */
   var LANG_KEY = 'tb_lang';
 
@@ -104,7 +114,7 @@
 
     injectLangToggle(nav);
 
-    var menu = nav.querySelector('details');
+    var menu = nav.querySelector('details.tb-menu');
     if (!menu) return;
     menu.addEventListener('click', function (event) {
       if (event.target.closest('a')) menu.open = false;
@@ -400,7 +410,7 @@
 
     /* Insert before nav (or as first body child) */
     var body = document.body;
-    var nav = document.getElementById('tb-nav');
+    var nav = document.querySelector('body > .np-masthead') || document.getElementById('tb-nav');
     if (nav && nav.parentNode === body) body.insertBefore(bar, nav);
     else body.insertBefore(bar, body.firstChild);
 

@@ -1,0 +1,85 @@
+/* Newspaper layer behaviour: masthead date/issue, menus, "moving photos".
+   A page that loads only this file still gets the full masthead and styles. */
+(function () {
+  'use strict';
+  if (window.__npLoaded) return;
+  window.__npLoaded = true;
+  var doc = document, root = doc.documentElement;
+  var en = (root.lang || '').toLowerCase().indexOf('en') === 0;
+
+  function mount() {
+    if (!doc.querySelector('link[href*="/assets/newspaper"]')) {
+      var l = doc.createElement('link');
+      l.rel = 'stylesheet'; l.href = '/assets/newspaper.css';
+      doc.head.appendChild(l);
+    }
+    if (doc.querySelector('.np-masthead')) return;
+    /*NP_FALLBACK*/
+    var old = doc.getElementById('tb-nav');
+    if (old) old.remove();
+    var box = doc.createElement('div');
+    box.innerHTML = en ? EN_HTML : ZH_HTML;
+    while (box.lastChild) doc.body.insertBefore(box.lastChild, doc.body.firstChild);
+  }
+
+  /* Volume = years since 2025, issue = day of the year, both in Taipei time. */
+  function dateline() {
+    var p = {}, now = new Date();
+    new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Taipei', year: 'numeric', month: 'numeric', day: 'numeric' })
+      .formatToParts(now).forEach(function (x) { p[x.type] = Number(x.value); });
+    var long = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Taipei', year: 'numeric', month: 'long', day: 'numeric' }).format(now);
+    var day = Math.round((Date.UTC(p.year, p.month - 1, p.day) - Date.UTC(p.year, 0, 0)) / 864e5);
+    var roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'][p.year - 2026] || String(p.year - 2025);
+    doc.querySelectorAll('.np-date').forEach(function (e) {
+      e.textContent = en ? long + ' \u00b7 Taipei' : long + ' \u00b7 民國 ' + (p.year - 1911) + ' 年 ' + p.month + ' 月 ' + p.day + ' 日';
+    });
+    doc.querySelectorAll('.np-issue').forEach(function (e) {
+      e.textContent = 'Vol. ' + roman + ' \u00b7 No. ' + ('00' + day).slice(-3);
+    });
+  }
+
+  function menus() {
+    var nav = doc.getElementById('tb-nav');
+    if (!nav) return;
+    var all = nav.querySelectorAll('details');
+    function close(except) { all.forEach(function (d) { if (d !== except) d.open = false; }); }
+    doc.addEventListener('click', function (e) {
+      var inside = e.target.closest && e.target.closest('#tb-nav details');
+      close(e.target.closest && e.target.closest('a') ? null : inside);
+    });
+    doc.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      all.forEach(function (d) { if (d.open) { d.open = false; d.querySelector('summary').focus(); } });
+    });
+    var plate = doc.querySelector('.np-masthead-title');
+    if (plate && 'IntersectionObserver' in window) new IntersectionObserver(function (e) {
+      root.classList.toggle('np-plate', e[0].isIntersecting);
+    }).observe(plate);
+  }
+
+  /* Muted looping clips behave like photographs that move: they play only while
+     on screen, can be paused, and stay still when reduced motion is requested. */
+  function movingPhotos() {
+    var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    doc.querySelectorAll('main video[loop][muted]:not([controls]):not(#fig1-video)').forEach(function (v) {
+      var stopped = still;
+      v.muted = true;
+      if (still) { v.removeAttribute('autoplay'); v.pause(); }
+      var b = doc.createElement('button');
+      b.type = 'button'; b.className = 'np-photo-toggle';
+      function label() { b.textContent = stopped ? (en ? 'Play' : '播放') : (en ? 'Pause' : '暫停'); }
+      function play() { var r = v.play(); if (r && r.catch) r.catch(function () {}); }
+      label();
+      b.addEventListener('click', function () { stopped = !stopped; if (stopped) v.pause(); else play(); label(); });
+      if (!v.parentNode.querySelector('button') && !v.closest('figure,section,div').querySelector('[data-video-toggle]')) {
+        v.parentNode.classList.add('np-photo'); v.parentNode.appendChild(b);
+      }
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (e) {
+        if (e[0].isIntersecting && !stopped) play(); else v.pause();
+      }, { threshold: .25 }).observe(v);
+    });
+  }
+
+  function init() { mount(); dateline(); menus(); movingPhotos(); }
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init); else init();
+})();
