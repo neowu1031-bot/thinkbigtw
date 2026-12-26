@@ -461,4 +461,8 @@ html:not(#np-0),:root:not(#np-0) body{background:var(--np-bg)!important}
 :root:not(#np-0) caption{display:block!important;width:100%!important;white-space:nowrap}
 
 }
+:root:not(#np-0) :where(main,.container,article,.wrap) :is(.personal-mascot video,img[src*="/illustrations/"]){mix-blend-mode:multiply}
+:root:not(#np-0) .tb-hero-copy .promise{max-width:720px!important}
+:root:not(#np-0) .sec-k{margin:0 0 8px!important;font:700 13px/1.6 var(--np-sans)!important;letter-spacing:.06em!important;color:var(--np-accent-h)!important}
+:root:not(#np-0) .personal-directory,:root:not(#np-0) .personal-hero-grid,:root:not(#np-0) [id=pick],:root:not(#np-0) [id=tiers],:root:not(#np-0) [id=addons],:root:not(#np-0) [id=compare],:root:not(#np-0) [id=faq]{padding-block:32px!important;margin-block:0!important}
 

@@ -408,3 +408,8 @@ caption{text-align:left!important;padding:0 0 8px;font-weight:700}
 .tb-hero-copy>:is(.button,.cta-btn){padding:12px 22px!important;display:inline-flex!important}
 .price-start{font-family:var(--np-serif)!important;font-size:1.5rem!important;font-weight:700!important;letter-spacing:0!important;color:var(--np-text)!important}
 @media(max-width:600px){caption{display:block!important;width:100%!important;white-space:nowrap}}
+/* White studio backgrounds take the paper colour, like ink printed on it */
+:where(main,.container,article,.wrap) :is(.personal-mascot video,img[src*="/illustrations/"]){mix-blend-mode:multiply}
+.tb-hero-copy .promise{max-width:720px!important}
+.sec-k{margin:0 0 8px!important;font:700 13px/1.6 var(--np-sans)!important;letter-spacing:.06em!important;color:var(--np-accent-h)!important}
+.personal-directory,.personal-hero-grid,[id=pick],[id=tiers],[id=addons],[id=compare],[id=faq]{padding-block:32px!important;margin-block:0!important}
