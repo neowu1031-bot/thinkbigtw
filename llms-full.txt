@@ -5972,6 +5972,13 @@ thinkbigtw.com
 
 Field notes written from our own deployment experience. One issue per week — the real problems behind the tools, lessons learned on-site, and what to confirm before you start.
 
+[Issue 042
+
+December 28, 2026 · AI Deployment Field Notes
+
+## The AI model behind your automation has a shutdown date. Do you know it?
+
+January 6 is the first batch. The list should be built now.](https://thinkbigtw.com/en/news/ai-model-shutdown-dates-20261228/)
 [Issue 040
 
 December 24, 2026 · AI Deployment Field Notes
@@ -43083,6 +43090,150 @@ BIG 是 Think BIG 用 AI 生成的虛擬人物，不對應任何真實人物。�
 還沒公布。確定後會更新在這一頁，也會在 LINE 通知。
 
 本課程由 Think BIG 獨立製作，與 OpenAI、Anthropic、Google、Meta 沒有合作、贊助、授權或背書關係。ChatGPT 為 OpenAI 之商標，Claude 為 Anthropic 之商標，Gemini 為 Google LLC 之商標，Muse 為 Meta 之產品名稱。功能與方案以各公司官方說明為準。
+
+---
+
+URL: https://thinkbigtw.com/en/news/ai-model-shutdown-dates-20261228/
+
+# The AI model behind your automation has a shutdown date. Do you know it? | Think BIG NEWS
+
+[← Think BIG NEWS](https://thinkbigtw.com/en/news/)
+
+AI Deployment Field Notes · Issue 042
+THINKBIGTW.COM
+
+# THINK BIG
+
+NEWS
+
+AI 導入實測手記
+
+December 28, 2026 · Sunday
+·
+AI Deployment Field Notes
+·
+Issue 042
+
+Model Deprecation · Notice Period · Pre-Switch Tests
+
+## The AI model behind your automation has a shutdown date. Do you know it?
+
+Think BIG Media  |  December 28, 2026
+
+AI models have shutdown dates. If a model name is written into your workflow, calls can fail after that date. The official pages of two major providers list several shutdowns in January 2027, the earliest on January 6. The thing to do now is make a list: which workflow, which model, which date, and who switches it.
+
+(This article is based on official deprecation pages published by two providers. Checked December 26, 2026.)
+
+## 1.  What the pages say: January 2027 is a busy month
+
+Provider A lists four model deprecation dates in January 2027: January 6, January 14, January 20, and January 22. The page specifies recommended replacement models and notes that model names pointing to the deprecated versions will return errors after those dates.
+
+Provider B lists one deprecation in January 2027: January 14. The page describes the standard notice period and the transition path.
+
+## 2.  How we read it
+
+An automation that calls an API by model name will break silently if the model is deprecated and no error handling is in place. The failure mode is not "the AI gave a wrong answer" but "the call returned an error code and nothing ran."
+
+## 3.  What we suggest: a four-column list
+
+Build a table with four columns: workflow name, current model name, deprecation date, person responsible. Work through every flow that calls an external AI API. If the model is not on a deprecation page, note the date you checked.
+
+Do this now — the first batch lands January 6.
+
+## Frequently Asked Questions
+
+Q: Where do I find the official deprecation pages?
+
+The two providers referenced in this article maintain them at the URLs listed in Sources.
+
+Q: If I do nothing, what happens?
+
+Calls to the deprecated model will return an error. Depending on how the workflow handles errors, it may stop silently or send an alert.
+
+Q: How long does migration take?
+
+For most automations, changing the model name in the configuration and running a test takes under an hour.
+
+Q: Does this affect locally-run models?
+
+No. Deprecation applies to cloud-based API endpoints. Locally-run models are not affected unless you update them yourself.
+
+Q: Who should own the migration list?
+
+Whoever owns the automation. If that is unclear, it needs to be decided before the first deprecation date.
+
+Sources:
+Provider A: https://platform.openai.com/docs/deprecations
+Provider B: https://docs.anthropic.com/en/docs/about-claude/models/model-deprecations
+
+---
+
+URL: https://thinkbigtw.com/library/news/ai-model-shutdown-dates-20261228/
+
+# AI 自動化背後的模型，有停用日期，你知道嗎？｜Think BIG NEWS
+
+[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
+
+AI 導入實測手記 · 第 042 期
+THINKBIGTW.COM
+
+# THINK BIG
+
+NEWS
+
+AI DEPLOYMENT FIELD NOTES
+
+2026 年 12 月 28 日　星期日
+·
+AI 導入實測手記
+·
+第 042 期
+
+AI 模型停用 · 通知期 · 更換前測試
+
+## AI 自動化背後的模型，有停用日期，你知道嗎？
+
+Think BIG 自媒體部　|　2026 年 12 月 28 日
+
+AI 模型有停用日期。自動化流程裡寫死了舊的模型名稱，停用後呼叫就會失敗。兩大供應商的官方頁面列出 2027 年 1 月的停用時間表，最早一批在 1 月 6 日。現在就該做一張清單：哪個流程、用哪個模型、什麼時候停、誰來換。
+
+## 一　官方頁面說什麼：2027 年 1 月很忙
+
+供應商甲在 1 月列了四個停用日：1 月 6 日、1 月 14 日、1 月 20 日、1 月 22 日。供應商乙在 1 月列了一個停用日：1 月 14 日。
+
+## 二　我們的判讀
+
+用模型名稱呼叫 API 的自動化流程，如果沒有錯誤處理，停用後就會靜默失敗。
+
+## 三　我們建議：建一份四欄清單
+
+四欄：流程名稱、目前模型名稱、停用日期、負責人。現在就做——第一批 1 月 6 日到期。
+
+## 常見問題
+
+Q1：官方停用頁面在哪裡？
+
+本文引用的兩家供應商都在各自的文件網站維護。請直接看來源欄的連結。
+
+Q2：什麼都不做，會發生什麼事？
+
+呼叫已停用模型會回傳錯誤。流程依錯誤處理方式不同，可能靜默停止，也可能送出警報。
+
+Q3：遷移要多久？
+
+大多數自動化只需修改設定裡的模型名稱再跑一次測試，不到一小時。
+
+Q4：本地端執行的模型也受影響嗎？
+
+不受影響。停用只針對雲端 API 端點。
+
+Q5：清單應該由誰負責？
+
+由誰擁有那個自動化流程，就由誰負責。
+
+來源：
+供應商甲：https://platform.openai.com/docs/deprecations
+供應商乙：https://docs.anthropic.com/en/docs/about-claude/models/model-deprecations
 
 ---
 
