@@ -440,3 +440,10 @@ caption{text-align:left!important;padding:0 0 8px;font-weight:700}
 .sm-gift-section :is(p,div){text-align:left!important}
 .sheet:has(>.issue-list) .dateline span:nth-child(2){display:none!important}
 @media(max-width:600px){.sheet .issue-list .issue{grid-template-columns:1fr!important;gap:4px!important}.home-copy{padding-inline:0!important}}
+:where(main,.container,article,.wrap,body>section) :is(h2,h3)+p{margin-top:8px!important}
+.hero:has(>.wrap){padding-inline:0!important}
+.article-layout article p{margin:0 0 14px!important}
+.demo-section.demo-section.demo-section :is(.section-head,.intro,.demo-video,h2,.eyebrow){margin-inline:0!important;padding-inline:0!important;max-width:860px!important;text-align:left!important}
+.section-head{justify-items:start!important;align-items:start!important}
+.enterprise-start .section-head{display:block!important;width:auto!important;max-width:860px!important;margin-inline:0!important}
+.section-head>:is(p,.intro){margin-inline:0!important;justify-self:start!important}

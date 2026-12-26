@@ -508,4 +508,11 @@ html:not(#np-0),:root:not(#np-0) body{background:var(--np-bg)!important}
 :root:not(#np-0) .home-copy{padding-inline:0!important}
 
 }
+:root:not(#np-0) :where(main,.container,article,.wrap,body>section) :is(h2,h3)+p{margin-top:8px!important}
+:root:not(#np-0) .hero:has(>.wrap){padding-inline:0!important}
+:root:not(#np-0) .article-layout article p{margin:0 0 14px!important}
+:root:not(#np-0) .demo-section.demo-section.demo-section :is(.section-head,.intro,.demo-video,h2,.eyebrow){margin-inline:0!important;padding-inline:0!important;max-width:860px!important;text-align:left!important}
+:root:not(#np-0) .section-head{justify-items:start!important;align-items:start!important}
+:root:not(#np-0) .enterprise-start .section-head{display:block!important;width:auto!important;max-width:860px!important;margin-inline:0!important}
+:root:not(#np-0) .section-head>:is(p,.intro){margin-inline:0!important;justify-self:start!important}
 
