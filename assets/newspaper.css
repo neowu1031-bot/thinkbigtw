@@ -527,4 +527,5 @@ html:not(#np-0),:root:not(#np-0) body{background:var(--np-bg)!important}
 
 }
 :root:not(#np-0) :where(main,.container,article,.wrap,body>section) a[style*="color:rgba(255,255,255"]{color:var(--np-accent-h)!important}
+:root:not(#np-0) .tier ul li::before,:root:not(#np-0) .results-list li::before,:root:not(#np-0) .self-list li::before,:root:not(#np-0) .plan li::before{content:"\2014"!important;color:var(--np-accent-h)!important;flex:none;font-weight:700}
 
