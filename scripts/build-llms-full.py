@@ -29,7 +29,7 @@ for url in urls:
  soup=BeautifulSoup(p.read_text(),'html.parser')
  if is_stub(soup):continue  # noindex / meta-refresh pages are never exported
  body=soup.main or soup.body
- for n in body.select('#tb-nav,#tb-footer,.tb-personal-context,.enterprise-local-nav'):n.decompose()
+ for n in body.select('#tb-nav,#tb-footer,.np-masthead,.np-section-bar,.tb-personal-context,.enterprise-local-nav'):n.decompose()
  text=re.sub(r'\n[ \t]*\n(?:[ \t]*\n)+','\n\n',markdown(body)).strip()
  if not text.startswith('# '):text='# '+soup.title.get_text()+'\n\n'+text
  parts.append('URL: '+url+'\n\n'+text)

@@ -97,148 +97,7 @@ body{
 
 /* ── Utility ── */
 .np-container{max-width:var(--np-max);margin:0 auto;padding:0 max(20px,env(safe-area-inset-left));width:100%;}
-.np-masthead-inner{overflow:hidden;}
 
-
-/* ══════════════════════════════
-   MASTHEAD — THE THINK BIG DAILY
-   ══════════════════════════════ */
-.np-masthead{
-  background:var(--np-bg);
-  border-bottom:var(--np-rule-dbl);
-}
-.np-masthead-inner{
-  max-width:var(--np-max);margin:0 auto;
-  padding:0 max(20px,env(safe-area-inset-left));
-}
-.np-masthead-topbar{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:8px 0 6px;
-  border-bottom:var(--np-border);
-  font-size:13px;font-family:var(--np-sans);
-  color:var(--np-text-muted);
-  letter-spacing:.04em;
-}
-.np-masthead-topbar span{display:flex;align-items:center;gap:4px;}
-.np-masthead-title{
-  display:flex;justify-content:center;align-items:center;
-  padding:14px 0 12px;
-  border-bottom:var(--np-border);
-  margin:0;
-}
-.np-masthead-title img{
-  display:block;
-  width:280px;
-  height:auto;
-}
-.np-masthead-bottombar{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:6px 0 7px;
-  font-size:13px;font-family:var(--np-sans);
-  color:var(--np-text-muted);
-  letter-spacing:.05em;
-  text-transform:uppercase;
-}
-.np-masthead-bottombar strong{color:var(--np-text);}
-
-/* ══════════════════════════════
-   NAV — broadsheet edition
-   ══════════════════════════════ */
-#tb-nav{
-  position:sticky;top:0;
-  height:var(--np-nav-h);
-  background:rgba(245,244,240,.96);
-  backdrop-filter:blur(12px) saturate(1.2);
-  -webkit-backdrop-filter:blur(12px) saturate(1.2);
-  border-bottom:var(--np-rule-thick);
-  z-index:200;
-  display:flex;align-items:center;
-}
-.nav-inner{
-  display:flex;align-items:center;gap:0;
-  width:100%;max-width:var(--np-max);margin:0 auto;
-  padding:0 max(20px,env(safe-area-inset-left));
-}
-.nav-logo{
-  display:flex;align-items:center;
-  text-decoration:none;flex-shrink:0;
-  margin-right:20px;
-}
-.nav-logo img{height:22px;width:auto;}
-/* 刊頭 Logo 還在畫面上時，導覽列不重複放；捲過刊頭才滑出來。沒有 JS 時維持顯示 */
-@media(min-width:901px){
-  .nav-logo{max-width:140px;overflow:hidden;transition:max-width .25s ease,margin .25s ease,opacity .2s ease;}
-  html.masthead-visible .nav-logo{max-width:0;margin-right:0;opacity:0;visibility:hidden;}
-  html.masthead-visible .nav-links{margin-left:-13px;}
-}
-@media(max-width:900px){.np-masthead-title,.np-masthead-bottombar span:first-child{display:none;}}
-@media(prefers-reduced-motion:reduce){.nav-logo{transition:none;}}
-.nav-logo-fallback{
-  font-size:17px;font-weight:800;
-  color:var(--np-text);
-  letter-spacing:-.02em;
-  font-family:var(--np-serif);
-  display:none;
-}
-.nav-logo-fallback span{color:var(--np-accent);}
-.nav-links{
-  display:flex;align-items:center;gap:0;
-  flex:1;list-style:none;
-}
-.nav-links a{
-  display:block;padding:7px 13px;
-  color:var(--np-text-sub);
-  font-size:15px;font-weight:500;
-  text-decoration:none;
-  transition:color .15s,background .15s;
-  white-space:nowrap;
-}
-.nav-links a:hover{color:var(--np-text);background:rgba(17,17,24,.05);}
-.nav-cta{
-  margin-left:auto;flex-shrink:0;
-  display:inline-flex;align-items:center;
-  background:var(--np-accent);color:#fff;
-  padding:7px 17px;
-  font-size:15px;font-weight:600;
-  text-decoration:none;
-  transition:background .15s,transform .15s;
-}
-.nav-cta:hover{background:var(--np-accent-h);transform:translateY(-1px);}
-.nav-hamburger{
-  display:none;
-  align-items:center;justify-content:center;
-  width:44px;height:44px;
-  background:none;border:var(--np-border);
-  cursor:pointer;
-  color:var(--np-text);margin-left:auto;
-}
-.nav-hamburger svg{pointer-events:none;}
-#nav-mobile{
-  display:none;
-  position:absolute;top:100%;left:0;right:0;
-  background:rgba(245,244,240,.98);
-  border-bottom:var(--np-rule-thick);
-  padding:8px;z-index:199;
-}
-#nav-mobile.open{display:block;}
-#nav-mobile a{
-  display:block;padding:13px 16px;
-  color:var(--np-text-sub);font-size:16px;font-weight:500;
-  text-decoration:none;
-  transition:color .15s,background .15s;
-}
-#nav-mobile a:hover{color:var(--np-text);background:rgba(17,17,24,.05);}
-#nav-mobile .mobile-cta{
-  display:block;margin-top:8px;
-  background:var(--np-accent);color:#fff;
-  padding:13px 16px;
-  font-weight:600;text-align:center;text-decoration:none;
-}
-@media(max-width:900px){
-  .nav-links{display:none;}
-  .nav-hamburger{display:flex;}
-  .nav-cta{display:none;}
-}
 
 /* ══════════════════════════════
    SECTION LABEL BAR
@@ -992,19 +851,6 @@ html.js-animate .animate-in.visible{opacity:1;transform:none;}
 @media(max-width:480px){
   .np-trust-grid{grid-template-columns:1fr;}
   .np-trust-card{border-right:none!important;}
-  /* Masthead narrow fixes */
-  .np-masthead-topbar{
-    flex-direction:column;align-items:center;
-    gap:2px;text-align:center;font-size:13px;
-  }
-  .np-masthead-topbar span:first-child,
-  .np-masthead-topbar span:last-child,
-  .np-masthead-bottombar span:first-child{display:none;}
-  .np-masthead-bottombar{
-    flex-direction:column;align-items:center;
-    gap:2px;font-size:13px;text-align:center;
-  }
-  .np-masthead-bottombar span:nth-child(2){display:none;}
   /* Ensure nothing overflows viewport */
   .np-label-sub{display:none;}
   .np-front-deck{font-size:16px;}
@@ -1023,84 +869,17 @@ html.js-animate .animate-in.visible{opacity:1;transform:none;}
 html{overflow-x:hidden;}
 </style>
 <script>document.documentElement.classList.add('js-animate');setTimeout(function(){if(!document.querySelector('.animate-in.visible'))document.documentElement.classList.remove('js-animate');},3000);</script>
+<link rel="stylesheet" href="/assets/newspaper-chrome.css?v=20261226">
+<script src="/assets/newspaper.js?v=20261226" defer></script>
 </head>
 <body>
 <a href="#main-content" class="skip-link">Skip to main content</a>
 
 
-<!-- ═══════════════════════════════════════════
-     MASTHEAD — THE THINK BIG DAILY
-     ═══════════════════════════════════════════ -->
-<div class="np-masthead" role="banner" aria-label="Publication masthead">
-  <div class="np-masthead-inner">
-    <div class="np-masthead-topbar">
-      <span>Taiwan Edition &nbsp;&middot;&nbsp; thinkbigtw.com</span>
-      <span>AI Agent Integration &amp; Governance</span>
-      <span>AI@thinkbigtw.com</span>
-    </div>
-    <div class="np-masthead-title"><img src="/assets/brand/thinkbig-light.png" width="1509" height="327" alt="Think BIG"></div>
-    <div class="np-masthead-bottombar">
-      <span><strong>AI Agent Integration &amp; Governance &nbsp;&middot;&nbsp; AI Agent 導入與治理</strong></span>
-      <span>Vol. I &nbsp;&middot;&nbsp; No. 001</span>
-      <span id="masthead-date">December 9, 2026 &nbsp;&middot;&nbsp; 民國 115 年 12 月 9 日</span>
-    </div>
-  </div>
-</div>
-
-<script>
-(function(){
-  var now = new Date(), parts = {};
-  new Intl.DateTimeFormat('en-US', {timeZone:'Asia/Taipei', year:'numeric', month:'numeric', day:'numeric'}).formatToParts(now).forEach(function(part){ parts[part.type] = part.value; });
-  var english = new Intl.DateTimeFormat('en-US', {timeZone:'Asia/Taipei', year:'numeric', month:'long', day:'numeric'}).format(now);
-  document.getElementById('masthead-date').textContent = english + ' \u00a0\u00b7\u00a0 民國 ' + (Number(parts.year) - 1911) + ' 年 ' + parts.month + ' 月 ' + parts.day + ' 日';
-})();
-</script>
-
-<!-- ═══════════════════════════════════════════
-     NAV
-     ═══════════════════════════════════════════ -->
-<header id="tb-nav">
-  <div class="nav-inner">
-    <a href="/" class="nav-logo" aria-label="Think BIG 首頁">
-      <img src="/assets/brand/thinkbig-light.png" width="1509" height="327"
-           alt="Think BIG"
-           onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
-      <div class="nav-logo-fallback">Think <span>BIG</span></div>
-    </a>
-    <nav aria-label="主要導覽">
-      <ul class="nav-links">
-        <li><a href="/enterprise/">企業導入</a></li>
-        <li><a href="/pricing/personal/">個人方案</a></li>
-        <li><a href="/services/ai-visibility/">SEO / GEO</a></li>
-        <li><a href="/enterprise/departments/">AI 部門</a></li>
-        <li><a href="/library/">Library</a></li>
-      </ul>
-    </nav>
-    <a href="/enterprise/start/" class="nav-cta"
-       onclick="gtag('event','click_cta',{cta_id:'nav_top',page_section:'nav'})">預約評估</a>
-    <button class="nav-hamburger" id="nav-toggle" aria-label="展開選單" aria-expanded="false" aria-controls="nav-mobile">
-      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
-        <line x1="3" y1="6" x2="17" y2="6"/><line x1="3" y1="10" x2="17" y2="10"/><line x1="3" y1="14" x2="17" y2="14"/>
-      </svg>
-    </button>
-  </div>
-  <!-- Mobile nav — 置於 #tb-nav 內，position:absolute 跟著 sticky header -->
-  <nav id="nav-mobile" aria-label="行動版選單">
-    <a href="/enterprise/">企業導入</a>
-    <a href="/pricing/personal/">個人方案</a>
-    <a href="/services/ai-visibility/">SEO / GEO</a>
-    <a href="/enterprise/departments/">AI 部門</a>
-    <a href="/library/">Library</a>
-    <a href="/enterprise/start/" class="mobile-cta">預約免費評估</a>
-  </nav>
-</header>
-<script>
-(function(){
-  var plate=document.querySelector('.np-masthead-title');
-  if(!plate||!('IntersectionObserver' in window))return;
-  new IntersectionObserver(function(e){document.documentElement.classList.toggle('masthead-visible',e[0].isIntersecting);}).observe(plate);
-})();
-</script>
+<!-- TB:NAV:START -->
+<div class="np-masthead" role="banner"><div class="np-masthead-inner"><div class="np-masthead-topbar"><span>Taiwan Edition &middot; thinkbigtw.com</span><span>AI Agent Integration &amp; Governance</span><span>AI@thinkbigtw.com</span></div><div class="np-masthead-title"><a href="/" aria-label="Think BIG 首頁"><img src="/assets/brand/thinkbig-light.png" width="1509" height="327" alt="Think BIG"></a></div><div class="np-masthead-bottombar"><span><strong>AI Agent Integration &amp; Governance &middot; AI Agent 導入與治理</strong></span><span class="np-issue">Vol. I</span><span class="np-date">Taipei</span></div></div></div>
+<nav id="tb-nav" class="np-nav" aria-label="主要導覽"><a class="tb-logo" href="/" aria-label="Think BIG 首頁"><img src="/assets/brand/thinkbig-light.png" width="1509" height="327" alt="Think BIG"></a><div class="tb-links"><a href="/enterprise/">企業導入</a><a href="/pricing/personal/">個人方案</a><a href="/services/ai-visibility/">SEO / GEO</a><a href="/enterprise/departments/">AI 部門</a><a href="/library/">Library</a><details class="np-more"><summary>更多</summary><div><a href="/enterprise/process/">導入流程</a><a href="/trust/">資安與治理</a><a href="/guides/">指南</a><a href="/portfolio/">作品集</a><a href="/experience/">AI 實戰體驗</a></div></details><a class="np-lang" href="/en/" lang="en">EN</a></div><a class="np-nav-cta" href="/enterprise/start/" onclick="gtag('event','click_cta',{cta_id:'nav_top',page_section:'nav'})">預約評估</a><details class="tb-menu"><summary>選單</summary><div class="tb-links"><a href="/enterprise/">企業導入</a><a href="/pricing/personal/">個人方案</a><a href="/services/ai-visibility/">SEO / GEO</a><a href="/enterprise/departments/">AI 部門</a><a href="/library/">Library</a><a href="/enterprise/process/">導入流程</a><a href="/trust/">資安與治理</a><a href="/guides/">指南</a><a href="/portfolio/">作品集</a><a href="/experience/">AI 實戰體驗</a><a class="np-lang" href="/en/" lang="en">EN</a><a class="np-nav-cta" href="/enterprise/start/">預約評估</a></div></details></nav>
+<!-- TB:NAV:END -->
 
 <!-- ═══════════════════════════════════════════
      MAIN CONTENT

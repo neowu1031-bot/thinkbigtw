@@ -5,6 +5,16 @@
   if (window.__tbNavLoaded) return;
   window.__tbNavLoaded = true;
 
+  /* New pages that load nav.js but were built without the shared masthead
+     (older drafts, scheduled articles) receive it here. Application pages keep
+     their own layout. */
+  if (!/^\/(bearsay|print|tbos|v2|meeting)\//.test(location.pathname) &&
+      !document.querySelector('script[src*="/assets/newspaper.js"]')) {
+    var np = document.createElement('script');
+    np.src = '/assets/newspaper.js';
+    document.head.appendChild(np);
+  }
+
   /* ── Language toggle ─────────────────────────────────────────────────── */
   var LANG_KEY = 'tb_lang';
 
@@ -104,7 +114,7 @@
 
     injectLangToggle(nav);
 
-    var menu = nav.querySelector('details');
+    var menu = nav.querySelector('details.tb-menu');
     if (!menu) return;
     menu.addEventListener('click', function (event) {
       if (event.target.closest('a')) menu.open = false;
@@ -223,7 +233,7 @@
       /* Site-wide hover enhancement adds position:relative + an underline layer to links; keep the dock fixed. */
       'a.tb-line-dock{position:fixed!important;text-decoration:none!important}',
       '.tb-line-dock .tb-hover-underline,.tb-line-dock .tb-hover-halo{display:none!important}',
-      '.tb-line-dock.is-hidden{opacity:0;transform:translateY(12px);pointer-events:none}',
+      '.tb-line-dock.is-hidden,.tb-line-dock.is-waiting{visibility:hidden;opacity:0;transform:translateY(12px);pointer-events:none}',
       'body:has(#tb-ai-launcher) .tb-line-dock{right:64px}',
       'body.tb-dock-on{padding-bottom:68px}',
       '}',
@@ -256,6 +266,14 @@
       if (e.target.matches && e.target.matches('input,textarea,select')) a.classList.add('is-hidden');
     });
     document.addEventListener('focusout', function () { a.classList.remove('is-hidden'); });
+    /* Seminar page: the first screen keeps its own button clear; the dock follows once it has scrolled away. */
+    var first = document.querySelector('.seminar-cta-band .cta-primary');
+    if (first && 'IntersectionObserver' in window) {
+      a.classList.add('is-waiting');
+      new IntersectionObserver(function (e) {
+        a.classList.toggle('is-waiting', e[0].isIntersecting || e[0].boundingClientRect.top > 0);
+      }).observe(first);
+    }
   }
 
   function addBriefingEntry(path) {
@@ -400,7 +418,7 @@
 
     /* Insert before nav (or as first body child) */
     var body = document.body;
-    var nav = document.getElementById('tb-nav');
+    var nav = document.querySelector('body > .np-masthead') || document.getElementById('tb-nav');
     if (nav && nav.parentNode === body) body.insertBefore(bar, nav);
     else body.insertBefore(bar, body.firstChild);
 

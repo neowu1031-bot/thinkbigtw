@@ -20,6 +20,7 @@ for p,url,_ in indexed+[(p,'',None) for p in extra if p.exists()]:
   tag=BeautifulSoup(m[0],'html.parser').link
   href=urlsplit(tag.get('href','')).path
   if 'stylesheet' not in tag.get('rel',[]) or not href.startswith('/'):continue
+  if href.startswith('/assets/newspaper'):continue  # shared layer stays a separate, last stylesheet
   sources=manifest.get(href,[href]);local.append((m,sources))
  # One combined stylesheet inserted at the last CSS location, but capture intervening
  # inline style blocks in exact cascade order inside the bundle.

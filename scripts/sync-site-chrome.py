@@ -4,6 +4,8 @@ Run from the repository root: python3 scripts/sync-site-chrome.py [--check]
 from pathlib import Path
 import re,json,sys
 CHECK = "--check" in sys.argv[1:]
+# Optional: limit to given files, e.g. python3 scripts/sync-site-chrome.py library/qa/foo/index.html
+ONLY = {a for a in sys.argv[1:] if not a.startswith('--')}
 changed = []
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -46,6 +48,7 @@ def get_zh_dest(rel):
   if rr==prefix:return ZH_BACK[prefix]
   if rr.startswith(prefix):return _zh_counterpart(rel) or ZH_BACK[prefix]
  if rr in ('en/','portfolio/en/'):return ZH_BACK[rr]
+ if rel.endswith('/en/index.html') and (ROOT/rel[:-13]/'index.html').exists():return '/'+rel[:-13]
  return _zh_counterpart(rel) or '/'
 
 def _zh_counterpart(rel):
@@ -75,12 +78,130 @@ def get_en_dest(rel):
   if (ROOT/'en'/c/'index.html').exists():return '/en/'+c+'/'
  return None
 
+# ── Newspaper masthead (one source for every page, homepage included) ─────────
+# Label shown in the black tag under the navigation: first matching path prefix wins.
+SECTIONS=[
+ ('index.html','Front Page','頭版','English edition'),('pricing/index.html','Plans','方案與價格','Plans and pricing'),
+ ('404.html','Notice','找不到頁面','Page not found'),
+ ('library/news/','News','新聞','Field notes on AI at work'),('news/','News','新聞','Field notes on AI at work'),
+ ('library/qa/','Q&amp;A','問答圖書館','Answers with sources'),('qa/','Q&amp;A','問答圖書館','Answers with sources'),
+ ('library/academy/','Academy','TB 學堂','Short lessons'),
+ ('library/','Library','知識庫','Knowledge library'),
+ ('guides/','Guides','指南','Guides'),
+ ('trust/','Security','資安與治理','Security and governance'),
+ ('enterprise','Business','企業導入','Enterprise AI'),('subsidy/','Business','企業導入','Enterprise AI'),
+ ('services/','Services','服務','Services'),
+ ('portfolio/','Portfolio','作品集','Selected work'),
+ ('experience/','Technology','AI 實戰體驗','Hands-on demos'),('erp/','Technology','科技','Technology'),
+ ('seminar/','Events','研討會','Seminar'),('webinar-kit/','Events','研討會','Seminar'),
+ ('coach/','Classes','課程','Classes'),
+ ('faq/','Letters','常見問題','Questions from readers'),
+ ('about/','About','關於 Think BIG','About Think BIG'),
+ ('terms','Notices','條款與公告','Terms and notices'),('privacy','Notices','條款與公告','Terms and notices'),('refund','Notices','條款與公告','Terms and notices'),
+ ('contact/','Reader Services','讀者服務','Contact'),('book/','Reader Services','讀者服務','Contact'),('get-quote/','Reader Services','讀者服務','Contact'),('checklist/','Reader Services','讀者服務','Contact'),
+ ('pricing/enterprise/','Business','企業導入','Enterprise AI'),
+ ('pricing/','Personal','個人方案','Personal plans'),('skill-pack/','Personal','個人方案','Personal plans'),
+]
+PRIMARY={'zh':[('企業導入','/enterprise/'),('個人方案','/pricing/personal/'),('SEO / GEO','/services/ai-visibility/'),('AI 部門','/enterprise/departments/'),('Library','/library/')],
+ 'en':[('Enterprise','/en/enterprise/'),('Personal plans','/en/pricing/'),('SEO / GEO','/en/services/seo-geo/'),('AI Departments','/en/enterprise/departments/'),('News','/en/news/')]}
+MORE={'zh':[('導入流程','/enterprise/process/'),('資安與治理','/trust/'),('指南','/guides/'),('作品集','/portfolio/'),('AI 實戰體驗','/experience/')],
+ 'en':[('Deployment Process','/en/enterprise/process/'),('Security (Chinese)','/trust/'),('Guides','/en/guides/'),('Portfolio','/portfolio/en/')]}
+HOME_CTA=''' onclick="gtag('event','click_cta',{cta_id:'nav_top',page_section:'nav'})"'''
+def section_of(rel,lang):
+ key=rel[3:] if rel.startswith('en/') else rel
+ for prefix,tag,zh,en in SECTIONS:
+  if key.startswith(prefix):return tag,(zh if lang=='zh' else en)
+ return ('Personal','個人方案' if lang=='zh' else 'Personal plans')
+def masthead(lang,rel,zh_url='/',en_url='/en/',home=False,section=True):
+ zh=lang=='zh'
+ a=lambda items:''.join(f'<a href="{u}">{n}</a>' for n,u in items)
+ home_url,home_label=('/','Think BIG 首頁') if zh else ('/en/','Think BIG home')
+ logo='<img src="/assets/brand/thinkbig-light.png" width="1509" height="327" alt="Think BIG">'
+ other=f'<a class="np-lang" href="{en_url}" lang="en">EN</a>' if zh else f'<a class="np-lang" href="{zh_url}" lang="zh-Hant">中文</a>'
+ cta_url,cta=('/enterprise/start/','預約評估') if zh else ('/en/enterprise/start/','Book a call')
+ more,menu=('更多','選單') if zh else ('More','Menu')
+ track=HOME_CTA if home and zh else ''
+ line='AI Agent Integration &amp; Governance &middot; AI Agent 導入與治理' if zh else 'AI Agent Integration &amp; Governance'
+ bar=''
+ if section and not home:
+  tag,sub=section_of(rel,lang)
+  bar=f'\n<div class="np-section-bar"><div><span class="np-label-tag">{tag}</span><span class="np-label-sub">{sub}</span></div></div>'
+ return f'''<!-- TB:NAV:START -->
+<div class="np-masthead" role="banner"><div class="np-masthead-inner"><div class="np-masthead-topbar"><span>Taiwan Edition &middot; thinkbigtw.com</span><span>AI Agent Integration &amp; Governance</span><span>AI@thinkbigtw.com</span></div><div class="np-masthead-title"><a href="{home_url}" aria-label="{home_label}">{logo}</a></div><div class="np-masthead-bottombar"><span><strong>{line}</strong></span><span class="np-issue">Vol. I</span><span class="np-date">Taipei</span></div></div></div>
+<nav id="tb-nav" class="np-nav" aria-label="{'主要導覽' if zh else 'Main navigation'}"><a class="tb-logo" href="{home_url}" aria-label="{home_label}">{logo}</a><div class="tb-links">{a(PRIMARY[lang])}<details class="np-more"><summary>{more}</summary><div>{a(MORE[lang])}</div></details>{other}</div><a class="np-nav-cta" href="{cta_url}"{track}>{cta}</a><details class="tb-menu"><summary>{menu}</summary><div class="tb-links">{a(PRIMARY[lang])}{a(MORE[lang])}{other}<a class="np-nav-cta" href="{cta_url}">{cta}</a></div></details></nav>{bar}
+<!-- TB:NAV:END -->'''
+
+# ── Newspaper assets: sources in assets/newspaper/, outputs referenced by pages ─
+def even_weight(css):
+ """Give every page selector the same extra weight over older page styles."""
+ css=re.sub(r'/\*.*?\*/','',css,flags=re.S);out='';i=0
+ def split(sel):
+  parts=[];depth=0;cur=''
+  for c in sel:
+   depth+=(c in '([')-(c in ')]')
+   if c==',' and not depth:parts.append(cur);cur=''
+   else:cur+=c
+  return parts+[cur]
+ def lift(sel):
+  sel=sel.strip()
+  m=re.match(r'(?::root)+|html(?![\w-])',sel)
+  return sel[:m.end()]+':not(#np-0)'+sel[m.end():] if m else ':root:not(#np-0) '+sel
+ while True:
+  j=css.find('{',i)
+  if j<0:return out+css[i:].strip()+'\n'
+  head=css[i:j].strip();depth=1;k=j+1
+  while depth:depth+=(css[k]=='{')-(css[k]=='}');k+=1
+  body=css[j+1:k-1]
+  if head.startswith('@media'):out+=head+'{\n'+even_weight(body)+'}\n'
+  elif head.startswith('@'):out+=css[i:k].strip()+'\n'
+  else:out+=','.join(map(lift,split(head)))+'{'+body.strip()+'}\n'
+  i=k
+def build_newspaper():
+ src=ROOT/'assets/newspaper'
+ if not src.is_dir():return  # partial checkouts (tests) carry no sources
+ chrome_css=(src/'chrome.css').read_text();pages_css=(src/'pages.css').read_text()
+ strip=lambda h:re.sub(r'<!--.*?-->\s*','',h).strip()
+ js=(src/'newspaper.src.js').read_text().replace('/*NP_FALLBACK*/',
+  'var ZH_HTML = '+json.dumps(strip(masthead('zh','',section=False)),ensure_ascii=False)+';\n    var EN_HTML = '+json.dumps(strip(masthead('en','',section=False)),ensure_ascii=False)+';')
+ note='/* Generated by scripts/sync-site-chrome.py from assets/newspaper/. Do not edit here. */\n'
+ out={'assets/newspaper-chrome.css':note+chrome_css,'assets/newspaper.css':note+chrome_css+even_weight(pages_css),'assets/newspaper.js':note+js}
+ for rel,text in out.items():
+  p=ROOT/rel
+  if not p.exists() or p.read_text()!=text:
+   changed.append(rel)
+   if not CHECK:p.write_text(text)
+# Bump when assets/newspaper/ changes in a way that must not wait for caches.
+NP_VERSION='20261226'
+LEGAL=re.compile(r'<p>(?=[^<]*(?:之商標|為各該公司之商標))')
+def np_marks(s):
+ """Brand image in the news nameplate, hidden duplicate brand lines, small legal text. Wording is unchanged."""
+ s=re.sub(r'(<header class="masthead">\s*)<(h1|p)(?: class="mh")?>THINK BIG</\2>',r'\1<\2 class="np-plate-h"><img src="/assets/brand/thinkbig-light.png" width="1509" height="327" alt=""><span class="np-vh">THINK BIG</span></\2>',s)
+ s=s.replace('<p class="eyebrow">THINK BIG</p>','<p class="eyebrow np-vh">THINK BIG</p>')
+ return LEGAL.sub('<p class="np-fine">',s)
+
+def np_head(s,home=False):
+ """Put the shared stylesheet last in <head> and the behaviour script beside it."""
+ s=re.sub(r'\n?<link\b[^>]*href="/assets/newspaper(?:-chrome)?\.css[^"]*"[^>]*>','',s)
+ s=re.sub(r'\n?<script\b[^>]*src="/assets/newspaper\.js[^"]*"[^>]*></script>','',s)
+ css='assets/newspaper-chrome.css' if home else 'assets/newspaper.css'
+ tags=f'\n<link rel="stylesheet" href="/{css}?v={NP_VERSION}">\n<script src="/assets/newspaper.js?v={NP_VERSION}" defer></script>\n</head>'
+ return re.sub(r'\s*</head>',lambda m:tags,s,count=1)
+def drop_staging_masthead(s):
+ """Remove the first-generation inner masthead (hand-pasted block + its inline style)."""
+ s=re.sub(r'<style[^>]*>\s*/\* ── Newspaper staging overlay.*?</style>\n?','',s,flags=re.S)
+ while True:
+  i=s.find('<div class="np-int-wrap"')
+  if i<0:return s
+  depth=0
+  for m in re.finditer(r'<div\b|</div>',s[i:]):
+   depth+=1 if m[0]!='</div>' else -1
+   if depth==0:s=s[:i]+s[i+m.end():].lstrip('\n');break
+  else:raise SystemExit('unbalanced np-int-wrap')
+
 def chrome():
  nav_links=''.join(f'<a href="{url}"'+(' class="tb-info-start"' if name=='導入流程' else '')+f'>{name}</a>' for name,url in LINKS)
  footer_links=''.join(('<i class="tb-f-break" aria-hidden="true"></i>' if name=='導入流程' else '')+f'<a href="{url}">{name}</a>' for name,url in LINKS)
- nav=f'''<!-- TB:NAV:START -->
-<nav id="tb-nav" aria-label="主要導覽"><a class="tb-logo" href="/" aria-label="Think BIG 首頁">{LOGO}</a><div class="tb-links">{nav_links}<a href="/en/" lang="en">EN</a></div><details class="tb-menu"><summary>選單</summary><div class="tb-links">{nav_links}<a href="/en/" lang="en">EN</a></div></details></nav>
-<!-- TB:NAV:END -->'''
+ nav=masthead('zh','',en_url='/en/')
  footer=f'''<!-- TB:FOOTER:START -->
 <footer id="tb-footer"><div><a class="tb-f-logo" href="/" aria-label="Think BIG 首頁">{LOGO}</a><p>企業 AI Agent 導入與治理。<br>雲端 AI 團隊・地端部署・流程整合・年度維運</p>{IG_SVG}</div><div class="tb-f-links">{footer_links}<a href="/book/">我想了解，請與我聯絡</a><a href="https://lin.ee/n5KW430" target="_blank" rel="noopener noreferrer">LINE 洽詢 ↗</a></div><div class="tb-copy"><span>© 2026 Think BIG・台灣<br>大想成業有限公司 Think BIG Make it Real CO., LTD.｜統一編號 62136066<br>營業所：臺中市南區五權南路 167 號地下一層之 6｜<a href="tel:+886908898903">0908-898-903</a>｜AI@thinkbigtw.com</span><div class="tb-legal"><a href="/about/">關於 Think BIG</a><a href="/guides/glossary/">術語表</a><a href="/privacy.html">隱私權政策</a><a href="#cookie-settings">Cookie 設定</a><a href="/terms.html">服務條款</a><a href="/refund.html">退款政策</a><a href="/contact/">聯絡我們</a><a href="/faq/">常見問題</a><a href="/tbos/en/" lang="en">English</a></div></div></footer>
 <!-- TB:FOOTER:END -->'''
@@ -90,41 +211,44 @@ def chrome():
 # a "(Chinese)" suffix, so the match below never fired). Keep it that way when the
 # labels drop the suffix; set to a link name to turn the divider on deliberately.
 EN_DIVIDER_BEFORE=None
-def en_chrome(zh_url):
+def en_chrome(zh_url,rel=''):
  nav_links=''.join(f'<a href="{url}"'+(' class="tb-info-start"' if name==EN_DIVIDER_BEFORE else '')+f'>{name}</a>' for name,url in EN_LINKS)
  footer_links=''.join(('<i class="tb-f-break" aria-hidden="true"></i>' if name==EN_DIVIDER_BEFORE else '')+f'<a href="{url}">{name}</a>' for name,url in EN_LINKS)
  zh=f'<a href="{zh_url}" lang="zh-Hant">中文</a>'
- nav=f'''<!-- TB:NAV:START -->
-<nav id="tb-nav" aria-label="Main navigation"><a class="tb-logo" href="/en/" aria-label="Think BIG home">{LOGO}</a><div class="tb-links">{nav_links}{zh}</div><details class="tb-menu"><summary>Menu</summary><div class="tb-links">{nav_links}{zh}</div></details></nav>
-<!-- TB:NAV:END -->'''
+ nav=masthead('en',rel,zh_url=zh_url)
  footer=f'''<!-- TB:FOOTER:START -->
 <footer id="tb-footer"><div><a class="tb-f-logo" href="/en/" aria-label="Think BIG home">{LOGO}</a><p>Enterprise AI Agent Deployment &amp; Governance.<br>Cloud AI Team &middot; On-premises deployment &middot; Workflow integration &middot; Annual operations</p>{EN_IG_SVG[:-6]}<a href="{WA_URL}" target="_blank" rel="noopener noreferrer" aria-label="Think BIG on WhatsApp">{WA_SVG}</a></div></div><div class="tb-f-links">{footer_links}<a href="{WA_URL}" target="_blank" rel="noopener noreferrer">Think BIG on WhatsApp &#x2197;</a><!-- TB:TELEGRAM:RESERVED --></div><div class="tb-copy"><span>&copy; 2026 Think BIG &middot; Taiwan<br>Think BIG Make it Real CO., LTD. | Unified Business No. 62136066<br>B1-6, No. 167, Wuquan S. Rd., South Dist., Taichung City 402011, Taiwan | AI@thinkbigtw.com</span><div class="tb-legal"><a href="/en/about/">About Think BIG</a><a href="/en/guides/glossary/">Glossary</a><a href="/en/privacy/">Privacy Policy</a><a href="#cookie-settings">Cookie settings</a><a href="/en/terms/">Terms of Service</a><a href="/en/contact/">Contact Us</a><a href="/en/faq/">FAQ</a><a href="{zh_url}" lang="zh-Hant">中文</a></div></div></footer>
 <!-- TB:FOOTER:END -->'''
  return nav,footer
 
 nav,footer=chrome()
+build_newspaper()
 bundles=json.loads((ROOT/'data/css-bundles.json').read_text())
 def has_style(raw, source):
  if source in raw:return True
  return any(source in bundles.get(href,[]) for href in re.findall(r'href=["\']([^"\']+)["\']',raw))
 
 # English page path prefixes (relative to ROOT)
-EN_PREFIXES=('en/','portfolio/en/','portfolio/erp-demo/en/','portfolio/ai-agent/en/','portfolio/ai-agent/deck/en/')
+EN_PREFIXES=('en/','book/en/','portfolio/en/','portfolio/erp-demo/en/','portfolio/ai-agent/en/','portfolio/ai-agent/deck/en/')
 
 # Operational tools, meeting/admin pages and historical English sales microsite
 # keep their application layout. Brand image metadata is updated separately.
 for p in ROOT.rglob('*.html'):
  rel=p.relative_to(ROOT).as_posix()
  if rel.startswith(('meeting/','clawland/','tbos/','v2/','puig/','bearsay/','start/')) or rel in ['og-image.html','google1d7d25342b26d0e8.html','index.html']:continue
+ if rel.startswith('print/'):continue
+ if ONLY and rel not in ONLY:continue
  original=p.read_text()
  s=original
  if '<body' not in s:continue
  if 'http-equiv="refresh"' in s:continue  # redirect stubs keep no site chrome
+ s=drop_staging_masthead(s)
  # Remove existing chrome blocks
  s=re.sub(r'\n?<!-- TB:NAV:START -->.*?<!-- TB:NAV:END -->\s*','',s,flags=re.S)
  s=re.sub(r'\n?<!-- TB:FOOTER:START -->.*?<!-- TB:FOOTER:END -->\s*','',s,flags=re.S)
  s=re.sub(r'<footer\b[^>]*\bid="tb-footer".*?</footer>','',s,flags=re.S)
- is_english=any(rel.startswith(pre) for pre in EN_PREFIXES)
+ # The page's own language decides too, so a new English page cannot be missed here.
+ is_english=any(rel.startswith(pre) for pre in EN_PREFIXES) or bool(re.search(r'<html\b[^>]*\blang=["\']en\b',s))
  is_homepage=(rel=='index.html')
  if is_english:
   # Remove any legacy standalone English nav elements left in page body
@@ -135,7 +259,7 @@ for p in ROOT.rglob('*.html'):
   s=re.sub(r'<!--\s*English (?:nav|footer)[^>]*-->','',s)
   # Build and inject English chrome
   zh_url=get_zh_dest(rel)
-  nav_en,footer_en=en_chrome(zh_url)
+  nav_en,footer_en=en_chrome(zh_url,rel)
   s=re.sub(r'(<body\b[^>]*>)',lambda m:m[1]+'\n'+nav_en,s,count=1)
   s=s.replace('</body>',footer_en+'\n</body>')
  else:
@@ -143,6 +267,7 @@ for p in ROOT.rglob('*.html'):
   s=re.sub(r'<!-- TB:PERSONAL:START -->.*?<!-- TB:PERSONAL:END -->','',s,flags=re.S)
   # Homepage uses a custom hand-coded nav; skip nav insertion to avoid a double nav bar.
   if not is_homepage:
+   nav=masthead('zh',rel,en_url=get_en_dest(rel) or '/en/')
    s=re.sub(r'(<body\b[^>]*>)',lambda m:m[1]+'\n'+nav,s,count=1)
   en_dest=get_en_dest(rel)
   _footer=footer.replace('href="/tbos/en/" lang="en"','href="'+en_dest+'" lang="en"') if en_dest else re.sub(r'<a href="/tbos/en/"[^>]*>English</a>','',footer)
@@ -156,8 +281,18 @@ for p in ROOT.rglob('*.html'):
   if not has_style(s,'/assets/brand/chrome.css'):s=s.replace('</head>','<link rel="stylesheet" href="/assets/brand/chrome.css">\n</head>')
   if not has_style(s,'/assets/homesplit/apple.css'):s=s.replace('</head>','<link rel="stylesheet" href="/assets/homesplit/apple.css">\n</head>')
   if '/nav.js' not in s:s=s.replace('</body>','<script src="/nav.js" defer></script>\n</body>')
+  s=np_marks(np_head(s))
  if s != original:
   changed.append(rel)
+  if not CHECK:p.write_text(s)
+# Homepage: own page body and footer, shared masthead and navigation.
+p=ROOT/'index.html'
+if p.exists() and (not ONLY or 'index.html' in ONLY):
+ original=p.read_text()
+ s=re.sub(r'<!-- TB:NAV:START -->.*?<!-- TB:NAV:END -->',lambda m:masthead('zh','index.html',home=True),original,count=1,flags=re.S)
+ s=np_head(s,home=True)
+ if s!=original:
+  changed.append('index.html')
   if not CHECK:p.write_text(s)
 if CHECK:
  print(f'Chrome check: {len(changed)} page(s) need synchronization; no files written.')
