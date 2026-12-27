@@ -52,6 +52,7 @@ def main():
         # Copy the sync script itself into scripts/ so ROOT resolves correctly.
         (tmp / 'scripts').mkdir()
         shutil.copy2(SYNC_SCRIPT, tmp / 'scripts' / 'sync-site-chrome.py')
+        shutil.copy2(ROOT / 'scripts/language_pages.py', tmp / 'scripts/language_pages.py')
 
         # Create a stale non-bearsay page so --check always has work to report.
         (tmp / 'about').mkdir()

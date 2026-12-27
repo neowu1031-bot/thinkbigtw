@@ -1260,7 +1260,7 @@ Cloud or local model
 
 The numbers an owner or principal needs to see each day, the reports to write and the content to publish are shared between two Agents, with weekly maintenance.
 
-NT$48,010 (renewal NT$43,010)
+Price on request. We confirm the total, taxes and any renewal fee in writing before you order.
 
 ## Purchase protection
 
@@ -1334,7 +1334,7 @@ Everything in the Premier Annual and the Dual Agent can be set up to your needs 
 
 - Scope and integrations (such as Google Workspace, spreadsheets, cloud drives and CRM) are confirmed before purchase and assessed to your needs.
 
-- If either of the two systems has a problem, it is repaired within 48 hours. In the second year you can choose to renew at NT$43,010.
+- If either of the two systems has a problem, it is repaired within 48 hours. In the second year you can choose to renew.
 
 ## About your data
 
@@ -1376,7 +1376,7 @@ Cloud or local model
 
 You just use it. Every week someone checks it and prepares a report, and if a feature is missing, we add it based on how you use it.
 
-NT$39,910 (renewal NT$35,910)
+Price on request. We confirm the total, taxes and any renewal fee in writing before you order.
 
 ## Purchase protection
 
@@ -1442,7 +1442,7 @@ Everything in the Single Agent can be set up to your needs , and alongside weekl
 
 - Limitation: your computer must stay on and not go to sleep. Health checks, backups and reminders only run while the computer is online.
 
-- Faults are repaired within 48 hours. In the second year you can choose to renew at NT$35,910.
+- Faults are repaired within 48 hours. In the second year you can choose to renew.
 
 ## About your data
 
@@ -1515,7 +1515,7 @@ Cloud or local model
 
 What you hand off at bedtime already has a result by morning; your habits and way of working are still remembered the next day.
 
-NT$17,920
+Price on request. We confirm the total, taxes and any renewal fee in writing before you order.
 
 ## How it differs from the Single Agent
 
@@ -2578,8 +2578,6 @@ Data verified: 2026-11-24. Prices are from official brand websites, shown in ori
 
 - How to use : Web, desktop app, mobile, Claude Code; claude.ai, Claude Code, and Claude Desktop share one usage limit. [Official]
 
-- Pricing : Free (limited); Pro US$20/month (US$17/month billed annually); Max US$100/month (5x Pro usage); Ultra US$200/month (10x Pro weekly usage, no 5-hour limit). Usage resets on 5-hour and weekly cycles; paid plans can buy usage credits. [Official]
-
 - Available in Taiwan : Yes (Taiwan is on the supported-countries list). [Official]
 
 - Source : [claude.com/pricing](https://claude.com/pricing), [usage limits](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work), [supported countries](https://www.anthropic.com/supported-countries), verified 2026-11-24.
@@ -2589,8 +2587,6 @@ Data verified: 2026-11-24. Prices are from official brand websites, shown in ori
 - What it is : ChatGPT agent mode is no longer available; OpenAI now points users to ChatGPT Work for longer, multi-step tasks and finished deliverables. dots (launched 2026-09-29) is a 24/7 AI Agent with its own cloud computer that can connect to 4,000+ apps through plugins. [Official]
 
 - How to use : ChatGPT Work runs in ChatGPT on desktop, web, and mobile. A dot is created in the ChatGPT desktop app or a desktop browser, then can be messaged from the mobile app, Slack, or Teams. [Official]
-
-- Pricing : Plus US$20/month; Pro comes as Pro 100 (US$100), Pro 200 (US$200), and Pro 500 (US$500) per month. Work and Codex share the plan's included allowance, which is not a fixed message count; when it runs out you can wait, upgrade, or buy credits. OpenAI says that starting in December, ChatGPT and Codex usage will share one allowance on Plus, Pro, and Business. Your first dot is included in Pro and Business Premium at no extra cost; chatting with it does not count toward ChatGPT limits, but Work or Codex tasks it starts do. [Official]
 
 - Available in Taiwan : ChatGPT yes (Taiwan is a supported country). [Official] dots rolls out to "eligible markets"; whether Taiwan is included is not disclosed.
 
@@ -2602,8 +2598,6 @@ Data verified: 2026-11-24. Prices are from official brand websites, shown in ori
 
 - How to use : Gemini mobile app, Gemini app on Mac, or gemini.google.com; 18+ with a personal Google account (work and school accounts not supported for now). [Official]
 
-- Pricing : Since 2026-11-17, free in the US, India, Canada, Australia, Japan, and Korea. Elsewhere it requires Google AI Pro (US$19.99/month) or AI Ultra (US$99.99 or US$199.99/month). Usage is compute-based and rises with higher plans. [Official]
-
 - Available in Taiwan : Taiwan is not on the free list. The exclusion list (EEA, Nigeria, Switzerland, UK) does not include Taiwan, so per Google, Taiwan users need AI Pro or Ultra. [Official]
 
 - Source : [Tasks in Gemini](https://gemini.google/overview/agent/), [requirements](https://support.google.com/gemini/answer/17094507), [gemini.google/subscriptions](https://gemini.google/subscriptions/), verified 2026-11-24.
@@ -2613,8 +2607,6 @@ Data verified: 2026-11-24. Prices are from official brand websites, shown in ori
 - What it is : xAI's always-on AI teammate (launched 2026-08-11, in beta). It has its own cloud computer, signs in and works across apps, tools, and websites, and comes back to you only when it needs approval. [Official]
 
 - How to use : Desktop app on macOS, Windows, Linux; companion app on iOS and Android; also in X Chat and Slack. [Official]
-
-- Pricing : Since 2026-10-12, new customers start on The X Subscription: Premium US$30, Super US$100, and Ultra US$200 per month include Grok Bot; Plus (US$8) and Free do not. Grok Bot shares a weekly usage pool with the Grok apps and Cursor, and prepaid credit covers usage beyond the pool. Existing SuperGrok and Cursor plans can be kept. Extra Usage Credits start at US$5, web only, valid for one year. [Official]
 
 - Available in Taiwan : xAI says The X Subscription is rolling out globally; Grok Bot country restrictions are not disclosed.
 
@@ -2626,8 +2618,6 @@ Data verified: 2026-11-24. Prices are from official brand websites, shown in ori
 
 - How to use : iOS and Android apps and muse.ai. [Official]
 
-- Pricing : Free for most needs; Power US$20/month (500 million Muse tokens/week); Maximum US$100/month (3 billion Muse tokens/week). Meta says subscriptions are in limited testing and not available everywhere. [Official]
-
 - Available in Taiwan : Official announcements list the US, Singapore (October 2026), and Australia (November 2026); Taiwan is not listed. [Official]
 
 - Source : [Meta Newsroom](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/), [Australia launch](https://about.fb.com/news/2026/11/muse-is-now-available-in-australia/), [Muse subscriptions](https://www.meta.com/help/subscriptions/1021145227643680/), verified 2026-11-24.
@@ -2637,8 +2627,6 @@ Data verified: 2026-11-24. Prices are from official brand websites, shown in ori
 - What it is : Copilot inside Microsoft 365, handling tasks in Word, Excel, PowerPoint, and Outlook. Autopilot, the always-on work version, began rolling out to Frontier preview customers on 2026-11-17 and is still in preview. [Official]
 
 - How to use : Microsoft 365 personal plans, via web or Microsoft 365 apps. [Official]
-
-- Pricing : Microsoft 365 Personal US$9.99/month; Premium US$19.99/month (limited agentic AI usage); Pro US$99.99/month (highest usage, monthly billing only). Regular prices; limited-time offers vary. Microsoft only states "usage limits apply"; exact allowances are not disclosed. [Official]
 
 - Available in Taiwan : Microsoft 365 is sold in Taiwan; availability of agentic features and Autopilot in Taiwan is not disclosed.
 
@@ -2650,8 +2638,6 @@ Data verified: 2026-11-24. Prices are from official brand websites, shown in ori
 
 - How to use : Runs on Windows, macOS, Linux, or your own cloud server; on a personal computer, the computer must stay on. Can be paired with Hermes for a dual-agent setup. [Official]
 
-- Pricing : Software is free. Model costs depend on your chosen provider and actual usage, or use a local model for zero usage fees. [Official]
-
 - Available in Taiwan : Yes (self-install). [Official]
 
 - Source : [OpenClaw documentation](https://docs.openclaw.ai/), verified 2026-11-24. → [Installation guide (中)](https://thinkbigtw.com/guides/openclaw-daizhuang/)
@@ -2661,8 +2647,6 @@ Data verified: 2026-11-24. Prices are from official brand websites, shown in ori
 - What it is : Hermes Agent is Nous Research's open-source, self-hosted AI agent with persistent memory and autonomous skill creation, reachable via Telegram, Discord, Slack, WhatsApp, Signal, and email. [Official]
 
 - How to use : Runs on Windows, macOS, Linux; use alone or paired with OpenClaw. [Official]
-
-- Pricing : Software is free (MIT license); model costs depend on your chosen provider. [Official]
 
 - Available in Taiwan : Yes (self-install). [Official]
 
@@ -2699,7 +2683,7 @@ How each brand resets usage (verified 2026-11-24):
 
 - ChatGPT Work and dots (OpenAI) : Work and Codex share the plan's included allowance, with 5-hour and weekly windows depending on plan; from December, ChatGPT and Codex share one allowance; wait for reset, upgrade, or buy credits. (Source: [official](https://help.openai.com/en/articles/20001516), [credits](https://help.openai.com/en/articles/12642688))
 
-- Grok Bot (xAI) : Weekly pool resets; prepaid credit covers extra usage; Extra Usage Credits from US$5, valid one year. (Source: [Grok Bot FAQ](https://docs.x.ai/grok-bot/faq), [Grok FAQ](https://docs.x.ai/grok/faq))
+- Grok Bot (xAI) : Weekly pool resets; prepaid credit covers extra usage; Extra Usage Credits, valid one year. (Source: [Grok Bot FAQ](https://docs.x.ai/grok-bot/faq), [Grok FAQ](https://docs.x.ai/grok/faq))
 
 - Tasks in Gemini (Google) : Compute-based usage limits that rise with higher subscriptions; exact allowances not disclosed. (Source: [official](https://support.google.com/gemini/answer/17094507))
 
@@ -3021,7 +3005,7 @@ Memory focus Tasks and state Conversation context and notes
 
 Skill ecosystem Messaging, scheduling, files, browser Documents, knowledge base, writing, research
 
-Installation fee (Single Agent, one-time) NT$7,840 NT$7,840
+Installation fee (Single Agent, one-time) On request On request
 
 Both tools (with collaboration room) Dual Agent (with cross-Agent collaboration room, MCP memory sync, remote installation + tutorial videos + 7-day technical consultation after installation)
 
@@ -3046,13 +3030,13 @@ Hermes Agent is an open-source self-learning AI assistant from Nous Research. Th
 ## Think BIG personal plan — which tool is included?
 
 Plan Fee Tool included Suited for
-Single Agent NT$7,840, one-time OpenClaw (primary; Hermes also available), full personal skill package + 1 custom helper First installation, personal use
+Single Agent One-time fee by quote OpenClaw (primary; Hermes also available), full personal skill package + 1 custom helper First installation, personal use
 
-Dual Agent NT$17,920 OpenClaw + Hermes with memory sync, cross-Agent collaboration room (this plan only), skills per interview, includes remote installation + tutorial videos + 7-day technical consultation after installation Work spans both "executing" and "thinking" types, want two AIs with shared memory
+Dual Agent On request OpenClaw + Hermes with memory sync, cross-Agent collaboration room (this plan only), skills per interview, includes remote installation + tutorial videos + 7-day technical consultation after installation Work spans both "executing" and "thinking" types, want two AIs with shared memory
 
-Premier Annual NT$39,910 first year / NT$35,910 renewal Single main system annual plan, weekly maintenance plus one new skill per week (on request; a week without a request does not carry over), 48-hour failure repair Want year-round support, don't want to handle maintenance yourself
+Premier Annual On request Single main system annual plan, weekly maintenance plus one new skill per week (on request; a week without a request does not carry over), 48-hour failure repair Want year-round support, don't want to handle maintenance yourself
 
-Flagship Annual NT$48,010 first year / NT$43,010 renewal OpenClaw + Hermes dual-system annual plan with memory sync, full-year maintenance, 48-hour failure repair Already know you want both, want full-year care
+Flagship Annual On request OpenClaw + Hermes dual-system annual plan with memory sync, full-year maintenance, 48-hour failure repair Already know you want both, want full-year care
 
 Enterprise Deployment Contact us Local or cloud, evaluated per requirements Company, team, data needs to stay on company infrastructure
 
@@ -3318,7 +3302,7 @@ Yes. That's exactly why the installation service exists. The engineer does the e
 
 Q: How much does the OpenClaw installation cost?
 
-The Single Agent service fee is NT$7,840, one-time payment, full personal skill package + 1 custom helper + Coding Agent connection. Important note: the AI model API usage fee is billed separately based on your actual usage — you pay that directly. Local version: no model usage fees. These are two separate costs; we'll explain them clearly upfront.
+The Single Agent service fee is quoted on request, one-time payment, full personal skill package + 1 custom helper + Coding Agent connection. Important note: the AI model API usage fee is billed separately based on your actual usage — you pay that directly. Local version: no model usage fees. These are two separate costs; we'll explain them clearly upfront.
 
 Q: What's the difference between the Single Agent and higher-tier plans?
 
@@ -3611,7 +3595,7 @@ We operate exactly according to these five criteria, so we're comfortable publis
 
 The fee structure for remote installation has exactly two parts — keeping them clear prevents any unpleasant surprises:
 
-- Service fee:  Paid to us, one-time, no monthly subscription. The Single Agent costs NT$7,840 and includes environment setup, full personal skill package + 1 custom helper, Coding Agent connection, and 7-day technical support.
+- Service fee:  Paid to us, one-time, no monthly subscription. The Single Agent is quoted on request and includes environment setup, full personal skill package + 1 custom helper, Coding Agent connection, and 7-day technical support.
 
 - AI model usage fee (cloud version only):  When using cloud-based large models, usage fees are paid to the model provider based on actual usage — independent of us and not included in the service fee. Local version: no model usage fees.
 
@@ -3643,7 +3627,7 @@ The connection is established only with your permission; you can disconnect at a
 
 Q: How much does remote installation cost? Are there monthly fees?
 
-The Single Agent service fee is NT$7,840, one-time — no ongoing subscription from us. Local version: no model usage fees. Cloud version: AI model API usage is billed per use by the model provider — separate from the service fee.
+The Single Agent service fee is quoted on request, one-time — no ongoing subscription from us. Local version: no model usage fees. Cloud version: AI model API usage is billed per use by the model provider — separate from the service fee.
 
 Q: Can you do on-site installation or SSH direct connection?
 
@@ -3698,7 +3682,7 @@ Let AI expand what your business can do. Hand over the repetitive work and make 
 Cloud or local AI models — your choice.
 Go local and the AI model runs on your own machines.
 
-[Cloud / Local LLM Personal plan from NT$7,840](https://thinkbigtw.com/en/single-agent/)
+[Cloud / Local LLM Personal plan On request](https://thinkbigtw.com/en/single-agent/)
 [Cloud / Local LLM Enterprise plan priced to your needs](https://thinkbigtw.com/en/enterprise/)
 
 [Book a free 30-minute assessment →](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20to%20book%20a%20free%2030-minute%20assessment.)
@@ -3711,13 +3695,13 @@ AI-generated virtual host — not a real person
 
 Plans and pricing
 
-- [Cloud / Local LLM Single Agent NT$7,840 Your first personal AI assistant, on your own computer](https://thinkbigtw.com/en/single-agent/)
+- [Cloud / Local LLM Single Agent On request Your first personal AI assistant, on your own computer](https://thinkbigtw.com/en/single-agent/)
 
-- [Cloud / Local LLM Dual Agent NT$17,920 Two assistants that share memory and split the work](https://thinkbigtw.com/en/dual-agent/)
+- [Cloud / Local LLM Dual Agent On request Two assistants that share memory and split the work](https://thinkbigtw.com/en/dual-agent/)
 
-- [Cloud / Local LLM Premier Annual NT$39,910 One person who wants an engineer on call all year](https://thinkbigtw.com/en/annual-pro/)
+- [Cloud / Local LLM Premier Annual On request One person who wants an engineer on call all year](https://thinkbigtw.com/en/annual-pro/)
 
-- [Cloud / Local LLM Flagship Annual NT$48,010 Solo operators handing several departments to AI](https://thinkbigtw.com/en/annual-flagship/)
+- [Cloud / Local LLM Flagship Annual On request Solo operators handing several departments to AI](https://thinkbigtw.com/en/annual-flagship/)
 
 - [Cloud / Local LLM Enterprise plan priced to your needs Companies with several users and a knowledge base](https://thinkbigtw.com/en/enterprise/)
 
@@ -3776,7 +3760,7 @@ Demo data
 Missing the target for the same reason? The cause may be entirely different.
 
 Projected revenue this period
-NT$ 720,000
+—
 
 Target achieved
 72%
@@ -8122,7 +8106,7 @@ Cost breakdown
 
 # How much does it cost to set up an AI assistant?
 
-Enterprise plans are priced to your requirements (excl. tax, hardware not included). A personal AI assistant setup starts at NT$7,840.  Local models carry no usage fee. If you use a cloud model, usage is billed by the model provider based on what you use.
+Enterprise plans are priced to your requirements (excl. tax, hardware not included). A personal AI assistant setup is quoted on request.  Local models carry no usage fee. If you use a cloud model, usage is billed by the model provider based on what you use.
 
 [Talk to us about your setup](https://thinkbigtw.com/en/contact/?from=cost)
 [See personal plans](https://thinkbigtw.com/en/pricing/personal/)
@@ -8142,24 +8126,22 @@ Companies with several users, data that must stay in-house, or a need for a cont
 Cloud-Assisted or On-Premises, AI readiness check, department AI agents, knowledge base Q&A; quoted after a requirements interview
 
 [Single Agent](https://thinkbigtw.com/en/single-agent/)
-NT$7,840
+On request
 Individuals getting their first AI assistant
 OpenClaw (primary; Hermes also available), full personal skill pack plus 1 custom helper, remote installation, tutorial video, 7 days of technical support after installation
 
 [Dual Agent](https://thinkbigtw.com/en/dual-agent/)
-NT$17,920
+On request
 Individuals who want two AI assistants working together
 OpenClaw + Hermes, shared memory, cross-agent meeting room, 7 days of technical support after installation
 
 [Premier Annual](https://thinkbigtw.com/en/annual-pro/)
-NT$39,910
-Renewal NT$35,910
+On request
 Individuals who want someone looking after it all year
 Single Agent, one year of maintenance, fault repair within 48 hours, weekly maintenance plus one new skill per week (on request)
 
 [Flagship Annual](https://thinkbigtw.com/en/annual-flagship/)
-NT$48,010
-Renewal NT$43,010
+On request
 Individuals or small teams covering several functions
 Dual-agent architecture, one year of maintenance, fault repair within 48 hours, CRM / cloud drive / Google Workspace integration
 
@@ -8211,7 +8193,7 @@ Enterprise plans are priced to your requirements (hardware not included) and inc
 
 - Q2. What is the cheapest way to get an AI assistant set up?
 
-The lowest price is NT$7,840 for the Single Agent: one AI assistant installed on your own computer (OpenClaw (primary; Hermes also available), with remote installation, a tutorial video and 7 days of technical support after installation. You pay once, with no monthly fee.
+Ask for a quote for the Single Agent: one AI assistant installed on your own computer (OpenClaw by default, with Hermes also available), with remote installation, a tutorial video and 7 days of technical support after installation. You pay once, with no monthly fee.
 
 - Q3. Does the price include AI model fees?
 
@@ -8223,7 +8205,7 @@ Personal plans install on the computer you already have. Apple M-series Macs, Wi
 
 - Q5. Do I keep paying every year?
 
-Single and Dual Agent plans are paid once, with no monthly or annual fee. Annual plans can be renewed in the second year if you choose: Premier NT$35,910, Flagship NT$43,010. Enterprise plan renewal in the second year is also optional and is never charged automatically.
+Single and Dual Agent plans are paid once, with no monthly or annual fee. Annual plans can be renewed in the second year if you choose. Enterprise plan renewal in the second year is also optional and is never charged automatically.
 
 - Q6. What is the difference between personal and business plans?
 
@@ -8387,7 +8369,7 @@ Personal plans
 
 For one person: personal work, a side business, or a manager who wants to try a setup for themselves first. Installed on your own computer with local GPU inference (no API key required). If your device does not meet the spec, we can switch to a cloud model at no extra charge.
 
-From NT$7,840 · 4 plans, 2 of them annual
+4 plans, 2 of them annual
 
 - Personal Plan 1 | Single Agent: OpenClaw (primary; Hermes also available); full skill pack, 7-day technical consultation after installation
 
@@ -8417,7 +8399,7 @@ Answer all three questions — your recommended path will appear below.
 
 ## Personal Plan 3 | Annual plan and maintenance
 
-The most common way an AI assistant fails: installed, used for a month, then left alone with no one to fix it when it breaks. The annual plan builds a full year of care into the service: proactive repairs, 48-hour fault repair and weekly maintenance. Two annual plans: Premier Annual (Single Agent) NT$39,910 first year / NT$35,910 renewal, and Flagship Annual (Dual Agent) NT$48,010 first year / NT$43,010 renewal. We interview you first and place the order only once we confirm it will work. [See the annual plans →](https://thinkbigtw.com/en/pricing/personal/#tier3)
+The most common way an AI assistant fails: installed, used for a month, then left alone with no one to fix it when it breaks. The annual plan builds a full year of care into the service: proactive repairs, 48-hour fault repair and weekly maintenance. Two annual plans: Premier Annual (Single Agent), and Flagship Annual (Dual Agent). We interview you first and place the order only once we confirm it will work. [See the annual plans →](https://thinkbigtw.com/en/pricing/personal/#tier3)
 
 ## All plans at a glance
 
@@ -8443,19 +8425,19 @@ Priced to requirements
 
               OpenClaw (primary; Hermes also available) · 7-day technical consultation
 
-NT$7,840
+On request
 
 - Personal Plan 2 | Dual Agent
 
               OpenClaw + Hermes · memory sync · collaboration room · remote installation + tutorial videos + 7-day technical consultation
 
-NT$17,920
+On request
 
 - Personal Plan 3 | Annual plans
 
               Premier Annual (Single Agent) / Flagship Annual (Dual Agent) · a full year of care
 
-Premier NT$39,910 / Flagship NT$48,010
+On request
 
 [Contact us](https://thinkbigtw.com/en/contact/)
 
@@ -8515,7 +8497,7 @@ After-sales
 
 - Installation: remote session via AnyDesk or DeskIn. If installation cannot be completed because of a technical issue on our side, you receive a full refund.
 
-Note: fees shown are Think BIG service fees and exclude third-party AI model usage. Enterprise plans are always quoted after a requirements interview.
+Note: Think BIG service fees exclude third-party AI model usage. Enterprise plans are always quoted after a requirements interview.
 
 ---
 
@@ -8566,13 +8548,13 @@ Who it's for: Anyone installing their first personal AI Agent on their own compu
 
 Single Agent | OpenClaw (primary)
 Action-first · Full skill pack + custom helper
-NT$7,840
+On request
 Full personal skill pack + 1 custom helper; Coding Agent integration optional
 [Ask on WhatsApp →](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20to%20ask%20about%20the%20Single%20Agent%20%28OpenClaw%29.)
 
 Single Agent | Hermes (alternative)
 Learning-first · Cross-session persistent memory, gets smarter over time
-NT$7,840
+On request
 Cross-session persistent memory + full personal skill pack; same price, choose one
 [Ask on WhatsApp →](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20to%20ask%20about%20the%20Single%20Agent%20%28Hermes%29.)
 
@@ -8590,7 +8572,7 @@ Who it's for: Anyone who wants two AI Agents that share the work.
 
 Dual Agent
 MCP memory sync + cross-Agent collaboration meeting room
-NT$17,920
+On request
 OpenClaw + Hermes MCP memory sync; cross-Agent collaboration meeting room (exclusive to this plan); custom skill count based on consultation; remote installation + tutorial videos + 7-day technical consultation after installation
 [See Dual Agent page →](https://thinkbigtw.com/en/dual-agent/)
 
@@ -8602,25 +8584,25 @@ Two annual plans · Full-year operations · Most popular
 
 ### Plan 3 | Annual plans
 
-Plan 3 is two annual plans (Premier Annual and Flagship Annual) with a dedicated engineer looking after your system for the full year. Includes full-year dedicated operations (proactive fault detection) and 48-hour repair SLA. Renewal is optional in subsequent years: Premier NT$35,910, Flagship NT$43,010.
+Plan 3 is two annual plans (Premier Annual and Flagship Annual) with a dedicated engineer looking after your system for the full year. Includes full-year dedicated operations (proactive fault detection) and 48-hour repair SLA. Renewal is optional in subsequent years.
 
 Who it's for: Individuals who don't want to maintain it themselves and need someone looking after it all year. The top plan is for people who want to hand off the equivalent of seven departments. Solves "set it up for a month, then it sat there unused — and when it broke, nobody cared."
 
 Single Agent
 Subtitle: Premier Annual
-NT$39,910(renewal 35,910)
+On request
 OpenClaw or Hermes (your choice), fully custom; weekly maintenance + one new skill per week (on request; a week without a request does not carry over)
 [See Premier Annual →](https://thinkbigtw.com/en/annual-pro/)
 
 Dual Agent
 Subtitle: Flagship Annual
-NT$48,010(renewal 43,010)
+On request
 Hermes × OpenClaw × Claude Code multi-Agent architecture, multi-department coverage, CRM / cloud storage / Google Workspace integration
 [See Flagship Annual →](https://thinkbigtw.com/en/annual-flagship/)
 
 [Contact via LINE](https://lin.ee/n5KW430)
 
-Process: place inquiry → requirements interview → remote installation → annual plan starts. Renewal is optional in subsequent years (Premier NT$35,910, Flagship NT$43,010) and includes weekly maintenance + 48-hour repair SLA.
+Process: place inquiry → requirements interview → remote installation → annual plan starts. Renewal is optional in subsequent years and includes weekly maintenance + 48-hour repair SLA.
 
 ## Plan comparison
 
@@ -8640,10 +8622,7 @@ Support period 7-day tech support 7-day technical consultation after installatio
 
 SLA — — 48-hour repair SLA
 
-Renewal — — Optional in subsequent years (Premier NT$35,910 / Flagship NT$43,010)
-
-Price NT$7,840 NT$17,920  (Dual Agent) Premier Annual: NT$39,910 first year / NT$35,910 renewal
-Flagship Annual: NT$48,010 first year / NT$43,010 renewal
+Renewal — — Optional in subsequent years
 
 CTA [Ask on WhatsApp](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20to%20ask%20about%20the%20Single%20Agent.) [Dual Agent page](https://thinkbigtw.com/en/dual-agent/) [Premier Annual](https://thinkbigtw.com/en/annual-pro/) / [Flagship Annual](https://thinkbigtw.com/en/annual-flagship/)
 
@@ -8751,7 +8730,7 @@ URL: https://thinkbigtw.com/en/privacy/
 
 # Think BIG Privacy Policy
 
-Last updated: December 26, 2026
+Last updated: December 27, 2026
 
 [中文版](https://thinkbigtw.com/privacy.html)
 
@@ -8783,6 +8762,8 @@ We use these service providers: ECPay (payments and e-invoices, Taiwan), Google 
 
 We use Google Analytics 4 to count visits, pages, time on page and conversions (for example, an enquiry form sent). On our Chinese-language interest survey linked from the home page, Google Analytics also records how you move through the survey: for example, opening it, which question you reach, whether a question was answered, pressing Next or Skip, and whether sending succeeded, together with the random identifier in the Google Analytics cookie (see the cookie table below). We use this only to see where people leave the survey. Your email address, the options you chose and anything you type are never sent to Google Analytics, and we do not link these records to the answers or email address you send us. You can opt out with the [Google Analytics opt-out browser add-on](https://tools.google.com/dlpage/gaoptout) or by blocking third-party cookies. While we run ads, we use the Meta Pixel to measure ad clicks and conversions; you can manage this in [Meta ad preferences](https://www.facebook.com/help/568137493302217). The Pixel does not load when no ads are running.
 
+Automatic language: This site shows Chinese or English based on the country code provided by Cloudflare and your browser language. The check runs in your browser. This feature does not separately store your IP address or send the result to us. You can switch languages at any time.
+
 ### Cookies and browser storage we use
 
 Name Set by Purpose Duration When it is used
@@ -8797,6 +8778,10 @@ tb_consent Us (browser localStorage, not a cookie) Remembers whether you chose A
 tb_intake_outbox_v1 Us (browser localStorage, not a cookie) When you submit a website form (seminar sign-up, /book/ contact form), a copy of that entry (name, email and the fields you filled in) is kept in your browser so it can be resent automatically if the connection fails Deleted as soon as it is delivered; undelivered entries are deleted after 7 days or 12 attempts When you submit those forms; it stays on your device and is only ever sent to our own form service
 
 tbbar_dismissed, tbsm_dismissed Us (browser localStorage, not a cookie) Remembers that you closed the seminar banner or sign-up window so it is not shown again 7 days (60 days after you sign up) When you close the banner or sign up; contains no personal data
+
+tb_lang Us (browser localStorage, not a cookie) Remembers the language you chose Until you clear your browser's site data When you switch languages yourself; stays on your device
+
+tb_auto Us (browser sessionStorage, not a cookie) Prevents repeat redirects and shows the language notice Deleted after the redirect, or when you close the tab at the latest When the language switches automatically; stays on your device
 
 How to change your choice: select Cookie settings  (or add #cookie-settings to the page address) to reopen the choice box and press Accept or Decline again. You can also clear your browser's site data and choose again on your next visit. Declining analytics cookies does not affect your use of the site.
 
@@ -11140,7 +11125,7 @@ Too tired today to read.  The routine can be shortened, but try to keep the orde
 
 ## FAQ
 
-Q1: How do I start bedtime reading? Start with 4 steps: set a fixed bedtime, arrange a fixed sequence of quiet activities, place the story after going to bed, and end with a fixed phrase before lights out. The NHA recommends building a "bedtime ritual," with an example sequence including teeth, bed, story, goodnight, and lights out. Q2: What is a bedtime ritual? A bedtime ritual is a series of quiet preparatory activities performed in a fixed order before sleep to help children relax. The NHA's example sequence is: toilet, bath, pajamas, teeth, water, bed, story, goodnight, lights out. Q3: Is it okay to read the same bedtime book every night? Yes. The Ministry of Education Bookstart Reading Handbook lists "looking at the same book repeatedly" as a characteristic of 2–3-year-olds; this age group is suited to picture books with simple plots and repetitive sentence patterns. Q4: Is there a custom picture book with a bedtime story theme? Yes. 's "Goodnight Dreamland" theme is [Child's name]'s Goodnight Dreamwalk , going from brushing teeth and changing into pajamas to drifting into a dream. NT$1,500 per book, domestic Taiwan shipping included, approximately 4 working days to produce then shipped.
+Q1: How do I start bedtime reading? Start with 4 steps: set a fixed bedtime, arrange a fixed sequence of quiet activities, place the story after going to bed, and end with a fixed phrase before lights out. The NHA recommends building a "bedtime ritual," with an example sequence including teeth, bed, story, goodnight, and lights out. Q2: What is a bedtime ritual? A bedtime ritual is a series of quiet preparatory activities performed in a fixed order before sleep to help children relax. The NHA's example sequence is: toilet, bath, pajamas, teeth, water, bed, story, goodnight, lights out. Q3: Is it okay to read the same bedtime book every night? Yes. The Ministry of Education Bookstart Reading Handbook lists "looking at the same book repeatedly" as a characteristic of 2–3-year-olds; this age group is suited to picture books with simple plots and repetitive sentence patterns. Q4: Is there a custom picture book with a bedtime story theme? Yes. The "Goodnight Dreamland" theme is [Child's name]'s Goodnight Dreamwalk , going from brushing teeth and changing into pajamas to drifting into a dream. Domestic Taiwan shipping is included. Production takes about 4 working days before dispatch.
 
 Sources (checked 2026-10-15)
 
@@ -11331,7 +11316,7 @@ Career awareness at the preschool stage is "this occupation exists, this person 
 
 ## FAQ
 
-Q1: How do I start career awareness for my preschooler? Two steps: picture books first, then try it out. Read picture books about occupations to let the child encounter more types of jobs; then find one job in their living environment to observe or experience. At the preschool stage, the focus is on exposure and experience, not training for a future job. Q2: What does the curriculum framework say about career education for preschoolers? The Ministry of Education's Preschool Curriculum Framework lists understanding people's roles and activities as a learning objective in the social domain. The National Academy for Educational Research's Career Education Handbook states that career awareness at the preschool stage is about exposure and experience through daily life, play, and stories. Q3: Should I ask my preschooler what they want to be when they grow up? Career awareness at the preschool stage is about understanding that occupations exist, not settling on an answer. The NAER handbook emphasizes freely exploring different types of work rather than guiding children toward a specific answer. Q4: Is there a custom picture book with an occupations theme? Yes. 's "Dream Jobs" theme is [Child's name]'s Dream Jobs Adventure, covering doctor, chef, firefighter, astronaut, and more; the main character is illustrated based on the child's photo. NT$1,500, domestic Taiwan shipping included, approximately 4 working days.
+Q1: How do I start career awareness for my preschooler? Two steps: picture books first, then try it out. Read picture books about occupations to let the child encounter more types of jobs; then find one job in their living environment to observe or experience. At the preschool stage, the focus is on exposure and experience, not training for a future job. Q2: What does the curriculum framework say about career education for preschoolers? The Ministry of Education's Preschool Curriculum Framework lists understanding people's roles and activities as a learning objective in the social domain. The National Academy for Educational Research's Career Education Handbook states that career awareness at the preschool stage is about exposure and experience through daily life, play, and stories. Q3: Should I ask my preschooler what they want to be when they grow up? Career awareness at the preschool stage is about understanding that occupations exist, not settling on an answer. The NAER handbook emphasizes freely exploring different types of work rather than guiding children toward a specific answer. Q4: Is there a custom picture book with an occupations theme? Yes. The "Dream Jobs" theme is [Child's name]'s Dream Jobs Adventure, covering doctor, chef, firefighter, astronaut, and more; the main character is illustrated based on the child's photo. Domestic Taiwan shipping is included. Production takes about 4 working days.
 
 Sources (checked 2026-10-24)
 
@@ -12002,7 +11987,7 @@ The NTM exhibition notes state that Earth has experienced at least five mass ext
 
 ## FAQ
 
-Q1: Where in Taiwan can I take my child to see dinosaurs? The National Museum of Natural Science Life Science Hall in Taichung has a "Dinosaur Age" exhibit, and the National Taiwan Museum Paleontology Gallery in Taipei has the permanent exhibition "Great Paleontology Exhibition — The Epic of Life and the Dance of Evolution." Check each museum's official website for opening hours and admission prices. Q2: Where is the mechanical T. rex at the NMNS? It is on the 1st floor of the National Museum of Natural Science Life Science Hall, in the "Dinosaur Age" exhibit. According to the museum's description, the mechanical T. rex is 7 meters long and 4 meters tall and moves and roars, with a pair of mechanical Velociraptors nearby. Q3: Have fossils been found in Taiwan? Yes. According to the NTM exhibition notes, the Penghu Channel and the Zuozhen area of Tainan have preserved large quantities of Pleistocene terrestrial vertebrate fossils, known as the "Penghu Fauna" and the "Zuozhen Fauna"; these are not dinosaur fossils. Q4: Is there a custom picture book with a dinosaur theme where the child is the main character? Yes. 's "Dinosaur Age" theme is [Child's name]'s Dinosaur Age Adventure, with the main character illustrated based on the child's photos. NT$1,500, domestic Taiwan shipping included, approximately 4 working days to produce then shipped.
+Q1: Where in Taiwan can I take my child to see dinosaurs? The National Museum of Natural Science Life Science Hall in Taichung has a "Dinosaur Age" exhibit, and the National Taiwan Museum Paleontology Gallery in Taipei has the permanent exhibition "Great Paleontology Exhibition — The Epic of Life and the Dance of Evolution." Check each museum's official website for opening hours and admission prices. Q2: Where is the mechanical T. rex at the NMNS? It is on the 1st floor of the National Museum of Natural Science Life Science Hall, in the "Dinosaur Age" exhibit. According to the museum's description, the mechanical T. rex is 7 meters long and 4 meters tall and moves and roars, with a pair of mechanical Velociraptors nearby. Q3: Have fossils been found in Taiwan? Yes. According to the NTM exhibition notes, the Penghu Channel and the Zuozhen area of Tainan have preserved large quantities of Pleistocene terrestrial vertebrate fossils, known as the "Penghu Fauna" and the "Zuozhen Fauna"; these are not dinosaur fossils. Q4: Is there a custom picture book with a dinosaur theme where the child is the main character? Yes. The "Dinosaur Age" theme is [Child's name]'s Dinosaur Age Adventure, with the main character illustrated based on the child's photos. Domestic Taiwan shipping is included. Production takes about 4 working days before dispatch.
 
 Sources (checked 2026-10-24)
 
@@ -12247,7 +12232,7 @@ Shared reading itself is beneficial.  The AAP's 2024 policy statement in Pediatr
 
 ## FAQ
 
-Q1: How do I read an emotions picture book? Use 4 steps: find the expression (what are they feeling right now), say the reason (why do they feel that way), try a different way to say it (if it were you, how would you say it), and think of a solution (what can they do to feel better). These 4 steps correspond to the four abilities in the Ministry of Education's Preschool Curriculum Framework emotions domain: awareness and identification, understanding, expression, and regulation. Q2: What emotional abilities are covered in the preschool curriculum? The Ministry of Education's Preschool Curriculum Framework divides emotional abilities into four categories: emotional awareness and identification, emotional expression, emotional understanding, and emotional regulation, divided into the two learning dimensions of "self" and "others and environment." Q3: Does a child need to skip pages with angry or scared content? There is no special need to skip them. The framework notes that both positive and negative emotions have reasons for appearing and are worth exploring; what young children need to learn is to accept their emotions rather than deny them. When reading such content, you can pause and ask the child why the character feels that way. Q4: Is there a custom picture book with an emotions theme where the child is the main character? Yes. 's "Feelings Planet" theme is [Child's name]'s Feelings Planet, with each planet home to one kind of feeling, and the main character illustrated based on the child's photos. NT$1,500, domestic Taiwan shipping included, approximately 4 working days to produce then shipped.
+Q1: How do I read an emotions picture book? Use 4 steps: find the expression (what are they feeling right now), say the reason (why do they feel that way), try a different way to say it (if it were you, how would you say it), and think of a solution (what can they do to feel better). These 4 steps correspond to the four abilities in the Ministry of Education's Preschool Curriculum Framework emotions domain: awareness and identification, understanding, expression, and regulation. Q2: What emotional abilities are covered in the preschool curriculum? The Ministry of Education's Preschool Curriculum Framework divides emotional abilities into four categories: emotional awareness and identification, emotional expression, emotional understanding, and emotional regulation, divided into the two learning dimensions of "self" and "others and environment." Q3: Does a child need to skip pages with angry or scared content? There is no special need to skip them. The framework notes that both positive and negative emotions have reasons for appearing and are worth exploring; what young children need to learn is to accept their emotions rather than deny them. When reading such content, you can pause and ask the child why the character feels that way. Q4: Is there a custom picture book with an emotions theme where the child is the main character? Yes. The "Feelings Planet" theme is [Child's name]'s Feelings Planet, with each planet home to one kind of feeling, and the main character illustrated based on the child's photos. Domestic Taiwan shipping is included. Production takes about 4 working days before dispatch.
 
 Sources (checked 2026-10-24)
 
@@ -16479,7 +16464,7 @@ WHO's phrasing is "less is better," not "failure if you go over." Starting with 
 
 ## FAQ
 
-Q1: Can children under 2 watch screens? WHO's 2019 guidelines do not recommend screen time for children under 1, and do not recommend prolonged sedentary screen time for 1-year-olds; the NHA's 2014 3C product vision care notice states no screen time for children under 2. Q2: How much screen time can a 3–4-year-old have per day? WHO recommends no more than 1 hour of sedentary screen time per day, and less is better; the NHA's 2014 3C product vision care notice states no more than 1 hour per day for children aged 2 and over, with a 10-minute break after every 30 minutes of use. Q3: What does WHO recommend children do when seated? WHO's guidelines state that when children are seated, caregivers are encouraged to read and tell stories with them; the press release also mentions singing and puzzles as non-screen interactive activities to do together with a caregiver. Q4: Is  an e-book? No.  is a physical book, 21 × 21 cm, 26 interior pages, mailed to your home after production. NT$1,500 per book, including shipping within Taiwan.
+Q1: Can children under 2 watch screens? WHO's 2019 guidelines do not recommend screen time for children under 1, and do not recommend prolonged sedentary screen time for 1-year-olds; the NHA's 2014 3C product vision care notice states no screen time for children under 2. Q2: How much screen time can a 3–4-year-old have per day? WHO recommends no more than 1 hour of sedentary screen time per day, and less is better; the NHA's 2014 3C product vision care notice states no more than 1 hour per day for children aged 2 and over, with a 10-minute break after every 30 minutes of use. Q3: What does WHO recommend children do when seated? WHO's guidelines state that when children are seated, caregivers are encouraged to read and tell stories with them; the press release also mentions singing and puzzles as non-screen interactive activities to do together with a caregiver. Q4: Is  an e-book? No. It is a physical book, 21 × 21 cm, 26 interior pages, mailed to your home after production. Shipping within Taiwan is included.
 
 Sources (checked 2026-10-24)
 
@@ -16708,7 +16693,7 @@ For Taiwan's geography and places, see [Is there a Taiwan-themed picture book wh
 
 ## FAQ
 
-Q1: What are Taiwan's folk holidays? Under Article 5 of the Commemorative Days and Holidays Implementation Regulations, the folk holidays are: Spring Festival, Lantern Festival, Qingming Festival, Dragon Boat Festival, Ghost Festival (Zhongyuan), Mid-Autumn Festival, Double Ninth Festival (Chongyang), New Year's Eve, and Indigenous People's harvest festivals. Q2: Is the Lantern Festival a public holiday? No. Article 6 of the Commemorative Days and Holidays Implementation Regulations specifies the holidays with time off — New Year's Eve and Spring Festival (5 days), Children's Day, Qingming Festival, Labor Day, Dragon Boat Festival, Teachers' Day, Mid-Autumn Festival (1 day each), and so on; the Lantern Festival is not among them. Q3: Is the Winter Solstice an official holiday? Neither Article 3's commemorative days nor Article 5's folk holidays in the Commemorative Days and Holidays Implementation Regulations list the Winter Solstice, so it is not a holiday under the Regulations and there is no day off. Q4: Is there a custom picture book about Taiwan's festivals with the child as the main character? Yes. 's "Taiwan Festivals" theme is [Child's name]'s Year of Festivals — from New Year's Eve reunion dinner to Winter Solstice tangyuan, with the main character illustrated based on the child's photos. NT$1,500 per book, including shipping within Taiwan; approximately 4 working days to produce then shipped.
+Q1: What are Taiwan's folk holidays? Under Article 5 of the Commemorative Days and Holidays Implementation Regulations, the folk holidays are: Spring Festival, Lantern Festival, Qingming Festival, Dragon Boat Festival, Ghost Festival (Zhongyuan), Mid-Autumn Festival, Double Ninth Festival (Chongyang), New Year's Eve, and Indigenous People's harvest festivals. Q2: Is the Lantern Festival a public holiday? No. Article 6 of the Commemorative Days and Holidays Implementation Regulations specifies the holidays with time off — New Year's Eve and Spring Festival (5 days), Children's Day, Qingming Festival, Labor Day, Dragon Boat Festival, Teachers' Day, Mid-Autumn Festival (1 day each), and so on; the Lantern Festival is not among them. Q3: Is the Winter Solstice an official holiday? Neither Article 3's commemorative days nor Article 5's folk holidays in the Commemorative Days and Holidays Implementation Regulations list the Winter Solstice, so it is not a holiday under the Regulations and there is no day off. Q4: Is there a custom picture book about Taiwan's festivals with the child as the main character? Yes. The "Taiwan Festivals" theme is [Child's name]'s Year of Festivals — from New Year's Eve reunion dinner to Winter Solstice tangyuan, with the main character illustrated based on the child's photos. Shipping within Taiwan is included. Production takes about 4 working days before dispatch.
 
 Sources (checked 2026-10-24)
 
@@ -18456,7 +18441,7 @@ Cloud or local model
 
 Your day is planned for you each morning, meeting recordings are turned into text, and things you forget are reminded automatically when the time comes.
 
-NT$7,840
+Price on request. We confirm the total, taxes and any renewal fee in writing before you order.
 
 ## Purchase protection
 
@@ -41253,7 +41238,7 @@ URL: https://thinkbigtw.com/privacy.html
 
 # 隱私權政策
 
-更新日期：2026-12-26　[English version](https://thinkbigtw.com/en/privacy/)
+更新日期：2026-12-27　[English version](https://thinkbigtw.com/en/privacy/)
 
 大想成業有限公司(統一編號 62136066,以下稱「本公司」)重視您的隱私權。本政策說明本公司於 thinkbigtw.com 網站及所提供之各項服務(包括企業 AI 導入、個人 AI 助理等)中,如何蒐集、處理及利用您的個人資料。提供本公司服務所需的資料(例如聯絡方式、需求內容)為您的自由選擇;若不提供,本公司可能無法回覆您的詢問或提供相關服務,但仍可瀏覽本網站。請在提供資料前閱讀本政策;若有疑問,歡迎來信詢問。
 
@@ -41342,6 +41327,8 @@ AI 客服對話結束後自動傳回的摘要、您在對話中留下的聯絡�
 
 本網站使用 Cookie 及以下第三方追蹤工具，以維持功能運作、進行流量分析及廣告成效評估。您可於瀏覽器設定中拒絕 Cookie，惟部分功能可能因此無法正常使用。
 
+語言自動切換：本網站會依 Cloudflare 提供的國家代碼與您的瀏覽器語言，選擇顯示中文或英文。判斷在您的瀏覽器內進行；這項功能不會另外儲存您的 IP 位址，也不會把判斷結果傳給本公司。您可以隨時手動切換語言。
+
 ### Google Analytics 4（GA4）
 
 本網站使用 Google Analytics 4（網站追蹤 ID：G-7V41XYLLP5）統計訪客行為，包括頁面瀏覽、停留時間、轉換事件（如諮詢表單送出），以及首頁問卷的作答進度（見第十節）。資料由 Google LLC 依其隱私權政策處理。如需退出，可安裝 [Google Analytics 退出瀏覽器擴充功能](https://tools.google.com/dlpage/gaoptout)，或在瀏覽器設定中封鎖第三方 Cookie。
@@ -41364,6 +41351,10 @@ tb_consent 本公司（瀏覽器 localStorage，非 Cookie） 記住您在 Cooki
 tb_intake_outbox_v1 本公司（瀏覽器 localStorage，非 Cookie） 官網表單（研討會報名、/book/ 聯絡表單）送出時先在您的瀏覽器暫存這一筆內容（稱呼、Email、您填的欄位），網路不穩時自動補送 送出成功即刪除；未送成功者最多保存 7 天或重試 12 次後刪除 您送出上述表單時；只存在您的裝置，補送時只送到本公司的表單服務
 
 tbbar_dismissed、tbsm_dismissed 本公司（瀏覽器 localStorage，非 Cookie） 記住您已關閉研討會公告列或報名視窗，不再重複顯示 7 天（報名完成後 60 天） 您關閉公告或完成報名時；不含個人資料
+
+tb_lang 本公司（瀏覽器 localStorage，非 Cookie） 記住您選的語言 直到您清除瀏覽器網站資料 您手動切換語言時；只存在您的裝置
+
+tb_auto 本公司（瀏覽器 sessionStorage，非 Cookie） 避免重複轉頁，並顯示切換提示 轉頁後即刪除，最晚到關閉分頁 自動切換語言時；只存在您的裝置
 
 如何更改同意選擇：點選 Cookie 設定 （或在網址後加上 #cookie-settings）即可重新開啟選擇視窗，改按「接受」或「拒絕」；您也可以清除瀏覽器的網站資料，下次造訪時重新選擇。拒絕統計類 Cookie 不影響瀏覽本網站。
 

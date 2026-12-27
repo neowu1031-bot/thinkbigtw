@@ -23,60 +23,13 @@ WA_SVG='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" h
 EN_LINKS=[('Enterprise','/en/enterprise/'),('AI Departments','/en/enterprise/departments/'),('SEO / AEO / GEO','/en/services/seo-geo/'),('Personal plans','/en/pricing/'),('Deployment Process','/en/enterprise/process/'),('Security (Chinese)','/trust/'),('Guides','/en/guides/'),('Portfolio','/portfolio/en/'),('News','/en/news/')]
 # English pages never show LINE (Chinese-only channel). Telegram is reserved in the layout until the support bot goes live.
 EN_IG_SVG=re.sub(r'<a href="https://lin\.ee/[^"]*"[^>]*>.*?</a>','',IG_SVG,count=1,flags=re.S)
-# English page relative-path prefix → corresponding Chinese page URL for 中文 toggle
-ZH_BACK={
- 'en/contact/':'/contact/',
- 'en/terms/':'/terms.html',
- 'en/privacy/':'/privacy.html',
- 'en/faq/':'/faq/',
- 'en/pricing/ai-assistant-cost/':'/pricing/ai-assistant-cost/',
- 'en/pricing/':'/pricing/',
- 'en/guides/ai-agents/':'/guides/ai-agents/',
- 'en/news/lobster-hermes-abandonment-20261003/':'/library/news/lobster-hermes-abandonment-20261003/',
- 'en/news/local-llm-gpu-check-20261005/':'/library/news/local-llm-gpu-check-20261005/',
- 'en/news/':'/library/news/',
- 'en/services/seo-geo/':'/services/ai-visibility/',
- 'en/services/ai-agent-setup/':'/services/ai-agent-setup/',
- 'en/briefing/':'/briefing/',
- 'en/':'/','portfolio/en/':'/portfolio/',
-}
+# Use the same actual page pairs as the browser.
+from language_pages import routes as ROUTES
 def get_zh_dest(rel):
- rr=rel[:-10] if rel.endswith('index.html') else rel
- # Longest explicit mapping first (skip the catch-all roots handled below).
- for prefix in sorted(ZH_BACK,key=len,reverse=True):
-  if prefix in ('en/','portfolio/en/'):continue
-  if rr==prefix:return ZH_BACK[prefix]
-  if rr.startswith(prefix):return _zh_counterpart(rel) or ZH_BACK[prefix]
- if rr in ('en/','portfolio/en/'):return ZH_BACK[rr]
- if rel.endswith('/en/index.html') and (ROOT/rel[:-13]/'index.html').exists():return '/'+rel[:-13]
- return _zh_counterpart(rel) or '/'
-
-def _zh_counterpart(rel):
- """en/X/index.html -> /X/ (or /library/X/ for qa/news) when that Chinese page exists."""
- if not rel.startswith('en/'):return None
- x=rel[3:]
- if x.endswith('index.html'):x=x[:-10]
- x=x.strip('/')
- if not x:return '/'
- for cand in (x,'library/'+x):
-  if (ROOT/cand/'index.html').exists():return '/'+cand+'/'
- return None
+ return ROUTES.get('/'+rel.removesuffix('index.html'),{}).get('zh','/')
 
 def get_en_dest(rel):
- """Chinese page -> its English counterpart URL; None if no English version exists."""
- if rel=='index.html':return '/en/' if (ROOT/'en/index.html').exists() else None
- if rel in ('privacy.html','terms.html'):return '/en/'+rel[:-5]+'/'
- if rel.startswith('portfolio/') and (ROOT/'portfolio/en/index.html').exists() and rel=='portfolio/index.html':return '/portfolio/en/'
- d=rel[:-10] if rel.endswith('index.html') else None
- if d is None:return None
- d=d.strip('/')
- if d=='services/ai-visibility':return '/en/services/seo-geo/'
- if (ROOT/d/'en/index.html').exists():return '/'+d+'/en/'
- cands=[d]
- if d.startswith('library/'):cands.append(d[len('library/'):])
- for c in cands:
-  if (ROOT/'en'/c/'index.html').exists():return '/en/'+c+'/'
- return None
+ return ROUTES.get('/'+rel.removesuffix('index.html'),{}).get('en')
 
 # ── Newspaper masthead (one source for every page, homepage included) ─────────
 # Label shown in the black tag under the navigation: first matching path prefix wins.

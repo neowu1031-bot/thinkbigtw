@@ -58,13 +58,16 @@ def check():
         grab("en dateModified", en, r'"dateModified": "([^"]+)"')
         grab("en Last updated", en, r"Last updated: ([A-Z][a-z]+ \d{1,2}, \d{4})", long_form=True)
         grab("en From…", en, r"From (\d{4}-\d{2}-\d{2}), we do not keep the full conversation")
-        if not bad and len(set(found.values())) != 1:
-            bad.append("the six dates differ: " + ", ".join(f"{k}={v}" for k, v in found.items()))
+        if not bad:
+            effective = {found['privacy.html 自…起'], found['en From…']}
+            updated = {date for key, date in found.items() if key.endswith(('dateModified', '更新日期', 'Last updated'))}
+            if len(effective) != 1 or len(updated) != 1 or max(effective) > min(updated):
+                bad.append("inconsistent privacy dates: " + str(found))
     if bad:
         for b in bad:
             print("FAIL privacy launch date: " + b, file=sys.stderr)
         sys.exit(1)
-    print(f"PASS privacy launch date: {next(iter(found.values()))} in 6 places")
+    print(f"PASS privacy dates: effective {min(effective)}, updated {min(updated)}")
 
 
 def main():

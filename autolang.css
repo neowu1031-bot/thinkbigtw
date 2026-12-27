@@ -1,0 +1,24 @@
+.tb-lang-notice {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 12px;
+  padding: 6px 12px;
+  background: #fff;
+  color: #222;
+  font: 14px/1.5 system-ui, sans-serif;
+}
+.tb-lang-notice a {
+  color: #164b85;
+  text-decoration: underline;
+}
+.tb-lang-notice button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: 22px/1 system-ui;
+  min-width: 32px;
+  min-height: 32px;
+  cursor: pointer;
+}
