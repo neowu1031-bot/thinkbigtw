@@ -172,3 +172,20 @@ const SOIL=rgb('#5b4a38'),EDGE=rgb('#b5afa3'),GRS=rgb('#5f7440');
  
 export function detail(ctx,c,out){const G=out.ground;for(const t of c.store.trees)if(t.med){if(medOk(t))G.rect(t.px,t.pz,t.ra,6.4,t.med*2,GRS,1)}else if(t.pit){G.rect(t.px,t.pz,t.ra,1.62,1.36,EDGE,6);G.rect(t.px,t.pz,t.ra,1.38,1.12,SOIL,1)}}
 export function unbase(ctx,c){L.on.delete(c);c.tm=null;L.dirty=true}
+
+ // Small container plants use the same canopy, wind and lighting as street trees.
+export function planters(scene,M,points){
+ const pots=new T.InstancedMesh(new T.CylinderGeometry(.36,.26,.45,8),
+   fx(new T.MeshStandardMaterial({roughness:.83}),{key:'planters'}),points.length)
+ const foliage=new Pool(scene,GEO.mid[PALM],M.tree,points.length)
+ const matrix=new T.Matrix4()
+ foliage.begin(points.length)
+ points.forEach(([x,z],i)=>{
+   pots.setMatrixAt(i,matrix.makeTranslation(x,.225,z))
+   pots.setColorAt(i,new T.Color(i%2?0x99674b:0x84736b))
+   foliage.put(null,x,z,i*2.4,.21,.22,.21,[.82,.9,.77],1)
+   foliage.m.instanceMatrix.array[i*16+13]=.38
+ })
+ foliage.end()
+ scene.add(pots)
+}

@@ -1,6 +1,6 @@
  
 
-@font-face{font-family:"Ride TC";src:url(fonts/ride-tc-1228c.woff) format("woff");font-weight:400 800;font-display:swap}
+@font-face{font-family:"Ride TC";src:url(fonts/ride-tc-1228d.woff) format("woff");font-weight:400 800;font-display:swap}
 :root{--bk:#111214;--pan:rgba(17,18,20,.92);--ln:rgba(245,244,242,.16);--w:#f5f4f2;--mut:#a9abaf;--pk:#e990b0;--sign:#00694b;--e:cubic-bezier(.2,.8,.2,1);--r:4px;--f0:34px;--f1:22px;--f2:16px;--f3:14px;--f4:12px;--pad:20px;font:var(--f2)/1.5 "Ride TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--w);-webkit-tap-highlight-color:transparent}
 *{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{height:100%;overflow:hidden;background:var(--bk);overscroll-behavior:none}::selection{background:var(--pk);color:var(--bk)}
 h1,h2,h3{font-size:inherit;font-weight:700;text-wrap:balance}#c{position:fixed;inset:0;width:100%;height:100%;outline:0;touch-action:none}
@@ -191,3 +191,25 @@ dialog{margin:auto;border:0;border-radius:var(--r);background:#18191c;color:var(
 #stations{display:grid;gap:6px;margin:-8px 0 16px}#stations small{color:var(--mut);font-size:12px}#stations a{display:flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--ln);border-radius:var(--r);color:var(--w);text-decoration:none;font-size:15px;line-height:1.3}#stations a:hover{background:#2b2d32}#stations a:focus-visible{outline:2px solid var(--w)}@media (max-height:520px) and (orientation:landscape){#stations{margin:-4px 0 8px;gap:3px}#stations a{min-height:40px;font-size:13px}}
 @media (max-height:520px) and (orientation:landscape){#sc{display:none}#sel{margin-top:8px;padding-top:8px}#sk{margin:8px 0 10px}#stations{grid-template-columns:auto 1fr;align-items:center;gap:10px;margin:0 0 8px}#stations a{min-height:40px}#pick{overflow-y:auto}}
 @media (max-height:400px) and (orientation:landscape){#pick>p[data-t=lead]{display:none}#pick .pri,#sk .sec{min-height:44px}#pick{padding-bottom:30px}}
+
+@media (max-height:520px) and (orientation:landscape){
+ #stations{display:flex;overflow-x:auto;white-space:nowrap;scrollbar-width:none;gap:6px}
+ #stations>*{flex:none}
+ #stations a{min-height:36px}
+}
+@media (max-height:400px) and (orientation:landscape){
+ body.market #pick{padding:calc(76px + var(--safe-top,0px)) 14px 10px}
+ body.market #pick h1{font-size:20px;line-height:1.2;margin:0}
+ body.market #pick .area{margin-bottom:0}
+ body.market #pick #now2{margin-top:4px!important}
+ body.market #pick #clk{font-size:26px}
+ body:not(.market) #pick{padding:56px 14px 16px}
+ #pick>p{line-height:1.35}
+ #sel{margin-top:4px;padding-top:4px}
+ #sk{margin:4px 0 6px}
+ #stations{margin-bottom:0}
+}
+
+#weekendNotice{position:fixed;top:22%;left:50%;transform:translateX(-50%);width:max-content;max-width:85vw;background:var(--pan);padding:10px 14px;border-radius:var(--r);z-index:4;text-align:center}
+#weekendNotice button{margin-inline-start:10px;padding:6px 10px;background:#296449;border-radius:8px}
+@media(max-width:760px) and (orientation:portrait){#pick{bottom:var(--ft,46px);max-height:calc(100dvh - 150px);padding-bottom:16px;overflow-y:auto;overscroll-behavior:contain}}#pick [hidden]{display:none}

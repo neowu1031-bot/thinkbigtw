@@ -1,5 +1,5 @@
  
-import * as T from 'three';import CFG from '../config-1228c.js';import {LINK} from './core/env.js';import {CITY,hm,local,rich} from './core/city.js';import {hold,rad} from './core/pin.js';import {S,WX} from './i18n.js';import {drawCard,logo,PHOTO} from './card.js';
+import * as T from 'three';import CFG from '../config-1228d.js';import {LINK} from './core/env.js';import {CITY,hm,local,rich} from './core/city.js';import {hold,rad} from './core/pin.js';import {S,WX} from './i18n.js';import {drawCard,logo,PHOTO} from './card.js';
 const $=s=>document.querySelector(s),B=document.body,zhOn=()=>document.documentElement.lang!=='en',L=()=>zhOn()?'zh':'en',tt=(k,v={})=>S[L()][k].replace(/\{(\w+)\}/g,(_,q)=>v[q]),nm=s=>zhOn()?s.zh:s.en;
  
 const wxNow=r=>{const w=r.wx,o=w&&Date.now()-w.at;return r.auto&&w&&w.at&&(w.src==='fcst'?Math.abs(o)<54e5:o<=54e5&&o>-9e5)&&w.text?w:null},srcOf=r=>{const w=wxNow(r);return w?[w.src==='fcst'?'fcst':'obs',hm(w.at)]:[r.auto?'none':'manual','']};
@@ -44,7 +44,7 @@ function uiTimer(fn){
 }
 const cut=(t,n)=>{let w=0,o='';for(const c of t){w+=c.charCodeAt(0)>255?2:1;if(w>n)return o.trimEnd()+'…';o+=c}return o};
 export function setupStart(r){const st=r.places,pins=$('#pins');let sel=null,going=false,tw=null,stamp='',off=[0,0],lead=[],nextT=0,keyT=0,was='',box=null;
- const pick=(s,user)=>{sel=s;if(user)touched=true;if(user){
+ const pick=(s,user)=>{if(CITY.market&&user)r.preview(s);sel=s;if(user)touched=true;if(user){
   const o=r.orbit,v=CITY.mapViews?.[s.id];
   tw={x:s.x,z:s.z,d:Math.min(o.d,620)};
   if(v){
@@ -55,7 +55,7 @@ export function setupStart(r){const st=r.places,pins=$('#pins');let sel=null,goi
   }
  }nextT=0;card()};
  const shut=()=>CITY.shutStart&&r.closed?.()?st.find(s=>s.id===CITY.shutStart):null;let touched=false,shutOn=false;const first=()=>shut()||CITY.start.map(id=>st.find(s=>s.id===id)).find(Boolean)||st[0];
- function card(){const b=$('#start');$('#sn').textContent=nm(sel);$('#sc').textContent=CITY.sub?nm(CITY.sub):zhOn()?sel.en:sel.local||'';b.disabled=going;b.textContent=tt(going?'starting':'start');$('#chg').textContent=tt($('#pick').classList.contains('open')?'chgx':'chg')}
+ function card(){const b=$('#start');$('#sn').textContent=nm(sel);$('#sc').textContent=CITY.market?sel.en:CITY.sub?nm(CITY.sub):zhOn()?sel.en:sel.local||'';$('#sc').hidden=$('#sc').textContent===$('#sn').textContent;b.disabled=going;b.textContent=tt(going?'starting':'start');$('#chg').textContent=tt($('#pick').classList.contains('open')?'chgx':'chg')}
  const open=v=>{$('#pick').classList.toggle('open',v);$('#chg').setAttribute('aria-expanded',v);box=null;card();if(v&&!B.classList.contains('touch'))$('#q').focus()};
  $('#chg').onclick=()=>open(!$('#pick').classList.contains('open'));
   

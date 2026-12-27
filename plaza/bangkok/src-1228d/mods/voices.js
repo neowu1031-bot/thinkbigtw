@@ -1,7 +1,7 @@
 const beds = ['alley', 'street']
 const buffers = new Map()
 
-export function voices(ac, life) {
+export function voices(ac, life, festive=true) {
   const controller = new AbortController()
   const sources = []
   const mix = ac.createGain()
@@ -35,7 +35,7 @@ export function voices(ac, life) {
   let fired = false
   let last = -Infinity
 
-  for (const name of [...beds, 'nye']) {
+  for (const name of festive?[...beds, 'nye']:beds) {
     if (buffers.has(name)) continue
     Promise.resolve().then(() => fetch(new URL('../../audio/' + name + '.m4a', import.meta.url), {signal: controller.signal}))
       .then(response => {
