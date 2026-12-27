@@ -1,7 +1,7 @@
  
  
  
-import * as T from 'three';import {U,NOISE} from './core/fx.js';import {hemi} from './mods/light.js';import CITY from '../city.js';
+import * as T from 'three';import {U,NOISE} from './core/fx.js';import {hemi} from './mods/light.js';import CITY from '../city-1228c.js';
  
 export const CFG={from:-21600,big:-60,show:180,end:900,off:86400,  
  poll:240,pollNear:60,  
@@ -139,7 +139,9 @@ void main(){if(vW.y>-.001)discard;vec2 g=cameraPosition.xz+vW.xz*cameraPosition.
 
  
 function audio(){let ac,nb;const btn=document.querySelector('#snd'),on=()=>!document.hidden&&btn?.getAttribute('aria-pressed')==='true';
- const wake=()=>{if(!on()){ac?.close();ac=null;return}if(!ac){ac=new AudioContext();nb=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}ac.resume()},click=()=>setTimeout(wake,0);
+ const wake=()=>{if(!on()){ac?.close();ac=null;return}if(!ac){const Context=globalThis.AudioContext||globalThis.webkitAudioContext;if(!Context)return;ac=new Context();nb=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}ac.resume()},click=()=>setTimeout(wake,0);
+ const visibility=()=>{if(document.hidden)ac?.suspend();else if(ac&&on())ac.resume()};
+ document.addEventListener('visibilitychange',visibility);
  addEventListener('click',click);
  const stopAudio=()=>{ac?.close();ac=null};
  document.addEventListener('soundoff',stopAudio);
@@ -149,6 +151,7 @@ function audio(){let ac,nb;const btn=document.querySelector('#snd'),on=()=>!docu
  return{boom(w,delay,v){if(!live())return;const t=ac.currentTime+delay;noise(t,620,70,1.5,.34*v);const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(74,t);o.frequency.exponentialRampToValueAtTime(34,t+.5);g.gain.setValueAtTime(.42*v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.7);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.8);if(w)noise(t+.9,5200,3600,2,.018*v,'highpass',.5)},
   tick(last){if(!live())return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.frequency.value=last?880:587;g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.0001,t+.22);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.25)},
   free(){removeEventListener('click',click);
+   document.removeEventListener('visibilitychange',visibility);
    document.removeEventListener('soundoff',stopAudio);
    removeEventListener('pagehide',stopAudio);
    stopAudio()}}}

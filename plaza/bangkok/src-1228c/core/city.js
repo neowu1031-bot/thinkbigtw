@@ -1,5 +1,5 @@
  
-import CITY from '../../city.js';
+import CITY from '../../city-1228c.js';
 export {CITY};
  
 export const KS=CITY.drive==='left'?-1:1;

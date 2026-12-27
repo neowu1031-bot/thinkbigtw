@@ -2,6 +2,8 @@
  
 import * as T from 'three';import {Geo,rnd,rgb,V,setBall,ball} from '../core/geo.js';import {KS} from '../core/city.js';
 import {U} from '../core/fx.js';import {skin,pipe,hz} from './body.js';import {contact,vehMat,look,dress,POSE,bits,Crowd,pedGeo} from './life.js';
+import {taxiScooter} from './street.js';
+import {tube} from '../core/geo.js';
 export const id='tuk';
  
 const P=29,G=31,CH=32,LT=30,LED=34,RF=49,BK=[.025,.027,.03],DK=[.07,.075,.08],MT=[.74,.76,.77],CRM=rgb('#e9dfc4'),TEA=rgb('#2c8f8a'),COR=rgb('#d8573f'),WHT=[.86,.86,.84];
@@ -113,16 +115,16 @@ export function plan(route,{lat=1.5,up=1.15,dn=1.35}={}){const A=route.line,o=ro
   
  const near=(x,z)=>{let b=0,d=1e9;for(let i=0;i<n;i++){const e=Math.hypot(Q[i][0]-x,Q[i][1]-z);if(e<d){d=e;b=cum[i]}}return{s:b,d}};return{len,at,near,pts:Q}}
  
-export class TukRide{constructor({scene,life,q,stops=[]}){this.life=life;this.car=make(q);this.g=this.car.g;this.g.visible=false;scene.add(this.g);this.seat=this.car.seat;this.st='idle';this.stops=stops;this.v=this.ac=0;this.o={k:'tuk',ext:1,mine:1,i:9001,n:-1,L:TK.L,W:TK.W,v:0,lt:0,pull:0,av:0,p:null};this.o.tris=this.car.tris;this.e=new T.Vector3();this.f=new T.Vector3();this.sw=[0,0,0,0];this.jam=this.off=this.offT=this.offS=this.hd=this.ov=this.yw=0;this.calm=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches||false}
+export class TukRide{constructor({scene,life,q,stops=[]},build=make){this.life=life;this.car=build(q);this.g=this.car.g;this.g.visible=false;scene.add(this.g);this.seat=this.car.seat;this.st='idle';this.stops=stops;this.v=this.ac=0;this.o={k:'tuk',ext:1,mine:1,i:9001,n:-1,L:TK.L,W:TK.W,v:0,lt:0,pull:0,av:0,p:null};this.o.tris=this.car.tris;this.e=new T.Vector3();this.f=new T.Vector3();this.sw=[0,0,0,0];this.jam=this.off=this.offT=this.offS=this.hd=this.ov=this.yw=0;this.calm=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches||false}
   
  route(r){this.R=r.at?r:plan(r);this.lights=[];for(const[x,z,a,k]of this.stops){if(k<0)continue;const n=this.R.near(x,z);if(n.d>8)continue;const p=this.R.at(n.s);if(Math.cos(p.a-a)>.8)this.lights.push([n.s,k])}this.lights.sort((a,b)=>a[0]-b[0]);return this}
  enter(st){this.st=st;this.t=0}
   
- call(x,z,back=38){if(!this.R)return false;const n=this.R.near(x,z);if(n.d>14||this.R.len-n.s<25)return false;this.goal=Math.max(3,n.s+.8); {const C=this.life.cars.filter(c=>c.p&&!c.ext),busy=s=>{const p=this.R.at(s);return C.find(c=>Math.hypot(c.x-p.x,c.z-p.z)<(c.L+c.W)/4+1.1)};let b=2;while(b<back&&!(b>12&&busy(this.goal-b)))b+=1;for(let u=0;u<b+4;u+=1){const c=busy(this.goal-u);if(c&&u<13)c.out=1}this.s=Math.max(0,this.goal-Math.max(12,b-5))}this.v=this.goal-this.s>12?4.5:0;this.ac=0;this.place(0);const L=this.life;for(const c of L.cars)if(c.p&&!c.ext&&Math.hypot(c.x-this.x,c.z-this.z)<8)c.p=null;this.o.p={V:[],E:[0],next:[]};if(!L.cars.includes(this.o))L.cars.push(this.o);this.g.visible=true;this.enter('coming');return true}
+ call(x,z,back=38,reach=14){if(!this.R)return false;const n=this.R.near(x,z);if(n.d>reach||this.R.len-n.s<25)return false;this.goal=Math.max(3,n.s+.8); {const C=this.life.cars.filter(c=>c.p&&!c.ext),busy=s=>{const p=this.R.at(s);return C.find(c=>Math.hypot(c.x-p.x,c.z-p.z)<(c.L+c.W)/4+1.1)};let b=2;while(b<back&&!(b>12&&busy(this.goal-b)))b+=1;for(let u=0;u<b+4;u+=1){const c=busy(this.goal-u);if(c&&u<13)c.out=1}this.s=Math.max(0,this.goal-Math.max(12,b-5))}this.v=this.goal-this.s>12?4.5:0;this.ac=0;this.off=this.offT=this.offS=this.ov=this.hd=this.lt=0;this.place(0);const L=this.life;for(const c of L.cars)if(c.p&&!c.ext&&Math.hypot(c.x-this.x,c.z-this.z)<8)c.p=null;this.o.p={V:[],E:[0],next:[]};if(!L.cars.includes(this.o))L.cars.push(this.o);this.g.visible=true;this.enter('coming');return true}
  board(){if(this.st!=='wait')return false;this.goal=this.R.len-.5;this.cs=0;this.enter('go');return true}
   
  leave(){if(this.st!=='end'&&this.st!=='go'&&this.st!=='wait')return null;const C=Math.cos(this.a),S=Math.sin(this.a),d=1.7*KS;this.goal=this.R.len;this.enter('away');return{x:this.x-S*d+C*this.seat[0],z:this.z+C*d+S*this.seat[0],a:this.a}}
- hide(){this.st='idle';this.g.visible=false;this.o.p=null;this.life.cars=this.life.cars.filter(c=>c!==this.o)}
+ hide(){this.st='idle';this.g.visible=false;this.au?.set(0,0);this.o.p=null;this.life.cars=this.life.cars.filter(c=>c!==this.o)}
   
  lane(){const p=this.R.at(this.s+Math.max(5,this.v)),C=Math.cos(p.a),S=Math.sin(p.a);let b=null,bd=1e9;for(const l of this.life.paths||[])if(!l.dead)for(let i=1;i<l.p.length;i++){const a=l.p[i-1],e=l.p[i];if(Math.min(a[0],e[0])>p.x+3||Math.max(a[0],e[0])<p.x-3||Math.min(a[1],e[1])>p.z+3||Math.max(a[1],e[1])<p.z-3)continue;const dx=e[0]-a[0],dz=e[1]-a[1],L=Math.hypot(dx,dz);if(L<.5||(dx*C+dz*S)/L<.93)continue;const t=((p.x-a[0])*dx+(p.z-a[1])*dz)/L/L;if(t<-.02||t>1.02)continue;const o=-(a[0]+dx*t-p.x)*S+(a[1]+dz*t-p.z)*C,d=Math.abs(o)+.5*Math.abs(o-this.off);if(Math.abs(o)<2.6&&d<bd){bd=d;b=o}}this.offT=b??this.offT*.8}
  pt(s){const p=this.R.at(s);p.x-=Math.sin(p.a)*this.off;p.z+=Math.cos(p.a)*this.off;return p}
@@ -130,9 +132,9 @@ export class TukRide{constructor({scene,life,q,stops=[]}){this.life=life;this.ca
   
  step(dt,clock,hold=false){if(this.st==='idle')return null;this.t+=dt;const p=this.R.at(this.s),ca=Math.cos(this.a),sa=Math.sin(this.a);let lim=this.st==='wait'||this.st==='end'||hold?0:p.v,g=this.goal-this.s;const stopIn=d=>{lim=Math.min(lim,d<=.05?0:Math.sqrt(2*1.15*d)*.94)};
   if(this.st==='coming'||this.st==='go')stopIn(g);this.why='';
-  if(this.st!=='wait'&&this.st!=='end'){for(const[s,k]of this.lights){const d=s-this.s-TK.L/2-.6;if(d<-1||d>45)continue;const l=this.life.light(k,clock);if(l==='r'||l==='y'&&d>this.v*this.v/2.6){stopIn(d);this.why='red'}}
+  if(this.st!=='wait'&&this.st!=='end'){for(const[s,k]of this.lights){const d=s-this.s-this.o.L/2-.6;if(d<-1||d>45)continue;const l=this.life.light(k,clock);if(l==='r'||l==='y'&&d>this.v*this.v/2.6){stopIn(d);this.why='red'}}
     
-   let bl=null,nb=null,nd=9;for(const c of this.life.cars){if(!c.p||c===this.o||(c.out||c.gone)&&(c.fd??1)<.3)continue;const dx=c.x-this.x,dz=c.z-this.z,f=dx*ca+dz*sa;if(f<0||f>24||Math.abs(-dx*sa+dz*ca)>12)continue;const u=this.pt(this.s+f),e=Math.abs(-(c.x-u.x)*Math.sin(u.a)+(c.z-u.z)*Math.cos(u.a)),cr=Math.abs(Math.cos(c.a-u.a));if(e>(c.W*cr+c.L*(1-cr)+TK.W)/2+.12)continue;const d=f-(c.L*cr+c.W*(1-cr)+TK.L)/2-1.1,w=Math.max(0,c.v*Math.cos(c.a-u.a));if(d<20){lim=Math.min(lim,d<=0?0:Math.sqrt(w*w+2*1.3*d)*.94);if(d<8)this.why||='car';if(d<nd&&!(c.dw>0)){nd=d;nb=c}if(d<(Math.cos(c.a-u.a)<-.3?7:2.5)&&this.v<.05&&c.v<.05&&!c.red&&!(c.dw>0))bl=c}}
+   let bl=null,nb=null,nd=9;for(const c of this.life.cars){if(!c.p||c===this.o||(c.out||c.gone)&&(c.fd??1)<.3)continue;const dx=c.x-this.x,dz=c.z-this.z,f=dx*ca+dz*sa;if(f<0||f>24||Math.abs(-dx*sa+dz*ca)>12)continue;const u=this.pt(this.s+f),e=Math.abs(-(c.x-u.x)*Math.sin(u.a)+(c.z-u.z)*Math.cos(u.a)),cr=Math.abs(Math.cos(c.a-u.a));if(e>(c.W*cr+c.L*(1-cr)+this.o.W)/2+.12)continue;const d=f-(c.L*cr+c.W*(1-cr)+this.o.L)/2-1.1,w=Math.max(0,c.v*Math.cos(c.a-u.a));if(d<20){lim=Math.min(lim,d<=0?0:Math.sqrt(w*w+2*1.3*d)*.94);if(d<8)this.why||='car';if(d<nd&&!(c.dw>0)){nd=d;nb=c}if(d<(Math.cos(c.a-u.a)<-.3?7:2.5)&&this.v<.05&&c.v<.05&&!c.red&&!(c.dw>0))bl=c}}
     
    for(const c of this.life.cars){if(!c.p||c===this.o||(c.out||c.gone)&&(c.fd??1)<.3||c.v<.4||Math.hypot(c.x-this.x,c.z-this.z)>32||Math.abs(Math.cos(c.a-this.a))>.93||this.yw>12)continue;const v=Math.max(this.v,2.2),C=Math.cos(c.a),S=Math.sin(c.a);for(let t=.3;t<2.8;t+=.3){const u=this.pt(this.s+v*t),dx=u.x-c.x-C*c.v*t,dz=u.z-c.z-S*c.v*t;if(Math.abs(dx*C+dz*S)<c.L/2+1.5&&Math.abs(-dx*S+dz*C)<c.W/2+1.7){const d=v*t-1.2;if(d>this.v*this.v/5.2){stopIn(Math.max(0,d-.6));this.why||='car'}break}}}
     this.yw=this.yw>15?0:this.v<.05&&this.why==='car'&&!bl||this.yw>12?this.yw+dt:0;
@@ -155,4 +157,97 @@ export class TukRide{constructor({scene,life,q,stops=[]}){this.life=life;this.ca
  sound(ac){if(!ac){this.au?.off();this.au=null;return}if(this.au)return;const out=ac.createGain(),lp=ac.createBiquadFilter();out.gain.value=0;lp.type='lowpass';lp.frequency.value=520;lp.Q.value=.8;lp.connect(out).connect(ac.destination);
    
   const mk=(t,m,g)=>{const o=ac.createOscillator(),v=ac.createGain();o.type=t;v.gain.value=g;o.connect(v).connect(lp);o.start();return[o,m]},O=[mk('sawtooth',1,.34),mk('square',.5,.26),mk('triangle',2.01,.12)],n=ac.createBuffer(1,ac.sampleRate,ac.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const ns=ac.createBufferSource(),bp=ac.createBiquadFilter(),ng=ac.createGain(),am=ac.createOscillator(),ag=ac.createGain();ns.buffer=n;ns.loop=true;bp.type='bandpass';bp.frequency.value=900;bp.Q.value=.7;ng.gain.value=.05;am.type='square';ag.gain.value=.045;am.connect(ag).connect(ng.gain);ns.connect(bp).connect(ng).connect(out);ns.start();am.start();
-  const all=[...O.map(o=>o[0]),ns,am];this.au={set:(v,a)=>{const t=ac.currentTime,f=27+v*6.2+Math.max(0,a)*7,u=(x,y)=>x.setTargetAtTime(y,t,.12);for(const[o,m]of O)u(o.frequency,f*m*2);u(am.frequency,f);u(lp.frequency,380+v*70+Math.max(0,a)*160);u(out.gain,this.g.visible?.030+.028*Math.min(1,v/8)+.018*Math.max(0,a):0)},off:()=>{const t=ac.currentTime;out.gain.setTargetAtTime(0,t,.08);for(const o of all)o.stop(t+.5)}}}}
+  const all=[...O.map(o=>o[0]),ns,am];this.au={set:(v,a)=>{const t=ac.currentTime,f=(this.moto?39:27)+v*(this.moto?8:6.2)+Math.max(0,a)*7,u=(x,y)=>x.setTargetAtTime(y,t,.12);for(const[o,m]of O)u(o.frequency,f*m*2);u(am.frequency,f);u(lp.frequency,380+v*70+Math.max(0,a)*160);u(out.gain,this.g.visible?.045+.028*Math.min(1,v/8)+.018*Math.max(0,a):0)},off:()=>{const t=ac.currentTime;out.gain.cancelScheduledValues(t);out.gain.setValueAtTime(0,t);for(const o of all)o.stop(t)}}}}
+
+
+import {Rider,motoHelmet} from '../rider.js';
+function makeMoto(q){
+ const g=new T.Group(),body=new T.Group();
+ g.add(body);
+ const mesh=geo=>{
+   geo.setAttribute('iF',new T.InstancedBufferAttribute(new Float32Array([1]),1));
+   const m=new T.InstancedMesh(geo,vehMat(),1);
+   m.setMatrixAt(0,new T.Matrix4());
+   m.setColorAt(0,new T.Color('#336c72'));
+   m.frustumCulled=false;
+   m.castShadow=!!q.shadow;
+   m.layers.enable(1);
+   body.add(m);
+   return m;
+ };
+ mesh(taxiScooter());
+ const parts=new Geo(),skinTone=rgb('#c18c68'),pants=rgb('#263245');
+ const oval=(g,p,size,c)=>ball(g,V(...p),1,c,size,P);
+ const limb=(a,b,r,c,end=r)=>tube(parts,V(...a),V(...b),r,c,end,12,P);
+ for(const s of [-1,1]){
+   limb([-.84,.80,.16*s],[-.55,.80,.19*s],.018,MT);
+   limb([-.55,.80,.19*s],[-.55,.73,.14*s],.018,MT);
+   limb([-.84,.80,.16*s],[-.86,.73,.12*s],.018,MT);
+   for(const x of [-.40,.06])parts.box(x,.34,.23*s,.19,.035,.17,0,BK,P);
+ }
+ const at=(dx,h,z=0)=>[-.21+dx,h,z];
+ const torso=rgb('#ff7618');
+ oval(parts,at(0,.88),[.132,.112,.17],pants);
+ limb(at(.01,.93),at(.06,1.31),.14,torso,.154);
+ oval(parts,at(.06,1.29),[.13,.1,.21],torso);
+ limb(at(.06,1.34),at(.07,1.46),.067,skinTone);
+ oval(parts,at(.08,1.52),[.108,.14,.105],skinTone);
+ motoHelmet(parts,-.144,1.59,DK);
+ for(const s of [-1,1]){
+   const knee=at(.34,.75,.226*s),shoe=at(.21,.42,.235*s);
+   limb(at(.01,.89,.105*s),knee,.09,pants,.067);
+   oval(parts,knee,[.07,.074,.068],pants);
+   limb(knee,shoe,.066,pants,.045);
+   oval(parts,at(.27,.398,.235*s),[.119,.045,.062],BK);
+   const elbow=at(.17,1.095,.266*s),hand=[.26,1.055,.305*s];
+   limb(at(.055,1.29,.184*s),elbow,.066,DK,.047);
+   limb(elbow,hand,.047,skinTone,.035);
+   oval(parts,hand,[.053,.044,.044],skinTone);
+ }
+ mesh(parts.build());
+ const passenger=new Rider(q.lite).motoPassenger();
+ passenger.visible=false;
+ body.add(passenger);
+ return {g,body,passenger,seat:[-.64,.86,0],tris:body.children.reduce((n,m)=>n+m.geometry.index.count/3,0),
+   update(dt,{v,steer}){
+     body.rotation.x=v<.1?0:cl(steer*v*v/60,-.14,.14);
+   }};
+}
+
+export class MotoRide extends TukRide{
+ constructor(options){
+   super(options,makeMoto);
+   this.moto=true;
+   Object.assign(this.o,{L:2.1,W:.72});
+ }
+ leave(){
+   const exit=super.leave();
+   if(exit)this.car.passenger.visible=false;
+   return exit;
+ }
+ sit(rider){
+   super.sit(rider);
+   rider.g.visible=false;
+ }
+ camera(cam,dt,view,free=0,pitch=0,cut){
+   this.car.passenger.visible=view!==1;
+   cam.near=.08;
+   if(view!==1){
+     super.camera(cam,dt,view,free+.32,pitch,cut);
+     cam.position.y=Math.max(2.95,cam.position.y);
+     cam.lookAt(this.x,1.1,this.z);
+     return;
+   }
+   const lean=this.car.body.rotation.x*.5;
+   const a=this.a+free-.12+lean*.75;
+   cam.up.set(0,1,0);
+   const side=.35+1.95*Math.sin(lean);
+   cam.position.set(this.x-.30*Math.cos(this.a)-side*Math.sin(this.a),
+     1.8,this.z-.30*Math.sin(this.a)+side*Math.cos(this.a));
+   cam.lookAt(cam.position.x+Math.cos(a),cam.position.y-.06-pitch,cam.position.z+Math.sin(a));
+   cam.near=.50;
+   cam.rotateZ(-lean);
+   cam.fov=cam.aspect<1?86:60;
+   cam.updateProjectionMatrix();
+ }
+}
