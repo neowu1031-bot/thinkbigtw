@@ -1,10 +1,6 @@
 name: Deploy Plaza Weather Worker
 
 on:
-  push:
-    branches: ["main"]
-    paths:
-      - "workers/plaza-weather/**"
   workflow_dispatch:
     inputs:
       first_deploy:

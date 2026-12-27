@@ -1,0 +1,17 @@
+{
+  // 全新的獨立 Worker。不設 routes，不會蓋到官網或其他 Worker 的路徑
+  "name": "plaza-weather",
+  // CLOUDFLARE_ACCOUNT_ID
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": {"enabled": false},
+  // 每小時 10 分、40 分：機場觀測在整點與半點，留 10 分鐘給來源上架
+  "triggers": {"crons": ["10,40 * * * *"]},
+  "kv_namespaces": [{"binding": "WX"}],
+  // 只有這兩個網站的網頁可以跨站讀
+  "vars": {"ALLOW": "https://thinkbigtw.com,https://www.thinkbigtw.com",
+    // 0＝不用挪威預報備援。真人讀過並接受 https://docs.api.met.no/doc/TermsOfService 後才改 "1"
+    "MET_ON": "0"}
+}
