@@ -18,27 +18,8 @@
   /* ── Language toggle ─────────────────────────────────────────────────── */
   var LANG_KEY = 'tb_lang';
 
-  /* Pages with a real English equivalent; all others fall back to /en/ */
-  var EN_MAP = {
-    '/': '/en/',
-    '/contact/': '/en/contact/',
-    '/pricing/': '/en/pricing/',
-    '/portfolio/': '/portfolio/en/',
-    '/portfolio/ai-agent/': '/portfolio/ai-agent/en/',
-    '/portfolio/ai-agent/deck/': '/portfolio/ai-agent/deck/en/',
-    '/portfolio/erp-demo/': '/portfolio/erp-demo/en/',
-    '/library/': '/en/news/',
-    '/library/news/': '/en/news/',
-    '/library/news/lobster-hermes-abandonment-20261003/': '/en/news/lobster-hermes-abandonment-20261003/',
-    '/library/news/local-llm-gpu-check-20261005/': '/en/news/local-llm-gpu-check-20261005/',
-    '/services/ai-visibility/': '/en/services/seo-geo/',
-    '/services/ai-agent-setup/': '/en/services/ai-agent-setup/',
-    '/briefing/': '/en/briefing/',
-    '/seminar/': '/en/seminar/'
-  };
-
   function getEnDest(path) {
-    return EN_MAP[path] || '/en/';
+    return document.querySelector('link[hreflang="en"]')?.href || '/en/';
   }
 
   function rememberLang(lang) {
@@ -629,7 +610,7 @@
     ].join('');
     playCover.addEventListener('click', function () {
       var frame = document.createElement('iframe');
-      frame.src = 'https://www.youtube-nocookie.com/embed/' + YT_ID + '?autoplay=1&rel=0';
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + YT_ID + '?autoplay=1&rel=0' + (document.documentElement.lang === 'en' ? '&cc_load_policy=1&cc_lang_pref=en&hl=en' : '');
       frame.title = en ? 'The Real Divide in the AI Era — Seminar Trailer' : 'AI 時代的真正分水嶺｜研討會宣傳片';
       frame.allowFullscreen = true;
       frame.allow = 'autoplay; encrypted-media; picture-in-picture';
@@ -836,7 +817,7 @@
   function setupTrigger() {
     if (!shouldShow()) return;
     if (isMobileSearchRef()) {
-      /* Mobile + search engine referrer: scroll 50% OR 5s (NEO 12/23) */
+      /* Mobile + search engine referrer: scroll 50% OR 5s */
       var fired = false;
       function fire() { if (!fired) { fired = true; showModal(); } }
       var timer = setTimeout(fire, 5000);
@@ -845,7 +826,7 @@
         if (pct >= 0.5) { clearTimeout(timer); window.removeEventListener('scroll', onScroll); fire(); }
       }, { passive: true });
     } else {
-      /* Regular: 5s delay (NEO 12/23) */
+      /* Regular: 5s delay */
       setTimeout(showModal, 5000);
     }
   }

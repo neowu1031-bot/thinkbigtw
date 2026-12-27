@@ -20,8 +20,8 @@ function uuid4() {
   cover.addEventListener('click', function () {
     var wrap = cover.closest('.seminar-video');
     var frame = document.createElement('iframe');
-    frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
-    frame.title = 'AI 時代的真正分水嶺｜研討會宣傳片';
+    frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0' + (document.documentElement.lang === 'en' ? '&cc_load_policy=1&cc_lang_pref=en&hl=en' : '');
+    frame.title = document.documentElement.lang === 'en' ? 'Seminar trailer' : 'AI 時代的真正分水嶺｜研討會宣傳片';
     frame.allowFullscreen = true;
     frame.allow = 'autoplay; encrypted-media; picture-in-picture';
     frame.referrerPolicy = 'strict-origin-when-cross-origin';

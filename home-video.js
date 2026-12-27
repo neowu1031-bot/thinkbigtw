@@ -10,6 +10,10 @@
   var desktopPoster = '/assets/video/tb-ad-v3a-54-poster.webp';
   var mobilePoster = '/assets/video/tb-ad-v3a-poster.webp';
 
+  if (isEn) {
+    desktopSrc = mobileSrc = '/assets/video/tb-enterprise-en-5x4.mp4';
+    desktopPoster = mobilePoster = video.poster;
+  }
   video.poster = isDesktop ? desktopPoster : mobilePoster;
 
   // Ensure only the right source is queued (browser <source media> should handle this,
@@ -17,7 +21,7 @@
   var sources = video.querySelectorAll('source');
   var expectedSrc = isDesktop ? desktopSrc : mobileSrc;
   var currentSrc = video.currentSrc || (sources[0] && sources[0].src) || '';
-  if (currentSrc && currentSrc.indexOf(isDesktop ? 'v3a-54' : 'v3a.') === -1) {
+  if (!isEn && currentSrc && currentSrc.indexOf(isDesktop ? 'v3a-54' : 'v3a.') === -1) {
     // Browser picked the wrong source; swap to the right one
     for (var i = 0; i < sources.length; i++) { video.removeChild(sources[i]); }
     var s = document.createElement('source');
