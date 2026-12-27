@@ -29,6 +29,7 @@ jobs:
         run: |
           mkdir -p _site
           rsync -a ./ _site/ \
+            --include '/plaza/bangkok/data/' --include '/plaza/bangkok/data/***' \
             --exclude '.git/' --exclude '.github/' --exclude '.claude/' --exclude '.claude-flow/' \
             --exclude '_site/' --exclude 'workers/' --exclude 'supabase/' --exclude 'scripts/' \
             --exclude 'data/' --exclude 'node_modules/' \

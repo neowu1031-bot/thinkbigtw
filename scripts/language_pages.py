@@ -8,7 +8,7 @@ for file in sorted(root.rglob('*.html')):
     rel = file.relative_to(root).as_posix()
     if rel.startswith(('meeting/', 'v2/', 'print/', 'tbos/', 'erp/', 'bearsay/', 'assets/',
                        'book/', 'gift/', 'start/', 'library/academy/', 'seminar/live/',
-                       'en/seminar/live/', 'portfolio/erp-demo/')):
+                       'en/seminar/live/', 'portfolio/erp-demo/', 'plaza/')):
         continue
     if not rel.endswith('index.html') and rel not in ('privacy.html', 'terms.html', 'refund.html'):
         continue
