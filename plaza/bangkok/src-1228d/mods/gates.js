@@ -5,16 +5,19 @@ import * as T from 'three';import {Geo} from '../core/geo.js';import {CITY_SURFA
 const modeOf=z=>CITY.zones?.[z]||CITY.zones?.all||'mist';
 let G=[],seen=new Map();
 const dist=(L,x,z)=>{let o=1e9;for(let k=1;k<L.length;k++){const a=L[k-1],b=L[k],l=(b[0]-a[0])**2+(b[1]-a[1])**2,u=l?Math.max(0,Math.min(1,((x-a[0])*(b[0]-a[0])+(z-a[1])*(b[1]-a[1]))/l)):0;o=Math.min(o,Math.hypot(x-a[0]-u*(b[0]-a[0]),z-a[1]-u*(b[1]-a[1])))}return o};
-export function init({scene,world,idx,lite}){G=[];const W=world.W,g=new Geo(),N=lite?4:7,H=30;
+export function init({scene,world,idx,lite}){G=[];const W=world.W,g=new Geo(),N=CITY.market?3:lite?4:7,H=30;
   
  const E=idx.ends.map(([x,z,a,k])=>{const c=Math.sin(a)*k,s=-Math.cos(a)*k;return[-34,-20,-8,8,20,34].map(d=>[x+c*d,z+s*d])});
  for(const P of[...idx.gates.map(e=>{const p=e.p||e,P=[];for(let i=0;i<p.length;i+=2)P.push([p[i],p[i+1]]);P.mode=modeOf(e.z);return P}),...E]){G.push(P);for(let i=1;i<P.length;i++)W.add(P[i-1],P[i],'gate');
    
-  if(P.mode==='view')continue;const nr=(a,b)=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return[-(b[1]-a[1])/l,(b[0]-a[0])/l]};
-  for(let k=N-1;k>=0;k--)for(let i=1;i<P.length;i++){const n0=nr(P[Math.max(0,i-2)],P[i]),n1=nr(P[i-1],P[Math.min(P.length-1,i+1)]),d=.5+k*.85,a=[P[i-1][0]+n0[0]*d,P[i-1][1]+n0[1]*d],b=[P[i][0]+n1[0]*d,P[i][1]+n1[1]*d],f=k/(N-1);g.quad([a[0],-.02,a[1]],[b[0],-.02,b[1]],[b[0],H,b[1]],[a[0],H,a[1]],[0,1,0],[(i-1)/(P.length-1),0,i/(P.length-1),1],[f,0,0])}}
+  if(P.mode==='view'||CITY.id==='chatuchak'&&!E.includes(P))continue;const nr=(a,b)=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return[-(b[1]-a[1])/l,(b[0]-a[0])/l]};
+  for(let k=N-1;k>=0;k--)for(let i=1;i<P.length;i++){const n0=nr(P[Math.max(0,i-2)],P[i]),n1=nr(P[i-1],P[Math.min(P.length-1,i+1)]),d=CITY.market?(E.includes(P)?8.5:.08)+k*.36:.5+k*.85,a=[P[i-1][0]+n0[0]*d,P[i-1][1]+n0[1]*d],b=[P[i][0]+n1[0]*d,P[i][1]+n1[1]*d],f=CITY.market?.18+.41*k:k/(N-1);g.quad([a[0],-.02,a[1]],[b[0],-.02,b[1]],[b[0],H,b[1]],[a[0],H,a[1]],[0,1,0],[(i-1)/(P.length-1),0,i/(P.length-1),1],[f,0,0])}}
   
+ const cross=CITY.id==='khaosan'?idx.walk[1].slice(1):[]
+ const branch=[]
+ for(let i=0;i<cross.length;i+=2)branch.push([cross[i],cross[i+1]])
  const MI=idx.mist||[24,14],S=lite?16:10,L=idx.line,[x0,z0]=[Math.min(...L.map(p=>p[0]))-MI[0]-280,Math.min(...L.map(p=>p[1]))-MI[0]-280],[x1,z1]=[Math.max(...L.map(p=>p[0]))+MI[0]+280,Math.max(...L.map(p=>p[1]))+MI[0]+280];
- {const v=[],ix=[],c=[],nx=Math.ceil((x1-x0)/S),nz=Math.ceil((z1-z0)/S);for(let j=0;j<=nz;j++)for(let i=0;i<=nx;i++){const x=x0+i*S,z=z0+j*S,d=dist(L,x,z);v.push(x,3.2,z);c.push(Math.max(0,Math.min(1,(d-MI[0])/MI[1])),1,0)}for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){const a=j*(nx+1)+i;ix.push(a,a+nx+1,a+1,a+1,a+nx+1,a+nx+2)}var floor=new T.BufferGeometry();floor.setAttribute('position',new T.Float32BufferAttribute(v,3));floor.setAttribute('uv',new T.Float32BufferAttribute(new Float32Array(v.length/3*2),2));floor.setAttribute('color',new T.Float32BufferAttribute(c,3));floor.setIndex(ix)}
+ {const v=[],ix=[],c=[],nx=Math.ceil((x1-x0)/S),nz=Math.ceil((z1-z0)/S);for(let j=0;j<=nz;j++)for(let i=0;i<=nx;i++){const x=x0+i*S,z=z0+j*S,d=Math.min(dist(L,x,z),dist(branch,x,z));v.push(x,CITY.market?.04:3.2,z);c.push(Math.max(0,Math.min(1,(d-MI[0])/MI[1])),1,0)}for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){const a=j*(nx+1)+i;ix.push(a,a+nx+1,a+1,a+1,a+nx+1,a+nx+2)}var floor=new T.BufferGeometry();floor.setAttribute('position',new T.Float32BufferAttribute(v,3));floor.setAttribute('uv',new T.Float32BufferAttribute(new Float32Array(v.length/3*2),2));floor.setAttribute('color',new T.Float32BufferAttribute(c,3));floor.setIndex(ix)}
  const mat=new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,vertexColors:true,uniforms:U,vertexShader:'varying vec3 w;varying vec2 f;varying vec2 e;void main(){w=position;f=color.rg;vec4 v=viewMatrix*vec4(position,1.);e=vec2(uv.x,length(v.xyz));gl_Position=projectionMatrix*v;}',
   fragmentShader:`uniform float uTime,uNight;uniform float uFogD,uFogH;
 uniform vec2 uFogF;

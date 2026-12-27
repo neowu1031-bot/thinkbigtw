@@ -1,6 +1,6 @@
  
  
-import {inRing} from '../core/geo.js';import LOOK from '../../cities-1228c/blocks-chitlom.js';
+import {inRing} from '../core/geo.js';import LOOK from '../../cities-1228d/blocks-chitlom.js';
 const cen=r=>r.reduce((a,p)=>[a[0]+p[0]/r.length,a[1]+p[1]/r.length],[0,0]),area=r=>Math.abs(r.reduce((a,p,i)=>{const q=r[(i+1)%r.length];return a+p[0]*q[1]-q[0]*p[1]},0)/2);
 const dist=(P,x,z)=>{let o=1e9;for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],l=(b[0]-a[0])**2+(b[1]-a[1])**2||1,u=Math.max(0,Math.min(1,((x-a[0])*(b[0]-a[0])+(z-a[1])*(b[1]-a[1]))/l));o=Math.min(o,Math.hypot(x-a[0]-u*(b[0]-a[0]),z-a[1]-u*(b[1]-a[1])))}return o};
 export async function load({kit,origin,q}){const[m,D]=await Promise.all([import(`./${kit.mod}.js`),fetch(kit.blocks).then(r=>r.json())]),low=!!(q.phone||q.lite),[x0,x1]=kit.range,k=Math.PI/180*6378137,O=m.ORIGIN,dx=(O.lon-origin.lon)*k*Math.cos(origin.lat*Math.PI/180),dz=-(O.lat-origin.lat)*k,mv=L=>L.map(([x,z])=>[x+dx,z+dz]);

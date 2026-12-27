@@ -122,6 +122,13 @@ function apply(t,scene,renderer,wet){const a=t.az*Math.PI/180,e=t.el*Math.PI/180
  for(const k of COL)skyU[k].value.set(t[k]);if(CITY.id==='riverside'&&innerWidth<=760&&innerHeight>innerWidth&&t.night>.84)
    skyU.top.value.lerp(cA.set(0x0b1838),T.MathUtils.smoothstep(t.night,.84,1));
  for(const k of NUM)skyU[k].value=t[k];U.uFogC.value.set(t.fog);U.uSunFog.value.set(t.sunFog);U.uFogD.value=t.fogD*(wet===null?1+(t.wet[2]-1)*(W.wx.rain||0):wet?t.wet[2]:1);U.uNight.value=t.night;
+ if(CITY.id==='khaosan'&&t.night>.75){
+   const f=T.MathUtils.smoothstep(t.night,.75,1)
+   for(const [key,value] of Object.entries({top:0x091838,mid:0x12264c,hor:0x243858,glow:0x223253,cl:0x253459,cs:0x172443}))
+     skyU[key].value.lerp(cA.set(value),f)
+   for(const fog of [U.uFogC,U.uSunFog])fog.value.lerp(cA.set(0x23334a),f)
+   U.uFogD.value*=1-.65*f
+ }
  sun.color.set(t.sun);hemi.color.set(t.hemi[0]);hemi.groundColor.set(t.hemi[1]);renderer.toneMappingExposure=t.exp;scene.environmentIntensity=t.env;weather();
  pm??=new T.PMREMGenerator(renderer);const s=new T.Scene();s.add(sky.clone());const old=envRT;envRT=pm.fromScene(s,0,1,9000);scene.environment=envRT.texture;old?.dispose();return t}
 
@@ -159,7 +166,7 @@ a*=al;if(a<.004)discard;gl_FragColor=vec4(mix(uFogC*1.25+.12,vec3(.42,.38,.34),u
  const hm=hills(lite),low=world?.idx?lowrise(world.idx,lite):null;scene.add(hm);if(low)scene.add(low.mesh);
  const LED=CITY.sky?.led||[1,.85,.66],SOD=[1,.52,.2],mixS=CITY.sky?.sodium??.22;
  return{hills:hm,low:low?.mesh,back(k){hillU.uRS.value=1+.9*k;hillU.uLow.value=1-.55*k},far(map,x,z,rM){if(!low)return;low.mesh.visible=map;if(map)low.at(x,z,rM,world)},
-  night(n){lm.visible=n>.2;lm.material.uniforms.uN.value=n<1?n*.8:1},
+  night(n){lm.visible=n>.2;lm.material.uniforms.uN.value=CITY.id==='khaosan'&&n>.75?.34:n<1?n*.8:1},
   sync(lamps,x,z,R){let n=0;const t0=performance.now();const put=(p,y,q,w,d,an,c,s)=>{if(n>=N)return;iP.setXYZ(n,p[0],y,p[1]);iA.setXYZW(n,q,w,d,an);iC.setXYZ(n++,c[0]*s,c[1]*s,c[2]*s)};
    const L=lamps.map(l=>[(l[0]-x)**2+(l[2]-z)**2,l]).sort((a,b)=>a[0]-b[0]);for(let i=0;i<L.length&&i<cap.halo;i++){const l=L[i][1],c=h21(Math.round(l[0]),Math.round(l[2]))<mixS?SOD:LED; put([l[0],l[2]],l[1],0,2.3,0,0,[c[0],c[1]*.86,c[2]*.62],1);if(i<cap.pool&&L[i][0]<Math.min(R*R,3e4)){ let k=1;for(let j=0;j<L.length&&j<cap.pool;j++)if(j!==i)k+=Math.max(0,1-Math.hypot(L[j][1][0]-l[0],L[j][1][2]-l[2])/15);put([l[0],l[2]],.02,1,17,17,0,c,.5/k)}}
     
