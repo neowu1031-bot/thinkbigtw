@@ -51,6 +51,7 @@ function moto(k,q){const g=new Geo(),m=[14,7,5][q],s=k===1,p=s?3.4:2.5,GR=[.115,
  
 function cover(q){const g=new Geo(),m=q?9:18;tyre(g,-.62,q);tyre(g,.62,q);loft(g,[[-1.05,.62,.10,.10],[-.96,.92,.15,.21],[-.70,.95,.17,.26],[-.35,.89,.17,.28],[-.05,.90,.18,.29],[.14,1.14,.27,.31],[.27,1.31,.34,.31],[.38,1.20,.28,.29],[.60,.90,.17,.22],[.82,.66,.12,.15],[.92,.50,.07,.10]].filter((_,i)=>!q||i%2===0).map(([x,y,wt,wb],i)=>Array.from({length:m},(_,j)=>{const t=j/(m-1),a=(t-.5)*2,h=Math.abs(a),hem=.17+.08*rnd(i*7+j*3)*(h>.85?1:0),e=1-h**2.6,w=wt+(wb-wt)*(1-e),f=q?0:.012*Math.sin(j*2.4+i*1.7);return[x+f,hem+(y-hem)*e**.62,Math.sign(a)*w*Math.min(1,h**.55*1.05)+f]})),WB,9);return g.build()}
  
+export const taxiScooter=()=>moto(0,0);
 export const scooterGeo=lo=>moto(0,lo?2:1);
  
 function far(lo){const g=new Geo(),TY=[.022,.022,.025],n=lo?7:9;for(const x of[-.62,.62]){const P=(i,r,z)=>[x+Math.cos(i/n*6.28319)*r,.25+Math.sin(i/n*6.28319)*r,z],fan=(r,z,m,k,col)=>{const b=g.p.length/3,s=Math.sign(z);for(let i=0;i<m;i++)g.v(...P(i*k,r,z),0,.1,s,0,0,col,11);for(let i=1;i<m-1;i++)s>0?g.i.push(b,b+i,b+i+1):g.i.push(b,b+i+1,b+i)};

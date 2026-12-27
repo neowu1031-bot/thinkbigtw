@@ -1,5 +1,5 @@
  
-import * as T from 'three';import CFG from '../config.js';import {LINK,LOCAL} from './core/env.js';import {CITY,hm,local,rich} from './core/city.js';import {hold,rad} from './core/pin.js';import {S,WX} from './i18n.js';import {drawCard,logo,PHOTO} from './card.js';
+import * as T from 'three';import CFG from '../config-1228c.js';import {LINK} from './core/env.js';import {CITY,hm,local,rich} from './core/city.js';import {hold,rad} from './core/pin.js';import {S,WX} from './i18n.js';import {drawCard,logo,PHOTO} from './card.js';
 const $=s=>document.querySelector(s),B=document.body,zhOn=()=>document.documentElement.lang!=='en',L=()=>zhOn()?'zh':'en',tt=(k,v={})=>S[L()][k].replace(/\{(\w+)\}/g,(_,q)=>v[q]),nm=s=>zhOn()?s.zh:s.en;
  
 const wxNow=r=>{const w=r.wx,o=w&&Date.now()-w.at;return r.auto&&w&&w.at&&(w.src==='fcst'?Math.abs(o)<54e5:o<=54e5&&o>-9e5)&&w.text?w:null},srcOf=r=>{const w=wxNow(r);return w?[w.src==='fcst'?'fcst':'obs',hm(w.at)]:[r.auto?'none':'manual','']};
@@ -59,8 +59,8 @@ export function setupStart(r){const st=r.places,pins=$('#pins');let sel=null,goi
  const open=v=>{$('#pick').classList.toggle('open',v);$('#chg').setAttribute('aria-expanded',v);box=null;card();if(v&&!B.classList.contains('touch'))$('#q').focus()};
  $('#chg').onclick=()=>open(!$('#pick').classList.contains('open'));
   
- $('#list').addEventListener('click',e=>{const li=e.target.closest('li');if(!li)return;e.stopPropagation();const f=$('#q').value.trim().toLowerCase(),s=st.filter(s=>!f||(s.zh+s.en+(s.local||'')).toLowerCase().includes(f))[[...li.parentNode.children].indexOf(li)];if(s){pick(s,true);open(false);$('#start').focus({preventScroll:true})}},true);
- $('#start').onclick=async()=>{if(going)return;going=true;card();let ok;try{ok=await r.land(sel);await new Promise(f=>{const w=()=>r.state==='fly'?setTimeout(w,60):f();w()})}finally{going=false; ok===false?card():open(false)}};
+ $('#list').addEventListener('click',e=>{const li=e.target.closest('li');if(!li||li.dataset.station)return;e.stopPropagation();const f=$('#q').value.trim().toLowerCase(),s=st.filter(s=>!f||(s.zh+s.en+(s.local||'')).toLowerCase().includes(f))[[...li.parentNode.children].indexOf(li)];if(s){pick(s,true);open(false);$('#start').focus({preventScroll:true})}},true);
+ $('#start').onclick=async()=>{if(going)return;r.startSound();going=true;card();let ok;try{ok=await r.land(sel);await new Promise(f=>{const w=()=>r.state==='fly'?setTimeout(w,60):f();w()})}finally{going=false; ok===false?card():open(false)}};
  $('#lv').addEventListener('click',()=>open(true));
  const mn=v=>{if(v)$('#menuCard').textContent=$('#pc').textContent;B.classList.toggle('menu',v);$('#mn').setAttribute('aria-expanded',!!v)};$('#mn').onclick=()=>mn(!B.classList.contains('menu'));addEventListener('pointerdown',e=>{if(B.classList.contains('menu')&&!e.target.closest('#menu,#side'))mn(false)},true); addEventListener('click',e=>{if(e.target.closest('#pc,#view'))mn(false)});
  addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.code==='Escape'&&B.classList.contains('menu')){mn(false);$('#mn').focus()}if(e.code==='KeyH'&&B.classList.contains('play')){keyT=B.classList.contains('keys')?0:1e9;B.classList.toggle('keys',!!keyT)}});
@@ -97,4 +97,4 @@ export function setupStart(r){const st=r.places,pins=$('#pins');let sel=null,goi
    
   if(play&&(was==='map'||was==='fly'||!was)){keyT=now+6000;B.classList.add('keys')}if(keyT&&keyT<1e9&&now>keyT){keyT=0;B.classList.remove('keys')}was=r.state};
  sel=first();card();requestAnimationFrame(tick);return{pick,group,get sel(){return sel},get lead(){return lead}}}
-{const w=()=>{const r=LINK.ride;if(r?.places?.length&&r.state!=='load'){const a=setupStart(r),b=setupCard(r);if(LOCAL){window.__start=a;window.__card=b}}else requestAnimationFrame(w)};requestAnimationFrame(w)}
+{const w=()=>{const r=LINK.ride;if(r?.places?.length&&r.state!=='load'){setupStart(r);setupCard(r)}else requestAnimationFrame(w)};requestAnimationFrame(w)}
