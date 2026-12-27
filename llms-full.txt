@@ -1218,7 +1218,7 @@ The agents carry out building, testing and operations; scope, approvals and acco
 
 Assess (define), Build (architecture and build), Validate (acceptance and handover) and Operate (governance and operations) are the four phases of our method. TB READINESS (a pre-deployment self-assessment that confirms workflows, data and preparation) gives a first read; TB DELIVERY (building, testing and delivering the AI workflow within the confirmed scope) covers the build; TB CONTINUITY (maintenance, issue tracking and usage adjustments after deployment, as agreed in the contract) carries on into ongoing governance and operations. Enterprise services are quoted individually for the confirmed scope; TB DELIVERY is completed within 30 days once the scope is agreed and accounts, equipment and data are ready; acceptance testing is separate.
 
-[Read about phase deliverables and review responsibilities (Chinese)](https://thinkbigtw.com/enterprise/process/)
+[Read about phase deliverables and review responsibilities](https://thinkbigtw.com/en/enterprise/process/)
 
 ## Governance principles
 
@@ -1270,7 +1270,7 @@ Price on request. We confirm the total, taxes and any renewal fee in writing bef
 
 - Not included: Hardware and cloud model usage fees (billed separately by the provider when you choose a cloud model).
 
-[Book consultation first](https://thinkbigtw.com/en/contact/) [Contact via LINE](https://lin.ee/n5KW430)
+[Ask on WhatsApp](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20a%20quote%20for%20Flagship%20Annual.) [Inquiry form](https://thinkbigtw.com/en/enterprise/start/)
 
 ## What people use AI for most
 
@@ -1346,7 +1346,7 @@ If it's legal and you can think of it, we'll do our best to build it. For anythi
 
 We recommend booking a free 30-minute consultation first to confirm your hardware and requirements before ordering.
 
-[Book a free consultation](https://thinkbigtw.com/en/contact/) [Contact via LINE](https://lin.ee/n5KW430)
+[Ask on WhatsApp](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20a%20quote%20for%20Flagship%20Annual.) [Inquiry form](https://thinkbigtw.com/en/enterprise/start/)
 
 ---
 
@@ -1386,7 +1386,7 @@ Price on request. We confirm the total, taxes and any renewal fee in writing bef
 
 - Not included: Hardware and cloud model usage fees (billed separately by the provider when you choose a cloud model).
 
-[Contact via LINE](https://lin.ee/n5KW430)
+[Ask on WhatsApp](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20a%20quote%20for%20Premier%20Annual.) [Inquiry form](https://thinkbigtw.com/en/enterprise/start/)
 
 ## What people use AI for most
 
@@ -1452,7 +1452,7 @@ During remote installation, we may see data on your screen. Commands and their o
 
 If it's legal and you can think of it, we'll do our best to build it. For anything beyond the plan's scope, we'll walk you through feasibility and cost during the consultation.
 
-[Contact via LINE](https://lin.ee/n5KW430)
+[Ask on WhatsApp](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20a%20quote%20for%20Premier%20Annual.) [Inquiry form](https://thinkbigtw.com/en/enterprise/start/)
 
 ---
 
@@ -1535,7 +1535,7 @@ Price on request. We confirm the total, taxes and any renewal fee in writing bef
 
 - Not included: Hardware and cloud model usage fees (billed separately by the provider when you choose a cloud model).
 
-[Contact via LINE](https://lin.ee/n5KW430)
+[Ask on WhatsApp](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20a%20quote%20for%20Dual%20Agent.) [Inquiry form](https://thinkbigtw.com/en/enterprise/start/)
 
 ## What people use AI for most
 
@@ -1603,7 +1603,7 @@ During remote installation, we may see data on your screen. Commands and their o
 
 If it's legal and you can think of it, we'll do our best to build it. For anything beyond the plan's scope, we'll walk you through feasibility and cost during the consultation.
 
-[Contact via LINE](https://lin.ee/n5KW430)
+[Ask on WhatsApp](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20a%20quote%20for%20Dual%20Agent.) [Inquiry form](https://thinkbigtw.com/en/enterprise/start/)
 
 ---
 
@@ -2534,7 +2534,7 @@ URL: https://thinkbigtw.com/en/guides/ai-agents/
 
 # What AI Agents Are There? Will New AI Agents Replace the Lobster? | 2026 Overview | Think BIG
 
-[Home](https://thinkbigtw.com/en/) / [Guides](https://thinkbigtw.com/guides/) / AI Agents
+[Home](https://thinkbigtw.com/en/) / [Guides](https://thinkbigtw.com/en/guides/) / AI Agents
 
 AI Agent Overview · 2026
 
@@ -2640,7 +2640,7 @@ Data verified: 2026-11-24. Prices are from official brand websites, shown in ori
 
 - Available in Taiwan : Yes (self-install). [Official]
 
-- Source : [OpenClaw documentation](https://docs.openclaw.ai/), verified 2026-11-24. → [Installation guide (中)](https://thinkbigtw.com/guides/openclaw-daizhuang/)
+- Source : [OpenClaw documentation](https://docs.openclaw.ai/), verified 2026-11-24. → [Installation guide (中)](https://thinkbigtw.com/en/guides/openclaw-daizhuang/)
 
 ### Hermes Agent (Open-source)
 
@@ -2800,7 +2800,7 @@ From on-premises deployment and data sovereignty to scenario acceptance — cons
 
 This glossary is organized around our deployment process, governance documentation, and personal plans — use it to align terms when evaluating services.
 
-Further reading: [TB FRAME (our four-stage deployment method: Assess, Build, Validate, Operate)  deployment process](https://thinkbigtw.com/enterprise/process/), [data governance](https://thinkbigtw.com/trust/), [acceptance framework](https://thinkbigtw.com/en/guides/ai-acceptance/), [personal plans](https://thinkbigtw.com/en/pricing/).
+Further reading: [TB FRAME (our four-stage deployment method: Assess, Build, Validate, Operate)  deployment process](https://thinkbigtw.com/en/enterprise/process/), [data governance](https://thinkbigtw.com/trust/), [acceptance framework](https://thinkbigtw.com/en/guides/ai-acceptance/), [personal plans](https://thinkbigtw.com/en/pricing/).
 
 ## AI and Collaboration
 
@@ -2916,7 +2916,7 @@ This design principle is used in the Think BIG personal skill package. The local
 
 Retrieval-Augmented Generation: first retrieving relevant knowledge, then providing it to the model as the basis for its response.
 
-When evaluating enterprise knowledge Q&A, Think BIG first confirms data sources, authorization, and answer traceability. The actual architecture is confirmed per requirements. [Learn more about RAG data preparation and acceptance](https://thinkbigtw.com/enterprise/rag/).
+When evaluating enterprise knowledge Q&A, Think BIG first confirms data sources, authorization, and answer traceability. The actual architecture is confirmed per requirements. [Learn more about RAG data preparation and acceptance](https://thinkbigtw.com/en/enterprise/rag/).
 
 ### Skill
 
@@ -3727,19 +3727,19 @@ On-premises does not mean every connection stays on the machine.  If cloud model
 
 Bring internal knowledge together so teams find the right information faster and make better decisions.
 
-[Enterprise knowledge use cases (Chinese) →](https://thinkbigtw.com/enterprise/rag/)
+[Enterprise knowledge use cases →](https://thinkbigtw.com/en/enterprise/rag/)
 
 ### Sales and operations
 
 From market and customer to operating data, help teams see what matters and act on it.
 
-[Explore AI departments (Chinese) →](https://thinkbigtw.com/enterprise/departments/)
+[Explore AI departments →](https://thinkbigtw.com/en/enterprise/departments/)
 
 ### Workflow automation
 
 Connect tools and workflows, cut repetitive work, and let people focus on higher-value work.
 
-[See the deployment process (Chinese) →](https://thinkbigtw.com/enterprise/process/)
+[See the deployment process →](https://thinkbigtw.com/en/enterprise/process/)
 
 02 / TRY IT YOURSELF
 
@@ -3783,7 +3783,7 @@ Check foot traffic and operating conditions first, then decide on the fix.
 ## Every step,
 with a reason.
 
-[Meet TB FRAME (Chinese) →](https://thinkbigtw.com/enterprise/process/)
+[Meet TB FRAME →](https://thinkbigtw.com/en/enterprise/process/)
 
 - 01
 
@@ -3844,14 +3844,14 @@ Industry insights on AI deployment (Think BIG NEWS) and a Q&A reference library.
 
 Written from real deployment experience — one piece per issue. Covering the problems behind the tools, lessons learned, and the questions you should ask before deploying.
 
-Read insights →](https://thinkbigtw.com/library/news/)
+Read insights →](https://thinkbigtw.com/en/news/)
 [Q&A Library
 
 ## Q&A Reference Library
 
 Correct answers organized into individual Q&A entries that AI can find and cite. Each entry has a clear source and is verifiable.
 
-Browse Q&A →](https://thinkbigtw.com/library/qa/)
+Browse Q&A →](https://thinkbigtw.com/en/qa/)
 
 ---
 
@@ -6209,7 +6209,7 @@ October 3, 2026 · AI Agent Deployment
 
 Most AI Agent abandonment has nothing to do with the tool itself. It comes down to three things nobody confirmed at the start: can you switch models, who owns the data, and can you predict the monthly cost?](https://thinkbigtw.com/en/news/lobster-hermes-abandonment-20261003/)
 
-This edition is also available in [Traditional Chinese (繁中版)](https://thinkbigtw.com/library/news/).
+This edition is also available in [Traditional Chinese (繁中版)](https://thinkbigtw.com/en/news/).
 
 ---
 
@@ -8269,7 +8269,7 @@ Integrates cloud model APIs using your corporate accounts and authorisation poli
 Quote on request
 
 [Schedule a requirements interview on WhatsApp](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20to%20schedule%20a%20requirements%20interview%20for%20enterprise%20AI%20deployment.)
-[See enterprise deployment details →](https://thinkbigtw.com/enterprise/)
+[See enterprise deployment details →](https://thinkbigtw.com/en/enterprise/)
 
 Enterprise 2 · On-Premises
 
@@ -8288,7 +8288,7 @@ Deploys local AI models and AI Agents on company-designated hardware, with acces
 Quote on request
 
 [Schedule a requirements interview on WhatsApp](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20to%20schedule%20a%20requirements%20interview%20for%20enterprise%20AI%20deployment.)
-[See enterprise deployment details →](https://thinkbigtw.com/enterprise/)
+[See enterprise deployment details →](https://thinkbigtw.com/en/enterprise/)
 
 Enterprise plans are contract-based. Final quotes are issued after a requirements interview. Full RAG knowledge-base builds are project-quoted separately and also go through the enterprise inquiry process.
 
@@ -8332,7 +8332,7 @@ Personal plans are listed separately with installation options, AI Agent configu
 
 [See the annual plans →](https://thinkbigtw.com/en/pricing/personal/#tier3)
 
-← [Back to Plans and Pricing](https://thinkbigtw.com/en/pricing/)  ·  [Enterprise AI deployment overview (Chinese)](https://thinkbigtw.com/enterprise/)
+← [Back to Plans and Pricing](https://thinkbigtw.com/en/pricing/)  ·  [Enterprise AI deployment overview](https://thinkbigtw.com/en/enterprise/)
 
 ---
 
@@ -8361,7 +8361,7 @@ Priced to requirements  · On-premises or cloud
 
 - Process: requirements interview → quote → contract → deployment
 
-[Book an interview →](https://thinkbigtw.com/en/enterprise/start/)
+[Ask on WhatsApp](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20a%20quote%20for%20enterprise%20services.) [Inquiry form](https://thinkbigtw.com/en/enterprise/start/)
 
 Personal plans
 
@@ -8405,7 +8405,7 @@ The most common way an AI assistant fails: installed, used for a month, then lef
 
 Names and plan scope only. For a detailed comparison, open each path's comparison table.
 
-### Business use → [View plans (Chinese)](https://thinkbigtw.com/enterprise/)
+### Business use → [View plans](https://thinkbigtw.com/en/enterprise/)
 
 - Cloud-Assisted
 
@@ -8419,7 +8419,7 @@ Priced to requirements
 
 Priced to requirements
 
-### Personal use → [View comparison table (Chinese)](https://thinkbigtw.com/pricing/personal/)
+### Personal use → [View comparison table](https://thinkbigtw.com/en/pricing/personal/)
 
 - Personal Plan 1 | Single Agent
 
@@ -8439,7 +8439,7 @@ On request
 
 On request
 
-[Contact us](https://thinkbigtw.com/en/contact/)
+[Ask on WhatsApp](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20a%20quote%20for%20AI%20Agent%20services.) [Inquiry form](https://thinkbigtw.com/en/enterprise/start/)
 
 ## Which computer can run a local model?
 
@@ -8471,11 +8471,11 @@ Who it's for / rules
 How to order
 Skill pack: 10 / 20 / 40 skills
 For people who already have OpenClaw or Hermes installed. Added skills carry no monthly fee. Discuss your needs before ordering.
-[Skill pack page (Chinese)](https://thinkbigtw.com/skill-pack/)
+[Skill pack page](https://thinkbigtw.com/en/skill-pack/)
 
 Skill pack: 120 skills
 Top skill pack tier, for OpenClaw or Hermes. Excludes the collaboration room and coding agent integration.
-[Skill pack page (Chinese)](https://thinkbigtw.com/skill-pack/)
+[Skill pack page](https://thinkbigtw.com/en/skill-pack/)
 
 System health check & repair
 After-sales maintenance for non-annual customers (Personal Plan 1 / 2). Annual plan customers already have maintenance included.
@@ -8558,7 +8558,7 @@ On request
 Cross-session persistent memory + full personal skill pack; same price, choose one
 [Ask on WhatsApp →](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20to%20ask%20about%20the%20Single%20Agent%20%28Hermes%29.)
 
-[Contact via LINE](https://lin.ee/n5KW430)
+[Ask on WhatsApp](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20a%20quote%20for%20Single%20Agent.) [Inquiry form](https://thinkbigtw.com/en/enterprise/start/)
 
 No monthly fee. No maintenance commitment. Both individuals and businesses may use it for their own work; for shared use by several people, building a knowledge base from company data, or installing for third parties or reselling, please choose the Enterprise plan. Full refund if installation cannot be completed due to a technical issue on our side.
 
@@ -8576,7 +8576,7 @@ On request
 OpenClaw + Hermes MCP memory sync; cross-Agent collaboration meeting room (exclusive to this plan); custom skill count based on consultation; remote installation + tutorial videos + 7-day technical consultation after installation
 [See Dual Agent page →](https://thinkbigtw.com/en/dual-agent/)
 
-[Contact via LINE](https://lin.ee/n5KW430)
+[Ask on WhatsApp](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20a%20quote%20for%20Dual%20Agent.) [Inquiry form](https://thinkbigtw.com/en/enterprise/start/)
 
 AnyDesk / DeskIn remote installation. No annual operations commitment. If you want someone to maintain it long-term after setup, see Plan 3 or add the System Health Check & Repair service.
 
@@ -8600,7 +8600,7 @@ On request
 Hermes × OpenClaw × Claude Code multi-Agent architecture, multi-department coverage, CRM / cloud storage / Google Workspace integration
 [See Flagship Annual →](https://thinkbigtw.com/en/annual-flagship/)
 
-[Contact via LINE](https://lin.ee/n5KW430)
+[Ask on WhatsApp](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20a%20quote%20for%20annual%20plans.) [Inquiry form](https://thinkbigtw.com/en/enterprise/start/)
 
 Process: place inquiry → requirements interview → remote installation → annual plan starts. Renewal is optional in subsequent years and includes weekly maintenance + 48-hour repair SLA.
 
@@ -8624,7 +8624,7 @@ SLA — — 48-hour repair SLA
 
 Renewal — — Optional in subsequent years
 
-CTA [Ask on WhatsApp](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20to%20ask%20about%20the%20Single%20Agent.) [Dual Agent page](https://thinkbigtw.com/en/dual-agent/) [Premier Annual](https://thinkbigtw.com/en/annual-pro/) / [Flagship Annual](https://thinkbigtw.com/en/annual-flagship/)
+CTA [Ask on WhatsApp](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20to%20ask%20about%20the%20Single%20Agent.) [Inquiry form](https://thinkbigtw.com/en/enterprise/start/) [Dual Agent page](https://thinkbigtw.com/en/dual-agent/) [Premier Annual](https://thinkbigtw.com/en/annual-pro/) / [Flagship Annual](https://thinkbigtw.com/en/annual-flagship/)
 
 Every plan includes a narrated tutorial video made for your setup and a PDF user manual, with a "Follow us" page at the end.
 
@@ -9036,7 +9036,7 @@ Sources (links checked 2026-11-21)
 
 This page summarises public research and official materials for parents. It is not medical or legal advice and does not promise any learning result. Brand information comes from the brand's public pages and may change.
 
-Q&A Library 　·　[Library home](https://thinkbigtw.com/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
+Q&A Library 　·　[Library home](https://thinkbigtw.com/en/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
 
 ---
 
@@ -9117,7 +9117,7 @@ Think BIG (Think BIG Make it Real CO., LTD.) is an enterprise AI Agent deploymen
 
 - Traceable test records, retested after changes : test conditions, configuration, input scope, and expected and actual results are recorded; after model, data, or permission changes, the related cases are verified again.
 
-See [AI Agent acceptance framework](https://thinkbigtw.com/guides/ai-acceptance/) and [RAG knowledge Q&A](https://thinkbigtw.com/enterprise/rag/).
+See [AI Agent acceptance framework](https://thinkbigtw.com/en/guides/ai-acceptance/) and [RAG knowledge Q&A](https://thinkbigtw.com/en/enterprise/rag/).
 
 The actual scope of Think BIG's services follows what both parties confirm.
 
@@ -9133,9 +9133,9 @@ Sources (checked 2026-10-19)
 
 - OWASP, LLM01:2025 Prompt Injection (adversarial testing and attack simulation): [genai.owasp.org](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
 
-- Think BIG, AI Agent acceptance framework: [thinkbigtw.com](https://thinkbigtw.com/guides/ai-acceptance/)
+- Think BIG, AI Agent acceptance framework: [thinkbigtw.com](https://thinkbigtw.com/en/guides/ai-acceptance/)
 
-- Think BIG, RAG knowledge Q&A (verifying RAG answers): [thinkbigtw.com](https://thinkbigtw.com/enterprise/rag/)
+- Think BIG, RAG knowledge Q&A (verifying RAG answers): [thinkbigtw.com](https://thinkbigtw.com/en/enterprise/rag/)
 
 This article summarizes public official documents, laws, and security standards to help companies evaluate AI adoption. It is not legal advice. For Taiwan law, the latest text on the Laws & Regulations Database prevails; external documents, prices, and specifications follow their original sources. The actual scope of Think BIG’s services depends on what both parties confirm.
 
@@ -9234,7 +9234,7 @@ Think BIG (Think BIG Make it Real CO., LTD.) is an enterprise AI Agent deploymen
 
 - Permission changes recorded : adding or adjusting permissions leaves a change record, and the data and permission list covers sources, storage locations, read/write scope, external services, and approvers.
 
-See [Trust](https://thinkbigtw.com/trust/) and [On-premises AI and data sovereignty](https://thinkbigtw.com/guides/local-ai-data/).
+See [Trust](https://thinkbigtw.com/trust/) and [On-premises AI and data sovereignty](https://thinkbigtw.com/en/guides/local-ai-data/).
 
 The actual scope of Think BIG's services follows what both parties confirm.
 
@@ -9541,7 +9541,7 @@ Think BIG (Think BIG Make it Real CO., LTD.) is an enterprise AI Agent deploymen
 
 - Pre-delivery security review : before each system is delivered, its code and configuration go through a security review that includes confirming keys are not exposed; if it does not pass, it is not delivered.
 
-See [FAQ](https://thinkbigtw.com/faq/) and [Trust](https://thinkbigtw.com/trust/).
+See [FAQ](https://thinkbigtw.com/en/faq/) and [Trust](https://thinkbigtw.com/trust/).
 
 The actual scope of Think BIG's services follows what both parties confirm.
 
@@ -9641,7 +9641,7 @@ Think BIG (Think BIG Make it Real CO., LTD.) is an enterprise AI Agent deploymen
 
 - Pre-delivery security review : before each system is delivered, its code and configuration go through a security review; if it does not pass, it is not delivered.
 
-See [On-premises AI and data sovereignty](https://thinkbigtw.com/guides/local-ai-data/) and [Trust](https://thinkbigtw.com/trust/).
+See [On-premises AI and data sovereignty](https://thinkbigtw.com/en/guides/local-ai-data/) and [Trust](https://thinkbigtw.com/trust/).
 
 The actual scope of Think BIG's services follows what both parties confirm.
 
@@ -9657,7 +9657,7 @@ Sources (checked 2026-10-24)
 
 - NIST AI 100-1, Artificial Intelligence Risk Management Framework (AI RMF 1.0) (GOVERN 4.3, MANAGE 4.1): [nvlpubs.nist.gov](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf)
 
-- Think BIG, On-premises AI and data sovereignty (data-flow list including logs and backups): [thinkbigtw.com](https://thinkbigtw.com/guides/local-ai-data/)
+- Think BIG, On-premises AI and data sovereignty (data-flow list including logs and backups): [thinkbigtw.com](https://thinkbigtw.com/en/guides/local-ai-data/)
 
 This article summarizes public official documents, laws, and security standards to help companies evaluate AI adoption. It is not legal advice. For Taiwan law, the latest text on the Laws & Regulations Database prevails; external documents, prices, and specifications follow their original sources. The actual scope of Think BIG’s services depends on what both parties confirm.
 
@@ -10255,7 +10255,7 @@ Think BIG helps companies deploy AI Agents in their own environments. Running on
 
 - Verify work with evidence : Completion criteria require corresponding change records and verification results, with maintenance and handover responsibilities defined.
 
-See [Trust](https://thinkbigtw.com/trust/) and [Local AI and data sovereignty](https://thinkbigtw.com/guides/local-ai-data/).
+See [Trust](https://thinkbigtw.com/trust/) and [Local AI and data sovereignty](https://thinkbigtw.com/en/guides/local-ai-data/).
 
 The actual scope of Think BIG’s services follows what both parties confirm.
 
@@ -10374,7 +10374,7 @@ Sources (checked 2026-10-26)
 
 - OWASP, LLM06:2025 Excessive Agency: [genai.owasp.org](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)
 
-- Think BIG, 地端 AI 與資料主權: [thinkbigtw.com](https://thinkbigtw.com/guides/local-ai-data/)
+- Think BIG, 地端 AI 與資料主權: [thinkbigtw.com](https://thinkbigtw.com/en/guides/local-ai-data/)
 
 - Think BIG, 資安與治理 / Trust: [thinkbigtw.com](https://thinkbigtw.com/trust/)
 
@@ -10622,7 +10622,7 @@ Sources (links checked 2026-11-12)
 
 This page summarises public research and official materials for parents. It is not medical or legal advice and does not promise any learning result. Brand information comes from the brand's public pages and may change.
 
-Q&A Library 　·　[Library home](https://thinkbigtw.com/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
+Q&A Library 　·　[Library home](https://thinkbigtw.com/en/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
 
 ---
 
@@ -10705,7 +10705,7 @@ Think BIG (Think BIG Make it Real CO., LTD.) is an enterprise AI Agent deploymen
 
 - Exit procedures agreed upfront : custody of accounts, configuration, data, and logs, and the handover, retention, and deletion procedures at the end of service, are defined in advance.
 
-See [On-premises AI and data sovereignty](https://thinkbigtw.com/guides/local-ai-data/).
+See [On-premises AI and data sovereignty](https://thinkbigtw.com/en/guides/local-ai-data/).
 
 The actual scope of Think BIG's services follows what both parties confirm.
 
@@ -10723,7 +10723,7 @@ Sources (checked 2026-10-24)
 
 - NIST AI 600-1, Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile (value chain and component integration): [nvlpubs.nist.gov](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf)
 
-- Think BIG, On-premises AI and data sovereignty (confirming processing, retention, and training use; exit procedures): [thinkbigtw.com](https://thinkbigtw.com/guides/local-ai-data/)
+- Think BIG, On-premises AI and data sovereignty (confirming processing, retention, and training use; exit procedures): [thinkbigtw.com](https://thinkbigtw.com/en/guides/local-ai-data/)
 
 This article summarizes public official documents, laws, and security standards to help companies evaluate AI adoption. It is not legal advice. For Taiwan law, the latest text on the Laws & Regulations Database prevails; external documents, prices, and specifications follow their original sources. The actual scope of Think BIG’s services depends on what both parties confirm.
 
@@ -10791,7 +10791,7 @@ Sources (links checked 2026-11-12)
 
 This page summarises public research and official materials for parents. It is not medical or legal advice and does not promise any learning result. Brand information comes from the brand's public pages and may change.
 
-Q&A Library 　·　[Library home](https://thinkbigtw.com/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
+Q&A Library 　·　[Library home](https://thinkbigtw.com/en/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
 
 ---
 
@@ -10852,7 +10852,7 @@ Sources (links checked 2026-11-12)
 
 This page summarises public research and official materials for parents. It is not medical or legal advice and does not promise any learning result. Brand information comes from the brand's public pages and may change.
 
-Q&A Library 　·　[Library home](https://thinkbigtw.com/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
+Q&A Library 　·　[Library home](https://thinkbigtw.com/en/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
 
 ---
 
@@ -10891,7 +10891,7 @@ Count it within total daily screen time.  A learning app is screen time; count i
 
 1. Use it together and talk about it.  Afterwards ask what your child learned, bringing it back into conversation (see [practising speaking at home](https://thinkbigtw.com/en/qa/practice-speaking-at-home/)).
 
-2. Short, regular sessions.  For how long to practise each day see [how long should children practise Mandarin daily](https://thinkbigtw.com/en/qa/daily-practice-spaced-review/); for screen time under 5 see [screen time under 5 (Chinese)](https://thinkbigtw.com/library/qa/screen-time-under-5/).
+2. Short, regular sessions.  For how long to practise each day see [how long should children practise Mandarin daily](https://thinkbigtw.com/en/qa/daily-practice-spaced-review/); for screen time under 5 see [screen time under 5](https://thinkbigtw.com/en/qa/screen-time-under-5/).
 
 3. For ages 5 and up, parents decide based on the child.  Schedule a learning app after the child has had sleep, activity and face-to-face time. If you are concerned about your child's development, consult a child-development professional.
 
@@ -10915,7 +10915,7 @@ Sources (links checked 2026-11-12)
 
 This page summarises public research and official materials for parents. It is not medical or legal advice and does not promise any learning result. Brand information comes from the brand's public pages and may change.
 
-Q&A Library 　·　[Library home](https://thinkbigtw.com/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
+Q&A Library 　·　[Library home](https://thinkbigtw.com/en/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
 
 ---
 
@@ -11079,7 +11079,7 @@ Sources (links checked 2026-11-09)
 
 Demo audio is AI-generated speech; the BearSay Mandarin characters are AI-generated images.
 
-Q&A Library 　·　[Library](https://thinkbigtw.com/library/)Think BIG, Make it Real!　大想成業有限公司
+Q&A Library 　·　[Library](https://thinkbigtw.com/en/library/)Think BIG, Make it Real!　大想成業有限公司
 
 ---
 
@@ -11207,7 +11207,7 @@ Sources (links checked 2026-11-09)
 
 This page summarises public research and official materials for parents. It is not medical or legal advice and does not promise any learning result. Brand information comes from the brand's public pages and may change.
 
-Q&A Library 　·　[Library home](https://thinkbigtw.com/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
+Q&A Library 　·　[Library home](https://thinkbigtw.com/en/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
 
 ---
 
@@ -11388,7 +11388,7 @@ Sources (links checked 2026-11-12)
 
 This page summarises public research and official materials for parents. It is not medical or legal advice and does not promise any learning result. Brand information comes from the brand's public pages and may change.
 
-Q&A Library 　·　[Library home](https://thinkbigtw.com/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
+Q&A Library 　·　[Library home](https://thinkbigtw.com/en/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
 
 ---
 
@@ -11453,7 +11453,7 @@ Sources (links checked 2026-11-12)
 
 This page summarises public research and official materials for parents. It is not medical or legal advice and does not promise any learning result. Brand information comes from the brand's public pages and may change.
 
-Q&A Library 　·　[Library home](https://thinkbigtw.com/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
+Q&A Library 　·　[Library home](https://thinkbigtw.com/en/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
 
 ---
 
@@ -11516,7 +11516,7 @@ Sources (links checked 2026-11-12)
 
 This page summarises public research and official materials for parents. It is not medical or legal advice and does not promise any learning result. Brand information comes from the brand's public pages and may change.
 
-Q&A Library 　·　[Library home](https://thinkbigtw.com/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
+Q&A Library 　·　[Library home](https://thinkbigtw.com/en/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
 
 ---
 
@@ -11583,7 +11583,7 @@ Think BIG helps companies deploy AI Agents in their own environments. Running on
 
 - Verify work with evidence : Completion criteria require corresponding change records and verification results, with maintenance and handover responsibilities defined.
 
-See [Trust](https://thinkbigtw.com/trust/) and [Local AI and data sovereignty](https://thinkbigtw.com/guides/local-ai-data/).
+See [Trust](https://thinkbigtw.com/trust/) and [Local AI and data sovereignty](https://thinkbigtw.com/en/guides/local-ai-data/).
 
 The actual scope of Think BIG’s services follows what both parties confirm.
 
@@ -11664,7 +11664,7 @@ Sources (links checked 2026-11-09)
 
 This page summarises public research and official materials for parents. It is not medical or legal advice and does not promise any learning result. Brand information comes from the brand's public pages and may change.
 
-Q&A Library 　·　[Library home](https://thinkbigtw.com/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
+Q&A Library 　·　[Library home](https://thinkbigtw.com/en/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
 
 ---
 
@@ -11735,7 +11735,7 @@ Think BIG helps companies deploy AI Agents in their own environments. Running on
 
 - Set permissions for the task : Define read and write access using least privilege. A designated person decides on external sending, spending, and changes to production systems.
 
-See [Trust](https://thinkbigtw.com/trust/) and [Local AI and data sovereignty](https://thinkbigtw.com/guides/local-ai-data/).
+See [Trust](https://thinkbigtw.com/trust/) and [Local AI and data sovereignty](https://thinkbigtw.com/en/guides/local-ai-data/).
 
 The actual scope of Think BIG’s services follows what both parties confirm.
 
@@ -11753,7 +11753,7 @@ Sources (checked 2026-10-26)
 
 - Think BIG, Trust and AI Governance: [thinkbigtw.com](https://thinkbigtw.com/trust/)
 
-- Think BIG, Local AI and Data Sovereignty: [thinkbigtw.com](https://thinkbigtw.com/guides/local-ai-data/)
+- Think BIG, Local AI and Data Sovereignty: [thinkbigtw.com](https://thinkbigtw.com/en/guides/local-ai-data/)
 
 This article summarizes public official documents, laws, and security standards to help companies evaluate AI adoption. It is not legal advice. For Taiwan law, the latest text on the Laws & Regulations Database prevails; external documents, prices, and specifications follow their original sources. The actual scope of Think BIG’s services depends on what both parties confirm.
 
@@ -11837,7 +11837,7 @@ Think BIG (Think BIG Make it Real CO., LTD.) is an enterprise AI Agent deploymen
 
 - Permissions enforced at retrieval : permissions must be enforced when content is retrieved, not only by writing "do not disclose" in a prompt.
 
-See [On-premises AI and data sovereignty](https://thinkbigtw.com/guides/local-ai-data/) and [RAG knowledge Q&A](https://thinkbigtw.com/enterprise/rag/).
+See [On-premises AI and data sovereignty](https://thinkbigtw.com/en/guides/local-ai-data/) and [RAG knowledge Q&A](https://thinkbigtw.com/en/enterprise/rag/).
 
 The actual scope of Think BIG's services follows what both parties confirm.
 
@@ -11855,7 +11855,7 @@ Sources (checked 2026-10-24)
 
 - OWASP LLM02:2025 Sensitive Information Disclosure: [genai.owasp.org](https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/)
 
-- Think BIG, RAG knowledge Q&A (document preparation and permissions at retrieval): [thinkbigtw.com](https://thinkbigtw.com/enterprise/rag/)
+- Think BIG, RAG knowledge Q&A (document preparation and permissions at retrieval): [thinkbigtw.com](https://thinkbigtw.com/en/enterprise/rag/)
 
 This article summarizes public official documents, laws, and security standards to help companies evaluate AI adoption. It is not legal advice. For Taiwan law, the latest text on the Laws & Regulations Database prevails; external documents, prices, and specifications follow their original sources. The actual scope of Think BIG’s services depends on what both parties confirm.
 
@@ -12140,7 +12140,7 @@ Think BIG (Think BIG Make it Real CO., LTD.) is an enterprise AI Agent deploymen
 
 - Pre-delivery security review : before each system is delivered, its code and configuration go through a security review; if it does not pass, it is not delivered. No one can promise perfect security; what we do is review, one gate at a time.
 
-See [Enterprise](https://thinkbigtw.com/enterprise/) and [Trust](https://thinkbigtw.com/trust/). To sort out which data AI may use in your company, start with our [self-assessment](https://thinkbigtw.com/en/enterprise/start/). Our [free Wednesday seminar in Mandarin](https://thinkbigtw.com/en/seminar/) covers how people and AI divide the work.
+See [Enterprise](https://thinkbigtw.com/en/enterprise/) and [Trust](https://thinkbigtw.com/trust/). To sort out which data AI may use in your company, start with our [self-assessment](https://thinkbigtw.com/en/enterprise/start/). Our [free Wednesday seminar in Mandarin](https://thinkbigtw.com/en/seminar/) covers how people and AI divide the work.
 
 The actual scope of Think BIG's services follows what both parties confirm.
 
@@ -12308,7 +12308,7 @@ Think BIG helps companies deploy AI Agents in their own environments. Running on
 
 - Verify work with evidence : Completion criteria require corresponding change records and verification results, with maintenance and handover responsibilities defined.
 
-See [Trust](https://thinkbigtw.com/trust/) and [Local AI and data sovereignty](https://thinkbigtw.com/guides/local-ai-data/).
+See [Trust](https://thinkbigtw.com/trust/) and [Local AI and data sovereignty](https://thinkbigtw.com/en/guides/local-ai-data/).
 
 The actual scope of Think BIG’s services follows what both parties confirm.
 
@@ -12324,7 +12324,7 @@ Sources (checked 2026-10-26)
 
 - Think BIG, Trust and AI Governance: [thinkbigtw.com](https://thinkbigtw.com/trust/)
 
-- Think BIG, Local AI and Data Sovereignty: [thinkbigtw.com](https://thinkbigtw.com/guides/local-ai-data/)
+- Think BIG, Local AI and Data Sovereignty: [thinkbigtw.com](https://thinkbigtw.com/en/guides/local-ai-data/)
 
 This article summarizes public official documents, laws, and security standards to help companies evaluate AI adoption. It is not legal advice. For Taiwan law, the latest text on the Laws & Regulations Database prevails; external documents, prices, and specifications follow their original sources. The actual scope of Think BIG’s services depends on what both parties confirm.
 
@@ -12455,7 +12455,7 @@ Think BIG helps companies deploy AI Agents in their own environments. Running on
 
 - Review third-party components : Third-party packages are reviewed for source and licensing, pinned, and kept off automatic updates. Keys are stored in access-protected configuration files and are not shared in chat.
 
-See [Trust](https://thinkbigtw.com/trust/) and [Local AI and data sovereignty](https://thinkbigtw.com/guides/local-ai-data/).
+See [Trust](https://thinkbigtw.com/trust/) and [Local AI and data sovereignty](https://thinkbigtw.com/en/guides/local-ai-data/).
 
 The actual scope of Think BIG’s services follows what both parties confirm.
 
@@ -12545,7 +12545,7 @@ Sources (links checked 2026-11-21)
 
 This page summarises public research and official materials for parents. It is not medical or legal advice and does not promise any learning result. Brand information comes from the brand's public pages and may change.
 
-Q&A Library 　·　[Library home](https://thinkbigtw.com/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
+Q&A Library 　·　[Library home](https://thinkbigtw.com/en/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
 
 ---
 
@@ -13610,7 +13610,7 @@ Sources (checked 2026-10-26)
 
 - Microsoft, Retrieval-augmented generation in Azure AI Search: [learn.microsoft.com](https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview)
 
-- Think BIG, 地端 AI 與資料主權: [thinkbigtw.com](https://thinkbigtw.com/guides/local-ai-data/)
+- Think BIG, 地端 AI 與資料主權: [thinkbigtw.com](https://thinkbigtw.com/en/guides/local-ai-data/)
 
 - Think BIG, 資安與治理 / Trust: [thinkbigtw.com](https://thinkbigtw.com/trust/)
 
@@ -13647,7 +13647,7 @@ Instagram's Help Center says most countries and regions require users to be at l
 
 2. Do not misstate a child's age to open an account.  It breaks the platform's rules and the account may be deleted.
 
-3. Count it as screen time.  Short videos are screen time; for limits see [screen time under 5 (Chinese)](https://thinkbigtw.com/library/qa/screen-time-under-5/), and for pairing videos with other practice see [can children learn Mandarin from videos](https://thinkbigtw.com/en/qa/learn-language-from-video/).
+3. Count it as screen time.  Short videos are screen time; for limits see [screen time under 5](https://thinkbigtw.com/en/qa/screen-time-under-5/), and for pairing videos with other practice see [can children learn Mandarin from videos](https://thinkbigtw.com/en/qa/learn-language-from-video/).
 
 The daily word is one way to meet Taiwan Mandarin. It does not replace talking with real people and does not guarantee any learning result.
 
@@ -13671,7 +13671,7 @@ Sources (links checked 2026-11-12)
 
 This page summarises public research and official materials for parents. It is not medical or legal advice and does not promise any learning result. Brand information comes from the brand's public pages and may change.
 
-Q&A Library 　·　[Library home](https://thinkbigtw.com/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
+Q&A Library 　·　[Library home](https://thinkbigtw.com/en/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
 
 ---
 
@@ -13735,7 +13735,7 @@ Think BIG (Think BIG Make it Real CO., LTD.) is an enterprise AI Agent deploymen
 
 - Pre-delivery security review : before each system is delivered, its code and configuration go through a security review; if it does not pass, it is not delivered.
 
-See [RAG knowledge Q&A](https://thinkbigtw.com/enterprise/rag/) and [AI Agent acceptance framework](https://thinkbigtw.com/guides/ai-acceptance/).
+See [RAG knowledge Q&A](https://thinkbigtw.com/en/enterprise/rag/) and [AI Agent acceptance framework](https://thinkbigtw.com/en/guides/ai-acceptance/).
 
 The actual scope of Think BIG's services follows what both parties confirm.
 
@@ -13751,7 +13751,7 @@ Sources (checked 2026-10-19)
 
 - OpenAI gpt-oss-120b model card (reasoning levels low/medium/high): [huggingface.co](https://huggingface.co/openai/gpt-oss-120b)
 
-- Think BIG, RAG knowledge Q&A (how to verify RAG answers): [thinkbigtw.com](https://thinkbigtw.com/enterprise/rag/)
+- Think BIG, RAG knowledge Q&A (how to verify RAG answers): [thinkbigtw.com](https://thinkbigtw.com/en/enterprise/rag/)
 
 This article summarizes public official documents, laws, and security standards to help companies evaluate AI adoption. It is not legal advice. For Taiwan law, the latest text on the Laws & Regulations Database prevails; external documents, prices, and specifications follow their original sources. The actual scope of Think BIG’s services depends on what both parties confirm.
 
@@ -13827,7 +13827,7 @@ Sources (links checked 2026-11-12)
 
 This page summarises public research and official materials for parents. It is not medical or legal advice and does not promise any learning result. Brand information comes from the brand's public pages and may change.
 
-Q&A Library 　·　[Library home](https://thinkbigtw.com/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
+Q&A Library 　·　[Library home](https://thinkbigtw.com/en/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
 
 ---
 
@@ -13898,7 +13898,7 @@ Sources (links checked 2026-11-09)
 
 This page summarises public research and official materials for parents. It is not medical or legal advice and does not promise any learning result. Brand information comes from the brand's public pages and may change.
 
-Q&A Library 　·　[Library home](https://thinkbigtw.com/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
+Q&A Library 　·　[Library home](https://thinkbigtw.com/en/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
 
 ---
 
@@ -13959,7 +13959,7 @@ Sources (links checked 2026-11-21)
 
 This page summarises public research and official materials for parents. It is not medical or legal advice and does not promise any learning result. Brand information comes from the brand's public pages and may change.
 
-Q&A Library 　·　[Library home](https://thinkbigtw.com/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
+Q&A Library 　·　[Library home](https://thinkbigtw.com/en/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
 
 ---
 
@@ -14102,7 +14102,7 @@ Age matters.  The younger the child, the more they need someone responding. For 
 
 They measured specific skills.  One measured infants' sound discrimination and the other verb learning. Neither equals overall Mandarin ability.
 
-Screen time still has limits.  The World Health Organization's 2019 guidelines say screen time is not recommended for infants under 1 or for 1-year-olds, and that for ages 2 and above sedentary screen time should be no more than 1 hour a day, with less being better. ([WHO, 2019](https://www.who.int/publications/i/item/9789241550536)) More in [screen time under 5 (Chinese)](https://thinkbigtw.com/library/qa/screen-time-under-5/).
+Screen time still has limits.  The World Health Organization's 2019 guidelines say screen time is not recommended for infants under 1 or for 1-year-olds, and that for ages 2 and above sedentary screen time should be no more than 1 hour a day, with less being better. ([WHO, 2019](https://www.who.int/publications/i/item/9789241550536)) More in [screen time under 5](https://thinkbigtw.com/en/qa/screen-time-under-5/).
 
 ## 3. How parents can combine them
 
@@ -14138,7 +14138,7 @@ Sources (links checked 2026-11-09)
 
 This page summarises public research and official materials for parents. It is not medical or legal advice and does not promise any learning result. Brand information comes from the brand's public pages and may change.
 
-Q&A Library 　·　[Library home](https://thinkbigtw.com/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
+Q&A Library 　·　[Library home](https://thinkbigtw.com/en/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
 
 ---
 
@@ -14213,7 +14213,7 @@ Think BIG (Think BIG Make it Real CO., LTD.) is an enterprise AI Agent deploymen
 
 - Pinned versions, no automatic updates : third-party packages are reviewed for source and license, pinned, and not auto-updated. Each system goes through a security review before delivery; if it does not pass, it is not delivered.
 
-See [On-premises AI and data sovereignty](https://thinkbigtw.com/guides/local-ai-data/) and [Trust](https://thinkbigtw.com/trust/).
+See [On-premises AI and data sovereignty](https://thinkbigtw.com/en/guides/local-ai-data/) and [Trust](https://thinkbigtw.com/trust/).
 
 The actual scope of Think BIG's services follows what both parties confirm.
 
@@ -14235,7 +14235,7 @@ Sources (checked 2026-10-24)
 
 - Official FAQ of a local-model tool (no prompts sent when running locally, disabling cloud features, desktop auto-updates): [docs.ollama.com](https://docs.ollama.com/faq)
 
-- Think BIG, RAG knowledge Q&A (on-premises does not mean every connection stays local): [thinkbigtw.com](https://thinkbigtw.com/enterprise/rag/)
+- Think BIG, RAG knowledge Q&A (on-premises does not mean every connection stays local): [thinkbigtw.com](https://thinkbigtw.com/en/enterprise/rag/)
 
 This article summarizes public official documents, laws, and security standards to help companies evaluate AI adoption. It is not legal advice. For Taiwan law, the latest text on the Laws & Regulations Database prevails; external documents, prices, and specifications follow their original sources. The actual scope of Think BIG’s services depends on what both parties confirm.
 
@@ -14336,7 +14336,7 @@ Think BIG (Think BIG Make it Real CO., LTD.) is an enterprise AI Agent deploymen
 
 - Pre-delivery security review : before each system is delivered, its code and configuration go through a security review; if it does not pass, it is not delivered.
 
-See [On-premises deployment](https://thinkbigtw.com/enterprise-local/) and [Enterprise](https://thinkbigtw.com/enterprise/).
+See [On-premises deployment](https://thinkbigtw.com/enterprise-local/) and [Enterprise](https://thinkbigtw.com/en/enterprise/).
 
 The actual scope of Think BIG's services follows what both parties confirm.
 
@@ -14446,7 +14446,7 @@ Think BIG (Think BIG Make it Real CO., LTD.) is an enterprise AI Agent deploymen
 
 - Re-verify after changing models : when a model is changed, the workflow and output quality are re-verified, and whether existing settings still apply is decided by test results.
 
-See [On-premises AI and data sovereignty](https://thinkbigtw.com/guides/local-ai-data/) and [AI Agent acceptance framework](https://thinkbigtw.com/guides/ai-acceptance/).
+See [On-premises AI and data sovereignty](https://thinkbigtw.com/en/guides/local-ai-data/) and [AI Agent acceptance framework](https://thinkbigtw.com/en/guides/ai-acceptance/).
 
 The actual scope of Think BIG's services follows what both parties confirm.
 
@@ -14538,7 +14538,7 @@ Think BIG helps companies deploy AI Agents in their own environments. Running on
 
 - Verify work with evidence : Completion criteria require corresponding change records and verification results, with maintenance and handover responsibilities defined.
 
-See [Trust](https://thinkbigtw.com/trust/) and [Local AI and data sovereignty](https://thinkbigtw.com/guides/local-ai-data/).
+See [Trust](https://thinkbigtw.com/trust/) and [Local AI and data sovereignty](https://thinkbigtw.com/en/guides/local-ai-data/).
 
 The actual scope of Think BIG’s services follows what both parties confirm.
 
@@ -14556,7 +14556,7 @@ Sources (checked 2026-10-26)
 
 - Think BIG, Trust and AI Governance: [thinkbigtw.com](https://thinkbigtw.com/trust/)
 
-- Think BIG, Local AI and Data Sovereignty: [thinkbigtw.com](https://thinkbigtw.com/guides/local-ai-data/)
+- Think BIG, Local AI and Data Sovereignty: [thinkbigtw.com](https://thinkbigtw.com/en/guides/local-ai-data/)
 
 This article summarizes public official documents, laws, and security standards to help companies evaluate AI adoption. It is not legal advice. For Taiwan law, the latest text on the Laws & Regulations Database prevails; external documents, prices, and specifications follow their original sources. The actual scope of Think BIG’s services depends on what both parties confirm.
 
@@ -14644,7 +14644,7 @@ Sources (links checked 2026-11-21)
 
 This page summarises public research and official materials for parents. It is not medical or legal advice and does not promise any learning result. Brand information comes from the brand's public pages and may change.
 
-Q&A Library 　·　[Library home](https://thinkbigtw.com/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
+Q&A Library 　·　[Library home](https://thinkbigtw.com/en/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
 
 ---
 
@@ -14715,7 +14715,7 @@ Sources (links checked 2026-11-21)
 
 This page summarises public research and official materials for parents. It is not medical or legal advice and does not promise any learning result. Brand information comes from the brand's public pages and may change.
 
-Q&A Library 　·　[Library home](https://thinkbigtw.com/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
+Q&A Library 　·　[Library home](https://thinkbigtw.com/en/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
 
 ---
 
@@ -14778,7 +14778,7 @@ Sources (links checked 2026-11-21)
 
 This page summarises public research and official materials for parents. It is not medical or legal advice and does not promise any learning result. Brand information comes from the brand's public pages and may change.
 
-Q&A Library 　·　[Library home](https://thinkbigtw.com/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
+Q&A Library 　·　[Library home](https://thinkbigtw.com/en/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
 
 ---
 
@@ -14851,7 +14851,7 @@ Sources (links checked 2026-11-09)
 
 This page summarises public research and official materials for parents. It is not medical or legal advice and does not promise any learning result. Brand information comes from the brand's public pages and may change.
 
-Q&A Library 　·　[Library home](https://thinkbigtw.com/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
+Q&A Library 　·　[Library home](https://thinkbigtw.com/en/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
 
 ---
 
@@ -15077,7 +15077,7 @@ Sources (links checked 2026-11-09)
 
 This page summarises public research and official materials for parents. It is not medical or legal advice and does not promise any learning result. Brand information comes from the brand's public pages and may change.
 
-Q&A Library 　·　[Library home](https://thinkbigtw.com/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
+Q&A Library 　·　[Library home](https://thinkbigtw.com/en/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
 
 ---
 
@@ -15252,7 +15252,7 @@ Think BIG (Think BIG Make it Real CO., LTD.) is an enterprise AI Agent deploymen
 
 - Changes can be rolled back : before any change, scope, reason, owner, and rollback method are confirmed, and the change runs only after approval within the authorized scope.
 
-See [On-premises AI and data sovereignty](https://thinkbigtw.com/guides/local-ai-data/) and [Trust](https://thinkbigtw.com/trust/).
+See [On-premises AI and data sovereignty](https://thinkbigtw.com/en/guides/local-ai-data/) and [Trust](https://thinkbigtw.com/trust/).
 
 The actual scope of Think BIG's services follows what both parties confirm.
 
@@ -15338,7 +15338,7 @@ Think BIG helps companies deploy AI Agents in their own environments. Running on
 
 - Set permissions for the task : Define read and write access using least privilege. A designated person decides on external sending, spending, and changes to production systems.
 
-See [Trust](https://thinkbigtw.com/trust/) and [Local AI and data sovereignty](https://thinkbigtw.com/guides/local-ai-data/).
+See [Trust](https://thinkbigtw.com/trust/) and [Local AI and data sovereignty](https://thinkbigtw.com/en/guides/local-ai-data/).
 
 The actual scope of Think BIG’s services follows what both parties confirm.
 
@@ -15354,7 +15354,7 @@ Sources (checked 2026-10-26)
 
 - Think BIG, Trust and AI Governance: [thinkbigtw.com](https://thinkbigtw.com/trust/)
 
-- Think BIG, Local AI and Data Sovereignty: [thinkbigtw.com](https://thinkbigtw.com/guides/local-ai-data/)
+- Think BIG, Local AI and Data Sovereignty: [thinkbigtw.com](https://thinkbigtw.com/en/guides/local-ai-data/)
 
 This article summarizes public official documents, laws, and security standards to help companies evaluate AI adoption. It is not legal advice. For Taiwan law, the latest text on the Laws & Regulations Database prevails; external documents, prices, and specifications follow their original sources. The actual scope of Think BIG’s services depends on what both parties confirm.
 
@@ -15442,7 +15442,7 @@ Think BIG (Think BIG Make it Real CO., LTD.) is an enterprise AI Agent deploymen
 
 - Pre-delivery security review : before each system is delivered, its code and configuration go through a security review; if it does not pass, it is not delivered.
 
-See [Enterprise](https://thinkbigtw.com/enterprise/) and [Trust](https://thinkbigtw.com/trust/).
+See [Enterprise](https://thinkbigtw.com/en/enterprise/) and [Trust](https://thinkbigtw.com/trust/).
 
 The actual scope of Think BIG's services follows what both parties confirm.
 
@@ -15526,7 +15526,7 @@ Think BIG helps companies deploy AI Agents in their own environments. Running on
 
 - Verify work with evidence : Completion criteria require corresponding change records and verification results, with maintenance and handover responsibilities defined.
 
-See [Trust](https://thinkbigtw.com/trust/) and [Local AI and data sovereignty](https://thinkbigtw.com/guides/local-ai-data/).
+See [Trust](https://thinkbigtw.com/trust/) and [Local AI and data sovereignty](https://thinkbigtw.com/en/guides/local-ai-data/).
 
 The actual scope of Think BIG’s services follows what both parties confirm.
 
@@ -15612,7 +15612,7 @@ Sources (links checked 2026-11-12)
 
 This page summarises public research and official materials for parents. It is not medical or legal advice and does not promise any learning result. Brand information comes from the brand's public pages and may change.
 
-Q&A Library 　·　[Library home](https://thinkbigtw.com/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
+Q&A Library 　·　[Library home](https://thinkbigtw.com/en/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
 
 ---
 
@@ -15683,7 +15683,7 @@ Sources (links checked 2026-11-09)
 
 This page summarises public research and official materials for parents. It is not medical or legal advice and does not promise any learning result. Brand information comes from the brand's public pages and may change.
 
-Q&A Library 　·　[Library home](https://thinkbigtw.com/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
+Q&A Library 　·　[Library home](https://thinkbigtw.com/en/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
 
 ---
 
@@ -15949,7 +15949,7 @@ Sources (links checked 2026-11-21)
 
 This page summarises public research and official materials for parents. It is not medical or legal advice and does not promise any learning result. Brand information comes from the brand's public pages and may change.
 
-Q&A Library 　·　[Library home](https://thinkbigtw.com/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
+Q&A Library 　·　[Library home](https://thinkbigtw.com/en/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
 
 ---
 
@@ -15996,7 +15996,7 @@ No target amount.  It does not say how many turns a day are needed.
 
 3. Expand the child's words a little.  If the child says "car," reply "Yes, a red car is coming," then pass the ball back: "Where is it going?"
 
-4. Use daily routines.  Bath time, shopping and walking all work, with no special materials. For picture-book reading see [dialogic reading at home (Chinese)](https://thinkbigtw.com/library/qa/dialogic-reading-at-home/).
+4. Use daily routines.  Bath time, shopping and walking all work, with no special materials. For picture-book reading see [dialogic reading at home](https://thinkbigtw.com/en/qa/dialogic-reading-at-home/).
 
 5. Do not interrupt mistakes.  Let the child finish, then naturally say it back the correct way instead of correcting every sentence, so the child stays willing to speak.
 
@@ -16020,7 +16020,7 @@ Sources (links checked 2026-11-09)
 
 This page summarises public research and official materials for parents. It is not medical or legal advice and does not promise any learning result. Brand information comes from the brand's public pages and may change.
 
-Q&A Library 　·　[Library home](https://thinkbigtw.com/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
+Q&A Library 　·　[Library home](https://thinkbigtw.com/en/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
 
 ---
 
@@ -16096,7 +16096,7 @@ Think BIG (Think BIG Make it Real CO., LTD.) is an enterprise AI Agent deploymen
 
 - Pre-delivery security review : before each system is delivered, its code and configuration go through a security review; if it does not pass, it is not delivered. No one can promise perfect security; what we do is review, one gate at a time.
 
-See [Trust](https://thinkbigtw.com/trust/) and [Enterprise](https://thinkbigtw.com/enterprise/).
+See [Trust](https://thinkbigtw.com/trust/) and [Enterprise](https://thinkbigtw.com/en/enterprise/).
 
 The actual scope of Think BIG's services follows what both parties confirm.
 
@@ -16189,7 +16189,7 @@ Think BIG helps companies deploy AI Agents in their own environments. Running on
 
 - Set permissions for the task : Define read and write access using least privilege. A designated person decides on external sending, spending, and changes to production systems.
 
-See [Trust](https://thinkbigtw.com/trust/) and [Local AI and data sovereignty](https://thinkbigtw.com/guides/local-ai-data/).
+See [Trust](https://thinkbigtw.com/trust/) and [Local AI and data sovereignty](https://thinkbigtw.com/en/guides/local-ai-data/).
 
 The actual scope of Think BIG’s services follows what both parties confirm.
 
@@ -16205,7 +16205,7 @@ Sources (checked 2026-10-26)
 
 - Think BIG, Trust and AI Governance: [thinkbigtw.com](https://thinkbigtw.com/trust/)
 
-- Think BIG, Local AI and Data Sovereignty: [thinkbigtw.com](https://thinkbigtw.com/guides/local-ai-data/)
+- Think BIG, Local AI and Data Sovereignty: [thinkbigtw.com](https://thinkbigtw.com/en/guides/local-ai-data/)
 
 This article summarizes public official documents, laws, and security standards to help companies evaluate AI adoption. It is not legal advice. For Taiwan law, the latest text on the Laws & Regulations Database prevails; external documents, prices, and specifications follow their original sources. The actual scope of Think BIG’s services depends on what both parties confirm.
 
@@ -16277,7 +16277,7 @@ Think BIG (Think BIG Make it Real CO., LTD.) is an enterprise AI Agent deploymen
 
 - Acceptance includes permission boundaries : we confirm unauthorized users are blocked, and retest after documents are withdrawn or the index is updated.
 
-See [RAG knowledge Q&A](https://thinkbigtw.com/enterprise/rag/) and [Trust](https://thinkbigtw.com/trust/).
+See [RAG knowledge Q&A](https://thinkbigtw.com/en/enterprise/rag/) and [Trust](https://thinkbigtw.com/trust/).
 
 The actual scope of Think BIG's services follows what both parties confirm.
 
@@ -16293,7 +16293,7 @@ Sources (checked 2026-10-19)
 
 - OWASP, LLM02:2025 Sensitive Information Disclosure: [genai.owasp.org](https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/)
 
-- Think BIG, RAG knowledge Q&A (permissions enforced at retrieval, common failure causes): [thinkbigtw.com](https://thinkbigtw.com/enterprise/rag/)
+- Think BIG, RAG knowledge Q&A (permissions enforced at retrieval, common failure causes): [thinkbigtw.com](https://thinkbigtw.com/en/enterprise/rag/)
 
 This article summarizes public official documents, laws, and security standards to help companies evaluate AI adoption. It is not legal advice. For Taiwan law, the latest text on the Laws & Regulations Database prevails; external documents, prices, and specifications follow their original sources. The actual scope of Think BIG’s services depends on what both parties confirm.
 
@@ -16386,7 +16386,7 @@ Think BIG (Think BIG Make it Real CO., LTD.) is an enterprise AI Agent deploymen
 
 - Data flow listed before building : where the application, model, knowledge-base index, source documents, logs, and backups each sit is listed item by item. Permissions are enforced at retrieval, not only through prompts.
 
-See [RAG knowledge Q&A](https://thinkbigtw.com/enterprise/rag/), [On-premises AI and data sovereignty](https://thinkbigtw.com/guides/local-ai-data/), and [Trust](https://thinkbigtw.com/trust/).
+See [RAG knowledge Q&A](https://thinkbigtw.com/en/enterprise/rag/), [On-premises AI and data sovereignty](https://thinkbigtw.com/en/guides/local-ai-data/), and [Trust](https://thinkbigtw.com/trust/).
 
 The actual scope of Think BIG's services follows what both parties confirm.
 
@@ -16404,7 +16404,7 @@ Sources (checked 2026-10-19)
 
 - OpenAI, Embeddings guide (embedding text via the API): [platform.openai.com](https://platform.openai.com/docs/guides/embeddings)
 
-- Think BIG, RAG knowledge Q&A (data flow; cloud text conversion and indexing services count as data flow): [thinkbigtw.com](https://thinkbigtw.com/enterprise/rag/)
+- Think BIG, RAG knowledge Q&A (data flow; cloud text conversion and indexing services count as data flow): [thinkbigtw.com](https://thinkbigtw.com/en/enterprise/rag/)
 
 This article summarizes public official documents, laws, and security standards to help companies evaluate AI adoption. It is not legal advice. For Taiwan law, the latest text on the Laws & Regulations Database prevails; external documents, prices, and specifications follow their original sources. The actual scope of Think BIG’s services depends on what both parties confirm.
 
@@ -16777,7 +16777,7 @@ Think BIG helps companies deploy AI Agents in their own environments. Running on
 
 - Verify work with evidence : Completion criteria require corresponding change records and verification results, with maintenance and handover responsibilities defined.
 
-See [Trust](https://thinkbigtw.com/trust/) and [Local AI and data sovereignty](https://thinkbigtw.com/guides/local-ai-data/).
+See [Trust](https://thinkbigtw.com/trust/) and [Local AI and data sovereignty](https://thinkbigtw.com/en/guides/local-ai-data/).
 
 The actual scope of Think BIG’s services follows what both parties confirm.
 
@@ -16857,7 +16857,7 @@ Sources (links checked 2026-11-21)
 
 This page summarises public research and official materials for parents. It is not medical or legal advice and does not promise any learning result. Brand information comes from the brand's public pages and may change.
 
-Q&A Library 　·　[Library home](https://thinkbigtw.com/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
+Q&A Library 　·　[Library home](https://thinkbigtw.com/en/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
 
 ---
 
@@ -16985,7 +16985,7 @@ Sources (links checked 2026-11-21)
 
 This page summarises public research and official materials for parents. It is not medical or legal advice and does not promise any learning result. Brand information comes from the brand's public pages and may change.
 
-Q&A Library 　·　[Library home](https://thinkbigtw.com/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
+Q&A Library 　·　[Library home](https://thinkbigtw.com/en/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
 
 ---
 
@@ -17056,7 +17056,7 @@ Think BIG helps companies deploy AI Agents in their own environments. Running on
 
 - Review third-party components : Third-party packages are reviewed for source and licensing, pinned, and kept off automatic updates. Keys are stored in access-protected configuration files and are not shared in chat.
 
-See [Trust](https://thinkbigtw.com/trust/) and [Local AI and data sovereignty](https://thinkbigtw.com/guides/local-ai-data/).
+See [Trust](https://thinkbigtw.com/trust/) and [Local AI and data sovereignty](https://thinkbigtw.com/en/guides/local-ai-data/).
 
 The actual scope of Think BIG’s services follows what both parties confirm.
 
@@ -17203,7 +17203,7 @@ Think BIG helps companies deploy AI Agents in their own environments. Running on
 
 - Set permissions for the task : Define read and write access using least privilege. A designated person decides on external sending, spending, and changes to production systems.
 
-See [Trust](https://thinkbigtw.com/trust/) and [Local AI and data sovereignty](https://thinkbigtw.com/guides/local-ai-data/).
+See [Trust](https://thinkbigtw.com/trust/) and [Local AI and data sovereignty](https://thinkbigtw.com/en/guides/local-ai-data/).
 
 The actual scope of Think BIG’s services follows what both parties confirm.
 
@@ -17219,7 +17219,7 @@ Sources (checked 2026-10-26)
 
 - Think BIG, Trust and AI Governance: [thinkbigtw.com](https://thinkbigtw.com/trust/)
 
-- Think BIG, Local AI and Data Sovereignty: [thinkbigtw.com](https://thinkbigtw.com/guides/local-ai-data/)
+- Think BIG, Local AI and Data Sovereignty: [thinkbigtw.com](https://thinkbigtw.com/en/guides/local-ai-data/)
 
 This article summarizes public official documents, laws, and security standards to help companies evaluate AI adoption. It is not legal advice. For Taiwan law, the latest text on the Laws & Regulations Database prevails; external documents, prices, and specifications follow their original sources. The actual scope of Think BIG’s services depends on what both parties confirm.
 
@@ -17379,7 +17379,7 @@ Think BIG helps companies deploy AI Agents in their own environments. Running on
 
 - Set permissions for the task : Define read and write access using least privilege. A designated person decides on external sending, spending, and changes to production systems.
 
-See [Trust](https://thinkbigtw.com/trust/) and [Local AI and data sovereignty](https://thinkbigtw.com/guides/local-ai-data/).
+See [Trust](https://thinkbigtw.com/trust/) and [Local AI and data sovereignty](https://thinkbigtw.com/en/guides/local-ai-data/).
 
 The actual scope of Think BIG’s services follows what both parties confirm.
 
@@ -17397,7 +17397,7 @@ Sources (checked 2026-10-26)
 
 - Think BIG, Trust and AI Governance: [thinkbigtw.com](https://thinkbigtw.com/trust/)
 
-- Think BIG, Local AI and Data Sovereignty: [thinkbigtw.com](https://thinkbigtw.com/guides/local-ai-data/)
+- Think BIG, Local AI and Data Sovereignty: [thinkbigtw.com](https://thinkbigtw.com/en/guides/local-ai-data/)
 
 This article summarizes public official documents, laws, and security standards to help companies evaluate AI adoption. It is not legal advice. For Taiwan law, the latest text on the Laws & Regulations Database prevails; external documents, prices, and specifications follow their original sources. The actual scope of Think BIG’s services depends on what both parties confirm.
 
@@ -17467,7 +17467,7 @@ Think BIG helps companies deploy AI Agents in their own environments. Running on
 
 - Verify work with evidence : Completion criteria require corresponding change records and verification results, with maintenance and handover responsibilities defined.
 
-See [Trust](https://thinkbigtw.com/trust/) and [Local AI and data sovereignty](https://thinkbigtw.com/guides/local-ai-data/).
+See [Trust](https://thinkbigtw.com/trust/) and [Local AI and data sovereignty](https://thinkbigtw.com/en/guides/local-ai-data/).
 
 The actual scope of Think BIG’s services follows what both parties confirm.
 
@@ -17485,7 +17485,7 @@ Sources (checked 2026-10-26)
 
 - Think BIG, Trust and AI Governance: [thinkbigtw.com](https://thinkbigtw.com/trust/)
 
-- Think BIG, Local AI and Data Sovereignty: [thinkbigtw.com](https://thinkbigtw.com/guides/local-ai-data/)
+- Think BIG, Local AI and Data Sovereignty: [thinkbigtw.com](https://thinkbigtw.com/en/guides/local-ai-data/)
 
 This article summarizes public official documents, laws, and security standards to help companies evaluate AI adoption. It is not legal advice. For Taiwan law, the latest text on the Laws & Regulations Database prevails; external documents, prices, and specifications follow their original sources. The actual scope of Think BIG’s services depends on what both parties confirm.
 
@@ -17561,7 +17561,7 @@ Sources (links checked 2026-11-09)
 
 This page summarises public research and official materials for parents. It is not medical or legal advice and does not promise any learning result. Brand information comes from the brand's public pages and may change.
 
-Q&A Library 　·　[Library home](https://thinkbigtw.com/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
+Q&A Library 　·　[Library home](https://thinkbigtw.com/en/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
 
 ---
 
@@ -17692,7 +17692,7 @@ Sources (links checked 2026-11-21)
 
 This page summarises public research and official materials for parents. It is not medical or legal advice and does not promise any learning result. Brand information comes from the brand's public pages and may change.
 
-Q&A Library 　·　[Library home](https://thinkbigtw.com/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
+Q&A Library 　·　[Library home](https://thinkbigtw.com/en/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
 
 ---
 
@@ -17819,7 +17819,7 @@ Pinyin: on 18 December 2008 the Cabinet approved an amendment to the Guidelines 
 
 ## 2. How to choose
 
-The child goes to school in Taiwan.  Get familiar with zhuyin first. Grade 1 teaches it systematically over ten weeks, so before school the goal is hearing and seeing it, not mastering it (see [choosing zhuyin picture books (Chinese)](https://thinkbigtw.com/library/qa/zhuyin-picture-book/)).
+The child goes to school in Taiwan.  Get familiar with zhuyin first. Grade 1 teaches it systematically over ten weeks, so before school the goal is hearing and seeing it, not mastering it (see [choosing zhuyin picture books](https://thinkbigtw.com/en/qa/zhuyin-picture-book/)).
 
 The child is overseas and materials use Latin letters.  Pinyin is an easier entry point, and zhuyin can be added later.
 
@@ -17853,7 +17853,7 @@ Sources (links checked 2026-11-09)
 
 This page summarises public research and official materials for parents. It is not medical or legal advice and does not promise any learning result. Brand information comes from the brand's public pages and may change.
 
-Q&A Library 　·　[Library home](https://thinkbigtw.com/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
+Q&A Library 　·　[Library home](https://thinkbigtw.com/en/library/)Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.
 
 ---
 
@@ -18453,7 +18453,7 @@ Price on request. We confirm the total, taxes and any renewal fee in writing bef
 
 [Need two Agents that share the work? See the Dual Agent](https://thinkbigtw.com/en/dual-agent/)
 
-[Contact via LINE](https://lin.ee/n5KW430)
+[Ask on WhatsApp](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20a%20quote%20for%20Single%20Agent.) [Inquiry form](https://thinkbigtw.com/en/enterprise/start/)
 
 ## What people use AI for most
 
@@ -18545,7 +18545,7 @@ During remote installation, we may see data on your screen. Commands and their o
 
 If it's legal and you can think of it, we'll do our best to build it. For anything beyond the plan's scope, we'll walk you through feasibility and cost during the consultation.
 
-[Contact via LINE](https://lin.ee/n5KW430)
+[Ask on WhatsApp](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20a%20quote%20for%20Single%20Agent.) [Inquiry form](https://thinkbigtw.com/en/enterprise/start/)
 
 ---
 
@@ -18669,7 +18669,7 @@ For standard packages, we aim to deliver within 30 days of receiving everything 
 
 6.5 Removal:  on cancellation, termination or refund, we remove, free of charge and remotely, the software, scheduled jobs and account connections we installed, and our own access. We do not delete your own files or data. Your help with removal is cooperation and is not a condition of any refund.
 
-6.6 How and when:  email AI@thinkbigtw.com  or message us on WhatsApp. We refund to the original payment method within 15 days of receiving your request, subject to your payment provider’s processing time. Marketplace orders follow the marketplace’s refund process.
+6.6 How and when:  email AI@thinkbigtw.com  or message us on WhatsApp. We issue the refund to the original payment method within 15 days, counting from the day after we receive your request. Your payment provider may need extra time to post it. Marketplace orders follow the marketplace’s refund process.
 
 6.7 Nothing in these Terms removes rights you have as a consumer under the mandatory laws of your country or Taiwan.
 
@@ -39638,8 +39638,8 @@ Maintenance included, on-premises
 
 Start with one thing. Make it work. Then expand.
 
-[Book a consultation](https://thinkbigtw.com/enterprise/#consult)
-[See the delivery process](https://thinkbigtw.com/enterprise/process/)
+[Book a consultation](https://thinkbigtw.com/en/enterprise/#consult)
+[See the delivery process](https://thinkbigtw.com/en/enterprise/process/)
 
 ---
 
