@@ -19,7 +19,7 @@ export function start({now=Date.now,after=LOCAL&&P.has('note')?+P.get('note')||0
  const show=async()=>{busy=true;T=await sched();busy=false;if(!when(T,now()))return close();if(!free())return;mark(day(now()));
   el=document.createElement('aside');el.id='promo';const p=document.createElement('p'),a=document.createElement('a'),b=document.createElement('button');a.className='sec';a.target='_blank';a.rel='noopener';b.type='button';b.className='x';b.textContent='×';b.onclick=close;el.append(p,a,b);text();document.body.append(el);document.body.classList.add('noted');requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('on')))};
   
- const free=()=>LINK.ride?.state==='walk'&&!LINK.ride.lock&&!quiet(now())&&!document.hidden&&!document.body.classList.contains('menu')&&document.querySelector('#dest')?.hidden!==false&&!document.querySelector('dialog[open],#end.on');
+ const free=()=>LINK.ride?.state==='walk'&&!LINK.ride.lock&&!quiet(now())&&!document.hidden&&!document.body.classList.contains('menu')&&!document.querySelector('dialog[open],#end.on');
  const iv=setInterval(()=>{const t=performance.now(),dt=Math.min(1,(t-last)/1e3),s=LINK.ride?.state;last=t;if(gone||document.hidden)return;if(s==='walk'||s==='cab')sec+=dt;if(was==='cab'&&s==='walk')rode=true;was=s;
   if(el){text();if(s!=='walk'||quiet(now()))close();return}if(!busy&&(rode||sec>=after)&&free())show()},500);
  addEventListener("pagehide",e=>{if(!e.persisted)close()});

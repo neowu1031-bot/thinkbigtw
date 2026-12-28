@@ -13,7 +13,7 @@ boats:{off:-4500}, // 12/31 22:45 起河上沒有交通船和遊船，到煙火�
 const river= {...B,...station,id:'riverside',
   description:{zh:'跟著曼谷的時間和日照，沿昭披耶河畔走走，從對岸看 ICONSIAM 一帶的河景。3D 示意畫面，非現場畫面。',en:"Walk along the Chao Phraya across from ICONSIAM, in step with Bangkok’s time and daylight. An illustrative 3D view, not live footage."},
   menuName:{zh:'昭披耶河畔｜ICONSIAM 對岸',en:'Chao Phraya Riverside | Across from ICONSIAM'},
-  pageTitle:{zh:'TB CITY TOUR 曼谷｜昭披耶河畔｜ICONSIAM 對岸',en:'TB CITY TOUR Bangkok | Chao Phraya Riverside across from ICONSIAM'},cab:null,signs:{font:'fonts/ride-tc-1228d.woff',words:[[0,0,'','']]},lat:13.73009,lon:100.51298,
+  pageTitle:{zh:'TB CITY TOUR 曼谷｜昭披耶河畔｜ICONSIAM 對岸',en:'TB CITY TOUR Bangkok | Chao Phraya Riverside across from ICONSIAM'},cab:null,signs:{font:'fonts/ride-tc-1228e.woff',words:[[0,0,'','']]},lat:13.73009,lon:100.51298,
  title:station.name,lead:{zh:'沿河走走，拖曳畫面左右轉頭。',en:'Walk along the river and drag to look around.'},
  area:{zh:'時間和日照跟著曼谷更新。船、燈光和天際線是示意，不是現場畫面，部分地方未呈現，請勿用來導航。',en:'Time and daylight follow Bangkok. Boats, lights and the skyline are illustrative, not live footage. Some places are not shown. Not for navigation.'},
  about:{

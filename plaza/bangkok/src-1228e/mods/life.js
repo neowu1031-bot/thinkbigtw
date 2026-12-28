@@ -421,3 +421,32 @@ export class Life{constructor(scene,world,idx,q){this.q=q;this.scene=scene;this.
  
 export class Signals{constructor(scene,sigs){const N=1200;this.s=[];const p=new Array(N*9).fill(0),col=new Array(N*9).fill(0);this.setSigs=s=>{this.s=s.slice(0,N);const a=this.pt.geometry.attributes.position;this.s.forEach((g,k)=>{for(let i=0;i<3;i++){const o=(1-i)*.45;a.setXYZ(k*3+i,g.x+g.nx*o-Math.cos(g.a)*.2,5.8,g.z+g.nz*o-Math.sin(g.a)*.2)}});a.needsUpdate=true;this.pt.geometry.setDrawRange(0,this.s.length*3);this.last=-1};const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('color',new T.Float32BufferAttribute(col,3));this.pt=new T.Points(g,new T.PointsMaterial({size:.62,vertexColors:true,map:M.glow.map,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));this.pt.layers.enable(1);this.pt.frustumCulled=false;scene.add(this.pt);this.last=-1;this.setSigs(sigs)}
  update(t,life){const k=t*2|0;if(k===this.last)return;this.last=k;const a=this.pt.geometry.attributes.color;this.s.forEach((g,i)=>{const s=life.light(g.k,t);a.setXYZ(i*3,s==='r'?6:.05,s==='r'?.35:0,s==='r'?.2:0);a.setXYZ(i*3+1,s==='y'?6:.05,s==='y'?3:.03,0);a.setXYZ(i*3+2,0,s==='g'?5:.05,s==='g'?2.6:.03)});a.needsUpdate=true}}
+
+// Compact pedestrian for the busy street, using the shared pose and skin shader.
+export function streetPerson(style){
+ const g=new Geo()
+ const ring=(rows,n,slot,bone,option=0)=>{
+   if(!option||option===OPT[style])loft(g,rows,n,W1,slot,bone,option)
+ }
+ ring([[0,.84,0,.126,.175],[0,1.29,0,.115,.20],[-.01,1.39,0,.104,.17],[0,1.44,0,.05,.06]],5,1,0)
+ ring([[0,1.42,0,.051,.05],[0,1.56,0,.051,.05]],4,4,10)
+ ring([[.018,1.535,0,.056,.056],[0,1.61,0,.098,.084],[0,1.695,0,.094,.084]],6,4,10)
+ tag(g,4,10,0,()=>g.quad([.092,1.58,.012],[.092,1.58,-.012],[.103,1.613,-.01],[.103,1.613,.01],[1,0,0],[0,0,1,1],W1))
+ ring([[-.015,1.58,0,.077,.065],[-.028,1.685,0,.093,.09],[-.025,1.755,0,.06,.055],[-.02,1.77,0,.005,.005]],6,3,10)
+ ring([[-.09,1.31,0,.03,.065],[-.069,1.55,0,.052,.094],[-.046,1.68,0,.07,.09]],4,3,10,OPT.long)
+ ring([[-.09,1.49,0,.028,.025],[-.14,1.64,0,.05,.043],[-.08,1.687,0,.031,.03]],4,3,10,OPT.scarf)
+ ring([[0,1.67,0,.15,.14],[0,1.69,0,.15,.14],[0,1.79,0,.07,.068],[0,1.8,0,.002,.002]],6,10,10,OPT.hat)
+ ring([[-.01,1.65,0,.106,.094],[-.016,1.75,0,.087,.082],[-.015,1.81,0,.002,.002]],5,10,10,OPT.knit)
+ for(const s of [1,-1]){
+   const j=s>0?0:1
+   ring([[0,1.596,.082*s,.017,.01],[0,1.65,.082*s,.017,.01]],3,4,10)
+   const z=s*.034
+   tag(g,0,10,0,()=>g.quad([.081,1.622,z+.012],[.081,1.622,z-.012],[.081,1.634,z-.012],[.081,1.634,z+.012],[1,0,0],[0,0,1,1],[.027,.02,.016]))
+   ring([[0,.91,.093*s,.082,.076],[.004,.49,.095*s,.06,.056],[0,.065,.095*s,.047,.045]],4,2,1+j)
+   tag(g,9,3+j,0,()=>g.box(.045,.04,.095*s,.228,.078,.084,0,[.075,.07,.066]))
+   ring([[0,1.393,.148*s,.049,.046],[0,1.33,.18*s,.055,.046],[0,1.08,.216*s,.046,.043]],4,1,5+j)
+   ring([[0,1.13,.216*s,.038,.035],[.004,.845,.218*s,.026,.022]],4,5,5+j)
+   ring([[0,.85,.218*s,.028,.021],[.006,.769,.218*s,.043,.02],[0,.69,.216*s,.014,.01]],3,4,7+j)
+ }
+ return g.build()
+}

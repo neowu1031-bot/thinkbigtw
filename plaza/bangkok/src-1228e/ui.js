@@ -1,5 +1,5 @@
  
-import * as T from 'three';import CFG from '../config-1228d.js';import {LINK} from './core/env.js';import {CITY,hm,local,rich} from './core/city.js';import {hold,rad} from './core/pin.js';import {S,WX} from './i18n.js';import {drawCard,logo,PHOTO} from './card.js';
+import * as T from 'three';import CFG from '../config-1228e.js';import {LINK} from './core/env.js';import {CITY,hm,local,rich} from './core/city.js';import {hold,rad} from './core/pin.js';import {S,WX} from './i18n.js';import {drawCard,logo,PHOTO} from './card.js';
 const $=s=>document.querySelector(s),B=document.body,zhOn=()=>document.documentElement.lang!=='en',L=()=>zhOn()?'zh':'en',tt=(k,v={})=>S[L()][k].replace(/\{(\w+)\}/g,(_,q)=>v[q]),nm=s=>zhOn()?s.zh:s.en;
  
 const wxNow=r=>{const w=r.wx,o=w&&Date.now()-w.at;return r.auto&&w&&w.at&&(w.src==='fcst'?Math.abs(o)<54e5:o<=54e5&&o>-9e5)&&w.text?w:null},srcOf=r=>{const w=wxNow(r);return w?[w.src==='fcst'?'fcst':'obs',hm(w.at)]:[r.auto?'none':'manual','']};
@@ -63,7 +63,7 @@ export function setupStart(r){const st=r.places,pins=$('#pins');let sel=null,goi
  $('#start').onclick=async()=>{if(going)return;r.startSound();going=true;card();let ok;try{ok=await r.land(sel);await new Promise(f=>{const w=()=>r.state==='fly'?setTimeout(w,60):f();w()})}finally{going=false; ok===false?card():open(false)}};
  $('#lv').addEventListener('click',()=>open(true));
  const mn=v=>{if(v)$('#menuCard').textContent=$('#pc').textContent;B.classList.toggle('menu',v);$('#mn').setAttribute('aria-expanded',!!v)};$('#mn').onclick=()=>mn(!B.classList.contains('menu'));addEventListener('pointerdown',e=>{if(B.classList.contains('menu')&&!e.target.closest('#menu,#side'))mn(false)},true); addEventListener('click',e=>{if(e.target.closest('#pc,#view'))mn(false)});
- addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.code==='Escape'&&B.classList.contains('menu')){mn(false);$('#mn').focus()}if(e.code==='KeyH'&&B.classList.contains('play')){keyT=B.classList.contains('keys')?0:1e9;B.classList.toggle('keys',!!keyT)}});
+ addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||document.querySelector('dialog[open]'))return;if(e.code==='Escape'&&B.classList.contains('menu')){mn(false);$('#mn').focus()}if(e.code==='KeyH'&&B.classList.contains('play')){keyT=B.classList.contains('keys')?0:1e9;B.classList.toggle('keys',!!keyT)}});
   
  let wxK='';function weather(){const w=wxNow(r),auto=!!r.auto,l=wxText(r),o=l?tt('obs',{h:hm(w.at)}):'',n=tt(auto?(l?'now':'clk'):(r.wx?.at?'back':'sync')),sub=auto?hm(r.skyNow())+(l?'　'+l:''):'',ln=wxLine(r),k=[l,o,n,sub,L(),srcOf(r),ln].join();if(k===wxK)return;wxK=k;const b=$('#now');b.setAttribute('aria-pressed',auto);b.firstChild.textContent=n;b.lastChild.textContent=sub;const x=$('#wx');x.hidden=!ln[1];x.firstChild.textContent=ln[0]&&zhOn()?ln[0]+'・':ln[0];x.lastChild.textContent=ln[1];for(const e of document.querySelectorAll('.wxl')){e.replaceChildren();rich(e,srcLine(r))}}
  const clock=()=>{const x=hm(r.skyNow());if($('#clk').textContent!==x)$('#clk').textContent=x;$('#clw').textContent=[wxText(r),srcLine(r,'tag')].filter(Boolean).join(' · ')};uiTimer(clock);clock()
