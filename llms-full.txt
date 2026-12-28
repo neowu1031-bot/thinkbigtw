@@ -18871,13 +18871,13 @@ URL: https://thinkbigtw.com/enterprise/
 
 雲端／本地大模型
 
-Think BIG 幫公司遠端安裝多部門 AI Agent：公司文件建知識庫，員工直接問、答案附出處、查不到交人確認。先訪談確認需求，再報價簽約。
+台灣的 Think BIG 幫企業把公司文件建成知識庫，遠端安裝 AI Agent。員工提問時能核對出處，查不到就交給人確認。
 
 # 同事不用再翻資料夾，直接問，AI 照公司文件回答
 
 新人問規章、客服查價目、主管看報表，答案附出處；查不到就交回給人確認，不亂猜。
 
-讓 AI 擴大你的事業體。  重複的工作交給 AI，同樣的人可以騰出時間接單、試新服務，做一直排不進來的事。
+先挑一個部門試用。  例如讓新人問請假流程，再對照公司規章確認答案。
 
 依需求訪談報價（不含硬體）
 
@@ -19074,6 +19074,20 @@ Think BIG 幫公司遠端安裝多部門 AI Agent：公司文件建知識庫，�
 你想得到的、合法的，我們都會盡力幫你做到。超出方案範圍的需求，訪談時會先說明可行性與費用。
 
 [預約 30 分鐘免費評估](https://thinkbigtw.com/enterprise/start/)[LINE 洽詢](https://lin.ee/n5KW430)[我想了解，請與我聯絡](https://thinkbigtw.com/book/)
+
+## 企業導入常見問題
+
+公司文件不能交給雲端廠商，還能用 AI 嗎？
+
+可以評估地端部署，讓模型在公司電腦上運算。若串接外部工具，仍要逐項確認哪些資料會送出。
+
+AI 找不到公司規章時會怎麼做？
+
+交由人員確認。查到資料時，AI 會附上出處，讓同事核對原文。
+
+從哪一天開始算交付時間？
+
+從範圍談定、帳號、設備和資料都備齊後起算，30 天內交付，驗收時間另計。
 
 ## 更多了解
 
@@ -20205,9 +20219,9 @@ AI Agent 總覽 · 2026
 
 Think BIG 編輯部
 
-最近各大品牌密集推出常駐型 AI Agent。這篇整理 2026 年常見的 AI Agent 有哪些、各家怎麼計費、額度用完怎麼辦，以及龍蝦（OpenClaw）在長時間運作情境的定位。
+需要團隊協作，先看訂閱方案能接哪些工具。要長時間跑例行任務，可選 OpenClaw 或 Hermes，自選模型並設定用量上限。
 
-最後更新：2026-12-22｜資料查證：2026-11-24
+最後更新：2026-12-28｜資料查證：2026-11-24
 
 AI Agent 是什麼？ AI Agent 是依核准的資料、工具與操作範圍執行工作流程的 AI 助理；產物與重要操作仍需指定人員覆核。
 
@@ -20215,7 +20229,7 @@ AI Agent 是什麼？ AI Agent 是依核准的資料、工具與操作範圍執�
 
 AI Agent 怎麼比較？ 看四件事：怎麼計費（固定月費含額度，或依用量付給模型商）、額度用完怎麼辦、能不能 24 小時常駐、台灣能不能用。各家速覽表 把計費與台灣可用性並排列出，不打分數。
 
-新的 AI Agent 不會讓龍蝦（OpenClaw）失去用處，兩者適合的工作不同。每一個都很好。但如果要長時間運作、又想費用可控，大模型品牌推出的 AI Agent 就不會是首選，但很適合拿來協作。
+龍蝦（OpenClaw）可以和訂閱型 AI Agent 分工。每天固定執行的排程可交給龍蝦，團隊協作則先確認訂閱方案能否串接 Gmail 或 Teams。
 
 - 大模型品牌推出的 AI Agent，費用綁訂閱方案的額度，適合有品牌生態綁定需求的協作任務。
 
@@ -20223,9 +20237,11 @@ AI Agent 怎麼比較？ 看四件事：怎麼計費（固定月費含額度，�
 
 - 兩類可以一起用：讓龍蝦（OpenClaw）負責常駐例行工作，品牌 AI Agent 負責需要協作的任務。
 
+想讓同事直接問公司文件？台灣的 Think BIG 協助企業建置知識庫，並依部門設定權限。先看[企業導入的資料準備與驗收方式](https://thinkbigtw.com/enterprise/)。
+
 ## 一句話結論
 
-每一個都很好。但如果要長時間運作、又想費用可控，大模型品牌推出的 AI Agent 就不會是首選，但很適合拿來協作。
+要比較 AI Agent，先確認工作要跑多久、能用哪些工具，以及用量達到上限時會發生什麼事。
 
 - 費用結構不同 ：訂閱型 AI Agent 費用固定含額度，額度用完就停；開源 AI Agent 依實際用量付費，可以預算導向地控制。
 
@@ -20241,30 +20257,30 @@ AI Agent 是依核准的資料、工具與操作範圍執行工作流程的 AI �
 
 ## 2026 年常見的 AI Agent 有哪些
 
-資料查證日期：2026-11-24，價格以各家官網為準，原幣價格不自行換算台幣。標記說明：【官方】來自品牌官網、官方說明頁或官方新聞稿；官方沒有寫明的欄位標「未公開」，不自行推估。
+資料查證日期：2026-11-24，標記說明：【官方】來自品牌官網、官方說明頁或官方新聞稿；官方沒有寫明的欄位標「未公開」，不自行推估。
 
 ### 各家速覽表
 
 各家怎麼計費、台灣能不能用，先看這張表；細節與出處見下方各家條目。只列事實，不比優劣。
 
 AI Agent（推出者） 類型 怎麼計費（摘要） 台灣能不能用
-Claude（Anthropic） 訂閱 Free（有限制）；Pro US$20／月起 可以
+Claude（Anthropic） 訂閱 Free（有限制）；Pro 可以
 
-ChatGPT Work 與 dots（OpenAI） 訂閱 Plus US$20／月；Pro US$100～500／月；第一個 dot 含在 Pro 與 Business Premium ChatGPT 可以；dots 未公開
+ChatGPT Work 與 dots（OpenAI） 訂閱 Plus 或 Pro；第一個 dot 含在 Pro 與 Business Premium ChatGPT 可以；dots 未公開
 
-Tasks in Gemini（Google） 訂閱 台灣需訂閱 Google AI Pro（US$19.99／月）或 AI Ultra 需訂閱（不在免費名單）
+Tasks in Gemini（Google） 訂閱 台灣需訂閱 Google AI Pro 或 AI Ultra 需訂閱（不在免費名單）
 
-Grok Bot（xAI） 訂閱 The X Subscription Premium US$30／月起含 Grok Bot 未公開
+Grok Bot（xAI） 訂閱 The X Subscription Premium 含 Grok Bot 未公開
 
-Muse（Meta） 大部分功能免費＋訂閱 Power US$20／月、Maximum US$100／月（訂閱仍在有限測試） 台灣未列入上線地區
+Muse（Meta） 大部分功能免費＋訂閱 Power、Maximum（訂閱仍在有限測試） 台灣未列入上線地區
 
-Microsoft Copilot（個人版） 訂閱 Microsoft 365 Personal US$9.99／月起 有販售；agentic 功能開放狀況未公開
+Microsoft Copilot（個人版） 訂閱 Microsoft 365 Personal 有販售；agentic 功能開放狀況未公開
 
 龍蝦 OpenClaw 開源、自選模型 軟體免費；模型依用量付給模型商，或接本地模型 可以（自行安裝）
 
 Hermes Agent（Nous Research） 開源、自選模型 軟體免費（MIT 授權）；模型依用量付給模型商 可以（自行安裝）
 
-價格為原幣、未換算台幣，以各家官網為準（資料查證：2026-11-24）。
+訂閱與用量限制以各家官網為準（資料查證：2026-11-24）。
 
 ### 兩大類型
 
@@ -20282,7 +20298,7 @@ Hermes Agent（Nous Research） 開源、自選模型 軟體免費（MIT 授權�
 
 - 怎麼用 ：網頁版、桌面版、App、Claude Code；claude.ai、Claude Code、Claude Desktop 共用同一個用量上限。【官方】
 
-- 怎麼計費 ：Free（有限制）；Pro US$20／月（年繳每月 US$17）；Max US$100／月（Pro 的 5 倍用量）；Ultra US$200／月（Pro 的 10 倍每週用量，沒有 5 小時上限）。【官方】額度分 5 小時區段上限與每週上限；付費方案用完可購買 usage credits。【官方】
+- 怎麼計費 ：Free（有限制）；Pro；Max（Pro 的 5 倍用量）；Ultra（Pro 的 10 倍每週用量，沒有 5 小時上限）。【官方】額度分 5 小時區段上限與每週上限；付費方案用完可購買 usage credits。【官方】
 
 - 台灣可用 ：可以（台灣在支援國家名單內）。【官方】
 
@@ -20294,7 +20310,7 @@ Hermes Agent（Nous Research） 開源、自選模型 軟體免費（MIT 授權�
 
 - 怎麼用 ：ChatGPT Work 在 ChatGPT 桌面版、網頁版與手機版使用；dots 先在 ChatGPT 桌面 App 或電腦瀏覽器建立，之後可用手機 App、Slack、Teams 傳訊息。【官方】
 
-- 怎麼計費 ：Plus US$20／月；Pro 分 Pro 100（US$100）、Pro 200（US$200）、Pro 500（US$500）三種月繳方案。【官方】Work 與 Codex 共用方案內含的用量，不是固定則數，用多少依模型與任務而定；用完可等重置、升級或加購 credits。OpenAI 公告 12 月起 Plus、Pro、Business 的 ChatGPT 與 Codex 用量合併計算。【官方】第一個 dot 含在 Pro 與 Business Premium 方案內、不另收費；和 dot 對話不算 ChatGPT 用量，但它代為啟動的 Work 或 Codex 任務照常計入。【官方】
+- 怎麼計費 ：Plus；Pro 有三種月繳方案。【官方】Work 與 Codex 共用方案內含的用量，不是固定則數，用多少依模型與任務而定；用完可等重置、升級或加購 credits。OpenAI 公告 12 月起 Plus、Pro、Business 的 ChatGPT 與 Codex 用量合併計算。【官方】第一個 dot 含在 Pro 與 Business Premium 方案內、不另收費；和 dot 對話不算 ChatGPT 用量，但它代為啟動的 Work 或 Codex 任務照常計入。【官方】
 
 - 台灣可用 ：ChatGPT 可以（台灣在支援名單內）。【官方】dots 開放給「符合資格市場」的用戶，台灣是否在內：未公開。
 
@@ -20306,7 +20322,7 @@ Hermes Agent（Nous Research） 開源、自選模型 軟體免費（MIT 授權�
 
 - 怎麼用 ：Gemini 手機 App、Mac 版 Gemini App 或 gemini.google.com 網頁版；需年滿 18 歲、用個人 Google 帳號（工作或學校帳號目前不支援）。【官方】
 
-- 怎麼計費 ：2026 年 11 月 17 日起，美國、印度、加拿大、澳洲、日本、韓國可免費使用；其他支援地區需訂閱 Google AI Pro（US$19.99／月）或 AI Ultra（US$99.99 或 US$199.99／月）。用量依運算量計算，訂閱等級越高上限越高。【官方】
+- 怎麼計費 ：2026 年 11 月 17 日起，美國、印度、加拿大、澳洲、日本、韓國可免費使用；其他支援地區需訂閱 Google AI Pro 或 AI Ultra。用量依運算量計算，訂閱等級越高上限越高。【官方】
 
 - 台灣可用 ：台灣不在免費名單；官方排除名單（歐洲經濟區、奈及利亞、瑞士、英國）不含台灣，依官方說明需訂閱 AI Pro 或 Ultra。【官方】
 
@@ -20318,7 +20334,7 @@ Hermes Agent（Nous Research） 開源、自選模型 軟體免費（MIT 授權�
 
 - 怎麼用 ：macOS、Windows、Linux 桌面版，以及 iOS、Android 隨行 App；也可在 X Chat、Slack 裡使用。【官方】
 
-- 怎麼計費 ：2026 年 10 月 12 日起新客戶改用 The X Subscription：Premium US$30、Super US$100、Ultra US$200（每月）含 Grok Bot，Plus（US$8）與免費版不含。【官方】Grok Bot 與 Grok App、Cursor 共用每週用量池，超出部分用預付額度支付；原本的 SuperGrok、Cursor 方案可繼續使用。【官方】Extra Usage Credits 最低 US$5、限網頁購買、效期一年。【官方】
+- 怎麼計費 ：2026 年 10 月 12 日起新客戶改用 The X Subscription：Premium、Super、Ultra 含 Grok Bot，Plus 與免費版不含。【官方】Grok Bot 與 Grok App、Cursor 共用每週用量池，超出部分用預付額度支付；原本的 SuperGrok、Cursor 方案可繼續使用。【官方】Extra Usage Credits 限網頁購買、效期一年。【官方】
 
 - 台灣可用 ：官方表示 The X Subscription 陸續開放全球；Grok Bot 的國家限制：未公開。
 
@@ -20330,7 +20346,7 @@ Hermes Agent（Nous Research） 開源、自選模型 軟體免費（MIT 授權�
 
 - 怎麼用 ：iOS、Android App 及 muse.ai 網頁。【官方】
 
-- 怎麼計費 ：大部分功能免費；Power US$20／月（每週 5 億 Muse tokens）；Maximum US$100／月（每週 30 億 Muse tokens）。官方說明訂閱仍在有限測試，不是每個地區都能用。【官方】
+- 怎麼計費 ：大部分功能免費；Power（每週 5 億 Muse tokens）；Maximum（每週 30 億 Muse tokens）。官方說明訂閱仍在有限測試，不是每個地區都能用。【官方】
 
 - 台灣可用 ：官方新聞稿列出的上線地區為美國、新加坡（2026 年 10 月）、澳洲（2026 年 11 月）；台灣未列入。【官方】
 
@@ -20342,7 +20358,7 @@ Hermes Agent（Nous Research） 開源、自選模型 軟體免費（MIT 授權�
 
 - 怎麼用 ：訂閱 Microsoft 365 個人方案，透過網頁或 Microsoft 365 應用程式使用。【官方】
 
-- 怎麼計費 ：Microsoft 365 Personal US$9.99／月；Premium US$19.99／月（含有限的 agentic AI 用量）；Pro US$99.99／月（最高用量，只能月繳）。以上為原價，官網不定期有限時優惠。官方只寫「usage limits apply」，確切額度：未公開。【官方】
+- 怎麼計費 ：Microsoft 365 Personal；Premium（含有限的 agentic AI 用量）；Pro（最高用量，只能月繳）。官方只寫「usage limits apply」，確切額度：未公開。【官方】
 
 - 台灣可用 ：台灣有販售 Microsoft 365；agentic 功能與 Autopilot 在台灣的開放狀況：未公開。
 
@@ -20409,7 +20425,7 @@ AI 模型用量費（雲端版）與 LINE 官方帳號訊息費另計。費用�
 [預約 30 分鐘諮詢](https://thinkbigtw.com/book/)
 [看個人方案](https://thinkbigtw.com/pricing/personal/)
 
-每一個都很好。但如果要長時間運作、又想費用可控，大模型品牌推出的 AI Agent 就不會是首選，但很適合拿來協作。
+例如每天定時整理文件，可用 OpenClaw 跑排程，並依模型用量設定上限。
 
 ## 訂閱額度用完怎麼辦
 
@@ -20419,7 +20435,7 @@ AI 模型用量費（雲端版）與 LINE 官方帳號訊息費另計。費用�
 
 - ChatGPT Work 與 dots（OpenAI） ：Work 與 Codex 共用方案內含用量，依方案可能有 5 小時與每週兩種上限；12 月起 ChatGPT 與 Codex 用量合併計算；用完可等重置、升級方案或加購 credits。（來源：[官方說明](https://help.openai.com/en/articles/20001516)、[credits 說明](https://help.openai.com/en/articles/12642688)）
 
-- Grok Bot（xAI） ：每週用量池重置；超出部分用預付額度，Extra Usage Credits 最低 US$5、效期一年。（來源：[Grok Bot FAQ](https://docs.x.ai/grok-bot/faq)、[Grok FAQ](https://docs.x.ai/grok/faq)）
+- Grok Bot（xAI） ：每週用量池重置；超出部分用預付額度，Extra Usage Credits 效期一年。（來源：[Grok Bot FAQ](https://docs.x.ai/grok-bot/faq)、[Grok FAQ](https://docs.x.ai/grok/faq)）
 
 - Tasks in Gemini（Google） ：依運算量計算用量，訂閱等級越高上限越高；確切額度：未公開。（來源：[官方說明](https://support.google.com/gemini/answer/17094507)）
 
@@ -20442,8 +20458,6 @@ Think BIG 的方案價格是安裝與設定的服務費，不含第三方 AI 模
 ## 龍蝦會被淘汰嗎
 
 不必二選一。品牌 AI Agent 和龍蝦（OpenClaw）擅長的工作不同：品牌 AI Agent 有品牌生態綁定，額度用完就停，適合需要協作或短時間高強度的任務；龍蝦可以自選模型、24 小時常駐、費用可控，適合長時間例行運作。
-
-每一個都很好。但如果要長時間運作、又想費用可控，大模型品牌推出的 AI Agent 就不會是首選，但很適合拿來協作。
 
 ## Think BIG 可以怎麼幫你
 
@@ -20474,43 +20488,51 @@ Think BIG（大想成業有限公司）是台灣的 AI Agent 安裝與導入服�
 
 ## 常見問題
 
-Q：2026 年常見的 AI Agent 有哪些？
+公司要讓 AI 查內部文件，先準備什麼？
+
+先挑一項工作，列出可用文件、各部門的存取權限，以及負責核對答案的人。
+
+公司資料不能上雲，怎麼選 AI Agent？
+
+先評估能接本地模型的 AI Agent，例如 OpenClaw。還要確認外部工具會不會把資料送出公司。
+
+2026 年常見的 AI Agent 有哪些？
 
 分成兩類。大模型品牌推出、以訂閱方案使用的：Claude（Anthropic）、ChatGPT Work 與 dots（OpenAI）、Tasks in Gemini（Google，原 Gemini Spark）、Grok Bot（xAI）、Muse（Meta）、Microsoft Copilot。開源、可自選模型的：龍蝦（OpenClaw）、Hermes Agent。各家計費與台灣可用性見本頁「2026 年常見的 AI Agent 有哪些」（資料查證 2026-11-24）。
 
-Q：AI Agent 比較要看哪幾點？
+AI Agent 比較要看哪幾點？
 
 看四件事：怎麼計費（固定月費含額度，或依用量付給模型商）、額度用完怎麼辦、能不能 24 小時常駐、台灣能不能用。需要品牌生態協作的任務適合訂閱型；長時間常駐、費用要可控的工作適合可自選模型的開源 AI Agent。本頁有各家速覽表（資料查證 2026-11-24）。
 
-Q：新的 AI Agent 出來了，還需要龍蝦（OpenClaw）嗎？
+新的 AI Agent 出來了，還需要龍蝦（OpenClaw）嗎？
 
-兩者擅長的工作不同，可以一起用。2026 年常見的大模型品牌 AI Agent 包括：Claude（Anthropic）、ChatGPT Work 與 dots（OpenAI）、Tasks in Gemini（Google）、Grok Bot（xAI）、Muse（Meta）、Microsoft Copilot 等。每一個都很好，但如果要長時間運作、又想費用可控，大模型品牌推出的 AI Agent 就不會是首選，但很適合拿來協作。龍蝦（OpenClaw）等開源 AI Agent 可自選模型、依用量付費、24 小時常駐，適合長時間例行運作情境。
+兩者擅長的工作不同，可以一起用。2026 年常見的大模型品牌 AI Agent 包括：Claude（Anthropic）、ChatGPT Work 與 dots（OpenAI）、Tasks in Gemini（Google）、Grok Bot（xAI）、Muse（Meta）、Microsoft Copilot 等。要串接 Gmail 或 Teams 時，先確認訂閱方案支援哪些工具。龍蝦（OpenClaw）等開源 AI Agent 可自選模型、依用量付費、24 小時常駐，適合長時間例行運作情境。
 
-Q：龍蝦 AI 是什麼？要錢嗎？
+龍蝦 AI 是什麼？要錢嗎？
 
 龍蝦是台灣使用者對開源 AI Agent 的暱稱。軟體本身開源免費；使用時要付 AI 模型用量費，依用量計算，由使用者直接付給模型商；找人安裝另外收服務費。→ [龍蝦代裝服務說明](https://thinkbigtw.com/guides/openclaw-daizhuang/)
 
-Q：訂閱制 AI 的額度用完怎麼辦？
+訂閱制 AI 的額度用完怎麼辦？
 
 等官方額度重置、升級方案、改用依用量計費的 API，或把常駐工作交給自選模型的 AI Agent（如龍蝦），品牌 AI Agent 留給需要協作的時段。
 
-Q：想讓 AI Agent 長時間運作，費用怎麼控制？
+想讓 AI Agent 長時間運作，費用怎麼控制？
 
 選能自己換模型、依用量付費的做法，並設定用量上限；需要協作的時段再搭配訂閱型 AI Agent。龍蝦等開源 AI Agent 都支援自選模型。
 
-Q：品牌 AI Agent 和龍蝦可以一起用嗎？
+品牌 AI Agent 和龍蝦可以一起用嗎？
 
 可以。常見做法是龍蝦負責常駐和例行工作，品牌 AI Agent 負責需要協作的任務。→ [雙 Agent 方案](https://thinkbigtw.com/dual-agent/)
 
-Q：自己安裝 AI Agent 安全嗎？
+自己安裝 AI Agent 安全嗎？
 
 關鍵在最小權限、本機部署，以及不裝來路不明的技能。詳細說明→ [龍蝦安全指南](https://thinkbigtw.com/guides/openclaw-safe/)
 
-Q：Think BIG 的方案包含 AI 模型費用嗎？
+Think BIG 的方案包含 AI 模型費用嗎？
 
 本地版不含，模型運算不另收用量費。改搭雲端大模型時，方案價格是安裝與設定的服務費，模型用量費依實際用量計算，由你自行負擔。詳見 [常見問題](https://thinkbigtw.com/faq/)。
 
-Q：你們裝的 AI Agent 跟大品牌的有什麼不一樣？資安怎麼顧？
+你們裝的 AI Agent 跟大品牌的有什麼不一樣？資安怎麼顧？
 
 資安沒有人能打包票。我們做的，就是一道一道的審查。技能裝進去之前先掃描；固定版本、不自動更新；上線前先過資安審查；金鑰只放系統設定檔、不在聊天裡傳。
 
@@ -20536,7 +20558,7 @@ Q：你們裝的 AI Agent 跟大品牌的有什麼不一樣？資安怎麼顧？
 
 - Hermes Agent：[hermes-agent.nousresearch.com](https://hermes-agent.nousresearch.com/)
 
-資料查證日期：2026-11-24，價格以各家官網為準。更新紀錄：2026-10-01 初版上線；2026-10-02 加入「新的 AI Agent 出來了，還需要龍蝦？」FAQ；2026-11-24 各家資料重新查證（ChatGPT agent 已由 ChatGPT Work 取代、Gemini Spark 官方頁改以 Tasks in Gemini 介紹、Grok Bot 改含在 The X Subscription、Claude 新增 Ultra 方案），並把「AI Agent 是什麼、有哪些」的答案移到最前面；2026-12-22 新增各家速覽表與「AI Agent 比較要看哪幾點」問答（各家資料未重新查證，仍以 2026-11-24 為準）。
+資料查證日期：2026-11-24，方案條件以各家官網為準。更新紀錄：2026-10-01 初版上線；2026-10-02 加入「新的 AI Agent 出來了，還需要龍蝦？」FAQ；2026-11-24 各家資料重新查證（ChatGPT agent 已由 ChatGPT Work 取代、Gemini Spark 官方頁改以 Tasks in Gemini 介紹、Grok Bot 改含在 The X Subscription、Claude 新增 Ultra 方案），並把「AI Agent 是什麼、有哪些」的答案移到最前面；2026-12-22 新增各家速覽表與「AI Agent 比較要看哪幾點」問答（各家資料未重新查證，仍以 2026-11-24 為準）；2026-12-28 補充企業選用條件與問答。
 
 想讓 AI Agent 裝在自己的電腦上用？
 
@@ -22387,7 +22409,7 @@ URL: https://thinkbigtw.com/
 # 台灣企業 AI Agent 導入與治理 你公司的
 外部 AI 部門
 
-讓 AI 擴大你的事業體。重複的工作交給 AI，騰出時間做你想做大的事。
+台灣的 Think BIG 幫企業導入 AI Agent，讓員工查公司文件、核對答案出處，也能把例行工作交給 AI。
 
 [預約免費評估](https://thinkbigtw.com/book/)
 往下閱讀頭版
@@ -22540,6 +22562,20 @@ AI 助理裝在你自己的電腦上，支援雲端大模型或本地模型，�
 - 個人知識庫、文件問答
 
 [看個人方案](https://thinkbigtw.com/pricing/personal/)
+
+## 導入前常見問題
+
+公司想導入 AI，第一步要做什麼？
+
+先選一項反覆執行的工作，列出同事用的工具、可查閱的資料，以及誰負責確認結果。
+
+個人和企業方案怎麼選？
+
+自己查文件可選個人助理。多個部門要共用知識庫、分別設定存取權限，就從企業方案開始。
+
+公司怎麼驗收 AI Agent？
+
+由同事實際操作，逐項對照驗收清單，留下測試紀錄並確認操作說明。
 
 Business
 商業  ·  AI Departments
