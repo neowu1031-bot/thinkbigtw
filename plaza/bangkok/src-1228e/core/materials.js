@@ -1,11 +1,11 @@
  
-import * as T from 'three';import {fx} from './fx.js';import {wallArray,glow} from './tex.js';
+import * as T from 'three';import {fx} from './fx.js';import {CITY} from './city.js';import {wallArray,glow} from './tex.js';
 import * as facades from '../mods/facades.js';import * as shops from '../mods/shops.js';import * as trees from '../mods/trees.js';import * as parks from '../mods/parks.js';
 export const M={};
 export const CITY_SURFACE=`uniform float uMapFade;
   float cityView(float distanceToEye){
    float high=smoothstep(28.,85.,cameraPosition.y);
-   float distant=smoothstep(45.,150.,distanceToEye);
+   float distant=${CITY.id==='khaosan'?'smoothstep(uFogF.x,uFogF.y,distanceToEye)':'smoothstep(45.,150.,distanceToEye)'};
    return max(max(high,distant),uMapFade*smoothstep(8.,28.,cameraPosition.y));
   }
   const float blockSize=84.,streetWidth=14.,dayLight=.24,nightLight=.045,lampDensity=.39;

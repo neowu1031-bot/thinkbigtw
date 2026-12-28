@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {groundFinish} from '../gates.js'
 import * as river from './river.js'
 import * as boats from './boats.js'
 import * as pier from './pier.js'
@@ -67,6 +68,7 @@ export function create({scene,world,idx,city,now,q}){
  const glow=skyline(scene)
  const lights=[]
  const pavement=promenade(scene,world,lights)
+ groundFinish(scene,{line:[[0,-50],[0,50]],ends:[[0,-50,-Math.PI/2,1],[0,50,Math.PI/2,1]]},q.lite)
  const people=[-39,32,36].map((z,i)=>{
    const person=new Rider(true)
    person.g.position.set(-1.8+i%2*.6,1,z)

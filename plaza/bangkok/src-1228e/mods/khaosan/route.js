@@ -23,6 +23,15 @@ export function route({walk,lanes}){
    })
    return best
  }
+ const onCross=point=>{
+   if(locate(point).dist<=5.5)return false
+   return [cross[0],cross[2]].some(end=>{
+     const dx=end[0]-joint[0],dz=end[1]-joint[1]
+     const x=point[0]-joint[0],z=point[1]-joint[1]
+     const t=(x*dx+z*dz)/(dx*dx+dz*dz)
+     return t>=0&&t<=1&&Math.hypot(x-t*dx,z-t*dz)<=5.5
+   })
+ }
  const ends=[],gates=[]
  for(const path of [walk,cross]){
    for(const [p,q] of [[path[0],path[1]],[path.at(-1),path.at(-2)]])
@@ -42,9 +51,38 @@ export function route({walk,lanes}){
  }
  const idx={ends,gates,line:walk,mist:[23,15],walk:[walk,cross].map(p=>[5.5,...p.flat()]),
    box:[-115,-66,173,104],chunks:[],places:[],stops:[],route:[],rail:[],sky:[]}
- return {at,locate,start,end,cross,idx,walk}
+ const nearEnd=({x,z},radius=12)=>ends.some(([u,v])=>Math.hypot(x-u,z-v)<radius)
+ return {onCross,at,locate,start,end,cross,idx,walk,nearEnd}
 }
 export function clear(s,side,r=0){
  return [[100,112,0],[150,160,1],[225,235,-1],[345,368,1],[395,400,0]]
    .every(([a,b,k])=>k&&k!==side||s+r<a||s-r>b)
+}
+
+export const lane=3,drain=3.5,stallEdge=3.72
+export function layout(road,data){
+ const junctions=data.lanes.flatMap(l=>l.p.map(p=>road.locate(p)).filter(p=>p.dist<1).map(p=>p.s))
+ const passages=[]
+ for(let s=road.start+21;s<385;s+=22)passages.push(s)
+ const gap=(s,side,r=0)=>!clear(s,side,r)||junctions.some(j=>Math.abs(j-s)<4.8+r)||
+   passages.some(j=>Math.abs(j-s)<1+r-1e-5)
+ const posts=[]
+ for(const side of [-1,1])for(let s=road.start+1.5;s<389;s+=1.5){
+   if(!gap(s,side,.05))posts.push({s,side,p:road.at(s,side*lane)})
+ }
+ // Project the actual wall segments across each bay, including oblique corners.
+ const edges=data.buildings.flatMap(({r})=>r.slice(1).map((b,i)=>[r[i],b]))
+ function frontage(s,side){
+   const {x,z,a}=road.at(s),c=Math.cos(a),t=Math.sin(a)
+   const project=([u,v])=>[(u-x)*c+(v-z)*t,side*((v-z)*c-(u-x)*t)]
+   let nearest=8
+   for(const [a,b] of edges){
+     const [u,d]=project(a),[v,e]=project(b)
+     if(Math.min(u,v)>1||Math.max(u,v)<-1||Math.max(d,e)<0)continue
+     const at=x=>d+(e-d)*Math.max(0,Math.min(1,(x-u)/(v-u||1)))
+     nearest=Math.min(nearest,at(-1),at(1),Math.max(d,e)<8?Math.max(0,Math.min(d,e)):8)
+   }
+   return nearest
+ }
+ return {posts,gap,passages,junctions,frontage}
 }
