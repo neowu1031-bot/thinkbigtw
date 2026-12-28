@@ -1,0 +1,42 @@
+ 
+import * as T from 'three';import {Geo,rgb} from '../core/geo.js';import {CITY} from '../core/city.js';import {U} from '../core/fx.js';
+export const id='viaduct';
+const D={y:{2:11.6,3:13},deck:8.8,single:4.7,depth:2.1,span:30,col:1.9,hall:6.9,sky:{1:6.6,2:10.4},skyW:3.4,roof:4.6},CC=rgb('#a9a69d'),C2=rgb('#8f8c84'),DK=rgb('#5c5a55'),ST=rgb('#7d8688'),RF=rgb('#c9ccc8'),GL=[.05,.065,.07],LT=[.95,.93,.86];
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],crs=(u,v)=>{const n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],l=Math.hypot(...n)||1;return n.map(x=>x/l)};
+const face=(g,a,b,c,d,col)=>g.quad(a,b,c,d,crs(sub(b,a),sub(d,a)),[0,0,1,1],col);
+const pts=(f,o)=>{const P=[];for(let i=o;i<f.length;i+=2)P.push([f[i],f[i+1]]);return P},cumOf=P=>{const c=[0];for(let i=1;i<P.length;i++)c.push(c[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));return c};
+const at=(P,c,s)=>{let i=1;while(i<P.length-1&&c[i]<s)i++;const a=P[i-1],b=P[i],k=(s-c[i-1])/((c[i]-c[i-1])||1);return[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,Math.atan2(b[1]-a[1],b[0]-a[0])]};
+const dist=(P,x,z)=>{let o=1e9;for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],l=(b[0]-a[0])**2+(b[1]-a[1])**2,u=l?Math.max(0,Math.min(1,((x-a[0])*(b[0]-a[0])+(z-a[1])*(b[1]-a[1]))/l)):0;o=Math.min(o,Math.hypot(x-a[0]-u*(b[0]-a[0]),z-a[1]-u*(b[1]-a[1])))}return o};
+ 
+function sweep(g,P,sec,col,step=6,closed=true){const c=cumOf(P),L=c.at(-1),n=Math.max(1,Math.ceil(L/step));let pr=null;for(let i=0;i<=n;i++){const s=L*i/n,q=at(P,c,s),a0=at(P,c,Math.max(0,s-3))[2],a1=at(P,c,Math.min(L,s+3))[2],a=Math.atan2(Math.sin(a0)+Math.sin(a1),Math.cos(a0)+Math.cos(a1)),r=sec(s,q[0],q[1]).map(([o,y])=>[q[0]-Math.sin(a)*o,y,q[1]+Math.cos(a)*o]);if(pr){const m=r.length;for(let k=0;k<(closed?m:m-1);k++){const k2=(k+1)%m;face(g,pr[k],r[k],r[k2],pr[k2],col(k))}}pr=r}}
+export function heights(){return{...D,...(CITY.rail||{}),y:{...D.y,...(CITY.rail?.y||{})},sky:{...D.sky,...(CITY.rail?.sky||{})}}}
+export function init({scene,idx,M,q,world}){if(!idx.rail?.length&&!idx.sky?.length)return null;const K=heights(),lite=q.lite,g=new Geo(),lamp=new Geo(),W=world.W,R=(idx.rail||[]).map(f=>({l:f[0],P:pts(f,1)})),PL=(idx.plat||[]).map(f=>pts(f,0)),cols=[],line=idx.line||[];
+  
+ const wide=(r,x,z)=>{let d=1e9;for(const o of R)if(o!==r&&o.l===r.l)d=Math.min(d,dist(o.P,x,z));return d<K.deck?Math.max(K.single,d+.3):K.deck};
+ const yOf=(r,x,z)=>K.y[r.l]??13;
+ for(const r of R){const w=(x,z)=>r.w??=0,Wd=new Map(),wd=(s,x,z)=>{const k=Math.round(s);if(!Wd.has(k))Wd.set(k,wide(r,x,z));return Wd.get(k)};void w;
+   
+  sweep(g,r.P,(s,x,z)=>{const h=wd(s,x,z)/2,y=yOf(r,x,z),b=Math.min(1.9,h*.5);return[[-h,y-.1],[-h,y+1.05],[-h+.18,y+1.05],[-h+.18,y+.05],[h-.18,y+.05],[h-.18,y+1.05],[h,y+1.05],[h,y-.1],[h*.62,y-.42],[b,y-K.depth],[-b,y-K.depth],[-h*.62,y-.42]]},k=>k===3?DK:k===9?C2:CC,lite?14:7);
+  if(!lite)for(const o of R.some(o=>o!==r&&o.l===r.l&&dist(o.P,...r.P[r.P.length>>1])<K.deck)?[0]:[-2,2])for(const t of[-.72,.72])sweep(g,r.P,()=>[[o+t-.05,K.y[r.l]+.05],[o+t-.05,K.y[r.l]+.24],[o+t+.05,K.y[r.l]+.24],[o+t+.05,K.y[r.l]+.05]],()=>ST,14);
+   
+  const c=cumOf(r.P),L=c.at(-1);for(let s=K.span/2;s<L;s+=K.span){let best=null;for(const o of[0,4,-4,8,-8,12,-12]){const p=at(r.P,c,Math.max(0,Math.min(L,s+o))),n=world.roadsAt?.(p[0],p[1])??0;const sc=Math.abs(o)*.05+(line.length&&crossing(line,p)?3:0)+n;if(!best||sc<best.sc)best={sc,p}}const p=best.p;if(cols.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<11))continue;cols.push([p[0],p[1],p[2],K.y[r.l]-K.depth])}}
+ for(const[x,z,a,h]of cols){const n=lite?8:14,r=K.col/2,ring=(R1,y)=>Array.from({length:n},(_,i)=>{const t=i/n*6.28319;return[x+Math.cos(t)*R1,y,z+Math.sin(t)*R1]}),lv= [[r,.9],[r*.96,h*.5],[r*1.2,h*.72],[r*1.75,h*.9],[r*2.2,h]].map(v=>ring(...v));for(let k=1;k<lv.length;k++)for(let i=0;i<n;i++){const j=(i+1)%n;face(g,lv[k-1][j],lv[k-1][i],lv[k][i],lv[k][j], i%2?C2:CC)}
+   {const C=Math.cos(a),S=Math.sin(a),H=1.375,m=lite?4:8,P2=(u,v,y)=>[x+u*C-v*S,y,z+u*S+v*C];for(let s=0;s<4;s++){const e=(t,y)=>s===0?P2(-t,-H,y):s===1?P2(H,-t,y):s===2?P2(t,H,y):P2(-H,t,y);for(let i=0;i<m;i++){const t0=-H+2*H*i/m,t1=t0+2*H/m;face(g,e(t0,0),e(t1,0),e(t1,1),e(t0,1),i%2?[.035,.035,.035]:[.72,.71,.67])}}face(g,P2(-H,H,1),P2(H,H,1),P2(H,-H,1),P2(-H,-H,1),CC)}
+  if(!world.ghost)for(let i=0;i<6;i++){const t=i/6*6.28319,u=(i+1)/6*6.28319;W.add([x+Math.cos(t)*r,z+Math.sin(t)*r],[x+Math.cos(u)*r,z+Math.sin(u)*r],0,1)}}
+  
+ if(CITY.street?.median)for(const o of R){const c=cumOf(o.P),L=c.at(-1),T2=2.3;if(R.some(b=>b!==o&&R.indexOf(b)<R.indexOf(o)&&dist(b.P,...o.P[o.P.length>>1])<9))continue;for(let s=0,i=0;s<L-T2;s+=T2,i++){const p=at(o.P,c,s+T2/2);if((world.roadsAt?.(p[0],p[1])??0)>0||line.length&&crossing(line,p)||cols.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<2.7))continue;g.box(p[0],0,p[1],T2,.2,1.5,p[2],i%2?[.05,.05,.05]:[.7,.69,.65]);const v=((i*7919)%13)/13;g.box(p[0],.2,p[1],T2,.62+v*.14,1.05,p[2],[.10+v*.03,.19+v*.05,.06])}}
+  
+ let light=null;if(PL.length>=2){const y=(K.y[3])+1.05,A=PL[0],mid=PL.flat().reduce((a,p)=>[a[0]+p[0]/PL.flat().length,a[1]+p[1]/PL.flat().length],[0,0]);let e=[A[0],A[1]],bl=0;for(let i=0;i<A.length;i++){const p=A[i],q=A[(i+1)%A.length],l=Math.hypot(q[0]-p[0],q[1]-p[1]);if(l>bl){bl=l;e=[p,q]}}const a=Math.atan2(e[1][1]-e[0][1],e[1][0]-e[0][0]),C=Math.cos(a),S=Math.sin(a),lo=p=>[(p[0]-mid[0])*C+(p[1]-mid[1])*S,-(p[0]-mid[0])*S+(p[1]-mid[1])*C],wp=(u,yy,v)=>[mid[0]+u*C-v*S,yy,mid[1]+u*S+v*C],B=PL.map(P=>{const Q=P.map(lo);return[Math.min(...Q.map(p=>p[0])),Math.max(...Q.map(p=>p[0])),Math.min(...Q.map(p=>p[1])),Math.max(...Q.map(p=>p[1]))]}),u0=Math.min(...B.map(b=>b[0])),u1=Math.max(...B.map(b=>b[1])),v0=Math.min(...B.map(b=>b[2])),v1=Math.max(...B.map(b=>b[3])),bx=(U0,U1,Y0,Y1,V0,V1,c,G=g)=>{const p=(u,yy,v)=>wp(u,yy,v);face(G,p(U0,Y1,V1),p(U1,Y1,V1),p(U1,Y1,V0),p(U0,Y1,V0),c);face(G,p(U0,Y0,V0),p(U1,Y0,V0),p(U1,Y0,V1),p(U0,Y0,V1),c);face(G,p(U0,Y0,V1),p(U1,Y0,V1),p(U1,Y1,V1),p(U0,Y1,V1),c);face(G,p(U1,Y0,V0),p(U0,Y0,V0),p(U0,Y1,V0),p(U1,Y1,V0),c);face(G,p(U1,Y0,V1),p(U1,Y0,V0),p(U1,Y1,V0),p(U1,Y1,V1),c);face(G,p(U0,Y0,V0),p(U0,Y0,V1),p(U0,Y1,V1),p(U0,Y1,V0),c)};
+  for(const b of B){const out=Math.abs(b[2])>Math.abs(b[3])?-1:1,vo=out<0?b[2]:b[3];bx(b[0],b[1],y-.55,y,b[2],b[3],CC);bx(b[0],b[1],y,y+1.15,vo-.08,vo+.08,ST);
+    
+   const n=lite?4:8,arc=k=>{const t=k/n;return[vo+out*1.1-out*t*(b[3]-b[2]+3.0),y+3.1+K.roof*.42*Math.sin(t*1.75)]};for(let k=0;k<n;k++){const p=arc(k),r=arc(k+1),q=[wp(b[0]-2,p[1],p[0]),wp(b[1]+2,p[1],p[0]),wp(b[1]+2,r[1],r[0]),wp(b[0]-2,r[1],r[0])];if(out>0){face(g,q[0],q[1],q[2],q[3],RF);face(g,...[q[3],q[2],q[1],q[0]].map(v=>[v[0],v[1]-.12,v[2]]),C2)}else{face(g,q[3],q[2],q[1],q[0],RF);face(g,...[q[0],q[1],q[2],q[3]].map(v=>[v[0],v[1]-.12,v[2]]),C2)}}
+   for(let u=b[0]+2;u<b[1];u+=lite?15:7.5){bx(u-.12,u+.12,y,y+3.7,vo-out*1.0-.12,vo-out*1.0+.12,ST);bx(u-1.6,u+1.6,y+3.28,y+3.36,vo-out*1.7-.07,vo-out*1.7+.07,LT,lamp)}}
+   
+  const h=K.hall;bx(u0+18,u1-18,h-.7,h,v0-1.5,v1+1.5,CC);for(const v of[v0-1.4,v1+1.4]){bx(u0+18,u1-18,h,h+1.1,v-.06,v+.06,ST);bx(u0+30,u1-30,h+1.1,h+3.1,v-.04,v+.04,GL)}for(let u=u0+22;u<u1-18;u+=lite?14:7)bx(u-1.5,u+1.5,h-.78,h-.7,-.1,.1,LT,lamp);for(let u=u0+22;u<u1-18;u+=15)for(const v of[v0-.6,v1+.6])bx(u-.3,u+.3,h,y-.55,v-.3,v+.3,CC)}
+  
+ for(const f of idx.sky||[]){const P=pts(f,3),y=K.sky[f[0]]??6.6,w=(f[1]||K.skyW)/2;if(P.length<2)continue;sweep(g,P,()=>[[-w,y-.55],[-w,y],[w,y],[w,y-.55]],k=>k===1?C2:CC,8);for(const v of[-w,w])sweep(g,P,()=>[[v-.04,y],[v-.04,y+1.15],[v+.04,y+1.15],[v+.04,y]],()=>ST,8);if(f[2])sweep(g,P,()=>[[-w-.3,y+2.9],[-w*.5,y+3.2],[w*.5,y+3.2],[w+.3,y+2.9],[w*.5,y+3.08],[-w*.5,y+3.08]],k=>k<3?RF:C2,8);
+  const c=cumOf(P),L=c.at(-1);for(let s=5;s<L-2;s+=13){const p=at(P,c,s);if(cols.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<4)||world.inB(p[0],p[1])||line.length&&dist(line,p[0],p[1])<4.6)continue;g.box(p[0],0,p[1],.55,y-.55,.55,p[2],CC);if(f[2])for(const v of[-w+.1,w-.1])g.box(p[0]-Math.sin(p[2])*v,y,p[1]+Math.cos(p[2])*v,.1,2.95,.1,p[2],ST)}}
+ const m=new T.Mesh(g.build(),M.vc);m.castShadow=m.receiveShadow=true;m.matrixAutoUpdate=false;scene.add(m);if(lamp.i.length){const mt=new T.MeshBasicMaterial({color:'#fff3d8'});light=new T.Mesh(lamp.build(),mt);light.matrixAutoUpdate=false;light.layers.enable(1);scene.add(light)}
+ return{cols,tris:g.i.length/3,update(){if(light)light.material.color.setScalar(1).multiplyScalar(.55+1.6*U.uNight.value)}}}
+ 
+const crossing=(L,p)=>dist(L,p[0],p[1])<3.4;

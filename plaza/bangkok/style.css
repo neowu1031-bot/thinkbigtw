@@ -1,6 +1,6 @@
  
 
-@font-face{font-family:"Ride TC";src:url(fonts/ride-tc-1228g.woff) format("woff");font-weight:400 800;font-display:swap}
+@font-face{font-family:"Ride TC";src:url(fonts/ride-tc-1229a.woff) format("woff");font-weight:400 800;font-display:swap}
 :root{--bk:#111214;--pan:rgba(17,18,20,.92);--ln:rgba(245,244,242,.16);--w:#f5f4f2;--mut:#a9abaf;--pk:#e990b0;--sign:#00694b;--e:cubic-bezier(.2,.8,.2,1);--r:4px;--f0:34px;--f1:22px;--f2:16px;--f3:14px;--f4:12px;--pad:20px;font:var(--f2)/1.5 "Ride TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--w);-webkit-tap-highlight-color:transparent}
 *{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{height:100%;overflow:hidden;background:var(--bk);overscroll-behavior:none}::selection{background:var(--pk);color:var(--bk)}
 h1,h2,h3{font-size:inherit;font-weight:700;text-wrap:balance}#c{position:fixed;inset:0;width:100%;height:100%;outline:0;touch-action:none}
@@ -63,7 +63,7 @@ dialog{margin:auto;border:0;border-radius:var(--r);background:#18191c;color:var(
 
  
 .nobike #spd{display:none}.nobike #dash{padding:6px 12px;background:rgba(17,18,20,.46)}.nobike #trip{font-size:var(--f3);font-weight:600}.nye[data-s=walk] #dash{display:none}
-@media(max-width:760px),(max-height:520px){.nobike #mm,.nobike:not(.menu) #pc,.nobike:not(.menu) #view{display:none}.nobike #sign{padding:3px 9px;border-width:1px}.nobike #sign strong{font-size:14px;letter-spacing:0}.nobike #sign span{font-size:11px}.nobike #keys{display:none}}
+@media(max-width:760px),(max-height:520px){.nobike #mm,.nobike:not(.menu) #pc,.nobike:not(.menu):not(.street-view) #view{display:none}.nobike #sign{padding:3px 9px;border-width:1px}.nobike #sign strong{font-size:14px;letter-spacing:0}.nobike #sign span{font-size:11px}.nobike #keys{display:none}}
 
 #dest{position:fixed;inset:0;margin:auto;color:var(--w);border:0;
  width:min(340px,calc(100vw - var(--safe-left,16px) - var(--safe-right,16px)));
@@ -248,3 +248,29 @@ dialog{margin:auto;border:0;border-radius:var(--r);background:#18191c;color:var(
 #dsl{display:grid;gap:4px;grid-auto-rows:auto}
 #dsl li:has(button){height:auto;min-height:44px;margin:0}
 #dsl button{height:auto;min-height:44px;align-items:center;line-height:1.25}
+
+#weekendNotice.preview{top:calc(env(safe-area-inset-top) + 15%);background:#182b35;color:white;font-size:14px;z-index:8;padding:8px 10px}
+#weekendNotice.preview button{background:#fff3c8;color:#18312b;min-height:40px;font-weight:600}
+#weekendNotice[hidden]{display:none}
+#weekendNotice.preview{left:0;right:0;margin:auto;transform:none;width:300px;max-width:calc(100vw - 24px);box-sizing:border-box}
+#weekendNotice.preview:not([hidden]){display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}
+#weekendNotice.preview button{margin:0}
+
+
+.odd-menu{display:none}
+.play .odd-menu,.tour .odd-menu{display:block;font-size:14px;line-height:1.5}
+#menu .odd-menu button{width:100%;text-align:left;min-height:40px}
+.odd-switch::after{content:'○';float:right}
+.odd-switch[aria-pressed=true]::after{content:'●';color:#58d79f}
+.odd-book summary{cursor:pointer;padding:10px 0}
+.odd-book p{margin:8px 0;font-size:13px}
+#menu:has(.odd-menu){max-height:calc(100dvh - 90px);overflow:auto}
+.odd-action,.odd-talk,.odd-toast,.odd-warning{position:fixed;z-index:12;background:#fff8df;color:#2a2435;padding:10px 15px;border-radius:18px;font:600 14px/1.45 system-ui;box-shadow:0 3px 12px #2224}
+.odd-action{left:50%;bottom:23%;transform:translateX(-50%);min-height:44px;cursor:pointer;background:#ffda60}
+.odd-talk,.odd-toast,.odd-warning{pointer-events:none}
+.odd-warning{top:15%;left:10px;font-size:11px;padding:5px 9px}
+.odd-talk:empty,.odd-toast:empty,.odd-warning:empty,.odd-action:empty,.odd-action[hidden],.odd-talk[hidden],.odd-toast[hidden],.odd-warning[hidden]{display:none}
+.odd-action{left:calc(max(18px, env(safe-area-inset-left)) + 134px);bottom:96px;transform:none;min-width:44px;min-height:48px}
+.odd-messages{position:fixed;z-index:12;left:0;right:0;bottom:calc(282px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none}
+.odd-messages .odd-talk,.odd-messages .odd-toast{position:static;width:max-content;max-width:80vw;text-align:center;overflow-wrap:anywhere}
+.odd-messages .odd-talk{max-width:72vw}
