@@ -1,6 +1,6 @@
  
  
-import {inRing} from '../core/geo.js';import LOOK from '../../cities-1228f/blocks-chitlom.js';
+import {inRing} from '../core/geo.js';import LOOK from '../../cities-1228g/blocks-chitlom.js';
 const cen=r=>r.reduce((a,p)=>[a[0]+p[0]/r.length,a[1]+p[1]/r.length],[0,0]),area=r=>Math.abs(r.reduce((a,p,i)=>{const q=r[(i+1)%r.length];return a+p[0]*q[1]-q[0]*p[1]},0)/2);
 const dist=(P,x,z)=>{let o=1e9;for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],l=(b[0]-a[0])**2+(b[1]-a[1])**2||1,u=Math.max(0,Math.min(1,((x-a[0])*(b[0]-a[0])+(z-a[1])*(b[1]-a[1]))/l));o=Math.min(o,Math.hypot(x-a[0]-u*(b[0]-a[0]),z-a[1]-u*(b[1]-a[1])))}return o};
 export async function load({kit,origin,q}){const[m,D]=await Promise.all([import(`./${kit.mod}.js`),fetch(kit.blocks).then(r=>r.json())]),low=!!(q.phone||q.lite),[x0,x1]=kit.range,k=Math.PI/180*6378137,O=m.ORIGIN,dx=(O.lon-origin.lon)*k*Math.cos(origin.lat*Math.PI/180),dz=-(O.lat-origin.lat)*k,mv=L=>L.map(([x,z])=>[x+dx,z+dz]);
@@ -23,6 +23,15 @@ export async function load({kit,origin,q}){const[m,D]=await Promise.all([import(
     if(m.CORNER){const K=m.CORNER,c=(p,r,k)=>L.push([p[0]+dx,p[1]+dz,0,r,r,k]);K.masts.forEach(p=>c(p,.3,'mast'));K.beds.forEach(p=>c(p,.95,'bed'));K.trees.forEach(p=>c(p,.25,'trees'));if(K.signal)c(K.signal,.2,'mast')}
    for(const[x,z,X,Z]of m.STAIRS||[])L.push([(x+X)/2+dx,(z+Z)/2+dz,Math.atan2(Z-z,X-x),Math.hypot(X-x,Z-z)/2,1.15,'stairs']);
    for(const[x,z,a,l,w]of L){const C=Math.cos(a),D=Math.sin(a),q=[[-l,-w],[l,-w],[l,w],[-l,w]].map(([u,v])=>[x+u*C-v*D,z+u*D+v*C]);for(let i=0;i<4;i++)world.W.add(q[i],q[(i+1)%4],0,1)}}
+  if(m.id==='chitlom'&&!dx&&!dz){
+    const {createWalk,bindCamera}=await import('./skywalk.js')
+    world.skywalk=createWalk(o.supports)
+    bindCamera(world.skywalk,o.g)
+    for(const [r] of world.skywalk.flights){
+      for(const side of [-1,1])world.W.add(r.point(0,side*1.15),r.point(r.length,side*1.15),0,1)
+      world.W.add(r.point(r.length,-1.15),r.point(r.length,1.15),0,1)
+    }
+  }
   world.decks=m.WALK?.map(w=>mv(w.line)); o.solids=world.solids=L;world.crew=o.crew; return o};
  const roofs=D.b.flatMap(b=>{
   const L=LOOK[b.id]||{};
