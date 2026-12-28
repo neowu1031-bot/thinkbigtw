@@ -6082,6 +6082,20 @@ thinkbigtw.com
 
 Field notes written from our own deployment experience. One issue per week — the real problems behind the tools, lessons learned on-site, and what to confirm before you start.
 
+[City Tour
+
+December 28, 2026 · City Tour
+
+## How open data turns a map into a city you can explore
+
+An open map gives you the shape of a street, and public bike data tells you how many bikes are at a station. Put those details together and let the light follow Taipei time, and you have a city you can explore from the seat of a bike.](https://thinkbigtw.com/en/news/city-tour-open-data/)
+[City Tour
+
+December 28, 2026 · City Tour
+
+## How to explore Taipei and Bangkok in your browser
+
+Open the Taipei City Tour on your phone or computer, pick a starting point and take a public bike for a spin. When you feel like a change of scenery, fly to Bangkok and back, all in your browser without downloading an app.](https://thinkbigtw.com/en/news/city-tour-taipei-bangkok/)
 [Issue 042
 
 December 28, 2026 · AI Deployment Field Notes
@@ -43998,3 +44012,325 @@ URL: https://thinkbigtw.com/plaza/taipei/
 0 km/h
 
 ##
+
+---
+
+URL: https://thinkbigtw.com/library/news/city-tour-open-data/
+
+# 用公開資料做一座可以逛的城市 | Think BIG NEWS
+
+[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
+
+AI 導入實測手記 · 城市漫遊
+THINKBIGTW.COM
+
+# THINK BIG
+
+NEWS
+
+AI DEPLOYMENT FIELD NOTES
+
+2026 年 12 月 28 日
+·
+AI 導入實測手記
+·
+城市漫遊
+
+台北城市導覽
+
+## 用公開資料做一座可以逛的城市
+
+Think BIG 自媒體部  |  2026 年 12 月 28 日
+
+一張開放地圖能告訴你街道怎麼走，市府的公共單車資料能告訴你站上有幾台車。把兩者放到同一個畫面，再讓天色跟著台北時間變化，你就能騎著單車逛街，看街燈慢慢亮起。
+
+夜間騎單車行經西門町成都路。地圖資料 © OpenStreetMap 貢獻者（ODbL）
+
+## 從一個路口開始
+
+想像你在西門町騎車。前方到了路口，你想知道右轉後，街道會往哪個方向延伸。要讓這個轉彎看起來自然，得先知道兩條路怎麼接在一起。
+
+OpenStreetMap 是由各地貢獻者共同維護的開放地圖。它提供道路的位置和走向等資料。把這些資料放進街景，騎車的人就能從自己的視角看到道路往前延伸。
+
+換個角度看，這也是一種閱讀地圖的方式。你可以在路口停下，轉個方向，再沿著另一條街前進。原本要用手指在地圖上比畫的路線，現在可以親自試走。
+
+## 在出發前回答一個問題
+
+選好起點，下一個問題通常是「這站還有車嗎？」台北的公共單車站點資料有站名、可借車數和可還車的空位數。把資訊放在出發按鈕附近，就能在選站時一起看。
+
+例如，看到「三台可借、二十一格可還」，你就能分辨車輛和空位。這組數字只是例子，實際數字會隨站點更新。若暫時查不到即時車數，畫面會隱藏數字，避免讓人把查不到誤認為沒有車。
+
+資料：臺北市政府交通局。Think BIG 與 YouBike 無合作關係。
+
+## 同一條街，早晚有不同風景
+
+選擇「現在的台北」，天色會跟著台北時間變化。你可以早上看一次，晚上再回到同一站。起點相同，光線和街燈帶來的感覺卻不同。
+
+兩城畫面都是示意，不能拿來導航。曼谷街景沒有沿途各路口的即時天氣與路況。車流依時段模擬，天氣可參考廊曼機場的觀測，街上實況可能不同。
+
+## 店家也能試試這種做法
+
+假設你經營一間咖啡店，客人常問附近哪裡可以還車。你可以先想像一張小卡，上面只有店名、附近站點、可還空位和資料時間。再加一行「暫時查不到空位」，留給資料中斷時使用。
+
+拿這張卡給第一次來的朋友看。請他指出哪裡能還車，順便問他數字代表什麼。如果他把車數當成空位，就把「可還」兩字放到數字旁邊。這個小測試能讓你知道客人讀懂了多少。
+
+[打開台北城市導覽，換一站看看數字怎麼變](https://thinkbigtw.com/plaza/taipei/)
+
+### 常見問題
+
+開放地圖要怎麼標示來源？ 在地圖旁清楚標示「© OpenStreetMap 貢獻者」，連到著作權頁，並註明 ODbL 1.0。ODbL 是說明資料庫如何使用與分享的授權條款。 站點數字能用來安排借車嗎？ 資料可能延遲或有誤。實際借還車請以現場與官方資訊為準。 店家可以直接用公開資料嗎？ 先看該份資料的授權條款，確認使用範圍和標示方式。地圖與站點資料各有自己的條款。
+
+查核日期：2026-12-28
+[台北城市導覽](https://thinkbigtw.com/plaza/taipei/)
+[曼谷城市導覽](https://thinkbigtw.com/plaza/bangkok/)
+[開放地圖著作權](https://www.openstreetmap.org/copyright)
+[開放資料庫授權](https://opendatacommons.org/licenses/odbl/1-0/)
+[台北公共單車資料](https://data.gov.tw/dataset/137993)
+
+THINK BIG NEWS   ·  AI 導入實測手記
+    Think BIG, Make it Real!　大想成業有限公司
+
+---
+
+URL: https://thinkbigtw.com/library/news/city-tour-taipei-bangkok/
+
+# 在瀏覽器逛台北和曼谷，怎麼玩？ | Think BIG NEWS
+
+[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
+
+AI 導入實測手記 · 城市漫遊
+THINKBIGTW.COM
+
+# THINK BIG
+
+NEWS
+
+AI DEPLOYMENT FIELD NOTES
+
+2026 年 12 月 28 日
+·
+AI 導入實測手記
+·
+城市漫遊
+
+台北城市導覽
+
+## 在瀏覽器逛台北和曼谷，怎麼玩？
+
+Think BIG 自媒體部  |  2026 年 12 月 28 日
+
+用手機或電腦開啟台北城市導覽，選一個起點，就能騎公共單車逛街。想換個地方，點「飛曼谷」就能搭機過去，也能從曼谷飛回台北，全程免下載。電腦、手機都可以玩。
+
+傍晚沿著大安森林公園旁騎單車。地圖資料 © OpenStreetMap 貢獻者（ODbL）
+
+## 第一次出發，先挑一個熟悉的地方
+
+你會從哪裡開始？台北有六個起點，分別是西門町、中正紀念堂、東門一帶、大安森林公園、國父紀念館和台北 101。
+
+如果你常去西門町，可以先選這裡。出發前看一眼站名，記住你從哪個路口起步。等一下騎到轉角，試著找找熟悉的街道。也可以挑一個平常很少去的地方，看看從車上望出去，街景有什麼不同。
+
+選好起點後，先看看畫面上的時間。想知道同一條街白天和晚上有什麼差別，可以切換時間，再回到「現在的台北」。不用走遠，光看天色和街燈就能玩一會兒。
+
+## 看懂站點的兩個數字
+
+站名下方有兩個數字。「台可借」是目前可以借的車數，「格可還」是可以還車的空位數。假設畫面顯示三台可借、二十一格可還，你就知道兩個數字各在說什麼。
+
+這些是公共單車站點的即時資料。資料：臺北市政府交通局。Think BIG 與 YouBike 無合作關係。數字可能有延遲，查不到時畫面會暫時隱藏車數。
+
+## 踩一下，再試試轉彎
+
+點「開始騎」，先沿著街道直走一小段。用手機玩時，試著按住「踩踏」，再用左側的方向控制調整行進方向。遇到轉角，先放慢速度，看看轉過去會見到什麼。
+
+用電腦也可以玩。方向鍵能控制移動，空白鍵可以煞車。想換個角度看街道，按一下 V。你可以在同一個路口換兩次視角，挑一個自己喜歡的再出發。
+
+## 從台北飛到曼谷
+
+回到起點選擇畫面，點「飛曼谷」。窗外換成機翼和雲海，畫面上會並排顯示兩地時間。看看兩個時鐘，曼谷比台北慢一小時。
+
+到了曼谷，試試在 Chit Lom 一帶散步，或坐嘟嘟車看看沿路風景。想回台北時，點「飛台北」就能再搭一趟飛機。
+
+兩座城市的畫面都是示意，不能拿來導航。曼谷街景沒有沿途各路口的即時天氣與路況。車流依時段模擬，天氣可參考廊曼機場的觀測，街上實況可能不同。
+
+[打開台北城市導覽，挑一站開始騎](https://thinkbigtw.com/plaza/taipei/)
+
+### 常見問題
+
+手機需要先裝應用程式嗎？ 不用。直接用手機瀏覽器開啟城市導覽，就可以選起點。 畫面上有車，去現場一定借得到嗎？ 車數會變動，也可能有延遲。實際借還車請以現場和官方資訊為準。 在畫面裡騎車會借到實體單車嗎？ 只會在街景裡騎車。畫面上的借還車操作和現場租借分開。
+
+查核日期：2026-12-28
+[台北城市導覽](https://thinkbigtw.com/plaza/taipei/)
+[曼谷城市導覽](https://thinkbigtw.com/plaza/bangkok/)
+[© OpenStreetMap 貢獻者](https://www.openstreetmap.org/copyright) · [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)
+
+THINK BIG NEWS   ·  AI 導入實測手記
+    Think BIG, Make it Real!　大想成業有限公司
+
+---
+
+URL: https://thinkbigtw.com/en/news/city-tour-open-data/
+
+# How open data turns a map into a city you can explore | Think BIG NEWS
+
+[← Think BIG NEWS](https://thinkbigtw.com/en/news/)
+
+AI Deployment Field Notes · City Tour
+THINKBIGTW.COM
+
+# THINK BIG
+
+NEWS
+
+AI Deployment Field Notes
+
+December 28, 2026
+·
+AI Deployment Field Notes
+·
+City Tour
+
+Taipei City Tour
+
+## How open data turns a map into a city you can explore
+
+Think BIG Media  |  December 28, 2026
+
+An open map gives you the shape of a street, and public bike data tells you how many bikes are at a station. Put those details together and let the light follow Taipei time, and you have a city you can explore from the seat of a bike.
+
+Cycling down Chengdu Road in Ximending at night. Map data © OpenStreetMap contributors (ODbL)
+
+## Start with a single turn
+
+Imagine you are riding through Ximending. You reach an intersection and decide to turn right. As you turn, you expect the street ahead to open up in a particular direction. To give you that experience, the tour needs to know where the two roads meet and which way each one runs.
+
+OpenStreetMap is an open map maintained by contributors around the world. It contains information about the locations and shapes of roads, among other features. In the city tour, you can see the route unfold from a rider’s point of view.
+
+Think about the last time you looked at a map on your phone. You might have traced a route with your finger, paused at a junction and followed a side street to see where it went. In the tour, you can stop at a corner, change direction and follow the street yourself.
+
+Try this with a friend. Pick the same starting point and agree to take different turns at the first intersection. Compare what you see. A single choice gives each of you a different way to read the same map.
+
+## Answer a question before the ride starts
+
+Once you choose a starting point, you might wonder whether there is a bike there for you. Taipei publishes public bike station information that includes the station name, the number of bikes available and the number of spaces for returns.
+
+Putting those figures near the start button makes it easy to check them while choosing a station. Suppose you see three bikes available and twenty-one empty docks. You can tell at a glance which number helps you start a ride and which one helps you finish it.
+
+Those figures are an example. The actual counts change as people borrow and return bikes. When the tour cannot retrieve the current count, it leaves the number out. That distinction matters. A zero tells you the station has no bikes available. A missing count tells you the tour could not get an answer.
+
+Data source — Taipei City Department of Transportation. Think BIG has no partnership with YouBike.
+
+## See how light changes the street
+
+Choose the current time in Taipei and the light in the scene follows the local clock. Visit a starting point in the morning and come back in the evening. You can look down the same street and notice how the streetlights change the view.
+
+Try keeping your starting point and viewing angle the same. That makes it easier to spot the change in light. You can also switch the time of day while you explore to see the difference in a single visit.
+
+Both city scenes are illustrations. Do not use them for navigation. The Bangkok tour has no live weather or traffic reports for individual intersections. Traffic follows a simulation based on the time of day. Weather observations from Don Mueang Airport may differ from conditions on the street.
+
+## Try a small experiment at your shop
+
+Suppose you run a coffee shop and visitors often ask where they can return a bike. Sketch a card that shows your shop name, a nearby station, the number of spaces for returns and the time of the latest update.
+
+Give the card to someone who has never visited your shop. Ask them to point to the place where they would return a bike. Then ask what the number means. If they think it refers to bikes available to borrow, put the words “spaces for returns” right next to the number.
+
+Now try a second version with the words “Return spaces temporarily unavailable” in place of the count. Ask what your visitor would do next. Their answer can help you decide whether to add a link to the official station information.
+
+A quick paper test like this gives you a chance to see how customers read the information before you build a page for them.
+
+[Open the Taipei City Tour and compare two stations](https://thinkbigtw.com/plaza/taipei/?lang=en)
+
+### Frequently Asked Questions
+
+How should I credit OpenStreetMap? Place a clear credit such as “© OpenStreetMap contributors” near the map, link to the copyright page and identify the ODbL 1.0 license. The Open Database License explains how you can use and share a database. Can I rely on the counts for a real rental? Counts may be delayed or inaccurate. Check the official service and the station itself before borrowing or returning a bike. Can a business use public data? Check the terms for each dataset first. Map and station data have separate licenses that explain permitted uses and attribution.
+
+Checked 2026-12-28
+[Taipei City Tour](https://thinkbigtw.com/plaza/taipei/)
+[Bangkok City Tour](https://thinkbigtw.com/plaza/bangkok/)
+[OpenStreetMap copyright](https://www.openstreetmap.org/copyright)
+[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)
+[Taipei bike data](https://data.gov.tw/dataset/137993)
+
+THINK BIG NEWS   ·  AI Deployment Field Notes
+    Think BIG, Make it Real!
+
+---
+
+URL: https://thinkbigtw.com/en/news/city-tour-taipei-bangkok/
+
+# How to explore Taipei and Bangkok in your browser | Think BIG NEWS
+
+[← Think BIG NEWS](https://thinkbigtw.com/en/news/)
+
+AI Deployment Field Notes · City Tour
+THINKBIGTW.COM
+
+# THINK BIG
+
+NEWS
+
+AI Deployment Field Notes
+
+December 28, 2026
+·
+AI Deployment Field Notes
+·
+City Tour
+
+Taipei City Tour
+
+## How to explore Taipei and Bangkok in your browser
+
+Think BIG Media  |  December 28, 2026
+
+Open the Taipei City Tour on your phone or computer, pick a starting point and take a public bike for a spin. When you feel like a change of scenery, fly to Bangkok and back, all in your browser without downloading an app.
+
+Cycling beside Daan Forest Park at dusk. Map data © OpenStreetMap contributors (ODbL)
+
+## Pick a place you know
+
+There are six starting points in Taipei. Choose Ximending, Chiang Kai-shek Memorial Hall, Dongmen, Daan Forest Park, Sun Yat-sen Memorial Hall or Taipei 101.
+
+If you know Ximending well, start there. Take a moment to read the station name before you set off. That gives you a reference point when you come back to the start screen later. Once you are on the street, look for a turn you remember and see how the view changes as you round the corner.
+
+Visiting for the first time? Pick whichever name catches your eye. You can always go back and try another starting point. A fun way to spend a few minutes is to take a short ride from one station, then try the same thing from a different part of town.
+
+Before you leave, take a look at the clock. Try changing the time of day and watching the light shift. Then switch back to the current time in Taipei. A familiar street can feel quite different once the lights come on.
+
+## Read the two numbers at the bike station
+
+Look just below the station name. One number tells you how many bikes are available to borrow. The other tells you how many empty docks are available for returns. A dock is the spot where a bike locks into the station.
+
+Imagine you see three bikes and twenty-one empty docks. If you want to start a ride, the number to look at is three. If you are looking for a place to return a bike, the number that matters is twenty-one.
+
+The tour uses live public bike station data. Data source — Taipei City Department of Transportation. Think BIG has no partnership with YouBike.
+
+The counts can arrive late. When the tour cannot retrieve a current count, it hides the number. If you see a blank space, try another station. A blank count simply means the information is unavailable at that moment.
+
+## Get moving and try a turn
+
+Tap Start riding and give yourself a little room to practice. On a phone, hold the Pedal button to move forward. Use the control on the left to steer. Try going straight for a little while before you take your first turn.
+
+As you approach a corner, slow down and look at the street ahead. Turn gently and see what comes into view. If you want to spend a moment looking around, stop and take in the scene before you set off again.
+
+On a computer, use the arrow keys to move and the space bar to brake. Press V to switch your point of view. Try it at the same intersection a couple of times. You may find that you prefer one angle for riding and another for looking around.
+
+## Take a flight to Bangkok
+
+Go back to the starting screen and choose Fly to Bangkok. Look out the window at the wing and the clouds. The two clocks give you a quick way to compare local times. When it is nine in the evening in Taipei, it is eight in Bangkok.
+
+Once you arrive, try a walk around Chit Lom. For another view of the street, take a ride in a tuk-tuk, a small three-wheeled taxi. When you are ready to head back, choose Fly to Taipei for the return trip.
+
+Both cities are illustrated scenes. Do not use them for navigation. The Bangkok tour has no live weather or traffic reports for individual intersections. Traffic follows a simulation based on the time of day. Weather observations from Don Mueang Airport may differ from conditions on the street.
+
+[Open the Taipei City Tour and choose your first ride](https://thinkbigtw.com/plaza/taipei/?lang=en)
+
+### Frequently Asked Questions
+
+Can I play on a phone without installing anything? Yes. Open the tour in your mobile browser and choose a starting point. Will a bike still be there when I arrive at the real station? Availability can change and the numbers may be delayed. Check the station and the official service information before borrowing or returning a bike. Does taking a bike in the tour rent a real bike? No. Taking and returning a bike in the tour only affects your virtual ride. You can explore without making a rental.
+
+Checked 2026-12-28
+[Taipei City Tour](https://thinkbigtw.com/plaza/taipei/)
+[Bangkok City Tour](https://thinkbigtw.com/plaza/bangkok/)
+[© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)
+
+THINK BIG NEWS   ·  AI Deployment Field Notes
+    Think BIG, Make it Real!
