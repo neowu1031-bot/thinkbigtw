@@ -1,5 +1,5 @@
  
-import * as T from 'three';import CFG from '../config-1228f.js';import {LINK} from './core/env.js';import {CITY,hm,local,rich} from './core/city.js';import {hold,rad} from './core/pin.js';import {S,WX} from './i18n.js';import {drawCard,logo,PHOTO} from './card.js';
+import * as T from 'three';import CFG from '../config-1228g.js';import {LINK} from './core/env.js';import {CITY,hm,local,rich} from './core/city.js';import {hold,rad} from './core/pin.js';import {S,WX} from './i18n.js';import {drawCard,logo,PHOTO} from './card.js';
 const $=s=>document.querySelector(s),B=document.body,zhOn=()=>document.documentElement.lang!=='en',L=()=>zhOn()?'zh':'en',tt=(k,v={})=>S[L()][k].replace(/\{(\w+)\}/g,(_,q)=>v[q]),nm=s=>zhOn()?s.zh:s.en;
  
 const wxNow=r=>{const w=r.wx,o=w&&Date.now()-w.at;return r.auto&&w&&w.at&&(w.src==='fcst'?Math.abs(o)<54e5:o<=54e5&&o>-9e5)&&w.text?w:null},srcOf=r=>{const w=wxNow(r);return w?[w.src==='fcst'?'fcst':'obs',hm(w.at)]:[r.auto?'none':'manual','']};
