@@ -3,8 +3,9 @@
 來源：llms-full.txt（官網全站文字版，2026-10-31 與 main 同步）；/、/enterprise/、/enterprise/start/、/portfolio/、/experience/、/library/、/library/qa/、/library/news/、/guides/、/trust/、/en/。
 
 官網 https://thinkbigtw.com 主要頁面：
-・首頁：企業 AI Agent 導入介紹、AI 實戰體驗入口。首頁廣告的主持人是 AI 生成的虛擬人物，不是真人，有標示。
-・企業導入 /enterprise/：三種做法與交付內容、雲端還是地端怎麼選、採購常見問題。
+・首頁：台灣企業 AI Agent 導入、個人助理與四階段導入流程。首頁廣告的主持人是 AI 生成的虛擬人物，不是真人，有標示。
+・企業導入 /enterprise/：公司文件問答與出處、雲端或地端的資料流向、交付條件與驗收。
+・AI Agent 比較 /guides/ai-agents/：訂閱額度、台灣可用性、例行排程與企業文件權限。
 ・自助評估 /enterprise/start/：12 題問卷、約 3 分鐘，自動建議適合哪種方案；留下聯絡資料後，必要時由負責人親自聯絡；詢問內容會由 AI 工具協助整理，詳見隱私權政策。問卷不收費。
 ・AI 部門 /enterprise/departments/：各部門 AI Agent 的產物與權限。TB FRAME /enterprise/process/：四階段方法與導入工作表。RAG 說明 /enterprise/rag/：AI 依公司文件回答並附出處、資料流向與驗收。
 ・方案總覽 /pricing/：企業使用與個人使用兩扇門；個人方案 /pricing/personal/。
