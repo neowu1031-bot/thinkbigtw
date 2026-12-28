@@ -3302,7 +3302,7 @@ Yes. That's exactly why the installation service exists. The engineer does the e
 
 Q: How much does the OpenClaw installation cost?
 
-The Single Agent service fee is quoted on request, one-time payment, full personal skill package + 1 custom helper + Coding Agent connection. Important note: the AI model API usage fee is billed separately based on your actual usage — you pay that directly. Local version: no model usage fees. These are two separate costs; we'll explain them clearly upfront.
+The Single Agent service fee is quoted on request, one-time payment, full personal skill package + 1 custom helper + Coding Agent connection. Important note on model fees. Local version: no model usage fees. Cloud version: the AI model API usage fee is billed separately based on your actual usage — you pay that directly, and it is not included in the service fee. We'll explain this clearly upfront.
 
 Q: What's the difference between the Single Agent and higher-tier plans?
 
@@ -21897,7 +21897,7 @@ URL: https://thinkbigtw.com/guides/openclaw-daizhuang/
 
 Think BIG 編輯部
 
-OpenClaw 代裝是由工程師遠端幫你安裝。Think BIG 用 AnyDesk 或 DeskIn 連線，單 Agent 搭建 NT$7,840；本地版不另收模型用量費，雲端版另計。
+台灣有人代裝 OpenClaw 嗎？有。OpenClaw 代裝是由工程師遠端幫你安裝，台灣的 Think BIG 全程中文溝通，用 AnyDesk 或 DeskIn 連線，單 Agent 搭建 NT$7,840；本地版不另收模型用量費，雲端版另計。
 
 想用 OpenClaw 但卡在安裝？這篇把「OpenClaw 代裝」一次講清楚：單 Agent 搭建幫你裝什麼、技能包含哪些、安裝流程長怎樣、費用怎麼算。看完你就知道值不值得找人代裝。
 
@@ -22005,7 +22005,7 @@ Q：完全不懂程式，也能裝 OpenClaw 嗎？
 
 Q：OpenClaw 代裝要多少錢？
 
-單 Agent 搭建服務費 NT$7,840，一次付清，含完整個人技能包＋1 個客製小幫手（Coding Agent 串接為選配）。要特別注意的是：AI 模型的 API 使用費是依你的實際用量另計、由你自付，不含在 NT$7,840 裡。這是兩筆不同的錢，我們會事先講清楚。
+單 Agent 搭建服務費 NT$7,840，一次付清，含完整個人技能包＋1 個客製小幫手（Coding Agent 串接為選配）。模型用量費方面：本地版不另收模型用量費，雲端版另計。雲端版的 AI 模型 API 使用費依你的實際用量計算、由你自付，不含在 NT$7,840 裡，我們會事先講清楚。
 
 Q：單 Agent 搭建和更高階的方案差在哪？
 
