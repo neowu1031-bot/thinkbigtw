@@ -12,7 +12,7 @@
   var EN_MONTH = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
   /* 停播場次（YYYYMMDD，農曆年間等特殊週）：自動跳到下一場，報名表不出現停播日期。 */
-  var SKIP = ['20270210'];
+  var SKIP = [];   /* 2026-12-28：恢復每週三都播，共 9 場 */
 
   /* 下一場 YYYYMMDD：當週三 20:00 前算當天，之後算下週；還沒開始回第一場，全部播完回 ''（停止報名）。 */
   function next(now) {
@@ -52,14 +52,6 @@
     /* 只對某一場有效的內容（例如單場的外部報名連結），過了開播時間就收起來 */
     document.querySelectorAll('[data-seminar-until]').forEach(function (el) {
       if (new Date() >= new Date(el.getAttribute('data-seminar-until'))) el.hidden = true;
-    });
-    /* 停播提示：期間自動顯示（data-seminar-pause-notice）。
-       顯示條件：now ≥ 2027-02-03 20:00 TPE 且 now < 2027-02-17 20:00 TPE */
-    var pauseStart = new Date('2027-02-03T20:00:00+08:00');
-    var pauseEnd   = new Date('2027-02-17T20:00:00+08:00');
-    var now = new Date();
-    document.querySelectorAll('[data-seminar-pause-notice]').forEach(function (el) {
-      el.hidden = !(now >= pauseStart && now < pauseEnd);
     });
   }
   if (typeof document !== 'undefined') {

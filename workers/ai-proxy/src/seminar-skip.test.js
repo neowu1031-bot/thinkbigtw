@@ -1,5 +1,5 @@
 /**
- * seminar-skip.test.js — 停播場次（2027/2/10）：LINE 和官網要算出同一場。
+ * seminar-skip.test.js — 場次一致：LINE 和官網要算出同一場；2026-12-28 起 9 場都播，含 2027/2/10。
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -31,20 +31,19 @@ test('12/30、1/6 等正常場次不受影響', () => {
   assert.equal(nextSeminarSession(at('2027-01-27T21:00:00')), '20270203');
 });
 
-test('2/3 開播後到 2/17 開播前：下一場是 2/17，不開放報名 2/10', () => {
-  for (const t of ['2027-02-03T20:00:00', '2027-02-07T10:00:00', '2027-02-10T19:00:00', '2027-02-10T20:30:00', '2027-02-17T19:59:00']) {
-    assert.equal(nextSeminarSession(at(t)), '20270217', t);
-  }
-  assert.equal(nextSeminarSession(at('2027-02-17T20:00:00')), '20270224');
+test('2/10 照常：可報名、播出中、往前往後都接得上', async () => {
+  assert.equal(nextSeminarSession(at('2027-02-03T20:00:00')), '20270210');
+  assert.equal(nextSeminarSession(at('2027-02-10T19:59:00')), '20270210');
+  assert.equal(nextSeminarSession(at('2027-02-10T20:00:00')), '20270217');
+  assert.equal(getLiveSession(at('2027-02-10T20:30:00')), '20270210');
+  assert.equal(prevSeminarSession('20270217'), '20270210');
+  assert.equal(prevSeminarSession('20270210'), '20270203');
+  const kv = { get: async k => (k.endsWith('20270210') ? 'https://www.youtube.com/watch?v=live0210' : null) };
+  assert.match(await getSeminarLinkReply(kv, at('2027-02-10T20:30:00')), /live0210/);
 });
 
-test('2/10 晚上不說「正在播出」；2/17 的上一場重播是 2/3', async () => {
-  assert.equal(getLiveSession(at('2027-02-10T20:30:00')), null);
-  assert.equal(getLiveSession(at('2027-02-03T20:30:00')), '20270203');
-  assert.equal(getLiveSession(at('2027-02-17T20:30:00')), '20270217');
-  assert.equal(prevSeminarSession('20270217'), '20270203');
-  const kv = { get: async k => (k.endsWith('20270203') ? 'https://www.youtube.com/watch?v=replay0203' : null) };
-  const reply = await getSeminarLinkReply(kv, at('2027-02-10T20:30:00'));
-  assert.match(reply, /2\/17/);
-  assert.doesNotMatch(reply, /2\/10|正在播出/);
+test('從第一場到最後一場共 9 場', () => {
+  const seen = new Set();
+  for (let t = at('2026-12-28T12:00:00'); t < at('2027-03-05T00:00:00'); t += 86400000) seen.add(nextSeminarSession(t));
+  assert.equal([...seen].filter(Boolean).length, 9);
 });

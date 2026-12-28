@@ -123,7 +123,7 @@ export const SEMINAR_FIRST = '20261230';  // 第一場 YYYYMMDD
 export const SEMINAR_LAST  = '20270224';  // 最後一場 YYYYMMDD
 // 停播場次：要和 assets/seminar-schedule.js 的 SKIP 一樣（scripts/check-seminar.py 會比對）。
 // 停播那一週 LINE 不開放報名、不說「正在播出」，直接帶到下一場。
-export const SEMINAR_SKIP  = ['20270210'];
+export const SEMINAR_SKIP  = [];
 export const SEMINAR_TITLE = 'AI 時代的真正分水嶺';
 export const SEMINAR_WEEKDAY = 3;         // 0=日…3=週三
 export const SEMINAR_HOUR = 20;           // 台灣時間 20:00
