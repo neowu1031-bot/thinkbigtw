@@ -868,6 +868,14 @@ html.js-animate .animate-in.visible{opacity:1;transform:none;}
 .np-service-desc,.np-trust-desc,.np-dept-desc,.np-frame-desc,.np-split-desc,.np-section-sub,.np-front-deck{text-wrap:pretty;}
 /* Global overflow guard */
 html{overflow-x:hidden;}
+
+/* 12/28 問答區：可點範圍與分隔線 */
+.tb-qa details{border-top:1px solid rgba(20,20,20,.18)}
+.tb-qa details:last-of-type{border-bottom:1px solid rgba(20,20,20,.18)}
+.tb-qa summary{padding:14px 0;font-weight:600;line-height:1.6;cursor:pointer}
+.tb-qa details p{margin:0;padding:0 0 16px;line-height:1.8;max-width:46em}
+.tb-qa h2{margin-bottom:16px}
+.tb-entry-pitch{max-width:34em}
 </style>
 <script>document.documentElement.classList.add('js-animate');setTimeout(function(){if(!document.querySelector('.animate-in.visible'))document.documentElement.classList.remove('js-animate');},3000);</script>
 <link rel="canonical" href="https://thinkbigtw.com/">
@@ -904,7 +912,7 @@ html{overflow-x:hidden;}
     </div>
     <div class="tb-entry-copy">
       <h1 class="tb-entry-title"><span class="tb-entry-sub">台灣企業 AI Agent 導入與治理</span>你公司的<br>外部 AI 部門</h1>
-      <p class="tb-entry-pitch">台灣的 Think BIG 幫企業導入 AI Agent，讓員工查公司文件、核對答案出處，也能把例行工作交給 AI。</p>
+      <p class="tb-entry-pitch">讓 AI 擴大你的事業體。台灣的 Think BIG 幫企業導入 AI Agent，讓員工查公司文件、核對答案出處，也能把例行工作交給 AI。</p>
       <a class="tb-entry-cta" href="/book/" onclick="gtag('event','click_cta',{cta_id:'entry_primary',page_section:'entry'})">預約免費評估</a>
       <a class="tb-entry-cue" href="#front-page">往下閱讀頭版
         <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
@@ -1148,7 +1156,7 @@ html{overflow-x:hidden;}
     </div>
   </section>
 
-  <section class="np-section"><div class="np-container faq"><h2 class="np-section-title">導入前常見問題</h2>
+  <section class="np-section"><div class="np-container faq tb-qa"><h2 class="np-section-title">導入前常見問題</h2>
     <details><summary>公司想導入 AI，第一步要做什麼？</summary><p class="np-frame-desc">先選一項反覆執行的工作，列出同事用的工具、可查閱的資料，以及誰負責確認結果。</p></details>
     <details><summary>個人和企業方案怎麼選？</summary><p class="np-frame-desc">自己查文件可選個人助理。多個部門要共用知識庫、分別設定存取權限，就從企業方案開始。</p></details>
     <details><summary>公司怎麼驗收 AI Agent？</summary><p class="np-frame-desc">由同事實際操作，逐項對照驗收清單，留下測試紀錄並確認操作說明。</p></details>

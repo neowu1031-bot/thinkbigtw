@@ -40,7 +40,7 @@ Think BIG 的服務由 TB FRAME（Assess／Build／Validate／Operate）串起�
 - [舊進銷存／會計軟體停止支援：先做這 7 件事保住你的資料](https://thinkbigtw.com/guides/legacy-erp-data-backup/)：備份、還原測試、版本與授權記錄、匯出 CSV 與 PDF；附商業會計法第 38 條與稅捐稽徵機關管理營利事業會計帳簿憑證辦法第 26、27、28-1 條保存年限出處
 
 ## 個人使用指南
-- [AI Agent 比較：2026 各家有哪些、怎麼計費](https://thinkbigtw.com/guides/ai-agents/)：比較訂閱額度、台灣可用性與模型用量（查證日 2026-11-24）。企業導入前先確認文件權限與覆核人員。
+- [AI Agent 比較：2026 各家有哪些、怎麼計費](https://thinkbigtw.com/guides/ai-agents/)：2026 年常見 AI Agent 的價格、額度、台灣能不能用與各家用途（查證日 2026-11-24），以及企業導入前要先確認的文件權限與覆核人員。
 - [AI Agent 工具選擇](https://thinkbigtw.com/guides/hermes-vs-openclaw/)：OpenClaw 和 Hermes 差在哪、個人方案對照
 - [OpenClaw 安全指南](https://thinkbigtw.com/guides/openclaw-safe/)：安裝前的風險與權限
 - [OpenClaw 代裝指南](https://thinkbigtw.com/guides/openclaw-daizhuang/)：代裝服務說明
@@ -48,7 +48,7 @@ Think BIG 的服務由 TB FRAME（Assess／Build／Validate／Operate）串起�
 
 ## 常見問題
 - Q：想先了解公司怎麼導入 AI，有免費的線上研討會嗎？ A：有。Think BIG 每週三 20:00（台灣時間）在 YouTube 首播《AI 時代的真正分水嶺》，影片約 30 分鐘，用詢價、客服、進度彙整等情境說明公司導入 AI 的概念與流程，不需要會寫程式。免費，填稱呼與 Email 報名：https://thinkbigtw.com/seminar/
-- Q：新的 AI Agent 出來了，還需要龍蝦（OpenClaw）嗎？ A：兩者擅長的工作不同，可以一起用。2026 年常見的大模型品牌 AI Agent 包括：Claude（Anthropic）、ChatGPT Work 與 dots（OpenAI）、Tasks in Gemini（Google）、Grok Bot（xAI）、Muse（Meta）、Microsoft Copilot 等。要串接 Gmail 或 Teams 時，先確認訂閱方案支援哪些工具。龍蝦（OpenClaw）等開源 AI Agent 可自選模型、依用量付費、24 小時常駐，適合長時間例行運作情境。 https://thinkbigtw.com/guides/ai-agents/
+- Q：新的 AI Agent 出來了，還需要龍蝦（OpenClaw）嗎？ A：兩者擅長的工作不同，可以一起用。每一個都很好，但如果要長時間運作、又想費用可控，大模型品牌推出的 AI Agent 就不會是首選，但很適合拿來協作。詳細各家比較：https://thinkbigtw.com/guides/ai-agents/ Think BIG 個人方案以本地大模型 AI Agent 搭建為主，本地版不另收模型用量費；改搭雲端大模型時，用量費另計。
 - Q：如何評選 AI 導入服務商？ A：評選應涵蓋流程適配、資料治理、交付驗收及持續維運。要求服務商明列工作範圍、存取權限、驗收條件與問題處理責任。Think BIG 以實際運作的 AI 團隊治理流程說明能力，不展示客戶身分或資料。
 - Q：地端部署如何落實資料主權？ A：地端配置將工作資料與執行環境部署於企業指定設備。使用雲端模型或外部服務時，須另行確認傳送欄位、用途與授權。要求資料不出公司，仍需核對本機模型、外連限制、日誌及備份配置。
 - Q：導入適用性是否取決於企業規模？ A：適用性主要取決於流程可定義程度、資料可用性與驗收責任。可先界定單一工作流程進行評估，再依驗證結果規劃擴充；僅需個人助理的需求另有個人方案。
