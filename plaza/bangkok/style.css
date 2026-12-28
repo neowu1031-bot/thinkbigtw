@@ -1,6 +1,6 @@
  
 
-@font-face{font-family:"Ride TC";src:url(fonts/ride-tc-1228e.woff) format("woff");font-weight:400 800;font-display:swap}
+@font-face{font-family:"Ride TC";src:url(fonts/ride-tc-1228f.woff) format("woff");font-weight:400 800;font-display:swap}
 :root{--bk:#111214;--pan:rgba(17,18,20,.92);--ln:rgba(245,244,242,.16);--w:#f5f4f2;--mut:#a9abaf;--pk:#e990b0;--sign:#00694b;--e:cubic-bezier(.2,.8,.2,1);--r:4px;--f0:34px;--f1:22px;--f2:16px;--f3:14px;--f4:12px;--pad:20px;font:var(--f2)/1.5 "Ride TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--w);-webkit-tap-highlight-color:transparent}
 *{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{height:100%;overflow:hidden;background:var(--bk);overscroll-behavior:none}::selection{background:var(--pk);color:var(--bk)}
 h1,h2,h3{font-size:inherit;font-weight:700;text-wrap:balance}#c{position:fixed;inset:0;width:100%;height:100%;outline:0;touch-action:none}
