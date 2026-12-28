@@ -1,0 +1,6 @@
+Contains information from OpenStreetMap, © OpenStreetMap contributors, https://www.openstreetmap.org/copyright
+These processed map data files are made available under the Open Database License (ODbL) 1.0: https://opendatacommons.org/licenses/odbl/1-0/
+This includes facades.json, which contains building heights calculated from OpenStreetMap floor data.
+Live bike counts are not part of these files.
+
+Tree data in chunk field "t" combines OpenStreetMap with "臺北市行道樹及公園樹木分布圖" (2026), Parks and Street Lights Office, Public Works Department, Taipei City Government. Bike station names and locations in index.json come from "YouBike2.0臺北市公共自行車即時資訊" (2026), Taipei City Department of Transportation. Both city datasets are made available to the public under the Open Government Data License, version 1.0: https://data.gov.tw/license. User can make use of them when complying to the condition and obligation of its terms.
