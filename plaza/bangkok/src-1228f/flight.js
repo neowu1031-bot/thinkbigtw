@@ -176,4 +176,4 @@ export function flight(o){const lang=o.lang==='en'?'en':'zh',t=TXT[lang],{from:a
  if(o.sound){snd.setAttribute('aria-pressed','true');hum(true)}
  go();return{done,progress:prog,skip:()=>skip.onclick(),root,send:d=>send(d),get phase(){return ph},get stat(){return stat}}}
  
-export async function fly(id,o={}){const F=(await import('../cities-1228e/flights.js')).default,r=F.routes.find(r=>r.id===id)||F.routes[0];return flight({...o,from:F.places[r.from],to:F.places[r.to]})}
+export async function fly(id,o={}){const F=(await import('../cities-1228f/flights.js')).default,r=F.routes.find(r=>r.id===id)||F.routes[0];return flight({...o,from:F.places[r.from],to:F.places[r.to]})}

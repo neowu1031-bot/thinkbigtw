@@ -1,4 +1,4 @@
-import {stations} from '../city-1228e.js';
+import {stations} from '../city-1228f.js';
 
 export function stationLinks(city,lang,go=false){
  return stations.filter(other=>other.id!==city.id).map(other=>{

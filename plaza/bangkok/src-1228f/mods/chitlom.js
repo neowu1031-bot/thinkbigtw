@@ -1,6 +1,6 @@
  
  
-import {T,U,U0,rnd,DK,B,F,material,signs} from './kit.js';import {M} from '../core/materials.js';import * as P from './parts.js';import * as Z from './flavor.js';import * as Q5 from './corner.js';import LOOK from '../../cities-1228e/blocks-chitlom.js';import {CITY} from '../core/city.js';import {LOCAL,P as QS} from '../core/env.js';
+import {T,U,U0,rnd,DK,B,F,material,signs} from './kit.js';import {M} from '../core/materials.js';import * as P from './parts.js';import * as Z from './flavor.js';import * as Q5 from './corner.js';import LOOK from '../../cities-1228f/blocks-chitlom.js';import {CITY} from '../core/city.js';import {LOCAL,P as QS} from '../core/env.js';
 export const id='chitlom';
  
 export const ORIGIN={lat:13.744,lon:100.5438};
