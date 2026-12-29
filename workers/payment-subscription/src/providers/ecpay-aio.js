@@ -1,14 +1,19 @@
 import { sha256Hex, safeEqual } from '../intake.js';
 
+// 綠界公開的測試商店，金鑰人人可查；正式環境用到就等於任何人都能偽造付款通知。
+const PUBLIC_TEST_MERCHANTS = ['2000132', '2000214', '3002599', '3002607', '3003008'];
+
 export function gateway(c) {
   if (!c.hosts || !c.merchantId || !c.hashKey || !c.hashIV) return null;
+  if (c.env === 'prod' && PUBLIC_TEST_MERCHANTS.includes(String(c.merchantId).trim())) return null;
   if (c.hosts.mock) return c.hosts.ecpg;
   return c.env === 'prod' ? 'https://payment.ecpay.com.tw' : 'https://payment-stage.ecpay.com.tw';
 }
 
 export async function mac(fields, c) {
   const keys = Object.keys(fields).filter(k => k !== 'CheckMacValue');
-  keys.sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase(), 'en'));
+  const order = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+  keys.sort((a, b) => order(a.toLowerCase(), b.toLowerCase()));
   const pairs = keys.map(k => k + '=' + fields[k]);
   const raw = ['HashKey=' + c.hashKey, ...pairs, 'HashIV=' + c.hashIV].join('&');
   const encoded = encodeURIComponent(raw).replaceAll('%20', '+').replaceAll("'", '%27').replaceAll('~', '%7e').toLowerCase();
@@ -42,6 +47,8 @@ export async function checkout(cfg, sess, number, method, time) {
     EncryptType: 1,
   };
   if (method === 'ATM') {
+    // 虛擬帳號效期不超過付款期限太多，減少作廢後才轉帳（最短 1 天，預設 3 天）。
+    fields.ExpireDate = Math.max(1, Math.min(3, Math.floor((sess.expiresAtMs - time) / 86400000)));
     fields.PaymentInfoURL = cfg.base + '/pay/aio/atm';
     fields.ClientBackURL = cfg.base + '/pay/l/' + sess.id;
   } else {
@@ -69,5 +76,6 @@ export async function cancel(c, number, time, fetchImpl) {
   });
   if (!res.ok) return false;
   const result = await verify(await res.text(), c);
-  return result?.MerchantTradeNo === number && result.RtnCode === '1';
+  // 90100149：該訂單已停用（先前已停扣，或連續失敗被綠界自動取消）。
+  return result?.MerchantTradeNo === number && ['1', '90100149'].includes(result.RtnCode);
 }

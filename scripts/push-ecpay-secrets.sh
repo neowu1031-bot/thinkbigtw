@@ -3,7 +3,7 @@
 set +x
 set -euo pipefail
 ulimit -c 0
-trap 'printf "%s\n" "設定失敗；請確認鑰匙圈、Wrangler 登入與 Worker 權限後重試。" >&2' ERR
+trap 'printf "%s\n" "設定失敗；請確認鑰匙圈三個值（商店代號為數字，兩把金鑰各 16 碼）、Wrangler 登入與 Worker 權限後重試。" >&2' ERR
 
 account_id="${CLOUDFLARE_ACCOUNT_ID:-}"
 if [[ -z "${account_id//[[:space:]]/}" ]]; then
@@ -59,9 +59,14 @@ command -v python3 >/dev/null
     security find-generic-password -a thinkbig -s "${services[$i]}" -w 2>/dev/null
   done
 } | python3 -c '
-import json, sys
+import json, re, sys
 values = sys.stdin.read().splitlines()
 if len(values) != 3 or any(not value.strip() for value in values):
+    sys.exit(1)
+# 貼錯、截斷、貼反或貼到綠界公開測試商店時，在送出前就停止（不印出內容）。
+if not re.fullmatch(r"[0-9]{5,10}", values[0]) or any(not re.fullmatch(r"[A-Za-z0-9]{16}", v) for v in values[1:]):
+    sys.exit(1)
+if values[1] == values[2] or values[0] in {"2000132", "2000214", "3002599", "3002607", "3003008"}:
     sys.exit(1)
 print(json.dumps(dict(zip(sys.argv[1:], values))))
 ' "${secrets[@]}" | "${wrangler_cmd[@]}" secret bulk --config wrangler.toml --name thinkbig-payment-subscription --env "" >/dev/null 2>&1

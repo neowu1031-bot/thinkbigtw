@@ -13,8 +13,8 @@ export const CB_URL = 'http://127.0.0.1:8791/sign/api/payment-result';
 export const EC = { MID: 'mock-merchant', KEY: 'mock-key-0000000', IV: 'mock-iv-00000000' };
 // 藍新手冊 NDNP-1.0.4 範例值
 export const NW = { MID: 'TEK1682407426', KEY: 'IaWudQJsuOT994cpHRWzv7Ge67yC1cE3', IV: 'C1dLm3nxZRVlmBSP' };
-export const LINK_SECRET = 'test-link-secret-not-real';
-export const ADMIN = 'test-admin-token-0123456789';
+export const LINK_SECRET = 'test-link-secret-not-real-0123456789';
+export const ADMIN = 'test-admin-token-not-real-0123456789';
 
 export function makeEnv(over = {}) {
   return {

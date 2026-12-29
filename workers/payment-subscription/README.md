@@ -30,13 +30,15 @@ completed → 另一筆成功 → 該筆 refund_manual，原合約維持 complet
 全部使用 Bearer ADMIN_TOKEN。
 
 - GET /pay/api/admin/collections 回傳同環境綠界最近 30 天成功入帳總額（依記帳時間，含待人工退款的實收）。每次由下往上跨過 350,000 或 450,000 元時各排一封通知。上限 500,000 元。
-- POST /pay/api/admin/stop/<session_id> 送出 CreditCardPeriodAction Cancel，驗證回應後記錄 stopped_at。僅供已成立的 AIO 定期定額。終止後需另開新單。
+- POST /pay/api/admin/stop/<session_id 或 20 碼交易編號> 送出 CreditCardPeriodAction Cancel，驗證回應後記錄 stopped_at。session_id 停已成立的合約；作廢後才成功或重複成立的定期扣款，用通知信內的交易編號停。回 cancel_failed 時請到綠界後台確認。終止後需另開新單。
 - POST /pay/api/admin/outbox/drain 取出最多 50 封待寄信件，取出即移除。須由既有寄信程式定期取件並負責寄送，GM 收件人設定 TB_NOTIFY_EMAIL。
+
+檢查碼正確但對不上訂單的已付款通知會回 400、不入帳，並寄一封 aio_reject 給 GM。綠界每期續扣只通知一次，請每月對照綠界後台。
 
 ## 測試與正式切換
 
 1. 在 workers/payment-subscription 執行 npm test。測試使用本機記憶體與虛構憑證。預設 ECPAY_ENV=stage，ALLOW_PRODUCTION=0，ENABLE_ECPAY_EMBED=0。站內付 2.0 需明確設 ENABLE_ECPAY_EMBED=1 並指定 provider=ecpay。藍新使用 newebpay。
-2. 經核准後，維運先備妥 Worker、路由、DO、PUBLIC_BASE_URL、RETURN_ORIGIN、ONLINE_SIGN_CALLBACK_URL、TB_NOTIFY_EMAIL、SIGN_LINK_SECRET、ADMIN_TOKEN 及寄信程式。確認簽約端已採用 AIO，完成測試環境驗收。保留既有訂單對帳資料。切換前暫停新交易，核對未結訂單及既有定期扣款。
+2. 經核准後，維運先備妥 Worker、路由、DO、PUBLIC_BASE_URL、RETURN_ORIGIN、ONLINE_SIGN_CALLBACK_URL、TB_NOTIFY_EMAIL、SIGN_LINK_SECRET、ADMIN_TOKEN 及寄信程式。正式環境的 SIGN_LINK_SECRET、ADMIN_TOKEN 需 32 字元以上，TB_NOTIFY_EMAIL 未設則不開放付款。測試環境若使用綠界公開測試商店，任何人都能偽造通知，只能接測試用簽約端；簽約端只接受 payment_bound.env 為 prod 的結果。確認簽約端已採用 AIO，完成測試環境驗收。保留既有訂單對帳資料。切換前暫停新交易，核對未結訂單及既有定期扣款。
 3. NEO 本人在自己的 macOS 終端機，把正式商店的三個值分別貼入鑰匙圈。使用原有項目時改用鑰匙圈的更新功能。下列指令只適用於首次建立，逐條執行，依提示輸入，勿把值放在命令列。
 
 ```sh

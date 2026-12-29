@@ -57,6 +57,7 @@ function html(body, nonce, status = 200, extraCsp = '') {
       'content-security-policy': `default-src 'none'; script-src 'nonce-${nonce}' ${extraCsp}; style-src 'nonce-${nonce}'; connect-src 'self'; form-action 'self' https://payment.ecpay.com.tw https://payment-stage.ecpay.com.tw https://ccore.newebpay.com https://core.newebpay.com; base-uri 'none'; frame-ancestors 'self'`,
       'x-content-type-options': 'nosniff',
       'referrer-policy': 'no-referrer',
+      'x-robots-tag': 'noindex, nofollow',
     },
   });
 }
@@ -82,6 +83,8 @@ export function loadConfig(env) {
     const m = env.ECPAY_MOCK_BASE;
     ecHosts = { ecpg: m, ecpayment: m, sdk: `${m}/sdk.js`, serverType: 'Stage', mock: true };
   }
+  // 正式環境的共用密鑰太短就視為未設定（管理端點與簽約介面一律拒絕）。
+  const strong = (v) => (v && (ecEnv !== 'prod' || v.length >= 32) ? v : '');
   const nwpUrl = env.NEWEBPAY_PERIOD_URL || nwp.TEST_PERIOD_URL;
   const nwpProd = nwpUrl === nwp.PROD_PERIOD_URL;
   return {
@@ -90,9 +93,9 @@ export function loadConfig(env) {
     refundUrl: env.REFUND_URL || cfgRefund(base),
     returnOrigin: env.RETURN_ORIGIN || (base ? new URL(base).origin : ''),
     plans,
-    linkSecret: env.SIGN_LINK_SECRET || '',
+    linkSecret: strong(env.SIGN_LINK_SECRET),
     callbackUrl: env.ONLINE_SIGN_CALLBACK_URL || '',
-    adminToken: env.ADMIN_TOKEN || '',
+    adminToken: strong(env.ADMIN_TOKEN),
     tbNotifyEmail: env.TB_NOTIFY_EMAIL || '',
     windowMs: Math.max(1, Number(env.PAYMENT_WINDOW_HOURS || 24)) * 3600 * 1000,
     allowDemo: env.ALLOW_DEMO === '1',
@@ -131,6 +134,32 @@ async function readText(req) {
   const t = await req.text();
   if (t.length > MAX_BODY) throw new Error('too_large');
   return t;
+}
+
+/** 進入序列佇列前先收完內容，慢速連線才不會卡住其他人的付款。超過上限回 null。 */
+async function bufferBody(req) {
+  if (!req.body) return req;
+  if (Number(req.headers.get('content-length') || '0') > MAX_BODY) return null;
+  const reader = req.body.getReader();
+  const chunks = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > MAX_BODY) {
+      await reader.cancel().catch(() => {});
+      return null;
+    }
+    chunks.push(value);
+  }
+  const body = new Uint8Array(size);
+  let at = 0;
+  for (const c of chunks) {
+    body.set(c, at);
+    at += c.byteLength;
+  }
+  return new Request(req.url, { method: req.method, headers: req.headers, body });
 }
 
 export function createApp({ store, env, deps = {} }) {
@@ -177,9 +206,14 @@ export function createApp({ store, env, deps = {} }) {
       at: new Date(now()).toISOString(),
     };
     const key = `cb:${sess.id}:${String(now()).padStart(15, '0')}-${crypto.randomUUID().slice(0, 6)}`;
-    await store.put(key, { body, attempts: 0, nextAt: now() });
-    await deliverCallback(key);
+    // 只排入佇列；狀態寫入完成後才由 flushCallbacks 送出。30 秒大於單次逾時，alarm 不會同時重送。
+    await store.put(key, { body, attempts: 0, nextAt: now() + 30000 });
+    outgoing.add(key);
     await scheduleAlarm();
+  }
+  const outgoing = new Set();
+  async function flushCallbacks() {
+    for (const key of [...outgoing]) if (outgoing.delete(key)) await deliverCallback(key);
   }
   async function deliverCallback(key) {
     const item = await get(key);
@@ -330,7 +364,7 @@ export function createApp({ store, env, deps = {} }) {
       merchantTradeNo: info.merchantTradeNo, amount: info.amount, at: new Date(now()).toISOString() });
     if (!keepStatus) sess.status = S.REFUND_MANUAL;
     await mailer.send({ kind: S.REFUND_MANUAL, to: cfg.tbNotifyEmail,
-      subject: '【付款】請人工核對退款', text: `訂單 ${sess.orderNo}，交易 ${info.merchantTradeNo}，新臺幣 ${info.amount} 元。請核對退款及後續扣款。` });
+      subject: '【付款】請人工核對退款', text: `訂單 ${sess.orderNo}，交易 ${info.merchantTradeNo}，新臺幣 ${info.amount} 元。請核對退款。${sess.period ? '這筆是定期扣款，後續各期仍會扣，請用交易編號呼叫停扣端點。' : ''}` });
     if (!keepStatus) await queueCallback(sess, S.REFUND_MANUAL);
   }
 
@@ -640,8 +674,7 @@ export function createApp({ store, env, deps = {} }) {
       if (sess) await expireIfDue(sess);
       else await store.delete(k);
     }
-    for (const [k, v] of await store.list({ prefix: 'cb:' })) if (v.nextAt <= now()) await deliverCallback(k);
-    await scheduleAlarm();
+    for (const [k, v] of await store.list({ prefix: 'cb:' })) if (v.nextAt <= now()) outgoing.add(k);
   }
 
   async function totals() {
@@ -712,7 +745,7 @@ export function createApp({ store, env, deps = {} }) {
       a{color:inherit}footer{margin:24px 0;text-align:center}
       </style><main><header>Think BIG<small>大想成業有限公司</small></header><h1>${esc(sess.prodDesc)}</h1>
       <strong>NT$ ${sess.amount.toLocaleString('en-US')}</strong> <small>含稅</small>
-      <p>付款期限 ${deadline}（台灣時間）</p><p role="status">${status}</p>${form}
+      <p>付款期限 ${deadline}（台灣時間）</p><p role="status">${status}</p>${cfg.ecpay.env === 'prod' ? '' : '<p>測試環境，不會實際扣款。</p>'}${form}
       <footer><a href="${esc(cfg.refundUrl)}">退款說明</a></footer></main></html>`, nonce);
   }
 
@@ -721,6 +754,8 @@ export function createApp({ store, env, deps = {} }) {
     if (!host || !cfg.base || (!cfg.ecpay.hosts.mock && !cfg.base.startsWith('https://'))) {
       return text('付款服務暫時無法使用', 503);
     }
+    // 款項異常只靠通知 GM 處理，正式環境沒有收件人就不收款。
+    if (cfg.ecpay.env === 'prod' && !cfg.tbNotifyEmail) return text('付款服務暫時無法使用', 503);
     if (!OPEN.includes(sess.status)) return text('此訂單已結束', 409);
     if (sess.lockedUntil > now()) return text('請稍後再試', 429);
     const method = sess.quote ? new URLSearchParams(await readText(req)).get('method') : 'Credit';
@@ -756,22 +791,37 @@ export function createApp({ store, env, deps = {} }) {
   }
 
   async function notifyAio(req, route) {
-    const reject = () => text('invalid', 400);
     const c = cfg.ecpay;
-    if (!aio.gateway(c)) return reject();
-    const r = await aio.verify(await readText(req), c);
-    if (!r || !/^[a-f0-9]{20}$/.test(r.MerchantTradeNo)) return reject();
+    let r = null;
+    // 檢查碼正確、顯示已付款卻對不上訂單：綠界每期只通知一次，要讓 GM 知道（同一筆同原因只寄一次）。
+    const reject = async (code) => {
+      logEvt('aio_reject', { route, code });
+      if (r?.RtnCode === '1' && code !== 'SIMULATED') {
+        const no = /^[A-Za-z0-9]{1,20}$/.test(r.MerchantTradeNo || '') ? r.MerchantTradeNo : 'unknown';
+        const key = `aioalert:${no}:${code}`;
+        if (!await get(key)) {
+          await store.put(key, { at: now() });
+          await mailer.send({ kind: 'aio_reject', to: cfg.tbNotifyEmail, subject: '【付款】收款通知對不上訂單',
+            text: `交易 ${no}（${route}）未入帳，原因 ${code}。請到綠界後台核對。` });
+        }
+      }
+      return text('invalid', 400);
+    };
+    if (!aio.gateway(c)) return reject('NOT_CONFIGURED');
+    r = await aio.verify(await readText(req), c);
+    if (!r) return reject('BAD_MAC');
+    if (r.SimulatePaid !== undefined && r.SimulatePaid !== '0') return reject('SIMULATED');
+    if (!/^[a-f0-9]{20}$/.test(r.MerchantTradeNo || '')) return reject('ORDER_NOT_FOUND');
     const number = r.MerchantTradeNo;
     const trade = await get('trade:' + number);
-    if (trade?.provider !== 'ecpay-aio' || trade.env !== c.env) return reject();
+    if (trade?.provider !== 'ecpay-aio' || trade.env !== c.env) return reject('ORDER_NOT_FOUND');
     const sess = await get('sess:' + trade.sid);
     const period = route === 'period';
-    if (!sess || trade.amount !== sess.amount || String(sess.amount) !== (period ? r.Amount : r.TradeAmt)) return reject();
-    if (r.SimulatePaid !== undefined && r.SimulatePaid !== '0') return reject();
-    if (!/^\d+$/.test(r.RtnCode)) return reject();
+    if (!sess || trade.amount !== sess.amount || String(sess.amount) !== (period ? r.Amount : r.TradeAmt)) return reject('AMOUNT_MISMATCH');
+    if (!/^\d+$/.test(r.RtnCode || '')) return reject('BAD_FIELD');
     const ok = () => text('1|OK');
     if (route === 'atm') {
-      if (trade.method !== 'ATM' || !r.PaymentType?.startsWith('ATM_')) return reject();
+      if (trade.method !== 'ATM' || !r.PaymentType?.startsWith('ATM_')) return reject('METHOD_MISMATCH');
       if (r.RtnCode !== '2') {
         if (sess.status === S.IN && sess.current === number) await onFailure(sess, {
           merchantTradeNo: number, code: r.RtnCode, message: 'ATM 取號未成功',
@@ -787,11 +837,12 @@ export function createApp({ store, env, deps = {} }) {
     if (period) {
       if (!sess.period || r.FirstAuthAmount !== String(sess.amount) ||
           r.PeriodType !== sess.period.type || r.Frequency !== String(sess.period.frequency) ||
-          r.ExecTimes !== String(sess.period.times)) return reject();
-    } else if (r.PaymentType && !r.PaymentType.startsWith(trade.method + '_')) return reject();
-    if (!period && r.RtnCode === '1' && !r.PaymentType) return reject();
-    const id = period ? r.gwsr : r.TradeNo;
-    if (!/^[a-zA-Z0-9]{1,40}$/.test(id || '')) return reject();
+          r.ExecTimes !== String(sess.period.times)) return reject('PERIOD_MISMATCH');
+    } else if (r.PaymentType && !r.PaymentType.startsWith(trade.method + '_')) return reject('METHOD_MISMATCH');
+    if (!period && r.RtnCode === '1' && !r.PaymentType) return reject('METHOD_MISMATCH');
+    // 授權失敗可能沒有授權單號，成功則必須有。
+    const id = (period ? r.gwsr : r.TradeNo) || (r.RtnCode === '1' ? '' : '0');
+    if (!/^[a-zA-Z0-9]{1,40}$/.test(id)) return reject('BAD_FIELD');
     const index = period ? Number(r.TotalSuccessTimes) : 1;
     const info = { provider: sess.provider, merchantTradeNo: number, tradeNo: id,
       authId: number + ':' + (period ? 'period:' : 'first:') + id,
@@ -802,7 +853,7 @@ export function createApp({ store, env, deps = {} }) {
     await expireIfDue(sess);
     if (!period && trade.method === 'ATM' && r.RtnCode === '2') return ok();
     if (r.RtnCode !== '1') {
-      const failKey = 'failed:' + info.authId;
+      const failKey = 'failed:' + info.authId + ':' + (r.ProcessDate || ''); // 失敗單號可能都是 0，加上處理時間分辨各期
       if (await get(failKey)) return ok();
       if (period) {
         trade.failures = (trade.failures || 0) + 1;
@@ -822,7 +873,7 @@ export function createApp({ store, env, deps = {} }) {
       await onSuccess(sess, trade, info, 'aio');
       return ok();
     }
-    if (!Number.isInteger(index) || index < 2 || index > sess.period.times) return reject();
+    if (!Number.isInteger(index) || index < 2 || index > sess.period.times) return reject('BAD_PERIOD_INDEX');
     const bound = await get('bound:' + sess.id);
     const slot = 'period:' + number + ':' + index;
     const manual = sess.status !== S.DONE || bound?.merchant_trade_no !== number ||
@@ -841,16 +892,28 @@ export function createApp({ store, env, deps = {} }) {
   }
 
   async function stopAio(id) {
-    const sess = await loadSession(id);
-    if (sess?.provider !== 'ecpay-aio' || !sess.period || sess.status !== S.DONE) return json({ error: 'not_active' }, 409);
-    if (!sess.stoppedAt) {
-      const bound = await get('bound:' + id);
-      if (!aio.gateway(cfg.ecpay) || bound?.env !== cfg.ecpay.env ||
-          !await aio.cancel(cfg.ecpay, bound.merchant_trade_no, now(), fetchImpl)) return json({ error: 'cancel_failed' }, 502);
-      sess.stoppedAt = new Date(now()).toISOString();
-      await save(sess);
+    // 64 碼＝已成立的合約；20 碼＝單一交易（作廢後才成功、重複成立的定期扣款也要停得掉）。
+    const number = id.length === 64 ? (await get('bound:' + id))?.merchant_trade_no : id;
+    const trade = number ? await get('trade:' + number) : null;
+    const sess = trade ? await get('sess:' + trade.sid) : null;
+    if (sess?.provider !== 'ecpay-aio' || !sess.period) return json({ error: 'not_active' }, 409);
+    if (!trade.stoppedAt) {
+      let stopped = false;
+      try {
+        stopped = !!aio.gateway(cfg.ecpay) && trade.env === cfg.ecpay.env &&
+          await aio.cancel(cfg.ecpay, number, now(), fetchImpl);
+      } catch (e) {
+        logEvt('aio_cancel_error', { name: e?.name || 'Error' });
+      }
+      if (!stopped) return json({ error: 'cancel_failed' }, 502);
+      trade.stoppedAt = new Date(now()).toISOString();
+      await store.put('trade:' + number, trade);
+      if ((await get('bound:' + sess.id))?.merchant_trade_no === number) {
+        sess.stoppedAt = trade.stoppedAt;
+        await save(sess);
+      }
     }
-    return json({ stopped_at: sess.stoppedAt });
+    return json({ merchant_trade_no: number, stopped_at: trade.stoppedAt });
   }
 
   async function aioRoutes(req, p) {
@@ -860,11 +923,11 @@ export function createApp({ store, env, deps = {} }) {
       if (!bearerOk(req, cfg.adminToken)) return json({ error: 'unauthorized' }, 401);
       if (post && p === '/pay/api/admin/links') return createQuote(req);
       if (read && p === '/pay/api/admin/collections') return json(await totals());
-      const stop = p.match(/^\/pay\/api\/admin\/stop\/([0-9a-f]{64})$/);
+      const stop = p.match(/^\/pay\/api\/admin\/stop\/([0-9a-f]{64}|[0-9a-f]{20})$/);
       if (post && stop) return stopAio(stop[1]);
     }
     const hook = p.match(/^\/pay\/aio\/(notify|period|atm)$/);
-    if (post && hook) return notifyAio(req, hook[1]);
+    if (post && hook) return atomic(() => notifyAio(req, hook[1]));
     const page = p.match(/^\/pay\/(l|aio\/start|aio\/result)\/([0-9a-f]{64})$/);
     if (!page) return null;
     const sess = await loadSession(page[2]);
@@ -1008,6 +1071,9 @@ export function createApp({ store, env, deps = {} }) {
     }
   }
 
+  // 入帳、訂單狀態、通知信與回呼佇列要嘛全寫、要嘛全不寫；中途出錯回 500，綠界重送時才能重做。
+  const atomic = (fn) => (store.transaction ? store.transaction(fn) : fn());
+
   // 同一個 DO 的請求與 alarm 依序處理，避免跨 await 重複入帳。
   let tail = Promise.resolve();
   function serial(task) {
@@ -1015,5 +1081,23 @@ export function createApp({ store, env, deps = {} }) {
     tail = result.catch(() => {});
     return result;
   }
-  return { handle: req => serial(() => handle(req)), sweep: () => serial(sweep), cfg };
+  // 收內容與回呼 online-sign 都在佇列外進行，外部變慢不會擋住付款通知。
+  async function receive(req) {
+    let ready;
+    try {
+      ready = await bufferBody(req);
+    } catch {
+      return json({ error: 'bad_body' }, 400);
+    }
+    if (!ready) return json({ error: 'too_large' }, 413);
+    const response = await serial(() => handle(ready));
+    await flushCallbacks();
+    return response;
+  }
+  async function tick() {
+    await serial(sweep);
+    await flushCallbacks();
+    await serial(scheduleAlarm);
+  }
+  return { handle: receive, sweep: tick, cfg };
 }

@@ -206,3 +206,156 @@ test('連續六次失敗通知 GM 一次，重送不增加次數', async () => {
   assert.equal(h.mailer.sent.filter(m => m.kind === 'period_cancelled').length, 1);
   assert.equal(h.invoiceCalls.length, 1);
 });
+
+// ---- D4 資安審查補測（2026-12-29） ----
+const PUBLIC_IV = 'EkRm7iFT261dpevs'; // 綠界文件 2902 公開範例，非正式金鑰
+const periodNotice = (f, extra = {}) => ({ MerchantID: EC.MID, MerchantTradeNo: f.MerchantTradeNo,
+  Amount: f.TotalAmount, FirstAuthAmount: f.TotalAmount, Frequency: '1', ExecTimes: '12', PeriodType: 'M',
+  TotalSuccessTimes: '2', gwsr: '22', RtnCode: '1', ProcessDate: '2027/01/29 10:00:00', ...extra });
+function withCancel(h, respond) {
+  h.app = createApp({ store: h.store, env: h.env, deps: { now: () => h.clock.t, mailer: h.mailer, fetch: async (url, init) => {
+    if (!String(url).endsWith('/Cashier/CreditCardPeriodAction')) return new Response('ok');
+    const result = respond(Object.fromEntries(init.body));
+    return new Response(new URLSearchParams({ ...result, CheckMacValue: await mac(result, h.app.cfg.ecpay) }));
+  } } });
+}
+
+test('官方 2902 範例摘要相符；單引號與波浪號照 .NET 編碼', async () => {
+  const c = { hashKey: 'pwFHCqoQZGmho4w6', hashIV: PUBLIC_IV };
+  const raw = 'TradeDesc=促銷方案&PaymentType=aio&MerchantTradeDate=2023/03/12 15:30:23&MerchantTradeNo=ecpay20230312153023&MerchantID=3002607&ReturnURL=https://www.ecpay.com.tw/receive.php&ItemName=Apple iphone 15&TotalAmount=30000&ChoosePayment=ALL&EncryptType=1';
+  assert.equal(await mac(Object.fromEntries(new URLSearchParams(raw)), c), '6C51C9E6888DE861FD62FB1DD17029FC742634498FD813DC43D4243B5685B840');
+  const want = createHash('sha256').update('hashkey%3da%26itemname%3dneo%27s+%7e%26hashiv%3db').digest('hex').toUpperCase();
+  assert.equal(await mac({ ItemName: "Neo's ~" }, { hashKey: 'a', hashIV: 'b' }), want);
+});
+
+test('入帳途中出錯：全部退回並回 500，綠界重送後正常完成', async () => {
+  const h = setup();
+  const f = await signed(h, false);
+  const put = h.store.put;
+  h.store.put = async (k, v) => { if (k.startsWith('bound:')) throw new Error('disk'); return put(k, v); };
+  assert.equal((await notify(h, notice(f))).status, 500);
+  assert.equal((await keys(h, 'ledger:')).length, 0);
+  h.store.put = put;
+  assert.equal(await (await notify(h, notice(f))).text(), '1|OK');
+  assert.equal(h.callbacks.length, 1);
+  assert.equal(h.callbacks[0].body.status, 'completed');
+});
+
+test('慢速或過大的請求不會卡住其他人的付款', async () => {
+  const h = setup();
+  const f = await start(h, await quote(h));
+  let ctl;
+  const slow = req(h, '/pay/aio/notify', { method: 'POST', duplex: 'half', body: new ReadableStream({ start(c) { ctl = c; } }) });
+  assert.equal(await (await notify(h, notice(f))).text(), '1|OK');
+  ctl.close();
+  assert.equal((await slow).status, 400);
+  assert.equal((await req(h, '/pay/aio/notify', { method: 'POST', body: 'a'.repeat(70000) })).status, 413);
+});
+
+test('回呼期間簽約端可回查狀態，不互相卡住', async () => {
+  const h = setup();
+  const f = await signed(h, false);
+  let seen;
+  h.app = createApp({ store: h.store, env: h.env, deps: { now: () => h.clock.t, mailer: h.mailer, fetch: async (url, init) => {
+    const { session_id } = JSON.parse(init.body);
+    seen = (await (await req(h, '/pay/api/sessions/' + session_id)).json()).status;
+    return new Response('ok');
+  } } });
+  assert.equal(await (await notify(h, notice(f))).text(), '1|OK');
+  assert.equal(seen, 'completed');
+});
+
+test('作廢後才成功的定期扣款，可用交易編號停扣；已停用視為完成', async () => {
+  const h = setup();
+  const f = await signed(h);
+  h.clock.t += 25 * 3600000;
+  await notify(h, notice(f));
+  const mail = h.mailer.sent.find(m => m.kind === 'refund_manual');
+  assert.match(mail.text, /後續各期仍會扣/);
+  assert.ok(mail.text.includes(f.MerchantTradeNo));
+  const sid = (await h.store.get('trade:' + f.MerchantTradeNo)).sid;
+  let sent;
+  withCancel(h, x => { sent = x; return { MerchantID: EC.MID, MerchantTradeNo: x.MerchantTradeNo, RtnCode: '0' }; });
+  assert.equal((await admin(h, 'stop/' + sid, {})).status, 409);
+  assert.equal((await admin(h, 'stop/' + f.MerchantTradeNo, {})).status, 502);
+  withCancel(h, x => { sent = x; return { MerchantID: EC.MID, MerchantTradeNo: x.MerchantTradeNo, RtnCode: '90100149' }; });
+  assert.equal((await req(h, '/pay/api/admin/stop/' + f.MerchantTradeNo, { method: 'POST' })).status, 401);
+  assert.equal((await admin(h, 'stop/' + f.MerchantTradeNo, {})).status, 200);
+  assert.equal(sent.MerchantTradeNo, f.MerchantTradeNo);
+});
+
+test('重複成立的定期扣款只停那一筆，原合約續扣照常', async () => {
+  const h = setup();
+  const a = await signed(h);
+  const sid = (await h.store.get('trade:' + a.MerchantTradeNo)).sid;
+  const b = await start(h, '/pay/aio/start/' + sid);
+  await notify(h, notice(a));
+  await notify(h, notice(b, { TradeNo: 'T2' }));
+  withCancel(h, x => ({ MerchantID: EC.MID, MerchantTradeNo: x.MerchantTradeNo, RtnCode: '1' }));
+  assert.equal((await admin(h, 'stop/' + b.MerchantTradeNo, {})).status, 200);
+  assert.equal((await h.store.get('sess:' + sid)).stoppedAt, undefined);
+  const before = h.mailer.sent.filter(m => m.kind === 'refund_manual').length;
+  await notify(h, periodNotice(a), 'period');
+  assert.equal(h.mailer.sent.filter(m => m.kind === 'refund_manual').length, before);
+});
+
+test('已付款但對不上訂單：不入帳並通知 GM 一次；偽造與模擬不通知', async () => {
+  const h = setup();
+  const f = await signed(h);
+  await notify(h, notice(f, { TradeAmt: '1' }));
+  await notify(h, notice(f, { TradeAmt: '1' }));
+  await notify(h, notice(f, { SimulatePaid: '1' }));
+  await post(h, '/pay/aio/notify', { ...notice(f), CheckMacValue: 'A'.repeat(64) });
+  assert.equal(h.mailer.sent.filter(m => m.kind === 'aio_reject').length, 1);
+  assert.equal((await keys(h, 'ledger:')).length, 0);
+});
+
+test('各期失敗的授權單號都是 0 時，仍分期計算', async () => {
+  const h = setup();
+  const f = await signed(h);
+  await notify(h, notice(f));
+  for (let i = 1; i <= 6; i++) {
+    const r = periodNotice(f, { gwsr: '0', RtnCode: '10100058', TotalSuccessTimes: '1', ProcessDate: `2027/0${i}/28 10:00:00` });
+    await notify(h, r, 'period');
+    await notify(h, r, 'period');
+  }
+  assert.equal(h.mailer.sent.filter(m => m.kind === 'charge_failed').length, 6);
+  assert.equal(h.mailer.sent.filter(m => m.kind === 'period_cancelled').length, 1);
+});
+
+test('正式環境開關：缺任一條件都不收款', async () => {
+  const strong = 's'.repeat(40);
+  const good = { ENABLE_ECPAY_EMBED: '0', ECPAY_ENV: 'prod', ALLOW_PRODUCTION: '1', PUBLIC_BASE_URL: 'https://pay.example.test',
+    RETURN_ORIGIN: BASE, SIGN_LINK_SECRET: strong, ADMIN_TOKEN: strong };
+  const attempt = async (over) => {
+    const h = makeHarness({ ...good, ...over });
+    const secret = h.env.SIGN_LINK_SECRET;
+    const res = await createSession(h, sessionBody({ provider: undefined }), { secret });
+    if (res.status !== 200) return res.status;
+    const page = await req(h, (await res.json()).checkout_url);
+    if (page.status === 200) assert.match(await page.text(), /action="https:\/\/payment\.ecpay\.com\.tw\/Cashier/);
+    return page.status;
+  };
+  assert.equal(await attempt({}), 200);
+  assert.equal(await attempt({ ALLOW_PRODUCTION: '0' }), 503);
+  assert.equal(await attempt({ ECPAY_MERCHANT_ID: '3002607' }), 503);
+  assert.equal(await attempt({ TB_NOTIFY_EMAIL: '' }), 503);
+  assert.equal(await attempt({ PUBLIC_BASE_URL: 'http://pay.example.test' }), 503);
+  assert.equal(await attempt({ SIGN_LINK_SECRET: 'short' }), 503);
+  assert.throws(() => makeHarness({ ...good, ECPAY_HASH_KEY: '' }));
+  const weak = makeHarness({ ...good, ADMIN_TOKEN: 'short' });
+  assert.equal((await req(weak, '/pay/api/admin/collections', { headers: { authorization: 'Bearer short' } })).status, 401);
+});
+
+test('品名含 HTML 不會執行；測試環境有標示', async () => {
+  const h = setup();
+  const res = await admin(h, 'links', { item_name: '"><script>alert(1)</script>', amount: 100, expires_at: '2099-01-01T00:00:00Z' });
+  const path = new URL((await res.json()).url).pathname;
+  const page = await req(h, path);
+  assert.equal(page.headers.get('x-robots-tag'), 'noindex, nofollow');
+  const text = await page.text();
+  assert.doesNotMatch(text, /<script>alert/);
+  assert.match(text, /測試環境/);
+  const go = await post(h, '/pay/aio/start/' + path.split('/').pop(), { method: 'Credit' });
+  assert.doesNotMatch(await go.text(), /<script>alert/);
+});
