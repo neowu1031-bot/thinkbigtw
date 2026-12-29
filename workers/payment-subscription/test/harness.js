@@ -13,12 +13,13 @@ export const CB_URL = 'http://127.0.0.1:8791/sign/api/payment-result';
 export const EC = { MID: 'mock-merchant', KEY: 'mock-key-0000000', IV: 'mock-iv-00000000' };
 // 藍新手冊 NDNP-1.0.4 範例值
 export const NW = { MID: 'TEK1682407426', KEY: 'IaWudQJsuOT994cpHRWzv7Ge67yC1cE3', IV: 'C1dLm3nxZRVlmBSP' };
-export const LINK_SECRET = 'test-link-secret-not-real';
-export const ADMIN = 'test-admin-token-0123456789';
+export const LINK_SECRET = 'test-link-secret-not-real-0123456789';
+export const ADMIN = 'test-admin-token-not-real-0123456789';
 
 export function makeEnv(over = {}) {
   return {
     PUBLIC_BASE_URL: BASE,
+    ENABLE_ECPAY_EMBED: '1',
     ECPAY_ENV: 'mock',
     ALLOW_MOCK_GATEWAY: '1',
     ECPAY_MOCK_BASE: MOCK,
@@ -37,6 +38,11 @@ export function makeEnv(over = {}) {
   };
 }
 
+/** Node 接受、正式環境 workerd 會丟錯的 fetch 選項，測試也要擋。 */
+export function assertWorkerd(init = {}) {
+  if (init.redirect === 'error') throw new TypeError('Invalid redirect value');
+}
+
 export function makeHarness(envOver = {}, { callbackFails = false } = {}) {
   const clock = { t: Date.now() };
   const store = memoryStore();
@@ -50,6 +56,8 @@ export function makeHarness(envOver = {}, { callbackFails = false } = {}) {
   const state = { callbackFails };
   const fetchImpl = async (url, init = {}) => {
     const u = String(url);
+    assertWorkerd(init);
+    if (state.query && u.includes("/Cashier/Query")) return state.query(u, init);
     if (u.startsWith(MOCK)) return gateway.handle(new Request(u, init));
     if (u === CB_URL) {
       const raw = init.body;

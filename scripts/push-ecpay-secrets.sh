@@ -3,8 +3,10 @@
 set +x
 set -euo pipefail
 ulimit -c 0
-trap 'printf "%s\n" "設定失敗；請確認鑰匙圈、Wrangler 登入與 Worker 權限後重試。" >&2' ERR
+trap 'printf "%s\n" "設定失敗；請確認鑰匙圈三個值（商店代號為數字，兩把金鑰各 16 碼）、Wrangler 登入與 Worker 權限後重試。" >&2' ERR
 
+target="${1-stage}"
+[[ $# -le 1 && ( "$target" == stage || "$target" == prod ) ]] || exit 1
 account_id="${CLOUDFLARE_ACCOUNT_ID:-}"
 if [[ -z "${account_id//[[:space:]]/}" ]]; then
   printf '%s\n' '請先 export CLOUDFLARE_ACCOUNT_ID=...' >&2
@@ -35,7 +37,7 @@ fi
 
 # 僅讀取部署資訊；確認既有 Worker 後才允許任何鑰匙圈操作。
 # 部分 CLI 回報不存在時仍可能成功結束，亦拒絕空白或無部署的結果。
-if ! deployments="$("${wrangler_cmd[@]}" deployments list --name thinkbig-payment-subscription --config wrangler.toml --env "" 2>&1)"; then
+if ! deployments="$("${wrangler_cmd[@]}" deployments list --config wrangler.toml --env "$target" 2>&1)"; then
   printf '%s\n' 'Worker 還沒部署，先部署再設金鑰' >&2
   exit 1
 fi
@@ -47,13 +49,30 @@ fi
 unset deployments
 
 services=(thinkbig-ecpay-merchant-id thinkbig-ecpay-hashkey thinkbig-ecpay-hashiv)
+if [[ "$target" == stage ]]; then
+  services=("${services[@]/%/-stage}")
+fi
 secrets=(ECPAY_MERCHANT_ID ECPAY_HASH_KEY ECPAY_HASH_IV)
 # 先確認三筆項目存在；不取出或輸出密碼。
 for service in "${services[@]}"; do
   security find-generic-password -a thinkbig -s "$service" >/dev/null 2>&1
 done
-for i in 0 1 2; do
-  security find-generic-password -a thinkbig -s "${services[$i]}" -w 2>/dev/null |
-    "${wrangler_cmd[@]}" secret put "${secrets[$i]}" --config wrangler.toml --name thinkbig-payment-subscription --env "" >/dev/null 2>&1
-done
+# 以同一批次更新三個綁定，避免新舊商店設定混用。
+command -v python3 >/dev/null
+{
+  for i in 0 1 2; do
+    security find-generic-password -a thinkbig -s "${services[$i]}" -w 2>/dev/null
+  done
+} | python3 -c '
+import json, re, sys
+values = sys.stdin.read().splitlines()
+if len(values) != 3 or any(not value.strip() for value in values):
+    sys.exit(1)
+# 貼錯、截斷、貼反或貼到綠界公開測試商店時，在送出前就停止（不印出內容）。
+if not re.fullmatch(r"[0-9]{5,10}", values[0]) or any(not re.fullmatch(r"[A-Za-z0-9]{16}", v) for v in values[1:]):
+    sys.exit(1)
+if values[1] == values[2] or (sys.argv[1] == "stage") != (values[0] in {"2000132", "2000214", "3002599", "3002607", "3003008"}):
+    sys.exit(1)
+print(json.dumps(dict(zip(sys.argv[2:], values))))
+' "$target" "${secrets[@]}" | "${wrangler_cmd[@]}" secret bulk --config wrangler.toml --env "$target" >/dev/null 2>&1
 printf '%s\n' '三把已設定'

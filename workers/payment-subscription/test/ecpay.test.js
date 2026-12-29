@@ -152,7 +152,7 @@ test('24 小時未完成 → 作廢（alarm sweep），回呼 expired，不可�
   assert.equal((await keys(h, 'idx:pending:')).length, 0);
 });
 
-test('作廢後才收到成功授權 → 自動停止定期定額＋退首期（refund_done），不轉成簽約完成', async () => {
+test('作廢後才收到成功授權 → 人工退款，不轉成簽約完成', async () => {
   const h = makeHarness();
   const s = await (await createSession(h)).json();
   const a = await toThreeD(h, s.session_id);
@@ -160,12 +160,12 @@ test('作廢後才收到成功授權 → 自動停止定期定額＋退首期（
   await h.app.sweep();
   await h.gateway.handle(new Request(a.threeDUrl)); // 晚到的成功
   const st = await (await req(h, `/pay/api/sessions/${s.session_id}`)).json();
-  assert.equal(st.status, 'refund_done');
-  assert.ok(h.gateway.calls.includes('/1.0.0/Cashier/CreditCardPeriodAction'));
-  assert.ok(h.gateway.calls.includes('/1.0.0/Credit/DoAction'));
+  assert.equal(st.status, 'refund_manual');
+  assert.ok(!h.gateway.calls.includes('/1.0.0/Cashier/CreditCardPeriodAction'));
+  assert.ok(!h.gateway.calls.includes('/1.0.0/Credit/DoAction'));
   assert.equal(await h.store.get(`bound:${s.session_id}`), undefined, '不產生 payment_bound');
-  assert.ok(h.mailer.sent.some((m) => m.kind === 'late_payment_refund'));
-  assert.deepEqual(h.callbacks.map((c) => c.body.status), ['expired', 'refund_done']);
+  assert.ok(h.mailer.sent.some((m) => m.kind === 'refund_manual'));
+  assert.deepEqual(h.callbacks.map((c) => c.body.status), ['expired', 'refund_manual']);
 });
 
 test('三層核對與偽造：錯金鑰、商店不符、查無訂單、金額不符、模擬付款', async () => {

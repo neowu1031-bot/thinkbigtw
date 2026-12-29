@@ -5,7 +5,8 @@
  *   <div id="tb-pay"></div>
  *   <script src="/pay/embed.js" data-session="<session_id>"></script>
  *
- * 綠界：在 #tb-pay 裡嵌入綠界刷卡表單（官方 JS SDK）；需要 3D 驗證時整頁轉到銀行，驗證後回到同一頁（?paid=1）。
+ * AIO：簽署後整頁跳轉，回原頁輪詢伺服器狀態。
+ * 站內付：在 #tb-pay 裡嵌入綠界刷卡表單（官方 JS SDK）；需要 3D 驗證時整頁轉到銀行，驗證後回到同一頁（?paid=1）。
  * 藍新：開彈窗付款，完成後彈窗通知原頁並關閉；彈窗被擋就整頁轉過去，結束後回到同一頁。
  * 畫面上的成功與否一律以伺服器狀態（GET /pay/api/sessions/<id>）為準。
  *
@@ -57,15 +58,29 @@ export const EMBED_JS = String.raw`(function () {
   function render(st) {
     area.textContent = '';
     if (st.status === 'completed') {
+      if (st.provider === 'ecpay-aio') { say('簽約完成。已確認收到款項。'); return; }
       say('簽約完成。已完成首期授權' + (st.card_last4 ? '（卡號末四碼 ' + st.card_last4 + '）' : '') + '，合約副本會寄到您的 Email。');
       return;
     }
     if (st.status === 'expired') { say('付款期限已過，本次簽署已失效。請聯絡我們重新安排簽約。'); return; }
     if (st.status === 'refund_required' || st.status === 'refund_done' || st.status === 'refund_manual') {
-      say('付款在期限之後才完成，本次簽署已失效，系統已停止扣款並安排退款。'); return;
+      say('付款在期限之後才完成，本次簽署已失效，我們會人工核對款項。'); return;
     }
     if (st.locked_until) { say('嘗試次數過多，請於 ' + new Date(st.locked_until).toLocaleString() + ' 後再試。'); return; }
     var until = new Date(st.expires_at).toLocaleString();
+    if (st.provider === 'ecpay-aio') {
+      var returning = /[?&]paid=1(&|$)/.test(window.location.search);
+      var pending = st.status === 'payment_in_progress' || returning;
+      var retry = st.status === 'payment_failed';
+      say((retry ? '付款未成功，請再試一次。' : '已簽署，待付款。') +
+        (st.recurring ? '每期' : '') + '新臺幣 ' + st.amount + ' 元，請於 ' + until + ' 前完成。');
+      if (!pending && !retry) { window.location.assign('/pay/aio/start/' + sid); return; }
+      var pay = el('button', { type: 'button' }, '前往付款');
+      pay.onclick = function () { window.location.assign('/pay/aio/start/' + sid); };
+      area.appendChild(pay);
+      if (pending && !retry && !polling) poll();
+      return;
+    }
     if (st.status === 'payment_failed') say('授權未成功：' + (st.message || '請再試一次') + '。請於 ' + until + ' 前完成，否則本次簽署失效。');
     else say('合約已簽署，完成首期信用卡授權後才算簽約完成（每期新臺幣 ' + st.amount + ' 元）。請於 ' + until + ' 前完成。');
     var btn = el('button', { type: 'button' }, st.status === 'payment_failed' ? '重新授權' : '開始信用卡授權');
@@ -103,7 +118,7 @@ export const EMBED_JS = String.raw`(function () {
           if (err) { say('付款表單載入失敗，請重新整理。'); return; }
           window.ECPay.createPayment(t.token, window.ECPay.Language.zhTW, function (err2) {
             if (err2) { say('付款表單載入失敗，請重新整理。'); return; }
-            say('請輸入信用卡資料，按「確認授權」完成簽約。卡號由綠界處理，ThinkBIG 不會取得完整卡號。');
+            say('請輸入信用卡資料，按「確認授權」完成簽約。卡號由綠界處理，Think BIG 不會取得完整卡號。');
             var go = el('button', { type: 'button' }, '確認授權');
             go.onclick = function () {
               go.disabled = true;

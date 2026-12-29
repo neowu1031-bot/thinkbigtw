@@ -16,6 +16,18 @@ export function memoryStore() {
     async list({ prefix = '' } = {}) {
       return new Map([...m.entries()].filter(([k]) => k.startsWith(prefix)).sort(([a], [b]) => (a < b ? -1 : 1)).map(([k, v]) => [k, clone(v)]));
     },
+    async transaction(fn) {
+      const before = new Map([...m].map(([k, v]) => [k, clone(v)]));
+      const alarmBefore = alarm;
+      try {
+        return await fn();
+      } catch (e) {
+        m.clear();
+        for (const [k, v] of before) m.set(k, v);
+        alarm = alarmBefore;
+        throw e;
+      }
+    },
     async getAlarm() { return alarm; },
     async setAlarm(t) { alarm = typeof t === 'number' ? t : t.getTime(); },
     async deleteAlarm() { alarm = null; },
