@@ -6,7 +6,7 @@ THINK BIG
 
 # 關於 Think BIG
 
-Think BIG（大想成業有限公司）是總部位於台灣、服務全球的企業 AI Agent 導入商。我們從守護企業資安出發，以 TB FRAME（我們的四階段導入方法：評估、建置、驗證、維運）把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）；地端搭建含一年維運，雲端 AI 團隊的每月維護由你在驗收後決定要不要辦。選地端版時，模型與文件都在公司設備內處理；選雲端輔助版時，問題與檢索到的文件段落會送到模型廠商處理。我們用遠端前線部署工程師（Forward Deployed Engineer，FDE）的做法：從聽懂需求、建置知識庫與 AI Agent，到上線和約定的維護，都由 AI 工具執行、具名負責人負責；另有個人 AI 助理搭建方案。
+Think BIG（大想成業有限公司）是總部位於台灣、服務全球的企業 AI Agent 導入商。我們從守護企業資安出發，以 Think BIG FRAME（我們的四階段導入方法：評估、建置、驗證、維運）把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）；地端搭建含一年維運，雲端 AI 團隊的每月維護由你在驗收後決定要不要辦。選地端版時，模型與文件都在公司設備內處理；選雲端輔助版時，問題與檢索到的文件段落會送到模型廠商處理。我們用遠端前線部署工程師（Forward Deployed Engineer，FDE）的做法：從聽懂需求、建置知識庫與 AI Agent，到上線和約定的維護，都由 AI 工具執行、具名負責人負責；另有個人 AI 助理搭建方案。
 
 地端部署不等於所有連線都在本機。若使用雲端模型或外部服務，相關請求仍會送出；需要資料不出公司時，須確認本機模型、外連限制與可用功能。
 
@@ -20,9 +20,9 @@ Think BIG 由負責人 NEO 領導。我們的工程團隊由多個建立在頂�
 
 AI Agent 負責建置、測試與維運的執行工作；範圍、核准與責任由人負責。
 
-## 以 TB FRAME 管理交付
+## 以 Think BIG FRAME 管理交付
 
-Assess 評估定義、Build 架構建置、Validate 驗證交付、Operate 治理維運，是導入方法的四個階段。TB READINESS（導入前自評，先確認流程、資料與準備條件）  提供初步自評；TB DELIVERY（依確認的範圍建置、測試並交付 AI 工作流程）  涵蓋導入建置；TB CONTINUITY（導入後依合約進行的維護、問題追蹤與使用調整）  銜接後續治理與維運。企業服務依確認的範圍個別報價；TB DELIVERY 在範圍談定，帳號、設備和資料備齊後 30 天內交付，驗收時間另計。
+Assess 評估定義、Build 架構建置、Validate 驗證交付、Operate 治理維運，是導入方法的四個階段。Think BIG READINESS（導入前自評，先確認流程、資料與準備條件）  提供初步自評；Think BIG DELIVERY（依確認的範圍建置、測試並交付 AI 工作流程）  涵蓋導入建置；Think BIG CONTINUITY（導入後依合約進行的維護、問題追蹤與使用調整）  銜接後續治理與維運。企業服務依確認的範圍個別報價；Think BIG DELIVERY 在範圍談定，帳號、設備和資料備齊後 30 天內交付，驗收時間另計。
 
 [閱讀階段交付物與覆核責任](https://thinkbigtw.com/enterprise/process/)
 
@@ -1200,7 +1200,7 @@ Think BIG (Think BIG Make it Real CO., LTD.) is a Taiwan-based enterprise AI age
 
 ## Who we are
 
-Think BIG (Think BIG Make it Real CO., LTD.) is an enterprise AI Agent deployment provider headquartered in Taiwan and serving clients worldwide. We start from keeping company data secure and build AI Agents inside the company's own environment (company equipment, or a cloud host registered to the company) with TB FRAME, our four-phase deployment method (assess, build, validate, operate). On-premises projects include one year of maintenance; for Cloud AI Team plans, monthly maintenance is optional after acceptance. With the on-premises option, models and documents are processed on company equipment; with the cloud-assisted option, questions and retrieved document passages are sent to the model provider. We work the way a forward deployed engineer (FDE) does, remotely: from understanding the need and building the knowledge base and AI Agents to going live and the agreed maintenance. AI tools carry out the work, and a named person at Think BIG is responsible for it. Personal AI assistant setup plans are also available.
+Think BIG (Think BIG Make it Real CO., LTD.) is an enterprise AI Agent deployment provider headquartered in Taiwan and serving clients worldwide. We start from keeping company data secure and build AI Agents inside the company's own environment (company equipment, or a cloud host registered to the company) with Think BIG FRAME, our four-phase deployment method (assess, build, validate, operate). On-premises projects include one year of maintenance; for Cloud AI Team plans, monthly maintenance is optional after acceptance. With the on-premises option, models and documents are processed on company equipment; with the cloud-assisted option, questions and retrieved document passages are sent to the model provider. We work the way a forward deployed engineer (FDE) does, remotely: from understanding the need and building the knowledge base and AI Agents to going live and the agreed maintenance. AI tools carry out the work, and a named person at Think BIG is responsible for it. Personal AI assistant setup plans are also available.
 
 On-premises does not mean every connection stays on the machine.  If cloud models or external services are used, those requests still leave the device. When data must stay inside the company, local models, outbound restrictions and available features need to be confirmed first.
 
@@ -1214,9 +1214,9 @@ Think BIG is led by NEO, the company's Founder. Our engineering team is a group 
 
 The agents carry out building, testing and operations; scope, approvals and accountability stay with people.
 
-## Delivery managed with TB FRAME
+## Delivery managed with Think BIG FRAME
 
-Assess (define), Build (architecture and build), Validate (acceptance and handover) and Operate (governance and operations) are the four phases of our method. TB READINESS (a pre-deployment self-assessment that confirms workflows, data and preparation) gives a first read; TB DELIVERY (building, testing and delivering the AI workflow within the confirmed scope) covers the build; TB CONTINUITY (maintenance, issue tracking and usage adjustments after deployment, as agreed in the contract) carries on into ongoing governance and operations. Enterprise services are quoted individually for the confirmed scope; TB DELIVERY is completed within 30 days once the scope is agreed and accounts, equipment and data are ready; acceptance testing is separate.
+Assess (define), Build (architecture and build), Validate (acceptance and handover) and Operate (governance and operations) are the four phases of our method. Think BIG READINESS (a pre-deployment self-assessment that confirms workflows, data and preparation) gives a first read; Think BIG DELIVERY (building, testing and delivering the AI workflow within the confirmed scope) covers the build; Think BIG CONTINUITY (maintenance, issue tracking and usage adjustments after deployment, as agreed in the contract) carries on into ongoing governance and operations. Enterprise services are quoted individually for the confirmed scope; Think BIG DELIVERY is completed within 30 days once the scope is agreed and accounts, equipment and data are ready; acceptance testing is separate.
 
 [Read about phase deliverables and review responsibilities](https://thinkbigtw.com/en/enterprise/process/)
 
@@ -1928,15 +1928,15 @@ If it's legal and you can think of it, we'll do our best to build it. For anythi
 
 URL: https://thinkbigtw.com/en/enterprise/process/
 
-# AI Agent Deployment Methodology | TB FRAME | Think BIG
+# AI Agent Deployment Methodology | Think BIG FRAME | Think BIG
 
-TB FRAME METHODOLOGY
+Think BIG FRAME METHODOLOGY
 
 # Four phases.
 Defined deliverables.
 Verifiable results.
 
-TB FRAME is Think BIG's structured approach to enterprise AI Agent deployment. Every phase produces a written record of deliverables, acceptance criteria and the conditions for hand-over — so you know exactly what was built and when it is ready to operate.
+Think BIG FRAME is Think BIG's structured approach to enterprise AI Agent deployment. Every phase produces a written record of deliverables, acceptance criteria and the conditions for hand-over — so you know exactly what was built and when it is ready to operate.
 
 PHASE 1
 
@@ -1988,7 +1988,7 @@ Hand-over condition Handover only occurs after a formal transition review when t
 
 PLAN SCOPE AND TIMELINE
 
-## See which plan includes which TB FRAME phases.
+## See which plan includes which Think BIG FRAME phases.
 
 Plans range from a focused single-department deployment to a full multi-department rollout with annual operations. Each plan listing shows which phases are included, the number of AI Agents covered and the support period.
 
@@ -2515,7 +2515,7 @@ Human-in-the-loop requires verifiable control points. For steps that require app
 
 ## Perform Impact Validation on Every Change
 
-Model, data, and permission adjustments can all affect outputs. Per the governance-operations phase of TB FRAME (our four-stage deployment method: Assess, Build, Validate, Operate) , register the change scope, impact, and rollback method before re-validating with relevant scenarios, extending acceptance into ongoing operations.
+Model, data, and permission adjustments can all affect outputs. Per the governance-operations phase of Think BIG FRAME (our four-stage deployment method: Assess, Build, Validate, Operate) , register the change scope, impact, and rollback method before re-validating with relevant scenarios, extending acceptance into ongoing operations.
 
 Think BIG Editorial · 26 September 2026
 
@@ -2773,7 +2773,7 @@ Confirm service fees, equipment, model usage costs, and third-party services ite
 
 ## Think BIG's Delivery and Governance Basis
 
-Think BIG organizes assessment, build, validation, and operations through TB FRAME (our four-stage deployment method: Assess, Build, Validate, Operate) , with ongoing support through TB CONTINUITY (maintenance, issue tracking, and usage adjustments after deployment, as agreed in the contract) . Capability statements are grounded in actual change logs, daily check runs, and evidence verification. Client identities, data, and screenshots are not used as external marketing material.
+Think BIG organizes assessment, build, validation, and operations through Think BIG FRAME (our four-stage deployment method: Assess, Build, Validate, Operate) , with ongoing support through Think BIG CONTINUITY (maintenance, issue tracking, and usage adjustments after deployment, as agreed in the contract) . Capability statements are grounded in actual change logs, daily check runs, and evidence verification. Client identities, data, and screenshots are not used as external marketing material.
 
 Think BIG Editorial · 26 September 2026
 
@@ -2800,7 +2800,7 @@ From on-premises deployment and data sovereignty to scenario acceptance — cons
 
 This glossary is organized around our deployment process, governance documentation, and personal plans — use it to align terms when evaluating services.
 
-Further reading: [TB FRAME (our four-stage deployment method: Assess, Build, Validate, Operate)  deployment process](https://thinkbigtw.com/en/enterprise/process/), [data governance](https://thinkbigtw.com/trust/), [acceptance framework](https://thinkbigtw.com/en/guides/ai-acceptance/), [personal plans](https://thinkbigtw.com/en/pricing/).
+Further reading: [Think BIG FRAME (our four-stage deployment method: Assess, Build, Validate, Operate)  deployment process](https://thinkbigtw.com/en/enterprise/process/), [data governance](https://thinkbigtw.com/trust/), [acceptance framework](https://thinkbigtw.com/en/guides/ai-acceptance/), [personal plans](https://thinkbigtw.com/en/pricing/).
 
 ## AI and Collaboration
 
@@ -2824,25 +2824,25 @@ In a Think BIG deployment, outbound sending, spending, and formal system changes
 
 ## Deployment and Delivery
 
-### TB FRAME
+### Think BIG FRAME
 
 Think BIG's AI Agent deployment methodology, divided into four phases: Assess, Build, Validate, Operate.
 
 In a Think BIG deployment, each phase has defined deliverables and review responsibilities.
 
-### TB READINESS (pre-deployment self-assessment: confirm process, data, and readiness conditions)
+### Think BIG READINESS (pre-deployment self-assessment: confirm process, data, and readiness conditions)
 
 A six-question deployment readiness self-assessment. Answers are computed only in the browser — nothing is transmitted or stored. Results do not constitute certification or a formal consulting evaluation.
 
 On the Think BIG website, you can use the self-assessment to organize pre-deployment prerequisites before confirming details with a consultant.
 
-### TB DELIVERY (build, test, and deliver AI workflows per confirmed scope)
+### Think BIG DELIVERY (build, test, and deliver AI workflows per confirmed scope)
 
 An AI Agent deployment build service covering process inventory, data and permission design, AI Agent configuration, acceptance testing, and operational handover.
 
 In a Think BIG deployment, build scope and acceptance responsibilities are confirmed before work begins.
 
-### TB CONTINUITY (maintenance, issue tracking, and usage adjustments after deployment, as agreed in the contract)
+### Think BIG CONTINUITY (maintenance, issue tracking, and usage adjustments after deployment, as agreed in the contract)
 
 An AI Agent governance and operations service providing issue tracking, maintenance checks, and change records within the agreed scope. On-premises projects include one year of maintenance; for Cloud AI Team plans, monthly maintenance is optional after acceptance.
 
@@ -3097,7 +3097,7 @@ INSIGHTS & ADVISORY
 # AI Implementation Decisions
 Start with a Clear Evaluation Framework.
 
-Think BIG is a Taiwan-based enterprise AI Agent deployment firm serving clients globally. We start from enterprise data security and deploy AI Agents inside your company's own environment — using TB FRAME (our four-stage deployment methodology: Assess, Build, Validate, Operate) on company equipment or company-owned cloud infrastructure. On-premises projects include one year of maintenance; for Cloud AI Team plans, monthly maintenance is optional after acceptance. On-premises option: models and documents are processed entirely on company equipment. Cloud-assisted option: queries and retrieved document segments are sent to the model provider for processing. We work the way a forward deployed engineer (FDE) does, remotely: from understanding requirements and building knowledge bases and AI Agents to going live and the agreed maintenance. AI tools carry out the work, and a named person at Think BIG is responsible for it. Personal AI assistant installation plans are also available.
+Think BIG is a Taiwan-based enterprise AI Agent deployment firm serving clients globally. We start from enterprise data security and deploy AI Agents inside your company's own environment — using Think BIG FRAME (our four-stage deployment methodology: Assess, Build, Validate, Operate) on company equipment or company-owned cloud infrastructure. On-premises projects include one year of maintenance; for Cloud AI Team plans, monthly maintenance is optional after acceptance. On-premises option: models and documents are processed entirely on company equipment. Cloud-assisted option: queries and retrieved document segments are sent to the model provider for processing. We work the way a forward deployed engineer (FDE) does, remotely: from understanding requirements and building knowledge bases and AI Agents to going live and the agreed maintenance. AI tools carry out the work, and a named person at Think BIG is responsible for it. Personal AI assistant installation plans are also available.
 
 On-premises deployment does not mean all connections are local. When cloud models or external services are used, relevant requests are still transmitted. When data must stay entirely in-house, confirm local model selection, outbound restrictions, and available functionality.
 
@@ -3713,7 +3713,7 @@ ABOUT THINK BIG
 
 ## An enterprise AI Agent deployment company, based in Taiwan.
 
-Think BIG (Think BIG Make it Real CO., LTD.) is an enterprise AI Agent deployment provider headquartered in Taiwan and serving clients worldwide. Starting from security, we build AI Agents inside the company's own environment (company equipment, or a cloud host registered to the company) with TB FRAME, our four-phase deployment method (assess, build, validate, operate). On-premises projects include one year of maintenance; for Cloud AI Team plans, monthly maintenance is optional after acceptance. With the on-premises option, models and documents are processed on company equipment; with the cloud-assisted option, questions and retrieved document passages are sent to the model provider. We work the way a forward deployed engineer (FDE) does, remotely: from understanding the need and building the knowledge base and AI Agents to going live and the agreed maintenance. AI tools carry out the work, and a named person at Think BIG is responsible for it. Personal AI assistant setup plans are also available.
+Think BIG (Think BIG Make it Real CO., LTD.) is an enterprise AI Agent deployment provider headquartered in Taiwan and serving clients worldwide. Starting from security, we build AI Agents inside the company's own environment (company equipment, or a cloud host registered to the company) with Think BIG FRAME, our four-phase deployment method (assess, build, validate, operate). On-premises projects include one year of maintenance; for Cloud AI Team plans, monthly maintenance is optional after acceptance. With the on-premises option, models and documents are processed on company equipment; with the cloud-assisted option, questions and retrieved document passages are sent to the model provider. We work the way a forward deployed engineer (FDE) does, remotely: from understanding the need and building the knowledge base and AI Agents to going live and the agreed maintenance. AI tools carry out the work, and a named person at Think BIG is responsible for it. Personal AI assistant setup plans are also available.
 
 On-premises does not mean every connection stays on the machine.  If cloud models or external services are used, those requests still leave the device. When data must stay inside the company, local models, outbound restrictions and available features need to be confirmed first.
 
@@ -3783,7 +3783,7 @@ Check foot traffic and operating conditions first, then decide on the fix.
 ## Every step,
 with a reason.
 
-[Meet TB FRAME →](https://thinkbigtw.com/en/enterprise/process/)
+[Meet Think BIG FRAME →](https://thinkbigtw.com/en/enterprise/process/)
 
 - 01
 
@@ -3989,7 +3989,7 @@ Editor's Note · How Think BIG Approaches This
 
 (The following reflects Think BIG's own position and is separate from the neutral reporting above.)
 
-We work the way a forward deployed engineer (FDE) does, remotely: AI tools carry out the work, and a named person is responsible for it. We use TB FRAME, our four-stage method (assess, build, verify, maintain), to wire AI agents into your work: Start with one task:  during assessment, we identify the one rule-based task employees actually do every day, then decide what the AI agent will and won't do. Frozen scope, delivery within 30 days:  scope and acceptance questions are written down before work starts, and delivery happens within 30 days once the scope is agreed and accounts, equipment and data are ready; acceptance testing is separate. Acceptance in your employees' words:  we test against known answers before handover; answers cite sources, and the agent says "I don't know" when it can't find something. Training and maintenance:  on-premises projects include one training session (on site in Taiwan, online elsewhere) and one year of maintenance covering repairs, monitoring and security patches; the number of document updates depends on the plan. For cloud plans, monthly maintenance is your choice after acceptance, with a minimum of six monthly terms and no charge if you skip it.
+We work the way a forward deployed engineer (FDE) does, remotely: AI tools carry out the work, and a named person is responsible for it. We use Think BIG FRAME, our four-stage method (assess, build, verify, maintain), to wire AI agents into your work: Start with one task:  during assessment, we identify the one rule-based task employees actually do every day, then decide what the AI agent will and won't do. Frozen scope, delivery within 30 days:  scope and acceptance questions are written down before work starts, and delivery happens within 30 days once the scope is agreed and accounts, equipment and data are ready; acceptance testing is separate. Acceptance in your employees' words:  we test against known answers before handover; answers cite sources, and the agent says "I don't know" when it can't find something. Training and maintenance:  on-premises projects include one training session (on site in Taiwan, online elsewhere) and one year of maintenance covering repairs, monitoring and security patches; the number of document updates depends on the plan. For cloud plans, monthly maintenance is your choice after acceptance, with a minimum of six monthly terms and no charge if you skip it.
 
 We don't promise sales results. We promise to wire AI into your actual work and let you see that it's running.
 
@@ -8488,7 +8488,7 @@ URL: https://thinkbigtw.com/en/pricing/
 # Start from your company's work.
 Then choose how to deploy.
 
-Think BIG (Think BIG Make it Real CO., LTD.) is an enterprise AI Agent deployment provider headquartered in Taiwan and serving clients worldwide. With TB FRAME, our four-phase deployment methodology (Assess, Build, Validate, Operate), we help companies run AI Agents on their own hardware or on their own cloud AI platform. On-premises projects include one year of maintenance; for Cloud AI Team plans, monthly maintenance is optional after acceptance. We also offer personal AI assistant installation plans.
+Think BIG (Think BIG Make it Real CO., LTD.) is an enterprise AI Agent deployment provider headquartered in Taiwan and serving clients worldwide. With Think BIG FRAME, our four-phase deployment methodology (Assess, Build, Validate, Operate), we help companies run AI Agents on their own hardware or on their own cloud AI platform. On-premises projects include one year of maintenance; for Cloud AI Team plans, monthly maintenance is optional after acceptance. We also offer personal AI assistant installation plans.
 
 On-premises deployment does not mean every connection stays on the machine. If cloud models or external services are used, those requests still leave the device. When data must stay inside the company, local models, outbound restrictions and available features need to be confirmed first.
 
@@ -19252,14 +19252,14 @@ AI 找不到公司規章時會怎麼做？
 
 URL: https://thinkbigtw.com/enterprise/process/
 
-# TB FRAME｜AI Agent 導入方法論｜Think BIG
+# Think BIG FRAME｜AI Agent 導入方法論｜Think BIG
 
-TB FRAME（我們的四階段導入方法：評估、建置、驗證、維運）  / DELIVERY METHODOLOGY
+Think BIG FRAME（我們的四階段導入方法：評估、建置、驗證、維運）  / DELIVERY METHODOLOGY
 
 # 以交付紀律，
 建立可治理的 AI 流程。
 
-TB FRAME 是 Think BIG 的 AI Agent 導入方法論，分為 Assess 評估定義、Build 架構建置、Validate 驗證交付、Operate 治理維運四個階段，每階段列明交付物與覆核責任。
+Think BIG FRAME 是 Think BIG 的 AI Agent 導入方法論，分為 Assess 評估定義、Build 架構建置、Validate 驗證交付、Operate 治理維運四個階段，每階段列明交付物與覆核責任。
 
 - 01
 
@@ -19293,7 +19293,7 @@ OPERATE
 
 交付物 依約定範圍的維護紀錄、變更驗證與改善待辦。
 
-TB FRAME
+Think BIG FRAME
 
 ## 每一步，
 都有交付依據。
@@ -19315,7 +19315,7 @@ TB FRAME
 
 階段交付物 流程圖、資料與權限清單、優先順序、驗收條件。
 
-決策與覆核責任 企業確認業務目標與資料授權；TB 明列可實施範圍、先備條件與排除項目。
+決策與覆核責任 企業確認業務目標與資料授權；Think BIG 明列可實施範圍、先備條件與排除項目。
 
 02 / BUILD
 
@@ -19339,7 +19339,7 @@ TB FRAME
 
 階段交付物 維護與變更紀錄、問題追蹤、改善待辦、必要的操作說明更新。
 
-決策與覆核責任 透過 TB CONTINUITY（導入後依合約進行的維護、問題追蹤與使用調整）  年度治理與維運，於約定中明列維護範圍、第三方費用、擴充需求及終止交接責任。
+決策與覆核責任 透過 Think BIG CONTINUITY（導入後依合約進行的維護、問題追蹤與使用調整）  年度治理與維運，於約定中明列維護範圍、第三方費用、擴充需求及終止交接責任。
 
 PLANNING WORKSHEET
 
@@ -19362,9 +19362,9 @@ PLANNING WORKSHEET
 
 URL: https://thinkbigtw.com/enterprise/process/worksheet/
 
-# AI Agent 導入規劃與驗收工作表｜TB FRAME｜Think BIG
+# AI Agent 導入規劃與驗收工作表｜Think BIG FRAME｜Think BIG
 
-TB FRAME（我們的四階段導入方法：評估、建置、驗證、維運）  / PLANNING WORKSHEET
+Think BIG FRAME（我們的四階段導入方法：評估、建置、驗證、維運）  / PLANNING WORKSHEET
 
 # AI Agent 導入規劃
 與驗收工作表。
@@ -19622,7 +19622,7 @@ Think BIG 的客服知識流程先以核准的服務與治理文件界定可回�
 
 同樣的方式可用於業務查詢核准的產品資料，或讓行銷核對品牌文件。先讓單一流程的回答與例外處理可驗證，再評估擴充。可查看[客服 AI Agent 的能力與人工責任](https://thinkbigtw.com/enterprise/departments/#service)。
 
-Think BIG（大想成業有限公司）是總部位於台灣、服務全球的企業 AI Agent 導入商。我們從守護企業資安出發，以 TB FRAME（我們的四階段導入方法：評估、建置、驗證、維運）把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）；地端搭建含一年維運，雲端 AI 團隊的每月維護由你在驗收後決定要不要辦。選地端版時，模型與文件都在公司設備內處理；選雲端輔助版時，問題與檢索到的文件段落會送到模型廠商處理。我們用遠端前線部署工程師（Forward Deployed Engineer，FDE）的做法：從聽懂需求、建置知識庫與 AI Agent，到上線和約定的維護，都由 AI 工具執行、具名負責人負責；另有個人 AI 助理安裝方案。
+Think BIG（大想成業有限公司）是總部位於台灣、服務全球的企業 AI Agent 導入商。我們從守護企業資安出發，以 Think BIG FRAME（我們的四階段導入方法：評估、建置、驗證、維運）把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）；地端搭建含一年維運，雲端 AI 團隊的每月維護由你在驗收後決定要不要辦。選地端版時，模型與文件都在公司設備內處理；選雲端輔助版時，問題與檢索到的文件段落會送到模型廠商處理。我們用遠端前線部署工程師（Forward Deployed Engineer，FDE）的做法：從聽懂需求、建置知識庫與 AI Agent，到上線和約定的維護，都由 AI 工具執行、具名負責人負責；另有個人 AI 助理安裝方案。
 
 ## 延伸閱讀與技術來源
 
@@ -19649,15 +19649,15 @@ URL: https://thinkbigtw.com/enterprise/cloud-ai-team/
 
 用貴公司已經在付費的 ChatGPT、Claude 或 Copilot，替每個部門建一支自己的 AI 助理
 
-我們準備好每個部門的 AI 助理內容、測試題、教學影片和說明，你的管理員在視訊裡照步驟貼進公司的工作區。預設不用開 API 金鑰，也不用開帳號給我們。內容由 TB 的 AI 工具製作，具名負責人負責。
+我們準備好每個部門的 AI 助理內容、測試題、教學影片和說明，你的管理員在視訊裡照步驟貼進公司的工作區。預設不用開 API 金鑰，也不用開帳號給我們。內容由 Think BIG 的 AI 工具製作，具名負責人負責。
 
 [預約諮詢，談談貴公司適合幾個部門](https://thinkbigtw.com/book/?src=cloud-ai-team&utm_source=site&utm_medium=landing&utm_campaign=cloud_ai_team)
 
-雲端 AI 團隊建置，是在貴公司既有的商用版雲端 AI 平台上，替每個部門建好一支懂部門工作、接得到部門資料的 AI 助理，並由 TB 負責建置、測試、教學與後續維運的服務。
+雲端 AI 團隊建置，是在貴公司既有的商用版雲端 AI 平台上，替每個部門建好一支懂部門工作、接得到部門資料的 AI 助理，並由 Think BIG 負責建置、測試、教學與後續維運的服務。
 
 很多公司買了 AI 帳號，員工卻還是各問各的、每次從頭交代背景，用了半年也說不出省下多少時間。我們不同意「買了 AI 帳號就等於導入 AI」：帳號只是工具，要有一支懂部門工作、拿得到部門資料、人人都會用的 AI 助理，時間才省得下來。
 
-公司 AI 編制表 貴公司的雲端 AI 工作區 TB 的角色 業務、行政財務、客服……各部門
+公司 AI 編制表 貴公司的雲端 AI 工作區 Think BIG 的角色 業務、行政財務、客服……各部門
 各有一支部門 AI 助理 準備每部門的內容、測試題與教學；
 由貴公司的管理員自己登入、自己貼上設定
 
@@ -19665,7 +19665,7 @@ URL: https://thinkbigtw.com/enterprise/cloud-ai-team/
 
 ## 支援哪幾家雲端 AI，各建出什麼
 
-每個案子選一家 當底座。席位和訂閱費由貴公司直接付給平台，TB 不轉售。支援下列平台的商用版 ，其中 Gemini 要先個別評估；員工個人的免費或個人付費帳號不在服務範圍內。
+每個案子選一家 當底座。席位和訂閱費由貴公司直接付給平台，Think BIG 不轉售。支援下列平台的商用版 ，其中 Gemini 要先個別評估；員工個人的免費或個人付費帳號不在服務範圍內。
 
 貴公司使用的平台（需要的方案） 每個部門建出的 AI 助理 中方案的自動化串接
 ChatGPT Business  或 ChatGPT Enterprise 1 支 workspace agent（可接貴公司已啟用的 Google Drive、Slack、SharePoint 等應用程式），加 1 個部門專案（Projects）放常用資料與指令 workspace agents 搭配應用程式與排程
@@ -19684,7 +19684,7 @@ Microsoft 365 Copilot Business （授權條件以微軟官方為準） 1 支用 
 
 - Copilot Studio 建的 agent，有 Microsoft 365 Copilot 授權的同仁在內部使用不另外計費；沒有授權的人使用或開放到外部，微軟另依用量計費。
 
-- 各平台價格以官方頁為準，TB 在報價時會把「平台訂閱」和「TB 服務費」分開列，讓你看得到總成本。
+- 各平台價格以官方頁為準，Think BIG 在報價時會把「平台訂閱」和「Think BIG 服務費」分開列，讓你看得到總成本。
 
 公司同時用兩家平台，也可以加購第二家，報價時一起算。
 
@@ -19702,7 +19702,7 @@ Microsoft 365 Copilot Business （授權條件以微軟官方為準） 1 支用 
 
 - 每個部門 1 支逐技能教學影片（影片標出實測的回答時間）＋1 份使用說明
 
-價格依部門數與人數報價，不在網頁公開。 [預約諮詢](https://thinkbigtw.com/book/?src=cloud-ai-team&utm_source=site&utm_medium=landing&utm_campaign=cloud_ai_team)後，TB 依貴公司的部門與人數出報價單。
+價格依部門數與人數報價，不在網頁公開。 [預約諮詢](https://thinkbigtw.com/book/?src=cloud-ai-team&utm_source=site&utm_medium=landing&utm_campaign=cloud_ai_team)後，Think BIG 依貴公司的部門與人數出報價單。
 
 Plan 01 · 線上
 
@@ -19744,7 +19744,7 @@ Plan 03 · 6 部門
 
 可能省下多少（估算）： 以 50 人計，每月約省 385 小時，換算人力成本約 NT$113,200。保守情境約 193 小時、NT$56,600。
 
-以上數字怎麼算的： 估算；假設員工時薪成本 NT$294（月薪 NT$45,000 × 1.15 雇主負擔 ÷ 176 小時）、每人每天省 30 分鐘（保守情境 15 分鐘）、每月 22 個工作日、採用率 70%。換算的是人力時間成本，不等於帳上直接少付的錢；實際成效依貴公司使用情況而定，TB 不承諾節省金額或倍數。簽約前的 AI 問卷會先估貴公司每人每天大概省得下多少時間，省不到 20 分鐘，我們會直接建議你先不要做。
+以上數字怎麼算的： 估算；假設員工時薪成本 NT$294（月薪 NT$45,000 × 1.15 雇主負擔 ÷ 176 小時）、每人每天省 30 分鐘（保守情境 15 分鐘）、每月 22 個工作日、採用率 70%。換算的是人力時間成本，不等於帳上直接少付的錢；實際成效依貴公司使用情況而定，Think BIG 不承諾節省金額或倍數。簽約前的 AI 問卷會先估貴公司每人每天大概省得下多少時間，省不到 20 分鐘，我們會直接建議你先不要做。
 
 03　MAINTENANCE
 
@@ -19808,9 +19808,9 @@ Pack C
 
 不留在 ChatGPT，改搬到 Claude（Projects）或 Microsoft 365 Copilot（Copilot Studio agent）。想搬到 Gemini，先個別評估。目的平台的席位由貴公司自行訂閱。
 
-先說清楚： 一般方案的工作區在 12/11 之後已經沒有介面上的遷移路徑，要靠貴公司自己保留的原始指令和知識檔來重建；這些資料都沒有留下來的話，TB 無法找回舊的 GPT，會改成依你的工作內容從頭建置並另外報價。
+先說清楚： 一般方案的工作區在 12/11 之後已經沒有介面上的遷移路徑，要靠貴公司自己保留的原始指令和知識檔來重建；這些資料都沒有留下來的話，Think BIG 無法找回舊的 GPT，會改成依你的工作內容從頭建置並另外報價。
 
-可能省下多少（估算）： 省下的主要是外包工程費。以台灣 AI 顧問市場時薪 NT$3,000–10,000（PRO360 價格統計，2025-12-30 更新）估算，假設自己找人重建一支含串接的助理需要 4 小時，約 NT$12,000–40,000；另外省下員工自己摸索、逐題重測的時間。實際工時依串接數量而定，TB 不承諾節省金額。
+可能省下多少（估算）： 省下的主要是外包工程費。以台灣 AI 顧問市場時薪 NT$3,000–10,000（PRO360 價格統計，2025-12-30 更新）估算，假設自己找人重建一支含串接的助理需要 4 小時，約 NT$12,000–40,000；另外省下員工自己摸索、逐題重測的時間。實際工時依串接數量而定，Think BIG 不承諾節省金額。
 
 [預約諮詢搬家包](https://thinkbigtw.com/book/?src=cloud-ai-migrate&utm_source=site&utm_medium=landing&utm_campaign=cloud_ai_team)
 
@@ -19826,7 +19826,7 @@ Pack C
 
 - 兩種都有 ：混合，可以上雲的走雲端，不能上雲的走本地，盤點和教學合併只做一次。
 
-不確定自家資料屬於哪一種，諮詢時 TB 會陪你用資料分級表一份一份看。延伸閱讀：[上傳 AI 前怎麼去識別](https://thinkbigtw.com/library/qa/deidentify-before-ai/)、[四家雲端 AI 怎麼選](https://thinkbigtw.com/guides/cloud-ai-team/)、[Claude Team 導入](https://thinkbigtw.com/guides/claude-team-setup/)、[Gemini 部門助理](https://thinkbigtw.com/guides/gemini-workspace-setup/)、[自訂 GPT 退場後怎麼辦](https://thinkbigtw.com/guides/custom-gpt-retirement/)、[AI agent 入門指南](https://thinkbigtw.com/guides/ai-agents/)。
+不確定自家資料屬於哪一種，諮詢時 Think BIG 會陪你用資料分級表一份一份看。延伸閱讀：[上傳 AI 前怎麼去識別](https://thinkbigtw.com/library/qa/deidentify-before-ai/)、[四家雲端 AI 怎麼選](https://thinkbigtw.com/guides/cloud-ai-team/)、[Claude Team 導入](https://thinkbigtw.com/guides/claude-team-setup/)、[Gemini 部門助理](https://thinkbigtw.com/guides/gemini-workspace-setup/)、[自訂 GPT 退場後怎麼辦](https://thinkbigtw.com/guides/custom-gpt-retirement/)、[AI agent 入門指南](https://thinkbigtw.com/guides/ai-agents/)。
 
 06　PROCESS
 
@@ -19838,7 +19838,7 @@ Pack C
 
 2
 
-報價 依部門數與人數出報價單，平台訂閱和 TB 服務費分開列。
+報價 依部門數與人數出報價單，平台訂閱和 Think BIG 服務費分開列。
 
 3
 
@@ -19854,7 +19854,7 @@ Pack C
 
 6
 
-TB 建置與測試 TB 準備內容，用虛構公司資料先跑每部門 20 題；管理員貼進工作區後，各部門在自己的專案裡再跑 5 題。
+Think BIG 建置與測試 Think BIG 準備內容，用虛構公司資料先跑每部門 20 題；管理員貼進工作區後，各部門在自己的專案裡再跑 5 題。
 
 7
 
@@ -19884,9 +19884,9 @@ Q1：我們的資料會不會被拿去訓練 AI？
 
 這些說明只適用商用版；員工用個人免費或個人付費帳號處理公司資料不在此列，這也是管理員設定要先擋掉的漏洞。條款可能變更，以貴公司與平台簽署的條款為準。另外要知道：資料仍然存放在國外的雲端。
 
-Q2：TB 會不會拿我們的帳號密碼？
+Q2：Think BIG 會不會拿我們的帳號密碼？
 
-不會。預設做法不用金鑰，也不用開帳號給我們，全部由貴公司的管理員自己登入、自己貼上。有另外約定要用金鑰的案子，金鑰由貴公司自己開、自己輸入，不用傳給 TB。
+不會。預設做法不用金鑰，也不用開帳號給我們，全部由貴公司的管理員自己登入、自己貼上。有另外約定要用金鑰的案子，金鑰由貴公司自己開、自己輸入，不用傳給 Think BIG。
 
 Q3：資料會放在哪裡？會不會給 TB？
 
@@ -19906,7 +19906,7 @@ Q4：我們公司沒有人懂 AI，做得起來嗎？
 
 Q5：費用包含哪些？
 
-分兩塊：TB 服務費（建置＋每月維護，依部門數與人數報價），以及貴公司直接付給平台的費用（席位訂閱、API 用量費；有另外開 TB 人員帳號的，再加席位費、ChatGPT workspace agents 的 credits、Claude Enterprise 的用量）。報價單會分開列。信用卡付款不另外加收手續費。
+分兩塊：Think BIG 服務費（建置＋每月維護，依部門數與人數報價），以及貴公司直接付給平台的費用（席位訂閱、API 用量費；有另外開 Think BIG 人員帳號的，再加席位費、ChatGPT workspace agents 的 credits、Claude Enterprise 的用量）。報價單會分開列。信用卡付款不另外加收手續費。
 
 Q6：省時數字會寫進合約嗎？
 
@@ -19914,7 +19914,7 @@ Q6：省時數字會寫進合約嗎？
 
 Q7：個資法的告知義務誰負責？
 
-貴公司是資料的蒐集者，對員工或顧客的告知、資料能不能傳到國外、對雲端廠商的監督，由貴公司負責。TB 交付時會附一份「自查提醒清單」協助檢查，但這不是法律意見。
+貴公司是資料的蒐集者，對員工或顧客的告知、資料能不能傳到國外、對雲端廠商的監督，由貴公司負責。Think BIG 交付時會附一份「自查提醒清單」協助檢查，但這不是法律意見。
 
 Q8：我們同時在用兩家平台，可以嗎？
 
@@ -19922,7 +19922,7 @@ Q8：我們同時在用兩家平台，可以嗎？
 
 Q9：我們的 GPT 已經在 12/11 退場了，還有救嗎？
 
-要看兩件事：貴公司的工作區是不是延後的 Enterprise 或 FedRAMP 工作區，以及有沒有保留原本的指令和知識檔。有保留就能重建；都沒有的話，TB 會依你的工作內容從頭建置。原本跟 GPT 的對話仍在聊天紀錄裡，可以拿來當重建的參考。
+要看兩件事：貴公司的工作區是不是延後的 Enterprise 或 FedRAMP 工作區，以及有沒有保留原本的指令和知識檔。有保留就能重建；都沒有的話，Think BIG 會依你的工作內容從頭建置。原本跟 GPT 的對話仍在聊天紀錄裡，可以拿來當重建的參考。
 
 ## 讓 AI 開始替每個部門省時間
 
@@ -20029,7 +20029,7 @@ NEXT STEP / 下一步
 
 ## 預約遠端預檢 / 送出需求
 
-填寫聯絡資料，TB 將在 1 個工作日內主動聯繫，安排 30 分鐘的遠端設備預檢與需求確認。
+填寫聯絡資料，Think BIG 將在 1 個工作日內主動聯繫，安排 30 分鐘的遠端設備預檢與需求確認。
 
 ## 填寫聯絡資料
 
@@ -20045,7 +20045,7 @@ Email
 電話
 LINE ID
 
-填寫 Email，TB 將回寄確認信與資料
+填寫 Email，Think BIG 將回寄確認信與資料
 
 公司規模 / 使用部門 *
 
@@ -20339,7 +20339,7 @@ IN THIS ARTICLE
 
 ## 針對變更執行影響範圍驗證
 
-模型、資料與權限調整均可能影響輸出。依 TB FRAME（我們的四階段導入方法：評估、建置、驗證、維運）  的治理維運階段，先登記變更範圍、影響與復原方式，再以相關情境驗證結果，將驗收延伸至持續營運。
+模型、資料與權限調整均可能影響輸出。依 Think BIG FRAME（我們的四階段導入方法：評估、建置、驗證、維運）  的治理維運階段，先登記變更範圍、影響與復原方式，再以相關情境驗證結果，將驗收延伸至持續營運。
 
 Think BIG 編輯部 · 2026 年 9 月 26 日
 
@@ -20755,7 +20755,7 @@ IN THIS ARTICLE
 
 ## Think BIG 的交付與治理依據
 
-Think BIG 以 TB FRAME（我們的四階段導入方法：評估、建置、驗證、維運）  組織評估、建置、驗證與維運，並透過 TB CONTINUITY（導入後依合約進行的維護、問題追蹤與使用調整）  延續後續維護。能力說明以實際的變更登記、每日巡檢及證據查核為依據；客戶身分、資料與截圖不作為對外展示素材。
+Think BIG 以 FRAME（我們的四階段導入方法：評估、建置、驗證、維運）  組織評估、建置、驗證與維運，並透過 Think BIG CONTINUITY（導入後依合約進行的維護、問題追蹤與使用調整）  延續後續維護。能力說明以實際的變更登記、每日巡檢及證據查核為依據；客戶身分、資料與截圖不作為對外展示素材。
 
 Think BIG 編輯部 · 2026 年 9 月 26 日
 
@@ -21478,7 +21478,7 @@ THINK BIG
 
 本表依本站的導入流程、治理說明與個人方案整理，供評估服務時核對用語。
 
-延伸閱讀：[TB FRAME（我們的四階段導入方法：評估、建置、驗證、維運）  導入流程](https://thinkbigtw.com/enterprise/process/)、[資料治理](https://thinkbigtw.com/trust/)、[驗收框架](https://thinkbigtw.com/guides/ai-acceptance/)、[個人方案](https://thinkbigtw.com/pricing/personal/)。
+延伸閱讀：[Think BIG FRAME（我們的四階段導入方法：評估、建置、驗證、維運）  導入流程](https://thinkbigtw.com/enterprise/process/)、[資料治理](https://thinkbigtw.com/trust/)、[驗收框架](https://thinkbigtw.com/guides/ai-acceptance/)、[個人方案](https://thinkbigtw.com/pricing/personal/)。
 
 ## AI 與工作協作
 
@@ -21502,25 +21502,25 @@ THINK BIG
 
 ## 導入與交付
 
-### TB FRAME
+### Think BIG FRAME
 
 Think BIG 的 AI Agent 導入方法論，分為 Assess 評估定義、Build 架構建置、Validate 驗證交付、Operate 治理維運。
 
 在 Think BIG 導入中，每個階段都列明交付物與覆核責任。
 
-### TB READINESS（導入前自評，先確認流程、資料與準備條件）
+### Think BIG READINESS（導入前自評，先確認流程、資料與準備條件）
 
 六題導入成熟度自評，作答只在瀏覽器計算、不傳送、不儲存；結果不代表認證或正式顧問評估。
 
 在 Think BIG 官網，可先用自評整理導入前提，再與顧問確認。
 
-### TB DELIVERY（依確認的範圍建置、測試並交付 AI 工作流程）
+### Think BIG DELIVERY（依確認的範圍建置、測試並交付 AI 工作流程）
 
 AI Agent 導入建置服務，涵蓋流程盤點、資料與權限設計、AI Agent 配置、驗收及操作交接。
 
 在 Think BIG 導入中，建置範圍與驗收責任會在開始前確認。
 
-### TB CONTINUITY（導入後依合約進行的維護、問題追蹤與使用調整）
+### Think BIG CONTINUITY（導入後依合約進行的維護、問題追蹤與使用調整）
 
 AI Agent 治理與維運服務，依約定範圍提供問題追蹤、維護檢查與變更紀錄。
 
@@ -21779,7 +21779,7 @@ INSIGHTS & ADVISORY
 # AI 導入決策，
 始於明確的評估框架。
 
-Think BIG（大想成業有限公司）是總部位於台灣、服務全球的企業 AI Agent 導入商。我們從守護企業資安出發，以 TB FRAME（我們的四階段導入方法：評估、建置、驗證、維運）把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）；地端搭建含一年維運，雲端 AI 團隊的每月維護由你在驗收後決定要不要辦。選地端版時，模型與文件都在公司設備內處理；選雲端輔助版時，問題與檢索到的文件段落會送到模型廠商處理。我們用遠端前線部署工程師（Forward Deployed Engineer，FDE）的做法：從聽懂需求、建置知識庫與 AI Agent，到上線和約定的維護，都由 AI 工具執行、具名負責人負責；另有個人 AI 助理安裝方案。
+Think BIG（大想成業有限公司）是總部位於台灣、服務全球的企業 AI Agent 導入商。我們從守護企業資安出發，以 Think BIG FRAME（我們的四階段導入方法：評估、建置、驗證、維運）把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）；地端搭建含一年維運，雲端 AI 團隊的每月維護由你在驗收後決定要不要辦。選地端版時，模型與文件都在公司設備內處理；選雲端輔助版時，問題與檢索到的文件段落會送到模型廠商處理。我們用遠端前線部署工程師（Forward Deployed Engineer，FDE）的做法：從聽懂需求、建置知識庫與 AI Agent，到上線和約定的維護，都由 AI 工具執行、具名負責人負責；另有個人 AI 助理安裝方案。
 
 地端部署不等於所有連線都在本機。若使用雲端模型或外部服務，相關請求仍會送出；需要資料不出公司時，須確認本機模型、外連限制與可用功能。
 
@@ -22579,7 +22579,7 @@ AI Agent Integration
 
 ### 企業 AI 導入的第一步，從評估開始
 
-Think BIG 以 TB FRAME 四階段方法論協助企業完成 AI Agent 導入：評估需求、建置環境、逐項驗收，再依你選的做法維護。
+Think BIG 以 FRAME 四階段方法論協助企業完成 AI Agent 導入：評估需求、建置環境、逐項驗收，再依你選的做法維護。
 
 無論是財務自動化、客服 24 小時回覆、還是業務流程整合，AI Agent 建在你指定的設備或雲端主機上，資料放在你的環境，權限由你控管。
 
@@ -22646,7 +22646,7 @@ Analysis & Plans  ·  深度分析
 
 導入框架
 
-TB FRAME
+Think BIG FRAME
 
 評估、建置、驗收、維運四階段，每階段有明確交付物
 
@@ -22762,11 +22762,11 @@ AI 部門展示
 [查看所有 AI 部門應用](https://thinkbigtw.com/enterprise/departments/)
 
 Technology
-科技  ·  TB FRAME Methodology
+科技  ·  Think BIG FRAME Methodology
 
 導入方法論
 
-## TB FRAME — 四階段導入
+## Think BIG FRAME — 四階段導入
 
 每個階段有明確的進入條件、交付物與驗收標準，不模糊、不超賣。
 
@@ -24121,7 +24121,7 @@ Think BIG 幫企業部署 AI Agent，地端搭建的一年維運含修復、監�
 
 （以下是 Think BIG 自己的立場，與上方中立報導區隔。）
 
-我們用遠端前線部署工程師（Forward Deployed Engineer，FDE）的做法，由 AI 工具執行、具名負責人負責，照 TB FRAME 四階段（評估、建置、驗證、維運）把 AI Agent 接進你的工作：先問一件事： 評估階段先找出員工每天真的會做、規則清楚的那一件事，再決定 AI Agent 要做什麼、不做什麼。範圍凍結、30 天內交付： 開工前寫清楚範圍與驗收題；範圍談定，帳號、設備和資料備齊後 30 天內交付，驗收時間另計。用員工的問法驗收： 交付前用已知答案實測，回答附出處，查不到會說不知道。教學與維護： 地端搭建含一次現場教學和一年維運，範圍包含修復、監控與安全修補，文件更新次數依方案約定。雲端方案的每月維護在驗收後由你決定要不要辦，最短 6 期，不辦就不收費。
+我們用遠端前線部署工程師（Forward Deployed Engineer，FDE）的做法，由 AI 工具執行、具名負責人負責，照 Think BIG FRAME 四階段（評估、建置、驗證、維運）把 AI Agent 接進你的工作：先問一件事： 評估階段先找出員工每天真的會做、規則清楚的那一件事，再決定 AI Agent 要做什麼、不做什麼。範圍凍結、30 天內交付： 開工前寫清楚範圍與驗收題；範圍談定，帳號、設備和資料備齊後 30 天內交付，驗收時間另計。用員工的問法驗收： 交付前用已知答案實測，回答附出處，查不到會說不知道。教學與維護： 地端搭建含一次現場教學和一年維運，範圍包含修復、監控與安全修補，文件更新次數依方案約定。雲端方案的每月維護在驗收後由你決定要不要辦，最短 6 期，不辦就不收費。
 
 我們不承諾業績，承諾的是把 AI 真正接進你的工作，並且讓你看得到它在動。
 
@@ -39717,7 +39717,7 @@ OVERVIEW
 
 ### Enterprise AI Agent deployment
 
-TB FRAME guides four phases — Assess, Build, Validate, Operate — each with defined deliverables and acceptance criteria, so deployment is traceable and reviewable.
+Think BIG FRAME guides four phases — Assess, Build, Validate, Operate — each with defined deliverables and acceptance criteria, so deployment is traceable and reviewable.
 
 ### Personal AI assistants
 
@@ -39968,7 +39968,7 @@ DELIVERY
 
 mockup
 
-## TB FRAME Delivery Process
+## Think BIG FRAME Delivery Process
 
 Not install-and-leave. Four phases, each with defined deliverables and acceptance conditions — so every deployment is trackable and reviewable.
 
@@ -39999,7 +39999,7 @@ Entry-point scenarios
 
 4
 
-TB FRAME phases
+Think BIG FRAME phases
 
 1yr
 
@@ -40031,7 +40031,7 @@ OVERVIEW
 
 ### 企業 AI Agent 導入
 
-從成熟度評估（Assess）、架構建置（Build）、情境驗收（Validate）到治理維運（Operate），以 TB FRAME 四階段管理交付，確保可回溯、可查核。
+從成熟度評估（Assess）、架構建置（Build）、情境驗收（Validate）到治理維運（Operate），以 Think BIG FRAME 四階段管理交付，確保可回溯、可查核。
 
 ### 個人 AI 助理
 
@@ -40280,7 +40280,7 @@ DELIVERY
 
 示意畫面
 
-## TB FRAME 導入流程
+## Think BIG FRAME 導入流程
 
 不是裝好就走，而是四個階段、每個階段都有交付物與驗收條件，讓導入過程可追蹤、可覆核。
 
@@ -40311,7 +40311,7 @@ RESULTS
 
 4
 
-TB FRAME 導入階段
+Think BIG FRAME 導入階段
 
 1yr
 
@@ -41173,7 +41173,7 @@ URL: https://thinkbigtw.com/pricing/
 
 # 先從公司的工作，選導入方式。
 
-Think BIG（大想成業有限公司）是總部位於台灣、服務全球的企業 AI Agent 導入商，以 TB FRAME（我們的四階段導入方法：評估、建置、驗證、維運）方法論協助企業把 AI Agent 部署在公司設備，或公司自己的雲端 AI 平台；地端搭建含一年維運，雲端 AI 團隊的每月維護由你在驗收後決定要不要辦；我們用遠端前線部署工程師（Forward Deployed Engineer，FDE）的做法：從聽懂需求、建置知識庫與 AI Agent，到上線和約定的維護，都由 AI 工具執行、具名負責人負責；另有個人 AI 助理安裝方案。
+Think BIG（大想成業有限公司）是總部位於台灣、服務全球的企業 AI Agent 導入商，以 Think BIG FRAME（我們的四階段導入方法：評估、建置、驗證、維運）方法論協助企業把 AI Agent 部署在公司設備，或公司自己的雲端 AI 平台；地端搭建含一年維運，雲端 AI 團隊的每月維護由你在驗收後決定要不要辦；我們用遠端前線部署工程師（Forward Deployed Engineer，FDE）的做法：從聽懂需求、建置知識庫與 AI Agent，到上線和約定的維護，都由 AI 工具執行、具名負責人負責；另有個人 AI 助理安裝方案。
 
 地端部署不等於所有連線都在本機。若使用雲端模型或外部服務，相關請求仍會送出；需要資料不出公司時，須確認本機模型、外連限制與可用功能。
 
@@ -42751,7 +42751,7 @@ AI GOVERNANCE & DATA SOVEREIGNTY
 
 Think BIG 是台灣 AI Agent 導入商。地端版模型與文件在公司設備內處理；雲端輔助版把問題和檢索段落送模型廠商。使用外部服務仍會送出請求。
 
-Think BIG（大想成業有限公司）是總部位於台灣、服務全球的企業 AI Agent 導入商。我們從守護企業資安出發，以 TB FRAME（我們的四階段導入方法：評估、建置、驗證、維運）把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）；地端搭建含一年維運，雲端 AI 團隊的每月維護由你在驗收後決定要不要辦。選地端版時，模型與文件都在公司設備內處理；選雲端輔助版時，問題與檢索到的文件段落會送到模型廠商處理。我們用遠端前線部署工程師（Forward Deployed Engineer，FDE）的做法：從聽懂需求、建置知識庫與 AI Agent，到上線和約定的維護，都由 AI 工具執行、具名負責人負責；另有個人 AI 助理搭建方案。
+Think BIG（大想成業有限公司）是總部位於台灣、服務全球的企業 AI Agent 導入商。我們從守護企業資安出發，以 Think BIG FRAME（我們的四階段導入方法：評估、建置、驗證、維運）把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）；地端搭建含一年維運，雲端 AI 團隊的每月維護由你在驗收後決定要不要辦。選地端版時，模型與文件都在公司設備內處理；選雲端輔助版時，問題與檢索到的文件段落會送到模型廠商處理。我們用遠端前線部署工程師（Forward Deployed Engineer，FDE）的做法：從聽懂需求、建置知識庫與 AI Agent，到上線和約定的維護，都由 AI 工具執行、具名負責人負責；另有個人 AI 助理搭建方案。
 
 地端部署不等於所有連線都在本機。若使用雲端模型或外部服務，相關請求仍會送出；需要資料不出公司時，須確認本機模型、外連限制與可用功能。
 
@@ -42785,7 +42785,7 @@ GOVERNANCE PRINCIPLES
 
 - ## 例行巡檢與異常追蹤
 
-TB 團隊每日巡檢，留下檢查結果與異常紀錄。企業導入時會確認巡檢項目、通知對象與維護責任，寫進約定範圍。
+Think BIG 團隊每日巡檢，留下檢查結果與異常紀錄。企業導入時會確認巡檢項目、通知對象與維護責任，寫進約定範圍。
 
 - ## 以證據為基礎的驗證
 
@@ -42831,7 +42831,7 @@ AUDITABILITY / 可稽核性
        [隱私權政策](https://thinkbigtw.com/privacy.html)
        。
 
-本頁說明 TB 的服務方式，不代表第三方資安認證；個別部署範圍以雙方確認內容為準。
+本頁說明 Think BIG 的服務方式，不代表第三方資安認證；個別部署範圍以雙方確認內容為準。
 
 GOVERNANCE ADVISORY
 
@@ -43985,9 +43985,9 @@ THINK BIG NEWS   ·  AI 導入實測手記
 
 URL: https://thinkbigtw.com/plaza/bangkok/
 
-# TB CITY TOUR 曼谷｜Chit Lom 互動街景
+# Think BIG CITY TOUR 曼谷｜Chit Lom 互動街景
 
-[TB CITY TOUR 曼谷｜Chit Lom 互動街景](https://thinkbigtw.com/)
+[CITY TOUR 曼谷｜Chit Lom 互動街景](https://thinkbigtw.com/)
 
 #
 
@@ -44003,7 +44003,7 @@ URL: https://thinkbigtw.com/plaza/bangkok/
 
 URL: https://thinkbigtw.com/plaza/taipei/
 
-# TB CITY TOUR 台北｜騎車逛台北互動街景
+# Think BIG CITY TOUR 台北｜騎車逛台北互動街景
 
 [](https://thinkbigtw.com/)
 

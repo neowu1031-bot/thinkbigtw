@@ -541,7 +541,7 @@
 <div class="section-head" style="margin-bottom:28px">
 <p class="eyebrow">NEXT STEP / 下一步</p>
 <h2 style="font-size:clamp(20px,2.5vw,28px)">預約遠端預檢 / 送出需求</h2>
-<p class="intro">填寫聯絡資料，TB 將在 1 個工作日內主動聯繫，安排 30 分鐘的遠端設備預檢與需求確認。</p>
+<p class="intro">填寫聯絡資料，Think BIG 將在 1 個工作日內主動聯繫，安排 30 分鐘的遠端設備預檢與需求確認。</p>
 </div>
 
 <div class="consult-form" id="consult-form-wrap">
@@ -568,7 +568,7 @@
 </select>
 <input type="email" id="cf-contact" name="contact" maxlength="254" placeholder="your@email.com" autocomplete="email" required/>
 </div>
-<small id="cf-contact-hint">填寫 Email，TB 將回寄確認信與資料</small>
+<small id="cf-contact-hint">填寫 Email，Think BIG 將回寄確認信與資料</small>
 </div>
 
 <div class="field">
@@ -919,7 +919,7 @@ document.getElementById('cf-method').addEventListener('change', function(){
     contact.type = 'email';
     contact.placeholder = 'your@email.com';
     contact.autocomplete = 'email';
-    hint.textContent = '填寫 Email，TB 將回寄確認信與資料';
+    hint.textContent = '填寫 Email，Think BIG 將回寄確認信與資料';
   } else if(this.value === 'phone'){
     contact.type = 'tel';
     contact.placeholder = '0912-345-678';
@@ -980,7 +980,7 @@ document.getElementById('cf-submit').addEventListener('click', async function(){
     });
     const data = await resp.json().catch(()=>({}));
     if(data.accepted){
-      statusEl.textContent = '已收到！TB 將在 1 個工作日內主動聯繫，安排遠端預檢。';
+      statusEl.textContent = '已收到！Think BIG 將在 1 個工作日內主動聯繫，安排遠端預檢。';
       statusEl.className = 'form-status success';
       try { if(typeof gtag==='function') gtag('event','generate_lead',{method:'enterprise_start_form'}); } catch(_){}
       try { if(typeof fbq==='function') fbq('track','Lead'); } catch(_){}

@@ -343,7 +343,7 @@ Western Broadsheet Editorial — 西方大報質感：留白、細欄線、襯�
 | A2 | `A2 · SERVICES 服務導覽` | 服務入口 |
 | A3 | `A3 · ANALYSIS 深度分析` | 信任訊號 + 方案分流 |
 | 商業 | `BUSINESS 商業` | AI 部門展示 |
-| 科技 | `TECHNOLOGY 科技` | TB FRAME 方法論 |
+| 科技 | `TECHNOLOGY 科技` | Think BIG FRAME 方法論 |
 | 讀者服務 | `B1 · READER SERVICES 讀者服務` | CTA 轉換區塊 |
 
 標籤樣式：反白黑底文字 tag + 右側細字說明，兩端用粗線 + 細線框住。

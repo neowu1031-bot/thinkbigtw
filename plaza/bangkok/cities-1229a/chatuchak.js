@@ -1,7 +1,7 @@
 import B from "./bangkok.js"
 import C from "./chitlom.js"
 const name = {"zh": "恰圖恰週末市集", "en": "Chatuchak Weekend Market"}
-const title = {"zh": "TB CITY TOUR 曼谷｜恰圖恰市集互動街景", "en": "TB CITY TOUR Bangkok | Chatuchak Market Interactive Streetscape"}
+const title = {"zh": "Think BIG CITY TOUR 曼谷｜恰圖恰市集互動街景", "en": "Think BIG CITY TOUR Bangkok | Chatuchak Market Interactive Streetscape"}
 const description = {"zh": "跟著曼谷的時間和星期，逛一段恰圖恰市集。3D 示意街景，非現場畫面。", "en": "Explore part of Chatuchak Market, in step with Bangkok's time and day of the week. An illustrative 3D streetscape, not live footage."}
 const lead = {"zh": "曼谷互動街景。跟著當地的時間和星期，從入口走到鐘塔。", "en": "An interactive streetscape. Walk from the entrance to the clock tower, in step with Bangkok's time and day of the week."}
 const area = {"zh": "時間和日照跟著曼谷更新。開攤和人潮依星期、時段示意，不是即時狀況。攤位和招牌是示意，不是現場畫面，部分地方未呈現，請勿用來導航。", "en": "Time and daylight follow Bangkok. Open stalls and crowds are simulated by day and time, not live conditions. Stalls and signs are illustrative, not live footage. Some places are not shown. Not for navigation."}
