@@ -17,7 +17,7 @@ for(const lang of ['zh','en']){
  ]
 }
 export default { ...B,edge:null,market:true,footOnly:true,promo:false,shops:{file:'',off:[]},id:'saladaeng',name,title:name,sub:{zh:"是隆路",en:"Silom Road"},about,signs:{font:chitlom.signs.font,words:[[0,0,"",""]]},cab:null,bike:false,dests:[],thaiSigns:false,
- pageTitle:{"zh": "TB CITY TOUR 曼谷｜Sala Daeng 互動街景", "en": "TB CITY TOUR Bangkok | Sala Daeng Interactive Streetscape"},
+ pageTitle:{"zh": "Think BIG CITY TOUR 曼谷｜Sala Daeng 互動街景", "en": "Think BIG CITY TOUR Bangkok | Sala Daeng Interactive Streetscape"},
  description:{"zh": "跟著曼谷的時間和日照，走一段是隆路。3D 示意街景，非現場畫面。", "en": "Walk a stretch of Silom Road, in step with Bangkok's time and daylight. An illustrative 3D streetscape, not live footage."},
  lead:{"zh": "曼谷互動街景。跟著當地的時間和日照，從街屋旁走到車站下。", "en": "An interactive streetscape. Walk past the shophouses and under the station, in step with Bangkok's time and daylight."},
  area:{"zh": "時間和日照跟著曼谷更新。人潮、車流和燈光依時段示意，不是即時狀況。店家、螢幕和招牌是示意，不是現場畫面，部分地方未呈現，請勿用來導航。", "en": "Time and daylight follow Bangkok. Crowds, traffic and lights are simulated by time of day, not live conditions. Shops, screens and signs are illustrative, not live footage. Some places are not shown. Not for navigation."},

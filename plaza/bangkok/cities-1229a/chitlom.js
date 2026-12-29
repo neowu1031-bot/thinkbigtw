@@ -4,7 +4,7 @@ export default {...B,
   id: 'chitlom',
   description:{zh:'跟著曼谷的時間和日照，走路、坐嘟嘟車或搭計程摩托車逛 Chit Lom。3D 示意街景，非現場畫面。',en:"Walk or take a tuk-tuk or a motorbike taxi around Chit Lom, in step with Bangkok's time and daylight. An illustrative 3D streetscape, not live footage."},
   menuName:{zh:'Chit Lom',en:'Chit Lom'},
-  pageTitle:{zh:'TB CITY TOUR 曼谷｜Chit Lom 互動街景',en:'TB CITY TOUR Bangkok | Chit Lom Interactive Streetscape'},
+  pageTitle:{zh:'Think BIG CITY TOUR 曼谷｜Chit Lom 互動街景',en:'Think BIG CITY TOUR Bangkok | Chit Lom Interactive Streetscape'},
   moto: 'MotoRide',
   cab: {...B.cab, text: {
     zh: {...B.cab.text.zh,on:'搭車',arrive:'到了。走走看，或按「搭車」',far:'再過去要搭車'},

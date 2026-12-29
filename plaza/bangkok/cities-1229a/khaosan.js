@@ -16,7 +16,7 @@ for(const lang of ['zh','en']){
  ]
 }
 export default { ...B,edge:null,market:true,promo:false,shops:{file:'',off:[]},id:'khaosan',name,title:name,about,signs:{font:chitlom.signs.font,words:[[0,0,"",""]]},cab:null,bike:false,dests:[],thaiSigns:false,
- pageTitle:{zh:'TB CITY TOUR 曼谷｜考山路互動街景',en:'TB CITY TOUR Bangkok | Khao San Road Interactive Streetscape'},
+ pageTitle:{zh:'Think BIG CITY TOUR 曼谷｜考山路互動街景',en:'Think BIG CITY TOUR Bangkok | Khao San Road Interactive Streetscape'},
  description:{zh:'跟著曼谷的時間和日照，走一段考山路。3D 示意街景，非現場畫面。',en:"Walk a stretch of Khao San Road, in step with Bangkok's time and daylight. An illustrative 3D streetscape, not live footage."},
  lead:{zh:'曼谷互動街景。跟著當地的時間和日照，走一段考山路。',en:"An interactive streetscape. Walk a stretch of Khao San Road, in step with Bangkok's time and daylight."},
  area:{zh:'時間和日照跟著曼谷更新。人潮、攤位和燈光依時段示意，不是即時狀況。店家和招牌是示意，不是現場畫面，部分地方未呈現，請勿用來導航。',en:'Time and daylight follow Bangkok. Crowds, stalls and lights are simulated by time of day, not live conditions. Shops and signs are illustrative, not live footage. Some places are not shown. Not for navigation.'},

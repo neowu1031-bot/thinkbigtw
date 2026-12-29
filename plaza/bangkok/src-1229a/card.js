@@ -9,7 +9,7 @@ export function drawCard(cv,o){const g=cv.getContext('2d'),F=getComputedStyle(do
  {let s=9;const r=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<5200;i++){g.fillStyle=r()<.5?'rgba(120,100,70,.045)':'rgba(255,255,255,.35)';g.fillRect(r()*W,r()*H,1+r()*2,1+r()*2)}}
  g.fillStyle='#1d1f22';g.fillRect(B,B,W-B*2,PH);if(o.photo)g.drawImage(o.photo,B,B,W-B*2,PH);
  {const k=g.createLinearGradient(0,B,0,B+230);k.addColorStop(0,'rgba(17,18,20,.46)');k.addColorStop(1,'rgba(17,18,20,0)');g.fillStyle=k;g.fillRect(B,B,W-B*2,230)}
- if(logo.complete&&logo.naturalWidth)g.drawImage(logo,B+36,B+40,236,236*logo.naturalHeight/logo.naturalWidth);g.fillStyle='#fff';ft(700,26);g.fillText('TB CITY TOUR',B+36,B+128);
+ if(logo.complete&&logo.naturalWidth)g.drawImage(logo,B+36,B+40,236,236*logo.naturalHeight/logo.naturalWidth);g.fillStyle='#fff';ft(700,26);g.fillText('CITY TOUR',B+36,B+128);
  g.textBaseline='alphabetic';g.textAlign='left';const X=B+8,WD=W-B*2-16;let y=B+PH+128;
  g.fillStyle=INK;g.fillText(fit(o.place,800,o.lang==='zh'?92:84,48,WD-270),X-3,y);
  if(o.sub){y+=58;g.fillStyle=SUB;g.fillText(fit(o.sub,500,36,24,WD-270),X,y)}

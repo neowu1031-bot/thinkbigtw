@@ -18,7 +18,7 @@ for(const lang of ['zh','en']){
 export default {...B,id:'songwat',name,title:name,about,edge:null,market:true,footOnly:true,promo:false,
  shops:{file:'',off:[]},signs:{font:chitlom.signs.font,words:[[0,0,'','']]},
  cab:null,bike:false,dests:[],thaiSigns:false,
- pageTitle:{zh:'TB CITY TOUR 曼谷｜嵩越路互動街景',en:'TB CITY TOUR Bangkok | Song Wat Road Interactive Streetscape'},
+ pageTitle:{zh:'Think BIG CITY TOUR 曼谷｜嵩越路互動街景',en:'Think BIG CITY TOUR Bangkok | Song Wat Road Interactive Streetscape'},
  description:{zh:'跟著曼谷的時間和日照，走一小段嵩越路。3D 示意街景，非現場畫面。',en:"Walk a short stretch of Song Wat Road, in step with Bangkok's time and daylight. An illustrative 3D streetscape, not live footage."},
  lead:{zh:'曼谷互動街景。跟著當地的時間和日照，看看嵩越路的老店屋。',en:"An interactive streetscape. See the old shophouses of Song Wat Road, in step with Bangkok's time and daylight."},
  area:{zh:'時間和日照跟著曼谷更新。人潮、車流和燈光依時段示意，不是即時狀況。店家和招牌是示意，不是現場畫面，部分地方未呈現，請勿用來導航。',en:'Time and daylight follow Bangkok. Crowds, traffic and lights are simulated by time of day, not live conditions. Shops and signs are illustrative, not live footage. Some places are not shown. Not for navigation.'},

@@ -1,6 +1,6 @@
 // 上線設定：改這裡就好，不用動程式
 export default {
-  name:{zh:'TB CITY TOUR 台北',en:'TB CITY TOUR Taipei by Think BIG'},
+  name:{zh:'Think BIG CITY TOUR 台北',en:'Think BIG CITY TOUR Taipei'},
   start:['500113049','500106142','500101179','500101144','500101167','500112036'],
   // 與 start 同序，依序為 x、z、朝向弧度
   views:[

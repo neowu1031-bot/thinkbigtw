@@ -44,7 +44,7 @@ export function setupCard(r){const shot=document.createElement('canvas');[shot.w
  const card=document.createElement('button');card.id='menuCard';card.onclick=()=>$('#pc').click();
  $('#menu').prepend(card);$('#endb').onclick=close;$('#end').addEventListener('click',e=>{if(e.target===$('#end'))close()});addEventListener('keydown',e=>{if(e.code==='Escape'&&on){e.preventDefault();close()}});
   
- $('#endsv').onclick=async()=>{for(let i=0;i<60&&!blob&&on;i++)await new Promise(f=>setTimeout(f,50));if(!blob)return;const f=new File([blob],`${CITY.id}-postcard.png`,{type:'image/png'});if(B.classList.contains('touch')&&navigator.canShare?.({files:[f]}))try{await navigator.share({files:[f],title:'TB CITY TOUR',text:'TB CITY TOUR'});return}catch(x){if(x.name==='AbortError')return}const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+ $('#endsv').onclick=async()=>{for(let i=0;i<60&&!blob&&on;i++)await new Promise(f=>setTimeout(f,50));if(!blob)return;const f=new File([blob],`${CITY.id}-postcard.png`,{type:'image/png'});if(B.classList.contains('touch')&&navigator.canShare?.({files:[f]}))try{await navigator.share({files:[f],title:'Think BIG CITY TOUR',text:'Think BIG CITY TOUR'});return}catch(x){if(x.name==='AbortError')return}const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
  return{open,close,take,shot,get on(){return on}}}
 
  

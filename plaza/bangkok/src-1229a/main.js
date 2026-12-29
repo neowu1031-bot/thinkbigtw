@@ -151,9 +151,9 @@ function draw(){odd?.redraw();document.documentElement.lang=lang==='zh'?'zh-Hant
  document.querySelector('meta[property="og:title"]').content=document.title;
 }
  const brand=$('#brand span');
- const shortTitle=document.title.split(/｜| \| /)[0];
+ const fullTitle=document.title.replace('Think BIG ',''),shortTitle=fullTitle.split(/｜| \| /)[0];
  const narrow=matchMedia('(max-width:760px)');
- const updateBrand=()=>brand.textContent=narrow.matches?shortTitle:document.title;
+ const updateBrand=()=>brand.textContent=narrow.matches?shortTitle:fullTitle;
  if(draw.brandMedia)draw.brandMedia.removeEventListener('change',draw.updateBrand);
  draw.brandMedia=narrow;
  draw.updateBrand=updateBrand;
