@@ -36,8 +36,9 @@ else
 fi
 
 # 僅讀取部署資訊；確認既有 Worker 後才允許任何鑰匙圈操作。
+# 這一步要看得到結果，所以只有它用 WRANGLER_LOG=log（只有版本資訊，沒有值）。
 # 部分 CLI 回報不存在時仍可能成功結束，亦拒絕空白或無部署的結果。
-if ! deployments="$("${wrangler_cmd[@]}" deployments list --config wrangler.toml --env "$target" 2>&1)"; then
+if ! deployments="$(WRANGLER_LOG=log "${wrangler_cmd[@]}" deployments list --config wrangler.toml --env "$target" 2>&1)"; then
   printf '%s\n' 'Worker 還沒部署，先部署再設金鑰' >&2
   exit 1
 fi

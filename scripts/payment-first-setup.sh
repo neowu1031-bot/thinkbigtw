@@ -35,8 +35,10 @@ def setup():
     cli = ["wrangler"] if shutil.which("wrangler") else ["npx", "--no-install", "wrangler"]
 
     def invoke(*args, data=b""):
+        # WRANGLER_LOG=none 連查詢結果都不輸出；只讀的 list 改 log（只有版本與名稱，沒有值），輸出由這裡接走。
+        env = dict(os.environ, WRANGLER_LOG="log") if "list" in args else None
         return subprocess.run(cli + list(args) + ["--config", "wrangler.toml", "--env", "prod"],
-                              input=data, capture_output=True, check=True).stdout
+                              input=data, capture_output=True, check=True, env=env).stdout
 
     deployments = invoke("deployments", "list", "--name", "thinkbig-payment-prod")
     check(re.search(rb"(?i)\b[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\b", deployments))
