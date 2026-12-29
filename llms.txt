@@ -279,3 +279,33 @@ English summary: Think BIG (Think BIG Make it Real CO., LTD.) is a Taiwan-based 
 ## Think BIG NEWS — Issue 010（2026-10-24）
 - [AI 已被用來自動化攻擊——你手上的工具，會不會變成別人的入口？](https://thinkbigtw.com/library/news/ai-attacks-became-automated-20261024/)
 - [AI Is Being Used to Automate Attacks — Could Your Tools Become Someone Else's Entry Point?](https://thinkbigtw.com/en/news/ai-attacks-became-automated-20261024/)
+
+## 一般人學 AI
+
+- [快速回答和深度思考，什麼時候切換？](https://thinkbigtw.com/library/qa/ai-choose-model-thinking/)
+- [長信看不完，怎麼請 AI 變成待辦又不亂猜日期？](https://thinkbigtw.com/library/qa/ai-email-to-todo/)
+- [不敢開口，怎麼用語音對話練外語？](https://thinkbigtw.com/library/qa/ai-language-speaking-tutor/)
+- [照片請 AI 修，怎麼修才不會變成另一個人？](https://thinkbigtw.com/library/qa/ai-photo-retouch-natural/)
+- [請 AI 到時間提醒我，為什麼有時沒響？](https://thinkbigtw.com/library/qa/ai-reminder-setup/)
+- [用 AI 做一張會動的生日卡](https://thinkbigtw.com/library/qa/birthday-card-video-ai/)
+- [ChatGPT、Claude、Gemini、Muse，一般人該先學哪一個？](https://thinkbigtw.com/library/qa/chatgpt-claude-gemini-muse-which-one/)
+- [讓 AI 看我的信箱和行事曆前，先確認什麼？](https://thinkbigtw.com/library/qa/connect-ai-to-gmail-calendar/)
+- [刪掉對話，AI 就忘記我了嗎？對話、記憶、紀錄的差別](https://thinkbigtw.com/library/qa/delete-ai-chat-memory/)
+- [60 歲開始學 AI，第一個星期做什麼？](https://thinkbigtw.com/library/qa/learn-ai-at-60/)
+- [AI 要不要付月費？先用這三個問題判斷](https://thinkbigtw.com/library/qa/pay-for-ai-subscription/)
+- [我的對話會被拿去訓練 AI 嗎？四家的設定在哪裡](https://thinkbigtw.com/library/qa/turn-off-ai-training/)
+
+## AI for everyday life
+
+- [When to switch from a quick answer to deeper thinking](https://thinkbigtw.com/en/library/qa/ai-choose-model-thinking/)
+- [How to turn a long email into a to-do list without invented deadlines](https://thinkbigtw.com/en/library/qa/ai-email-to-todo/)
+- [How to practise speaking a new language with AI voice chat](https://thinkbigtw.com/en/library/qa/ai-language-speaking-tutor/)
+- [How can I retouch a photo with AI and still look like myself?](https://thinkbigtw.com/en/library/qa/ai-photo-retouch-natural/)
+- [Why didn’t my AI reminder go off?](https://thinkbigtw.com/en/library/qa/ai-reminder-setup/)
+- [Make an animated birthday card with AI](https://thinkbigtw.com/en/library/qa/birthday-card-video-ai/)
+- [Which AI should I learn first: ChatGPT, Claude, Gemini or Muse?](https://thinkbigtw.com/en/library/qa/chatgpt-claude-gemini-muse-which-one/)
+- [What to check before connecting AI to your inbox and calendar](https://thinkbigtw.com/en/library/qa/connect-ai-to-gmail-calendar/)
+- [Does deleting a chat make AI forget you? Chats, memory and retention explained](https://thinkbigtw.com/en/library/qa/delete-ai-chat-memory/)
+- [Learning AI at 60: a seven-day plan for your first week](https://thinkbigtw.com/en/library/qa/learn-ai-at-60/)
+- [Should I pay for an AI subscription? Three questions to ask first](https://thinkbigtw.com/en/library/qa/pay-for-ai-subscription/)
+- [Are my chats used to train AI? Where to check in four apps](https://thinkbigtw.com/en/library/qa/turn-off-ai-training/)
