@@ -44,7 +44,7 @@ test('藍新彈窗：首期成功 → 簽約完成；彈窗頁通知原頁；not
   assert.equal(bound.period_no, 'P0001');
 });
 
-test('藍新：作廢後成功 → 終止委託（B051）＋首期轉人工刷退', async () => {
+test('藍新：作廢後成功 → 人工退款', async () => {
   const h = makeHarness();
   const { s, params } = await start(h);
   h.clock.t += 24 * 3600 * 1000 + 1;
@@ -52,7 +52,7 @@ test('藍新：作廢後成功 → 終止委託（B051）＋首期轉人工刷�
   await post(h, '/pay/newebpay/notify', created(params.MerOrderNo));
   const st = await (await req(h, `/pay/api/sessions/${s.session_id}`)).json();
   assert.equal(st.status, 'refund_manual');
-  assert.deepEqual(h.external, ['https://ccore.newebpay.com/MPG/period/AlterStatus']);
+  assert.deepEqual(h.external, []);
   assert.ok(h.mailer.sent.some((m) => m.kind === 'refund_manual' && m.to === 'tb-test@example.test'));
 });
 

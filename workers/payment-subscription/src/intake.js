@@ -1,5 +1,5 @@
 /**
- * intake.js — online-sign → 付款 Worker 的介面（同頁付款版）
+ * intake.js — online-sign → 付款 Worker 的介面（AIO 付款版）
  *
  * online-sign（Worker thinkbigtw-sign，路由 /sign/*）在 stage=consent 簽署封存完成的同一個請求裡，
  * 以伺服器對伺服器呼叫：
@@ -16,11 +16,11 @@
  *       "stage": "consent",
  *       "order_no": "TB-2026-0001",
  *       "plan": "annual-basic",
- *       "amount": 1200,                   每期含稅金額（首期同額）
+ *       "amount": 1200,                   含稅金額（定期定額為每期同額）
  *       "period": { "type": "M", "frequency": 1, "times": 12, "point": "05" },
- *                                         綠界用 type/frequency/times；藍新另需 point（M 時 01–31）
+ *                                         單次付款省略 period，綠界用 type/frequency/times；藍新另需 point（M 時 01–31）
  *       "signer_email": "client@example.com",
- *       "provider": "ecpay",              ecpay（預設，同頁嵌入）| newebpay（彈窗備案）
+ *       "provider": "ecpay-aio",              ecpay-aio（預設，整頁跳轉）| ecpay（須啟用）| newebpay（彈窗備案）
  *       "return_url": "https://thinkbigtw.com/sign/<token>"   付款／3D 驗證後回到的同一頁（必須與 RETURN_ORIGIN 同源）
  *     }
  *   回應 200：{ "session_id": "<64 hex>", "status": "signed_pending_payment", "expires_at": "<ISO，建立起 24 小時>",
@@ -48,7 +48,7 @@ export async function hmacHex(secret, msg) {
   return toHex(await crypto.subtle.sign('HMAC', key, te.encode(msg)));
 }
 
-function safeEqual(a, b) {
+export function safeEqual(a, b) {
   if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
   let d = 0;
   for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
@@ -82,23 +82,24 @@ export function validateIntake(b, { plans, returnOrigin }) {
   if (typeof b.order_no !== 'string' || !b.order_no || b.order_no.length > 64) errors.push('order_no');
   if (typeof b.plan !== 'string' || !b.plan || b.plan.length > 64) errors.push('plan');
   const amount = b.amount;
-  if (!Number.isInteger(amount) || amount < 1 || amount > 999999) errors.push('amount');
+  if (!Number.isInteger(amount) || amount < 1 || !Number.isSafeInteger(amount)) errors.push('amount');
   const plan = plans[b.plan];
   if (plan && plan.amount !== amount) errors.push('amount_plan_mismatch');
-  const provider = b.provider == null ? 'ecpay' : b.provider;
-  if (!['ecpay', 'newebpay'].includes(provider)) errors.push('provider');
+  const provider = b.provider == null ? 'ecpay-aio' : b.provider;
+  if (!['ecpay-aio', 'ecpay', 'newebpay'].includes(provider)) errors.push('provider');
   const p = b.period && typeof b.period === 'object' ? b.period : {};
   const type = p.type;
   const frequency = p.frequency ?? 1;
   const times = p.times;
-  if (provider === 'ecpay') {
-    const lim = { D: [365, 999], M: [12, 99], Y: [1, 9] }[type];
+  const once = provider === 'ecpay-aio' && b.period == null;
+  if (!once && provider !== 'newebpay') {
+    const lim = { D: [365, 999], M: [12, provider === 'ecpay-aio' ? 999 : 99], Y: [1, provider === 'ecpay-aio' ? 99 : 9] }[type];
     if (!lim) errors.push('period.type');
     else {
       if (!Number.isInteger(frequency) || frequency < 1 || frequency > lim[0]) errors.push('period.frequency');
       if (!Number.isInteger(times) || times < 2 || times > lim[1]) errors.push('period.times');
     }
-  } else {
+  } else if (!once) {
     if (!['D', 'W', 'M', 'Y'].includes(type)) errors.push('period.type');
     const point = String(p.point ?? '');
     const pointOk =
@@ -110,6 +111,8 @@ export function validateIntake(b, { plans, returnOrigin }) {
     if (!Number.isInteger(times) || times < 1 || times > 99) errors.push('period.times');
   }
   if (!EMAIL_RE.test(String(b.signer_email || ''))) errors.push('signer_email');
+  const name = b.prod_desc || plan?.name || b.plan;
+  if (typeof name !== 'string' || !name.trim() || name.length > 400 || /[\r\n]/.test(name)) errors.push('prod_desc');
   let returnUrl = '';
   try {
     const u = new URL(String(b.return_url || ''));
@@ -130,8 +133,8 @@ export function validateIntake(b, { plans, returnOrigin }) {
       plan: b.plan,
       amount,
       provider,
-      period: { type, frequency, times, point: p.point != null ? String(p.point) : null },
-      prodDesc: b.prod_desc || plan?.name || b.plan,
+      period: once ? null : { type, frequency, times, point: p.point != null ? String(p.point) : null },
+      prodDesc: name,
       payerEmail: b.signer_email,
       returnUrl,
     },

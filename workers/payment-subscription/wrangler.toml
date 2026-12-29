@@ -1,4 +1,4 @@
-# ThinkBIG 同頁付款 Worker（測試版，未部署）：綠界站內付 2.0 定期定額（主）＋藍新彈窗（備案）
+# Think BIG 付款 Worker（未部署）：綠界 AIO
 # 部署時以 route 掛在與 online-sign 相同網域的 /pay/*（online-sign 為 /sign/*），讓合約頁同源嵌入。
 name = "thinkbig-payment-subscription"
 main = "src/index.js"
@@ -7,6 +7,7 @@ compatibility_date = "2026-11-01"
 [vars]
 # 綠界環境：stage（預設，ecpg-stage）／prod（另需 ALLOW_PRODUCTION="1"）
 ECPAY_ENV = "stage"
+ENABLE_ECPAY_EMBED = "0"
 # 藍新只允許 ccore（測試）或 core（正式，另需 ALLOW_PRODUCTION="1"）
 NEWEBPAY_PERIOD_URL = "https://ccore.newebpay.com/MPG/period"
 ALLOW_PRODUCTION = "0"

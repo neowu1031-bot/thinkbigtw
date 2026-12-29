@@ -19,6 +19,7 @@ export const ADMIN = 'test-admin-token-0123456789';
 export function makeEnv(over = {}) {
   return {
     PUBLIC_BASE_URL: BASE,
+    ENABLE_ECPAY_EMBED: '1',
     ECPAY_ENV: 'mock',
     ALLOW_MOCK_GATEWAY: '1',
     ECPAY_MOCK_BASE: MOCK,

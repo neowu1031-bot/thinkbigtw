@@ -1,17 +1,18 @@
 /**
- * app.js — 同頁付款核心（在 Durable Object 內執行，單一實例、強一致）
+ * app.js — 付款核心（在 Durable Object 內執行，單一實例、強一致）
  *
  * 狀態機（session.status）：
  *   signed_pending_payment ─取得付款 Token／開彈窗─▶ payment_in_progress
  *   payment_in_progress ─驗證過的成功結果─▶ completed（寄雙方 PDF 由 online-sign 收到回呼後做）
  *   payment_in_progress ─失敗─▶ payment_failed ─同頁重試─▶ payment_in_progress（5 次後鎖 30 分鐘）
  *   未完成 ─建立起滿 PAYMENT_WINDOW_HOURS（預設 24）─▶ expired
- *   expired 後才收到成功 ─▶ refund_required ─停扣＋退款成功─▶ refund_done ／ 失敗 ─▶ refund_manual（通知 GM）
+ *   expired 後才收到成功 ─▶ refund_required ─▶ refund_manual（通知 GM）
  *
  * 付款結果只「附加」：payment_bound 紀錄（bound:<sid>）一經寫入不再修改，並以 sign_receipt 指回 online-sign 封存紀錄。
  * 前端回跳（OrderResultURL／ReturnURL 瀏覽器端）只用來觸發畫面更新；狀態只由解密驗證過的結果改變。
  */
 
+import * as aio from './providers/ecpay-aio.js';
 import * as ecpay from './providers/ecpay.js';
 import * as nwp from './providers/newebpay.js';
 import { sha256Hex, verifyIntakeSignature, validateIntake, newSessionId, hmacHex } from './intake.js';
@@ -25,8 +26,6 @@ export const S = {
   FAILED: 'payment_failed',
   DONE: 'completed',
   EXPIRED: 'expired',
-  REFUND: 'refund_required',
-  REFUNDED: 'refund_done',
   REFUND_MANUAL: 'refund_manual',
 };
 const OPEN = [S.PENDING, S.IN, S.FAILED];
@@ -55,11 +54,15 @@ function html(body, nonce, status = 200, extraCsp = '') {
     headers: {
       'content-type': 'text/html; charset=utf-8',
       'cache-control': 'no-store',
-      'content-security-policy': `default-src 'none'; script-src 'nonce-${nonce}' ${extraCsp}; style-src 'nonce-${nonce}'; connect-src 'self'; form-action https://ccore.newebpay.com https://core.newebpay.com; base-uri 'none'; frame-ancestors 'self'`,
+      'content-security-policy': `default-src 'none'; script-src 'nonce-${nonce}' ${extraCsp}; style-src 'nonce-${nonce}'; connect-src 'self'; form-action 'self' https://payment.ecpay.com.tw https://payment-stage.ecpay.com.tw https://ccore.newebpay.com https://core.newebpay.com; base-uri 'none'; frame-ancestors 'self'`,
       'x-content-type-options': 'nosniff',
       'referrer-policy': 'no-referrer',
     },
   });
+}
+
+function cfgRefund(base) {
+  return base ? new URL('/refund/', base).href : '/refund/';
 }
 
 export function loadConfig(env) {
@@ -83,6 +86,8 @@ export function loadConfig(env) {
   const nwpProd = nwpUrl === nwp.PROD_PERIOD_URL;
   return {
     base,
+    embedded: env.ENABLE_ECPAY_EMBED === '1',
+    refundUrl: env.REFUND_URL || cfgRefund(base),
     returnOrigin: env.RETURN_ORIGIN || (base ? new URL(base).origin : ''),
     plans,
     linkSecret: env.SIGN_LINK_SECRET || '',
@@ -162,7 +167,7 @@ export function createApp({ store, env, deps = {} }) {
 
   // ---------- 回呼 online-sign（HMAC、可重送） ----------
   async function queueCallback(sess, status) {
-    if (!cfg.callbackUrl) return;
+    if (sess.quote || !cfg.callbackUrl) return;
     const body = {
       type: 'payment_result',
       record_id: sess.recordId,
@@ -174,6 +179,7 @@ export function createApp({ store, env, deps = {} }) {
     const key = `cb:${sess.id}:${String(now()).padStart(15, '0')}-${crypto.randomUUID().slice(0, 6)}`;
     await store.put(key, { body, attempts: 0, nextAt: now() });
     await deliverCallback(key);
+    await scheduleAlarm();
   }
   async function deliverCallback(key) {
     const item = await get(key);
@@ -232,6 +238,7 @@ export function createApp({ store, env, deps = {} }) {
       invoice: { status: 'pending' },
     };
     await store.put(key, entry);
+    if (['ecpay', 'ecpay-aio'].includes(entry.provider)) await checkThresholds(entry.amount);
     return entry;
   }
 
@@ -247,21 +254,26 @@ export function createApp({ store, env, deps = {} }) {
     if (!entry) return 'DUPLICATE';
     await expireIfDue(sess);
     if (sess.status === S.DONE) {
-      const bound = await get(`bound:${sess.id}`);
-      if (bound && bound.merchant_trade_no === info.merchantTradeNo) return 'DUPLICATE';
-      // 已完成又來一筆不同交易的成功（重複付款）→ 停扣並退這一筆
+      // 已完成又來一筆不同交易的成功（重複付款）→ 交由 GM 核對
       await addEvent(sess, 'extra_payment', `${info.provider} ${info.merchantTradeNo}`);
       await refundTrade(sess, trade, info, { keepStatus: true });
       await save(sess);
       return 'EXTRA_REFUND';
     }
     if (!OPEN.includes(sess.status)) {
-      // 作廢後才成功 → 自動停止定期定額並退首期
-      sess.status = S.REFUND;
+      // 作廢後才成功 → 交由 GM 核對
       await addEvent(sess, 'late_success', `${source} ${info.merchantTradeNo}`);
       await refundTrade(sess, trade, info, {});
       await save(sess);
       return 'LATE_REFUND';
+    }
+    if (sess.quote) {
+      sess.status = S.DONE;
+      sess.completedAt = entry.recordedAt;
+      await addEvent(sess, 'completed', info.merchantTradeNo);
+      await save(sess);
+      await issueInvoice(entry);
+      return 'OK';
     }
     const bound = {
       type: 'payment_bound',
@@ -291,7 +303,7 @@ export function createApp({ store, env, deps = {} }) {
     await addEvent(sess, 'completed', `${source} ${info.merchantTradeNo}`);
     await save(sess);
     await issueInvoice(entry);
-    await mailer.send({ kind: 'charge_ok', to: sess.payerEmail, subject: '【ThinkBIG】首期信用卡授權成功', text: `訂單 ${sess.orderNo}：首期新臺幣 ${info.amount} 元授權成功。合約副本由簽約系統另寄。` });
+    await mailer.send({ kind: 'charge_ok', to: sess.payerEmail, subject: '【Think BIG】付款成功', text: `訂單 ${sess.orderNo}：新臺幣 ${info.amount} 元付款成功。合約副本由簽約系統另寄。` });
     await queueCallback(sess, S.DONE);
     logEvt('payment_completed', { orderNo: sess.orderNo, provider: info.provider, source });
     return 'OK';
@@ -313,57 +325,15 @@ export function createApp({ store, env, deps = {} }) {
   }
 
   async function refundTrade(sess, trade, info, { keepStatus }) {
-    const results = [];
-    let allOk = false;
-    if (info.provider === 'ecpay') {
-      const c = cfg.ecpay;
-      const call = async (path, data) => {
-        try {
-          const d = await ecpay.callApi(fetchImpl, `${c.hosts.ecpayment}${path}`, c.merchantId, data, c.hashKey, c.hashIV);
-          return { ok: Number(d.RtnCode) === 1, code: d.RtnCode };
-        } catch (e) {
-          return { ok: false, code: e.code || 'ERR' };
-        }
-      };
-      const cancel = await call('/1.0.0/Cashier/CreditCardPeriodAction', { MerchantID: c.merchantId, MerchantTradeNo: info.merchantTradeNo, Action: 'Cancel' });
-      results.push(['period_cancel', cancel]);
-      let refund = await call('/1.0.0/Credit/DoAction', { MerchantID: c.merchantId, MerchantTradeNo: info.merchantTradeNo, TradeNo: info.tradeNo, Action: 'N', TotalAmount: info.amount });
-      results.push(['abandon', refund]);
-      if (!refund.ok) {
-        refund = await call('/1.0.0/Credit/DoAction', { MerchantID: c.merchantId, MerchantTradeNo: info.merchantTradeNo, TradeNo: info.tradeNo, Action: 'R', TotalAmount: info.amount });
-        results.push(['refund', refund]);
-      }
-      allOk = cancel.ok && refund.ok;
-    } else {
-      const c = cfg.newebpay;
-      let term = { ok: false, code: 'NO_PERIODNO' };
-      if (info.periodNo) {
-        try {
-          const form = await nwp.buildTerminateRequest({ merchantId: c.merchantId, merOrderNo: info.merchantTradeNo, periodNo: info.periodNo, hashKey: c.hashKey, hashIV: c.hashIV });
-          const res = await fetchImpl(c.alterUrl, { method: 'POST', body: new URLSearchParams(form), signal: AbortSignal.timeout(30000) });
-          const j = await res.json();
-          const r = await nwp.decryptPeriodResult(j.period || j.Period, c.hashKey, c.hashIV);
-          term = { ok: r.status === 'SUCCESS', code: r.status };
-        } catch (e) {
-          term = { ok: false, code: e.code || 'ERR' };
-        }
-      }
-      results.push(['terminate', term]);
-      results.push(['refund', { ok: false, code: 'MANUAL' }]); // 藍新首期刷退 API 不在定期定額手冊，先人工
-      allOk = false;
-    }
-    await store.put(`refund:${info.provider}:${info.authId || info.tradeNo}`, { sessionId: sess.id, merchantTradeNo: info.merchantTradeNo, amount: info.amount, results, at: new Date(now()).toISOString() });
-    await addEvent(sess, allOk ? 'refund_done' : 'refund_manual', results.map(([k, v]) => `${k}:${v.ok ? 'ok' : v.code}`).join(' '));
-    if (!keepStatus) sess.status = allOk ? S.REFUNDED : S.REFUND_MANUAL;
-    await mailer.send({ kind: 'late_payment_refund', to: sess.payerEmail, subject: '【ThinkBIG】付款已逾簽約期限，系統取消並退款', text: `訂單 ${sess.orderNo}：您的信用卡授權在付款期限之後才完成，本次簽署已失效。系統已停止自動扣款，首期新臺幣 ${info.amount} 元將原卡退回${allOk ? '' : '（由專人處理）'}。` });
-    if (!allOk && cfg.tbNotifyEmail) {
-      await mailer.send({ kind: 'refund_manual', to: cfg.tbNotifyEmail, subject: '【付款】需人工刷退', text: `訂單 ${sess.orderNo}（${info.provider} ${info.merchantTradeNo}）需人工停扣／刷退：${results.map(([k, v]) => `${k}:${v.ok ? 'ok' : v.code}`).join(' ')}` });
-    }
-    if (!keepStatus) await queueCallback(sess, sess.status);
-    logEvt('refund', { orderNo: sess.orderNo, ok: allOk });
+    const key = 'refund:' + info.provider + ':' + (info.authId || info.tradeNo);
+    await store.put(key, { status: S.REFUND_MANUAL, sessionId: sess.id,
+      merchantTradeNo: info.merchantTradeNo, amount: info.amount, at: new Date(now()).toISOString() });
+    if (!keepStatus) sess.status = S.REFUND_MANUAL;
+    await mailer.send({ kind: S.REFUND_MANUAL, to: cfg.tbNotifyEmail,
+      subject: '【付款】請人工核對退款', text: `訂單 ${sess.orderNo}，交易 ${info.merchantTradeNo}，新臺幣 ${info.amount} 元。請核對退款及後續扣款。` });
+    if (!keepStatus) await queueCallback(sess, S.REFUND_MANUAL);
   }
 
-  // ---------- 綠界 ----------
   async function processEcpay(r, source) {
     const c = cfg.ecpay;
     if (r.simulated) {
@@ -406,7 +376,7 @@ export function createApp({ store, env, deps = {} }) {
     const amt = r.amount;
     if (!r.ok) {
       await store.put(`periodfail:${r.merchantTradeNo}:${now()}`, { rtnCode: r.rtnCode, msg: r.rtnMsg });
-      await mailer.send({ kind: 'charge_failed', to: sess.payerEmail, subject: '【ThinkBIG】本期信用卡扣款未成功', text: `訂單 ${sess.orderNo} 本期扣款未成功。請依合約第 6 條之 1 更新卡片或改用匯款。` });
+      await mailer.send({ kind: 'charge_failed', to: sess.payerEmail, subject: '【Think BIG】本期信用卡扣款未成功', text: `訂單 ${sess.orderNo} 本期扣款未成功。請依合約第 6 條之 1 更新卡片或改用匯款。` });
       return 'AUTH_FAILED';
     }
     if (amt !== trade.amount || (r.periodAmount != null && r.periodAmount !== trade.amount)) return 'AMOUNT_MISMATCH';
@@ -419,7 +389,7 @@ export function createApp({ store, env, deps = {} }) {
     const entry = await writeLedger(`ledger:ecpay:${r.authId || `${r.tradeNo}-${r.successTimes}`}`, sess, trade, info, 'period');
     if (!entry) return 'DUPLICATE';
     await issueInvoice(entry);
-    await mailer.send({ kind: 'charge_ok', to: sess.payerEmail, subject: '【ThinkBIG】信用卡扣款成功通知', text: `訂單 ${sess.orderNo}：第 ${r.successTimes ?? '?'} 期扣款新臺幣 ${amt} 元成功。電子發票將另行寄送。` });
+    await mailer.send({ kind: 'charge_ok', to: sess.payerEmail, subject: '【Think BIG】信用卡扣款成功通知', text: `訂單 ${sess.orderNo}：第 ${r.successTimes ?? '?'} 期扣款新臺幣 ${amt} 元成功。電子發票將另行寄送。` });
     return 'OK';
   }
 
@@ -442,7 +412,7 @@ export function createApp({ store, env, deps = {} }) {
       amount: sess.amount,
       period: { type: sess.period.type, frequency: sess.period.frequency, times: sess.period.times },
       itemName: sess.prodDesc,
-      tradeDesc: `ThinkBIG ${sess.orderNo}`,
+      tradeDesc: `Think BIG ${sess.orderNo}`,
       returnURL: `${cfg.base}/pay/ecpay/notify`,
       orderResultURL: `${cfg.base}/pay/ecpay/result`,
       periodReturnURL: `${cfg.base}/pay/ecpay/period-notify`,
@@ -551,7 +521,7 @@ export function createApp({ store, env, deps = {} }) {
     }
     // 每期通知
     if (!r.ok) {
-      await mailer.send({ kind: 'charge_failed', to: sess.payerEmail, subject: '【ThinkBIG】本期信用卡扣款未成功', text: `訂單 ${sess.orderNo} 第 ${r.alreadyTimes ?? '?'} 期扣款未成功。藍新不會自動重扣本期，請依合約第 6 條之 1 更新卡片或改用匯款。` });
+      await mailer.send({ kind: 'charge_failed', to: sess.payerEmail, subject: '【Think BIG】本期信用卡扣款未成功', text: `訂單 ${sess.orderNo} 第 ${r.alreadyTimes ?? '?'} 期扣款未成功。藍新不會自動重扣本期，請依合約第 6 條之 1 更新卡片或改用匯款。` });
       return { code: 'AUTH_FAILED', sid: sess.id };
     }
     if (r.amount !== trade.amount) return { code: 'AMOUNT_MISMATCH', sid: sess.id };
@@ -559,7 +529,7 @@ export function createApp({ store, env, deps = {} }) {
     const entry = await writeLedger(`ledger:newebpay:${r.tradeNo}`, sess, trade, info, 'period');
     if (!entry) return { code: 'DUPLICATE', sid: sess.id };
     await issueInvoice(entry);
-    await mailer.send({ kind: 'charge_ok', to: sess.payerEmail, subject: '【ThinkBIG】信用卡扣款成功通知', text: `訂單 ${sess.orderNo}：第 ${r.alreadyTimes ?? '?'} 期扣款新臺幣 ${r.amount} 元成功。` });
+    await mailer.send({ kind: 'charge_ok', to: sess.payerEmail, subject: '【Think BIG】信用卡扣款成功通知', text: `訂單 ${sess.orderNo}：第 ${r.alreadyTimes ?? '?'} 期扣款新臺幣 ${r.amount} 元成功。` });
     return { code: 'OK', sid: sess.id };
   }
 
@@ -578,6 +548,8 @@ export function createApp({ store, env, deps = {} }) {
     return {
       status: sess.status,
       provider: sess.provider,
+      recurring: !!sess.period,
+      stopped_at: sess.stoppedAt || null,
       amount: sess.amount,
       expires_at: new Date(sess.expiresAtMs).toISOString(),
       attempts: sess.attempts,
@@ -610,21 +582,34 @@ export function createApp({ store, env, deps = {} }) {
     const v = validateIntake(body, { plans: cfg.plans, returnOrigin: cfg.returnOrigin });
     if (!v.ok) return json({ errors: v.errors }, 422);
     const d = v.data;
+    if (d.provider === 'ecpay' && !cfg.embedded) return json({ error: 'disabled' }, 409);
     const existingId = await get(`rec:${d.recordId}`);
     if (existingId) {
       const sess = await loadSession(existingId);
+      if (JSON.stringify(sess.period) !== JSON.stringify(d.period) || sess.prodDesc !== d.prodDesc) return json({ error: 'conflict' }, 409);
       for (const k of ['receipt', 'contractSha256', 'orderNo', 'amount', 'payerEmail', 'provider']) {
         if (sess[k] !== d[k]) return json({ error: 'conflict', field: k }, 409);
       }
-      return json({ session_id: sess.id, status: sess.status, expires_at: new Date(sess.expiresAtMs).toISOString(), embed: { script: '/pay/embed.js', mount: '#tb-pay' } });
+      return sessionResponse(sess);
     }
+    const sess = await openSession(d, now() + cfg.windowMs);
+    return sessionResponse(sess);
+  }
+
+  function sessionResponse(sess) {
+    return json({ session_id: sess.id, status: sess.status, expires_at: new Date(sess.expiresAtMs).toISOString(),
+      checkout_url: sess.provider === 'ecpay-aio' ? '/pay/aio/start/' + sess.id : null,
+      embed: { script: '/pay/embed.js', mount: '#tb-pay' } });
+  }
+
+  async function openSession(d, expiresAtMs) {
     const id = newSessionId();
     const sess = {
       id,
       ...d,
       status: S.PENDING,
       createdAt: new Date(now()).toISOString(),
-      expiresAtMs: now() + cfg.windowMs,
+      expiresAtMs,
       attempts: 0,
       lockedUntil: null,
       trades: [],
@@ -632,12 +617,12 @@ export function createApp({ store, env, deps = {} }) {
       lastError: null,
       events: [],
     };
-    await addEvent(sess, 'signed_pending_payment', d.orderNo);
-    await store.put(`rec:${d.recordId}`, id);
+    await addEvent(sess, sess.quote ? 'quote_created' : 'signed_pending_payment', d.orderNo);
+    if (!sess.quote) await store.put(`rec:${d.recordId}`, id);
     await save(sess);
     await scheduleAlarm();
     logEvt('session_created', { orderNo: d.orderNo, provider: d.provider });
-    return json({ session_id: id, status: sess.status, expires_at: new Date(sess.expiresAtMs).toISOString(), embed: { script: '/pay/embed.js', mount: '#tb-pay' } });
+    return sess;
   }
 
   async function scheduleAlarm() {
@@ -659,10 +644,247 @@ export function createApp({ store, env, deps = {} }) {
     await scheduleAlarm();
   }
 
+  async function totals() {
+    const cutoff = now() - 30 * 86400000;
+    let amount = 0;
+    for (const entry of (await store.list({ prefix: 'ledger:' })).values()) {
+      const time = Date.parse(entry.recordedAt);
+      if (time > cutoff && time <= now() && entry.env === cfg.ecpay.env &&
+          ['ecpay', 'ecpay-aio'].includes(entry.provider)) amount += entry.amount;
+    }
+    return { amount, currency: 'TWD', days: 30, limit: 500000 };
+  }
+
+  async function checkThresholds(delta) {
+    const { amount } = await totals();
+    for (const limit of [350000, 450000]) {
+      if (amount >= limit && amount - delta < limit) {
+        await mailer.send({ kind: 'threshold', to: cfg.tbNotifyEmail,
+          subject: '【付款】近 30 天收款達 ' + limit + ' 元',
+          text: `綠界近 30 天收款 ${amount} 元，帳戶上限 500,000 元。` });
+      }
+    }
+  }
+
+  async function createQuote(req) {
+    const body = await readText(req);
+    let data;
+    try { data = JSON.parse(body); } catch { return json({ error: 'bad_json' }, 400); }
+    const { item_name, amount, expires_at } = data || {};
+    const expiry = Date.parse(expires_at);
+    if (!cfg.base) return json({ error: 'not_configured' }, 503);
+    if (typeof item_name !== 'string' || !item_name.trim() || item_name.length > 400 ||
+        /[\r\n]/.test(item_name) || !Number.isSafeInteger(amount) || amount <= 0 ||
+        !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:Z|[+-]\d\d:\d\d)$/.test(expires_at) ||
+        !Number.isFinite(expiry) || expiry <= now()) return json({ error: 'invalid_quote' }, 422);
+    const sess = await openSession({
+      provider: 'ecpay-aio', quote: true, orderNo: 'Q' + newSessionId().slice(0, 18),
+      amount, prodDesc: item_name.trim(), period: null,
+    }, expiry);
+    return json({ url: cfg.base + '/pay/l/' + sess.id, order_no: sess.orderNo, expires_at }, 201);
+  }
+
+  function quotePage(sess) {
+    const nonce = newNonce();
+    const deadline = new Date(sess.expiresAtMs + 28800000).toISOString().slice(0, 16).replace('T', ' ');
+    const status = {
+      [S.DONE]: '付款完成', [S.EXPIRED]: '付款連結已過期',
+      [S.REFUND_MANUAL]: '款項待人工核對', [S.IN]: '待付款，請確認付款結果後再試。',
+      [S.FAILED]: '付款未成功，請重新選擇付款方式。',
+    }[sess.status] || '';
+    const form = OPEN.includes(sess.status) ? `<form method="post" action="/pay/aio/start/${sess.id}">
+      <fieldset><legend>付款方式</legend>
+      <label><input type="radio" name="method" value="Credit" checked>信用卡一次付清</label>
+      <label><input type="radio" name="method" value="ATM">ATM 虛擬帳號</label></fieldset>
+      <button>前往付款</button></form>` : '';
+    return html(`<!doctype html><html lang="zh-Hant-TW"><meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1"><title>付款｜Think BIG</title>
+      <style nonce="${nonce}">
+      body{margin:0;background:#fff;color:#1a1a1a;font:16px/1.9 "Noto Sans TC",system-ui,sans-serif}
+      main{max-width:440px;margin:auto;padding:32px 24px}
+      header{font-weight:900;letter-spacing:-.04em;font-size:24px;margin-bottom:40px;border-bottom:2px solid;padding-bottom:16px}header small{display:block;font-size:14px;font-weight:400;letter-spacing:0}
+      h1{font-size:22px;overflow-wrap:anywhere;margin:0}
+      strong{font-size:34px;letter-spacing:-.03em}small{color:#565656}
+      fieldset{border:0;padding:0;margin:24px 0}legend{font-weight:700;margin-bottom:8px}
+      label{display:flex;gap:10px;padding:14px 0;border-bottom:1px solid #ddd;cursor:pointer}
+      input{accent-color:#151515;width:18px}button{font:inherit;background:#151515;color:white;
+      width:100%;border:0;border-radius:8px;padding:14px;cursor:pointer}
+      a{color:inherit}footer{margin:24px 0;text-align:center}
+      </style><main><header>Think BIG<small>大想成業有限公司</small></header><h1>${esc(sess.prodDesc)}</h1>
+      <strong>NT$ ${sess.amount.toLocaleString('en-US')}</strong> <small>含稅</small>
+      <p>付款期限 ${deadline}（台灣時間）</p><p role="status">${status}</p>${form}
+      <footer><a href="${esc(cfg.refundUrl)}">退款說明</a></footer></main></html>`, nonce);
+  }
+
+  async function startAio(req, sess) {
+    const host = aio.gateway(cfg.ecpay);
+    if (!host || !cfg.base || (!cfg.ecpay.hosts.mock && !cfg.base.startsWith('https://'))) {
+      return text('付款服務暫時無法使用', 503);
+    }
+    if (!OPEN.includes(sess.status)) return text('此訂單已結束', 409);
+    if (sess.lockedUntil > now()) return text('請稍後再試', 429);
+    const method = sess.quote ? new URLSearchParams(await readText(req)).get('method') : 'Credit';
+    if (!['Credit', 'ATM'].includes(method)) return text('付款方式錯誤', 400);
+    if (sess.attempts >= MAX_ATTEMPTS) {
+      sess.lockedUntil = now() + LOCK_MS;
+      sess.attempts = 0;
+      await save(sess);
+      return text('請稍後再試', 429);
+    }
+    let number;
+    do {
+      number = newSessionId().slice(0, 20);
+    } while (await get('trade:' + number));
+    const fields = await aio.checkout(cfg, sess, number, method, now());
+    await store.put('trade:' + number, { sid: sess.id, provider: sess.provider,
+      env: cfg.ecpay.env, method, amount: sess.amount });
+    sess.current = number;
+    sess.trades.push(number);
+    sess.status = S.IN;
+    sess.attempts++;
+    await save(sess);
+    const nonce = newNonce();
+    const inputs = Object.entries(fields).map(([k, v]) =>
+      `<input type="hidden" name="${k}" value="${esc(v)}">`).join('');
+    const page = html(`<!doctype html><html lang="zh-Hant-TW"><meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1"><title>Think BIG</title>
+      <form method="post" action="${host}/Cashier/AioCheckOut/V5">${inputs}
+      <button>前往綠界付款</button></form>
+      <script nonce="${nonce}">document.forms[0].submit()</script></html>`, nonce);
+    page.headers.set('content-security-policy', `default-src 'none'; script-src 'nonce-${nonce}'; form-action ${host}; base-uri 'none'; frame-ancestors 'none'`);
+    return page;
+  }
+
+  async function notifyAio(req, route) {
+    const reject = () => text('invalid', 400);
+    const c = cfg.ecpay;
+    if (!aio.gateway(c)) return reject();
+    const r = await aio.verify(await readText(req), c);
+    if (!r || !/^[a-f0-9]{20}$/.test(r.MerchantTradeNo)) return reject();
+    const number = r.MerchantTradeNo;
+    const trade = await get('trade:' + number);
+    if (trade?.provider !== 'ecpay-aio' || trade.env !== c.env) return reject();
+    const sess = await get('sess:' + trade.sid);
+    const period = route === 'period';
+    if (!sess || trade.amount !== sess.amount || String(sess.amount) !== (period ? r.Amount : r.TradeAmt)) return reject();
+    if (r.SimulatePaid !== undefined && r.SimulatePaid !== '0') return reject();
+    if (!/^\d+$/.test(r.RtnCode)) return reject();
+    const ok = () => text('1|OK');
+    if (route === 'atm') {
+      if (trade.method !== 'ATM' || !r.PaymentType?.startsWith('ATM_')) return reject();
+      if (r.RtnCode !== '2') {
+        if (sess.status === S.IN && sess.current === number) await onFailure(sess, {
+          merchantTradeNo: number, code: r.RtnCode, message: 'ATM 取號未成功',
+        }, 'aio');
+        return ok();
+      }
+      if (!trade.issued) {
+        trade.issued = true;
+        await store.put('trade:' + number, trade);
+      }
+      return ok();
+    }
+    if (period) {
+      if (!sess.period || r.FirstAuthAmount !== String(sess.amount) ||
+          r.PeriodType !== sess.period.type || r.Frequency !== String(sess.period.frequency) ||
+          r.ExecTimes !== String(sess.period.times)) return reject();
+    } else if (r.PaymentType && !r.PaymentType.startsWith(trade.method + '_')) return reject();
+    if (!period && r.RtnCode === '1' && !r.PaymentType) return reject();
+    const id = period ? r.gwsr : r.TradeNo;
+    if (!/^[a-zA-Z0-9]{1,40}$/.test(id || '')) return reject();
+    const index = period ? Number(r.TotalSuccessTimes) : 1;
+    const info = { provider: sess.provider, merchantTradeNo: number, tradeNo: id,
+      authId: number + ':' + (period ? 'period:' : 'first:') + id,
+      amount: sess.amount, periodIndex: index, authorizedAt: r.ProcessDate || r.PaymentDate,
+      code: r.RtnCode, message: '付款未成功' };
+    const key = 'ledger:ecpay-aio:' + info.authId;
+    if (await get(key)) return ok();
+    await expireIfDue(sess);
+    if (!period && trade.method === 'ATM' && r.RtnCode === '2') return ok();
+    if (r.RtnCode !== '1') {
+      const failKey = 'failed:' + info.authId;
+      if (await get(failKey)) return ok();
+      if (period) {
+        trade.failures = (trade.failures || 0) + 1;
+        if (trade.failures === 6) {
+          trade.cancelledByGateway = true;
+          await mailer.send({ kind: 'period_cancelled', to: cfg.tbNotifyEmail,
+            subject: '【付款】連續六次扣款失敗', text: `訂單 ${sess.orderNo} 請核對綠界自動取消狀態。` });
+        }
+        await store.put('trade:' + number, trade);
+        await mailer.send({ kind: 'charge_failed', to: sess.payerEmail,
+          subject: '【Think BIG】本期扣款未成功', text: `訂單 ${sess.orderNo} 本期扣款未成功。` });
+      } else await onFailure(sess, info, 'aio');
+      await store.put(failKey, { code: r.RtnCode, at: now() });
+      return ok();
+    }
+    if (!period) {
+      await onSuccess(sess, trade, info, 'aio');
+      return ok();
+    }
+    if (!Number.isInteger(index) || index < 2 || index > sess.period.times) return reject();
+    const bound = await get('bound:' + sess.id);
+    const slot = 'period:' + number + ':' + index;
+    const manual = sess.status !== S.DONE || bound?.merchant_trade_no !== number ||
+      sess.stoppedAt || await get(slot);
+    const entry = await writeLedger(key, sess, trade, info, 'period');
+    trade.failures = 0;
+    await store.put('trade:' + number, trade);
+    if (manual) await refundTrade(sess, trade, info, { keepStatus: true });
+    else {
+      await store.put(slot, id);
+      await issueInvoice(entry);
+      await mailer.send({ kind: 'charge_ok', to: sess.payerEmail,
+        subject: '【Think BIG】扣款成功', text: `訂單 ${sess.orderNo} 第 ${index} 期扣款新臺幣 ${sess.amount} 元成功。` });
+    }
+    return ok();
+  }
+
+  async function stopAio(id) {
+    const sess = await loadSession(id);
+    if (sess?.provider !== 'ecpay-aio' || !sess.period || sess.status !== S.DONE) return json({ error: 'not_active' }, 409);
+    if (!sess.stoppedAt) {
+      const bound = await get('bound:' + id);
+      if (!aio.gateway(cfg.ecpay) || bound?.env !== cfg.ecpay.env ||
+          !await aio.cancel(cfg.ecpay, bound.merchant_trade_no, now(), fetchImpl)) return json({ error: 'cancel_failed' }, 502);
+      sess.stoppedAt = new Date(now()).toISOString();
+      await save(sess);
+    }
+    return json({ stopped_at: sess.stoppedAt });
+  }
+
+  async function aioRoutes(req, p) {
+    const post = req.method === 'POST';
+    const read = req.method === 'GET';
+    if (p.startsWith('/pay/api/admin/')) {
+      if (!bearerOk(req, cfg.adminToken)) return json({ error: 'unauthorized' }, 401);
+      if (post && p === '/pay/api/admin/links') return createQuote(req);
+      if (read && p === '/pay/api/admin/collections') return json(await totals());
+      const stop = p.match(/^\/pay\/api\/admin\/stop\/([0-9a-f]{64})$/);
+      if (post && stop) return stopAio(stop[1]);
+    }
+    const hook = p.match(/^\/pay\/aio\/(notify|period|atm)$/);
+    if (post && hook) return notifyAio(req, hook[1]);
+    const page = p.match(/^\/pay\/(l|aio\/start|aio\/result)\/([0-9a-f]{64})$/);
+    if (!page) return null;
+    const sess = await loadSession(page[2]);
+    if (sess?.provider !== 'ecpay-aio') return text('not found', 404);
+    if (read && page[1] === 'l' && sess.quote) return quotePage(sess);
+    if (page[1] === 'aio/start' && (post || (read && !sess.quote))) return startAio(req, sess);
+    if (post && page[1] === 'aio/result') {
+      const back = new URL(sess.quote ? cfg.base + '/pay/l/' + sess.id : sess.returnUrl);
+      if (!sess.quote) back.searchParams.set('paid', '1');
+      return new Response(null, { status: 303, headers: { location: back.href, 'cache-control': 'no-store' } });
+    }
+    return text('not found', 404);
+  }
+
   async function handle(req) {
     const url = new URL(req.url);
     const p = url.pathname;
     try {
+      const response = await aioRoutes(req, p);
+      if (response) return response;
       if (req.method === 'GET' && p === '/pay/health') return json({ ok: true, ecpay: cfg.ecpay.hosts ? (cfg.ecpay.hosts.mock ? 'mock' : cfg.ecpay.env) : 'disabled' });
       if (req.method === 'GET' && p === '/pay/embed.js') {
         return new Response(EMBED_JS, { headers: { 'content-type': 'text/javascript; charset=utf-8', 'cache-control': 'no-cache', 'x-content-type-options': 'nosniff' } });
@@ -675,7 +897,7 @@ export function createApp({ store, env, deps = {} }) {
         if (!sess) return json({ error: 'not_found' }, 404);
         if (req.method === 'GET' && !m[2]) return json(statusView(sess));
         if (req.method !== 'POST') return json({ error: 'method' }, 405);
-        if (sess.provider !== 'ecpay') return json({ error: 'provider' }, 409);
+        if (!cfg.embedded || sess.provider !== 'ecpay') return json({ error: 'provider' }, 409);
         if (m[2] === '/ecpay/token') {
           if (![S.PENDING, S.FAILED, S.IN].includes(sess.status)) return json({ error: 'bad_state', status: sess.status }, 409);
           if (sess.lockedUntil && sess.lockedUntil > now()) return json({ error: 'locked', locked_until: new Date(sess.lockedUntil).toISOString() }, 429);
@@ -690,6 +912,7 @@ export function createApp({ store, env, deps = {} }) {
         return await ecpayPay(sess, b.pay_token);
       }
 
+      if (!cfg.embedded && p.startsWith('/pay/ecpay/')) return text('disabled', 404);
       if (req.method === 'POST' && (p === '/pay/ecpay/notify' || p === '/pay/ecpay/period-notify')) {
         let r;
         try {
@@ -706,7 +929,7 @@ export function createApp({ store, env, deps = {} }) {
       }
 
       if (req.method === 'POST' && p === '/pay/ecpay/result') {
-        // OrderResultURL：瀏覽器 POST ResultData。解得開就照樣處理（同一套核對、冪等），再整頁回到合約頁。
+        // OrderResultURL：瀏覽器 POST ResultData。只查找原頁。
         let sid = null;
         try {
           const ct = (req.headers.get('content-type') || '').toLowerCase();
@@ -715,7 +938,7 @@ export function createApp({ store, env, deps = {} }) {
           else rd = (await req.formData()).get('ResultData');
           const outer = typeof rd === 'string' ? JSON.parse(rd) : rd;
           const r = ecpay.normalizeResult(await ecpay.openEnvelope(outer, cfg.ecpay.hashKey, cfg.ecpay.hashIV));
-          const code = await processEcpay(r, 'order_result');
+          const code = 'browser_return';
           const trade = await get(`trade:${r.merchantTradeNo}`);
           sid = trade?.sid || null;
           logEvt('ecpay_result', { code });
@@ -780,10 +1003,17 @@ export function createApp({ store, env, deps = {} }) {
       }
       return text('not found', 404);
     } catch (e) {
-      logEvt('unhandled', { path: p, name: e?.name || 'Error' });
+      logEvt('unhandled', { path: p.replace(/[0-9a-f]{64}/g, '[id]'), name: e?.name || 'Error' });
       return text('internal error', 500);
     }
   }
 
-  return { handle, sweep, cfg };
+  // 同一個 DO 的請求與 alarm 依序處理，避免跨 await 重複入帳。
+  let tail = Promise.resolve();
+  function serial(task) {
+    const result = tail.then(task);
+    tail = result.catch(() => {});
+    return result;
+  }
+  return { handle: req => serial(() => handle(req)), sweep: () => serial(sweep), cfg };
 }

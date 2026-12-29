@@ -1,5 +1,5 @@
 /**
- * ThinkBIG 同頁付款 Worker（測試版）：綠界站內付 2.0 定期定額（主）＋藍新彈窗（備案）
+ * Think BIG 付款 Worker：綠界 AIO
  *
  * 路由掛在與 online-sign 同一個網域的 /pay/*（online-sign 是 /sign/*），所以合約頁可直接嵌入
  * /pay/embed.js、呼叫 /pay/api/*，不需要 CORS。所有狀態放在單一 Durable Object（強一致、可交易），

@@ -52,8 +52,17 @@ secrets=(ECPAY_MERCHANT_ID ECPAY_HASH_KEY ECPAY_HASH_IV)
 for service in "${services[@]}"; do
   security find-generic-password -a thinkbig -s "$service" >/dev/null 2>&1
 done
-for i in 0 1 2; do
-  security find-generic-password -a thinkbig -s "${services[$i]}" -w 2>/dev/null |
-    "${wrangler_cmd[@]}" secret put "${secrets[$i]}" --config wrangler.toml --name thinkbig-payment-subscription --env "" >/dev/null 2>&1
-done
+# 以同一批次更新三個綁定，避免新舊商店設定混用。
+command -v python3 >/dev/null
+{
+  for i in 0 1 2; do
+    security find-generic-password -a thinkbig -s "${services[$i]}" -w 2>/dev/null
+  done
+} | python3 -c '
+import json, sys
+values = sys.stdin.read().splitlines()
+if len(values) != 3 or any(not value.strip() for value in values):
+    sys.exit(1)
+print(json.dumps(dict(zip(sys.argv[1:], values))))
+' "${secrets[@]}" | "${wrangler_cmd[@]}" secret bulk --config wrangler.toml --name thinkbig-payment-subscription --env "" >/dev/null 2>&1
 printf '%s\n' '三把已設定'
