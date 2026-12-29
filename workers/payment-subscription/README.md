@@ -36,6 +36,10 @@ completed → 另一筆成功 → 該筆 refund_manual，原合約維持 complet
 
 檢查碼正確但對不上訂單的已付款通知會回 400、不入帳，並寄一封 aio_reject 給 GM。綠界每期續扣只通知一次，請每月對照綠界後台。
 
+## 目前開放範圍
+
+ENABLE_SIGNING、ENABLE_ATM 預設 0：只開管理端建立的付款連結＋信用卡一次付清，簽約入口回 404、ATM 由伺服器拒絕。各自實測通過後才在 wrangler.toml 改 1。只開這個範圍時，正式環境需要四把 secrets（ADMIN_TOKEN 與綠界三把），不設 ONLINE_SIGN_CALLBACK_URL；簽約開啟時再加 SIGN_LINK_SECRET 與回呼網址。退刷在綠界後台做，本系統不會得知，30 天統計仍含該筆，要手動記下。
+
 ## 測試與正式切換
 
 1. 在 workers/payment-subscription 執行 npm test。測試使用本機記憶體與虛構憑證。預設 ECPAY_ENV=stage，ALLOW_PRODUCTION=0，ENABLE_ECPAY_EMBED=0。站內付 2.0 需明確設 ENABLE_ECPAY_EMBED=1 並指定 provider=ecpay。藍新使用 newebpay。

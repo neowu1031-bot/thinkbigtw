@@ -90,6 +90,9 @@ export function loadConfig(env) {
   return {
     base,
     embedded: env.ENABLE_ECPAY_EMBED === '1',
+    // 還沒實測的路徑預設關閉：線上簽約入口（含定期扣款）、ATM。
+    signing: env.ENABLE_SIGNING === '1',
+    atm: env.ENABLE_ATM === '1',
     refundUrl: env.REFUND_URL || cfgRefund(base),
     returnOrigin: env.RETURN_ORIGIN || (base ? new URL(base).origin : ''),
     plans,
@@ -729,7 +732,7 @@ export function createApp({ store, env, deps = {} }) {
     const form = OPEN.includes(sess.status) ? `<form method="post" action="/pay/aio/start/${sess.id}">
       <fieldset><legend>付款方式</legend>
       <label><input type="radio" name="method" value="Credit" checked>信用卡一次付清</label>
-      <label><input type="radio" name="method" value="ATM">ATM 虛擬帳號</label></fieldset>
+      ${cfg.atm ? '<label><input type="radio" name="method" value="ATM">ATM 虛擬帳號</label>' : ''}</fieldset>
       <button>前往付款</button></form>` : '';
     return html(`<!doctype html><html lang="zh-Hant-TW"><meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1"><title>付款｜Think BIG</title>
@@ -747,7 +750,7 @@ export function createApp({ store, env, deps = {} }) {
       </style><main><header>Think BIG<small>大想成業有限公司</small></header><h1>${esc(sess.prodDesc)}</h1>
       <strong>NT$ ${sess.amount.toLocaleString('en-US')}</strong> <small>含稅</small>
       <p>付款期限 ${deadline}（台灣時間）</p><p role="status">${status}</p>${cfg.ecpay.env === 'prod' ? '' : '<p>測試環境，不會實際扣款。</p>'}${form}
-      <footer><a href="${esc(cfg.refundUrl)}">退款說明</a></footer></main></html>`, nonce);
+      <footer><a href="${esc(cfg.refundUrl)}">退款說明</a> · <a href="mailto:AI@thinkbigtw.com">AI@thinkbigtw.com</a></footer></main></html>`, nonce);
   }
 
   async function startAio(req, sess) {
@@ -760,7 +763,7 @@ export function createApp({ store, env, deps = {} }) {
     if (!OPEN.includes(sess.status)) return text('此訂單已結束', 409);
     if (sess.lockedUntil > now()) return text('請稍後再試', 429);
     const method = sess.quote ? new URLSearchParams(await readText(req)).get('method') : 'Credit';
-    if (!['Credit', 'ATM'].includes(method)) return text('付款方式錯誤', 400);
+    if (method !== 'Credit' && !(method === 'ATM' && cfg.atm)) return text('付款方式錯誤', 400);
     if (sess.attempts >= MAX_ATTEMPTS) {
       sess.lockedUntil = now() + LOCK_MS;
       sess.attempts = 0;
@@ -1004,6 +1007,7 @@ export function createApp({ store, env, deps = {} }) {
       if (!valid) await mailer.send({ kind: 'query_review', to: cfg.tbNotifyEmail,
         subject: '【付款】查單需人工核對',
         text: '交易 ' + number + (index ? ' 第 ' + index + ' 期' : '') + ' 查無有效結果，請核對綠界後台。' });
+      else logEvt('aio_query_ok', { trade: number, index: index || 0, status: index ? 'period' : result.TradeStatus });
       await store.delete(key);
       if (index) await schedulePeriod(number, sess, job.anchor, index + 1);
     }));
@@ -1070,7 +1074,7 @@ export function createApp({ store, env, deps = {} }) {
       if (req.method === 'GET' && p === '/pay/embed.js') {
         return new Response(EMBED_JS, { headers: { 'content-type': 'text/javascript; charset=utf-8', 'cache-control': 'no-cache', 'x-content-type-options': 'nosniff' } });
       }
-      if (req.method === 'POST' && p === '/pay/api/sessions') return await createSession(req);
+      if (cfg.signing && req.method === 'POST' && p === '/pay/api/sessions') return await createSession(req);
 
       let m = p.match(/^\/pay\/api\/sessions\/([0-9a-f]{64})(\/ecpay\/token|\/ecpay\/pay)?$/);
       if (m) {
