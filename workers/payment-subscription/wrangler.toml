@@ -40,3 +40,64 @@ new_sqlite_classes = ["PaymentDO"]
 ip = "127.0.0.1"
 port = 8789
 local_protocol = "http"
+
+[env.stage]
+name = "thinkbig-payment-stage"
+workers_dev = true
+preview_urls = false
+
+[[env.stage.durable_objects.bindings]]
+name = "PAYMENTS"
+class_name = "PaymentDO"
+
+[[env.stage.migrations]]
+tag = "v1"
+new_sqlite_classes = ["PaymentDO"]
+
+[env.stage.vars]
+# 綠界環境：stage（預設，ecpg-stage）／prod（另需 ALLOW_PRODUCTION="1"）
+ECPAY_ENV = "stage"
+ENABLE_ECPAY_EMBED = "0"
+# 藍新只允許 ccore（測試）或 core（正式，另需 ALLOW_PRODUCTION="1"）
+NEWEBPAY_PERIOD_URL = "https://ccore.newebpay.com/MPG/period"
+ALLOW_PRODUCTION = "0"
+# 對外網址（ReturnURL／OrderResultURL／PeriodReturnURL 用），部署時帶入
+PUBLIC_BASE_URL = ""
+# 付款期限（小時），簽署封存起算；逾時作廢
+PAYMENT_WINDOW_HOURS = "24"
+# 方案金額對照（選填）：online-sign 傳來的 plan 若在這裡，amount 必須相同
+PLANS_JSON = '{}'
+# online-sign 收付款結果的網址、TB 內部通知信箱，部署時帶入
+ONLINE_SIGN_CALLBACK_URL = ""
+TB_NOTIFY_EMAIL = ""
+
+
+[env.prod]
+name = "thinkbig-payment-prod"
+workers_dev = false
+preview_urls = false
+
+[[env.prod.durable_objects.bindings]]
+name = "PAYMENTS"
+class_name = "PaymentDO"
+
+[[env.prod.migrations]]
+tag = "v1"
+new_sqlite_classes = ["PaymentDO"]
+
+[env.prod.vars]
+# 綠界環境：stage（預設，ecpg-stage）／prod（另需 ALLOW_PRODUCTION="1"）
+ECPAY_ENV = "prod"
+ENABLE_ECPAY_EMBED = "0"
+# 藍新只允許 ccore（測試）或 core（正式，另需 ALLOW_PRODUCTION="1"）
+NEWEBPAY_PERIOD_URL = "https://ccore.newebpay.com/MPG/period"
+ALLOW_PRODUCTION = "1"
+# 對外網址（ReturnURL／OrderResultURL／PeriodReturnURL 用），部署時帶入
+PUBLIC_BASE_URL = ""
+# 付款期限（小時），簽署封存起算；逾時作廢
+PAYMENT_WINDOW_HOURS = "24"
+# 方案金額對照（選填）：online-sign 傳來的 plan 若在這裡，amount 必須相同
+PLANS_JSON = '{}'
+# online-sign 收付款結果的網址、TB 內部通知信箱，部署時帶入
+ONLINE_SIGN_CALLBACK_URL = ""
+TB_NOTIFY_EMAIL = ""

@@ -65,6 +65,7 @@ export async function checkout(cfg, sess, number, method, time) {
   return fields;
 }
 
+// workerd 不支援 redirect: 'error'（會直接丟錯）；用 manual，3xx 不是 ok，一樣不跟隨轉址。
 export async function cancel(c, number, time, fetchImpl) {
   const fields = {
     MerchantID: c.merchantId, MerchantTradeNo: number,
@@ -72,10 +73,43 @@ export async function cancel(c, number, time, fetchImpl) {
   };
   fields.CheckMacValue = await mac(fields, c);
   const res = await fetchImpl(gateway(c) + '/Cashier/CreditCardPeriodAction', {
-    method: 'POST', body: new URLSearchParams(fields), redirect: 'error', signal: AbortSignal.timeout(15000),
+    method: 'POST', body: new URLSearchParams(fields), redirect: 'manual', signal: AbortSignal.timeout(15000),
   });
   if (!res.ok) return false;
   const result = await verify(await res.text(), c);
   // 90100149：該訂單已停用（先前已停扣，或連續失敗被綠界自動取消）。
   return result?.MerchantTradeNo === number && ['1', '90100149'].includes(result.RtnCode);
+}
+
+export async function query(c, number, period, time, fetchImpl) {
+  const host = gateway(c);
+  if (!host) return null;
+  const fields = { MerchantID: c.merchantId, MerchantTradeNo: number, TimeStamp: Math.floor(time / 1000) };
+  fields.CheckMacValue = await mac(fields, c);
+  const path = period ? 'QueryCreditCardPeriodInfo' : 'QueryTradeInfo/V5';
+  const res = await fetchImpl(host + '/Cashier/' + path, {
+    method: 'POST', body: new URLSearchParams(fields), redirect: 'manual', signal: AbortSignal.timeout(15000),
+  });
+  if (res.status === 403) return { throttled: true };
+  if (!res.ok) return { retry: true };
+  const raw = await res.text();
+  if (!period) return verify(raw, c);
+  // 2892 的 JSON 沒有檢查碼。僅接受完整、帶簽章的表單，避免把未簽的 ExecLog 當成通知。
+  if (raw.trimStart().startsWith('{')) return null;
+  return verify(raw, c);
+}
+
+export function periodCheckAt(anchor, period, index) {
+  const day = 86400000;
+  const date = new Date(anchor + 28800000);
+  const step = (index - 1) * period.frequency;
+  if (period.type === 'D') date.setUTCDate(date.getUTCDate() + step);
+  else {
+    const original = date.getUTCDate();
+    date.setUTCDate(1);
+    date.setUTCMonth(date.getUTCMonth() + step * (period.type === 'Y' ? 12 : 1));
+    const last = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth() + 1, 0)).getUTCDate();
+    date.setUTCDate(Math.min(original, last));
+  }
+  return Math.floor(date.getTime() / day) * day + day - 28800000;
 }

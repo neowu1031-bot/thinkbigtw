@@ -663,6 +663,7 @@ export function createApp({ store, env, deps = {} }) {
     if (!store.setAlarm) return;
     let next = Infinity;
     for (const [, v] of await store.list({ prefix: 'idx:pending:' })) next = Math.min(next, v);
+    for (const [, job] of await store.list({ prefix: 'check:' })) next = Math.min(next, job.at);
     for (const [, v] of await store.list({ prefix: 'cb:' })) next = Math.min(next, v.nextAt);
     if (next !== Infinity) await store.setAlarm(Math.max(next, now() + 1000));
   }
@@ -778,6 +779,13 @@ export function createApp({ store, env, deps = {} }) {
     sess.status = S.IN;
     sess.attempts++;
     await save(sess);
+    const start = now();
+    // 接近期限才開始付款也要查得到；ATM 帳號可能活得比付款期限久，效期過後再查一次。
+    const checks = [start + 900000, start + 7200000];
+    if (sess.expiresAtMs - 60000 > start + 900000) checks.push(sess.expiresAtMs - 60000);
+    if (method === 'ATM') checks.push(start + (fields.ExpireDate + 1) * 86400000);
+    for (const at of checks) await store.put('check:' + number + ':' + at, { number, at });
+    await scheduleAlarm();
     const nonce = newNonce();
     const inputs = Object.entries(fields).map(([k, v]) =>
       `<input type="hidden" name="${k}" value="${esc(v)}">`).join('');
@@ -792,11 +800,16 @@ export function createApp({ store, env, deps = {} }) {
 
   async function notifyAio(req, route) {
     const c = cfg.ecpay;
-    let r = null;
+    const r = aio.gateway(c) && await aio.verify(await readText(req), c);
+    return applyAio(r, route);
+  }
+
+  async function applyAio(r, route, fromQuery = false) {
+    const c = cfg.ecpay;
     // 檢查碼正確、顯示已付款卻對不上訂單：綠界每期只通知一次，要讓 GM 知道（同一筆同原因只寄一次）。
     const reject = async (code) => {
       logEvt('aio_reject', { route, code });
-      if (r?.RtnCode === '1' && code !== 'SIMULATED') {
+      if (!fromQuery && r?.RtnCode === '1' && code !== 'SIMULATED') {
         const no = /^[A-Za-z0-9]{1,20}$/.test(r.MerchantTradeNo || '') ? r.MerchantTradeNo : 'unknown';
         const key = `aioalert:${no}:${code}`;
         if (!await get(key)) {
@@ -808,7 +821,6 @@ export function createApp({ store, env, deps = {} }) {
       return text('invalid', 400);
     };
     if (!aio.gateway(c)) return reject('NOT_CONFIGURED');
-    r = await aio.verify(await readText(req), c);
     if (!r) return reject('BAD_MAC');
     if (r.SimulatePaid !== undefined && r.SimulatePaid !== '0') return reject('SIMULATED');
     if (!/^[a-f0-9]{20}$/.test(r.MerchantTradeNo || '')) return reject('ORDER_NOT_FOUND');
@@ -871,6 +883,11 @@ export function createApp({ store, env, deps = {} }) {
     }
     if (!period) {
       await onSuccess(sess, trade, info, 'aio');
+      if (sess.period && sess.status === S.DONE && (await get('bound:' + sess.id))?.merchant_trade_no === number) {
+        const stamp = info.authorizedAt?.replaceAll('/', '-').replace(' ', 'T');
+        const anchor = Date.parse(stamp + '+08:00');
+        await schedulePeriod(number, sess, Number.isFinite(anchor) ? anchor : now(), 2);
+      }
       return ok();
     }
     if (!Number.isInteger(index) || index < 2 || index > sess.period.times) return reject('BAD_PERIOD_INDEX');
@@ -889,6 +906,107 @@ export function createApp({ store, env, deps = {} }) {
         subject: '【Think BIG】扣款成功', text: `訂單 ${sess.orderNo} 第 ${index} 期扣款新臺幣 ${sess.amount} 元成功。` });
     }
     return ok();
+  }
+
+  async function schedulePeriod(number, sess, anchor, index) {
+    if (index > sess.period.times) return;
+    const at = aio.periodCheckAt(anchor, sess.period, index);
+    // seen：排程當下已入帳的續扣筆數。之後筆數有增加就代表這一期通知到了（成功期數會因失敗落後，不能直接對期數）。
+    const seen = (await store.list({ prefix: 'period:' + number + ':' })).size;
+    await store.put('check:' + number + ':period', { number, at, anchor, index, seen });
+    await scheduleAlarm();
+  }
+
+  /** 只有對綠界的查詢在佇列外；讀寫一律在佇列與交易內，查完重新確認一次狀態。 */
+  async function checkDue() {
+    const jobs = await serial(() => store.list({ prefix: 'check:' }));
+    let handled = 0;
+    for (const [key, { at }] of jobs) {
+      if (at > now()) continue;
+      if (++handled > 20) break; // 其餘留給下一次 alarm，避免單次執行過久
+      try {
+        await runCheck(key);
+      } catch (e) {
+        // 一筆出錯不可擋住其他筆、到期作廢或回呼；延後再查。
+        logEvt('query_error', { name: e?.name || 'Error' });
+        await serial(async () => {
+          const job = await get(key);
+          if (job) await store.put(key, { ...job, at: now() + 900000 });
+        });
+      }
+    }
+  }
+
+  /** 還需要查嗎？不需要就順手結案；回傳 null 或 { job, sess }。 */
+  async function pendingCheck(key) {
+    const job = await get(key);
+    if (!job) return null;
+    const { number, index } = job;
+    const trade = await get('trade:' + number);
+    const sess = trade && await get('sess:' + trade.sid);
+    let settled = !sess || trade.stoppedAt || trade.cancelledByGateway || (index && sess.status !== S.DONE);
+    // 看的是「這一筆交易」入帳沒，不看訂單狀態：重複付款、作廢後付款也要查得到。
+    if (!settled && !index) settled = (await store.list({ prefix: 'ledger:ecpay-aio:' + number + ':first:' })).size > 0;
+    if (settled) {
+      await store.delete(key);
+      return null;
+    }
+    if (index && (await store.list({ prefix: 'period:' + number + ':' })).size > (job.seen || 0)) {
+      await store.delete(key);
+      await schedulePeriod(number, sess, job.anchor, index + 1);
+      return null;
+    }
+    return { job, sess };
+  }
+
+  async function runCheck(key) {
+    const ready = await serial(() => atomic(async () => {
+      const found = await pendingCheck(key);
+      const pause = await get('checkPause');
+      if (found && pause > now()) {
+        await store.put(key, { ...found.job, at: pause });
+        return null;
+      }
+      return found;
+    }));
+    if (!ready) return;
+    const { number, index } = ready.job;
+    let result;
+    try {
+      result = await aio.query(cfg.ecpay, number, !!index, now(), fetchImpl);
+    } catch {
+      result = { retry: true };
+    }
+    await serial(() => atomic(async () => {
+      const found = await pendingCheck(key); // 查詢期間通知可能已入帳
+      if (!found) return;
+      const { job, sess } = found;
+      if (result?.throttled) await store.put('checkPause', now() + 1800000);
+      const tries = (job.tries || 0) + 1;
+      if ((result?.throttled || result?.retry) && tries < 5) {
+        // 被限流或連線失敗不算查過，延後重查；連續 5 次才交給 GM。
+        await store.put(key, { ...job, tries, at: now() + (result.throttled ? 1800000 : 900000) });
+        return;
+      }
+      let valid = result?.MerchantTradeNo === number;
+      if (valid && index) {
+        valid = result.RtnCode === '1' && result.TotalSuccessTimes === String(index);
+      } else if (valid) {
+        // 尚未付款、付款失敗或客人沒進到綠界都屬正常，不通知；已付款才核對金額。
+        valid = /^\d+$/.test(result.TradeStatus || '') &&
+          (result.TradeStatus !== '1' || result.TradeAmt === String(sess.amount));
+      }
+      if (valid && (index || result.TradeStatus === '1')) {
+        const fields = index ? result : { ...result, RtnCode: '1' };
+        const response = await applyAio(fields, index ? 'period' : 'notify', true);
+        valid = response.ok;
+      }
+      if (!valid) await mailer.send({ kind: 'query_review', to: cfg.tbNotifyEmail,
+        subject: '【付款】查單需人工核對',
+        text: '交易 ' + number + (index ? ' 第 ' + index + ' 期' : '') + ' 查無有效結果，請核對綠界後台。' });
+      await store.delete(key);
+      if (index) await schedulePeriod(number, sess, job.anchor, index + 1);
+    }));
   }
 
   async function stopAio(id) {
@@ -1039,12 +1157,27 @@ export function createApp({ store, env, deps = {} }) {
         return popupDone(sess, sess?.status === S.DONE);
       }
 
+      if (req.method === 'POST' && p === '/pay/api/admin/outbox/ack') {
+        if (!bearerOk(req, cfg.adminToken)) return json({ error: 'unauthorized' }, 401);
+        let ids;
+        try {
+          ({ ids } = await req.json());
+        } catch {
+          return json({ error: 'bad_json' }, 400);
+        }
+        if (!Array.isArray(ids) || ids.length > 50 || !ids.every(id =>
+          typeof id === 'string' && /^\d+-[a-f0-9-]{36}$/.test(id))) return json({ error: 'bad_ids' }, 400);
+        await atomic(async () => {
+          for (const id of ids) await store.delete('outbox:' + id);
+        });
+        return json({ ok: true });
+      }
+
       if (req.method === 'POST' && p === '/pay/api/admin/outbox/drain') {
         if (!bearerOk(req, cfg.adminToken)) return json({ error: 'unauthorized' }, 401);
         const items = [];
         for (const [k, v] of await store.list({ prefix: 'outbox:' })) {
-          items.push(v);
-          await store.delete(k);
+          items.push({ ...v, id: k.slice(7), internal: !!cfg.tbNotifyEmail && v.to === cfg.tbNotifyEmail });
           if (items.length >= 50) break;
         }
         return json({ items });
@@ -1095,9 +1228,15 @@ export function createApp({ store, env, deps = {} }) {
     return response;
   }
   async function tick() {
-    await serial(sweep);
-    await flushCallbacks();
-    await serial(scheduleAlarm);
+    // 先做到期作廢與回呼，再查單；不論哪一步出錯都要排好下一次，否則之後的查單會全部停擺。
+    try {
+      await serial(sweep);
+      await flushCallbacks();
+      await checkDue();
+      await flushCallbacks();
+    } finally {
+      await serial(scheduleAlarm);
+    }
   }
   return { handle: receive, sweep: tick, cfg };
 }

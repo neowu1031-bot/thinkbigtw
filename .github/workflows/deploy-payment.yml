@@ -1,0 +1,75 @@
+name: Deploy payment
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        type: choice
+        required: true
+        default: stage
+        options: [stage, prod]
+      first_deploy:
+        description: 首次部署正式 Worker（金鑰還沒放，部署後不能收款，放好金鑰即生效）
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# 部署權杖只放在 production／stage 環境的 secret，不可放到 repo 層級；兩個環境都要限制只有 main 能用。
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.target == 'prod' && 'production' || 'stage' }}
+    defaults:
+      run:
+        working-directory: workers/payment-subscription
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - run: npm test
+      - run: npm install -g wrangler@4.177.0
+      - name: Check target and dry run
+        env:
+          TARGET: ${{ inputs.target }}
+          BASE: ${{ vars.PAYMENT_BASE_URL }}
+          GM: ${{ vars.TB_NOTIFY_EMAIL }}
+          CALLBACK: ${{ inputs.target == 'prod' && vars.ONLINE_SIGN_CALLBACK_URL || '' }}
+        run: |
+          set -eu
+          echo "::add-mask::$GM"
+          [[ "$GM" =~ ^[a-zA-Z0-9._+-]+@thinkbigtw[.]com$ ]]
+          args=(--env "$TARGET" --var "PUBLIC_BASE_URL:$BASE" --var "RETURN_ORIGIN:$BASE" --var "TB_NOTIFY_EMAIL:$GM")
+          case "$TARGET" in
+            stage)
+              [[ "$BASE" =~ ^https://thinkbig-payment-stage[.][a-z0-9-]+[.]workers[.]dev$ ]]
+              ;;
+            prod)
+              [[ "$GITHUB_REF" == refs/heads/main ]]
+              [[ "$BASE" =~ ^https://([a-z0-9-]+[.])*thinkbigtw[.]com$ ]]
+              [[ "$CALLBACK" == "$BASE"/sign/* ]]
+              args+=(--route "${BASE#https://}/pay/*" --var "ONLINE_SIGN_CALLBACK_URL:$CALLBACK")
+              ;;
+            *) exit 1 ;;
+          esac
+          printf '%s\0' "${args[@]}" > "$RUNNER_TEMP/payment.args"
+          wrangler deploy "${args[@]}" --dry-run
+      - name: Deploy
+        env:
+          TARGET: ${{ inputs.target }}
+          FIRST: ${{ inputs.first_deploy }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -eu
+          : "${CLOUDFLARE_API_TOKEN:?}" "${CLOUDFLARE_ACCOUNT_ID:?}"
+          if [[ "$TARGET" == prod && "$FIRST" != true ]]; then
+            wrangler secret list --env prod --format json | node -e '
+              const names = JSON.parse(require("fs").readFileSync(0)).map(item => item.name);
+              for (const name of ["SIGN_LINK_SECRET","ADMIN_TOKEN","ECPAY_MERCHANT_ID","ECPAY_HASH_KEY","ECPAY_HASH_IV"])
+                if (!names.includes(name)) process.exit(1);
+            '
+          fi
+          mapfile -d '' -t args < "$RUNNER_TEMP/payment.args"
+          wrangler deploy "${args[@]}"

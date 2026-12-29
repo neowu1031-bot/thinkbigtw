@@ -29,9 +29,10 @@ completed → 另一筆成功 → 該筆 refund_manual，原合約維持 complet
 
 全部使用 Bearer ADMIN_TOKEN。
 
+- 查單：開始付款後 15 分鐘、2 小時、期限前 1 分鐘各查一次，ATM 在帳號效期後再查一次。被限流或連線失敗會延後重查，連續 5 次才通知 GM。續扣查詢的回應沒有檢查碼，不會自動入帳，只在該期沒收到通知時請 GM 核對。
 - GET /pay/api/admin/collections 回傳同環境綠界最近 30 天成功入帳總額（依記帳時間，含待人工退款的實收）。每次由下往上跨過 350,000 或 450,000 元時各排一封通知。上限 500,000 元。
 - POST /pay/api/admin/stop/<session_id 或 20 碼交易編號> 送出 CreditCardPeriodAction Cancel，驗證回應後記錄 stopped_at。session_id 停已成立的合約；作廢後才成功或重複成立的定期扣款，用通知信內的交易編號停。回 cancel_failed 時請到綠界後台確認。終止後需另開新單。
-- POST /pay/api/admin/outbox/drain 取出最多 50 封待寄信件，取出即移除。須由既有寄信程式定期取件並負責寄送，GM 收件人設定 TB_NOTIFY_EMAIL。
+- POST /pay/api/admin/outbox/drain 取出最多 50 封待寄信件，存檔後 POST /pay/api/admin/outbox/ack 傳入 {"ids":[...]} 才移除。須由既有寄信程式定期取件並負責寄送，GM 收件人設定 TB_NOTIFY_EMAIL。
 
 檢查碼正確但對不上訂單的已付款通知會回 400、不入帳，並寄一封 aio_reject 給 GM。綠界每期續扣只通知一次，請每月對照綠界後台。
 
@@ -47,8 +48,8 @@ security add-generic-password -a thinkbig -s thinkbig-ecpay-hashkey -w
 security add-generic-password -a thinkbig -s thinkbig-ecpay-hashiv -w
 ```
 
-4. 在已登入 Wrangler 且設定 CLOUDFLARE_ACCOUNT_ID 的終端機，從 repo 根目錄執行 `bash scripts/push-ecpay-secrets.sh`。腳本檢查既有部署後，透過管線一次更新 ECPAY_MERCHANT_ID、ECPAY_HASH_KEY、ECPAY_HASH_IV。Wrangler 更新 secrets 會產生部署。
-5. 維運確認設定完成後，經核准將 ECPAY_ENV 改為 prod、ALLOW_PRODUCTION 改為 1，發布並確認 /pay/health。核對通知、回呼、收款統計及寄信後再開放新交易。
+4. 在已登入 Wrangler 且設定 CLOUDFLARE_ACCOUNT_ID 的終端機，從 repo 根目錄執行 `bash scripts/push-ecpay-secrets.sh prod`（不帶參數是測試環境，讀取名稱尾碼為 -stage 的三個項目，且只接受綠界公開測試商店）。腳本檢查既有部署後，透過管線一次更新 ECPAY_MERCHANT_ID、ECPAY_HASH_KEY、ECPAY_HASH_IV。Wrangler 更新 secrets 會產生部署。
+5. 順序：GitHub Actions 的 Deploy payment 選 prod 並勾 first_deploy（沒有金鑰時一律回錯誤、不收款）→ 放入 SIGN_LINK_SECRET、ADMIN_TOKEN 與第 4 步三把 → 再跑一次部署、不勾 first_deploy，確認五把齊全 → 確認 /pay/health。wrangler.toml 的 prod 環境已設 ECPAY_ENV=prod、ALLOW_PRODUCTION=1。核對通知、回呼、收款統計及寄信後再開放新交易。
 
 官方文件 [定期定額](https://developers.ecpay.com.tw/2868/) [單次](https://developers.ecpay.com.tw/2866/) [付款通知](https://developers.ecpay.com.tw/2878/) [取號](https://developers.ecpay.com.tw/2881/) [續扣](https://developers.ecpay.com.tw/5631/) [停扣](https://developers.ecpay.com.tw/2900/) [檢查碼](https://developers.ecpay.com.tw/2902/)
 

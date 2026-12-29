@@ -38,6 +38,11 @@ export function makeEnv(over = {}) {
   };
 }
 
+/** Node 接受、正式環境 workerd 會丟錯的 fetch 選項，測試也要擋。 */
+export function assertWorkerd(init = {}) {
+  if (init.redirect === 'error') throw new TypeError('Invalid redirect value');
+}
+
 export function makeHarness(envOver = {}, { callbackFails = false } = {}) {
   const clock = { t: Date.now() };
   const store = memoryStore();
@@ -51,6 +56,8 @@ export function makeHarness(envOver = {}, { callbackFails = false } = {}) {
   const state = { callbackFails };
   const fetchImpl = async (url, init = {}) => {
     const u = String(url);
+    assertWorkerd(init);
+    if (state.query && u.includes("/Cashier/Query")) return state.query(u, init);
     if (u.startsWith(MOCK)) return gateway.handle(new Request(u, init));
     if (u === CB_URL) {
       const raw = init.body;

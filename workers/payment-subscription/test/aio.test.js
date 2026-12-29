@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { createApp } from '../src/app.js';
 import { mac, verify } from '../src/providers/ecpay-aio.js';
-import { ADMIN, BASE, EC, MOCK, createSession, keys, makeHarness, req, sessionBody } from './harness.js';
+import { assertWorkerd, ADMIN, BASE, EC, MOCK, createSession, keys, makeHarness, req, sessionBody } from './harness.js';
 
 const setup = () => makeHarness({ ENABLE_ECPAY_EMBED: '0' });
 const admin = (h, path, data) => req(h, '/pay/api/admin/' + path, {
@@ -214,6 +214,7 @@ const periodNotice = (f, extra = {}) => ({ MerchantID: EC.MID, MerchantTradeNo: 
   TotalSuccessTimes: '2', gwsr: '22', RtnCode: '1', ProcessDate: '2027/01/29 10:00:00', ...extra });
 function withCancel(h, respond) {
   h.app = createApp({ store: h.store, env: h.env, deps: { now: () => h.clock.t, mailer: h.mailer, fetch: async (url, init) => {
+    assertWorkerd(init);
     if (!String(url).endsWith('/Cashier/CreditCardPeriodAction')) return new Response('ok');
     const result = respond(Object.fromEntries(init.body));
     return new Response(new URLSearchParams({ ...result, CheckMacValue: await mac(result, h.app.cfg.ecpay) }));
@@ -358,4 +359,201 @@ test('品名含 HTML 不會執行；測試環境有標示', async () => {
   assert.match(text, /測試環境/);
   const go = await post(h, '/pay/aio/start/' + path.split('/').pop(), { method: 'Credit' });
   assert.doesNotMatch(await go.text(), /<script>alert/);
+});
+
+test('查單三次，最後一次入帳，通知重送去重', async () => {
+  const h = setup();
+  const f = await signed(h, false);
+  const startAt = h.clock.t;
+  let calls = 0;
+  h.state.query = async (url, init) => {
+    assert.ok(url.endsWith('/QueryTradeInfo/V5'));
+    assert.equal((await verify(init.body, h.app.cfg.ecpay)).MerchantTradeNo, f.MerchantTradeNo);
+    const fields = notice(f, { TradeStatus: ++calls === 3 ? '1' : '0' });
+    delete fields.RtnCode;
+    return new Response(new URLSearchParams({ ...fields, CheckMacValue: await mac(fields, h.app.cfg.ecpay) }));
+  };
+  for (const minute of [14, 15, 120, 1439]) {
+    h.clock.t = startAt + minute * 60000;
+    await h.app.sweep();
+    assert.equal(calls, [14, 15, 120, 1439].indexOf(minute));
+  }
+  await notify(h, notice(f));
+  assert.equal(h.invoiceCalls.length, 1);
+});
+
+test('定期隔天查詢，未簽 JSON 交 GM', async () => {
+  const h = setup();
+  const f = await signed(h);
+  await notify(h, notice(f, { PaymentDate: '2026/01/31 12:00:00' }));
+  h.state.query = async () => Response.json({ RtnCode: 1, TotalSuccessTimes: 2 });
+  h.clock.t = Date.parse('2026-03-01T00:00:00+08:00');
+  await h.app.sweep();
+  assert.equal(h.invoiceCalls.length, 1);
+  assert.ok(h.mailer.sent.some(m => m.kind === 'query_review'));
+});
+
+test('取件須確認才移除', async () => {
+  const h = setup();
+  const id = '123-' + crypto.randomUUID();
+  await h.store.put('outbox:' + id, { kind: 'charge_ok' });
+  for (let i = 0; i < 2; i++) {
+    const res = await admin(h, 'outbox/drain', {});
+    assert.equal((await res.json()).items[0].id, id);
+  }
+  assert.ok((await admin(h, 'outbox/ack', { ids: [id] })).ok);
+  assert.equal((await admin(h, 'outbox/drain', {}).then(r => r.json())).items.length, 0);
+});
+
+test('查單金額不符或檢查碼錯誤只通知 GM', async () => {
+  const h = setup();
+  const f = await signed(h, false);
+  const fields = notice(f, { TradeStatus: '1', TradeAmt: '1' });
+  h.state.query = async () => new Response(new URLSearchParams({
+    ...fields, CheckMacValue: await mac(fields, h.app.cfg.ecpay),
+  }));
+  h.clock.t += 900000;
+  await h.app.sweep();
+  fields.TradeAmt = f.TotalAmount;
+  h.state.query = async () => new Response(new URLSearchParams({ ...fields, CheckMacValue: 'invalid' }));
+  h.clock.t += 7200000;
+  await h.app.sweep();
+  assert.equal(h.invoiceCalls.length, 0);
+  assert.equal(h.mailer.sent.filter(m => m.kind === 'query_review').length, 2);
+});
+
+test('帶檢查碼的定期表單走續扣流程，重送只入帳一次', async () => {
+  const h = setup();
+  const f = await signed(h);
+  await notify(h, notice(f, { PaymentDate: '2026/12/29 12:00:00' }));
+  const fields = periodNotice(f);
+  h.state.query = async () => new Response(new URLSearchParams({
+    ...fields, CheckMacValue: await mac(fields, h.app.cfg.ecpay),
+  }));
+  h.clock.t = Date.parse('2027-01-30T00:00:00+08:00');
+  await h.app.sweep();
+  await notify(h, fields, 'period');
+  assert.equal(h.invoiceCalls.length, 2);
+});
+
+test('已由通知入帳的期數不再查單、不打擾 GM，並排下一期', async () => {
+  const h = setup();
+  const f = await signed(h);
+  await notify(h, notice(f, { PaymentDate: '2026/01/31 12:00:00' }));
+  await h.store.put('period:' + f.MerchantTradeNo + ':2', '999');
+  let calls = 0;
+  h.state.query = async () => { calls++; return Response.json({ RtnCode: 1 }); };
+  h.clock.t = Date.parse('2026-03-01T00:00:00+08:00');
+  await h.app.sweep();
+  assert.equal(calls, 0);
+  assert.equal(h.mailer.sent.filter(m => m.kind === 'query_review').length, 0);
+  assert.equal((await h.store.get('check:' + f.MerchantTradeNo + ':period')).index, 3);
+});
+
+test('客人沒付完或沒進到綠界，不通知也不入帳', async () => {
+  const h = setup();
+  const f = await signed(h, false);
+  for (const [status, wait] of [['10200095', 900000], ['10200047', 7200000]]) {
+    const fields = notice(f, { TradeStatus: status, TradeAmt: '0' });
+    h.state.query = async () => new Response(new URLSearchParams({
+      ...fields, CheckMacValue: await mac(fields, h.app.cfg.ecpay),
+    }));
+    h.clock.t += wait;
+    await h.app.sweep();
+  }
+  assert.equal(h.invoiceCalls.length, 0);
+  assert.equal(h.mailer.sent.filter(m => m.kind === 'query_review').length, 0);
+});
+
+// ---- D4 增量複核補測 ----
+const paidQuery = (h, f, extra = {}) => async () => {
+  const fields = notice(f, { TradeStatus: '1', ...extra });
+  delete fields.RtnCode;
+  return new Response(new URLSearchParams({ ...fields, CheckMacValue: await mac(fields, h.app.cfg.ecpay) }));
+};
+
+test('查詢途中通知先入帳，只記一次；查單先入帳後通知也只記一次', async () => {
+  const h = setup();
+  const f = await signed(h, false);
+  h.state.query = async () => { await notify(h, notice(f)); return paidQuery(h, f)(); };
+  h.clock.t += 900000;
+  await h.app.sweep();
+  assert.equal((await keys(h, 'ledger:')).length, 1);
+  assert.equal(h.callbacks.length, 1);
+  assert.equal(h.mailer.sent.filter(m => /refund|query/.test(m.kind)).length, 0);
+});
+
+test('被限流或斷線會延後重查，不漏掉已付款；連續五次才通知 GM', async () => {
+  const h = setup();
+  const f = await signed(h, false);
+  for (const bad of [async () => new Response('', { status: 403 }), async () => { throw new Error('net'); }]) {
+    h.state.query = bad;
+    h.clock.t += 1800000;
+    await h.app.sweep();
+    assert.equal(h.mailer.sent.length, 0);
+  }
+  h.state.query = paidQuery(h, f);
+  h.clock.t += 1800000;
+  await h.app.sweep();
+  assert.equal((await keys(h, 'ledger:')).length, 1);
+  const g = setup();
+  await signed(g, false);
+  g.state.query = async () => new Response('', { status: 500 });
+  for (let i = 0; i < 5; i++) { g.clock.t += 900000; await g.app.sweep(); }
+  assert.equal(g.mailer.sent.filter(m => m.kind === 'query_review').length, 1);
+});
+
+test('重複付款與期限前才開始的付款，通知遺失也查得到', async () => {
+  const h = setup();
+  const path = await quote(h); // 60 秒後到期
+  const a = await start(h, path);
+  const b = await start(h, path);
+  await notify(h, notice(a));
+  h.state.query = async (u, init) => paidQuery(h, init.body.get('MerchantTradeNo') === b.MerchantTradeNo ? b : a, { TradeNo: 'T2' })();
+  h.clock.t += 900000;
+  await h.app.sweep();
+  assert.equal(h.mailer.sent.filter(m => m.kind === 'refund_manual').length, 1);
+  assert.equal((await keys(h, 'ledger:')).length, 2);
+});
+
+test('一筆查單出錯，不影響其他筆、到期作廢與下次排程', async () => {
+  const h = setup();
+  const f = await signed(h, false);
+  const q = await start(h, await quote(h));
+  const put = h.store.put;
+  h.store.put = async (k, v) => { if (k.startsWith('ledger:ecpay-aio:' + q.MerchantTradeNo)) throw new Error('disk'); return put(k, v); };
+  h.state.query = async (u, init) => paidQuery(h, init.body.get('MerchantTradeNo') === f.MerchantTradeNo ? f : q)();
+  h.clock.t += 900000;
+  await h.app.sweep();
+  assert.equal(h.callbacks.at(-1).body.status, 'completed');
+  assert.equal((await keys(h, 'ledger:')).length, 1);
+  assert.ok(await h.store.getAlarm() > h.clock.t);
+  h.store.put = put;
+  h.clock.t += 900000;
+  await h.app.sweep();
+  assert.equal((await keys(h, 'ledger:')).length, 2);
+});
+
+test('曾有一期失敗後，之後各期正常入帳不再誤報 GM', async () => {
+  const h = setup();
+  const f = await signed(h);
+  await notify(h, notice(f, { PaymentDate: '2027/01/05 12:00:00' }));
+  h.state.query = async () => Response.json({ RtnCode: 1 });
+  h.clock.t = Date.parse('2027-02-06T00:00:00+08:00');
+  await h.app.sweep(); // 第 2 期沒扣成
+  assert.equal(h.mailer.sent.filter(m => m.kind === 'query_review').length, 1);
+  await notify(h, periodNotice(f), 'period'); // 第 3 個月成功，成功期數為 2
+  h.clock.t = Date.parse('2027-03-06T00:00:00+08:00');
+  await h.app.sweep();
+  assert.equal(h.mailer.sent.filter(m => m.kind === 'query_review').length, 1);
+});
+
+test('ATM 效期超過付款期限，效期後仍會再查；確認取件格式錯誤回 400', async () => {
+  const h = setup();
+  const f = await start(h, await quote(h), 'ATM');
+  const last = Math.max(...[...(await h.store.list({ prefix: 'check:' })).values()].map(j => j.at));
+  assert.equal(last, h.clock.t + (Number(f.ExpireDate) + 1) * 86400000);
+  assert.equal((await req(h, '/pay/api/admin/outbox/ack', { method: 'POST', body: '{}' })).status, 401);
+  const res = await req(h, '/pay/api/admin/outbox/ack', { method: 'POST', body: 'x', headers: { authorization: 'Bearer ' + ADMIN } });
+  assert.equal(res.status, 400);
 });
