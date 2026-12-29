@@ -48,8 +48,14 @@ jobs:
             prod)
               [[ "$GITHUB_REF" == refs/heads/main ]]
               [[ "$BASE" =~ ^https://([a-z0-9-]+[.])*thinkbigtw[.]com$ ]]
-              [[ "$CALLBACK" == "$BASE"/sign/* ]]
-              args+=(--route "${BASE#https://}/pay/*" --var "ONLINE_SIGN_CALLBACK_URL:$CALLBACK")
+              args+=(--route "${BASE#https://}/pay/*")
+              # 線上簽約開啟時才需要回呼網址；沒開就不可帶。
+              if awk '/^\[env\.prod\.vars\]/{f=1;next} /^\[/{f=0} f' wrangler.toml | grep -qx 'ENABLE_SIGNING = "1"'; then
+                [[ "$CALLBACK" == "$BASE"/sign/* ]]
+                args+=(--var "ONLINE_SIGN_CALLBACK_URL:$CALLBACK")
+              else
+                [[ -z "$CALLBACK" ]]
+              fi
               ;;
             *) exit 1 ;;
           esac
@@ -65,9 +71,11 @@ jobs:
           set -eu
           : "${CLOUDFLARE_API_TOKEN:?}" "${CLOUDFLARE_ACCOUNT_ID:?}"
           if [[ "$TARGET" == prod && "$FIRST" != true ]]; then
-            wrangler secret list --env prod --format json | node -e '
+            need=ADMIN_TOKEN,ECPAY_MERCHANT_ID,ECPAY_HASH_KEY,ECPAY_HASH_IV
+            if printf '%s' "$(tr '\0' '\n' < "$RUNNER_TEMP/payment.args")" | grep -q '^ONLINE_SIGN_CALLBACK_URL:'; then need+=,SIGN_LINK_SECRET; fi
+            wrangler secret list --env prod --format json | NEED="$need" node -e '
               const names = JSON.parse(require("fs").readFileSync(0)).map(item => item.name);
-              for (const name of ["SIGN_LINK_SECRET","ADMIN_TOKEN","ECPAY_MERCHANT_ID","ECPAY_HASH_KEY","ECPAY_HASH_IV"])
+              for (const name of process.env.NEED.split(","))
                 if (!names.includes(name)) process.exit(1);
             '
           fi

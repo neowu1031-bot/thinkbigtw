@@ -8,6 +8,9 @@ compatibility_date = "2026-11-01"
 # 綠界環境：stage（預設，ecpg-stage）／prod（另需 ALLOW_PRODUCTION="1"）
 ECPAY_ENV = "stage"
 ENABLE_ECPAY_EMBED = "0"
+# 線上簽約入口、ATM：各自實測通過前維持 0
+ENABLE_SIGNING = "0"
+ENABLE_ATM = "0"
 # 藍新只允許 ccore（測試）或 core（正式，另需 ALLOW_PRODUCTION="1"）
 NEWEBPAY_PERIOD_URL = "https://ccore.newebpay.com/MPG/period"
 ALLOW_PRODUCTION = "0"
@@ -58,6 +61,9 @@ new_sqlite_classes = ["PaymentDO"]
 # 綠界環境：stage（預設，ecpg-stage）／prod（另需 ALLOW_PRODUCTION="1"）
 ECPAY_ENV = "stage"
 ENABLE_ECPAY_EMBED = "0"
+# 線上簽約入口、ATM：各自實測通過前維持 0
+ENABLE_SIGNING = "0"
+ENABLE_ATM = "0"
 # 藍新只允許 ccore（測試）或 core（正式，另需 ALLOW_PRODUCTION="1"）
 NEWEBPAY_PERIOD_URL = "https://ccore.newebpay.com/MPG/period"
 ALLOW_PRODUCTION = "0"
@@ -89,6 +95,9 @@ new_sqlite_classes = ["PaymentDO"]
 # 綠界環境：stage（預設，ecpg-stage）／prod（另需 ALLOW_PRODUCTION="1"）
 ECPAY_ENV = "prod"
 ENABLE_ECPAY_EMBED = "0"
+# 線上簽約入口、ATM：各自實測通過前維持 0
+ENABLE_SIGNING = "0"
+ENABLE_ATM = "0"
 # 藍新只允許 ccore（測試）或 core（正式，另需 ALLOW_PRODUCTION="1"）
 NEWEBPAY_PERIOD_URL = "https://ccore.newebpay.com/MPG/period"
 ALLOW_PRODUCTION = "1"

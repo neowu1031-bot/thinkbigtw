@@ -557,3 +557,32 @@ test('ATM 效期超過付款期限，效期後仍會再查；確認取件格式�
   const res = await req(h, '/pay/api/admin/outbox/ack', { method: 'POST', body: 'x', headers: { authorization: 'Bearer ' + ADMIN } });
   assert.equal(res.status, 400);
 });
+
+test('預設關閉：簽約入口回 404，ATM 不顯示且伺服器拒絕，刷卡照常', async () => {
+  for (const off of [undefined, '0', 'true']) {
+    const h = makeHarness({ ENABLE_ECPAY_EMBED: '0', ENABLE_SIGNING: off, ENABLE_ATM: off, SIGN_LINK_SECRET: undefined });
+    assert.equal((await createSession(h, sessionBody({ provider: undefined }))).status, 404);
+    const path = await quote(h);
+    const page = await (await req(h, path)).text();
+    assert.ok(page.includes('value="Credit"') && !page.includes('ATM'));
+    const id = path.split('/').pop();
+    for (const method of ['ATM', 'atm', '', 'ALL']) assert.equal((await post(h, '/pay/aio/start/' + id, { method })).status, 400);
+    const f = await start(h, path);
+    assert.equal(f.ChoosePayment, 'Credit');
+    assert.equal(await (await notify(h, notice(f))).text(), '1|OK');
+    assert.ok((await (await req(h, path)).text()).includes('付款完成'));
+  }
+});
+
+test('正式環境只有四把金鑰（沒有簽約密鑰）仍可建連結並刷卡', async () => {
+  const token = 'a'.repeat(64);
+  const h = makeHarness({ ENABLE_ECPAY_EMBED: '0', ENABLE_SIGNING: '0', ENABLE_ATM: '0', SIGN_LINK_SECRET: undefined,
+    ECPAY_ENV: 'prod', ALLOW_PRODUCTION: '1', ADMIN_TOKEN: token, PUBLIC_BASE_URL: 'https://pay.example', TB_NOTIFY_EMAIL: 'ai@thinkbigtw.com' });
+  const res = await h.app.handle(new Request('https://pay.example/pay/api/admin/links', { method: 'POST', headers: { authorization: 'Bearer ' + token },
+    body: JSON.stringify({ item_name: '測試', amount: 30, expires_at: new Date(h.clock.t + 3600000).toISOString().replace(/\.\d+Z/, 'Z') }) }));
+  assert.equal(res.status, 201);
+  const path = new URL((await res.json()).url).pathname;
+  const page = await h.app.handle(new Request('https://pay.example/pay/aio/start/' + path.split('/').pop(), { method: 'POST', body: new URLSearchParams({ method: 'Credit' }) }));
+  assert.equal(page.status, 200);
+  assert.ok((await page.text()).includes('https://payment.ecpay.com.tw/Cashier/AioCheckOut/V5'));
+});

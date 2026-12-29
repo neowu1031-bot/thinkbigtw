@@ -20,6 +20,8 @@ export function makeEnv(over = {}) {
   return {
     PUBLIC_BASE_URL: BASE,
     ENABLE_ECPAY_EMBED: '1',
+    ENABLE_SIGNING: '1',
+    ENABLE_ATM: '1',
     ECPAY_ENV: 'mock',
     ALLOW_MOCK_GATEWAY: '1',
     ECPAY_MOCK_BASE: MOCK,
