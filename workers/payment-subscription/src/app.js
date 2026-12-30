@@ -1,4 +1,4 @@
-import { invoiceData, invoiceFields, invoiceNotice } from './invoice-fields.js';
+import { invoiceData, invoiceFields } from './invoice-fields.js';
 /**
  * app.js — 付款核心（在 Durable Object 內執行，單一實例、強一致）
  *
@@ -309,11 +309,14 @@ export function createApp({ store, env, deps = {} }) {
       sess.status = S.DONE;
       sess.completedAt = entry.recordedAt;
       await addEvent(sess, 'completed', info.merchantTradeNo);
+      sess.paidTrade = info.merchantTradeNo;
       await save(sess);
+      await retain(sess);
+      await scheduleAlarm();
       await issueInvoice(entry);
-      if (sess.invoice && cfg.tbNotifyEmail) await mailer.send({
+      if (cfg.tbNotifyEmail) await mailer.send({
         kind: 'invoice_ready', to: cfg.tbNotifyEmail, subject: '【Think BIG】付款成功，請開立發票',
-        text: `訂單 ${sess.orderNo} 含稅 ${info.amount} 元\n${invoiceNotice(sess.invoice, info.amount)}`,
+        text: `訂單 ${sess.orderNo} 含稅 ${info.amount} 元\n${trade.invoice ? '請執行 paylink.py invoice ' + sess.orderNo + ' 查開票資料' : '客人未填發票資料，請聯絡客人'}`,
       });
       return 'OK';
     }
@@ -673,11 +676,78 @@ export function createApp({ store, env, deps = {} }) {
     for (const [, v] of await store.list({ prefix: 'idx:pending:' })) next = Math.min(next, v);
     for (const [, job] of await store.list({ prefix: 'check:' })) next = Math.min(next, job.at);
     for (const [, v] of await store.list({ prefix: 'cb:' })) next = Math.min(next, v.nextAt);
+    for (const deadline of (await store.list({ prefix: 'retain:' })).values()) next = Math.min(next, deadline);
     if (next !== Infinity) await store.setAlarm(Math.max(next, now() + 1000));
   }
 
-  /** 到期作廢＋回呼重送。DO alarm 觸發；測試直接呼叫。 */
+  function deadline(sess) {
+    return sess.completedAt ? Date.parse(sess.completedAt) + 90 * 86400000 : sess.expiresAtMs + 7 * 86400000;
+  }
+
+  async function retain(sess) {
+    await store.put('retain:' + sess.id, deadline(sess));
+  }
+
+  async function purgeInvoices() {
+    for (const [key, at] of await store.list({ prefix: 'retain:' })) {
+      if (at > now()) continue;
+      const sess = await get('sess:' + key.slice(7));
+      if (sess && deadline(sess) > now()) {
+        await retain(sess);
+        continue;
+      }
+      for (const number of sess?.trades || []) {
+        const trade = await get('trade:' + number);
+        if (trade?.invoice) {
+          delete trade.invoice;
+          await store.put('trade:' + number, trade);
+        }
+      }
+      if (sess?.invoice) {
+        delete sess.invoice;
+        await save(sess);
+      }
+      await store.delete(key);
+    }
+  }
+
+  async function migrateInvoices() {
+    if (await get('invoiceMigration')) return;
+    for (const sess of (await store.list({ prefix: 'sess:' })).values()) {
+      if (sess.quote && sess.invoice) await retain(sess);
+    }
+    for (const [key, mail] of await store.list({ prefix: 'outbox:' })) {
+      if (mail.kind !== 'invoice_ready') continue;
+      const header = mail.text.match(/^訂單 Q[a-f0-9]{18} 含稅 \d+ 元/)?.[0];
+      mail.text = (header || '') + '\n舊訂單請聯絡客人確認發票資料。';
+      await store.put(key, mail);
+    }
+    await purgeInvoices();
+    await scheduleAlarm();
+    await store.put('invoiceMigration', true);
+  }
+
+  async function lookupInvoice(order) {
+    const missing = () => json({ error: 'not_found' }, 404);
+    for (const sess of (await store.list({ prefix: 'sess:' })).values()) {
+      if (!sess.quote || sess.orderNo !== order || !sess.paidTrade || deadline(sess) <= now()) continue;
+      const trade = await get('trade:' + sess.paidTrade);
+      if (!trade?.invoice) return missing();
+      const amount = sess.amount;
+      const result = { order_no: order, item_name: sess.prodDesc, amount,
+        paid_at: sess.completedAt, method: trade.method, invoice: trade.invoice };
+      if (trade.invoice.kind === 'company') {
+        result.net = Math.round(amount / 1.05);
+        result.tax = amount - result.net;
+      }
+      return json(result);
+    }
+    return missing();
+  }
+
   async function sweep() {
+    await migrateInvoices();
+    await purgeInvoices();
     for (const [k] of await store.list({ prefix: 'idx:pending:' })) {
       const sess = await get(`sess:${k.slice('idx:pending:'.length)}`);
       if (sess) await expireIfDue(sess);
@@ -726,7 +796,7 @@ export function createApp({ store, env, deps = {} }) {
     return json({ url: cfg.base + '/pay/l/' + sess.id, order_no: sess.orderNo, expires_at }, 201);
   }
 
-  function quotePage(sess, error = '', data = sess.invoice || {}, result = false) {
+  function quotePage(sess, error = '', data = {}, result = false, code = error ? 400 : 200) {
     const nonce = newNonce();
     const deadline = new Date(sess.expiresAtMs + 28800000).toISOString().slice(0, 16).replace('T', ' ');
     const status = {
@@ -750,7 +820,7 @@ export function createApp({ store, env, deps = {} }) {
       main{box-sizing:border-box;width:100%;max-width:488px;margin:auto;padding:32px 24px}
       header{font-weight:900;letter-spacing:-.04em;font-size:24px;margin-bottom:40px;border-bottom:2px solid;padding-bottom:16px}header small{display:block;font-size:14px;font-weight:400;letter-spacing:0}
       h1{font-size:22px;overflow-wrap:anywhere;margin:0}
-      strong{font-size:34px;letter-spacing:-.03em}small{color:#565656}
+      strong{font-size:34px;letter-spacing:-.03em}small{color:#565656}fieldset>small{font-size:12px}
       fieldset{min-width:0;border:0;padding:0;margin:24px 0}legend{font-weight:700;margin-bottom:8px}
       label{display:flex;gap:10px;padding:14px 0;border-bottom:1px solid #ddd;cursor:pointer}
       label{flex-wrap:wrap;align-items:center}label small{font-size:13px;width:100%;padding-left:32px}
@@ -761,7 +831,8 @@ export function createApp({ store, env, deps = {} }) {
       </style><main><header>Think BIG<small>大想成業有限公司</small></header><h1>${esc(sess.prodDesc)}</h1>
       <strong>NT$ ${sess.amount.toLocaleString('en-US')}</strong> <small>含稅</small>
       <p>付款期限 ${deadline}（台灣時間）</p><p role="status">${status}</p>${cfg.ecpay.env === 'prod' ? '' : '<p>測試環境，不會實際扣款。</p>'}${form}
-      <footer><a href="${esc(cfg.refundUrl)}">退款說明</a> · <a href="mailto:AI@thinkbigtw.com">AI@thinkbigtw.com</a></footer></main></html>`, nonce, error ? 400 : 200);
+      ${result && OPEN.includes(sess.status) ? `<a href="/pay/l/${sess.id}">回付款頁</a>` : ''}
+      <footer><a href="${esc(cfg.refundUrl)}">退款說明</a> · <a href="mailto:AI@thinkbigtw.com">AI@thinkbigtw.com</a></footer></main></html>`, nonce, code);
   }
 
   async function startAio(req, sess) {
@@ -776,6 +847,7 @@ export function createApp({ store, env, deps = {} }) {
     const form = sess.quote ? new URLSearchParams(await readText(req)) : null;
     const method = form ? form.get('method') : 'Credit';
     if (method !== 'Credit' && !(method === 'ATM' && cfg.atm)) return text('付款方式錯誤', 400);
+    let details;
     if (form) {
       // 本頁是 referrer-policy: no-referrer，瀏覽器同源送出時 Origin 會是 "null"，不能當成跨站。
       const origin = req.headers.get('origin');
@@ -784,9 +856,9 @@ export function createApp({ store, env, deps = {} }) {
         return text('請從付款頁重新送出', 403);
       const invoice = invoiceData(form);
       if (typeof invoice === 'string') return quotePage(sess, invoice, Object.fromEntries(form));
-      if (form.get('revision') !== (sess.current || '')) return text('付款資料已更新，請回付款頁重新確認。', 409);
-      if (sess.status === S.IN && !form.has('retry')) return text('請先確認上一筆付款結果。', 409);
-      sess.invoice = invoice;
+      if (form.get('revision') !== (sess.current || '')) return quotePage(sess, '付款資料已更新，請重新確認。', {}, false, 409);
+      if (sess.status === S.IN && !form.has('retry')) return quotePage(sess, '請先確認上一筆付款結果。', {}, false, 409);
+      details = invoice;
     }
     if (sess.attempts >= MAX_ATTEMPTS) {
       sess.lockedUntil = now() + LOCK_MS;
@@ -799,13 +871,17 @@ export function createApp({ store, env, deps = {} }) {
       number = newSessionId().slice(0, 20);
     } while (await get('trade:' + number));
     const fields = await aio.checkout(cfg, sess, number, method, now());
-    await store.put('trade:' + number, { sid: sess.id, provider: sess.provider,
-      env: cfg.ecpay.env, method, amount: sess.amount });
+
     sess.current = number;
     sess.trades.push(number);
     sess.status = S.IN;
     sess.attempts++;
-    await save(sess);
+    await atomic(async () => {
+      if (details) await retain(sess);
+      await store.put('trade:' + number, { sid: sess.id, provider: sess.provider,
+        env: cfg.ecpay.env, method, amount: sess.amount, ...(details && { invoice: details }) });
+      await save(sess);
+    });
     const start = now();
     // 接近期限才開始付款也要查得到；ATM 帳號可能活得比付款期限久，效期過後再查一次。
     const checks = [start + 900000, start + 7200000];
@@ -1068,6 +1144,8 @@ export function createApp({ store, env, deps = {} }) {
     const read = req.method === 'GET';
     if (p.startsWith('/pay/api/admin/')) {
       if (!bearerOk(req, cfg.adminToken)) return json({ error: 'unauthorized' }, 401);
+      const lookup = p.match(/^\/pay\/api\/admin\/invoice\/(Q[a-f0-9]{18})$/);
+      if (read && lookup) return lookupInvoice(lookup[1]);
       if (post && p === '/pay/api/admin/links') return createQuote(req);
       if (read && p === '/pay/api/admin/collections') return json(await totals());
       const stop = p.match(/^\/pay\/api\/admin\/stop\/([0-9a-f]{64}|[0-9a-f]{20})$/);
@@ -1253,7 +1331,10 @@ export function createApp({ store, env, deps = {} }) {
       return json({ error: 'bad_body' }, 400);
     }
     if (!ready) return json({ error: 'too_large' }, 413);
-    const response = await serial(() => handle(ready));
+    const response = await serial(async () => {
+      await migrateInvoices();
+      return handle(ready);
+    });
     await flushCallbacks();
     return response;
   }
