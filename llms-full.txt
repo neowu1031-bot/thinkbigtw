@@ -8883,7 +8883,7 @@ URL: https://thinkbigtw.com/en/privacy/
 
 # Think BIG Privacy Policy
 
-Last updated: December 27, 2026
+Last updated: December 30, 2026
 
 [中文版](https://thinkbigtw.com/privacy.html)
 
@@ -8910,6 +8910,8 @@ Unsubscribe and restore records.  When you unsubscribe, or write to us asking to
 ## 4. Who receives it, and where
 
 We use these service providers: ECPay (payments and e-invoices, Taiwan), Google LLC (analytics, cloud and email), Cloudflare, Inc. (website, security, Workers AI), Supabase Inc. (database), Telegram (internal notifications), Meta Platforms, Inc. (ad measurement, only while ads run), and Anthropic PBC and OpenAI (AI tools used for remote work, business AI setup and preparing proposals, Section 8 ; Anthropic PBC also processes client dashboard answers and YouTube messages, see Section 6), plus Upwork, Fiverr, Wise, PayPal, Payoneer or your bank when you pay or are hired through them. Data may be processed in Taiwan and in the United States and other countries where these providers operate. We do not sell your personal data and do not share it with others except as described here or as required by law.
+
+Invoice details on our payment page: we collect your email and, depending on your choice, your mobile barcode or your company's business ID and name. We use them to issue, notify you of, correct or void the invoice, and to handle refunds and allowances. They are processed by us, Cloudflare (payment page) and the Amego e-invoice platform, and sent to Taiwan's Ministry of Finance e-invoice platform as the law requires. Processing takes place in Taiwan and wherever these providers' servers are located. We delete these details from our payment system within 90 days after payment, or within 7 days after the payment link expires if you do not pay. Issued invoices and accounting vouchers are kept separately for the legal period. Without the required details, you cannot pay on this page. See Section 10 for your rights.
 
 ## 5. Cookies and analytics
 
@@ -9073,6 +9075,8 @@ Website and security service access logs (such as IP addresses) About 3 to 7 day
 Children's photos for custom storybooks Under the separate notice and consent form provided before ordering; this table does not apply
 
 Company information sheets and examples provided by a client for business AI setup Deleted when the engagement ends, unless the contract says otherwise. Content already sent to AI tool providers is kept and deleted under their own policies.
+
+Payment page invoice details Deleted within 90 days after payment or, if unpaid, within 7 days after the payment link expires
 
 Full-system backups:  Our computers also have encrypted full-system backups. A single record cannot be removed from them, so no deletion period on this page covers them. Deleted data stays there until that older backup is cleared. We use these backups only to restore our systems after a failure, not to look up or contact you, and if we restore from one, we will delete your data again.
 
@@ -41613,7 +41617,7 @@ URL: https://thinkbigtw.com/privacy.html
 
 # 隱私權政策
 
-更新日期：2026-12-27　[English version](https://thinkbigtw.com/en/privacy/)
+更新日期：2026-12-30　[English version](https://thinkbigtw.com/en/privacy/)
 
 大想成業有限公司(統一編號 62136066,以下稱「本公司」)重視您的隱私權。本政策說明本公司於 thinkbigtw.com 網站及所提供之各項服務(包括企業 AI 導入、個人 AI 助理等)中,如何蒐集、處理及利用您的個人資料。提供本公司服務所需的資料(例如聯絡方式、需求內容)為您的自由選擇;若不提供,本公司可能無法回覆您的詢問或提供相關服務,但仍可瀏覽本網站。請在提供資料前閱讀本政策;若有疑問,歡迎來信詢問。
 
@@ -41696,7 +41700,11 @@ AI 客服對話結束後自動傳回的摘要、您在對話中留下的聯絡�
 
 企業 AI 建置時，客戶提供的公司資料表與範例 合作結束時刪除；合約另有約定者，從其約定。已傳送至 AI 工具服務商的內容，由服務商依其政策保存與刪除
 
+付款頁的發票資料 付款完成後 90 天內刪除；未付款者，付款連結到期後 7 天內刪除
+
 整機備份： 本公司電腦另有加密的整機備份，無法單獨刪除其中一筆，所以本頁所有刪除期限都不包括它。已刪除的資料會留在裡面，直到該份舊備份被清除。整機備份只用於設備故障時還原，不用來查詢或聯絡您；如果用它還原，本公司會再刪除一次。
+
+付款頁的發票資料：我們收集 Email，以及您選填的手機條碼，或公司統一編號與抬頭，用於開立、通知、更正、作廢發票及處理退款折讓。資料由本公司、Cloudflare（付款頁）、光貿電子發票平台處理，並依法傳送至財政部電子發票整合服務平台；處理地區為台灣及上述服務商伺服器所在地。付款系統中的這些資料，付款完成後 90 天內刪除；未付款者，付款連結到期後 7 天內刪除。已開立的發票與會計憑證依法另行保存。不提供必填資料，就無法在付款頁付款。您的權利與行使方式見第六節。
 
 ## 四、Cookie 與追蹤技術
 
