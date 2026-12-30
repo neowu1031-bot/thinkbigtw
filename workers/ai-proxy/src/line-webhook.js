@@ -1043,6 +1043,15 @@ async function handleSeminarSignup(buttonSid, { token, replyToken, kv, userId, p
     await sendFlexReply(token, replyToken, SEMINAR_SIGNUP_FAILED_TEXT, { maxButtons: 0 });
     return;
   }
+  const link = await getSeminarLink(kv, sid);
+  if (link) {
+    await replyToLine(token, replyToken,
+      `Think BIG 研討會報名好了！${seminarSessionLabel(sid)} 晚上 8 點開始，開播前點進去會先看到等候畫面。\n\n` +
+      `請存好觀看連結，或隨時傳「研討會連結」再拿。\n${link}\n\n` +
+      `我們不會在 LINE 主動傳訊息提醒。想取消就傳「取消報名」，這筆 LINE 報名紀錄會刪除。\n\n` +
+      `想用 Email 收連結，可以選填報名表。\n${seminarRegistrationUrl(sid)}`);
+    return;
+  }
   await sendFlexReply(token, replyToken, getSeminarSignupText(sid), { maxButtons: 1 });
 }
 
