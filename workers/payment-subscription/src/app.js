@@ -1,3 +1,4 @@
+import { invoiceData, invoiceFields, invoiceNotice } from './invoice-fields.js';
 /**
  * app.js — 付款核心（在 Durable Object 內執行，單一實例、強一致）
  *
@@ -310,6 +311,10 @@ export function createApp({ store, env, deps = {} }) {
       await addEvent(sess, 'completed', info.merchantTradeNo);
       await save(sess);
       await issueInvoice(entry);
+      if (sess.invoice && cfg.tbNotifyEmail) await mailer.send({
+        kind: 'invoice_ready', to: cfg.tbNotifyEmail, subject: '【Think BIG】付款成功，請開立發票',
+        text: `訂單 ${sess.orderNo} 含稅 ${info.amount} 元\n${invoiceNotice(sess.invoice, info.amount)}`,
+      });
       return 'OK';
     }
     const bound = {
@@ -721,7 +726,7 @@ export function createApp({ store, env, deps = {} }) {
     return json({ url: cfg.base + '/pay/l/' + sess.id, order_no: sess.orderNo, expires_at }, 201);
   }
 
-  function quotePage(sess) {
+  function quotePage(sess, error = '', data = sess.invoice || {}, result = false) {
     const nonce = newNonce();
     const deadline = new Date(sess.expiresAtMs + 28800000).toISOString().slice(0, 16).replace('T', ' ');
     const status = {
@@ -729,28 +734,34 @@ export function createApp({ store, env, deps = {} }) {
       [S.REFUND_MANUAL]: '款項待人工核對', [S.IN]: '待付款，請確認付款結果後再試。',
       [S.FAILED]: '付款未成功，請重新選擇付款方式。',
     }[sess.status] || '';
-    const form = OPEN.includes(sess.status) ? `<form method="post" action="/pay/aio/start/${sess.id}">
+    const form = !result && OPEN.includes(sess.status) ? `<form method="post" action="/pay/aio/start/${sess.id}">
+      <input type="hidden" name="revision" value="${sess.current || ''}">
+      ${error ? `<p role="alert">${esc(error)}</p>` : ''}
+      ${invoiceFields(data, esc, nonce)}
       <fieldset><legend>付款方式</legend>
-      <label><input type="radio" name="method" value="Credit" checked>信用卡一次付清</label>
+      <label><input type="radio" name="method" value="Credit" checked>信用卡／Apple Pay <small>Apple Pay 只在支援的裝置顯示</small></label>
       ${cfg.atm ? '<label><input type="radio" name="method" value="ATM">ATM 虛擬帳號</label>' : ''}</fieldset>
+      ${sess.status === S.IN ? '<label><input type="checkbox" name="retry" required>我已確認上一筆未付款，要重新付款</label>' : ''}
       <button>前往付款</button></form>` : '';
     return html(`<!doctype html><html lang="zh-Hant-TW"><meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1"><title>付款｜Think BIG</title>
       <style nonce="${nonce}">
       body{margin:0;background:#fff;color:#1a1a1a;font:16px/1.9 "Noto Sans TC",system-ui,sans-serif}
-      main{max-width:440px;margin:auto;padding:32px 24px}
+      main{box-sizing:border-box;width:100%;max-width:488px;margin:auto;padding:32px 24px}
       header{font-weight:900;letter-spacing:-.04em;font-size:24px;margin-bottom:40px;border-bottom:2px solid;padding-bottom:16px}header small{display:block;font-size:14px;font-weight:400;letter-spacing:0}
       h1{font-size:22px;overflow-wrap:anywhere;margin:0}
       strong{font-size:34px;letter-spacing:-.03em}small{color:#565656}
-      fieldset{border:0;padding:0;margin:24px 0}legend{font-weight:700;margin-bottom:8px}
+      fieldset{min-width:0;border:0;padding:0;margin:24px 0}legend{font-weight:700;margin-bottom:8px}
       label{display:flex;gap:10px;padding:14px 0;border-bottom:1px solid #ddd;cursor:pointer}
-      input{accent-color:#151515;width:18px}button{font:inherit;background:#151515;color:white;
+      label{flex-wrap:wrap;align-items:center}label small{font-size:13px;width:100%;padding-left:32px}
+      label input:not([type=radio],[type=checkbox]){box-sizing:border-box;width:100%;font:inherit;padding:8px;border:1px solid #888;border-radius:6px}
+      [role=alert]{color:#a00}input{accent-color:#151515;width:18px}button{font:inherit;background:#151515;color:white;
       width:100%;border:0;border-radius:8px;padding:14px;cursor:pointer}
       a{color:inherit}footer{margin:24px 0;text-align:center}
       </style><main><header>Think BIG<small>大想成業有限公司</small></header><h1>${esc(sess.prodDesc)}</h1>
       <strong>NT$ ${sess.amount.toLocaleString('en-US')}</strong> <small>含稅</small>
       <p>付款期限 ${deadline}（台灣時間）</p><p role="status">${status}</p>${cfg.ecpay.env === 'prod' ? '' : '<p>測試環境，不會實際扣款。</p>'}${form}
-      <footer><a href="${esc(cfg.refundUrl)}">退款說明</a> · <a href="mailto:AI@thinkbigtw.com">AI@thinkbigtw.com</a></footer></main></html>`, nonce);
+      <footer><a href="${esc(cfg.refundUrl)}">退款說明</a> · <a href="mailto:AI@thinkbigtw.com">AI@thinkbigtw.com</a></footer></main></html>`, nonce, error ? 400 : 200);
   }
 
   async function startAio(req, sess) {
@@ -762,8 +773,21 @@ export function createApp({ store, env, deps = {} }) {
     if (cfg.ecpay.env === 'prod' && !cfg.tbNotifyEmail) return text('付款服務暫時無法使用', 503);
     if (!OPEN.includes(sess.status)) return text('此訂單已結束', 409);
     if (sess.lockedUntil > now()) return text('請稍後再試', 429);
-    const method = sess.quote ? new URLSearchParams(await readText(req)).get('method') : 'Credit';
+    const form = sess.quote ? new URLSearchParams(await readText(req)) : null;
+    const method = form ? form.get('method') : 'Credit';
     if (method !== 'Credit' && !(method === 'ATM' && cfg.atm)) return text('付款方式錯誤', 400);
+    if (form) {
+      // 本頁是 referrer-policy: no-referrer，瀏覽器同源送出時 Origin 會是 "null"，不能當成跨站。
+      const origin = req.headers.get('origin');
+      if (['cross-site', 'same-site'].includes(req.headers.get('sec-fetch-site')) ||
+          (origin && origin !== 'null' && origin !== new URL(req.url).origin))
+        return text('請從付款頁重新送出', 403);
+      const invoice = invoiceData(form);
+      if (typeof invoice === 'string') return quotePage(sess, invoice, Object.fromEntries(form));
+      if (form.get('revision') !== (sess.current || '')) return text('付款資料已更新，請回付款頁重新確認。', 409);
+      if (sess.status === S.IN && !form.has('retry')) return text('請先確認上一筆付款結果。', 409);
+      sess.invoice = invoice;
+    }
     if (sess.attempts >= MAX_ATTEMPTS) {
       sess.lockedUntil = now() + LOCK_MS;
       sess.attempts = 0;
@@ -853,7 +877,8 @@ export function createApp({ store, env, deps = {} }) {
       if (!sess.period || r.FirstAuthAmount !== String(sess.amount) ||
           r.PeriodType !== sess.period.type || r.Frequency !== String(sess.period.frequency) ||
           r.ExecTimes !== String(sess.period.times)) return reject('PERIOD_MISMATCH');
-    } else if (r.PaymentType && !r.PaymentType.startsWith(trade.method + '_')) return reject('METHOD_MISMATCH');
+    } else if (r.PaymentType && !r.PaymentType.startsWith(trade.method + '_') &&
+        !(trade.method === 'Credit' && !sess.period && /^ApplePay(?:_|$)/.test(r.PaymentType))) return reject('METHOD_MISMATCH');
     if (!period && r.RtnCode === '1' && !r.PaymentType) return reject('METHOD_MISMATCH');
     // 授權失敗可能沒有授權單號，成功則必須有。
     const id = (period ? r.gwsr : r.TradeNo) || (r.RtnCode === '1' ? '' : '0');
@@ -1056,8 +1081,9 @@ export function createApp({ store, env, deps = {} }) {
     if (sess?.provider !== 'ecpay-aio') return text('not found', 404);
     if (read && page[1] === 'l' && sess.quote) return quotePage(sess);
     if (page[1] === 'aio/start' && (post || (read && !sess.quote))) return startAio(req, sess);
+    if (read && page[1] === 'aio/result' && sess.quote) return quotePage(sess, '', {}, true);
     if (post && page[1] === 'aio/result') {
-      const back = new URL(sess.quote ? cfg.base + '/pay/l/' + sess.id : sess.returnUrl);
+      const back = new URL(sess.quote ? cfg.base + '/pay/aio/result/' + sess.id : sess.returnUrl);
       if (!sess.quote) back.searchParams.set('paid', '1');
       return new Response(null, { status: 303, headers: { location: back.href, 'cache-control': 'no-store' } });
     }
