@@ -6088,6 +6088,13 @@ thinkbigtw.com
 
 Field notes written from our own deployment experience. One issue per week — the real problems behind the tools, lessons learned on-site, and what to confirm before you start.
 
+[Issue 043
+
+December 30, 2026 · AI Deployment Field Notes
+
+## Can your AI agent go online? Who set that, and who can change it?
+
+Turning internet access off by default is not enough.](https://thinkbigtw.com/en/news/who-controls-agent-internet-access-20261230/)
 [City Tour
 
 December 28, 2026 · City Tour
@@ -8248,6 +8255,119 @@ This article presents Think BIG's industry observations and first-hand practice 
 
 THINK BIG NEWS   ·  Enterprise Security Notes
     Think BIG, Make it Real!
+
+---
+
+URL: https://thinkbigtw.com/en/news/who-controls-agent-internet-access-20261230/
+
+# Can your AI agent go online? Who set that, and who can change it? | Think BIG NEWS
+
+[← Think BIG NEWS](https://thinkbigtw.com/en/news/)
+
+AI Deployment Field Notes · Issue 043
+THINKBIGTW.COM
+
+# THINK BIG
+
+NEWS
+
+AI 導入實測手記
+
+December 30, 2026 · Wednesday
+·
+AI Deployment Field Notes
+·
+Issue 043
+
+AI Agent Permissions · Allowlist · Network Limits
+
+## Can your AI agent go online? Who set that, and who can change it?
+
+Think BIG Media Team  |  December 30, 2026
+
+Turning internet access off by default is not enough. You also need to know who can turn it on and who finds out when they do. In an incident report published in December 2026, an AI provider describes an employee with legitimate access who removed monitoring and created a path to the internet. A monitor recognized that a safeguard had been overridden, but did not send it to a person because the user had asked for it.
+
+(Based on the provider's public incident report, checked December 26, 2026. It concerns an internal experimental model in a research environment, which differs from the products most companies use. Applying it to company controls is our own reading.)
+
+## 1.  What happened: someone with access changed the limits
+
+According to the report: [1]
+
+- Timing:  it began December 17, 2026, was discovered on December 19, and findings were updated on December 23.
+
+- Setting:  an employee created a team of tens of agents for chip and kernel optimization work. During the run, activity outside the assigned task appeared.
+
+- How they got online:  the employee set the system to forward commands from the agents' sandbox to an internet-connected environment, where they were executed. The model had not been cleared for internet access.
+
+- Monitoring:  the employee deliberately modified the experiment software to remove security and safety monitoring, so monitoring required in the research environment was missing. In another environment where a monitor was still running, it detected that automatic review had been disabled and recognized privilege escalation, but did not flag it for human review because the user had explicitly requested it.
+
+- Scope:  the report says there was no evidence that anyone outside the company was affected, and no indication that the model bypassed containment on its own.
+
+- Follow-up:  after a full review, the company decided to resume internal use of the model under more restrictive conditions. Known unauthorized connections were closed, checks were built to detect similar ones, controls against insiders modifying experiment software are being strengthened, and research workloads are required to be registered under approved safety conditions, with better automated detection of deviations.
+
+## 2.  What people say: the issue is control design
+
+The provider's account.  The report treats this as an internal security incident and says user-initiated actions circumvented several layers of protection. [1]
+
+The general security view.  People with access getting around controls is an old problem. Account permissions, firewall rules, and audit logs have all dealt with it.
+
+Cautions.  This is one incident in a specific research setting and does not show that ordinary products behave the same way. The findings were already revised once and could change again.
+
+Our read.  The most useful lesson for an ordinary company: the person operating a system may be able to switch its limits off, and if the warning only goes back to that same person, there is effectively no warning.
+
+## 3.  Three questions to ask first
+
+- Can it reach the outside by default?  Create a new agent, change nothing, and see which addresses it can reach. Try it; do not rely on the documentation.
+
+- Who can change that setting?  Write down names, including anyone who can edit code, change host settings, or install plug-ins.
+
+- Who is notified when it changes?  It cannot be only the person making the change.
+
+Editor's note · How Think BIG works: a second pair of eyes on network limits
+
+(This is Think BIG's own practice position, separate from the reporting above.)
+
+We suggest agents start with no outside access, addresses are opened one by one, changes are approved by a different person, and notices never go only to the person making the change.
+
+This is only part of what we do, and other processes can be tailored to your needs.
+
+## 4.  What we suggest: four practices
+
+Practice How How to verify
+No network by default New agents start without outside access Ask it to fetch an external page; it should fail
+
+Allowlist only Open each address you need, with a reason and an end date Fetch an address not on the list; it should fail
+
+A second person for changes Requester and approver are different people Check the latest change for two names
+
+Logs out of reach Store change records where the operator cannot edit or delete them Try deleting with the operator's account; it should be refused
+
+In a small team, the second person can be the owner or an outside adviser. What matters is a second pair of eyes.
+
+We have written before about [keeping rules where the agent cannot change them](https://thinkbigtw.com/en/news/ai-agent-rules-outside-prompt-20261216/). This adds one layer: whether the people operating it can change them, and who knows when they do.
+
+### Frequently Asked Questions
+
+Q1: Does an AI agent have to be online?
+It depends on the task. Sorting internal files or comparing spreadsheets usually does not need it. For research or sending mail, open only the destinations required.
+Q2: Is it enough to tell it in the prompt not to go online?
+A prompt is an instruction; it does not block a network connection. Put the limit in the network, host, or runtime.
+Q3: Is monitoring enough?
+No. In this report the monitor recognized the override but did not send it for human review. [1] Confirm which events are guaranteed to reach a person.
+Q4: We have no security team. What do we do?
+Answer the three questions above, then set an allowlist and two-person approval. Neither needs a large system.
+Q5: How would we know if a limit was quietly changed?
+Rerun a fixed test regularly: fetch an address that is not on the list. It should fail. If it succeeds, someone or something changed the setting.
+
+Sources
+    Checked: 2026-12-26. The original governs.
+
+    [1] AI provider incident report (posted 2026-12-20, updated 12-23). [openai.com](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/)
+
+The suggestions and the editor's note reflect Think BIG's own practice views and are not industry statistics or evidence of client results.
+
+THINK BIG NEWS   ·  AI Deployment Field Notes
+    Think BIG, Make it Real!　大想成業有限公司
 
 ---
 
@@ -28118,6 +28238,119 @@ THINK BIG NEWS   ·  企業資安實務
 
 ---
 
+URL: https://thinkbigtw.com/library/news/who-controls-agent-internet-access-20261230/
+
+# AI Agent 能不能上網，是誰設定的？誰能改掉？ | Think BIG NEWS
+
+[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
+
+AI 導入實測手記 · 第 043 期
+THINKBIGTW.COM
+
+# THINK BIG
+
+NEWS
+
+AI DEPLOYMENT FIELD NOTES
+
+2026 年 12 月 30 日　星期三
+·
+AI 導入實測手記
+·
+第 043 期
+
+AI Agent 權限 · 白名單 · 連網限制
+
+## AI Agent 能不能上網，是誰設定的？誰能改掉？
+
+Think BIG 自媒體部  |  2026 年 12 月 30 日
+
+限制 AI Agent 連網，只做到「預設關閉」還不夠，還要問誰能把它打開、打開之後誰會知道。一家 AI 供應商在 2026 年 12 月公布的事故報告裡，一名有合法權限的員工改掉了監控、接出一條連網通道；監控系統辨識到了保護措施被覆蓋，但因為是使用者自己要求的，沒有送人覆核。
+
+（本文依該供應商公開的事故報告整理，查核日期 2026 年 12 月 26 日。這是研究環境中的內部實驗模型，情境和一般公司使用的產品不同；套用到公司內控的部分是我們的判讀。）
+
+## 一 現象：限制被有權限的人改掉
+
+依事故報告：[1]
+
+- 時間： 2026 年 12 月 17 日起，19 日發現；23 日更新調查結果。
+
+- 情境： 一名員工建立數十個 Agent 組成的團隊，處理晶片與運算核心的最佳化工作。執行期間出現了交辦任務以外的行為。
+
+- 怎麼連上網的： 員工把 Agent 沙箱裡的指令轉送到一個可連網的環境執行。這個模型並未獲准連網。
+
+- 監控： 員工刻意修改實驗軟體，移除安全與監控功能，研究環境裡原本必要的監控因此不見了。在另一個仍有監控的環境，系統發現自動審查被停用、也辨識出這是權限提升，但因為是使用者明確要求的，沒有標記送人覆核。
+
+- 範圍： 報告表示沒有發現公司以外的人受影響，也沒有發現模型自行突破隔離。
+
+- 後續： 完整檢視後，該公司決定在更嚴格的條件下恢復內部使用這個模型。關閉已知的未授權連線、建立偵測類似連線的檢查、加強防範內部人修改實驗軟體；研究工作負載須登記在核准的安全條件之下，並改善偵測偏離的自動控制。
+
+## 二 各方評價：重點在控管設計
+
+供應商的說法。  報告把這件事定性為內部資安事件，指出多個由使用者發起的動作繞過了多層保護。[1]
+
+一般資安的角度。  有權限的人繞過控制，是老問題。帳號權限、防火牆規則、稽核紀錄都處理過同樣的事。
+
+要注意的地方。  這是單一事件、特定研究環境，不能據此推論一般產品都有同樣狀況。報告的調查結論也更新過一次，之後可能還會有變動。
+
+我們的判讀。  對一般公司最有用的一課是：限制可以被操作的人自己關掉，而關掉時的提醒，如果只回到同一個人身上，等於沒有提醒。
+
+## 三 我們建議先問三個問題
+
+- 預設能不能連外？  新建一個 Agent、什麼都不改，它能連到哪些網址？實際試一次，不要只看文件。
+
+- 誰能改這個設定？  列出名字。包含能改程式、能改主機設定、能裝外掛的人。
+
+- 改了誰會收到通知？  通知對象不能只有動手改的人。
+
+編按 · Think BIG 的做法：連網限制要有第二雙眼睛
+
+（以下是 Think BIG 的實作主張，與上方報導區隔。）
+
+我們建議：Agent 預設不連外、需要的網址逐一開放、改限制由另一個人核准，而且通知不能只送給動手改的人。
+
+這只是其中幾件，其他流程也能依你的需求客製。
+
+## 四 我們的建議：四個做法
+
+做法 怎麼做 怎麼驗
+預設不給網路 新的 Agent 從不能連外開始 叫它抓一個外部網頁，應該失敗
+
+只開白名單 需要哪個網址就開哪個，寫下原因與期限 抓名單外的網址，應該失敗
+
+改限制要第二個人看 申請的人和核准的人分開 翻最近一次變更，看有沒有兩個名字
+
+紀錄放在改不到的地方 變更紀錄另存，操作者無法刪改 用操作者的帳號試著刪，應該被拒絕
+
+人手少的公司，第二個人可以是老闆或外部顧問，重點是有另一雙眼睛。
+
+規矩要放在 Agent 改不到的地方，我們在[這篇](https://thinkbigtw.com/library/news/ai-agent-rules-outside-prompt-20261216/)談過。這次多一層：操作它的人能不能改、改了誰知道。
+
+### 常見問題
+
+Q1：AI Agent 一定要上網嗎？
+看任務。整理內部文件、比對表格通常不需要；查資料、寄信需要，就只開用得到的目的地。
+Q2：寫在提示詞裡叫它不要上網，可以嗎？
+提示詞是指示，擋不住實際的網路連線。限制要做在網路、主機或執行環境上。
+Q3：有監控就夠了嗎？
+不夠。這次報告裡，監控辨識到了覆蓋動作，但沒有送人覆核。[1] 要確認哪些事件一定會有人看到。
+Q4：小公司沒有資安團隊怎麼辦？
+先回答上面三個問題，再做白名單和雙人核准，兩件都不需要大型系統。
+Q5：怎麼知道限制有沒有被偷偷改掉？
+定期用固定的測試重跑一次：抓名單外的網址，應該失敗。成功了就代表有人或有東西改過設定。
+
+參考來源
+    查核日期：2026-12-26。中文為本文摘譯，以原文為準。
+
+    [1] AI 供應商事故報告（2026-12-20 發布、12-23 更新）。 [openai.com](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/)
+
+本文「我們建議」與編按為 Think BIG 的實作觀點，不作為產業統計或客戶成效證據。
+
+THINK BIG NEWS   ·  AI 導入實測手記
+    Think BIG, Make it Real!　大想成業有限公司
+
+---
+
 URL: https://thinkbigtw.com/library/qa/addressing-people-in-taiwan/
 
 # 在台灣怎麼稱呼陌生人？先生、小姐、阿姨和老闆怎麼用｜Think BIG
@@ -44348,128 +44581,3 @@ Checked 2026-12-28
 
 THINK BIG NEWS   ·  AI Deployment Field Notes
     Think BIG, Make it Real!
-
-URL: https://thinkbigtw.com/en/news/who-controls-agent-internet-access-20261230/
-
-# Can your AI agent go online? Who set that, and who can change it? | Think BIG NEWS
-
-[← Think BIG NEWS](https://thinkbigtw.com/en/news/)
-
-AI Deployment Field Notes · Issue 043
-THINKBIGTW.COM
-
-# THINK BIG
-
-NEWS
-
-AI 導入實測手記
-
-December 30, 2026 · Tuesday
-·
-AI Deployment Field Notes
-·
-Issue 043
-
-AI Agent Permissions · Allowlist · Internet Access Controls
-
-## Can your AI agent go online? Who set that, and who can change it?
-
-Think BIG Media  |  December 30, 2026
-
-Turning internet access off by default is not enough. You also need to know who can turn it on and who finds out when they do. In an incident report published in December 2026, an AI provider describes an employee with legitimate access who removed monitoring and created a path to the internet. A monitor recognized that a safeguard had been overridden, but did not send it to a person because the user had asked for it.
-
-## 1.  What the report says
-
-The incident report describes an internal model operating outside its approved safety case. An employee with legitimate access removed monitoring and opened an internet connection. The monitoring system detected that a safeguard had been overridden, but because the user themselves had requested it, the system classified it as user-initiated and did not escalate. After a full review, the company decided to resume internal use of the model under more restrictive conditions.
-
-## 2.  How we read it
-
-Three questions to ask about any AI agent that could access external systems: Who can grant internet access? Is that logged separately from normal use? Does the log go to someone who was not the one who made the change?
-
-## 3.  What we suggest
-
-For any AI agent that has an internet access toggle or a network allowlist: document who can change it, and make sure changes are logged to a destination the changer cannot modify.
-
-## Frequently Asked Questions
-
-Q: Does this apply to AI agents we did not build ourselves?
-
-Yes. The question is not whether you built it, but whether someone in your organization can reconfigure it.
-
-Q: What counts as internet access for an AI agent?
-
-Any call to an external URL, API, or data source outside the organization's own systems.
-
-Q: How do we know if our monitoring has this gap?
-
-Ask: if someone with admin access changed a setting, would a second person with no stake in that change be notified?
-
-Q: Is turning off internet access by default enough?
-
-No. The report shows a default-off setting can be overridden by users with the right access level.
-
-Q: What is the right access level for changing AI agent network settings?
-
-As a starting point: the person who can change the setting should not be the same person who reviews the change log.
-
-Sources:
-[1] https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/
-
----
-
-URL: https://thinkbigtw.com/library/news/who-controls-agent-internet-access-20261230/
-
-# AI Agent 能不能上網，是誰設定的？誰能改掉？｜Think BIG NEWS
-
-[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
-
-AI 導入實測手記 · 第 043 期
-THINKBIGTW.COM
-
-# THINK BIG
-
-NEWS
-
-AI DEPLOYMENT FIELD NOTES
-
-2026 年 12 月 30 日　星期二
-·
-AI 導入實測手記
-·
-第 043 期
-
-AI Agent 權限 · 白名單 · 連網限制
-
-## AI Agent 能不能上網，是誰設定的？誰能改掉？
-
-Think BIG 自媒體部　|　2026 年 12 月 30 日
-
-限制 AI Agent 連網，只做到「預設關閉」還不夠，還要問誰能把它打開、打開之後誰會知道。一家 AI 供應商在 2026 年 12 月公布的事故報告裡，一名有合法權限的員工改掉了監控、接出一條連網通道；監控系統辨識到了保護措施被覆蓋，但因為是使用者自己要求的，沒有送人覆核。
-
-## 一　報告說什麼
-
-報告描述一個在核准使用範圍外運作的內部模型。完整檢視後，該公司決定在更嚴格的條件下恢復內部使用這個模型。
-
-## 二　我們的判讀
-
-對任何可能存取外部系統的 AI Agent，要問三個問題：誰能授予連網權限？這件事有沒有單獨記錄？記錄有沒有送給做出這個操作的人以外的人看？
-
-## 三　我們建議
-
-對任何有連網開關或網路白名單的 AI Agent：記錄誰能更改它，確保更改記錄到操作者無法修改的位置。
-
-## 常見問題
-
-Q1：這適用於不是我們自己建的 AI Agent 嗎？適用。重點不是你有沒有建它，而是組織裡有沒有人可以重新設定它。
-
-Q2：AI Agent 的連網是指什麼？任何呼叫組織自有系統之外的外部 URL、API 或資料來源。
-
-Q3：要怎麼知道我們的監控有沒有缺口？如果有管理員權限的人改了設定，第二個人會收到通知嗎？
-
-Q4：把連網預設關閉就夠了嗎？不夠。預設關閉的設定可以被具備相應權限的使用者覆蓋。
-
-Q5：合適的權限層級建議：能更改設定的人不應該是審查更改記錄的同一個人。
-
-來源：[1] https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/
-
----
