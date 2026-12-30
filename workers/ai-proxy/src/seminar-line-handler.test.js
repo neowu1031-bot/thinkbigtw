@@ -191,6 +191,41 @@ test('報名編碼查不到 uidmap：拿它呼叫 /line-push-answer 回 404，�
   } finally { globalThis.fetch = origFetch; }
 });
 
+test('報名成功時直接給觀看連結，重複報名也會讀最新連結', async () => {
+  const kv = makeKv();
+  for (const id of ['abc123XYZ', 'xyz456ABC']) {
+    const link = 'https://youtu.be/' + id;
+    await kv.put(seminarYtKey('20261230'), link);
+    const r = await send([postbackEvent('seminar:signup:20261230', T_BEFORE)], { now: T_BEFORE, kv });
+    assert.equal(r.replies.length, 1);
+    assert.equal(r.replies[0].type, 'text');
+    assert.ok(r.replies[0].text.includes(link));
+    assert.match(r.replies[0].text, /晚上 8 點開始，開播前點進去會先看到等候畫面/);
+    assert.equal(r.pushes, 0);
+  }
+  assert.equal(kv.puts.filter(p => p.key.startsWith('seminar:reg:')).length, 1);
+});
+
+test('連結缺少、讀取失敗或網址不合格時沿用原本的報名確認', async () => {
+  const replies = [];
+  for (const value of [null, 'error', 'https://evil.example/']) {
+    const kv = makeKv();
+    const key = seminarYtKey('20261230');
+    const get = kv.get;
+    kv.get = async (k, type) => {
+      if (k !== key) return get(k, type);
+      if (value === 'error') throw new Error('KV');
+      return value;
+    };
+    const r = await send([postbackEvent('seminar:signup:20261230', T_BEFORE)], { now: T_BEFORE, kv });
+    assert.equal(regKeys(kv).length, 1);
+    assert.match(r.all, /報名好了.*研討會連結/);
+    replies.push(r.replies);
+  }
+  assert.deepEqual(replies[1], replies[0]);
+  assert.deepEqual(replies[2], replies[0]);
+});
+
 test('重複按：第二次不再寫入（到期日不變），仍回確認', async () => {
   const kv = makeKv();
   await send([postbackEvent('seminar:signup:20261230', T_BEFORE)], { now: T_BEFORE, kv });
