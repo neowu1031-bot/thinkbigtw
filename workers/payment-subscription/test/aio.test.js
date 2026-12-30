@@ -1,3 +1,4 @@
+import { invoiceData } from '../src/invoice-fields.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -16,8 +17,11 @@ async function quote(h, amount = 1200) {
   assert.equal(res.status, 201);
   return new URL((await res.json()).url).pathname;
 }
-async function start(h, path, method = 'Credit') {
-  const res = await post(h, '/pay/aio/start/' + path.split('/').pop(), { method, amount: 1, item_name: 'bad' });
+const personal = { kind: 'email', email: 'test@example.test', revision: '' };
+async function start(h, path, method = 'Credit', data = personal) {
+  const session = await h.store.get('sess:' + path.split('/').pop());
+  const retry = session.current ? { revision: session.current, retry: 'on' } : {};
+  const res = await post(h, '/pay/aio/start/' + path.split('/').pop(), { ...data, ...retry, method, amount: 1, item_name: 'bad' });
   assert.equal(res.status, 200);
   const html = await res.text();
   assert.ok(html.includes(MOCK + '/Cashier/AioCheckOut/V5'));
@@ -113,7 +117,7 @@ test('過期連結、晚到款項、重複付款轉人工', async () => {
   const f = await start(h, path);
   h.clock.t += 61000;
   assert.match(await (await req(h, path)).text(), /已過期/);
-  assert.equal((await post(h, '/pay/aio/start/' + path.split('/').pop(), { method: 'Credit' })).status, 409);
+  assert.equal((await post(h, '/pay/aio/start/' + path.split('/').pop(), { ...personal, method: 'Credit' })).status, 409);
   await notify(h, notice(f));
   const another = await quote(h);
   const a = await start(h, another);
@@ -357,7 +361,7 @@ test('品名含 HTML 不會執行；測試環境有標示', async () => {
   const text = await page.text();
   assert.doesNotMatch(text, /<script>alert/);
   assert.match(text, /測試環境/);
-  const go = await post(h, '/pay/aio/start/' + path.split('/').pop(), { method: 'Credit' });
+  const go = await post(h, '/pay/aio/start/' + path.split('/').pop(), { ...personal, method: 'Credit' });
   assert.doesNotMatch(await go.text(), /<script>alert/);
 });
 
@@ -582,7 +586,162 @@ test('正式環境只有四把金鑰（沒有簽約密鑰）仍可建連結並�
     body: JSON.stringify({ item_name: '測試', amount: 30, expires_at: new Date(h.clock.t + 3600000).toISOString().replace(/\.\d+Z/, 'Z') }) }));
   assert.equal(res.status, 201);
   const path = new URL((await res.json()).url).pathname;
-  const page = await h.app.handle(new Request('https://pay.example/pay/aio/start/' + path.split('/').pop(), { method: 'POST', body: new URLSearchParams({ method: 'Credit' }) }));
+  const page = await h.app.handle(new Request('https://pay.example/pay/aio/start/' + path.split('/').pop(), { method: 'POST', body: new URLSearchParams({ ...personal, method: 'Credit' }) }));
   assert.equal(page.status, 200);
   assert.ok((await page.text()).includes('https://payment.ecpay.com.tw/Cashier/AioCheckOut/V5'));
+});
+
+test('發票三種方式、付款資料隔離、通知與鎖定', async () => {
+  for (const data of [
+    personal,
+    { ...personal, kind: 'barcode', barcode: '/abc+-.1' },
+    { ...personal, kind: 'company', taxId: '04595252', title: '測試"><script>' },
+  ]) {
+    const h = setup();
+    const path = await quote(h);
+    const f = await start(h, path, 'Credit', data);
+    assert.equal(f.ChoosePayment, 'Credit');
+    assert.doesNotMatch(JSON.stringify(f), /example\.test|04595252|ABC\+|script/);
+    const page = await (await req(h, path)).text();
+    assert.doesNotMatch(page, /test@example.test/);
+    assert.doesNotMatch(page, /<script>/);
+    const result = await (await req(h, new URL(f.OrderResultURL).pathname)).text();
+    assert.doesNotMatch(result, /test@example.test|04595252|ABC\+/);
+    await notify(h, notice(f));
+    await notify(h, notice(f));
+    const messages = h.mailer.sent.filter(m => m.kind === 'invoice_ready');
+    assert.equal(messages.length, 1);
+    assert.match(result, /回付款頁/);
+    assert.doesNotMatch(messages[0].text, /example.test|04595252|ABC\+|script/);
+    const order = (await h.store.get('sess:' + path.split('/').pop())).orderNo;
+    assert.ok(messages[0].text.includes('paylink.py invoice ' + order));
+    const api = await admin(h, 'invoice/' + order);
+    assert.equal(api.headers.get('cache-control'), 'no-store');
+    const paid = await api.json();
+    assert.equal(paid.invoice.email, data.email);
+    if (data.barcode) assert.equal(paid.invoice.barcode, '/ABC+-.1');
+    if (data.title) assert.deepEqual([paid.net, paid.tax], [1143, 57]);
+    assert.equal((await post(h, path.replace('/l/', '/aio/start/'), {
+      ...personal, method: 'Credit', revision: f.MerchantTradeNo, retry: 'on',
+    })).status, 409);
+    assert.doesNotMatch(await (await req(h, path)).text(), /test@example.test/);
+  }
+});
+
+test('舊連結必填、格式錯誤、並行重送與付款前修改', async () => {
+  const h = setup();
+  const path = await quote(h);
+  const url = path.replace('/l/', '/aio/start/');
+  const send = data => post(h, url, { method: 'Credit', ...data });
+  for (const data of [{}, { email: 'bad' }, { kind: 'barcode', barcode: '/123456!' },
+    { kind: 'company', title: '測試', taxId: '04595253' },
+    { kind: 'company', title: ' ', taxId: '10458570' }]) {
+    assert.equal((await send({ ...personal, kind: '', ...data })).status, 400);
+  }
+  assert.equal((await keys(h, 'trade:')).length, 0);
+  const responses = await Promise.all([send(personal), send(personal)]);
+  assert.deepEqual(responses.map(r => r.status).sort(), [200, 409]);
+  assert.equal((await keys(h, 'trade:')).length, 1);
+  await start(h, path, 'Credit', { ...personal, kind: 'company', taxId: '10458570', title: '測試' });
+  assert.doesNotMatch(await (await req(h, path)).text(), /10458570/);
+});
+
+test('Apple Pay 僅接受單筆信用卡的指定回覆', async () => {
+  for (const type of ['ApplePay', 'ApplePay_Test', 'ApplePayX', 'GooglePay_Test']) {
+    const h = setup();
+    const f = await start(h, await quote(h));
+    await notify(h, notice(f, { PaymentType: type }));
+    assert.equal(h.invoiceCalls.length, type === 'ApplePay' || type === 'ApplePay_Test' ? 1 : 0);
+  }
+  for (const recurring of [true, false]) {
+    const h = setup();
+    const f = recurring ? await signed(h) : await start(h, await quote(h), 'ATM');
+    await notify(h, notice(f, { PaymentType: 'ApplePay_Test' }));
+    assert.equal(h.invoiceCalls.length, 0);
+  }
+});
+
+test('發票表單來源檢查：同源 null 可送出，跨站拒絕', async () => {
+  const h = setup();
+  const send = async headers => {
+    const id = (await quote(h)).split('/').pop();
+    return (await req(h, '/pay/aio/start/' + id, { method: 'POST', headers, body: new URLSearchParams({ ...personal, method: 'Credit' }) })).status;
+  };
+  assert.equal(await send({ origin: 'null', 'sec-fetch-site': 'same-origin' }), 200);
+  assert.equal(await send({ origin: 'null' }), 200);
+  assert.equal(await send({ origin: 'null', 'sec-fetch-site': 'cross-site' }), 403);
+  assert.equal(await send({ origin: 'https://evil.example' }), 403);
+});
+
+test('抬頭共用驗證與內嵌', () => {
+  const validate = Function('return ' + invoiceData.toString())();
+  for (const check of [invoiceData, validate]) {
+    const form = new URLSearchParams({ ...personal, kind: 'company', taxId: '10458570', title: '　甲 　 乙　' });
+    assert.equal(check(form).title, '甲 乙');
+    for (const title of ['\ufeff甲', '甲\u202e乙', '甲```乙']) {
+      form.set('title', title);
+      assert.match(check(form), /抬頭/);
+    }
+  }
+});
+
+test('交易快照、兩種 409、查詢權限與清除期限', async () => {
+  for (const paid of [true, false]) {
+    const h = setup();
+    const path = await quote(h);
+    const key = 'sess:' + path.split('/').pop();
+    const first = await start(h, path);
+    for (const revision of ['', first.MerchantTradeNo]) {
+      const res = await post(h, path.replace('/l/', '/aio/start/'), { ...personal, method: 'Credit', revision });
+      assert.equal(res.status, 409);
+      assert.match(await res.text(), /role="alert"/);
+    }
+    await start(h, path, 'Credit', { ...personal, email: 'later@example.test' });
+    if (paid) await notify(h, notice(first));
+    const sess = await h.store.get(key);
+    const api = 'invoice/' + sess.orderNo;
+    assert.equal((await req(h, '/pay/api/admin/' + api)).status, 401);
+    const day = 86400000;
+    const deadline = paid ? Date.parse(sess.completedAt) + 90 * day : sess.expiresAtMs + 7 * day;
+    // 先跑完查單與重試，確認最後剩下的 alarm 是清除期限。
+    for (let i = 0; i < 6; i++) {
+      h.clock.t += 7200000;
+      await h.app.sweep();
+    }
+    h.clock.t = deadline - day;
+    await h.app.sweep();
+    assert.equal(await h.store.getAlarm(), deadline);
+    assert.match(JSON.stringify([...await h.store.list({})]), /later@example.test/);
+    if (paid) assert.equal((await (await admin(h, api)).json()).invoice.email, personal.email);
+    h.clock.t = deadline;
+    await h.app.sweep();
+    await h.app.sweep();
+    assert.equal((await admin(h, api)).status, 404);
+    assert.doesNotMatch(JSON.stringify([...await h.store.list({})]), /example\.test/);
+    assert.equal((await h.store.get(key)).amount, 1200);
+    assert.equal((await keys(h, 'ledger:')).length, paid ? 1 : 0);
+  }
+});
+
+test('舊交易缺發票資料仍通知', async () => {
+  const h = setup();
+  const f = await start(h, await quote(h));
+  const key = 'trade:' + f.MerchantTradeNo;
+  const trade = await h.store.get(key);
+  delete trade.invoice;
+  await h.store.put(key, trade);
+  await notify(h, notice(f));
+  assert.match(h.mailer.sent.find(m => m.kind === 'invoice_ready').text, /客人未填發票資料，請聯絡客人/);
+});
+
+test('舊佇列與 session 副本清理', async () => {
+  const h = setup();
+  const id = 'a'.repeat(64);
+  const order = 'Q' + 'a'.repeat(18);
+  const expiresAtMs = h.clock.t - 7 * 86400000;
+  await h.store.put('sess:' + id, { id, quote: true, expiresAtMs, orderNo: order, invoice: personal, trades: [] });
+  await h.store.put('outbox:old', { kind: 'invoice_ready', text: '訂單 ' + order + ' 含稅 1200 元\nEmail：' + personal.email });
+  const result = await admin(h, 'outbox/drain', {});
+  assert.doesNotMatch(await result.text(), /example\.test/);
+  assert.doesNotMatch(JSON.stringify([...await h.store.list({})]), /example\.test/);
 });
