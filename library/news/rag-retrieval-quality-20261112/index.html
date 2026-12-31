@@ -134,70 +134,32 @@
   ]
 }
 </script>
-<style>
-  :root{--paper:#f5f1e6;--panel:#efe9db;--ink:#1c1915;--ink-soft:#575048;--rule:#c9bfa8;--accent:#9c2b1e;--accent-soft:#c6614f;--serif:'Noto Serif TC',Georgia,'Times New Roman',serif;--sans:'Noto Sans TC','Helvetica Neue',Arial,sans-serif;}
-  @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#1a1815;--panel:#232019;--ink:#ece4d4;--ink-soft:#a79d8c;--rule:#433d31;--accent:#e08a5e;--accent-soft:#c6614f;color-scheme:dark;}}
-  *{box-sizing:border-box}body{background:var(--paper);color:var(--ink);font-family:var(--serif);line-height:1.72;-webkit-font-smoothing:antialiased;margin:0}
-  .sheet{max-width:860px;margin:0 auto;padding-block:24px 56px;padding-left:20px;padding-right:20px}
-  .back-link{display:inline-block;font-family:var(--sans);font-size:13px;color:var(--accent-soft);text-decoration:none;margin-bottom:20px;letter-spacing:.04em}.back-link:hover{text-decoration:underline}
-  .topbar{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);border-bottom:1px solid var(--rule);padding-bottom:8px}
-  .masthead{text-align:center;padding:14px 0 6px}.masthead h1{font-weight:900;font-size:clamp(38px,11vw,78px);line-height:.92;margin:0;letter-spacing:.02em;text-wrap:balance}
-  .masthead .news{font-family:var(--serif);font-weight:900;font-size:clamp(19px,5.2vw,32px);letter-spacing:.4em;padding-left:.4em;margin-top:4px;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:16px}
-  .masthead .news::before,.masthead .news::after{content:"";height:2px;width:clamp(26px,12vw,70px);background:var(--accent)}
-  .masthead .en{font-family:var(--sans);font-weight:700;font-size:clamp(12px,3vw,15px);letter-spacing:.5em;color:var(--accent);margin-top:12px;padding-left:.5em}
-  .rule-double{border:0;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);height:4px;margin:10px 0 0}
-  .dateline{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;font-family:var(--sans);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);margin:8px 0 22px}.dateline span{white-space:nowrap}.dateline .dot{color:var(--accent)}
-  .kicker{font-family:var(--sans);font-weight:700;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);text-align:center;margin-bottom:10px}
-  .headline{font-weight:900;font-size:clamp(28px,6.6vw,46px);line-height:1.12;text-align:center;margin:0 auto;max-width:18em;text-wrap:balance}
-  .byline{text-align:center;font-family:var(--sans);font-size:12px;letter-spacing:.06em;color:var(--ink-soft);margin:16px 0 4px}
-  .deck{font-weight:700;font-size:clamp(17px,3.6vw,20px);line-height:1.6;max-width:40em;margin:14px auto 4px;text-align:center;color:var(--ink)}
-  .head-rule{border:0;border-top:1px solid var(--rule);margin:22px auto 24px;max-width:120px}
-  .body{columns:2;column-gap:40px;column-rule:1px solid var(--rule);font-size:16px}.body>*{break-inside:avoid-column}.body p{margin:0 0 15px}
-  .body h2{font-weight:900;font-size:19px;line-height:1.3;margin:4px 0 10px;column-span:all;border-top:2px solid var(--ink);padding-top:10px;text-wrap:balance}.body h2 .no{color:var(--accent);font-family:var(--sans);margin-right:.5em}
-  .lead::first-letter{initial-letter:2.6;font-weight:900;color:var(--accent);margin-right:8px;-webkit-initial-letter:2.6}.body strong{font-weight:700}
-  .firsthand{background:var(--panel);border-left:4px solid var(--accent);padding:16px 18px;margin:0 0 15px;break-inside:avoid-column;column-span:all}.firsthand p{margin:0 0 12px}.firsthand p:last-child{margin:0}.firsthand .lede{font-family:var(--sans);font-weight:700;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:8px}
-  .houseview{column-span:all;margin:28px 0 0;border:2px solid var(--accent);padding:20px 22px}.houseview .lede{font-family:var(--sans);font-weight:700;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:8px}.houseview h2{font-weight:900;font-size:20px;margin:0 0 12px;border-top:0;padding-top:0;column-span:none;text-wrap:balance}.houseview p{margin:0 0 12px;font-size:15.5px}.houseview p:last-child{margin:0;color:var(--ink-soft)}
-  .faq{column-span:all;margin:28px 0 0;border:2px solid var(--ink);padding:20px 22px;background:var(--panel)}.faq h3{font-family:var(--sans);font-weight:700;font-size:13px;letter-spacing:.2em;text-transform:uppercase;margin:0 0 14px;color:var(--accent)}.faq dt{font-weight:700;font-size:16px;margin-top:14px}.faq dt:first-of-type{margin-top:0}.faq dd{margin:4px 0 0;font-size:15px;color:var(--ink-soft);line-height:1.68}
-  .sources{margin-top:26px;border-top:1px solid var(--rule);padding-top:14px;font-family:var(--sans);font-size:11.5px;color:var(--ink-soft);line-height:1.7}.sources .lede{font-weight:700;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:6px;color:var(--ink)}.sources a{color:var(--accent-soft);word-break:break-all}
-  .disclaimer{font-size:12px;color:var(--ink-soft);font-style:italic;margin-top:18px;line-height:1.7}
-  .colophon{text-align:center;margin-top:34px;padding-top:18px;border-top:3px double var(--ink);font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}.colophon b{color:var(--accent);letter-spacing:.14em}.colophon .brand{display:block;margin-top:10px;color:var(--ink);font-weight:700;font-family:var(--serif);letter-spacing:.08em;text-transform:none;font-size:13px}
-  @media(max-width:640px){.body{columns:1;column-rule:0}.body h2{column-span:none}}a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-</style>
-<link rel="stylesheet" href="/assets/generated/site-e284d01edacf.css">
+
+
 <link rel="canonical" href="https://thinkbigtw.com/library/news/rag-retrieval-quality-20261112/">
 <link rel="alternate" hreflang="zh-Hant" href="https://thinkbigtw.com/library/news/rag-retrieval-quality-20261112/">
 <link rel="alternate" hreflang="en" href="https://thinkbigtw.com/en/news/rag-retrieval-quality-20261112/">
 <link rel="alternate" hreflang="x-default" href="https://thinkbigtw.com/library/news/rag-retrieval-quality-20261112/">
 <link rel="stylesheet" href="/autolang.css">
 <script defer src="/autolang.js"></script>
-<link rel="stylesheet" href="/assets/newspaper.css?v=1231b">
-<script src="/assets/newspaper.js?v=20261226" defer></script>
-<link rel="stylesheet" href="/assets/paper.css?v=1231b"><script defer src="/assets/paper.js?v=9"></script></head>
-<body data-paper="news">
+
+
+<script defer src="/assets/paper.js?v=20270101"></script><link rel="stylesheet" href="/assets/night.css?v=20270101"></head>
+<body class="night" data-paper="news">
+
 <!-- TB:NAV:START -->
-<main><section class="paper-leaf" id="p1"><div class="edition"><div class="np-masthead" role="banner"><div class="np-masthead-inner"><div class="np-masthead-topbar"><span>Taiwan Edition &middot; thinkbigtw.com</span><span>AI Agent Integration &amp; Governance</span><span>AI@thinkbigtw.com</span></div><div class="np-masthead-title"><a href="/" aria-label="Think BIG 首頁"><img src="/assets/brand/thinkbig-light.png" width="1509" height="327" alt="Think BIG"></a></div><div class="np-masthead-bottombar"><span><strong>AI Agent Integration &amp; Governance &middot; AI Agent 導入與治理</strong></span><span class="np-issue">Vol. I</span><span class="np-date">Taipei</span></div></div></div>
-<nav id="tb-nav" class="np-nav" aria-label="主要導覽"><a class="tb-logo" href="/" aria-label="Think BIG 首頁"><img src="/assets/brand/thinkbig-light.png" width="1509" height="327" alt="Think BIG"></a><div class="tb-links"><a href="/enterprise/">企業導入</a><a href="/enterprise/departments/">AI 部門</a><a href="/pricing/personal/">個人方案</a><a href="/services/ai-visibility/">SEO / GEO</a><details class="np-more"><summary>更多</summary><div><a href="/experience/">AI 實戰體驗</a><a href="/plaza/taipei/">城市漫遊</a><a href="/library/">Library</a><a href="/enterprise/process/">導入流程</a><a href="/trust/">資安與治理</a><a href="/guides/">指南</a><a href="/portfolio/">作品集</a></div></details><a class="np-lang" href="/en/news/rag-retrieval-quality-20261112/" lang="en">EN</a></div><a class="np-nav-cta" href="/enterprise/start/">預約評估</a><details class="tb-menu"><summary>選單</summary><div class="tb-links"><a href="/enterprise/">企業導入</a><a href="/enterprise/departments/">AI 部門</a><a href="/pricing/personal/">個人方案</a><a href="/services/ai-visibility/">SEO / GEO</a><a href="/experience/">AI 實戰體驗</a><a href="/plaza/taipei/">城市漫遊</a><a href="/library/">Library</a><a href="/enterprise/process/">導入流程</a><a href="/trust/">資安與治理</a><a href="/guides/">指南</a><a href="/portfolio/">作品集</a><a class="np-lang" href="/en/news/rag-retrieval-quality-20261112/" lang="en">EN</a><a class="np-nav-cta" href="/enterprise/start/">預約評估</a></div></details></nav></div><div class="folio-line">
-<div class="np-section-bar"><div><span class="np-label-tag">News</span><span class="np-label-sub">新聞</span></div></div>
-<!-- TB:NAV:END --><header class="paper-meta"><strong>新聞</strong><time></time><b>第 1 版 / 3</b></header></div><div class="paper-copy">
+<nav id="tb-nav" class="night-nav"><a href="/">Think BIG</a><a class="np-lang" href="/en/news/rag-retrieval-quality-20261112/">English</a><details class="np-more"><summary>更多</summary><a href="/enterprise/">企業方案</a><a href="/enterprise/departments/">部門</a><a href="/pricing/personal/">個人方案</a><a href="/portfolio/">作品集</a><a href="/plaza/taipei/">城市漫遊</a><a href="/experience/">AI 實戰體驗</a><a href="/guides/">指南</a><a href="/trust/">資料安全</a><a href="/pricing/">價格</a><a href="/library/">資料庫</a><a href="/faq/">FAQ</a><a href="/book/">預約免費評估</a><a href="#tb-footer">聯絡資訊與條款</a></details></nav>
+<!-- TB:NAV:END -->
+<main><section class="paper-leaf" id="p1">
+
+<div class="paper-copy">
 <article class="sheet">
   <a class="back-link" href="/library/news/">&larr; Think BIG NEWS</a>
   <div class="topbar">
     <span>AI 導入實測手記 &middot; 第 019 期</span>
     <span>THINKBIGTW.COM</span>
   </div>
-  <header class="masthead">
-    <h1 class="np-plate-h"><img src="/assets/brand/thinkbig-light.png" width="1509" height="327" alt=""><span class="np-vh">THINK BIG</span></h1>
-    <div class="news">NEWS</div>
-    <div class="en">AI DEPLOYMENT FIELD NOTES</div>
-  </header>
-  <hr class="rule-double">
-  <div class="dateline">
-    <span>2026 年 11 月 12 日　星期四</span>
-    <span class="dot">&middot;</span>
-    <span>AI 導入實測手記</span>
-    <span class="dot">&middot;</span>
-    <span>第 019 期</span>
-  </div>
+  
   <p class="kicker">RAG &middot; 切塊 &middot; 檢索品質</p>
   <h2 class="headline">AI 查公司文件總是答非所問？——先檢查切塊與檢索，不急著換模型</h2>
   <p class="byline">Think BIG 自媒體部 &nbsp;|&nbsp; 2026 年 11 月 12 日</p>
@@ -213,7 +175,7 @@
 <p><strong>保留模型判斷的一面：</strong>找到段落後，模型仍可能沒有正確使用。2023 年原始研究〈Lost in the Middle〉在指定的多文件問答與鍵值檢索任務中，觀察到相關資訊放在長上下文不同位置，表現會改變。[4] 這不代表所有新模型都有同樣結果，但提醒我們不能只用「塞更多資料」當通用答案。</p>
 <p>兩種方向可以放進同一份測試：先判定該找到的證據有沒有被找回，再判定模型有沒有忠實回答。若文件本身就互相矛盾，則先交由文件負責人確認，而不是請模型替公司決定哪份規定有效。</p>
 <p>我們建議在測試表再加一欄「怎樣算答錯」：漏掉例外、把舊版當現行、引用別份文件，分開記錄。這是為了讓文件維護者與工程人員看同一題時有共同判準，不會一個只看文字流暢、另一個只看檢索分數。</p>
-</div></article></div><a class="paper-exit" rel="prev" href="/library/news/pin-versions-ai-tools-20261108/">← 上一篇</a><a class="paper-notice" href="#p3">來源與免責 · → 轉第 3 版</a><a class="next" href="#p2">→ 轉第 2 版</a></section><section class="paper-leaf" id="p2"><header class="paper-meta"><strong>新聞</strong><time></time><b>第 2 版 / 3</b></header><div class="paper-copy"><article data-paper-fragment="" class="sheet"><div data-paper-fragment="" class="body"><p>題組也要保留原始問法。若每次測試前都先把口語問題改寫成文件標題，就可能把原本要驗證的用語落差藏起來。我們建議同時保留原問句與改寫版本，分別記錄檢索結果，再決定是否採用查詢改寫。</p>
+</div></article></div><a class="paper-exit" rel="prev" href="/library/news/pin-versions-ai-tools-20261108/">← 上一篇</a></section><section class="paper-leaf" id="p2"><div class="paper-copy"><article data-paper-fragment="" class="sheet"><div data-paper-fragment="" class="body"><p>題組也要保留原始問法。若每次測試前都先把口語問題改寫成文件標題，就可能把原本要驗證的用語落差藏起來。我們建議同時保留原問句與改寫版本，分別記錄檢索結果，再決定是否採用查詢改寫。</p>
 <section class="firsthand">
 <span class="lede">第一手心得</span>
 <h2 style="column-span:none;border-top:0;padding-top:0;margin-top:0">三、我們實際做的時候的心得</h2>
@@ -223,7 +185,7 @@
 <p><strong>3. 同一件事可能有兩個版本。</strong>新舊文件同時被找到，會讓回答依據混在一起。我們的做法是把舊版下架，或標明版本，讓文件的有效狀態能被檢查。</p>
 <p><strong>4. 真實問題與標準答案要一起留。</strong>我們會建立題組測試，也留意口語提問與正式名詞之間的落差。題目不是只寫文件標題，而是整理實際會怎麼問，才看得到檢索有沒有接上用語。</p>
 </section>
-</div></article></div><a class="next" href="#p3">→ 轉第 3 版</a></section><section class="paper-leaf" id="p3"><header class="paper-meta"><strong>新聞</strong><time></time><b>第 3 版 / 3</b></header><div class="paper-copy"><article data-paper-fragment="" class="sheet"><div data-paper-fragment="" class="body"><h2><span class="no">四</span>我們的建議：用同一組題目，逐項排查</h2>
+</div></article></div></section><section class="paper-leaf" id="p3"><div class="paper-copy"><article data-paper-fragment="" class="sheet"><div data-paper-fragment="" class="body"><h2><span class="no">四</span>我們的建議：用同一組題目，逐項排查</h2>
 <p><strong>1. 抽查轉出的文字。</strong>挑表格、掃描頁與有例外條件的段落，對照原檔。把欄位標題與數值是否仍對得上列為檢查點；若前處理錯了，先修內容，再重建索引。</p>
 <p><strong>2. 建題目與證據表。</strong>每題記下預期答案、可支持的文件及段落，另外放入找不到答案、文件過期與用語不同的題目。檢索評估需要清楚的相關性依據。[3]</p>
 <p><strong>3. 一次改一類設定。</strong>固定模型與題組，再比較分段、重疊或查詢方式。保留每次找回的段落，避免答案變好卻不知道是哪項變動造成；參數應依自己的內容驗證。[2][3]</p>
@@ -265,8 +227,21 @@
     <span class="brand">Think BIG, Make it Real!　大想成業有限公司</span>
   </div>
 </article>
-</div><footer id="tb-footer"><div><a class="tb-f-logo" href="/" aria-label="Think BIG 首頁"><img src="/assets/brand/thinkbig-dark.png" width="1509" height="327" alt="Think BIG"></a><p>企業 AI Agent 導入與治理。<br>雲端 AI 團隊・地端部署・流程整合・年度維運</p><div class="tb-f-social"><a href="https://www.instagram.com/think_big_ai/" target="_blank" rel="noopener" aria-label="Instagram @think_big_ai"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a><a href="https://lin.ee/n5KW430" target="_blank" rel="noopener noreferrer" aria-label="LINE 官方帳號"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg></a><a href="https://www.youtube.com/@think_big_ai_tw" target="_blank" rel="noopener noreferrer" aria-label="YouTube @think_big_ai_tw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg></a></div></div><div class="tb-f-links"><a href="/enterprise/">企業導入</a><a href="/enterprise/departments/">AI 部門</a><a href="/pricing/personal/">個人方案</a><a href="/guides/">指南</a><a href="/services/ai-visibility/">SEO／AEO／GEO</a><a href="/portfolio/">作品集</a><a href="/experience/">AI 實戰體驗</a><a href="/plaza/taipei/">城市漫遊</a><a href="/library/">Library</a><i class="tb-f-break" aria-hidden="true"></i><a href="/enterprise/process/">導入流程</a><a href="/trust/">資安與治理</a><a href="/book/">我想了解，請與我聯絡</a><a href="https://lin.ee/n5KW430" target="_blank" rel="noopener noreferrer">LINE 洽詢 ↗</a></div><div class="tb-copy"><span>© 2026 Think BIG・台灣<br>大想成業有限公司 Think BIG Make it Real CO., LTD.｜統一編號 62136066<br>營業所：臺中市南區五權南路 167 號地下一層之 6｜<a href="tel:+886908898903">0908-898-903</a>｜AI@thinkbigtw.com</span><div class="tb-legal"><a href="/about/">關於 Think BIG</a><a href="/guides/glossary/">術語表</a><a href="/privacy.html">隱私權政策</a><a href="#cookie-settings">Cookie 設定</a><a href="/terms.html">服務條款</a><a href="/refund.html">退款政策</a><a href="/contact/">聯絡我們</a><a href="/faq/">常見問題</a><a href="/en/news/rag-retrieval-quality-20261112/" lang="en">English</a></div></div></footer><a class="paper-exit" rel="next" href="/library/news/review-ai-generated-code-20261126/">下一篇 →</a></section></main><nav id="folio" aria-label="版次"><button type="button" aria-label="上一版">←</button><a href="#p1">1</a><a href="#p2">2</a><a href="#p3">3</a><button type="button" aria-label="下一版">→</button><button type="button" class="paper-all">全文</button></nav><script src="/nav.js?v=1231" defer></script><!-- TB:FOOTER:START -->
+</div><footer id="tb-footer"><div><a aria-label="Think BIG 首頁" class="tb-f-logo" href="/">Think BIG</a><p>替公司安裝 AI 助理。<br/>雲端 AI 團隊・公司設備安裝・流程整合・年度維運</p><div class="tb-f-social">
+<a aria-label="Instagram" href="https://www.instagram.com/think_big_ai/" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><rect height="20" rx="5" width="20" x="2" y="2"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
+</a>
+<a aria-label="YouTube" href="https://www.youtube.com/@think_big_ai_tw" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"></path><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"></polygon></svg>
+</a>
+<a aria-label="LINE" href="https://lin.ee/n5KW430" onclick="gtag('event','click_line',{cta_id:'footer_social',page_section:'footer'});gtag('event','line_click',{cta_id:'footer_social',page_section:'footer'})" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" viewbox="0 0 32 32"><path d="M16 2C8 2 1 7 1 14s6 11 13 12l-1 5c6-3 18-10 18-17S24 2 16 2Z" fill="currentColor"></path><text fill="white" font-size="10" font-weight="bold" x="4" y="18">LINE</text></svg>
+</a>
+<a aria-label="Threads" href="https://www.threads.net/@think_big_ai" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="M19 8C18 4 15 2 11 2C5 2 2 6 2 12s3 10 9 10c5 0 9-3 9-7s-4-5-8-5c-6 0-6 7-1 7 4 0 5-4 5-7s-2-4-5-4q-2 0-4 2"></path></svg>
+</a>
+</div></div><div class="tb-f-links"><a href="/enterprise/process/">導入步驟</a><a href="/enterprise/fde/">現場服務</a><a href="/enterprise/">企業</a><a href="/enterprise/departments/">部門</a><a href="/pricing/personal/">個人</a><a href="/guides/">指南</a><a href="/services/ai-visibility/">搜尋曝光</a><a href="/portfolio/">作品集</a><a href="/experience/">AI 實戰體驗</a><a href="/plaza/taipei/">城市漫遊</a><a href="/library/">Library</a><i aria-hidden="true" class="tb-f-break"></i><a href="/enterprise/process/">導入流程</a><a href="/trust/">資料安全</a><a href="/book/">我想了解，請與我聯絡</a><a href="https://lin.ee/n5KW430" rel="noopener noreferrer" target="_blank">LINE 洽詢 ↗</a><a href="mailto:AI@thinkbigtw.com">AI@thinkbigtw.com</a></div><div class="tb-copy"><span>© 2026 Think BIG・台灣<br/>大想成業有限公司 Think BIG Make it Real CO., LTD.｜統一編號 62136066<br/>營業所：臺中市南區五權南路 167 號地下一層之 6｜<a href="tel:+886908898903">0908-898-903</a>｜AI@thinkbigtw.com</span><div class="tb-legal"><a href="/about/">關於 Think BIG</a><a href="/guides/glossary/">術語表</a><a href="/privacy.html">隱私權政策</a><a href="#cookie-settings">Cookie 設定</a><a href="/terms.html">服務條款</a><a href="/refund.html">退款政策</a><a href="/contact/">聯絡我們</a><a href="/faq/">常見問題</a><a href="/en/" lang="en">English</a></div></div></footer><a class="paper-exit" rel="next" href="/library/news/review-ai-generated-code-20261126/">下一篇 →</a></section></main><!-- TB:FOOTER:START -->
 
 <!-- TB:FOOTER:END -->
-</body>
+<script defer src="/ask-ai.js?v=20270101"></script></body>
 </html>

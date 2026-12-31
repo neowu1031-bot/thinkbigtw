@@ -116,6 +116,7 @@ header{
   .feed{padding-bottom:130px}
 }
 </style>
+<style>.live span,.stats span,.day span,.mtime,.as,.hsub {font-size:13px!important}</style>
 </head>
 <body>
 <canvas id="matrix-rain" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0.09;" aria-hidden="true"></canvas>
@@ -320,5 +321,5 @@ document.addEventListener("visibilitychange", () => {
   else { refresh(false); timer = setInterval(() => { refresh(false); loadThreads(); }, 5000); }
 });
 </script>
-</body>
+<script defer src="/ask-ai.js?v=20270101"></script></body>
 </html>

@@ -37,91 +37,7 @@
 
 <noscript></noscript>
 
-<style>
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-:root{
-  --red:#e8422a;
-  --bg:#ffffff;
-  --ink:#1a1a1a;
-  --gray:#f5f5f5;
-  --gray2:#ebebeb;
-  --muted:#666;
-  --mono:'Azeret Mono',ui-monospace,monospace;
-  --tc:'Noto Sans TC',sans-serif;
-}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:var(--tc);-webkit-font-smoothing:antialiased;min-height:100vh;padding-top:54px}
-h1{font-family:var(--tc);font-weight:900;font-size:clamp(28px,4vw,52px);line-height:1.18;letter-spacing:-0.5px;color:var(--ink)}
-h2{font-family:var(--tc);font-weight:700;font-size:clamp(22px,3vw,36px);line-height:1.25;color:var(--ink);margin-bottom:24px}
-h3{font-family:var(--tc);font-weight:700;font-size:18px;color:var(--ink);margin-bottom:8px}
-p{line-height:1.75;color:var(--muted)}
-a{color:var(--red);text-decoration:none}
-@media (hover:hover) and (pointer:fine){a:hover{text-decoration:underline}}
-.container{max-width:1160px;margin:0 auto;padding:0 clamp(20px,5vw,60px)}
-section{padding:72px 0}
-.crumb{font-family:var(--mono);font-size:11px;letter-spacing:1px;color:var(--muted);margin-bottom:18px}
-.crumb a{color:var(--muted)}
-.crumb span{color:var(--ink)}
-.track-tag{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--red);border:1.5px solid var(--red);border-radius:4px;padding:4px 10px;margin-bottom:20px}
-.s-hero{padding:56px 0 48px}
-.s-hero .lead{font-size:17px;line-height:1.8;color:#444;margin-top:16px;max-width:760px}
-/* doors */
-.s-doors{background:var(--gray)}
-.door-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.door{background:#fff;border:2px solid var(--gray2);border-radius:16px;padding:28px 28px 26px;display:flex;flex-direction:column;gap:12px}
-.door.personal{border-color:var(--red)}
-.door .door-label{font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
-.door.personal .door-label{color:var(--red)}
-.door h3{font-size:24px;margin:0}
-.door .who{font-size:15px;color:var(--ink);line-height:1.7}
-.door .band{font-family:var(--mono);font-size:13px;color:var(--ink);background:var(--gray);border-radius:8px;padding:10px 12px;line-height:1.6}
-.door ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:6px}
-.door ul li{font-size:14px;line-height:1.6;color:var(--ink);display:flex;gap:8px;align-items:flex-start}
-.door ul li::before{content:'·';color:var(--red);flex-shrink:0}
-.cta-btn{display:inline-block;background:var(--red);color:#fff;font-family:var(--tc);font-weight:700;font-size:15px;padding:13px 26px;border-radius:10px;text-decoration:none;transition:background .2s,transform .15s;letter-spacing:0.3px;align-self:flex-start;margin-top:auto}
-@media (hover:hover) and (pointer:fine){.cta-btn:hover{background:#c73821;transform:translateY(-1px);text-decoration:none}}
-.cta-btn.contact-btn{background:var(--ink);color:#fff}
-@media (hover:hover) and (pointer:fine){.cta-btn.contact-btn:hover{background:#333}}
-/* picker */
-.picker{background:#fff;border:1.5px solid var(--gray2);border-radius:16px;padding:28px}
-.picker fieldset{border:0;padding:0;margin:0 0 18px}
-.picker legend{font-weight:700;font-size:16px;color:var(--ink);margin-bottom:10px;line-height:1.5}
-.picker .opts{display:flex;flex-wrap:wrap;gap:10px}
-.picker label{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--gray2);border-radius:999px;padding:8px 16px;font-size:14px;color:var(--ink);cursor:pointer;background:#fff}
-.picker label:has(input:checked){border-color:var(--red);background:#fff4f2}
-.picker input{accent-color:var(--red)}
-.picker .result{margin-top:8px;padding:14px 18px;background:var(--gray);border-left:4px solid var(--red);border-radius:0 8px 8px 0;font-size:15px;color:var(--ink);line-height:1.7}
-.picker .result a{font-weight:700}
-/* overview */
-.ov-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.ov-col h3{font-size:16px;font-family:var(--mono);letter-spacing:1px;color:var(--muted);margin-bottom:12px}
-.ov-list{list-style:none;padding:0;display:flex;flex-direction:column;gap:10px}
-.ov-list li{border:1.5px solid var(--gray2);border-radius:10px;padding:12px 16px;display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-size:15px}
-.ov-list li .nm{color:var(--ink);font-weight:700}
-.ov-list li .nm small{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-top:2px}
-.ov-list li .pr{font-family:var(--mono);font-size:13px;color:var(--ink);white-space:nowrap;text-align:right}
-/* lead card */
-.lead-card{background:var(--ink);color:#fff;border-radius:16px;padding:32px 34px;display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:center}
-.lead-card h2{color:#fff;margin-bottom:10px;font-size:clamp(20px,2.4vw,28px)}
-.lead-card p{color:rgba(255,255,255,0.78);font-size:15px}
-.lead-card .anchor{font-family:var(--mono);font-size:13px;line-height:1.8;color:#fff;background:rgba(255,255,255,0.08);border-radius:10px;padding:14px 16px}
-.lead-card .anchor b{color:#ffb3a7}
-/* addons */
-.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
-table.addons{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
-table.addons th,table.addons td{border:1px solid var(--gray2);padding:11px 14px;text-align:left;vertical-align:top;line-height:1.6}
-table.addons th{background:var(--gray);font-family:var(--mono);font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
-table.addons td:first-child{font-weight:700;color:var(--ink)}
-.self-list{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px;margin-top:14px}
-.self-list li{font-size:14px;line-height:1.7;color:var(--ink);display:flex;gap:10px;align-items:flex-start}
-.self-list li::before{content:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24'%3E%3Cpolyline points='20 6 9 17 4 12' stroke='%23e8422a' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");color:var(--red);font-weight:700;flex-shrink:0}
-.note{font-size:12px;color:#999;line-height:1.65;margin-top:16px}
-@media(max-width:768px){
-  section{padding:52px 0}
-  .door-grid,.ov-grid,.lead-card{grid-template-columns:1fr}
-  .s-hero{padding:40px 0 36px}
-}
-</style>
+
 
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -246,145 +162,93 @@ table.addons td:first-child{font-weight:700;color:var(--ink)}
 
 
 
-<link rel="stylesheet" href="/assets/generated/site-b26ccd4f3e24.css">
+
 <link rel="canonical" href="https://thinkbigtw.com/pricing/">
 <link rel="alternate" hreflang="zh-Hant" href="https://thinkbigtw.com/pricing/">
 <link rel="alternate" hreflang="en" href="https://thinkbigtw.com/en/pricing/">
 <link rel="alternate" hreflang="x-default" href="https://thinkbigtw.com/pricing/">
 <link rel="stylesheet" href="/autolang.css">
 <script defer src="/autolang.js"></script>
-<link rel="stylesheet" href="/assets/newspaper.css?v=1231b">
-<script src="/assets/newspaper.js?v=20261226" defer></script>
-<link rel="stylesheet" href="/assets/paper.css?v=1231b"><script defer src="/assets/paper.js?v=9"></script></head>
-<body data-paper="pricing" class="enterprise-catalog pricing-directory">
-<!-- TB:NAV:START -->
-<main id="main"><section class="paper-leaf" id="p1"><div class="edition"><div class="np-masthead" role="banner"><div class="np-masthead-inner"><div class="np-masthead-topbar"><span>Taiwan Edition &middot; thinkbigtw.com</span><span>AI Agent Integration &amp; Governance</span><span>AI@thinkbigtw.com</span></div><div class="np-masthead-title"><a href="/" aria-label="Think BIG 首頁"><img src="/assets/brand/thinkbig-light.png" width="1509" height="327" alt="Think BIG"></a></div><div class="np-masthead-bottombar"><span><strong>AI Agent Integration &amp; Governance &middot; AI Agent 導入與治理</strong></span><span class="np-issue">Vol. I</span><span class="np-date">Taipei</span></div></div></div>
-<nav id="tb-nav" class="np-nav" aria-label="主要導覽"><a class="tb-logo" href="/" aria-label="Think BIG 首頁"><img src="/assets/brand/thinkbig-light.png" width="1509" height="327" alt="Think BIG"></a><div class="tb-links"><a href="/enterprise/">企業導入</a><a href="/enterprise/departments/">AI 部門</a><a href="/pricing/personal/">個人方案</a><a href="/services/ai-visibility/">SEO / GEO</a><details class="np-more"><summary>更多</summary><div><a href="/experience/">AI 實戰體驗</a><a href="/plaza/taipei/">城市漫遊</a><a href="/library/">Library</a><a href="/enterprise/process/">導入流程</a><a href="/trust/">資安與治理</a><a href="/guides/">指南</a><a href="/portfolio/">作品集</a></div></details><a class="np-lang" href="/en/pricing/" lang="en">EN</a></div><a class="np-nav-cta" href="/enterprise/start/">預約評估</a><details class="tb-menu"><summary>選單</summary><div class="tb-links"><a href="/enterprise/">企業導入</a><a href="/enterprise/departments/">AI 部門</a><a href="/pricing/personal/">個人方案</a><a href="/services/ai-visibility/">SEO / GEO</a><a href="/experience/">AI 實戰體驗</a><a href="/plaza/taipei/">城市漫遊</a><a href="/library/">Library</a><a href="/enterprise/process/">導入流程</a><a href="/trust/">資安與治理</a><a href="/guides/">指南</a><a href="/portfolio/">作品集</a><a class="np-lang" href="/en/pricing/" lang="en">EN</a><a class="np-nav-cta" href="/enterprise/start/">預約評估</a></div></details></nav></div><div class="folio-line">
-<div class="np-section-bar"><div><span class="np-label-tag">Plans</span><span class="np-label-sub">方案與價格</span></div></div>
-<!-- TB:NAV:END --><header class="paper-meta"><strong>Think BIG · 分類廣告</strong><time></time><b>第 1 版 / 3</b></header></div><div class="paper-copy"><script defer="" src="/nav.js?v=1231"></script>
-<section class="s-hero">
-<div class="container tb-hero-copy" data-no-reveal="">
-<nav aria-label="breadcrumb" class="crumb"><a href="/">首頁</a> › <span>方案與價格</span></nav>
-<span class="track-tag">方案與價格</span>
-<h1>先從公司的工作，選導入方<span class="title-tail">式<span class="punct">。</span></span></h1><p class="tb-definition">Think BIG（大想成業有限公司）是總部位於台灣、服務全球的企業 AI Agent 導入商，以 Think BIG FRAME（我們的四階段導入方法：評估、建置、驗證、維運）方法論協助企業把 AI Agent 部署在公司設備，或公司自己的雲端 AI 平台；地端搭建含一年維運，雲端 AI 團隊的每月維護由你在驗收後決定要不要辦；我們用遠端前線部署工程師（Forward Deployed Engineer，FDE）的做法：從聽懂需求、建置知識庫與 AI Agent，到上線和約定的維護，都由 AI 工具執行、具名負責人負責；另有個人 AI 助理安裝方案。</p><p class="tb-definition-note">搭建過程中，我們會以人工與 AI 交互除錯，過程會用到雲端 AI 工具。雲端模型或外部服務會收到相關請求，須確認模型、外連限制與功能。</p>
 
-</div>
-</section>
-<section class="s-doors" id="doors">
-<div class="container">
-<h2>企業導入優先，個人方案另有專區。</h2>
-<div class="door-grid"><article class="door enterprise">
-<p class="door-label">企業導入</p>
-<h3>企業使用</h3>
-<p class="who">有員工、要多部門同時用、需要部門分權，或需要合約 SLA 的公司。公司方案依需求報價（不含硬體），走需求訪談＋合約制。</p>
-<p class="band">依需求訪談報價 · 本地或雲端</p>
-<ul>
-<li>雲端輔助版：低門檻、多部門快速用起來</li>
-<li>地端版：模型在公司主機上執行</li>
-<li>導入流程：需求訪談 → 報價 → 合約 → 部署</li>
+
+<script defer src="/assets/paper.js?v=20270101"></script><link rel="stylesheet" href="/assets/night.css?v=20270101"></head>
+<body data-edition="7" data-paper="pricing" class="night enterprise-catalog pricing-directory">
+
+<!-- TB:NAV:START -->
+<nav id="tb-nav" class="night-nav"><a href="/">Think BIG</a><a class="np-lang" href="/en/pricing/">English</a><details class="np-more"><summary>更多</summary><a href="/enterprise/">企業方案</a><a href="/enterprise/departments/">部門</a><a href="/pricing/personal/">個人方案</a><a href="/portfolio/">作品集</a><a href="/plaza/taipei/">城市漫遊</a><a href="/experience/">AI 實戰體驗</a><a href="/guides/">指南</a><a href="/trust/">資料安全</a><a href="/pricing/">價格</a><a href="/library/">資料庫</a><a href="/faq/">FAQ</a><a href="/book/">預約免費評估</a><a href="#tb-footer">聯絡資訊與條款</a></details></nav>
+<!-- TB:NAV:END -->
+<main id="main" class="paper"><span id="p1"></span><header class="plans-intro"><img class="night-cover" src="/assets/home/cards/ent-plan.webp" alt=""><small class="cover-note">畫面由 AI 生成</small><h1>選擇 AI 方案</h1></header><div class="door-grid" id="doors"><article class="sheet">
+
+<h2>公司<br/>依需求報價</h2>
+<p class="who">適合有員工、需要多部門共用、分開權限或在合約中約定服務水準的公司。公司方案依需求報價（不含硬體），走需求訪談＋合約制。</p>
+<div class="ov-col">
+<h3><a href="/enterprise/">企業方案</a></h3>
+<ul class="ov-list">
+<li><span class="nm">雲端輔助版</span><span class="pr">依訪談報價</span><small>使用雲端服務，依合約辦理</small></li>
+<li><span class="nm">地端版</span><span class="pr">依訪談報價</span><small>在公司設備上安裝，外部服務仍會連出，依合約辦理</small></li>
 </ul>
-<a class="cta-btn contact-btn" href="/pricing/enterprise/">預約訪談 →</a>
-<a class="cta-btn contact-btn" href="/book/" style="margin-top:8px;">我想了解，請與我聯絡 →</a>
-</article>
-<article class="door personal">
-<p class="door-label">個人方案專區</p>
-<h3>個人使用</h3>
-<p class="who">一個人在用：一人公司、自由工作者、個人副業，或公司主管想先給自己裝一套。把 AI 模型裝在自己的電腦上，電腦規格不夠可改搭雲端大模型，同方案、同價格。</p>
-<p class="band">NT$7,840 起 · 加 LINE 洽詢下單</p>
-<ul>
-<li>個人方案 1｜單 Agent 搭建：以 OpenClaw 為主（另可選 Hermes），完整技能包，支援 7 天</li>
-<li>個人方案 2｜雙 Agent：OpenClaw＋Hermes 協作，遠端安裝＋教學影片＋安裝後 7 天技術諮詢</li>
-<li>個人方案 3｜年約：專屬工程師顧一整年，48 小時故障修復</li>
-</ul>
-<a class="cta-btn" href="/pricing/personal/">進去選 →</a>
-</article>
 </div>
-</div>
-</section>
-</div><a class="paper-exit" rel="prev" href="/pricing/enterprise/">← 上一欄</a><a class="paper-notice" href="#p3">價格與說明 · → 轉第 3 版</a><a class="next" href="#p2">→ 轉第 2 版</a></section><section class="paper-leaf" id="p2"><header class="paper-meta"><strong>Think BIG · 分類廣告</strong><time></time><b>第 2 版 / 3</b></header><div class="paper-copy"><section id="pick">
+<a class="cta-btn contact-btn" href="/enterprise/">看企業方案 →</a></article>
+<article class="sheet">
+
+<h2>個人<br/>NT$7,840 起</h2>
+<p class="who">把 AI 模型裝在自己的電腦上，電腦規格不夠可改搭雲端大模型，同方案、同價格。</p><p>單 Agent 含完整技能包。年約含專屬工程師顧一整年，48 小時故障修復。</p>
+<p class="band">加 LINE 洽詢下單</p>
+<a class="cta-btn" href="/pricing/personal/">看個人方案</a>
+</article>
+</div><details><summary>比較方案</summary><section id="overview">
 <div class="container">
-<h2>不確定走哪扇門？三題幫你選</h2>
+<h3><a href="/pricing/personal/">個人方案比較</a></h3><div class="price-grid"><article class="price-card"><h3>個人方案 1｜單 Agent 搭建</h3><span class="pr">NT$7,840</span><p>適合第一次使用 AI 助理的人。</p><small>以 OpenClaw 為主（另可選 Hermes）· 支援 7 天</small><a class="cta-btn" href="/pricing/personal/#tier1">看方案內容</a></article><article class="price-card"><h3>個人方案 2｜雙 Agent</h3><span class="pr">NT$17,920</span><p>適合要讓兩個助理分工的人。</p><small><a href="/dual-agent/">OpenClaw＋Hermes</a> · 記憶互通 · 協作會議室 · 遠端安裝＋教學影片＋安裝後 7 天技術諮詢</small><a class="cta-btn" href="/pricing/personal/#tier2">看方案內容</a></article><article class="price-card"><h3>個人方案 3｜年約</h3><p class="pr">尊榮年約（單 Agent）<br/>首年 NT$39,910／續約 NT$35,910</p><p class="pr">旗艦年約（雙 Agent）<br/>首年 NT$48,010／續約 NT$43,010</p><p>適合需要專人維護的人。年約含一年維護：發現即修復、48 小時故障修復、每週維護。流程是先訪談、確認做得到再下單。</p><a class="cta-btn" href="/pricing/personal/#tier3">看年約方案 →</a></article></div>
+</div>
+<p class="tb-definition-note">搭建過程中，我們會以人工與 AI 交互除錯，過程會用到雲端 AI 工具。雲端模型或外部服務會收到相關請求，須確認模型、外連限制與功能。</p></section></details><section class="paper-leaf" id="p2"><div class="paper-copy"><section id="pick">
+<div class="container">
+<h2>三題幫你選方案</h2>
 <form class="picker" id="door-picker" onsubmit="return false">
 <fieldset>
 <legend>1. 用的人只有你一個嗎？</legend>
 <div class="opts">
-<label><input name="q1" type="radio" value="personal"/> 是，只有我（→ 個人使用）</label>
-<label><input name="q1" type="radio" value="enterprise"/> 不是，還有同事要一起用（→ 企業使用）</label>
+<label><input name="q1" type="radio" value="personal"/> 是，只有我</label>
+<label><input name="q1" type="radio" value="enterprise"/> 不是，還有同事要一起用</label>
 </div>
 </fieldset>
 <fieldset>
 <legend>2. 資料能不能放在你自己的電腦跑？</legend>
 <div class="opts">
-<label><input name="q2" type="radio" value="personal"/> 能（→ 個人使用）</label>
-<label><input name="q2" type="radio" value="enterprise"/> 需評估企業環境（→ 企業使用）</label>
+<label><input name="q2" type="radio" value="personal"/> 能</label>
+<label><input name="q2" type="radio" value="enterprise"/> 需評估企業環境</label>
 </div>
 </fieldset>
 <fieldset>
-<legend>3. 需要簽合約、要 SLA 嗎？</legend>
+<legend>3. 需要簽合約、約定服務時間嗎？</legend>
 <div class="opts">
-<label><input name="q3" type="radio" value="personal"/> 不用（→ 個人使用）</label>
-<label><input name="q3" type="radio" value="enterprise"/> 要（→ 企業使用）</label>
+<label><input name="q3" type="radio" value="personal"/> 不用</label>
+<label><input name="q3" type="radio" value="enterprise"/> 要</label>
 </div>
 </fieldset>
-<p aria-live="polite" class="result" id="door-result">三題都答完，這裡會告訴你該走哪扇門。</p>
+<p aria-live="polite" class="result" id="door-result">三題都答完，這裡會告訴你適合哪個方案。</p>
 </form>
 </div>
 </section>
 <section class="s-doors" id="lead">
 <div class="container">
-<div class="lead-card">
-<div>
-<h2>個人方案 3｜年約與維護</h2>
-<p>裝好一個月就晾著、壞了沒人理，是 AI 助理最常見的死法。年約把「有人顧一整年」內建進去：發現即修復、48 小時故障修復、每週維護。兩個年約方案：尊榮年約（單 Agent）首年 NT$39,910／續約 NT$35,910，旗艦年約（雙 Agent）首年 NT$48,010／續約 NT$43,010。流程是先訪談、確認做得到再下單。</p>
-<p style="margin-top:14px"><a class="cta-btn" href="/pricing/personal/#tier3">看年約方案 →</a></p>
-</div>
-<div class="anchor">
-<b>個人年約維護</b><br/>
-        依你的工作需要選擇<br/>
-        年約方案，全年有工程師顧<br/><br/>
-        本地版不另收模型費；雲端版模型費另計<br/>
-        確認包含項目與維護範圍
-      </div>
-</div>
 </div>
 </section>
-</div><a class="next" href="#p3">→ 轉第 3 版</a></section><section class="paper-leaf" id="p3"><header class="paper-meta"><strong>Think BIG · 分類廣告</strong><time></time><b>第 3 版 / 3</b></header><div class="paper-copy"><section id="overview">
-<div class="container">
-<h2>全部方案一眼看</h2>
-<p style="margin-bottom:24px">這裡只列名字與價格；欄位比較請進各扇門看比較表。</p>
-<div class="ov-grid"><div class="ov-col">
-<h3>企業使用 → <a href="/pricing/enterprise/">看方案</a></h3>
-<ul class="ov-list">
-<li><span class="nm">雲端輔助版<small>企業雲端大模型 API 部署 · 依合約</small></span><span class="pr">依訪談報價</span></li>
-<li><span class="nm">地端版<small>本地部署 · 外部服務仍會連出 · 依合約</small></span><span class="pr">依訪談報價</span></li>
-</ul>
-</div>
-<div class="ov-col">
-<h3>個人使用 → <a href="/pricing/personal/">看比較表</a></h3>
-<ul class="ov-list">
-<li><span class="nm">個人方案 1｜單 Agent 搭建<small>以 OpenClaw 為主（另可選 Hermes）· 支援 7 天</small></span><span class="pr">NT$7,840</span></li>
-<li><span class="nm">個人方案 2｜雙 Agent<small><a href="/dual-agent/">OpenClaw＋Hermes</a> · 記憶互通 · 協作會議室 · 遠端安裝＋教學影片＋安裝後 7 天技術諮詢</small></span><span class="pr">NT$17,920</span></li>
-<li><span class="nm">個人方案 3｜年約<small>單 Agent／雙 Agent · 顧一整年</small></span><span class="pr">尊榮 NT$39,910／旗艦 NT$48,010</span></li>
-</ul>
-</div>
-</div>
-</div>
-</section>
+</div></section><section class="paper-leaf" id="p3"><div class="paper-copy">
 <section class="s-doors" id="addons">
-<div class="container">
-<h2>加購區（掛在個人門下，不算方案階梯）</h2>
+<p>本地版不另收模型費；雲端版模型費另計</p><details><summary>看加購與自理事項</summary><div class="container">
+<h2>個人方案加購與自理事項</h2>
 <div class="tbl-wrap">
 <table class="addons">
 <thead><tr><th scope="col">品項</th><th scope="col">價格</th><th scope="col">給誰／規則</th><th scope="col">去哪買</th></tr></thead>
 <tbody>
-<tr><td>技能包 10／20／40 組</td><td>依需求報價</td><td>已裝 OpenClaw 或 Hermes 的人，加裝技能不加月費；先談需求再下單</td><td><a href="/skill-pack/">技能包頁</a></td></tr>
-<tr><td>技能包 120 組</td><td>依需求報價</td><td>技能包頂規檔，OpenClaw 或 Hermes 擇一；不含協作會議室與 coding agent 串接</td><td><a href="/skill-pack/">技能包頁</a></td></tr>
-<tr><td>系統健檢故障修復</td><td>依需求報價</td><td>非年約客（個人方案 1／2）的售後維護；年約客已內含維運</td><td><a href="https://lin.ee/n5KW430" target="_blank" rel="noopener noreferrer">LINE 詢問</a></td></tr>
-<tr><td>OpenClaw 卸載服務</td><td>依需求報價</td><td>售後</td><td><a href="https://lin.ee/n5KW430" target="_blank" rel="noopener noreferrer">LINE 詢問</a></td></tr>
+<tr><td data-label="品項">技能包 10／20／40 組</td><td data-label="價格">依需求報價</td><td data-label="給誰／規則">已裝 OpenClaw 或 Hermes 的人，加裝技能不加月費；先談需求再下單</td><td data-label="去哪買"><a href="/skill-pack/">技能包頁</a></td></tr>
+<tr><td data-label="品項">技能包 120 組</td><td data-label="價格">依需求報價</td><td data-label="給誰／規則">技能包頂規檔，OpenClaw 或 Hermes 擇一；不含協作會議室與 coding agent 串接</td><td data-label="去哪買"><a href="/skill-pack/">技能包頁</a></td></tr>
+<tr><td data-label="品項">系統健檢故障修復</td><td data-label="價格">依需求報價</td><td data-label="給誰／規則">非年約客（個人方案 1／2）的售後維護；年約客已內含維運</td><td data-label="去哪買"><a href="https://lin.ee/n5KW430" rel="noopener noreferrer" target="_blank">LINE 詢問</a></td></tr>
+<tr><td data-label="品項">OpenClaw 卸載服務</td><td data-label="價格">依需求報價</td><td data-label="給誰／規則">售後</td><td data-label="去哪買"><a href="https://lin.ee/n5KW430" rel="noopener noreferrer" target="_blank">LINE 詢問</a></td></tr>
 </tbody>
 </table>
 </div>
-<h3 style="margin-top:32px">客戶自理事項（所有個人方案共通）</h3>
+<h3>客戶自理事項（所有個人方案共通）</h3>
 <ul class="self-list">
 <li>本地版模型運算不另收用量費；改搭雲端大模型時，API Key 由你本人申請（我方引導、不代辦），模型使用費依用量向模型廠商計費</li>
 <li>LINE 僅支援官方帳號（Messaging API），個人帳號不可</li>
@@ -393,9 +257,29 @@ table.addons td:first-child{font-weight:700;color:var(--ink)}
 <li>安裝方式：AnyDesk／DeskIn 遠端連線；若因我方技術問題無法完成安裝，全額退費</li>
 </ul>
 <p class="note">※ 價格為我方服務費，不含第三方 AI 模型用量費。公司方案依需求訪談報價。</p>
-</div>
+</div></details>
 </section>
-<script>
+
+</div></section><section class="s-hero">
+<div class="container tb-hero-copy" data-no-reveal="">
+<nav aria-label="breadcrumb" class="crumb"><a href="/">首頁</a> › <span>方案與價格</span></nav>
+<span class="track-tag">方案與價格</span>
+<details><summary>了解我們</summary><p class="tb-definition">Think BIG（大想成業有限公司）是總部位於台灣、服務全球的企業 AI Agent 導入商，以 Think BIG FRAME（我們的四階段導入方法：評估、建置、驗證、維運）方法論協助企業把 AI Agent 部署在公司設備，或公司自己的雲端 AI 平台。</p><p>我們用遠端前線部署工程師（Forward Deployed Engineer，FDE）的做法：從聽懂需求、建置知識庫與 AI Agent，到上線和約定的維護，都由 AI 工具執行、具名負責人負責；另有個人 AI 助理安裝方案。</p></details><p>地端搭建含一年維運，雲端 AI 團隊的每月維護由你在驗收後決定要不要辦。</p>
+</div>
+</section></main><footer id="tb-footer"><div><a aria-label="Think BIG 首頁" class="tb-f-logo" href="/">Think BIG</a><p>替公司安裝 AI 助理。<br/>雲端 AI 團隊・公司設備安裝・流程整合・年度維運</p><div class="tb-f-social">
+<a aria-label="Instagram" href="https://www.instagram.com/think_big_ai/" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><rect height="20" rx="5" width="20" x="2" y="2"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
+</a>
+<a aria-label="YouTube" href="https://www.youtube.com/@think_big_ai_tw" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"></path><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"></polygon></svg>
+</a>
+<a aria-label="LINE" href="https://lin.ee/n5KW430" onclick="gtag('event','click_line',{cta_id:'footer_social',page_section:'footer'});gtag('event','line_click',{cta_id:'footer_social',page_section:'footer'})" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" viewbox="0 0 32 32"><path d="M16 2C8 2 1 7 1 14s6 11 13 12l-1 5c6-3 18-10 18-17S24 2 16 2Z" fill="currentColor"></path><text fill="white" font-size="10" font-weight="bold" x="4" y="18">LINE</text></svg>
+</a>
+<a aria-label="Threads" href="https://www.threads.net/@think_big_ai" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="M19 8C18 4 15 2 11 2C5 2 2 6 2 12s3 10 9 10c5 0 9-3 9-7s-4-5-8-5c-6 0-6 7-1 7 4 0 5-4 5-7s-2-4-5-4q-2 0-4 2"></path></svg>
+</a>
+</div></div><div class="tb-f-links"><a href="/enterprise/process/">導入步驟</a><a href="/enterprise/fde/">現場服務</a><a href="/enterprise/">企業</a><a href="/enterprise/departments/">部門</a><a href="/pricing/personal/">個人</a><a href="/guides/">指南</a><a href="/services/ai-visibility/">搜尋曝光</a><a href="/portfolio/">作品集</a><a href="/experience/">AI 實戰體驗</a><a href="/plaza/taipei/">城市漫遊</a><a href="/library/">Library</a><i aria-hidden="true" class="tb-f-break"></i><a href="/enterprise/process/">導入流程</a><a href="/trust/">資料安全</a><a href="/book/">我想了解，請與我聯絡</a><a href="https://lin.ee/n5KW430" rel="noopener noreferrer" target="_blank">LINE 洽詢 ↗</a><a href="mailto:AI@thinkbigtw.com">AI@thinkbigtw.com</a></div><div class="tb-copy"><span>© 2026 Think BIG・台灣<br/>大想成業有限公司 Think BIG Make it Real CO., LTD.｜統一編號 62136066<br/>營業所：臺中市南區五權南路 167 號地下一層之 6｜<a href="tel:+886908898903">0908-898-903</a>｜AI@thinkbigtw.com</span><div class="tb-legal"><a href="/about/">關於 Think BIG</a><a href="/guides/glossary/">術語表</a><a href="/privacy.html">隱私權政策</a><a href="#cookie-settings">Cookie 設定</a><a href="/terms.html">服務條款</a><a href="/refund.html">退款政策</a><a href="/contact/">聯絡我們</a><a href="/faq/">常見問題</a><a href="/en/" lang="en">English</a></div></div></footer><script>
 (function(){
   var form=document.getElementById('door-picker'),out=document.getElementById('door-result');
   if(!form||!out)return;
@@ -407,8 +291,7 @@ table.addons td:first-child{font-weight:700;color:var(--ink)}
     else{out.innerHTML='三題都是個人：走 <a href="/pricing/personal/">個人使用 →</a>，再用門內三題挑 1／2／3 階。';}
   });
 })();
-</script>
-<script defer="" src="/ask-ai.js?v=202612271600"></script></div><footer id="tb-footer"><div><a class="tb-f-logo" href="/" aria-label="Think BIG 首頁"><img src="/assets/brand/thinkbig-dark.png" width="1509" height="327" alt="Think BIG"></a><p>企業 AI Agent 導入與治理。<br>雲端 AI 團隊・地端部署・流程整合・年度維運</p><div class="tb-f-social"><a href="https://www.instagram.com/think_big_ai/" target="_blank" rel="noopener" aria-label="Instagram @think_big_ai"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a><a href="https://lin.ee/n5KW430" target="_blank" rel="noopener noreferrer" aria-label="LINE 官方帳號"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg></a><a href="https://www.youtube.com/@think_big_ai_tw" target="_blank" rel="noopener noreferrer" aria-label="YouTube @think_big_ai_tw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg></a></div></div><div class="tb-f-links"><a href="/enterprise/">企業導入</a><a href="/enterprise/departments/">AI 部門</a><a href="/pricing/personal/">個人方案</a><a href="/guides/">指南</a><a href="/services/ai-visibility/">SEO／AEO／GEO</a><a href="/portfolio/">作品集</a><a href="/experience/">AI 實戰體驗</a><a href="/plaza/taipei/">城市漫遊</a><a href="/library/">Library</a><i class="tb-f-break" aria-hidden="true"></i><a href="/enterprise/process/">導入流程</a><a href="/trust/">資安與治理</a><a href="/book/">我想了解，請與我聯絡</a><a href="https://lin.ee/n5KW430" target="_blank" rel="noopener noreferrer">LINE 洽詢 ↗</a></div><div class="tb-copy"><span>© 2026 Think BIG・台灣<br>大想成業有限公司 Think BIG Make it Real CO., LTD.｜統一編號 62136066<br>營業所：臺中市南區五權南路 167 號地下一層之 6｜<a href="tel:+886908898903">0908-898-903</a>｜AI@thinkbigtw.com</span><div class="tb-legal"><a href="/about/">關於 Think BIG</a><a href="/guides/glossary/">術語表</a><a href="/privacy.html">隱私權政策</a><a href="#cookie-settings">Cookie 設定</a><a href="/terms.html">服務條款</a><a href="/refund.html">退款政策</a><a href="/contact/">聯絡我們</a><a href="/faq/">常見問題</a><a href="/en/pricing/" lang="en">English</a></div></div></footer><a class="paper-exit" rel="next" href="/pricing/personal/">下一欄 →</a></section></main><nav id="folio" aria-label="版次"><button type="button" aria-label="上一版">←</button><a href="#p1">1</a><a href="#p2">2</a><a href="#p3">3</a><button type="button" aria-label="下一版">→</button><button type="button" class="paper-all">全文</button></nav><script defer src="/assets/homesplit/interactions.js?v=20260927v8"></script><!-- TB:FOOTER:START -->
+</script><script defer="" src="/ask-ai.js?v=20270101"></script><!-- TB:FOOTER:START -->
 
 <!-- TB:FOOTER:END -->
 </body>

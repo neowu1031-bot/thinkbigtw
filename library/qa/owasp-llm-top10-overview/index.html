@@ -193,22 +193,24 @@
   .colophon .sig{display:block;margin-top:8px;color:var(--ink);font-weight:700;font-family:var(--serif);letter-spacing:.06em;font-size:13px}
   a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
-<link rel="stylesheet" href="/assets/generated/site-e284d01edacf.css">
+
 <link rel="canonical" href="https://thinkbigtw.com/library/qa/owasp-llm-top10-overview/">
 <link rel="alternate" hreflang="zh-Hant" href="https://thinkbigtw.com/library/qa/owasp-llm-top10-overview/">
 <link rel="alternate" hreflang="en" href="https://thinkbigtw.com/en/qa/owasp-llm-top10-overview/">
 <link rel="alternate" hreflang="x-default" href="https://thinkbigtw.com/library/qa/owasp-llm-top10-overview/">
 <link rel="stylesheet" href="/autolang.css">
 <script defer src="/autolang.js"></script>
-<link rel="stylesheet" href="/assets/newspaper.css?v=1231b">
-<script src="/assets/newspaper.js?v=20261226" defer></script>
-<link rel="stylesheet" href="/assets/paper.css?v=1231b"><script defer src="/assets/paper.js?v=9"></script></head>
-<body data-paper="qa">
+
+
+<script defer src="/assets/paper.js?v=20270101"></script><link rel="stylesheet" href="/assets/night.css?v=20270101"></head>
+<body class="night" data-paper="qa">
+
 <!-- TB:NAV:START -->
-<main><section class="paper-leaf" id="p1"><div class="edition"><div class="np-masthead" role="banner"><div class="np-masthead-inner"><div class="np-masthead-topbar"><span>Taiwan Edition &middot; thinkbigtw.com</span><span>AI Agent Integration &amp; Governance</span><span>AI@thinkbigtw.com</span></div><div class="np-masthead-title"><a href="/" aria-label="Think BIG 首頁"><img src="/assets/brand/thinkbig-light.png" width="1509" height="327" alt="Think BIG"></a></div><div class="np-masthead-bottombar"><span><strong>AI Agent Integration &amp; Governance &middot; AI Agent 導入與治理</strong></span><span class="np-issue">Vol. I</span><span class="np-date">Taipei</span></div></div></div>
-<nav id="tb-nav" class="np-nav" aria-label="主要導覽"><a class="tb-logo" href="/" aria-label="Think BIG 首頁"><img src="/assets/brand/thinkbig-light.png" width="1509" height="327" alt="Think BIG"></a><div class="tb-links"><a href="/enterprise/">企業導入</a><a href="/enterprise/departments/">AI 部門</a><a href="/pricing/personal/">個人方案</a><a href="/services/ai-visibility/">SEO / GEO</a><details class="np-more"><summary>更多</summary><div><a href="/experience/">AI 實戰體驗</a><a href="/plaza/taipei/">城市漫遊</a><a href="/library/">Library</a><a href="/enterprise/process/">導入流程</a><a href="/trust/">資安與治理</a><a href="/guides/">指南</a><a href="/portfolio/">作品集</a></div></details><a class="np-lang" href="/en/qa/owasp-llm-top10-overview/" lang="en">EN</a></div><a class="np-nav-cta" href="/enterprise/start/">預約評估</a><details class="tb-menu"><summary>選單</summary><div class="tb-links"><a href="/enterprise/">企業導入</a><a href="/enterprise/departments/">AI 部門</a><a href="/pricing/personal/">個人方案</a><a href="/services/ai-visibility/">SEO / GEO</a><a href="/experience/">AI 實戰體驗</a><a href="/plaza/taipei/">城市漫遊</a><a href="/library/">Library</a><a href="/enterprise/process/">導入流程</a><a href="/trust/">資安與治理</a><a href="/guides/">指南</a><a href="/portfolio/">作品集</a><a class="np-lang" href="/en/qa/owasp-llm-top10-overview/" lang="en">EN</a><a class="np-nav-cta" href="/enterprise/start/">預約評估</a></div></details></nav></div><div class="folio-line">
-<div class="np-section-bar"><div><span class="np-label-tag">Q&amp;A</span><span class="np-label-sub">問答圖書館</span></div></div>
-<!-- TB:NAV:END --><header class="paper-meta"><strong>問答專欄</strong><time></time><b>第 1 版 / 2</b></header></div><div class="paper-copy">
+<nav id="tb-nav" class="night-nav"><a href="/">Think BIG</a><a class="np-lang" href="/en/qa/owasp-llm-top10-overview/">English</a><details class="np-more"><summary>更多</summary><a href="/enterprise/">企業方案</a><a href="/enterprise/departments/">部門</a><a href="/pricing/personal/">個人方案</a><a href="/portfolio/">作品集</a><a href="/plaza/taipei/">城市漫遊</a><a href="/experience/">AI 實戰體驗</a><a href="/guides/">指南</a><a href="/trust/">資料安全</a><a href="/pricing/">價格</a><a href="/library/">資料庫</a><a href="/faq/">FAQ</a><a href="/book/">預約免費評估</a><a href="#tb-footer">聯絡資訊與條款</a></details></nav>
+<!-- TB:NAV:END -->
+<main><section class="paper-leaf" id="p1">
+
+<div class="paper-copy">
 <article class="wrap">
   <a class="back-link" href="/library/qa/">&larr; 問答圖書館</a>
   <div class="qa-top">
@@ -236,68 +238,68 @@
 </thead>
 <tbody>
 <tr>
-<td>LLM01</td>
-<td>提示注入（Prompt Injection）</td>
-<td>輸入的內容改變了模型的行為或輸出；指令可以藏在 AI 讀到的文件、網頁裡，人眼不一定看得到。</td>
-<td><a href="/library/qa/prompt-injection-ai-agent/">提示注入是什麼？</a></td>
+<td data-label="編號">LLM01</td>
+<td data-label="風險">提示注入（Prompt Injection）</td>
+<td data-label="一句話">輸入的內容改變了模型的行為或輸出；指令可以藏在 AI 讀到的文件、網頁裡，人眼不一定看得到。</td>
+<td data-label="可以怎麼做"><a href="/library/qa/prompt-injection-ai-agent/">提示注入是什麼？</a></td>
 </tr>
 <tr>
-<td>LLM02</td>
-<td>敏感資訊揭露（Sensitive Information Disclosure）</td>
-<td>個資、財務、健康、機密商業資料或憑證，透過模型的輸出外洩。</td>
-<td><a href="/library/qa/deidentify-before-ai/">交給 AI 前怎麼去識別化</a>、<a href="/library/qa/employees-chatgpt-company-data/">員工把公司資料貼進 ChatGPT 的風險</a></td>
+<td data-label="編號">LLM02</td>
+<td data-label="風險">敏感資訊揭露（Sensitive Information Disclosure）</td>
+<td data-label="一句話">個資、財務、健康、機密商業資料或憑證，透過模型的輸出外洩。</td>
+<td data-label="可以怎麼做"><a href="/library/qa/deidentify-before-ai/">交給 AI 前怎麼去識別化</a>、<a href="/library/qa/employees-chatgpt-company-data/">員工把公司資料貼進 ChatGPT 的風險</a></td>
 </tr>
 <tr>
-<td>LLM03</td>
-<td>供應鏈（Supply Chain）</td>
-<td>訓練資料、模型、部署平台的弱點，除了一般程式套件，也包括第三方預訓練模型和資料。</td>
-<td><a href="/library/qa/ai-agent-pre-delivery-security-review/">交付前的資安審查在審什麼</a>、<a href="/library/qa/open-model-license-checklist/">開源模型的授權檢查點</a></td>
+<td data-label="編號">LLM03</td>
+<td data-label="風險">供應鏈（Supply Chain）</td>
+<td data-label="一句話">訓練資料、模型、部署平台的弱點，除了一般程式套件，也包括第三方預訓練模型和資料。</td>
+<td data-label="可以怎麼做"><a href="/library/qa/ai-agent-pre-delivery-security-review/">交付前的資安審查在審什麼</a>、<a href="/library/qa/open-model-license-checklist/">開源模型的授權檢查點</a></td>
 </tr>
 <tr>
-<td>LLM04</td>
-<td>資料與模型下毒（Data and Model Poisoning）</td>
-<td>預訓練、微調或嵌入用的資料被動手腳，植入弱點、後門或偏誤；從共享平台下載的模型檔也可能夾帶惡意程式。</td>
-<td><a href="/library/qa/offline-local-llm-updates/">離線環境怎麼更新模型</a></td>
+<td data-label="編號">LLM04</td>
+<td data-label="風險">資料與模型下毒（Data and Model Poisoning）</td>
+<td data-label="一句話">預訓練、微調或嵌入用的資料被動手腳，植入弱點、後門或偏誤；從共享平台下載的模型檔也可能夾帶惡意程式。</td>
+<td data-label="可以怎麼做"><a href="/library/qa/offline-local-llm-updates/">離線環境怎麼更新模型</a></td>
 </tr>
 <tr>
-<td>LLM05</td>
-<td>輸出處理不當（Improper Output Handling）</td>
-<td>模型的輸出沒有驗證和清理，就直接交給下游系統執行。</td>
-<td>對下游系統把 AI 輸出當成不可信的輸入，先驗證再用（<a href="https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/">OWASP LLM05 原文</a>）</td>
+<td data-label="編號">LLM05</td>
+<td data-label="風險">輸出處理不當（Improper Output Handling）</td>
+<td data-label="一句話">模型的輸出沒有驗證和清理，就直接交給下游系統執行。</td>
+<td data-label="可以怎麼做">對下游系統把 AI 輸出當成不可信的輸入，先驗證再用（<a href="https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/">OWASP LLM05 原文</a>）</td>
 </tr>
 <tr>
-<td>LLM06</td>
-<td>過度代理（Excessive Agency）</td>
-<td>AI Agent 能呼叫的工具、權限或自主程度太大，模型一出錯就造成損害。</td>
-<td><a href="/library/qa/ai-agent-permissions/">AI Agent 的權限要怎麼設</a></td>
+<td data-label="編號">LLM06</td>
+<td data-label="風險">過度代理（Excessive Agency）</td>
+<td data-label="一句話">AI Agent 能呼叫的工具、權限或自主程度太大，模型一出錯就造成損害。</td>
+<td data-label="可以怎麼做"><a href="/library/qa/ai-agent-permissions/">AI Agent 的權限要怎麼設</a></td>
 </tr>
 <tr>
-<td>LLM07</td>
-<td>系統提示洩漏（System Prompt Leakage）</td>
-<td>系統提示裡放了不該放的東西；OWASP 強調系統提示不應被當成秘密或安全控制，憑證、連線字串不能寫在裡面。</td>
-<td><a href="/library/qa/ai-api-key-leak/">API 金鑰外洩會怎樣</a></td>
+<td data-label="編號">LLM07</td>
+<td data-label="風險">系統提示洩漏（System Prompt Leakage）</td>
+<td data-label="一句話">系統提示裡放了不該放的東西；OWASP 強調系統提示不應被當成秘密或安全控制，憑證、連線字串不能寫在裡面。</td>
+<td data-label="可以怎麼做"><a href="/library/qa/ai-api-key-leak/">API 金鑰外洩會怎樣</a></td>
 </tr>
 <tr>
-<td>LLM08</td>
-<td>向量與嵌入弱點（Vector and Embedding Weaknesses）</td>
-<td>使用 RAG（檢索增強生成）時，向量與嵌入的產生、儲存或檢索有弱點，可能讓人取得不該看的資料。</td>
-<td><a href="/library/qa/rag-access-control-by-department/">怎麼讓每個部門只看得到自己的資料</a></td>
+<td data-label="編號">LLM08</td>
+<td data-label="風險">向量與嵌入弱點（Vector and Embedding Weaknesses）</td>
+<td data-label="一句話">使用 RAG（檢索增強生成）時，向量與嵌入的產生、儲存或檢索有弱點，可能讓人取得不該看的資料。</td>
+<td data-label="可以怎麼做"><a href="/library/qa/rag-access-control-by-department/">怎麼讓每個部門只看得到自己的資料</a></td>
 </tr>
 <tr>
-<td>LLM09</td>
-<td>錯誤資訊（Misinformation）</td>
-<td>模型產生看起來可信、其實錯誤的內容；使用者過度依賴、不查證，會讓傷害擴大。</td>
-<td><a href="/library/news/ai-hallucination-20261012/">AI 講錯還很有自信怎麼辦</a></td>
+<td data-label="編號">LLM09</td>
+<td data-label="風險">錯誤資訊（Misinformation）</td>
+<td data-label="一句話">模型產生看起來可信、其實錯誤的內容；使用者過度依賴、不查證，會讓傷害擴大。</td>
+<td data-label="可以怎麼做"><a href="/library/news/ai-hallucination-20261012/">AI 講錯還很有自信怎麼辦</a></td>
 </tr>
 <tr>
-<td>LLM10</td>
-<td>無限制的資源消耗（Unbounded Consumption）</td>
-<td>允許使用者大量、不受控地呼叫模型，造成服務中斷、費用失控，甚至模型被複製。</td>
-<td><a href="/library/qa/ai-api-key-leak/">API 金鑰外洩會怎樣</a>（花費上限）</td>
+<td data-label="編號">LLM10</td>
+<td data-label="風險">無限制的資源消耗（Unbounded Consumption）</td>
+<td data-label="一句話">允許使用者大量、不受控地呼叫模型，造成服務中斷、費用失控，甚至模型被複製。</td>
+<td data-label="可以怎麼做"><a href="/library/qa/ai-api-key-leak/">API 金鑰外洩會怎樣</a>（花費上限）</td>
 </tr>
 </tbody>
 </table></div>
-</div></article></div><a class="paper-exit" rel="prev" href="/library/qa/overseas-kids-learn-mandarin-resources/">← 上一篇</a><a class="paper-notice" href="#p2">來源與免責 · → 轉第 2 版</a><a class="next" href="#p2">→ 轉第 2 版</a></section><section class="paper-leaf" data-plain-initial="" id="p2"><header class="paper-meta"><strong>問答專欄</strong><time></time><b>第 2 版 / 2</b></header><div class="paper-copy"><article data-paper-fragment="" class="wrap"><div data-paper-fragment="" class="body"><p>「一句話」欄是 OWASP 各項說明的白話摘要；「可以怎麼做」欄連到問答圖書館的深入解答。</p>
+</div></article></div><a class="paper-exit" rel="prev" href="/library/qa/overseas-kids-learn-mandarin-resources/">← 上一篇</a></section><section class="paper-leaf" data-plain-initial="" id="p2"><div class="paper-copy"><article data-paper-fragment="" class="wrap"><div data-paper-fragment="" class="body"><p>「一句話」欄是 OWASP 各項說明的白話摘要；「可以怎麼做」欄連到問答圖書館的深入解答。</p>
 <h2><span class="no">二、</span>為什麼先看 LLM01、02、06、08</h2>
 <p>以下是實務上的排序理由：</p>
 <ul>
@@ -339,8 +341,21 @@
     <span class="sig">Think BIG, Make it Real!　大想成業有限公司</span>
   </div>
 </article>
-</div><footer id="tb-footer"><div><a class="tb-f-logo" href="/" aria-label="Think BIG 首頁"><img src="/assets/brand/thinkbig-dark.png" width="1509" height="327" alt="Think BIG"></a><p>企業 AI Agent 導入與治理。<br>雲端 AI 團隊・地端部署・流程整合・年度維運</p><div class="tb-f-social"><a href="https://www.instagram.com/think_big_ai/" target="_blank" rel="noopener" aria-label="Instagram @think_big_ai"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a><a href="https://lin.ee/n5KW430" target="_blank" rel="noopener noreferrer" aria-label="LINE 官方帳號"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg></a><a href="https://www.youtube.com/@think_big_ai_tw" target="_blank" rel="noopener noreferrer" aria-label="YouTube @think_big_ai_tw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg></a></div></div><div class="tb-f-links"><a href="/enterprise/">企業導入</a><a href="/enterprise/departments/">AI 部門</a><a href="/pricing/personal/">個人方案</a><a href="/guides/">指南</a><a href="/services/ai-visibility/">SEO／AEO／GEO</a><a href="/portfolio/">作品集</a><a href="/experience/">AI 實戰體驗</a><a href="/plaza/taipei/">城市漫遊</a><a href="/library/">Library</a><i class="tb-f-break" aria-hidden="true"></i><a href="/enterprise/process/">導入流程</a><a href="/trust/">資安與治理</a><a href="/book/">我想了解，請與我聯絡</a><a href="https://lin.ee/n5KW430" target="_blank" rel="noopener noreferrer">LINE 洽詢 ↗</a></div><div class="tb-copy"><span>© 2026 Think BIG・台灣<br>大想成業有限公司 Think BIG Make it Real CO., LTD.｜統一編號 62136066<br>營業所：臺中市南區五權南路 167 號地下一層之 6｜<a href="tel:+886908898903">0908-898-903</a>｜AI@thinkbigtw.com</span><div class="tb-legal"><a href="/about/">關於 Think BIG</a><a href="/guides/glossary/">術語表</a><a href="/privacy.html">隱私權政策</a><a href="#cookie-settings">Cookie 設定</a><a href="/terms.html">服務條款</a><a href="/refund.html">退款政策</a><a href="/contact/">聯絡我們</a><a href="/faq/">常見問題</a><a href="/en/qa/owasp-llm-top10-overview/" lang="en">English</a></div></div></footer><a class="paper-exit" rel="next" href="/library/qa/picture-books-by-age/">下一篇 →</a></section></main><nav id="folio" aria-label="版次"><button type="button" aria-label="上一版">←</button><a href="#p1">1</a><a href="#p2">2</a><button type="button" aria-label="下一版">→</button><button type="button" class="paper-all">全文</button></nav><script src="/nav.js?v=1231" defer></script>
-<script src="/ask-ai.js?v=202612271600" defer></script><!-- TB:FOOTER:START -->
+</div><footer id="tb-footer"><div><a aria-label="Think BIG 首頁" class="tb-f-logo" href="/">Think BIG</a><p>替公司安裝 AI 助理。<br/>雲端 AI 團隊・公司設備安裝・流程整合・年度維運</p><div class="tb-f-social">
+<a aria-label="Instagram" href="https://www.instagram.com/think_big_ai/" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><rect height="20" rx="5" width="20" x="2" y="2"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
+</a>
+<a aria-label="YouTube" href="https://www.youtube.com/@think_big_ai_tw" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"></path><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"></polygon></svg>
+</a>
+<a aria-label="LINE" href="https://lin.ee/n5KW430" onclick="gtag('event','click_line',{cta_id:'footer_social',page_section:'footer'});gtag('event','line_click',{cta_id:'footer_social',page_section:'footer'})" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" viewbox="0 0 32 32"><path d="M16 2C8 2 1 7 1 14s6 11 13 12l-1 5c6-3 18-10 18-17S24 2 16 2Z" fill="currentColor"></path><text fill="white" font-size="10" font-weight="bold" x="4" y="18">LINE</text></svg>
+</a>
+<a aria-label="Threads" href="https://www.threads.net/@think_big_ai" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="M19 8C18 4 15 2 11 2C5 2 2 6 2 12s3 10 9 10c5 0 9-3 9-7s-4-5-8-5c-6 0-6 7-1 7 4 0 5-4 5-7s-2-4-5-4q-2 0-4 2"></path></svg>
+</a>
+</div></div><div class="tb-f-links"><a href="/enterprise/process/">導入步驟</a><a href="/enterprise/fde/">現場服務</a><a href="/enterprise/">企業</a><a href="/enterprise/departments/">部門</a><a href="/pricing/personal/">個人</a><a href="/guides/">指南</a><a href="/services/ai-visibility/">搜尋曝光</a><a href="/portfolio/">作品集</a><a href="/experience/">AI 實戰體驗</a><a href="/plaza/taipei/">城市漫遊</a><a href="/library/">Library</a><i aria-hidden="true" class="tb-f-break"></i><a href="/enterprise/process/">導入流程</a><a href="/trust/">資料安全</a><a href="/book/">我想了解，請與我聯絡</a><a href="https://lin.ee/n5KW430" rel="noopener noreferrer" target="_blank">LINE 洽詢 ↗</a><a href="mailto:AI@thinkbigtw.com">AI@thinkbigtw.com</a></div><div class="tb-copy"><span>© 2026 Think BIG・台灣<br/>大想成業有限公司 Think BIG Make it Real CO., LTD.｜統一編號 62136066<br/>營業所：臺中市南區五權南路 167 號地下一層之 6｜<a href="tel:+886908898903">0908-898-903</a>｜AI@thinkbigtw.com</span><div class="tb-legal"><a href="/about/">關於 Think BIG</a><a href="/guides/glossary/">術語表</a><a href="/privacy.html">隱私權政策</a><a href="#cookie-settings">Cookie 設定</a><a href="/terms.html">服務條款</a><a href="/refund.html">退款政策</a><a href="/contact/">聯絡我們</a><a href="/faq/">常見問題</a><a href="/en/" lang="en">English</a></div></div></footer><a class="paper-exit" rel="next" href="/library/qa/picture-books-by-age/">下一篇 →</a></section></main>
+<script src="/ask-ai.js?v=20270101" defer></script><!-- TB:FOOTER:START -->
 
 <!-- TB:FOOTER:END -->
 </body>

@@ -3,6 +3,7 @@ Run from the repository root: python3 scripts/sync-site-chrome.py [--check]
 """
 from pathlib import Path
 import re,json,sys
+from reading_layout import VERSION, reading_layout
 CHECK = "--check" in sys.argv[1:]
 # Optional: limit to given files, e.g. python3 scripts/sync-site-chrome.py library/qa/foo/index.html
 ONLY = {a for a in sys.argv[1:] if not a.startswith('--')}
@@ -32,40 +33,11 @@ def get_en_dest(rel):
  return ROUTES.get('/'+rel.removesuffix('index.html'),{}).get('en')
 
 # ── Newspaper masthead (one source for every page, homepage included) ─────────
-# Label shown in the black tag under the navigation: first matching path prefix wins.
-SECTIONS=[
- ('index.html','Front Page','頭版','English edition'),('pricing/index.html','Plans','方案與價格','Plans and pricing'),
- ('404.html','Notice','找不到頁面','Page not found'),
- ('library/news/','News','新聞','Field notes on AI at work'),('news/','News','新聞','Field notes on AI at work'),
- ('library/qa/','Q&amp;A','問答圖書館','Answers with sources'),('qa/','Q&amp;A','問答圖書館','Answers with sources'),
- ('library/academy/','Academy','Think BIG 學堂','Short lessons'),
- ('library/','Library','知識庫','Knowledge library'),
- ('guides/','Guides','指南','Guides'),
- ('trust/','Security','資安與治理','Security and governance'),
- ('enterprise','Business','企業導入','Enterprise AI'),('subsidy/','Business','企業導入','Enterprise AI'),
- ('services/','Services','服務','Services'),
- ('portfolio/','Portfolio','作品集','Selected work'),
- ('experience/','Technology','AI 實戰體驗','Hands-on demos'),('erp/','Technology','科技','Technology'),
- ('seminar/','Events','研討會','Seminar'),('webinar-kit/','Events','研討會','Seminar'),
- ('coach/','Classes','課程','Classes'),
- ('faq/','Letters','常見問題','Questions from readers'),
- ('about/','About','關於 Think BIG','About Think BIG'),
- ('terms','Notices','條款與公告','Terms and notices'),('privacy','Notices','條款與公告','Terms and notices'),('refund','Notices','條款與公告','Terms and notices'),
- ('contact/','Reader Services','讀者服務','Contact'),('book/','Reader Services','讀者服務','Contact'),('get-quote/','Reader Services','讀者服務','Contact'),('checklist/','Reader Services','讀者服務','Contact'),
- ('pricing/enterprise/','Business','企業導入','Enterprise AI'),
- ('pricing/','Personal','個人方案','Personal plans'),('skill-pack/','Personal','個人方案','Personal plans'),
-]
-# Order set 2026-12-28 from page views; AI Academy goes third when it opens
 PRIMARY={'zh':[('企業導入', '/enterprise/'),('AI 部門', '/enterprise/departments/'),('個人方案', '/pricing/personal/'),('SEO / GEO', '/services/ai-visibility/')],
  'en':[('Enterprise', '/en/enterprise/'),('AI Departments', '/en/enterprise/departments/'),('Personal plans', '/en/pricing/'),('SEO / GEO', '/en/services/seo-geo/')]}
 MORE={'zh':[('AI 實戰體驗', '/experience/'),('城市漫遊', '/plaza/taipei/'),('Library', '/library/'),('導入流程', '/enterprise/process/'),('資安與治理', '/trust/'),('指南', '/guides/'),('作品集', '/portfolio/')],
  'en':[('City Tour', '/plaza/taipei/?lang=en'),('News', '/en/news/'),('Deployment Process', '/en/enterprise/process/'),('Security (Chinese)', '/trust/'),('Guides', '/en/guides/'),('Portfolio', '/portfolio/en/')]}
 HOME_CTA=''' onclick="gtag('event','click_cta',{cta_id:'nav_top',page_section:'nav'})"'''
-def section_of(rel,lang):
- key=rel[3:] if rel.startswith('en/') else rel
- for prefix,tag,zh,en in SECTIONS:
-  if key.startswith(prefix):return tag,(zh if lang=='zh' else en)
- return ('Personal','個人方案' if lang=='zh' else 'Personal plans')
 def masthead(lang,rel,zh_url='/',en_url='/en/',home=False,section=True):
  zh=lang=='zh'
  a=lambda items:''.join(f'<a href="{u}">{n}</a>' for n,u in items)
@@ -75,14 +47,8 @@ def masthead(lang,rel,zh_url='/',en_url='/en/',home=False,section=True):
  cta_url,cta=('/enterprise/start/','預約評估') if zh else ('/en/enterprise/start/','Book a call')
  more,menu=('更多','選單') if zh else ('More','Menu')
  track=HOME_CTA if home and zh else ''
- line='AI Agent Integration &amp; Governance &middot; AI Agent 導入與治理' if zh else 'AI Agent Integration &amp; Governance'
- bar=''
- if section and not home:
-  tag,sub=section_of(rel,lang)
-  bar=f'\n<div class="np-section-bar"><div><span class="np-label-tag">{tag}</span><span class="np-label-sub">{sub}</span></div></div>'
  return f'''<!-- TB:NAV:START -->
-<div class="np-masthead" role="banner"><div class="np-masthead-inner"><div class="np-masthead-topbar"><span>Taiwan Edition &middot; thinkbigtw.com</span><span>AI Agent Integration &amp; Governance</span><span>AI@thinkbigtw.com</span></div><div class="np-masthead-title"><a href="{home_url}" aria-label="{home_label}">{logo}</a></div><div class="np-masthead-bottombar"><span><strong>{line}</strong></span><span class="np-issue">Vol. I</span><span class="np-date">Taipei</span></div></div></div>
-<nav id="tb-nav" class="np-nav" aria-label="{'主要導覽' if zh else 'Main navigation'}"><a class="tb-logo" href="{home_url}" aria-label="{home_label}">{logo}</a><div class="tb-links">{a(PRIMARY[lang])}<details class="np-more"><summary>{more}</summary><div>{a(MORE[lang])}</div></details>{other}</div><a class="np-nav-cta" href="{cta_url}"{track}>{cta}</a><details class="tb-menu"><summary>{menu}</summary><div class="tb-links">{a(PRIMARY[lang])}{a(MORE[lang])}{other}<a class="np-nav-cta" href="{cta_url}">{cta}</a></div></details></nav>{bar}
+<nav id="tb-nav" class="np-nav" aria-label="{'主要導覽' if zh else 'Main navigation'}"><a class="tb-logo" href="{home_url}" aria-label="{home_label}">{logo}</a><div class="tb-links">{a(PRIMARY[lang])}<details class="np-more"><summary>{more}</summary><div>{a(MORE[lang])}</div></details>{other}</div><a class="np-nav-cta" href="{cta_url}"{track}>{cta}</a><details class="tb-menu"><summary>{menu}</summary><div class="tb-links">{a(PRIMARY[lang])}{a(MORE[lang])}{other}<a class="np-nav-cta" href="{cta_url}">{cta}</a></div></details></nav>
 <!-- TB:NAV:END -->'''
 
 # ── Newspaper assets: sources in assets/newspaper/, outputs referenced by pages ─
@@ -118,14 +84,14 @@ def build_newspaper():
  js=(src/'newspaper.src.js').read_text().replace('/*NP_FALLBACK*/',
   'var ZH_HTML = '+json.dumps(strip(masthead('zh','',section=False)),ensure_ascii=False)+';\n    var EN_HTML = '+json.dumps(strip(masthead('en','',section=False)),ensure_ascii=False)+';')
  note='/* Generated by scripts/sync-site-chrome.py from assets/newspaper/. Do not edit here. */\n'
- out={'assets/newspaper-chrome.css':note+chrome_css,'assets/newspaper.css':note+chrome_css+even_weight(pages_css),'assets/newspaper.js':note+js}
+ out={'assets/newspaper-chrome.css':note+chrome_css,'assets/newspaper.css':note+chrome_css+pages_css,'assets/newspaper.js':note+js}
  for rel,text in out.items():
   p=ROOT/rel
   if not p.exists() or p.read_text()!=text:
    changed.append(rel)
    if not CHECK:p.write_text(text)
 # Bump when assets/newspaper/ changes in a way that must not wait for caches.
-NP_VERSION='20261226'
+NP_VERSION=VERSION
 LEGAL=re.compile(r'<p>(?=[^<]*(?:之商標|為各該公司之商標))')
 def np_marks(s):
  """Brand image in the news nameplate, hidden duplicate brand lines, small legal text. Wording is unchanged."""
@@ -175,7 +141,15 @@ def en_chrome(zh_url,rel=''):
 <!-- TB:FOOTER:END -->'''
  return nav,footer
 
+def consistent_social(html):
+    social = '<div class="tb-f-social">\n<a aria-label="Instagram" href="https://www.instagram.com/think_big_ai/" rel="noopener noreferrer" target="_blank">\n<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><rect height="20" rx="5" width="20" x="2" y="2"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>\n</a>\n<a aria-label="YouTube" href="https://www.youtube.com/@think_big_ai_tw" rel="noopener noreferrer" target="_blank">\n<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"></path><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"></polygon></svg>\n</a>\n<a aria-label="LINE" href="https://lin.ee/n5KW430" onclick="gtag(\'event\',\'click_line\',{cta_id:\'footer_social\',page_section:\'footer\'});gtag(\'event\',\'line_click\',{cta_id:\'footer_social\',page_section:\'footer\'})" rel="noopener noreferrer" target="_blank">\n<svg aria-hidden="true" viewbox="0 0 32 32"><path d="M16 2C8 2 1 7 1 14s6 11 13 12l-1 5c6-3 18-10 18-17S24 2 16 2Z" fill="currentColor"></path><text fill="white" font-size="10" font-weight="bold" x="4" y="18">LINE</text></svg>\n</a>\n<a aria-label="Threads" href="https://www.threads.net/@think_big_ai" rel="noopener noreferrer" target="_blank">\n<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"></path><path d="M8 12c0-2.21 1.79-4 4-4s4 1.79 4 4-1.79 4-4 4"></path></svg>\n</a>\n</div>'
+    def replace(match):
+        extra = ''.join(re.findall(r'<a [^>]*href="https://wa.me/[^>]*>.*?</a>', match[0], re.S))
+        return social[:-6] + extra + '</div>'
+    return re.sub(r'<div class="tb-f-social">.*?</div>', replace, html, flags=re.S)
+
 nav,footer=chrome()
+footer=consistent_social(footer)
 build_newspaper()
 bundles=json.loads((ROOT/'data/css-bundles.json').read_text())
 def has_style(raw, source):
@@ -190,12 +164,20 @@ EN_PREFIXES=('en/','book/en/','portfolio/en/','portfolio/erp-demo/en/','portfoli
 for p in ROOT.rglob('*.html'):
  rel=p.relative_to(ROOT).as_posix()
  if rel.startswith(('plaza/','meeting/','clawland/','tbos/','v2/','puig/','bearsay/','start/')) or rel in ['og-image.html','google1d7d25342b26d0e8.html','index.html']:continue
- if rel.startswith('print/'):continue
+ if rel.startswith(('print/','workers/','supabase/','.github/')):continue
  if ONLY and rel not in ONLY:continue
  original=p.read_text()
  s=original
  if '<body' not in s:continue
  if 'http-equiv="refresh"' in s:continue  # redirect stubs keep no site chrome
+ # Legacy editions already contain page-specific navigation, language links
+ # and a footer inside the last section. Preserve that structure on rebuild.
+ if 'id="tb-nav"' in s and ('data-paper=' in s or '/assets/newspaper.css' in s):
+  s=reading_layout(s)
+  if s!=original:
+   changed.append(rel)
+   if not CHECK:p.write_text(s)
+  continue
  s=drop_staging_masthead(s)
  # Remove existing chrome blocks
  s=re.sub(r'\n?<!-- TB:NAV:START -->.*?<!-- TB:NAV:END -->\s*','',s,flags=re.S)
@@ -214,6 +196,7 @@ for p in ROOT.rglob('*.html'):
   # Build and inject English chrome
   zh_url=get_zh_dest(rel)
   nav_en,footer_en=en_chrome(zh_url,rel)
+  footer_en=consistent_social(footer_en)
   s=re.sub(r'(<body\b[^>]*>)',lambda m:m[1]+'\n'+nav_en,s,count=1)
   s=s.replace('</body>',footer_en+'\n</body>')
  else:
@@ -235,7 +218,7 @@ for p in ROOT.rglob('*.html'):
   if not has_style(s,'/assets/brand/chrome.css'):s=s.replace('</head>','<link rel="stylesheet" href="/assets/brand/chrome.css">\n</head>')
   if not has_style(s,'/assets/homesplit/apple.css'):s=s.replace('</head>','<link rel="stylesheet" href="/assets/homesplit/apple.css">\n</head>')
   if '/nav.js' not in s:s=s.replace('</body>','<script src="/nav.js?v=1231" defer></script>\n</body>')
-  s=np_marks(np_head(s))
+  s=reading_layout(np_marks(np_head(s)))
  if s != original:
   changed.append(rel)
   if not CHECK:p.write_text(s)
@@ -244,7 +227,7 @@ p=ROOT/'index.html'
 if p.exists() and (not ONLY or 'index.html' in ONLY):
  original=p.read_text()
  s=re.sub(r'<!-- TB:NAV:START -->.*?<!-- TB:NAV:END -->',lambda m:masthead('zh','index.html',home=True),original,count=1,flags=re.S)
- s=np_head(s,home=True)
+ s=reading_layout(np_head(s,home=True))
  if s!=original:
   changed.append('index.html')
   if not CHECK:p.write_text(s)

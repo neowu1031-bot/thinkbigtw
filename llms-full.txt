@@ -6,7 +6,7 @@ THINK BIG
 
 # 關於 Think BIG
 
-Think BIG（大想成業有限公司）是總部位於台灣、服務全球的企業 AI Agent 導入商。我們從守護企業資安出發，以 Think BIG FRAME（我們的四階段導入方法：評估、建置、驗證、維運）把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）；地端搭建含一年維運，雲端 AI 團隊的每月維護由你在驗收後決定要不要辦。選地端版時，模型在公司主機上執行；選雲端輔助版時，問題與檢索到的文件段落會送到模型廠商處理。我們用遠端前線部署工程師（Forward Deployed Engineer，FDE）的做法：從聽懂需求、建置知識庫與 AI Agent，到上線和約定的維護，都由 AI 工具執行、具名負責人負責；另有個人 AI 助理搭建方案。
+Think BIG（大想成業有限公司）在台灣，為全球企業導入 AI 助理。我們從守護企業資安出發，以 Think BIG FRAME（我們的四階段導入方法：評估、建置、驗證、維運）把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）；地端搭建含一年維運，雲端 AI 團隊的每月維護由你在驗收後決定要不要辦。選地端版時，模型在公司主機上執行；選雲端輔助版時，問題與檢索到的文件段落會送到模型廠商處理。我們用遠端前線部署工程師（Forward Deployed Engineer，FDE）的做法：從聽懂需求、建置知識庫與 AI Agent，到上線和約定的維護，都由 AI 工具執行、具名負責人負責；另有個人 AI 助理搭建方案。
 
 搭建過程中，我們會以人工與 AI 交互除錯，過程會用到雲端 AI 工具。雲端模型或外部服務會收到相關請求，須確認模型、外連限制與功能。
 
@@ -46,6 +46,8 @@ URL: https://thinkbigtw.com/annual-flagship/
 
 # 旗艦年約（雙 Agent）｜Think BIG!
 
+看圖例
+
 -
 
 -
@@ -82,6 +84,8 @@ NT$48,010（含稅；續約 NT$43,010）
 
 ## 最多人用 AI 做的事
 
+看最多人用 AI 做的事
+
 - 資料彙整（34.4%）、工作處理（55.0%） 。來源：行政院公平會問卷，2026 年 5 月，n=1,079，複選。
 
 我們可以幫你設定成：每日、每週、每月報表自動產出，數字特別高或低的地方先標出來。
@@ -102,9 +106,13 @@ NT$48,010（含稅；續約 NT$43,010）
 
 以下是功能範例，依訪談、設備與環境評估後決定，不是每個方案都內含全部功能。
 
+尊榮年約與雙 Agent 各項皆可依需求設定（詳見該兩頁）
+
 尊榮年約與雙 Agent 各項皆可依需求設定 （詳見該兩頁）
 
 ### 報表與資料
+
+看報表與資料
 
 - 營業日報、週報、月報自動產出與守衛告警
 
@@ -114,15 +122,21 @@ NT$48,010（含稅；續約 NT$43,010）
 
 ### 文件
 
+看文件
+
 - 照片貼進 Word／Excel 報告、全格式轉檔（依環境評估）
 
 - 教育訓練教材一次生成
 
 ### 工作：分析與專案
 
+看工作：分析與專案
+
 - 市場分析、專案管理（WBS、甘特、RACI）、報告與圖表套件（本地模型，速度依硬體）
 
 ### 團隊
+
+看團隊
 
 - 多部門 Agent 分工
 
@@ -162,6 +176,8 @@ URL: https://thinkbigtw.com/annual-pro/
 
 # 尊榮年約（單 Agent）｜Think BIG!
 
+看圖例
+
 -
 
 -
@@ -198,6 +214,8 @@ NT$39,910（含稅；續約 NT$35,910）
 
 ## 最多人用 AI 做的事
 
+工作處理（55.0%）。來源：行政院公平會問卷，2026 年 5 月，n=1,079，複選。
+
 - 工作處理（55.0%） 。來源：行政院公平會問卷，2026 年 5 月，n=1,079，複選。
 
 我們可以幫你設定成：每週依你實際怎麼用，新增最需要的小幫手。
@@ -214,9 +232,13 @@ NT$39,910（含稅；續約 NT$35,910）
 
 以下是功能範例，依訪談、設備與環境評估後決定，不是每個方案都內含全部功能。
 
+看可依需求設定的功能範例
+
 單 Agent 各項皆可依需求設定 ，每週維護之外，另可每週新增技能一次，需提出需求，當週未提出不累計（日期計算、提醒、待辦摘要、文件整理、錄音轉逐字稿、潤飾與找錯字、查資料等，詳見單 Agent 頁）
 
 ### 維運：每週例行
+
+看維運：每週例行
 
 - 每週健康檢查、發現即修復、白話週報
 
@@ -228,9 +250,13 @@ NT$39,910（含稅；續約 NT$35,910）
 
 ### 文件與記憶
 
+看文件與記憶
+
 - 看得見的記憶筆記本（Agent 記憶與維護紀錄可自己開啟）
 
 ### 溝通
+
+看溝通
 
 - 客服回覆草稿與模板（依環境評估）
 
@@ -1084,6 +1110,8 @@ BIG，AI 生成虛擬講師
 
 ## 上完課，你會練習做這七件事
 
+看七個練習
+
 - ### 寫一份自己的回答規則
 
 請 AI 用繁體中文先列三個重點。地點沒寫清楚，就先問你。存好設定後，用同一個問題比較修改前後的回答。
@@ -1112,9 +1140,15 @@ BIG，AI 生成虛擬講師
 
 以整理文件為例，寫清楚能讀哪個資料夾、要交什麼、哪些動作要先問你。最後一堂認識裝在電腦上的 Codex 與 Claude Code。
 
+看課程進度
+
 第 1–42 堂從聊天設定開始，最後一堂介紹裝在電腦上的 Codex 與 Claude Code。
 
 ## 這門課教什麼
+
+看課程表
+
+看工具差異
 
 主題
 課裡會教的事
@@ -1143,6 +1177,10 @@ BIG，AI 生成虛擬講師
 
 ## 四個 AI 工具，為什麼要一起學
 
+看適用對象
+
+看講師介紹
+
 因為它們會做的事不完全一樣。同一件事，有的工具做得到，有的做不到；有的要付費方案才有。會看差別，你才知道這件事該交給誰，也不用每一個都訂。
 
 - ChatGPT
@@ -1160,6 +1198,8 @@ BIG，AI 生成虛擬講師
 工具訂閱與其他服務費另計。各功能依帳號、方案與地區而定，以各公司官方說明為準。Claude 須滿 18 歲或當地更高門檻。Muse 訂閱須滿 18 歲或當地成年年齡，一般使用年齡以 Meta 官方說明為準，其他工具的年齡規定請看官方說明。
 
 ## 適合誰
+
+看虛擬人物介紹
 
 ### 適合這些人
 
@@ -1181,9 +1221,15 @@ BIG，AI 生成虛擬講師
 
 ## 認識講師 BIG
 
+看課程製作方式
+
 講師：Think BIG（AI 虛擬講師 BIG 授課）
 
+認識講師 BIG
+
 BIG 是 Think BIG 用 AI 生成的虛擬人物，不對應任何真實人物。他負責把步驟講成人話。研討會片尾站在他右肩、夾一下就關燈的紅龍蝦，是他的老搭檔。
+
+認識講師 BIG
 
 課程的題目、步驟和查證，由 Think BIG 規劃並負責。
 
@@ -1235,17 +1281,9 @@ URL: https://thinkbigtw.com/contact/
 
 # 聯絡 Think BIG｜Think BIG
 
-THINK BIG
+畫面由 AI 生成
 
 # 聯絡 Think BIG
-
-先說明你想改善的工作，我們再一起確認適合的服務範圍。
-
-## 聯絡方式
-
-[我想了解，請與我聯絡](https://thinkbigtw.com/book/)
-
-[加 LINE 好友詢問](https://lin.ee/n5KW430)1 個工作天內回覆
 
 Think BIG（大想成業有限公司），統一編號 62136066。
 營業所：臺中市南區五權南路 167 號地下一層之 6
@@ -1253,17 +1291,23 @@ Think BIG（大想成業有限公司），統一編號 62136066。
 Email：AI@thinkbigtw.com
 總部位於台灣，服務範圍涵蓋全球。
 
+[預約 30 分鐘免費評估](https://thinkbigtw.com/book/)
+
+[加 LINE 好友詢問](https://lin.ee/n5KW430)1 個工作天內回覆
+
 ## 從你的需求開始
 
 企業需求請先描述部門、工作流程及資料條件；個人需求請說明設備規格（顯示卡型號與記憶體容量）與想使用的功能。請勿寄送密碼、API Key 或機密資料。
 
-[企業導入 整理需求，討論流程與治理。](https://thinkbigtw.com/enterprise/#consult)[個人方案 比較安裝內容與支援範圍。](https://thinkbigtw.com/pricing/personal/)[常見問題 先了解費用、安裝與資料權限。](https://thinkbigtw.com/faq/)
+[企業導入 聊聊部門怎麼分工、誰能查哪些資料。](https://thinkbigtw.com/enterprise/#consult)[個人方案 比較安裝內容與支援範圍。](https://thinkbigtw.com/pricing/personal/)[常見問題 先了解費用、安裝與資料權限。](https://thinkbigtw.com/faq/)
 
 ---
 
 URL: https://thinkbigtw.com/dual-agent/
 
 # 雙 Agent｜Think BIG!
+
+看圖例
 
 -
 
@@ -1311,6 +1355,8 @@ NT$17,920（含稅）
 
 ## 最多人用 AI 做的事
 
+看最多人用 AI 做的事
+
 - 工作處理（55.0%）、資料彙整（34.4%） 。來源：行政院公平會問卷，2026 年 5 月，n=1,079，複選。
 
 我們可以幫你設定成：每天固定時間把早報與任務結果直接傳給你。
@@ -1331,9 +1377,13 @@ NT$17,920（含稅）
 
 以下是功能範例，依訪談、設備與環境評估後決定，不是每個方案都內含全部功能。
 
+看可依需求設定的功能範例
+
 單 Agent 各項皆可依需求設定 （日期計算、提醒、待辦摘要、文件整理、錄音轉逐字稿、潤飾與找錯字、查資料等，詳見單 Agent 頁）
 
 ### 工作：分工與排程
+
+看工作：分工與排程
 
 - 排程自動推播：每日早報、任務結果通知（不耗模型費的直送）
 
@@ -1343,9 +1393,13 @@ NT$17,920（含稅）
 
 ### 生活：記憶
 
+看生活：記憶
+
 - 個人長期記憶（跨對話記住你的習慣）
 
 ### 溝通：對外內容
+
+看溝通：對外內容
 
 - 社群文案與多平台同步發文（需你本人授權帳號）
 
@@ -1387,7 +1441,7 @@ THINK BIG
 
 # About Think BIG
 
-Think BIG (Think BIG Make it Real CO., LTD.) is a Taiwan-based enterprise AI agent deployment company serving clients worldwide.
+Think BIG helps companies worldwide deploy AI assistants. We’re based in Taiwan.
 
 ## Who we are
 
@@ -1429,6 +1483,8 @@ URL: https://thinkbigtw.com/en/annual-flagship/
 
 # Flagship Annual (Dual Agent) | Think BIG!
 
+View examples
+
 -
 
 -
@@ -1465,6 +1521,8 @@ Price on request. We confirm the total, taxes and any renewal fee in writing bef
 
 ## What people use AI for most
 
+Learn more
+
 - Compiling information (34.4%), getting work done (55.0%) . Source: 行政院公平會問卷 (Taiwan Fair Trade Commission survey), May 2026, n=1,079, multiple answers allowed.
 
 We can set it up so that: daily, weekly and monthly reports are produced automatically, with unusually high or low numbers flagged first.
@@ -1485,9 +1543,13 @@ We can set it up so that: photos placed into Word or Excel reports, and conversi
 
 These are example features. What you get is decided after an interview and an assessment of your device and environment; not every plan includes every feature.
 
+Learn more
+
 Everything in the Premier Annual and the Dual Agent can be set up to your needs  (see those two pages)
 
 ### Reports and data
+
+Learn more
 
 - Daily, weekly and monthly sales reports produced automatically, with guard alerts
 
@@ -1497,15 +1559,21 @@ Everything in the Premier Annual and the Dual Agent can be set up to your needs 
 
 ### Documents
 
+Learn more
+
 - Photos placed into Word/Excel reports, conversion between all formats (subject to environment check)
 
 - Training materials generated in one go
 
 ### Work: analysis and projects
 
+Learn more
+
 - Market analysis, project management (WBS, Gantt, RACI), report and chart kit (local model; speed depends on hardware)
 
 ### Team
+
+Learn more
 
 - Multi-department Agent division of labor
 
@@ -1545,6 +1613,8 @@ URL: https://thinkbigtw.com/en/annual-pro/
 
 # Premier Annual (Single Agent) | Think BIG!
 
+View examples
+
 -
 
 -
@@ -1581,6 +1651,8 @@ Price on request. We confirm the total, taxes and any renewal fee in writing bef
 
 ## What people use AI for most
 
+Learn more
+
 - Getting work done (55.0%) . Source: 行政院公平會問卷 (Taiwan Fair Trade Commission survey), May 2026, n=1,079, multiple answers allowed.
 
 We can set it up so that: each week we add the small helper you need most, based on how you actually use it.
@@ -1597,9 +1669,13 @@ We can set it up so that: reply drafts and templates for customer service, sent 
 
 These are example features. What you get is decided after an interview and an assessment of your device and environment; not every plan includes every feature.
 
+Learn more
+
 Everything in the Single Agent can be set up to your needs , and alongside weekly maintenance we can add one new skill each week (you send us the request; a week without a request does not carry over) (date calculation, reminders, to-do summaries, document summaries, audio to transcript, polishing and proofreading, web lookups and more; see the Single Agent page)
 
 ### Maintenance: weekly routine
+
+Learn more
 
 - Weekly health check, fixes as soon as problems are found, plain-language weekly report
 
@@ -1611,9 +1687,13 @@ Everything in the Single Agent can be set up to your needs , and alongside weekl
 
 ### Documents and memory
 
+Learn more
+
 - A memory notebook you can see (the Agent's memory and maintenance records can be opened by you)
 
 ### Communication
+
+Learn more
 
 - Customer service reply drafts and templates (subject to environment check)
 
@@ -1715,21 +1795,17 @@ URL: https://thinkbigtw.com/en/contact/
 
 # Contact Think BIG | Think BIG
 
-THINK BIG
+AI-generated image
 
 # Contact Think BIG
-
-Tell us which work you want to improve, and we will confirm the right scope of service together.
-
-## How to reach us
-
-[Add LINE to ask](https://lin.ee/n5KW430)We reply within 1 business day
 
 Think BIG (Think BIG Make it Real CO., LTD.), Taiwan Business ID 62136066.
 B1-6, No. 167, Wuquan S. Rd., South Dist., Taichung City 402011, Taiwan
 Company line: 0908-898-903
 Email: AI@thinkbigtw.com
 Headquartered in Taiwan, serving clients worldwide.
+
+[Add LINE to ask](https://lin.ee/n5KW430) [Book a Free 30-Minute Evaluation](https://thinkbigtw.com/book/en/)We reply within 1 business day
 
 ## Start from your needs
 
@@ -1747,6 +1823,8 @@ Learn about fees, installation and data permissions first.](https://thinkbigtw.c
 URL: https://thinkbigtw.com/en/dual-agent/
 
 # Dual Agent | Think BIG!
+
+View examples
 
 -
 
@@ -1794,6 +1872,8 @@ Price on request. We confirm the total, taxes and any renewal fee in writing bef
 
 ## What people use AI for most
 
+Learn more
+
 - Getting work done (55.0%), compiling information (34.4%) . Source: 行政院公平會問卷 (Taiwan Fair Trade Commission survey), May 2026, n=1,079, multiple answers allowed.
 
 We can set it up so that: the morning briefing and task results are sent straight to you at a fixed time every day.
@@ -1814,9 +1894,13 @@ We can set it up so that: paste in a draft, change the tone, catch typos and tur
 
 These are example features. What you get is decided after an interview and an assessment of your device and environment; not every plan includes every feature.
 
+Learn more
+
 Everything in the Single Agent can be set up to your needs  (date calculation, reminders, to-do summaries, document summaries, audio to transcript, polishing and proofreading, web lookups and more; see the Single Agent page)
 
 ### Work: division of labor and schedules
+
+Learn more
 
 - Scheduled push messages: daily morning briefing, task result notices (sent directly, no model cost)
 
@@ -1826,9 +1910,13 @@ Everything in the Single Agent can be set up to your needs  (date calculation, r
 
 ### Daily life: memory
 
+Learn more
+
 - Personal long-term memory (remembers your habits across conversations)
 
 ### Communication: outward-facing content
+
+Learn more
 
 - Social posts and multi-platform publishing (needs accounts you personally authorize)
 
@@ -1866,74 +1954,53 @@ URL: https://thinkbigtw.com/en/enterprise/departments/
 
 # AI Agent Functional Roles | Enterprise Collaboration Model | Think BIG
 
-FUNCTIONAL AI AGENTS
+AI-generated image
 
-# Collaborate by function.
-Reshape your workflows.
+# Which task would you start with?
 
-Configure AI Agents by customer service, sales, marketing, finance and operations function, integrating data inputs, deliverables and human decision points into a clear operating model. The capability ranges below are examples for assessment, not client case studies.
+These examples show what we can assess together. For each team, decide what the assistant can read and who checks its work.
 
-CUSTOMER SERVICE AI AGENT SET
+## Admin
 
-## Support customer service with a knowledge foundation.
+### What did we agree to do at the meeting?
 
-Capability scope Research questions and prepare replies based on approved knowledge sources.
+You get Pull action items from meeting notes. Review The meeting chair checks the list.
 
-Deliverables Reply drafts with cited sources; list of questions that cannot be answered.
+## Finance
 
-Human decisions and authorization Escalate to staff when no source applies; commitments, refunds and disputes are decided by the responsible person.
+### Which receipts don’t match the accounts?
 
-How is knowledge prepared for enterprise Q&A? [Learn about RAG, document permissions and acceptance testing ›](https://thinkbigtw.com/en/enterprise/rag/)
+You get Consolidated tables, variance notes and traceable data sources. Review Payments, tax filings and financial judgements are made by the designated person; AI output is not executed directly.
 
-SALES AND OUTREACH AI AGENT SET
+## Sales and outreach
 
-## Integrate enquiry records and outreach tracking.
+### Who needs a follow-up today?
 
-Capability scope Organize enquiries, contact reasons and follow-up tasks; prepare outreach drafts following agreed workflows.
+You get Enquiry summaries, pending contact lists and status per item. Review Confirm outreach authorization, channel rules and opt-out mechanisms before sending; no auto-dial or auto-send is assumed.
 
-Deliverables Enquiry summaries, pending contact lists and status per item.
+## Customer Service
 
-Human decisions and authorization Confirm outreach authorization, channel rules and opt-out mechanisms before sending; no auto-dial or auto-send is assumed.
+### How should I reply under our policy?
 
-MARKETING AI AGENT SET
+You get Reply drafts with cited sources; list of questions that cannot be answered. Review Escalate to staff when no source applies; commitments, refunds and disputes are decided by the responsible person.
 
-## Build a consistent content production and review workflow.
+## Marketing
 
-Capability scope Compile approved brand materials into drafts; check content and flag items to be filled in.
+### Can you draft a post for this launch?
 
-Deliverables Editable content drafts, sources and a pre-publish checklist.
+You get Editable content drafts, sources and a pre-publish checklist. Review Publishing, ad placements and any spend require human approval.
 
-Human decisions and authorization Publishing, ad placements and any spend require human approval.
+## Operations and security
 
-FINANCE AI AGENT SET
+### What changed during the last check?
 
-## Strengthen data consolidation and variance reconciliation.
+You get Inspection summaries, change logs, anomaly and recovery checklists. Review Register formal system changes in advance; open permissions only as needed; the guard verifies evidence before confirming completion.
 
-Capability scope Organize data to agreed formats; flag missing items and entries that need manual review.
-
-Deliverables Consolidated tables, variance notes and traceable data sources.
-
-Human decisions and authorization Payments, tax filings and financial judgements are made by the designated person; AI output is not executed directly.
-
-OPERATIONS AND SECURITY AI AGENT SET
-
-## Build a traceable operations management workflow.
-
-Capability scope Run routine checks within the approved scope; link anomalies, changes and verification results into a pending queue.
-
-Deliverables Inspection summaries, change logs, anomaly and recovery checklists.
-
-Human decisions and authorization Register formal system changes in advance; open permissions only as needed; the guard verifies evidence before confirming completion.
-
-VALIDATE BEFORE SCALE
-
-## Assess scale-up based on validated results.
+When should another team join?
 
 Start by defining data inputs, deliverable specifications, review responsibility and prohibited operations; then confirm scope through scenario-based acceptance testing. Cross-department scale-up builds on validated results and operational capacity from existing workflows.
 
 [View phase deliverables ›](https://thinkbigtw.com/en/enterprise/process/)
-
-## Start your AI deployment planning with clear business requirements.
 
 [Self-assessment: find the right plan ›](https://thinkbigtw.com/en/enterprise/start/)
 
@@ -1958,6 +2025,8 @@ Sections
 
 First, free up time.  Hand lookups, form sorting and first drafts to AI.
 
+Learn more
+
 Then spend that time where you want to grow.  For example:
 
 - Sales spends less time hunting for old files and more time answering customers.
@@ -1969,6 +2038,8 @@ Then spend that time where you want to grow.  For example:
 These are examples of use. How much time you save, and where you spend it, depends on your workflow and how you use the system. We work through it together in the assessment.
 
 ## What is an FDE?
+
+Learn more
 
 A forward deployed engineer (FDE) works directly with a customer, looks at how the work really happens, and connects AI to the company's data and systems until it is usable. Large companies send engineers to the customer's site. We work remotely, so smaller companies can use the same approach.
 
@@ -2085,79 +2156,171 @@ URL: https://thinkbigtw.com/en/enterprise/
 
 # Business | Think BIG!
 
--
+AI-generated image
 
--
+# Ask about a company document. See the source.
 
--
+Find policies, prices and reports with sources. Staff check unanswered questions.
 
--
+[Book a free 30-minute assessment](https://thinkbigtw.com/en/enterprise/start/)[WhatsApp us](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20to%20ask%20about%20your%20AI%20Agent%20services.)
 
--
+## Who pays for shipping?
 
--
+Sales asks about an order. The assistant finds the relevant clause and drafts a reply.
 
--
+“The buyer pays for shipping.”Order terms, clause 4
 
--
+Draft reply
 
--
+Hi, under clause 4 of your order, the buyer covers shipping. Please let me know if you’d like a copy of the terms.
 
-Cloud or local model
+## Working with us
 
-# No more digging through folders: colleagues just ask, and the AI answers from company documents
+[How it works](https://thinkbigtw.com/en/enterprise/process/)
 
-New hires ask about policies, customer service looks up price lists, managers check reports. Answers come with sources; if nothing is found, it hands the question back to a person to confirm instead of guessing.
+- Task Who What you get
 
-Let AI expand what your business can do.  Hand repetitive work to AI, and the same people can make time for orders, new services and the projects that keep getting put off.
+- Talk You and Think BIG
 
-Priced to your needs (hardware not included)
+A task and the tools it needs
 
-## Purchase protection
+- Get a quote Think BIG
+
+A quote for the agreed work
+
+- Set up Think BIG
+
+An assistant connected to your tools Within 30 days once scope, accounts, equipment and files are ready.
+
+- Test together Your team
+
+A record of the checks Acceptance testing is separate.
+
+- Learn Think BIG
+
+Training videos and written instructions
+
+## Quotes and payment
 
 - Price: Starting price excludes tax and hardware.
 
 - Process: We assess first, then quote.
 
-- Delivery and operations: Delivered within 30 days once the scope is agreed and your accounts, equipment and data are ready; acceptance testing is separate. On-premises projects include one year of maintenance. For cloud plans, monthly maintenance is your choice after acceptance, with a minimum of 6 months and no charge if you skip it.
+- Delivery and operations: Delivered within 30 days once the scope is agreed and your accounts, equipment and data are ready; acceptance testing is separate. On-premises projects include one year of maintenance. For cloud plans, monthly maintenance is your choice after acceptance, with a minimum of 6 months and no charge if you skip it. The fee is listed in the quote.
+
+Choose your payment method when signing the contract. Work starts once payment is received.
+
+## Where does my data go?
+
+Cloud AI sends chats to the provider.
+Local AI runs on your computer.
+External tools and setup may send data out.
+
+During setup, we debug through a combination of human work and AI, which involves cloud-based AI tools. Cloud providers process your conversations. Local models run on your computer, but external requests still go out. Before signing, we explain each connection, the provider and its data terms.
+
+During remote installation, we may see data on your screen. Commands and their output are sent to our AI providers and may carry small amounts of your data. We do not open your documents on our own initiative; if we need to, we obtain your written consent first.
 
 [Book a free 30-minute assessment](https://thinkbigtw.com/en/enterprise/start/)[WhatsApp us](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20to%20ask%20about%20your%20AI%20Agent%20services.)
 
-## What each department uses AI for most
+## Questions
 
-Unless noted, the figures below are from global or large-enterprise samples, not Taiwan SME figures.
+Where do my files go?
 
-- Owner / manager : AIF and Dun & Bradstreet 2026 survey, priority areas for AI investment among Taiwan SMEs: operating efficiency and cost control 39%, customer acquisition and sales conversion 26%.
+On company equipment, the files and AI run locally. With cloud assistance, the provider receives your question and the relevant extracts. Cloud tools and external services can still send requests off the device. Check the local setup, outbound restrictions and available features to trace what goes where.
 
-We can set it up so that: company documents are built into a knowledge base (RAG), managers ask directly, and answers come with sources.
+Who takes responsibility?
 
-- Customer service : 59% of customer service departments have adopted AI (Kore.ai × Paradoxes, 2025, global survey of decision makers).
+A named person at Think BIG is responsible for the work the AI tools do.
 
-We can set it up so that: reply drafts and a list of items for people to handle, sent only after a person confirms.
+How much does it cost?
 
-- Finance : Gartner, November 2025, survey of 183 finance leaders: knowledge management 49%, error and anomaly detection 34%.
+Ask us for a quote for a personal assistant. For a company, the price depends on the scope.
 
-We can set it up so that: lookups of regulations and internal policies with sources; if nothing is found, it hands back to a person to confirm.
+Plans and pricing
 
-- Administration and field work : OpenAI and Harvard study (NBER w34255): "recording and organizing information" makes up 18.4% of work messages.
+- [Cloud / local One assistant On request Your first personal AI assistant, on your own computer](https://thinkbigtw.com/en/single-agent/)
 
-We can set it up so that: official documents and files organized into Excel, plus receipt checking and progress lookups.
+- [Cloud / local Two assistants On request Two assistants that share memory and split the work](https://thinkbigtw.com/en/dual-agent/)
 
-## Which AI departments you can set up
+- [Cloud / local Premier Annual On request One person who wants an engineer on call all year](https://thinkbigtw.com/en/annual-pro/)
 
-One AI colleague per department, each handling its own work, and able to hand off to one another. Pick a few to start with, depending on what your company needs:
+- [Cloud / local Flagship Annual On request Solo operators handing several departments to AI](https://thinkbigtw.com/en/annual-flagship/)
+
+- [Cloud / local Enterprise plan priced to your needs Companies with several users and a shared files](https://thinkbigtw.com/en/enterprise/)
+
+[Try this case (Chinese)](https://thinkbigtw.com/experience/retail/)
+
+[Read the Library ↗](https://thinkbigtw.com/en/library/)
+
+Full specifications
+
+Illustrations
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+Choose a task and agree on the scope before we quote. After setup, your team checks the work against the list and practices with the videos and written guide. [Full process ↗](https://thinkbigtw.com/en/enterprise/process/)
+
+## What you receive
+
+Each department receives a tutorial video and a guide. Overseas training is online only.
+
+See acceptance criteria
+
+Training is part of the delivery checklist. Test each item before acceptance.
+
+### On-premises build
+
+- One video per department, recorded on your setup with measured response times.
+
+- One guide per department with commands, examples and FAQs.
+
+- One live online training session : we agree on the length around your schedule.
+
+### [Cloud AI Team](https://thinkbigtw.com/enterprise/cloud-ai-team/): 3 or more departments (best for 12 or more people)
+
+- One live online training session : all departments together.
+
+### [Cloud AI Team](https://thinkbigtw.com/enterprise/cloud-ai-team/): 2-department online plan (best for up to 11 people)
+
+- Live online training : online only; on-site training is not available for overseas clients.
+
+For both cloud options, you pay AI platform subscriptions and usage fees directly to the platform; they are not part of our service fee. Think BIG is an independent service provider and is not affiliated with, sponsored by or endorsed by these platforms.
+
+If you are based in Taiwan and want on-site training, please indicate it in the [requirements form](https://thinkbigtw.com/en/enterprise/start/).
+
+## Which teams can use it?
+
+Departments can hand work to each other.
 
 - ### Owner's office
 
-Daily morning briefing, daily/weekly/monthly sales reports, risks flagged for your approval first
+Briefings, sales reports and risk alerts.
 
 - ### Administration / HR
 
-Q&A on company policies and SOPs, official document organizing, receipt checking and progress lookups
+Policy and SOP questions, files and progress checks.
 
 - ### Sales
 
-Customer inquiry organizing, quote and follow-up drafts, nearby customer and place lookups
+Questions, quotes and follow-ups.
+
+See all nine departments
 
 - ### Customer service
 
@@ -2183,9 +2346,33 @@ Copy drafts, AI image generation (subject to environment check)
 
 Can be assessed to your needs
 
-## Example features, set up to your needs
+## Survey results
 
-These are example features. What you get is decided after an interview and an assessment of your device and environment; not every plan includes every feature. Items marked "subject to environment check" depend on your device, network or third-party services.
+See survey sources
+
+Unless noted, the figures below are from global or large-enterprise samples, not Taiwan SME figures.
+
+- Owner / manager : AIF and Dun & Bradstreet 2026 survey, priority areas for AI investment among Taiwan SMEs: operating efficiency and cost control 39%, customer acquisition and sales conversion 26%.
+
+We can set it up so that: company documents are built into a knowledge base (RAG), managers ask directly, and answers come with sources.
+
+- Customer service : 59% of customer service departments have adopted AI (Kore.ai × Paradoxes, 2025, global survey of decision makers).
+
+We can set it up so that: reply drafts and a list of items for people to handle, sent only after a person confirms.
+
+- Finance : Gartner, November 2025, survey of 183 finance leaders: knowledge management 49%, error and anomaly detection 34%.
+
+We can set it up so that: lookups of regulations and internal policies with sources; if nothing is found, it hands back to a person to confirm.
+
+- Administration and field work : OpenAI and Harvard study (NBER w34255): "recording and organizing information" makes up 18.4% of work messages.
+
+We can set it up so that: official documents and files organized into Excel, plus receipt checking and progress lookups.
+
+## Example features
+
+Plans vary by interview and setup. Marked features depend on equipment, network or third-party services.
+
+See the feature list
 
 ### Administration, HR and company-wide
 
@@ -2237,51 +2424,21 @@ These are example features. What you get is decided after an interview and an as
 
 ## AI readiness check
 
-Business includes an AI readiness check: with your company's written consent, and after your company has informed its employees, we take stock of software usage time and file types on computers, without reading content or recording passwords, to find where AI is worth starting. The analysis covers usage times and file types; reports are aggregated by department with no individual names; employees may opt out.
+With written company consent and staff notice, we check software usage time and file types. We do not read content or record passwords. Reports group results by department without names. Staff can opt out.
 
-## What each department receives
+## Cloud or on-premises?
 
-A system nobody knows how to use is no better than no system. So for every full build, training is written into the delivery list, and you sign off each item on that list. Start by checking whether your data can go to a cloud provider, then count how many departments will use it. That tells you which option fits.
+Can your data go to a cloud provider? It may cross borders.
 
-### On-premises build: a local model on your company's own computers
+- Cloud: no model hardware needed. Subscription and usage fees are extra.
 
-- One tutorial video per department : recorded on your actual setup, showing one skill at a time, with measured response times.
+- Restricted data: assess on-premises deployment. You provide the hardware.
 
-- One user guide per department : commands, examples and common questions.
+- Both: combine assessment and training.
 
-- One live online training session : we agree on the length around your schedule. Online only; on-site training is not available for overseas clients.
+- Unsure? Ask legal counsel or the regulator before uploading.
 
-### [Cloud AI Team (page in Chinese)](https://thinkbigtw.com/enterprise/cloud-ai-team/): 3 or more departments (best for 12 or more people)
-
-- One tutorial video and one user guide per department : same content as above.
-
-- One live online training session : all departments together. Online only; on-site training is not available for overseas clients.
-
-- Monthly maintenance : your choice after acceptance. If you add it, the minimum is 6 months; if you skip it, there is no charge. The fee is listed in your quote.
-
-### [Cloud AI Team (page in Chinese)](https://thinkbigtw.com/enterprise/cloud-ai-team/): 2-department online plan (best for up to 11 people)
-
-- One tutorial video and one user guide per department : same content as above.
-
-- Live online training : online only; on-site training is not available for overseas clients.
-
-- Monthly maintenance : your choice after acceptance. If you add it, the minimum is 6 months; if you skip it, there is no charge. The fee is listed in your quote.
-
-For both cloud options, you pay AI platform subscriptions and usage fees directly to the platform; they are not part of our service fee. Think BIG is an independent service provider and is not affiliated with, sponsored by or endorsed by these platforms.
-
-If you are based in Taiwan and want on-site training, please indicate it in the [requirements form](https://thinkbigtw.com/en/enterprise/start/).
-
-## Cloud or on-premises? Start with your data
-
-Answer one question first: can the data you want AI to handle be given to a cloud provider? Your data may be sent outside Taiwan.
-
-- Yes : look at cloud first. You do not need to buy equipment to run a model; platform subscriptions and usage fees are separate.
-
-- No, because of regulations or a contract : on-premises fits. The model runs on your company's own computers. You provide the equipment, and we go over the specifications in the assessment.
-
-- Both kinds of data : use cloud and on-premises together. One initial review and one round of training cover both.
-
-- Not sure : do not upload it yet. Ask your legal team or the competent authority first.
+See legal references
 
 Who should check first : contractors on government projects whose contracts restrict where data is processed; healthcare providers with medical records; financial and insurance companies with customer data; and R&D teams bound by confidentiality agreements with their clients. These are examples and do not mean a whole industry cannot use the cloud; some data can be used there with approval or when conditions are met. Check each service against your policy before choosing a setup.
 
@@ -2291,7 +2448,7 @@ Still not sure? [Book a free 30-minute assessment](https://thinkbigtw.com/en/ent
 
 ## How it is delivered
 
-- Mainly remote installation. Tutorial videos, user guides and training depend on the option you choose; see "What each department receives" above. Training for overseas clients is online only, for both cloud and on-premises options.
+- Mainly remote installation. Training for overseas clients is online only, for both cloud and on-premises options.
 
 - On-premises builds are mainly for Apple silicon Macs; other devices can be assessed.
 
@@ -2299,27 +2456,9 @@ Still not sure? [Book a free 30-minute assessment](https://thinkbigtw.com/en/ent
 
 - Scope and starting price are confirmed in a needs interview; you are welcome to book one first.
 
-## About your data
+AI-generated virtual host — not a real person
 
-During setup, we debug through a combination of human work and AI, which involves cloud-based AI tools. With a cloud model, your conversations are sent to the model provider for processing; before signing we tell you which provider is used and its data terms. With a local model, model inference runs on your own computer; if any cloud services or external tools are involved, those requests still go out — we go through each one before you sign.
-
-During remote installation, we may see data on your screen. Commands and their output are sent to our AI providers and may carry small amounts of your data. We do not open your documents on our own initiative; if we need to, we obtain your written consent first.
-
-If it's legal and you can think of it, we'll do our best to build it. For anything beyond the plan's scope, we'll walk you through feasibility and cost during the consultation.
-
-[Book a free 30-minute assessment](https://thinkbigtw.com/en/enterprise/start/)[WhatsApp us](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20to%20ask%20about%20your%20AI%20Agent%20services.)
-
-## Learn more
-
-- [AI departments](https://thinkbigtw.com/en/enterprise/departments/)
-
-- [Deployment process](https://thinkbigtw.com/en/enterprise/process/)
-
-- [Company knowledge base (RAG)](https://thinkbigtw.com/en/enterprise/rag/)
-
-- [Start an assessment](https://thinkbigtw.com/en/enterprise/start/)
-
-- [How we work inside your workflow (FDE)](https://thinkbigtw.com/en/enterprise/fde/)
+[Book an assessment](https://thinkbigtw.com/en/enterprise/start/)
 
 ---
 
@@ -2409,6 +2548,8 @@ RAG (Retrieval-Augmented Generation) enables AI Agents to answer questions from 
 
 ## How RAG differs from general chat AI
 
+Learn more
+
 General chat AI answers from patterns learned during training. When you ask a question it has not seen before — or one that depends on your internal documentation — it may generate a plausible-sounding but incorrect answer (hallucination).
 
 RAG works differently. At query time the system retrieves the most relevant passages from your approved document set, then passes those passages together with the question to the AI model to compose a reply. The answer is grounded in your documents, not in the model's training data.
@@ -2416,6 +2557,8 @@ RAG works differently. At query time the system retrieves the most relevant pass
 This matters for enterprise use: answers about your products, policies and processes must come from sources your business controls, not from whatever a general model has absorbed from the internet.
 
 ## RAG vs. fine-tuning: what to choose
+
+Learn more
 
 Fine-tuning adjusts the weights of a model by training it on examples. It is expensive, requires labelled data, may expose your content to a model provider's training pipeline, and the model still risks hallucinating facts it has not seen. When your documents change, the model must be retrained.
 
@@ -2479,7 +2622,7 @@ Stale knowledge base Source documents are updated but the index is not. Prevente
 
 ## Think BIG's approach
 
-We deploy RAG using on-premises or private-cloud vector stores that remain within your infrastructure. No document content is sent to a public indexing service. The retrieval index is owned by you and can be migrated or audited at any time.
+We deploy RAG using on-premises or private-cloud vector stores that remain within your infrastructure. No document content is sent to a public indexing service. With the cloud version, questions and related passages are sent to the model provider. The retrieval index is owned by you and can be migrated or audited at any time.
 
 Our scope documents specify the document collections to be indexed, the chunking and metadata strategy, the permission filters per agent and channel, and the acceptance scenario set before build begins. This means you can verify what was agreed and what was delivered.
 
@@ -2510,11 +2653,15 @@ Only 3 fields. For a fuller recommendation, fill in the 12-question assessment b
 
 Or reach us directly on [WhatsApp ›](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20to%20ask%20about%20your%20AI%20Agent%20services.)
 
+See how AI searches documents
+
 DEMO
 
 ## See how an AI knowledge base works
 
 Staff ask questions about company documents. The AI answers with cited sources. When no source applies, the question is routed to a person.
+
+Find your plan in 12 questions
 
 SELF-ASSESSMENT QUESTIONNAIRE
 
@@ -2616,125 +2763,131 @@ URL: https://thinkbigtw.com/en/faq/
 
 # FAQ | Think BIG
 
-THINK BIG
+AI-generated image
 
 # Frequently asked questions
 
-Answers on pricing, delivery with AI tools, your files, tax, refunds and data.
+## Prices and payment
+
+How are enterprise projects priced?
 
 Pricing
 
-## How are enterprise projects priced?
-
 Enterprise plans are priced to your needs (hardware not included). Three delivery options: on-premises deployment, [Cloud AI Team (page in Chinese)](https://thinkbigtw.com/enterprise/cloud-ai-team/) for 3+ departments, Cloud AI Team 2-department online edition. On-premises deployment has three knowledge-base tiers: Starter, Standard, and Complete. Training videos and training formats vary by delivery option. Maintenance also differs: on-premises deployment includes first-year maintenance, and renewal from Year 2 is optional, decided by you and never charged automatically; for both Cloud AI Team plans, monthly maintenance is your choice after acceptance; the minimum is 6 months, and there is no charge if you skip it. Book a needs call for a quote; we send your quote after the call. Payment methods are as stated in your quote. AI model usage fees are paid by you directly to the model provider.
 
-Fixed-price services
+What is on the fixed-price menu for overseas clients?
 
-## What is on the fixed-price menu for overseas clients?
+Fixed-price services
 
 Current fixed-price services are the GEO (AI search visibility) Health Check and the FAQ / RAG Support Bot. Packages and what each includes are listed on the pricing page. Anything else is quoted individually.
 
 [See the pricing page ›](https://thinkbigtw.com/en/pricing/)
 
-Payment
+How do clients outside Taiwan pay?
 
-## How do clients outside Taiwan pay?
+Payment
 
 This applies to business clients who order directly from Think BIG. Business clients outside Taiwan pay via a Payoneer link we send after they accept the quote. We do not post payment links on this website.
 
-Contact
-
-## How do I contact you?
-
-WhatsApp +886 908 898 903, or email AI@thinkbigtw.com. We reply within 3 working days, usually sooner. We do not use LINE for overseas clients.
-
-[Contact us ›](https://thinkbigtw.com/en/contact/)
-
-Working hours
-
-## What time zone do you work in?
-
-Taiwan Standard Time (UTC+8). Work is done remotely and in writing; we do not offer on-site visits, video or phone support, except for the online training session included in a plan.
-
-How we deliver
-
-## How do you deliver? Do you use AI?
-
-Yes. Our engineering team is AI agents. We deliver with AI tools (Anthropic Claude Code and OpenAI Codex), with a named responsible person accountable for results. Commands, their output, and explanations you provide are sent to these providers; error messages, filenames or scheduled-task names may carry small amounts of your data. We apply masking, but it cannot exclude all personal data. We do not open your documents, conversation logs or photos on our own initiative. If we need to view them to fix a problem, we will describe the scope first and obtain your written consent. Passwords and keys are for you to type. This is the only way we deliver, so please do not order if you do not accept it.
-
-[See the Privacy Policy, Section 8 ›](https://thinkbigtw.com/en/privacy/#remote-ai)
-
-Your files
-
-## Will the AI see my files?
-
-We do not open your documents, chats or photos on our own initiative. Commands we run and their output are sent to our AI providers, and error messages, filenames or scheduled-task names may carry small amounts of your data. If we need to view content to fix a problem, we obtain your written consent first. You type your own passwords and keys.
-
-Local AI
-
-## Can I run it on my own computer (local AI)?
-
-Often yes. Apple Silicon Macs, Windows or Linux with an NVIDIA GPU, and AMD Ryzen AI Max machines can be assessed; send your specs before ordering. If your machine is too small, we use a cloud model instead, under the same plan. Local deployments can still use external services: cloud models, messaging apps and external services still send requests.
+Who pays for AI model usage and third-party accounts?
 
 Costs
 
-## Who pays for AI model usage and third-party accounts?
-
 You. Cloud-model API keys and other third-party accounts (hosting, messaging and similar) are opened by you in your own name; we only guide you. Local models carry no usage fee from us.
 
-Delivery time
-
-## How long does delivery take?
-
-For standard packages, within 30 days of receiving everything we need from you. Larger projects follow the timeline in the quote.
-
-Marketplaces
-
-## What if my project goes through Upwork or Fiverr?
-
-Payment, escrow, refunds and disputes stay on the platform. We never invoice or accept payment outside it.
+Do you charge tax? What invoice do I get?
 
 Tax and invoices
-
-## Do you charge tax? What invoice do I get?
 
 If the service is used outside Taiwan, it is zero-rated for Taiwan business tax (0%) and you receive an English commercial invoice. If it is used in Taiwan, 5% business tax applies. Taxes in your own country are yours.
 
 [See the Terms, Section 4 ›](https://thinkbigtw.com/en/terms/)
 
-Refunds
+## Installation and support
 
-## What is your refund policy?
+How do you deliver? Do you use AI?
+
+How we deliver
+
+Yes. Our engineering team is AI agents. We deliver with AI tools (Anthropic Claude Code and OpenAI Codex), with a named responsible person accountable for results. Commands, their output, and explanations you provide are sent to these providers; error messages, filenames or scheduled-task names may carry small amounts of your data. We apply masking, but it cannot exclude all personal data. We do not open your documents, conversation logs or photos on our own initiative. If we need to view them to fix a problem, we will describe the scope first and obtain your written consent. Passwords and keys are for you to type. This is the only way we deliver, so please do not order if you do not accept it.
+
+[See the Privacy Policy, Section 8 ›](https://thinkbigtw.com/en/privacy/#remote-ai)
+
+Can I run it on my own computer (local AI)?
+
+Local AI
+
+Often yes. Apple Silicon Macs, Windows or Linux with an NVIDIA GPU, and AMD Ryzen AI Max machines can be assessed; send your specs before ordering. If your machine is too small, we use a cloud model instead, under the same plan. Local deployments can still use external services: cloud models, messaging apps and external services still send requests.
+
+How long does delivery take?
+
+Delivery time
+
+For standard packages, within 30 days of receiving everything we need from you. Larger projects follow the timeline in the quote.
+
+What if my project goes through Upwork or Fiverr?
+
+Marketplaces
+
+Payment, escrow, refunds and disputes stay on the platform. We never invoice or accept payment outside it.
+
+## Files and security
+
+Will the AI see my files?
+
+Your files
+
+We do not open your documents, chats or photos on our own initiative. Commands we run and their output are sent to our AI providers, and error messages, filenames or scheduled-task names may carry small amounts of your data. If we need to view content to fix a problem, we obtain your written consent first. You type your own passwords and keys.
+
+What happens to my data and my machine when the job ends?
+
+After the job
+
+At the end of the support period we remove our remote access. If you cancel or get a refund, we remove what we installed, free of charge. We do not delete your own files. Work logs are kept only as long as the service requires; you can ask us to delete them at any time.
+
+How do you handle security?
+
+Security
+
+We scan skills before installing them, pin versions with no auto-updates, run a security review before go-live, and keep keys in system configuration files and never in chat. No one can guarantee security; we say so plainly.
+
+## Contact and service
+
+How do I contact you?
+
+Contact
+
+WhatsApp +886 908 898 903, or email AI@thinkbigtw.com. We reply within 3 working days, usually sooner. We do not use LINE for overseas clients.
+
+[Contact us ›](https://thinkbigtw.com/en/contact/)
+
+What time zone do you work in?
+
+Working hours
+
+Taiwan Standard Time (UTC+8). Work is done remotely and in writing; we do not offer on-site visits, video or phone support, except for the online training session included in a plan.
+
+What is your refund policy?
+
+Refunds
 
 Before work starts, you can cancel for a full refund with no deduction. For personal setup, we send a written specification and start only after you confirm in writing. After work starts, we refund in proportion to the steps not completed. If we cannot finish because of our own technical problem, you get a full refund. Refunds are paid within 15 days of your request.
 
 [See the Terms, Section 6 ›](https://thinkbigtw.com/en/terms/#refund)
 
-After the job
-
-## What happens to my data and my machine when the job ends?
-
-At the end of the support period we remove our remote access. If you cancel or get a refund, we remove what we installed, free of charge. We do not delete your own files. Work logs are kept only as long as the service requires; you can ask us to delete them at any time.
+I am in the EU or UK. Can you work with me?
 
 EU and UK
 
-## I am in the EU or UK. Can you work with me?
-
 Yes, with limits. For on-premises plans, the model runs on your machine. During setup, we debug through a combination of human work and AI, which involves cloud-based AI tools. During build and maintenance, commands, results and explanations may be sent to our AI tools; error messages may carry small amounts of data from filenames. We do not open your documents, conversation logs or photos on our own initiative. If we need to view them to fix a problem, we will describe the scope first and obtain your written consent. Where the work involves personal data covered by the EU or UK GDPR, we sign a data processing agreement and any required transfer terms before we start.
 
-Your data
+How do I ask you to delete my data?
 
-## How do I ask you to delete my data?
+Your data
 
 Email AI@thinkbigtw.com or WhatsApp +886 908 898 903. We reply within 14 days.
 
 [See the Privacy Policy, Section 10 ›](https://thinkbigtw.com/en/privacy/#rights)
-
-Security
-
-## How do you handle security?
-
-We scan skills before installing them, pin versions with no auto-updates, run a security review before go-live, and keep keys in system configuration files and never in chat. No one can guarantee security; we say so plainly.
 
 ---
 
@@ -3343,6 +3496,8 @@ URL: https://thinkbigtw.com/en/guides/
 
 INSIGHTS & ADVISORY
 
+ AI-generated image
+
 # AI Implementation Decisions
 Start with a Clear Evaluation Framework.
 
@@ -3920,167 +4075,313 @@ URL: https://thinkbigtw.com/en/
 
 # Enterprise AI Agent Deployment and Governance in Taiwan | Think BIG
 
-Skip to main content
+AI-generated images
 
-Think BIG · Front Page  Page 1 / 4
+# Think BIG
 
-AI THAT WORKS. FOR YOUR BUSINESS.
+[Talk to us](https://thinkbigtw.com/book/en/)
 
-# Replies, lookups, reports: hand them to your AI assistant.
+Ask once. Find it.
 
-Let AI expand what your business can do. Hand over the repetitive work and make time for what you want to grow.
+## [Enterprise](https://thinkbigtw.com/en/enterprise/)
 
-Cloud or local AI models — your choice.
-Go local and the AI model runs on your own machines.
+AI inside your company
 
-[Cloud / Local LLM Personal plan On request](https://thinkbigtw.com/en/single-agent/)
-[Cloud / Local LLM Enterprise plan priced to your needs](https://thinkbigtw.com/en/enterprise/)
+### Ask
 
-[Book a free 30-minute assessment →](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20to%20book%20a%20free%2030-minute%20assessment.)
+Who pays for shipping?
 
-Delivered within 30 days once the scope is agreed and accounts, equipment and data are ready; acceptance testing is separate. Questions? Ask us on WhatsApp.
+The assistant finds the order and drafts a reply citing clause 4. If the answer is missing, a person checks it.
 
-Plans and pricing
+[Read more](https://thinkbigtw.com/en/enterprise/start/)
 
-- [Cloud / Local LLM Single Agent On request Your first personal AI assistant, on your own computer](https://thinkbigtw.com/en/single-agent/)
+### Plan
 
-- [Cloud / Local LLM Dual Agent On request Two assistants that share memory and split the work](https://thinkbigtw.com/en/dual-agent/)
+Choose one task
 
-- [Cloud / Local LLM Premier Annual On request One person who wants an engineer on call all year](https://thinkbigtw.com/en/annual-pro/)
+Agree on the scope and tools. Review an itemized quote before work starts.
 
-- [Cloud / Local LLM Flagship Annual On request Solo operators handing several departments to AI](https://thinkbigtw.com/en/annual-flagship/)
+[Read more](https://thinkbigtw.com/en/enterprise/start/)
 
-- [Cloud / Local LLM Enterprise plan priced to your needs Companies with several users and a knowledge base](https://thinkbigtw.com/en/enterprise/)
+### Install
 
-Think BIG · Front Page  Page 2 / 4
+Delivery within 30 days
 
-Workflow integration
-Permissions and review
-Ongoing operations
+The period starts once the scope is agreed and accounts, equipment and data are ready. Acceptance testing is separate.
 
-AI-generated virtual host — not a real person
+We use cloud AI tools alongside human debugging during setup.
 
-[Book a free 30-minute assessment →](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20to%20book%20a%20free%2030-minute%20assessment.)
+[Read more](https://thinkbigtw.com/en/enterprise/process/)
 
-ABOUT THINK BIG
+### Check
 
-## An enterprise AI Agent deployment company, based in Taiwan.
+Check each item
 
-Think BIG (Think BIG Make it Real CO., LTD.) is an enterprise AI Agent deployment provider headquartered in Taiwan and serving clients worldwide. Starting from security, we build AI Agents inside the company's own environment (company equipment, or a cloud host registered to the company) with Think BIG FRAME, our four-phase deployment method (assess, build, validate, operate). On-premises projects include one year of maintenance; for Cloud AI Team plans, monthly maintenance is optional after acceptance. With the on-premises option, models and documents are processed on company equipment; with the cloud-assisted option, questions and retrieved document passages are sent to the model provider. We work the way a forward deployed engineer (FDE) does, remotely: from understanding the need and building the knowledge base and AI Agents to going live and the agreed maintenance. AI tools carry out the work, and a named person at Think BIG is responsible for it. Personal AI assistant setup plans are also available.
+Your team checks the delivery against the list and records acceptance.
 
-On-premises does not mean every connection stays on the machine.  If cloud models or external services are used, those requests still leave the device. To trace data flows, local models, outbound restrictions and available features need to be confirmed first.
+[Read more](https://thinkbigtw.com/en/enterprise/process/)
 
-[About Think BIG →](https://thinkbigtw.com/en/about/)
+### Learn
 
-01 / WHAT WE DO
+Learn by doing
 
-## Start by changing one repetitive task.
+Each department gets a video of its setup and instructions with examples and common questions.
 
-### Enterprise knowledge assistant
+[Read more](https://thinkbigtw.com/en/enterprise/process/)
 
-Bring internal knowledge together so teams find the right information faster and make better decisions.
+## [Teams](https://thinkbigtw.com/en/enterprise/departments/)
 
-[Enterprise knowledge use cases →](https://thinkbigtw.com/en/enterprise/rag/)
+Start with one department
 
-### Sales and operations
+### Admin
 
-From market and customer to operating data, help teams see what matters and act on it.
+Who owns each task?
 
-[Explore AI departments →](https://thinkbigtw.com/en/enterprise/departments/)
+Extract action items and owners from meeting notes.
 
-### Workflow automation
+[Read more](https://thinkbigtw.com/en/enterprise/departments/)
 
-Connect tools and workflows, cut repetitive work, and let people focus on higher-value work.
+### Finance
 
-[See the deployment process →](https://thinkbigtw.com/en/enterprise/process/)
+Which receipts differ from the ledger?
 
-Think BIG · Front Page  Page 3 / 4
+Put receipts in a table and flag discrepancies for review.
 
-02 / TRY IT YOURSELF
+[Read more](https://thinkbigtw.com/en/enterprise/departments/)
 
-## Imagine less.
-Try it once.
+### Sales
 
-### AI hands-on experience
+Who needs a reply today?
 
-See how one job gets done, using demo data.
-Read the numbers first, then discuss the next step with AI.
+Find the last quote and draft a reply.
 
-[Open the experience area (Chinese) ↗](https://thinkbigtw.com/experience/)
+[Read more](https://thinkbigtw.com/en/enterprise/departments/)
 
-### AI store manager
+### Service
 
-Demo data
+How should we answer this email?
 
-Missing the target for the same reason? The cause may be entirely different.
+Find the policy, cite the source and draft a response.
 
-Projected revenue this period
-—
+[Read more](https://thinkbigtw.com/en/enterprise/departments/)
 
-Target achieved
-72%
+### Marketing
 
-Foot traffic change
-−20%
+How do we introduce this product?
 
-Conversion rate
-Flat
+Choose from several drafts and edit before posting.
 
-Average order value
-Flat
+[Read more](https://thinkbigtw.com/en/enterprise/departments/)
 
-Check foot traffic and operating conditions first, then decide on the fix.
+### Operations
 
-[Try this case (Chinese) →](https://thinkbigtw.com/experience/retail/)
+What changed since the last review?
 
-03 / HOW WE WORK
+List changes, dates and approvers.
 
-## Every step,
-with a reason.
+[Read more](https://thinkbigtw.com/en/enterprise/departments/)
 
-[Meet Think BIG FRAME →](https://thinkbigtw.com/en/enterprise/process/)
+## [Personal](https://thinkbigtw.com/en/pricing/personal/)
 
-- 01
+An assistant on your own computer
 
-### Assess
+### One
 
-Clarify goals and the current state, and find the most valuable place to start.
+For first-time users
 
-- 02
+Includes the personal skills package, one custom helper and seven days of technical consultation.
 
-### Build
+No monthly fee or maintenance commitment.
 
-Design the solution and connect data, tools and workflows.
+[Read more](https://thinkbigtw.com/en/pricing/personal/)
 
-- 03
+### Two
 
-### Validate
+Divide the work
 
-Test in real scenarios and confirm the results meet the need.
+Remote installation with no annual maintenance commitment.
 
-- 04
+[Read more](https://thinkbigtw.com/en/pricing/personal/)
 
-### Operate
+### A Year
 
-Keep improving and supporting, so AI creates value over the long term.
+One year of support
 
-Think BIG · Front Page  Page 4 / 4
+A dedicated engineer provides a year of maintenance support and fault repair within 48 hours.
 
-GOVERNANCE
+We confirm feasibility with you before ordering.
 
-## Least privilege, human approval, no named clients.
+[Read more](https://thinkbigtw.com/en/pricing/personal/)
 
-Data and operations are scoped by least privilege. Outbound sending, spending and changes to production systems are approved by a named owner, and every change records its reason, scope, rollback method and verification. We do not publish client names, logos, screenshots or descriptions that could identify a client. Capability statements reflect how the Think BIG team actually operates and governs its work, and do not represent third-party security certification.
+### Refund
 
-[Read our governance and security commitments (Chinese) →](https://thinkbigtw.com/trust/)
+Cancel before work starts for a full refund
 
-THINK BIG. MAKE IT REAL.
+No deductions before work starts. If technical issues on our side prevent installation or delivery, you receive a full refund.
 
-## Your next step starts with a conversation.
+After work starts, the refund is proportional to the steps remaining. See the terms for details.
 
-Bring one work problem and we will find an actionable starting point together.
+[Read more](https://thinkbigtw.com/en/refund/)
 
-[Tell us what you need ↗](https://thinkbigtw.com/en/contact/)
+## [Work](https://thinkbigtw.com/portfolio/en/)
+
+Things we have built
+
+### On Site
+
+Call the person in charge when weather or water levels hit the alert line
+
+A construction company runs AI on its own computer to alert staff by phone. An anonymized delivery example.
+
+[Read more](https://thinkbigtw.com/en/portfolio/)
+
+### Restaurants
+
+Daily sales by location
+
+Staff at a restaurant group see sales across locations on one page. An anonymized delivery example.
+
+[Read more](https://thinkbigtw.com/en/portfolio/)
+
+### Real Estate
+
+Manage viewings and messages
+
+A real estate agent uses AI to answer LINE messages, schedule viewings and draft posts. An anonymized delivery example.
+
+[Read more](https://thinkbigtw.com/en/portfolio/)
+
+### Interior
+
+From floor plans to 3D views
+
+A designer can also search a collection of professional references. An anonymized delivery example.
+
+[Read more](https://thinkbigtw.com/en/portfolio/)
+
+### Our Apps
+
+Learn a word a day
+
+Our Mandarin learning app for children is in development.
+
+[Read more](https://thinkbigtw.com/en/portfolio/)
+
+## [City Ride](https://thinkbigtw.com/plaza/taipei/)
+
+Ride through Taipei
+
+### Taipei
+
+Explore Taipei
+
+Use your mouse and keyboard to ride around the city.
+
+[Read more](https://thinkbigtw.com/plaza/taipei/)
+
+### Bangkok
+
+Visit another city
+
+Continue from Taipei to Bangkok.
+
+[Read more](https://thinkbigtw.com/plaza/bangkok/)
+
+## [Try It](https://thinkbigtw.com/experience/)
+
+Hands on with AI
+
+### Departments
+
+Try a department task
+
+No login. Names and figures are fictional.
+
+Cloud AI processes the conversation. Leave out personal and confidential information.
+
+[Read more](https://thinkbigtw.com/experience/)
+
+### Inventory
+
+Receive and dispatch stock
+
+Add products and record incoming and outgoing stock using demonstration data.
+
+[Read more](https://thinkbigtw.com/portfolio/erp-demo/en/)
+
+## [Guides](https://thinkbigtw.com/en/guides/)
+
+AI in plain words
+
+### Agents
+
+Compare AI assistants
+
+Explore what different agents do and how they charge.
+
+[Read more](https://thinkbigtw.com/en/guides/ai-agents/)
+
+### Choosing
+
+Choosing a provider
+
+Check workflow fit, data governance, acceptance testing and ongoing support.
+
+[Read more](https://thinkbigtw.com/en/guides/choose-ai-partner/)
+
+### Cloud
+
+Cloud AI for teams
+
+Compare setup, security and costs for ChatGPT, Claude, Gemini and Copilot.
+
+[Read more](https://thinkbigtw.com/guides/cloud-ai-team/)
+
+### Your Data
+
+Before support ends
+
+Back up and test restoration while the software still works. Record versions, paths and license details.
+
+[Read more](https://thinkbigtw.com/guides/legacy-erp-data-backup/)
+
+## [Data Safety](https://thinkbigtw.com/trust/)
+
+Who sees what, made clear
+
+### Review
+
+Review before delivery
+
+We compare the release version and check external connections and permissions before delivery.
+
+[Read more](https://thinkbigtw.com/trust/)
+
+### Access
+
+Who can see what?
+
+Confirm sources, processing locations, access roles and read and write permissions using least privilege.
+
+[Read more](https://thinkbigtw.com/trust/)
+
+### Data Flow
+
+Where does data go?
+
+Cloud providers receive conversations. Local models run on your device.
+
+External tools and debugging may send some data elsewhere. We explain each connection before signing.
+
+[Read more](https://thinkbigtw.com/trust/)
+
+### Privacy
+
+Customer privacy
+
+We keep customer names, logos and screenshots private and exclude customer data from demonstrations.
+
+[Read more](https://thinkbigtw.com/trust/)
 
 ---
 
@@ -4089,6 +4390,8 @@ URL: https://thinkbigtw.com/en/library/
 # Library | Insights & Q&A Reference | Think BIG
 
 Library
+
+ AI-generated image
 
 # Organizing Correct Answers
 into a Form AI Can Find
@@ -4939,18 +5242,6 @@ URL: https://thinkbigtw.com/en/news/ai-adoption-nobody-uses-20261021/
 Field Notes · Issue 009
 THINKBIGTW.COM
 
-THINK BIG
-
-NEWS
-
-AI DEPLOYMENT FIELD NOTES
-
-Wednesday, October 21, 2026
-|
-First-hand AI deployment notes
-|
-Issue 009
-
 AI Adoption · Stalled Rollouts · Usage Rate
 
 # Why AI Projects Fail: 5 Causes and How to Recover
@@ -5102,18 +5393,6 @@ URL: https://thinkbigtw.com/en/news/ai-agent-exposure-inventory-20261202/
 AI Deployment Field Notes · Issue 030
 THINKBIGTW.COM
 
-# THINK BIG
-
-NEWS
-
-AI 導入實測手記
-
-December 2, 2026 · Wednesday
-·
-AI Deployment Field Notes
-·
-Issue 030
-
 AI Agent Attacks · Exposure Inventory · Small Business Security
 
 ## AI Agents Can Find Their Own Way In: Start by Listing What You Expose to the Internet
@@ -5245,18 +5524,6 @@ URL: https://thinkbigtw.com/en/news/ai-agent-memory-20261130/
 Local AI Field Notes · Issue 028
 THINKBIGTW.COM
 
-# THINK BIG
-
-NEWS
-
-LOCAL AI FIELD NOTES
-
-November 30, 2026  ·  Monday
-·
-Local AI Field Notes
-·
-Issue 028
-
 AI agents · long-term memory · conversation compaction
 
 ## Will an AI Assistant Remember This? — Manage History, Summaries, and Memory
@@ -5351,18 +5618,6 @@ URL: https://thinkbigtw.com/en/news/ai-agent-rules-outside-prompt-20261216/
 
 AI Deployment Field Notes · Issue 033
 THINKBIGTW.COM
-
-# THINK BIG
-
-NEWS
-
-AI 導入實測手記
-
-December 16, 2026 · Wednesday
-·
-AI Deployment Field Notes
-·
-Issue 033
 
 AI Agent Permissions · Least Privilege · Boundary Tests
 
@@ -5499,18 +5754,6 @@ URL: https://thinkbigtw.com/en/news/ai-agent-usage-limits-20261122/
 AI Deployment Field Notes · Issue 024
 THINKBIGTW.COM
 
-# THINK BIG
-
-NEWS
-
-AI DEPLOYMENT FIELD NOTES
-
-November 22, 2026  ·  Sunday
-·
-AI Deployment Field Notes
-·
-Issue 024
-
 AI agents · usage limits · scheduling
 
 ## An AI Agent Ran All Night? — Set Limits, Schedules, and Stop Conditions
@@ -5605,18 +5848,6 @@ URL: https://thinkbigtw.com/en/news/ai-attacks-became-automated-20261024/
 
 Field Notes · Issue 010
 THINKBIGTW.COM
-
-# THINK BIG
-
-NEWS
-
-AI DEPLOYMENT FIELD NOTES
-
-Saturday, October 24, 2026
-·
-First-hand AI deployment notes
-·
-Issue 010
 
 AI Security · Automated Attacks · Permissions
 
@@ -5749,18 +5980,6 @@ URL: https://thinkbigtw.com/en/news/ai-context-length-too-large-20261027/
 Local AI Deployment Notes · Issue 011
 THINKBIGTW.COM
 
-# THINK BIG
-
-NEWS
-
-LOCAL AI DEPLOYMENT NOTES
-
-October 27, 2026   Tuesday
-·
-Local AI Deployment Notes
-·
-Issue 011
-
 Local AI · Context Length · Memory Management
 
 ## Give Your Local AI Too Much “Memory” and It Can Drag Down the Whole Machine — How to Size the Context Length
@@ -5862,18 +6081,6 @@ URL: https://thinkbigtw.com/en/news/ai-hallucination-20261012/
 
 Field Notes · Issue 006
 THINKBIGTW.COM
-
-# THINK BIG
-
-NEWS
-
-被　AI　看見
-
-October 12, 2026 · Monday
-·
-First-hand observations on AI deployment
-·
-Issue 006
 
 AI Hallucinations · Verification Habits & Business Workflow
 
@@ -5999,18 +6206,6 @@ URL: https://thinkbigtw.com/en/news/ai-model-shutdown-dates-20261228/
 AI Deployment Field Notes · Issue 042
 THINKBIGTW.COM
 
-# THINK BIG
-
-NEWS
-
-AI 導入實測手記
-
-December 28, 2026 · Monday
-·
-AI Deployment Field Notes
-·
-Issue 042
-
 Model Deprecation · Notice Period · Pre-Switch Tests
 
 ## The AI model behind your automation has a shutdown date. Do you know it?
@@ -6124,18 +6319,6 @@ URL: https://thinkbigtw.com/en/news/ai-spend-cap-gaps-20261217/
 
 AI Deployment Field Notes · Issue 034
 THINKBIGTW.COM
-
-# THINK BIG
-
-NEWS
-
-AI 導入實測手記
-
-December 17, 2026 · Thursday
-·
-AI Deployment Field Notes
-·
-Issue 034
 
 Usage Alerts · Spend Caps · Stop-Loss Checklist
 
@@ -6285,18 +6468,6 @@ URL: https://thinkbigtw.com/en/news/ai-toy-delisting-must-not-answer-20261222/
 AI Deployment Field Notes · Issue 039
 THINKBIGTW.COM
 
-# THINK BIG
-
-NEWS
-
-AI DEPLOYMENT FIELD NOTES
-
-December 22, 2026 · Tuesday
-·
-AI Deployment Field Notes
-·
-Issue 039
-
 Customer-Facing AI · Pre-Launch Testing · Must-Not-Answer Set
 
 ## AI toys pulled from shelves: test what your AI must not answer
@@ -6412,18 +6583,6 @@ URL: https://thinkbigtw.com/en/news/ambient-vs-chat-ai-20261114/
 AI Deployment Field Notes · Issue 020
 THINKBIGTW.COM
 
-# THINK BIG
-
-NEWS
-
-AI DEPLOYMENT FIELD NOTES
-
-November 14, 2026  ·  Saturday
-·
-AI Deployment Field Notes
-·
-Issue 020
-
 Ambient AI · Event Triggers · Human Review
 
 ## Chat AI or an Ambient Agent? Define Triggers and Stop Conditions
@@ -6523,18 +6682,6 @@ URL: https://thinkbigtw.com/en/news/backup-local-ai-system-20261120/
 Local AI Field Notes · Issue 023
 THINKBIGTW.COM
 
-# THINK BIG
-
-NEWS
-
-LOCAL AI FIELD NOTES
-
-November 20, 2026  ·  Friday
-·
-Local AI Field Notes
-·
-Issue 023
-
 local AI · system backup · recovery drills
 
 ## What Should You Back Up in a Local AI System? — Beyond Model Files
@@ -6630,18 +6777,6 @@ URL: https://thinkbigtw.com/en/news/c2pa-content-credentials-20261118/
 AI Deployment Field Notes · Issue 022
 THINKBIGTW.COM
 
-# THINK BIG
-
-NEWS
-
-AI DEPLOYMENT FIELD NOTES
-
-November 18, 2026  ·  Wednesday
-·
-AI Deployment Field Notes
-·
-Issue 022
-
 C2PA · Content Credentials · AI disclosure
 
 ## Was This Image Made with AI? — What Content Credentials Can Tell You
@@ -6736,18 +6871,6 @@ URL: https://thinkbigtw.com/en/news/chatgpt-tw-citations-20261011/
 
 Field Notes · Issue 005
 THINKBIGTW.COM
-
-# THINK BIG
-
-NEWS
-
-被　AI　看見
-
-October 11, 2026 · Sunday
-·
-First-hand observations on AI deployment
-·
-Issue 005
 
 GEO Source Analysis · Local Brand Placement
 
@@ -6888,18 +7011,6 @@ URL: https://thinkbigtw.com/en/news/city-tour-open-data/
 AI Deployment Field Notes · City Tour
 THINKBIGTW.COM
 
-# THINK BIG
-
-NEWS
-
-AI Deployment Field Notes
-
-December 28, 2026
-·
-AI Deployment Field Notes
-·
-City Tour
-
 Taipei City Tour
 
 ## How open data turns a map into a city you can explore
@@ -6975,18 +7086,6 @@ URL: https://thinkbigtw.com/en/news/city-tour-taipei-bangkok/
 AI Deployment Field Notes · City Tour
 THINKBIGTW.COM
 
-# THINK BIG
-
-NEWS
-
-AI Deployment Field Notes
-
-December 28, 2026
-·
-AI Deployment Field Notes
-·
-City Tour
-
 Taipei City Tour
 
 ## How to explore Taipei and Bangkok in your browser
@@ -7057,18 +7156,6 @@ URL: https://thinkbigtw.com/en/news/deepfake-voice-payment-fraud-20261116/
 
 Enterprise Security Notes · Issue 021
 THINKBIGTW.COM
-
-# THINK BIG
-
-NEWS
-
-ENTERPRISE SECURITY NOTES
-
-November 16, 2026  ·  Monday
-·
-Enterprise Security Notes
-·
-Issue 021
 
 Voice Impersonation · Payment Verification · Business Procedures
 
@@ -7168,18 +7255,6 @@ URL: https://thinkbigtw.com/en/news/fde-outsourced-engineer-20261013/
 
 Field Notes · Issue 007
 THINKBIGTW.COM
-
-# THINK BIG
-
-NEWS
-
-被　AI　看見
-
-October 13, 2026 · Tuesday
-·
-First-hand observations on AI deployment
-·
-Issue 007
 
 AI Deployment · Embedded Engineering · Small Business
 
@@ -7294,18 +7369,6 @@ URL: https://thinkbigtw.com/en/news/geo-measurement-20261009/
 
 Field Notes · Issue 004
 THINKBIGTW.COM
-
-# THINK BIG
-
-NEWS
-
-被　AI　看見
-
-October 9, 2026 · Friday
-·
-First-hand observations on AI deployment
-·
-Issue 004
 
 GEO Measurement · AI Visibility
 
@@ -7440,15 +7503,7 @@ THINK BIG NEWS   ·  First-hand observations on AI deployment
 
 URL: https://thinkbigtw.com/en/news/
 
-# THINK BIG
-
-NEWS
-
-AI DEPLOYMENT · FIELD NOTES
-
-First-hand observations on AI deployment
-◆
-thinkbigtw.com
+# Think BIG NEWS | First-Hand Observations on AI Deployment
 
 Field notes written from our own deployment experience. One issue per week — the real problems behind the tools, lessons learned on-site, and what to confirm before you start.
 
@@ -7750,18 +7805,6 @@ URL: https://thinkbigtw.com/en/news/iso-42001-ai-management-20261106/
 AI Deployment Field Notes · Issue 016
 THINKBIGTW.COM
 
-# THINK BIG
-
-NEWS
-
-AI DEPLOYMENT FIELD NOTES
-
-November 6, 2026  ·  Friday
-·
-AI Deployment Field Notes
-·
-Issue 016
-
 ISO/IEC 42001:2023 · AI Governance · Management Systems
 
 ## What Is ISO/IEC 42001? Documenting How a Business Governs AI
@@ -7860,18 +7903,6 @@ URL: https://thinkbigtw.com/en/news/laptop-145b-model-check-20261116/
 
 Local AI Field Notes · Issue 029
 THINKBIGTW.COM
-
-# THINK BIG
-
-NEWS
-
-LOCAL AI FIELD NOTES
-
-November 16, 2026  ·  Monday
-·
-Local AI Field Notes
-·
-Issue 029
 
 Local LLMs · Reading Specs · Acceptance Testing
 
@@ -8003,18 +8034,6 @@ URL: https://thinkbigtw.com/en/news/lobster-hermes-abandonment-20261003/
 Field Notes on AI Deployment · Issue 001
 THINKBIGTW.COM
 
-# THINK BIG
-
-NEWS
-
-SEEN BY AI
-
-Friday, October 3, 2026
-·
-First-hand observations on AI deployment
-·
-Issue 001
-
 AI Agent Deployment
 
 ## Thinking about abandoning your AI Agent? Ask these three questions first — and stop getting locked in
@@ -8115,18 +8134,6 @@ URL: https://thinkbigtw.com/en/news/local-ai-model-selection-20261031/
 
 Local AI Field Notes · Issue 013
 THINKBIGTW.COM
-
-# THINK BIG
-
-NEWS
-
-LOCAL AI FIELD NOTES
-
-October 31, 2026  ·  Saturday
-·
-Local AI Field Notes
-·
-Issue 013
 
 Local LLM · Model Selection · VRAM Management
 
@@ -8232,18 +8239,6 @@ URL: https://thinkbigtw.com/en/news/local-llm-gpu-check-20261005/
 
 Field Notes on AI Deployment · Issue 002
 THINKBIGTW.COM
-
-# THINK BIG
-
-NEWS
-
-SEEN BY AI
-
-Monday, October 5, 2026
-·
-First-hand observations on AI deployment
-·
-Issue 002
 
 Local AI Deployment
 
@@ -8361,18 +8356,6 @@ URL: https://thinkbigtw.com/en/news/local-vs-cloud-ai-agent-20261019/
 
 Field Notes · Issue 008
 THINKBIGTW.COM
-
-# THINK BIG
-
-NEWS
-
-AI DEPLOYMENT FIELD NOTES
-
-Monday, October 19, 2026
-·
-First-hand AI deployment notes
-·
-Issue 008
 
 On-Premises vs. Cloud · AI Agent Deployment · Data Security
 
@@ -8493,18 +8476,6 @@ URL: https://thinkbigtw.com/en/news/mcp-ai-agent-permissions-20261102/
 Enterprise Security Notes · Issue 014
 THINKBIGTW.COM
 
-# THINK BIG
-
-NEWS
-
-ENTERPRISE SECURITY NOTES
-
-November 2, 2026  ·  Monday
-·
-Enterprise Security Notes
-·
-Issue 014
-
 MCP · AI Agents · Access Control
 
 ## What Is MCP? Set Permission Boundaries Before Connecting an AI Agent
@@ -8603,18 +8574,6 @@ URL: https://thinkbigtw.com/en/news/meeting-ai-local-first-data-path-20261226/
 
 AI Deployment Field Notes · Issue 041
 THINKBIGTW.COM
-
-# THINK BIG
-
-NEWS
-
-AI Deployment Field Notes
-
-December 26, 2026 · Saturday
-·
-AI Deployment Field Notes
-·
-Issue 041
 
 Data Path · Local-First · Pre-Adoption Checklist
 
@@ -8729,18 +8688,6 @@ URL: https://thinkbigtw.com/en/news/non-ascii-username-local-ai-20261104/
 Local AI Field Notes · Issue 015
 THINKBIGTW.COM
 
-# THINK BIG
-
-NEWS
-
-LOCAL AI FIELD NOTES
-
-November 4, 2026  ·  Wednesday
-·
-Local AI Field Notes
-·
-Issue 015
-
 Windows · Unicode Paths · Local AI
 
 ## Can a Chinese Windows Username Disrupt Local AI? Check Paths and Logs
@@ -8840,18 +8787,6 @@ URL: https://thinkbigtw.com/en/news/office-ai-server-power-cooling-20261124/
 Local AI Field Notes · Issue 025
 THINKBIGTW.COM
 
-# THINK BIG
-
-NEWS
-
-LOCAL AI FIELD NOTES
-
-November 24, 2026  ·  Tuesday
-·
-Local AI Field Notes
-·
-Issue 025
-
 local AI · host cooling · power management
 
 ## An AI Host in the Office — Plan Power, Cooling, Noise, and Recovery
@@ -8946,18 +8881,6 @@ URL: https://thinkbigtw.com/en/news/php2shell-patch-window-20261029/
 
 Enterprise Security Notes · Issue 012
 THINKBIGTW.COM
-
-# THINK BIG
-
-NEWS
-
-ENTERPRISE SECURITY NOTES
-
-October 29, 2026  ·  Thursday
-·
-Enterprise Security Notes
-·
-Issue 012
 
 PHP2Shell · Enterprise Security · Patch Management
 
@@ -9072,18 +8995,6 @@ URL: https://thinkbigtw.com/en/news/pin-versions-ai-tools-20261108/
 Local AI Field Notes · Issue 017
 THINKBIGTW.COM
 
-# THINK BIG
-
-NEWS
-
-LOCAL AI FIELD NOTES
-
-November 8, 2026  ·  Sunday
-·
-Local AI Field Notes
-·
-Issue 017
-
 Version Management · AI Agents · Update Acceptance
 
 ## Should AI Tools Update Automatically? Pin Versions and Plan Patches
@@ -9182,18 +9093,6 @@ URL: https://thinkbigtw.com/en/news/rag-retrieval-quality-20261112/
 
 AI Deployment Field Notes · Issue 019
 THINKBIGTW.COM
-
-# THINK BIG
-
-NEWS
-
-AI DEPLOYMENT FIELD NOTES
-
-November 12, 2026  ·  Thursday
-·
-AI Deployment Field Notes
-·
-Issue 019
 
 RAG · Chunking · Retrieval Quality
 
@@ -9296,18 +9195,6 @@ URL: https://thinkbigtw.com/en/news/review-ai-generated-code-20261126/
 AI Deployment Field Notes · Issue 026
 THINKBIGTW.COM
 
-# THINK BIG
-
-NEWS
-
-AI DEPLOYMENT FIELD NOTES
-
-November 26, 2026  ·  Thursday
-·
-AI Deployment Field Notes
-·
-Issue 026
-
 AI-generated code · code review · secure development
 
 ## Can AI-Generated Code Go Straight to Production? — Review Before Release
@@ -9402,18 +9289,6 @@ URL: https://thinkbigtw.com/en/news/scheduled-ai-job-did-not-run-20261224/
 
 AI Deployment Field Notes · Issue 040
 THINKBIGTW.COM
-
-# THINK BIG
-
-NEWS
-
-AI 導入實測手記
-
-December 24, 2026 · Thursday
-·
-AI Deployment Field Notes
-·
-Issue 040
 
 Scheduled Jobs · Heartbeat Monitoring · Output Checks
 
@@ -9544,18 +9419,6 @@ URL: https://thinkbigtw.com/en/news/seo-geo-difference-20261007/
 Field Notes · Issue 003
 THINKBIGTW.COM
 
-# THINK BIG
-
-NEWS
-
-被　AI　看見
-
-October 7, 2026 · Wednesday
-·
-First-hand observations on AI deployment
-·
-Issue 003
-
 SEO · GEO · AI Visibility
 
 ## You Rank on Google. So Why Doesn’t ChatGPT Mention You? — SEO vs. GEO, Explained
@@ -9683,18 +9546,6 @@ URL: https://thinkbigtw.com/en/news/taiwan-ai-basic-act-20261128/
 AI Deployment Field Notes · Issue 027
 THINKBIGTW.COM
 
-# THINK BIG
-
-NEWS
-
-AI DEPLOYMENT FIELD NOTES
-
-November 28, 2026  ·  Saturday
-·
-AI Deployment Field Notes
-·
-Issue 027
-
 Artificial Intelligence Basic Act · AI governance · data management
 
 ## Taiwan’s Artificial Intelligence Basic Act — Start with Uses, Data, and Owners
@@ -9789,18 +9640,6 @@ URL: https://thinkbigtw.com/en/news/vet-ai-agent-skills-20261110/
 
 Enterprise Security Notes · Issue 018
 THINKBIGTW.COM
-
-# THINK BIG
-
-NEWS
-
-ENTERPRISE SECURITY NOTES
-
-November 10, 2026  ·  Tuesday
-·
-Enterprise Security Notes
-·
-Issue 018
 
 AI Skills · Supply Chain · Installation Review
 
@@ -9900,18 +9739,6 @@ URL: https://thinkbigtw.com/en/news/who-controls-agent-internet-access-20261230/
 
 AI Deployment Field Notes · Issue 043
 THINKBIGTW.COM
-
-# THINK BIG
-
-NEWS
-
-AI 導入實測手記
-
-December 30, 2026 · Wednesday
-·
-AI Deployment Field Notes
-·
-Issue 043
 
 AI Agent Permissions · Allowlist · Network Limits
 
@@ -10245,108 +10072,73 @@ Personal plans are listed separately with installation options, AI Agent configu
 
 URL: https://thinkbigtw.com/en/pricing/
 
-# Start from your company's work.
-Then choose how to deploy.
+# Plans and Pricing | Personal use or business use | Think BIG
 
-Think BIG (Think BIG Make it Real CO., LTD.) is an enterprise AI Agent deployment provider headquartered in Taiwan and serving clients worldwide. With Think BIG FRAME, our four-phase deployment methodology (Assess, Build, Validate, Operate), we help companies run AI Agents on their own hardware or on their own cloud AI platform. On-premises projects include one year of maintenance; for Cloud AI Team plans, monthly maintenance is optional after acceptance. We also offer personal AI assistant installation plans.
+AI-generated image
 
-On-premises deployment does not mean every connection stays on the machine. If cloud models or external services are used, those requests still leave the device. To trace data flows, local models, outbound restrictions and available features need to be confirmed first.
+# Choose an AI plan
 
-## Enterprise deployment comes first. Personal plans have their own section.
+## Business · Custom quote
 
-Enterprise deployment
+For teams, multiple departments, access controls or agreed service hours. We quote after an interview. Contract required. Hardware not included.
 
-### Business use
+### [See enterprise plans ↗](https://thinkbigtw.com/en/enterprise/)
 
-For companies with employees, multiple departments using AI at once, department-level permissions, or a need for a contractual SLA. Requirements interview plus contract. Enterprise plans are priced to your requirements (hardware not included).
+- Cloud-Assisted Priced to requirements Enterprise cloud model API deployment · by contract
 
-Priced to requirements  · On-premises or cloud
+- On-Premises Priced to requirements On-premises deployment · model runs on company equipment; external services still connect out · per contract
 
-- Cloud-Assisted: low barrier to entry, multiple departments up and running quickly
+[Ask on WhatsApp](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20a%20quote%20for%20enterprise%20services.)
 
-- On-Premises: model runs on company equipment; external services still connect out · per contract
+## Personal
 
-- Process: requirements interview → quote → contract → deployment
+Local GPU use needs no API key. If your device falls short, switch to a cloud model at the same price.
 
-[Ask on WhatsApp](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20a%20quote%20for%20enterprise%20services.) [Inquiry form](https://thinkbigtw.com/en/enterprise/start/)
-
-Personal plans
-
-### Personal use
-
-For one person: personal work, a side business, or a manager who wants to try a setup for themselves first. Installed on your own computer with local GPU inference (no API key required). If your device does not meet the spec, we can switch to a cloud model at no extra charge.
-
-4 plans, 2 of them annual
-
-- Personal Plan 1 | Single Agent: OpenClaw (primary; Hermes also available); full skill pack, 7-day technical consultation after installation
-
-- Personal Plan 2 | Dual Agent: OpenClaw + Hermes working together; remote installation + tutorial videos + 7-day technical consultation after installation
-
-- Personal Plan 3 | Annual plans (Premier Annual and Flagship Annual): a dedicated engineer for a full year, 48-hour fault repair
+Single Agent includes the full skill pack. Annual plans include a dedicated engineer for a full year, 48-hour fault repair.
 
 [See the plans →](https://thinkbigtw.com/en/pricing/personal/)
 
-## Not sure which path? Three questions will tell you.
+Compare plans
 
-1. Is it just for you?
-Yes, only me (→ Personal use)
-No, colleagues will use it too (→ Business use)
+### [Personal plan comparison](https://thinkbigtw.com/en/pricing/personal/)
 
-2. Can the data run on your own computer?
-Yes (→ Personal use)
-No, it must stay on the company network or company cloud (→ Business use)
+### Single Agent
 
-3. Do you need a contract and an SLA?
-No (→ Personal use)
-Yes (→ Business use)
+On request For solo work. OpenClaw (primary; Hermes also available) · 7-day technical consultation[See plan details](https://thinkbigtw.com/en/pricing/personal/#tier1)
 
-Answer all three and your path will appear here.
+### Dual Agent
 
-Answer all three questions — your recommended path will appear below.
+On request For shared workflows. OpenClaw + Hermes · memory sync · collaboration room · remote installation + tutorial videos + 7-day technical consultation[See plan details](https://thinkbigtw.com/en/pricing/personal/#tier2)
 
-## Personal Plan 3 | Annual plan and maintenance
+### Annual plans
 
-The most common way an AI assistant fails: installed, used for a month, then left alone with no one to fix it when it breaks. The annual plan builds a full year of care into the service: proactive repairs, 48-hour fault repair and weekly maintenance. Two annual plans: Premier Annual (Single Agent), and Flagship Annual (Dual Agent). We interview you first and place the order only once we confirm it will work. [See the annual plans →](https://thinkbigtw.com/en/pricing/personal/#tier3)
+On request For ongoing support. Premier Annual (Single Agent) / Flagship Annual (Dual Agent) · a full year of care[See plan details](https://thinkbigtw.com/en/pricing/personal/#tier3)
 
-## All plans at a glance
-
-Names and plan scope only. For a detailed comparison, open each path's comparison table.
-
-### Business use → [View plans](https://thinkbigtw.com/en/enterprise/)
-
-- Cloud-Assisted
-
-              Enterprise cloud model API deployment · by contract
-
-Priced to requirements
-
-- On-Premises
-
-              On-premises deployment · model runs on company equipment; external services still connect out · per contract
-
-Priced to requirements
-
-### Personal use → [View comparison table](https://thinkbigtw.com/en/pricing/personal/)
-
-- Personal Plan 1 | Single Agent
-
-              OpenClaw (primary; Hermes also available) · 7-day technical consultation
-
-On request
-
-- Personal Plan 2 | Dual Agent
-
-              OpenClaw + Hermes · memory sync · collaboration room · remote installation + tutorial videos + 7-day technical consultation
-
-On request
-
-- Personal Plan 3 | Annual plans
-
-              Premier Annual (Single Agent) / Flagship Annual (Dual Agent) · a full year of care
-
-On request
+Cloud models and external services receive requests. Confirm models, outbound restrictions and available features first.
 
 [Ask on WhatsApp](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20a%20quote%20for%20AI%20Agent%20services.) [Inquiry form](https://thinkbigtw.com/en/enterprise/start/)
+
+## Three questions
+
+1. Is it just for you?
+Yes, only me
+No, colleagues will use it too
+
+2. Can the data run on your own computer?
+Yes
+No, it must stay on the company network or company cloud
+
+3. Do you need a contract with agreed service hours?
+No
+Yes
+
+Answer all three to see your plan.
+
+## Annual maintenance
+
+Annual plans include a year of support: proactive repairs, 48-hour fault repair and weekly maintenance. We interview you first and place the order only once we confirm it will work. [See the annual plans →](https://thinkbigtw.com/en/pricing/personal/#tier3)
+
+Choosing a computer
 
 ## Which computer can run a local model?
 
@@ -10371,7 +10163,9 @@ AMD Ryzen AI Max unified-memory machine Ryzen AI Max+ 395, 64 GB (Windows) We ha
 
 NVIDIA tiers are estimates; send a screenshot of your specs before ordering. Common requirements: at least 40 GB of free disk space (60 GB or more for machines with 64 GB or more memory that run a mid-size model), and a stable network on installation day because the model download is about 7–20 GB. Keep the computer on and awake. Timings come from a single machine; real speed depends on question length, number of skills and other programs running. The final decision between local and cloud rests on an engineer's review of your screenshots. With a cloud model, your questions and data are processed on the model provider's servers, and usage fees are paid from your own account.
 
-## Add-ons (under personal use; not part of the plan tiers)
+See add-ons and your responsibilities
+
+## Add-ons
 
 Item
 Who it's for / rules
@@ -10406,20 +10200,114 @@ After-sales
 
 Note: Think BIG service fees exclude third-party AI model usage. Enterprise plans are always quoted after a requirements interview.
 
+About Think BIG
+
+Think BIG (Think BIG Make it Real CO., LTD.) is an enterprise AI Agent deployment provider headquartered in Taiwan and serving clients worldwide. With Think BIG FRAME, our four-phase deployment methodology (Assess, Build, Validate, Operate), we help companies run AI Agents on their own hardware or on their own cloud AI platform.
+
+On-premises projects include one year of maintenance; for Cloud AI Team plans, monthly maintenance is optional after acceptance.
+
 ---
 
 URL: https://thinkbigtw.com/en/pricing/personal/
 
 # Personal Plans | Single Agent / Dual Agent / Annual | Think BIG
 
-Personal use
+AI-generated image
 
-# Personal AI Agent Plans
-Single Agent, Dual Agent, and Annual
+# Personal AI assistants
 
-Personal plans are for one person: personal work, side projects, or executives who want to try it for themselves first. The AI model and AI Agent are installed on your own computer (Apple M-series Mac, Windows + NVIDIA, or AMD Ryzen AI Max all supported — see hardware requirements ), then connected to your LINE Business Account or Telegram. Remote installation by our AI agent engineering team, led by NEO, our founder. If your hardware doesn't meet requirements, you can switch to a cloud model at the same plan price. Choose based on your needs: Single Agent includes a full skill pack + 7 days of technical consultation; Dual Agent includes a collaboration meeting room; the annual plans include full-year operations. Every plan comes with remote installation + tutorial videos + 7-day technical consultation after installation.
+Plan Price What you get Who it suits One assistant On request Personal toolkit and custom helper Solo users
 
-View full personal plan directory ↓
+Details for One assistant
+
+### Plan 1 | Single Agent
+
+For solo work. Includes 7 days of technical support. If your hardware does not meet requirements, switch to a cloud model at the same price.
+
+Single Agent | OpenClaw (primary) On request
+Action-first · Full skill pack + custom helper
+Full personal skill pack + 1 custom helper; Coding Agent integration optional
+[Ask on WhatsApp →](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20to%20ask%20about%20the%20Single%20Agent%20%28OpenClaw%29.)
+
+Single Agent | Hermes (alternative) On request
+Learning-first · Cross-session persistent memory, gets smarter over time
+Cross-session persistent memory + full personal skill pack; same price, choose one
+[Ask on WhatsApp →](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20to%20ask%20about%20the%20Single%20Agent%20%28Hermes%29.)
+
+No monthly fee. No maintenance commitment. Both individuals and businesses may use it for their own work; for shared use by several people, building a knowledge base from company data, or installing for third parties or reselling, please choose the Enterprise plan. Full refund if installation cannot be completed due to a technical issue on our side.
+
+[Ask on WhatsApp](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20a%20quote%20for%20Single%20Agent.) [Inquiry form](https://thinkbigtw.com/en/enterprise/start/)
+
+Two assistants On request Two assistants share notes People who split up tasks
+
+Details for Two assistants
+
+### Plan 2 | Dual Agent
+
+For workflows that need two assistants.
+
+Dual Agent On request
+MCP memory sync + cross-Agent collaboration meeting room
+OpenClaw + Hermes MCP memory sync; cross-Agent collaboration meeting room (exclusive to this plan); custom skill count based on consultation; remote installation + tutorial videos + 7-day technical consultation after installation
+[See Dual Agent page →](https://thinkbigtw.com/en/dual-agent/)
+
+AnyDesk / DeskIn remote installation. No annual operations commitment. If you want someone to maintain it long-term after setup, see Plan 3 or add the System Health Check & Repair service.
+
+[Ask on WhatsApp](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20a%20quote%20for%20Dual%20Agent.) [Inquiry form](https://thinkbigtw.com/en/enterprise/start/)
+
+A year of support On request Weekly maintenance by an engineer People who want ongoing help
+
+Details for A year of support
+
+### Plan 3 | Annual plans
+
+Plan 3 is two annual plans (Premier Annual and Flagship Annual) with a dedicated engineer looking after your system for the full year. Includes full-year dedicated operations (proactive fault detection) and 48-hour repair SLA. Renewal is optional in subsequent years.
+
+Details
+
+Single Agent On request
+Subtitle: Premier Annual
+OpenClaw or Hermes (your choice), fully custom; weekly maintenance + one new skill per week (on request; a week without a request does not carry over)
+[See Premier Annual →](https://thinkbigtw.com/en/annual-pro/)
+
+Dual Agent On request
+Subtitle: Flagship Annual
+Hermes × OpenClaw × Claude Code multi-Agent architecture, multi-department coverage, CRM / cloud storage / Google Workspace integration
+[See Flagship Annual →](https://thinkbigtw.com/en/annual-flagship/)
+
+Process: place inquiry → requirements interview → remote installation → annual plan starts. Renewal is optional in subsequent years and includes weekly maintenance + 48-hour repair SLA.
+
+[Ask on WhatsApp](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20a%20quote%20for%20annual%20plans.) [Inquiry form](https://thinkbigtw.com/en/enterprise/start/)
+
+### Cancellation and refunds
+
+Personal plans bought on Shopee or online are distance sales under Taiwan's Consumer Protection Act.
+
+- Cancel before work starts: full refund, no fees.
+
+- 7-day right to cancel: under Article 19 of the Act, you may cancel within 7 days of receiving the service, without giving a reason and at no cost.
+
+- Exception for customised service: we install to your computer's specs and the skills and channels you choose. Before starting, we send you a written service spec; we begin the first remote session only after you reply with your explicit written go-ahead. From that session on, the 7-day right no longer applies to the service, under Article 2(2) of the rules on reasonable exceptions for distance-sale cancellations. We do not start without your go-ahead.
+
+- Stopping after work starts: we refund the remaining amount in proportion to the steps not yet completed.
+
+- Our technical issue: full refund if we cannot complete installation or delivery for technical reasons on our side.
+
+- Removal: we remove what we installed (software, schedules, account links and remote access) free of charge and do not delete your own files.
+
+- How to request: email AI@thinkbigtw.com or message us on Shopee. We refund to the original payment method within 15 days of the day after we receive your notice; Shopee orders follow Shopee's refund process.
+
+Full terms: [Section 4 of our Terms of Service](https://thinkbigtw.com/en/terms/#refund).
+
+We install the assistant remotely. You get training videos and 7 days of technical advice after installation. If your computer falls short, you can switch to a cloud model at the same plan price.
+
+Hardware, setup and plan details
+
+For solo work, side projects or a manager testing AI. The AI model and AI Agent are installed on your own computer (Apple M-series Mac, Windows + NVIDIA, or AMD Ryzen AI Max all supported — see hardware requirements ), then connected to your LINE Business Account or Telegram. Remote installation by our AI agent engineering team, led by Neo, our founder. If your hardware doesn't meet requirements, you can switch to a cloud model at the same plan price. Choose based on your needs: Single Agent includes a full skill pack + 7 days of technical consultation; Dual Agent includes a collaboration meeting room; the annual plans include full-year operations. Every plan comes with remote installation + tutorial videos + 7-day technical consultation after installation.
+
+For solo work, side projects or a manager testing AI. The AI model and AI Agent are installed on your own computer (Apple M-series Mac, Windows + NVIDIA, or AMD Ryzen AI Max all supported — see hardware requirements ), then connected to your LINE Business Account or Telegram. Remote installation by our AI agent engineering team, led by Neo, our founder. If your hardware doesn't meet requirements, you can switch to a cloud model at the same plan price. Choose based on your needs: Single Agent includes a full skill pack + 7 days of technical consultation; Dual Agent includes a collaboration meeting room; the annual plans include full-year operations. Every plan comes with remote installation + tutorial videos + 7-day technical consultation after installation.
+
+Plan directory
 
 Personal plan directory
 
@@ -10439,79 +10327,13 @@ Personal plan directory
 [Premier Annual ↗](https://thinkbigtw.com/en/annual-pro/)
 [Flagship Annual ↗](https://thinkbigtw.com/en/annual-flagship/)
 
-## Find your personal plan
-
-## Four personal plans (two of them annual)
+Find your personal plan
 
 With a cloud model, conversations are processed by the model provider; we'll tell you which provider and its data terms before you sign. With a local model, model inference runs on your own computers; if any cloud services or external tools are involved, those requests still go out — we go through each one before you sign.
 
-Single Agent · 7-day technical consultation after installation
+Compare support across the three plans.
 
-### Plan 1 | Single Agent
-
-Plan 1 is a local AI model + AI Agent setup service installed on your own computer. Includes OpenClaw as the primary choice (Hermes is also available), a full personal skill pack + 1 custom helper, and 7-day tech support. Coding Agent integration is an optional add-on. Both individuals and businesses may use it for their own work; for shared use by several people, building a knowledge base from company data, or installing for third parties or reselling, please choose the Enterprise plan. If your hardware doesn't meet requirements, switch to a cloud model at the same price.
-
-Who it's for: Anyone installing their first personal AI Agent on their own computer. Solves "I want an AI Agent but don't know how to install it, and don't want all my data on the cloud."
-
-Single Agent | OpenClaw (primary)
-Action-first · Full skill pack + custom helper
-On request
-Full personal skill pack + 1 custom helper; Coding Agent integration optional
-[Ask on WhatsApp →](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20to%20ask%20about%20the%20Single%20Agent%20%28OpenClaw%29.)
-
-Single Agent | Hermes (alternative)
-Learning-first · Cross-session persistent memory, gets smarter over time
-On request
-Cross-session persistent memory + full personal skill pack; same price, choose one
-[Ask on WhatsApp →](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20to%20ask%20about%20the%20Single%20Agent%20%28Hermes%29.)
-
-[Ask on WhatsApp](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20a%20quote%20for%20Single%20Agent.) [Inquiry form](https://thinkbigtw.com/en/enterprise/start/)
-
-No monthly fee. No maintenance commitment. Both individuals and businesses may use it for their own work; for shared use by several people, building a knowledge base from company data, or installing for third parties or reselling, please choose the Enterprise plan. Full refund if installation cannot be completed due to a technical issue on our side.
-
-Dual Agent · memory sync + collaboration meeting room
-
-### Plan 2 | Dual Agent
-
-Plan 2 is the Dual Agent: MCP memory sync between both Agents, a cross-Agent collaboration meeting room (exclusive to this plan), custom skill count based on consultation, with remote installation + tutorial videos + 7-day technical consultation after installation.
-
-Who it's for: Anyone who wants two AI Agents that share the work.
-
-Dual Agent
-MCP memory sync + cross-Agent collaboration meeting room
-On request
-OpenClaw + Hermes MCP memory sync; cross-Agent collaboration meeting room (exclusive to this plan); custom skill count based on consultation; remote installation + tutorial videos + 7-day technical consultation after installation
-[See Dual Agent page →](https://thinkbigtw.com/en/dual-agent/)
-
-[Ask on WhatsApp](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20a%20quote%20for%20Dual%20Agent.) [Inquiry form](https://thinkbigtw.com/en/enterprise/start/)
-
-AnyDesk / DeskIn remote installation. No annual operations commitment. If you want someone to maintain it long-term after setup, see Plan 3 or add the System Health Check & Repair service.
-
-Two annual plans · Full-year operations · Most popular
-
-### Plan 3 | Annual plans
-
-Plan 3 is two annual plans (Premier Annual and Flagship Annual) with a dedicated engineer looking after your system for the full year. Includes full-year dedicated operations (proactive fault detection) and 48-hour repair SLA. Renewal is optional in subsequent years.
-
-Who it's for: Individuals who don't want to maintain it themselves and need someone looking after it all year. The top plan is for people who want to hand off the equivalent of seven departments. Solves "set it up for a month, then it sat there unused — and when it broke, nobody cared."
-
-Single Agent
-Subtitle: Premier Annual
-On request
-OpenClaw or Hermes (your choice), fully custom; weekly maintenance + one new skill per week (on request; a week without a request does not carry over)
-[See Premier Annual →](https://thinkbigtw.com/en/annual-pro/)
-
-Dual Agent
-Subtitle: Flagship Annual
-On request
-Hermes × OpenClaw × Claude Code multi-Agent architecture, multi-department coverage, CRM / cloud storage / Google Workspace integration
-[See Flagship Annual →](https://thinkbigtw.com/en/annual-flagship/)
-
-[Ask on WhatsApp](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20a%20quote%20for%20annual%20plans.) [Inquiry form](https://thinkbigtw.com/en/enterprise/start/)
-
-Process: place inquiry → requirements interview → remote installation → annual plan starts. Renewal is optional in subsequent years and includes weekly maintenance + 48-hour repair SLA.
-
-## Plan comparison
+Plan comparison
 
 Item
 Plan 1 | Single Agent
@@ -10535,7 +10357,7 @@ CTA [Ask on WhatsApp](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27
 
 Every plan includes a narrated tutorial video made for your setup and a PDF user manual, with a "Follow us" page at the end.
 
-## Can my computer run a local AI model?
+Can my computer run a local AI model?
 
 Apple M-series Mac, Windows (or Linux) + NVIDIA dedicated GPU, and AMD Ryzen AI Max unified-memory machines can all be evaluated. Only hardware marked "tested" or "confirmed installation experience" reflects machines we have worked on; others are estimates. Send a screenshot of your hardware specs before proceeding. If your hardware doesn't meet requirements, switch to a cloud model at the same plan price.
 
@@ -10582,7 +10404,9 @@ NVIDIA tiers above are estimates. Send a hardware screenshot before proceeding.
 
 Response times above are measured on a single machine. Actual speed varies with question length, number of skills, and open applications. Local vs. cloud will be recommended by the engineer after reviewing your hardware screenshots. With a cloud model, your questions and data are sent to the model provider's servers; usage fees are billed by the provider to your own account.
 
-## Add-ons (available for any tier)
+Ask for a quote for extra skills.
+
+Add-ons
 
 Item Price Who it's for / rules How to order
 Skill Pack 10 / 20 / 40 sets Pricing on request Anyone already running OpenClaw or Hermes who wants to add skills without a monthly fee. Discuss requirements first; 0-Token-first design. [Skill Pack page](https://thinkbigtw.com/en/skill-pack/)
@@ -10602,26 +10426,6 @@ OpenClaw uninstall service Pricing on request Post-setup service [Ask on WhatsAp
 - Optional: clients with an existing Claude Code or Codex subscription can add Coding Agent integration (subscription is your own; we handle the integration setup only).
 
 - Supabase free account required (self-register) for plans that include the cross-Agent collaboration meeting room.
-
-### Cancellation and refunds
-
-Personal plans bought on Shopee or online are distance sales under Taiwan's Consumer Protection Act.
-
-- Cancel before work starts: full refund, no fees.
-
-- 7-day right to cancel: under Article 19 of the Act, you may cancel within 7 days of receiving the service, without giving a reason and at no cost.
-
-- Exception for customised service: we install to your computer's specs and the skills and channels you choose. Before starting, we send you a written service spec; we begin the first remote session only after you reply with your explicit written go-ahead. From that session on, the 7-day right no longer applies to the service, under Article 2(2) of the rules on reasonable exceptions for distance-sale cancellations. We do not start without your go-ahead.
-
-- Stopping after work starts: we refund the remaining amount in proportion to the steps not yet completed.
-
-- Our technical issue: full refund if we cannot complete installation or delivery for technical reasons on our side.
-
-- Removal: we remove what we installed (software, schedules, account links and remote access) free of charge and do not delete your own files.
-
-- How to request: email AI@thinkbigtw.com or message us on Shopee. We refund to the original payment method within 15 days of the day after we receive your notice; Shopee orders follow Shopee's refund process.
-
-Full terms: [Section 4 of our Terms of Service](https://thinkbigtw.com/en/terms/#refund).
 
 Prices listed are service fees only. Local model computation carries no per-usage fee. Cloud model usage fees are billed by the provider to your own account and are not included in the service fee.
 
@@ -20513,13 +20317,13 @@ AI Agent Setup
 
 # AI Agent setup: your AI assistant, installed on your own computer or company server
 
-AI Agent setup means installing an AI assistant that can read your materials and complete tasks by your rules on your own computer, your company server, or a cloud server registered to your company, and connecting it to the LINE, Telegram, or internal tools you already use. Think BIG (大想成業有限公司) is an AI Agent setup and deployment team based in Taiwan. We work with individuals and businesses, and our AI agent engineering team, led by NEO, installs remotely.
+We install an AI assistant on your computer, company server or company cloud account and connect it to LINE, Telegram or internal tools.
 
 [Tell us your needs on WhatsApp](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20to%20ask%20about%20your%20AI%20Agent%20services.)
 [Think BIG on WhatsApp](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20to%20ask%20about%20your%20AI%20Agent%20services.)
 Which option fits me?
 
-## 01 Which kind of need do you have?
+Which kind of need do you have?
 
 ### Personal use
 
@@ -20533,7 +20337,7 @@ AI that answers from company documents, replies to inquiries through your LINE O
 
 [Contact us](https://thinkbigtw.com/en/contact/)[Enterprise](https://thinkbigtw.com/en/enterprise/)[Ask on WhatsApp](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20to%20ask%20about%20your%20AI%20Agent%20services.)
 
-## 02 What we do for you
+What we do for you
 
 - A Confirm your needs and the channels to connect (LINE, Telegram, or internal tools).
 
@@ -20549,7 +20353,7 @@ AI that answers from company documents, replies to inquiries through your LINE O
 
 - G Hand over operating instructions and explain the maintenance window.
 
-## 03 Four steps
+Four steps
 
 STEP 01
 
@@ -20575,7 +20379,7 @@ STEP 04
 
 Tested on real scenarios, with handover notes and a maintenance window.
 
-## 04 On-premises vs. cloud-assisted
+On-premises vs. cloud-assisted
 
 Item On-premises Cloud-assisted Where the model runs Your computer or company server The model provider's cloud service
 
@@ -20587,7 +20391,7 @@ Hardware A graphics card and memory that match the model A typical computer is e
 
 On-premises does not mean every connection stays local: when external services such as LINE or web search are used, those requests are still sent out.
 
-## 05 How the cost is calculated
+## How the cost is calculated
 
 This page does not list prices. The cost is made up of the items below, each explained before you receive a quote:
 
@@ -20599,7 +20403,7 @@ This page does not list prices. The cost is made up of the items below, each exp
 
 - 04 LINE Official Account message fees : charged separately according to LINE's published pricing.
 
-## 06 What to prepare before installation
+What to prepare before installation
 
 - 01 Computer or server specs: graphics card model and memory size.
 
@@ -20609,7 +20413,7 @@ This page does not list prices. The cost is made up of the items below, each exp
 
 Not sure your hardware is enough? Read [what hardware a company needs to run a local LLM](https://thinkbigtw.com/en/qa/local-llm-hardware-sizing/), or send us your specs on WhatsApp.
 
-## 07 When this may not be a good fit
+When this may not be a good fit
 
 - — You need AI to reply to the public automatically with no human review.
 
@@ -20676,7 +20480,7 @@ Think BIG Search Visibility Service
 # Found on Google.
 Cited by AI.
 
-SEO, AEO, and GEO share the same foundation — one service, no duplicated effort. Let Google find you in search results and let ChatGPT, Perplexity, and Google AI mention you when answering questions. Works for businesses without a website too.
+Help people find your business on Google and in answers from ChatGPT, Perplexity and Google AI. Works for businesses without a website too.
 
 [Chat on WhatsApp](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20to%20ask%20about%20your%20AI%20Agent%20services.)
 [Think BIG on WhatsApp](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20to%20ask%20about%20SEO%20%2F%20GEO.)
@@ -21010,6 +20814,8 @@ URL: https://thinkbigtw.com/en/single-agent/
 
 # Single Agent | Think BIG!
 
+View examples
+
 -
 
 -
@@ -21046,6 +20852,8 @@ Price on request. We confirm the total, taxes and any renewal fee in writing bef
 
 ## What people use AI for most
 
+Learn more
+
 - Getting or learning knowledge (56.5%), compiling information (34.4%) . Source: 行政院公平會「消費者使用生成式 AI 工具之行為問卷調查」(Taiwan Fair Trade Commission consumer survey on generative AI use), May 2026, n=1,079, multiple answers allowed.
 
 We can set it up so that: send it a document and get the key points and to-dos; when it looks something up, it shows you the source.
@@ -21068,6 +20876,8 @@ These are example features. What you get is decided after an interview and an as
 
 ### Work
 
+Learn more
+
 - Date and day-count calculation (including ROC calendar years), Taiwan working days and holidays
 
 - Note reminders and due-date messages
@@ -21075,6 +20885,8 @@ These are example features. What you get is decided after an interview and an as
 - Daily to-do summary
 
 ### Documents
+
+Learn more
 
 - Summarize key points of documents (Word, Excel, PDF, slides, plain text)
 
@@ -21090,6 +20902,8 @@ These are example features. What you get is decided after an interview and an as
 
 ### Daily life
 
+Learn more
+
 - Web lookups (with sources)
 
 - Nearby places (subject to environment check)
@@ -21098,11 +20912,15 @@ These are example features. What you get is decided after an interview and an as
 
 ### Communication
 
+Learn more
+
 - Rewriting and polishing text, simple Q&A
 
 - Web chat page on your computer (subject to environment check)
 
 ### Safety and host machine
+
+Learn more
 
 - For your own use only, never added to group chats, with safeguards against suspicious instructions hidden in documents
 
@@ -21604,75 +21422,53 @@ URL: https://thinkbigtw.com/enterprise/departments/
 
 # AI Agent 職能組合｜企業協作與營運模型｜Think BIG
 
-FUNCTIONAL AI AGENTS
+畫面由 AI 生成
 
-# 以職能協作，
-重塑工作流程。
+# 哪件工作想先交給 AI？
 
-依客服、業務、行銷、財務及維運職能配置 AI Agent，將資料輸入、交付產物與人工決策整合為明確的營運模型（Operating Model）。以下為可評估的能力範圍，非客戶案例。
+以下是可以一起評估的工作範例。每個部門都要先談好 AI 能查哪些資料、誰來確認結果。
 
-客服 AI Agent 組合
+## 行政
 
-## 以知識依據支援客服作業。
+### 這次開會，誰要做什麼？
 
-能力範圍 依核准知識整理問題、查找依據與準備回覆。
+交給你 把會議紀錄裡的待辦事項列出來。 誰確認 由主持會議的同事確認。
 
-交付產物 附資料來源的回覆草稿、無法回答的問題清單。
+## 財務
 
-人工決策與授權 資料沒有依據時交回人員；涉及承諾、退款或爭議的內容，由負責人決定。
+### 哪些單據和帳目對不起來？
 
-企業知識問答如何準備依據？[了解 RAG、文件權限與回答驗收 ›](https://thinkbigtw.com/enterprise/rag/)
+交給你 彙整表、異常註記與可回查的資料來源。 誰確認 付款、報稅與財務判斷由指定人員負責，不以 AI 輸出直接執行。
 
-業務與客戶聯繫 AI Agent 組合
+## 業務與客戶聯繫
 
-## 整合需求紀錄與聯繫追蹤。
+### 今天要回覆哪些客戶？
 
-能力範圍 整理詢問、聯絡理由與追蹤待辦，依流程準備聯繫草稿。
+交給你 詢問摘要、待聯繫清單與每筆工作的處理狀態。 誰確認 先確認聯繫授權、管道規範與停止聯繫機制；不預設自動撥號或發送。
 
-交付產物 詢問摘要、待聯繫清單與每筆工作的處理狀態。
+## 客服
 
-人工決策與授權 先確認聯繫授權、管道規範與停止聯繫機制；不預設自動撥號或發送。
+### 照公司的規定，這封信怎麼回？
 
-行銷 AI Agent 組合
+交給你 附資料來源的回覆草稿、無法回答的問題清單。 誰確認 資料沒有依據時交回人員；涉及承諾、退款或爭議的內容，由負責人決定。
 
-## 建立一致的內容生產與覆核流程。
+## 行銷
 
-能力範圍 把核准的品牌資料整理成草稿，檢查內容與待補資訊。
+### 這次新品上市，貼文怎麼寫？
 
-交付產物 可編修的內容草稿、來源與發布前檢查清單。
+交給你 可編修的內容草稿、來源與發布前檢查清單。 誰確認 發布、廣告投放與任何花費，保留人員核准。
 
-人工決策與授權 發布、廣告投放與任何花費，保留人員核准。
+## 維運與資安
 
-財務 AI Agent 組合
+### 上次檢查後改了哪些設定？
 
-## 強化資料彙整與差異核對。
+交給你 巡檢摘要、變更紀錄、異常與復原檢查表。 誰確認 正式系統變更先登記，權限依需求開放；守衛查驗證據後再確認完成。
 
-能力範圍 依約定格式整理資料，標出缺漏或需要人工核對的項目。
-
-交付產物 彙整表、異常註記與可回查的資料來源。
-
-人工決策與授權 付款、報稅與財務判斷由指定人員負責，不以 AI 輸出直接執行。
-
-維運與資安 AI Agent 組合
-
-## 建立可追溯的維運管理流程。
-
-能力範圍 依核准範圍做例行檢查，將異常、變更與驗證結果接成待辦。
-
-交付產物 巡檢摘要、變更紀錄、異常與復原檢查表。
-
-人工決策與授權 正式系統變更先登記，權限依需求開放；守衛查驗證據後再確認完成。
-
-VALIDATE BEFORE SCALE
-
-## 依驗證結果，評估規模化。
+什麼時候可以多加一個部門？
 
 先定義資料輸入、產物規格、覆核責任與禁止操作，再以情境驗收確認適用範圍。跨部門擴充（Scale）以既有流程的驗證結果及維運能力為前提，設備與模型同步評估。
 
 [檢視階段交付物 ›](https://thinkbigtw.com/enterprise/process/)
-
-## 以明確的業務需求，
-展開 AI 導入規劃。
 
 [啟動企業導入諮詢 ›](https://thinkbigtw.com/enterprise/#consult)
 
@@ -21696,6 +21492,8 @@ URL: https://thinkbigtw.com/enterprise/fde/
 ## 事業怎麼變大
 
 先把時間省下來。  查資料、整理表單、打草稿，先交給 AI。
+
+再把時間用在你想做大的地方。例如：
 
 再把時間用在你想做大的地方。  例如：
 
@@ -21822,69 +21620,149 @@ URL: https://thinkbigtw.com/enterprise/
 
 # 企業方案｜Think BIG!
 
--
+畫面由 AI 生成
 
--
+# 公司文件，
+問一句就能
+找到出處。
 
--
+Think BIG 遠端安裝 AI 助理，讓同事直接問公司的文件。
 
--
-
--
-
--
-
--
-
--
-
--
-
-雲端／本地大模型
-
-台灣的 Think BIG 幫企業把公司文件建成知識庫，遠端安裝 AI Agent。員工提問時能核對出處，查不到就交給人確認。
-
-# 同事不用再翻資料夾，直接問，AI 照公司文件回答
-
-新人問規章、客服查價目、主管看報表，答案附出處；查不到就交回給人確認，不亂猜。
-
-讓 AI 擴大你的事業體。  重複的工作交給 AI，同樣的人可以騰出時間接單、試新服務，做一直排不進來的事。可以先從一個部門開始，例如讓新人問請假流程，再對照公司規章確認答案。
+同事查規章、價目或報表時，答案附出處。查不到就交給人確認。
 
 依需求訪談報價（不含硬體）
 
-## 購買保障
+[預約 30 分鐘免費評估](https://thinkbigtw.com/enterprise/start/)[LINE 洽詢](https://lin.ee/n5KW430)[我想了解，請與我聯絡](https://thinkbigtw.com/book/)
+
+## 這筆運費誰付？
+
+業務問了這一句，助理翻出訂單，把原文和回信草稿放在一起。
+
+「運費由買方負擔。」訂單條款 第 4 條
+
+回信草稿
+
+您好，依這筆訂單的第 4 條，運費由買方負擔。需要的話，我可以把條款再寄給您。
+
+## 合作單
+
+[完整流程](https://thinkbigtw.com/enterprise/process/)
+
+- 工作項目 誰做 你會拿到什麼
+
+- 聊需求 你和 Think BIG
+
+先做哪件事、會用到哪些工具
+
+- 報價 Think BIG
+
+列明費用的報價單
+
+- 安裝 Think BIG
+
+接上約定工具的 AI 助理（範圍談定、帳號、設備和資料備齊後 30 天內）
+
+- 一起驗收 你和同事
+
+逐項核對的驗收紀錄（驗收時間另計）
+
+- 教會你用 Think BIG
+
+教學影片和操作說明
+
+## 報價與付款
 
 - 價格： 起價未稅、不含硬體。
 
 - 流程： 先評估再報價。
 
-- 交付與維運： 範圍談定，帳號、設備和資料備齊後 30 天內交付，驗收時間另計。地端搭建含一年維運；雲端方案的每月維護在驗收後由你決定，最短 6 個月，不辦就不收費。
+- 交付與維運： 範圍談定，帳號、設備和資料備齊後 30 天內交付，驗收時間另計。地端搭建含一年維運；雲端方案的每月維護在驗收後由你決定，最短 6 個月，不辦就不收費。費用列在報價單。
+
+簽約時選擇付款方式，確認收款後開工。
+
+## 資料去哪裡？
+
+用雲端，對話會傳給服務商。
+用本地模型，在你的電腦上運算。
+接外部工具或安裝除錯時，部分資料可能送出去。
+
+選雲端大模型時，對話內容會傳給模型服務商處理；簽約前會說明使用哪一家服務與其資料條款。選本地大模型，模型運算在你自己的電腦上；若用到雲端服務或外部工具，那一段仍會連出去，簽約前逐項說明。
+
+搭建過程中，我們會以人工與 AI 交互除錯，過程會用到雲端 AI 工具。遠端安裝時，我們可能會看到你畫面上的資料；指令和執行結果會傳給我們用的 AI 服務商，可能帶到少量資料。我們不主動開啟你的文件，要看會先取得你的書面同意。
 
 [預約 30 分鐘免費評估](https://thinkbigtw.com/enterprise/start/)[LINE 洽詢](https://lin.ee/n5KW430)[我想了解，請與我聯絡](https://thinkbigtw.com/book/)
 
-## 各部門最常拿 AI 做的事
+## 企業導入常見問題
 
-以下除註明外為全球或大型企業樣本，非台灣中小企業數字。
+公司文件不能交給雲端廠商，還能用 AI 嗎？
 
-- 老闆／主管 ：AIF 與鄧白氏 2026 調查，台灣中小企業 AI 投資優先領域，營運效率與成本控管 39%、客戶開發與銷售轉換 26%。
+可以評估地端部署，讓模型在公司電腦上運算。若串接外部工具，仍要逐項確認哪些資料會送出。
 
-我們可以幫你設定成：把公司文件建成知識庫（RAG），主管直接問，答案附出處。
+AI 找不到公司規章時會怎麼做？
 
-- 客服 ：客服部門導入 AI 的比例 59%（Kore.ai × Paradoxes，2025，全球決策者調查）。
+交由人員確認。查到資料時，AI 會附上出處，讓同事核對原文。
 
-我們可以幫你設定成：客服回覆草稿與待人工處理清單，由人確認後才送出。
+從哪一天開始算交付時間？
 
-- 財務 ：Gartner 2025/11 對 183 位財務主管的調查，知識管理 49%、錯誤與異常偵測 34%。
+從範圍談定、帳號、設備和資料都備齊後起算，30 天內交付，驗收時間另計。
 
-我們可以幫你設定成：法規與內部規定查詢，附出處；查不到交回人確認。
+看完整規格
 
-- 行政與現場 ：OpenAI 與哈佛研究（NBER w34255），職場訊息中「記錄與整理資訊」占 18.4%。
+看圖例
 
-我們可以幫你設定成：公文與文件整理成 Excel、收件點收與進度查詢。
+-
 
-## 可以設哪些 AI 部門
+-
 
-一個部門一位 AI 同事，各管各的事，彼此可以交接。依公司需要挑幾個開始：
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+挑一件工作，談好範圍再報價。安裝後，由同事照清單逐項驗收，再跟著教學影片和操作說明練習。 [完整流程 ↗](https://thinkbigtw.com/enterprise/process/)
+
+## 交付內容
+
+每個部門都有教學影片與操作說明。
+
+看驗收方式
+
+整套搭建的方案，教學都寫進交付清單，照清單逐項驗收。
+
+### 地端搭建：本地大模型裝在公司自己的電腦
+
+- 每個部門一支教學影片：照你的實際設定錄，逐項技能示範，標出實測的回答時間。
+
+- 每個部門一份使用說明文件：指令、範例、常見問題。
+
+- 一次現場教學：時長依你方便安排的時間討論。交通費含在報價內，不另外收；只有你臨時改期或指定加場，才另外討論費用。
+
+### [雲端 AI 團隊](https://thinkbigtw.com/enterprise/cloud-ai-team/)：3 個部門以上（適合 12 人以上）
+
+- 每個部門一支教學影片、一份使用說明文件：內容同上。
+
+- 一次現場教學：所有部門合併一場。交通費含在報價內，不另外收；只有你臨時改期或指定加場，才另外討論費用。
+
+### 雲端 AI 團隊：2 個部門線上版 （適合 11 人以下）
+
+- 每個部門一支教學影片、一份使用說明文件：內容同上。
+
+- 線上教學 ：不含現場教學，需要的話可以另外選購。
+
+以上兩種雲端做法，AI 平台的訂閱費與用量費都由你直接付給平台，不含在我們的服務費裡。Think BIG 為獨立服務商，與上述平台無合作、贊助或背書關係。
+
+## 哪些部門可以用？
+
+依需求選擇部門，AI 助理可互相交接。
 
 - ### 老闆室
 
@@ -21897,6 +21775,8 @@ URL: https://thinkbigtw.com/enterprise/
 - ### 業務
 
 客戶詢問整理、報價與跟進草稿、查附近客戶與地點
+
+看九個部門
 
 - ### 客服
 
@@ -21922,9 +21802,33 @@ URL: https://thinkbigtw.com/enterprise/
 
 可依需求評估
 
-## 可依需求設定的功能範例
+## 調查與出處
+
+看調查出處
+
+以下除註明外為全球或大型企業樣本，非台灣中小企業數字。
+
+- 老闆／主管 ：AIF 與鄧白氏 2026 調查，台灣中小企業 AI 投資優先領域，營運效率與成本控管 39%、客戶開發與銷售轉換 26%。
+
+我們可以幫你設定成：把公司文件建成知識庫（RAG），主管直接問，答案附出處。
+
+- 客服 ：客服部門導入 AI 的比例 59%（Kore.ai × Paradoxes，2025，全球決策者調查）。
+
+我們可以幫你設定成：客服回覆草稿與待人工處理清單，由人確認後才送出。
+
+- 財務 ：Gartner 2025/11 對 183 位財務主管的調查，知識管理 49%、錯誤與異常偵測 34%。
+
+我們可以幫你設定成：法規與內部規定查詢，附出處；查不到交回人確認。
+
+- 行政與現場 ：OpenAI 與哈佛研究（NBER w34255），職場訊息中「記錄與整理資訊」占 18.4%。
+
+我們可以幫你設定成：公文與文件整理成 Excel、收件點收與進度查詢。
+
+## 功能範例
 
 以下是功能範例，依訪談、設備與環境評估後決定，不是每個方案都內含全部功能。標「依環境評估」者，需視設備、網路或第三方服務而定。
+
+看功能清單
 
 ### 行政、人資與全公司
 
@@ -21978,39 +21882,9 @@ URL: https://thinkbigtw.com/enterprise/
 
 企業方案包含 AI 導入健檢：經貴公司書面同意並由貴公司告知員工，盤點電腦上的軟體使用時間與檔案類型，不讀內容、不記錄密碼，找出 AI 最值得先做的事。在貴公司電腦上分析使用時間與檔案類型；報告以部門彙整、不列個人姓名；員工可選擇不參加。
 
-## 交付內容：每個部門會拿到什麼
+## 雲端或地端
 
-裝好卻沒人會用，等於沒裝。所以整套搭建的方案，教學都寫進交付清單，照清單逐項驗收。先看資料能不能交給雲端廠商，再看有幾個部門要用，就知道你是哪一種。
-
-### 地端搭建：本地大模型裝在公司自己的電腦
-
-- 每個部門一支教學影片 ：照你的實際設定錄，逐項技能示範，標出實測的回答時間。
-
-- 每個部門一份使用說明文件 ：指令、範例、常見問題。
-
-- 一次現場教學 ：時長依你方便安排的時間討論。交通費含在報價內，不另外收；只有你臨時改期或指定加場，才另外討論費用。
-
-### [雲端 AI 團隊](https://thinkbigtw.com/enterprise/cloud-ai-team/)：3 個部門以上（適合 12 人以上）
-
-- 每個部門一支教學影片、一份使用說明文件 ：內容同上。
-
-- 一次現場教學 ：所有部門合併一場。交通費含在報價內，不另外收；只有你臨時改期或指定加場，才另外討論費用。
-
-- 每月維護 ：驗收通過後由你決定；辦了最短 6 個月，不辦就不收費。費用列在報價單。
-
-### [雲端 AI 團隊](https://thinkbigtw.com/enterprise/cloud-ai-team/)：2 個部門線上版（適合 11 人以下）
-
-- 每個部門一支教學影片、一份使用說明文件 ：內容同上。
-
-- 線上教學 ：不含現場教學，需要的話可以另外選購。
-
-- 每月維護 ：驗收通過後由你決定；辦了最短 6 個月，不辦就不收費。費用列在報價單。
-
-以上兩種雲端做法，AI 平台的訂閱費與用量費都由你直接付給平台，不含在我們的服務費裡。Think BIG 為獨立服務商，與上述平台無合作、贊助或背書關係。
-
-## 雲端還是地端，先看資料
-
-先回答一題：要交給 AI 的資料，能不能交給雲端廠商處理？資料可能會送到境外。
+資料能交給雲端廠商處理嗎？資料可能會送到境外。
 
 - 可以 ：先看雲端，不用買跑模型的設備，平台訂閱與用量費另計。
 
@@ -22020,15 +21894,19 @@ URL: https://thinkbigtw.com/enterprise/
 
 - 不確定 ：先不要上傳，問過法務或主管機關再決定。
 
-哪些單位要先查清楚 ：承接政府標案、合約限制資料處理地點的廠商；有病歷的醫療院所；有客戶資料的金融與保險業；和客戶簽了保密約定的研發單位。這些是舉例，不代表整個行業都不能用雲端，有些資料經核准或符合條件後可以。有處理限制時，先核對每個環節。
+看法規出處
 
-法規可參考（查詢日 2026-12-23）：[醫療機構電子病歷製作及管理辦法第 8 條](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0020121)、[金融機構作業委託他人處理內部作業制度及程序辦法第 17 至 19 條](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0380200)、[保險業作業委託他人處理內部作業制度及程序辦法第 16 至 18 條](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0390096)。本段不是法律意見。
+，評估時不用給我們檔案。
+
+法規可參考（查詢日 2026-12-23）：[醫療機構電子病歷製作及管理辦法第 8 條](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0020121)、[金融機構作業委託他人處理內部作業制度及程序辦法第 17 至 19 條](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0380200)、[保險業作業委託他人處理內部作業制度及程序辦法第 16 至 18 條](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0390096)。
+
+本段不是法律意見。
 
 還是分不出來，[預約 30 分鐘免費評估](https://thinkbigtw.com/enterprise/start/)，陪你按資料類型分一次，評估時不用給我們檔案。
 
 ## 交付方式
 
-- 以遠端安裝為主；教學影片、使用說明文件與教學方式，依你選的做法，見上方「交付內容」。有現場教學的，交通費含在報價內，不另外收。
+- 以遠端安裝為主。
 
 - 地端搭建的設備以 Apple 晶片 Mac 為主，其他設備可評估。
 
@@ -22036,41 +21914,9 @@ URL: https://thinkbigtw.com/enterprise/
 
 - 範圍與起價以需求訪談確認，歡迎先預約。
 
-## 資料說明
+Think BIG 企業 AI 導入品牌廣告。主持人 Kai、Ivy 為 AI 生成虛擬人物
 
-選雲端大模型時，對話內容會傳給模型服務商處理；簽約前會說明使用哪一家服務與其資料條款。選本地大模型，模型運算在你自己的電腦上；若用到雲端服務或外部工具，那一段仍會連出去，簽約前逐項說明。
-
-搭建過程中，我們會以人工與 AI 交互除錯，過程會用到雲端 AI 工具。遠端安裝時，我們可能會看到你畫面上的資料；指令和執行結果會傳給我們用的 AI 服務商，可能帶到少量資料。我們不主動開啟你的文件，要看會先取得你的書面同意。
-
-你想得到的、合法的，我們都會盡力幫你做到。超出方案範圍的需求，訪談時會先說明可行性與費用。
-
-[預約 30 分鐘免費評估](https://thinkbigtw.com/enterprise/start/)[LINE 洽詢](https://lin.ee/n5KW430)[我想了解，請與我聯絡](https://thinkbigtw.com/book/)
-
-## 企業導入常見問題
-
-公司文件不能交給雲端廠商，還能用 AI 嗎？
-
-搭建過程中，我們會以人工與 AI 交互除錯，過程會用到雲端 AI 工具。可以評估地端部署，讓模型在公司電腦上運算。若串接外部工具，仍要逐項確認哪些資料會送出。
-
-AI 找不到公司規章時會怎麼做？
-
-交由人員確認。查到資料時，AI 會附上出處，讓同事核對原文。
-
-從哪一天開始算交付時間？
-
-從範圍談定、帳號、設備和資料都備齊後起算，30 天內交付，驗收時間另計。
-
-## 更多了解
-
-- [AI 部門](https://thinkbigtw.com/enterprise/departments/)
-
-- [導入流程](https://thinkbigtw.com/enterprise/process/)
-
-- [企業知識庫（RAG）](https://thinkbigtw.com/enterprise/rag/)
-
-- [預約評估](https://thinkbigtw.com/enterprise/start/)
-
-- [我們怎麼進到你的流程裡做（FDE）](https://thinkbigtw.com/enterprise/fde/)
+[預約評估](https://thinkbigtw.com/enterprise/start/)
 
 ---
 
@@ -22250,6 +22096,8 @@ Think BIG 編輯部 · 2026 年 9 月 27 日
 
 ## RAG 和微調（fine-tuning）差在哪？
 
+看RAG 和微調（fine-t
+
 RAG 著重回答時要參考哪些資料，更新文件與索引通常不必重新訓練生成模型。微調則使用訓練範例調整模型參數，常用來改善特定任務、回覆格式或表達方式。兩者可以搭配；微調不會自動提供文件引用，也不能代替即時的權限檢查。
 
 若重點是經常更新的公司知識與可回查來源，可先評估 RAG；若重點是穩定的輸出格式或任務行為，再用測試結果判斷是否需要微調。
@@ -22340,11 +22188,15 @@ QUICK REQUEST / 只留聯絡方式
 
 也可以直接 [用 LINE 說需求 ›](https://lin.ee/n5KW430)
 
+看 AI 怎麼查文件
+
 DEMO / 示範影片
 
 ## 看看 AI 知識庫怎麼運作
 
 員工在 LINE 上問公司文件，AI 附出處回答；文件沒寫的，交回人確認。
+
+回答 12 題，找出適合的方案
 
 QUESTIONNAIRE / 自助問卷
 
@@ -22561,131 +22413,137 @@ URL: https://thinkbigtw.com/faq/
 
 # 常見問題｜Think BIG
 
-THINK BIG
+畫面由 AI 生成
 
 # 常見問題
 
-彙整個人安裝、企業導入、維運與資料權限的常見問題。
+## 費用與方案
+
+企業如何報價？
 
 企業導入
-
-## 企業如何報價？
 
 企業方案依需求報價（不含硬體）。三種做法：地端搭建、[雲端 AI 團隊](https://thinkbigtw.com/enterprise/cloud-ai-team/) 3 部門以上、雲端 AI 團隊 2 部門線上版。地端搭建的知識庫規模分入門、標準、完整三級。教學影片與教學方式依做法而定。維護也依做法不同：地端搭建含第一年維護，第二年選配續約，由客戶決定是否續約，不自動扣款；雲端 AI 團隊（3 部門以上與 2 部門線上版）每月維護在驗收通過後由你決定；辦了最短 6 個月，不辦就不收費。目前的付款方式是信用卡一次付清，或匯款到公司帳戶，兩種金額相同；實際內容以正式報價單為準。AI 模型費用由客戶自備。請[預約需求訪談取得報價](https://thinkbigtw.com/contact/)。
 
 [查看方案說明 ›](https://thinkbigtw.com/enterprise/#packages)
 
-個人方案
+個人安裝有哪些選擇？
 
-## 個人安裝有哪些選擇？
+個人方案
 
 個人方案有 4 個（年約佔 2 個）：單 Agent 搭建、雙 Agent（含記憶互通）、尊榮年約、旗艦年約。都主打本地大模型 AI Agent 搭建，把 AI 模型和 AI Agent 一起裝在你的電腦上；電腦規格不夠可改搭雲端大模型，同方案、同價格。個人方案請加 [LINE](https://lin.ee/n5KW430) 洽詢，或預約需求訪談取得報價。
 
 [查看完整說明 ›](https://thinkbigtw.com/pricing/personal/)
 
-設備條件
-
-## 我的電腦可以裝本地大模型嗎？
-
-Apple M 系列晶片的 Mac、Windows（或 Linux）＋NVIDIA 獨立顯卡、AMD Ryzen AI Max 系列統一記憶體機都可以評估。Mac 記憶體 16GB 可以用但比較慢，我們在 Mac mini M4 16GB 實測一題約 25–35 秒，適合日常問答和簡單交辦，連續好幾步的工作和看圖比較吃力；AMD Ryzen AI Max+ 395 64GB 我們已有安裝經驗。其他級距（Mac 24GB／32GB、NVIDIA 顯示卡記憶體 8GB／12GB／16GB）為推估，下單前傳規格截圖確認。硬碟可用空間 40GB 以上，安裝當天網路要穩。8GB 的 Mac、Intel Mac、沒有獨立顯卡的電腦或規格不足，就改用雲端大模型，同方案、同價格。
-
-[查看設備條件表 ›](https://thinkbigtw.com/pricing/personal/#specs)
+單 Agent 搭建與雙 Agent 方案包含多久支援？
 
 支援期
-
-## 單 Agent 搭建與雙 Agent 方案包含多久支援？
 
 單 Agent 搭建與雙 Agent（含記憶互通）都是遠端安裝＋教學影片＋安裝後 7 天技術諮詢。兩者均無年度維運承諾，需要長期顧請看年約。
 
 [查看完整說明 ›](https://thinkbigtw.com/pricing/personal/#tier2)
 
-年度維運
+年約如何續約？
 
-## 年約如何續約？
+年度維運
 
 個人年約次年可選配續約，含每週維護。年約的 48 小時故障修復承諾僅適用個人年約約定範圍。續約價為尊榮年約 NT$35,910、旗艦年約 NT$43,010，請見個人方案頁。
 
 [查看完整說明 ›](https://thinkbigtw.com/pricing/personal/#tier3)
 
-安裝流程
-
-## 下單後什麼時候安裝？
-
-下單後預約遠端安裝時間，由工程師透過 AnyDesk／DeskIn 協助。設備、帳號與需要的功能會先確認。
-
-[查看完整說明 ›](https://thinkbigtw.com/pricing/personal/)
-
-服務方式
-
-## 你們是怎麼做安裝的？用什麼工具？
-
-搭建過程中，我們會以人工與 AI 交互除錯，過程會用到雲端 AI 工具。Think BIG 的工程團隊是 AI Agent：我們以 AI 工具（Anthropic Claude Code、OpenAI Codex）遠端施作，由具名負責人核定範圍、授權並負責成果。施作與維護時，我們下的指令、執行結果，以及您提供的說明，會傳送至上述服務商處理；其中的錯誤訊息、檔名或排程名稱，可能帶到少量您的資料。我們不主動開啟您的文件與對話紀錄；為排除問題需要查看時，會先說明範圍並取得您的書面同意。密碼、驗證碼、金鑰與付款資料由您本人輸入，請勿傳給我們。傳送前盡量遮蔽帳號、電子郵件、電話、地址與 IP，但遮蔽無法排除所有個人資料。這是我們唯一的服務方式，不接受請不要下單。完整告知見隱私權政策。
-
-[查看隱私權政策第十二節 ›](https://thinkbigtw.com/privacy.html#remote-ai)
-
-資料權限
-
-## 遠端安裝會看到我的資料嗎？
-
-工程師會操作客戶電腦，可能看到畫面上的工作資料或敏感資訊。依最小權限與確認範圍操作，客戶在場，可先關閉無關文件；安裝後可中止連線並移除遠端權限。搭建過程中，我們會以人工與 AI 交互除錯，過程會用到雲端 AI 工具。施作所用的 AI 工具會處理指令、執行結果和您提供的說明，其中可能帶到少量資料；我們不主動開啟您的文件，要看會先取得您的書面同意。
-
-[查看完整說明 ›](https://thinkbigtw.com/trust/#remote-install)
-
-資料
-
-## 客戶電腦上的檔案會被 AI 看到嗎？
-
-搭建過程中，我們會以人工與 AI 交互除錯，過程會用到雲端 AI 工具。我們不會主動打開您的文件、對話和照片。安裝和維護時的指令與執行結果會傳給 AI 服務商，裡面的錯誤訊息、檔名或排程名稱，可能帶到少量資料。要看內容才能排除問題時，會先取得您的書面同意。密碼和金鑰由您本人輸入。
-
-[查看完整說明 ›](https://thinkbigtw.com/trust/#remote-install)
+價格包含 AI 模型用量費嗎？
 
 模型費用
-
-## 價格包含 AI 模型用量費嗎？
 
 本地版模型運算不另收用量費。改搭雲端大模型時，API Key 由你本人申請，模型使用費依用量向模型廠商計費（工程師提供引導）；所需第三方帳號請自行準備。Coding Agent 串接為選配，已有 Claude Code 或 Codex 訂閱的人才需要（訂閱自備）。
 
 [查看方案範圍 ›](https://thinkbigtw.com/pricing/personal/)
 
-退款
+## 安裝與維護
 
-## 安裝失敗怎麼辦？
+我的電腦可以裝本地大模型嗎？
+
+設備條件
+
+Apple M 系列晶片的 Mac、Windows（或 Linux）＋NVIDIA 獨立顯卡、AMD Ryzen AI Max 系列統一記憶體機都可以評估。Mac 記憶體 16GB 可以用但比較慢，我們在 Mac mini M4 16GB 實測一題約 25–35 秒，適合日常問答和簡單交辦，連續好幾步的工作和看圖比較吃力；AMD Ryzen AI Max+ 395 64GB 我們已有安裝經驗。其他級距（Mac 24GB／32GB、NVIDIA 顯示卡記憶體 8GB／12GB／16GB）為推估，下單前傳規格截圖確認。硬碟可用空間 40GB 以上，安裝當天網路要穩。8GB 的 Mac、Intel Mac、沒有獨立顯卡的電腦或規格不足，就改用雲端大模型，同方案、同價格。
+
+[查看設備條件表 ›](https://thinkbigtw.com/pricing/personal/#specs)
+
+下單後什麼時候安裝？
+
+安裝流程
+
+下單後預約遠端安裝時間，由工程師透過 AnyDesk／DeskIn 協助。設備、帳號與需要的功能會先確認。
+
+[查看完整說明 ›](https://thinkbigtw.com/pricing/personal/)
+
+你們是怎麼做安裝的？用什麼工具？
+
+服務方式
+
+搭建過程中，我們會以人工與 AI 交互除錯，過程會用到雲端 AI 工具。Think BIG 的工程團隊是 AI Agent：我們以 AI 工具（Anthropic Claude Code、OpenAI Codex）遠端施作，由具名負責人核定範圍、授權並負責成果。施作與維護時，我們下的指令、執行結果，以及您提供的說明，會傳送至上述服務商處理；其中的錯誤訊息、檔名或排程名稱，可能帶到少量您的資料。我們不主動開啟您的文件與對話紀錄；為排除問題需要查看時，會先說明範圍並取得您的書面同意。密碼、驗證碼、金鑰與付款資料由您本人輸入，請勿傳給我們。傳送前盡量遮蔽帳號、電子郵件、電話、地址與 IP，但遮蔽無法排除所有個人資料。這是我們唯一的服務方式，不接受請不要下單。完整告知見隱私權政策。
+
+[查看隱私權政策第十二節 ›](https://thinkbigtw.com/privacy.html#remote-ai)
+
+安裝失敗怎麼辦？
+
+退款
 
 下單後、開工前，您可以隨時取消，全額退款，不扣費用。開工前我們會傳「服務規格表」請您確認並逐字回覆同意，之後才開始遠端施作；開工後要終止，依已完成步驟的比例退款。因我們的技術問題裝不起來，全額退費。依已完成步驟的比例退款。詳見服務條款第四條。
 
 [查看服務條款第四條 ›](https://thinkbigtw.com/terms.html#refund)
 
-資料流向
+## 檔案與資安
 
-## 裝在自己電腦上，資料會送去哪裡？
+遠端安裝會看到我的資料嗎？
+
+資料權限
+
+工程師會操作客戶電腦，可能看到畫面上的工作資料或敏感資訊。依最小權限與確認範圍操作，客戶在場，可先關閉無關文件；安裝後可中止連線並移除遠端權限。搭建過程中，我們會以人工與 AI 交互除錯，過程會用到雲端 AI 工具。施作所用的 AI 工具會處理指令、執行結果和您提供的說明，其中可能帶到少量資料；我們不主動開啟您的文件，要看會先取得您的書面同意。
+
+[查看完整說明 ›](https://thinkbigtw.com/trust/#remote-install)
+
+客戶電腦上的檔案會被 AI 看到嗎？
+
+資料
+
+搭建過程中，我們會以人工與 AI 交互除錯，過程會用到雲端 AI 工具。我們不會主動打開您的文件、對話和照片。安裝和維護時的指令與執行結果會傳給 AI 服務商，裡面的錯誤訊息、檔名或排程名稱，可能帶到少量資料。要看內容才能排除問題時，會先取得您的書面同意。密碼和金鑰由您本人輸入。
+
+[查看完整說明 ›](https://thinkbigtw.com/trust/#remote-install)
+
+裝在自己電腦上，資料會送去哪裡？
+
+資料流向
 
 搭建過程中，我們會以人工與 AI 交互除錯，過程會用到雲端 AI 工具。地端部署仍可能連外。若使用雲端模型、通訊平台或外部服務，相關請求仍會送出；需確認本機模型、外連限制、日誌與備份。
 
 [查看完整說明 ›](https://thinkbigtw.com/trust/)
 
-諮詢摘要
+AI 顧問如何保存諮詢資料？
 
-## AI 顧問如何保存諮詢資料？
+諮詢摘要
 
 對話結束時，系統會自動傳回 AI 整理的摘要，以及你在對話中留下的聯絡資料，保存 1 年；你另外按「確認送出」的諮詢摘要卡，保存 2 年。我們不保存整段對話。想提早刪除，請來信 AI@thinkbigtw.com 或透過 LINE 官方帳號提出，14 天內回覆。
 
 [查看完整說明 ›](https://thinkbigtw.com/privacy.html#ai-inquiry)
 
-AI Agent 市場
-
-## 新的 AI Agent 出來了，還需要龍蝦（OpenClaw）嗎？
-
-兩者擅長的工作不同，可以一起用。常見的大模型品牌 AI Agent 有 Grok Bot（xAI）、Claude（Anthropic）、ChatGPT Agent 與 dots（OpenAI）、Gemini Spark（Google）、Muse（Meta）等，每一個都很好。但如果要長時間運作、又想費用可控，大模型品牌推出的 AI Agent 就不會是首選，但很適合拿來協作。OpenClaw（龍蝦）等開源 AI Agent 可自選模型、依用量付費、24 小時常駐，適合長時間例行運作。
-
-[各家 AI Agent 一次看懂 ›](https://thinkbigtw.com/guides/ai-agents/)
+你們裝的 AI Agent 跟大品牌的有什麼不一樣？資安怎麼顧？
 
 資安
-
-## 你們裝的 AI Agent 跟大品牌的有什麼不一樣？資安怎麼顧？
 
 我們用一道一道的審查來顧資安：技能裝進去之前先掃描；固定版本、不自動更新；上線前先過資安審查；金鑰只放系統設定檔、不在聊天裡傳。不過，資安沒有人能打包票。
 
 [查看資安承諾 ›](https://thinkbigtw.com/trust/)
+
+## 其他問題
+
+新的 AI Agent 出來了，還需要龍蝦（OpenClaw）嗎？
+
+AI Agent 市場
+
+兩者擅長的工作不同，可以一起用。常見的大模型品牌 AI Agent 有 Grok Bot（xAI）、Claude（Anthropic）、ChatGPT Agent 與 dots（OpenAI）、Gemini Spark（Google）、Muse（Meta）等，每一個都很好。但如果要長時間運作、又想費用可控，大模型品牌推出的 AI Agent 就不會是首選，但很適合拿來協作。OpenClaw（龍蝦）等開源 AI Agent 可自選模型、依用量付費、24 小時常駐，適合長時間例行運作。
+
+[各家 AI Agent 一次看懂 ›](https://thinkbigtw.com/guides/ai-agents/)
 
 ---
 
@@ -24140,6 +23998,8 @@ URL: https://thinkbigtw.com/guides/
 
 INSIGHTS & ADVISORY
 
+ 畫面由 AI 生成
+
 # AI 導入決策，
 始於明確的評估框架。
 
@@ -24919,328 +24779,337 @@ URL: https://thinkbigtw.com/
 
 # 台灣企業 AI Agent 導入與治理 | Think BIG
 
-第 1 版　頭版
+畫面由 AI 生成
 
-AI Agent 神經網路動態示意圖
-
-# 台灣企業 AI Agent 導入與治理 你公司的
-外部 AI 部門
-
-讓 AI 擴大你的事業體。台灣的 Think BIG 幫企業導入 AI Agent，讓員工查公司文件、核對答案出處，也能把例行工作交給 AI。
+# Think BIG
 
 [預約免費評估](https://thinkbigtw.com/book/)
-往下閱讀頭版
 
-Front Page
-頭版  ·  AI Agent Integration · Taiwan
+公司的事，問一句就找得到。
 
-## 讓 AI 成為企業
-真正的工作力。
+## [企業方案](https://thinkbigtw.com/enterprise/)
 
-企業 AI Agent 導入、地端與雲端部署、知識庫、流程整合與維運。資安優先，建在你自己的環境裡。
-
-AI Agent Integration
-
-### 企業 AI 導入的第一步，從評估開始
-
-Think BIG 以 FRAME 四階段方法論協助企業完成 AI Agent 導入：評估需求、建置環境、逐項驗收，再依你選的做法維護。
-
-無論是財務自動化、客服 24 小時回覆、還是業務流程整合，AI Agent 建在你指定的設備或雲端主機上，依部門設定權限。
-
-By Think BIG · thinkbigtw.com
-
-[預約免費評估](https://thinkbigtw.com/enterprise/start/)
-[探索 AI 實戰體驗](https://thinkbigtw.com/experience/)
-[我想了解，請與我聯絡](https://thinkbigtw.com/book/)
-
-FIG. 1  圖一
-                Think BIG 企業 AI 導入品牌廣告。主持人 Kai、Ivy 為 AI 生成虛擬人物
-
-→ 轉第 2 版
-
-第 2 版　導入
-
-A2
-Services  ·  服務導覽
-
-服務導覽
-
-## 選擇你的起點
-
-[企業導入
-
-企業導入
-
-AI Agent 建在公司設備或雲端主機，知識庫、流程自動化、同事教學
-
-了解企業方案](https://thinkbigtw.com/enterprise/)
-[FDE 前線部署
-
-FDE 前線部署
-
-看懂你的流程，把 AI 接進每天的工作，再教會同事。
-
-了解做法](https://thinkbigtw.com/enterprise/fde/)
-[個人方案
-
-個人方案
-
-裝在自己電腦上的 AI 助理，雲端或本地大模型，多種規格可選
-
-看個人方案](https://thinkbigtw.com/pricing/personal/)
-[SEO / GEO
-
-SEO / GEO
-
-在搜尋引擎和 AI 工具裡都找得到你，提升品牌能見度
-
-了解 SEO / GEO](https://thinkbigtw.com/services/ai-visibility/)
-[AI 部門
-
-AI 部門
-
-財務、業務、客服、行政——各部門 AI 應用場景一次看懂
-
-探索 AI 部門](https://thinkbigtw.com/enterprise/departments/)
-[Library
-
-Library
-
-AI 問答圖書館、指南、常見問題，免費閱讀
-
-進入 Library](https://thinkbigtw.com/library/)
-[預約評估
-
-預約評估
-
-30 分鐘免費評估，了解你的需求，不推銷
-
-立即預約](https://thinkbigtw.com/enterprise/start/)
-
-Technology
-科技  ·  Think BIG FRAME Methodology
-
-導入方法論
-
-## Think BIG FRAME — 四階段導入
-
-每個階段有明確的進入條件、交付物與驗收標準，不模糊、不超賣。
-
-01
-
-### 評估
-
-了解公司現有流程、工具、資料結構與資安需求，確定導入範圍。
-
-- AI 能力評估報告
-
-- 範圍定義文件
-
-- 部署方案建議
-
-02
-
-### 建置
-
-安裝、設定 Agent，建立知識庫，整合既有系統，依確認範圍執行。
-
-- Agent 環境安裝
-
-- 知識庫建置完成
-
-- 系統整合測試
-
-03
-
-### 驗收
-
-逐項對照驗收清單，確認每個功能符合承諾，客戶實際操作確認。
-
-- 驗收測試紀錄
-
-- 操作說明文件
-
-- 客戶確認簽核
-
-04
-
-### 維運
-
-上線後照約定的範圍排除問題、調整設定。地端含一年維運，雲端每月維護可選購。
-
-- 地端：一年維運
-
-- 雲端選購每月維護：每月用量報表
-
-- 維護範圍寫進合約
-
-→ 轉第 3 版
-
-第 3 版　部門與查核
-
-Business
-商業  ·  AI Departments
-
-AI 部門展示
-
-## AI 可以負責哪些部門？
-
-每個部門都有專屬的 Agent 配置，接收真實資料、執行真實工作，依需求客製。
-
-財務部門
-
-財務部門
-
-月結帳單整理、費用核銷、財務報表摘要，與既有財務系統整合。
-
-業務部門
-
-業務部門
-
-客戶提案草稿、合約條款比對、跟進提醒，與 CRM 連動。
-
-客服部門
-
-客服部門
-
-24 小時回覆、FAQ 自動更新、異常升級到人工，支援 LINE / 網頁。
-
-行政部門
-
-行政部門
-
-會議記錄整理、行程提醒、文件歸檔與搜尋，減少重複行政工作。
-
-行銷部門
-
-行銷部門
-
-內容草稿、競品監測、SEO 分析，輸出符合品牌的初稿供人工審核。
-
-研究部門
-
-研究部門
-
-法規與市場資料彙整、文件摘要、知識庫問答，加快研究效率。
-
-[查看所有 AI 部門應用](https://thinkbigtw.com/enterprise/departments/)
-
-A3
-Analysis & Plans  ·  深度分析
-
-可驗證的承諾
-
-## 每一項都能查核
-
-這裡列出的數字，都有對應的服務頁面可以核對。沒有的就不寫。
-
-導入框架
-
-Think BIG FRAME
-
-評估、建置、驗收、維運四階段，每階段有明確交付物
-
-來源: thinkbigtw.com/enterprise/
-
-交付期限
-
-30 天內
-
-範圍談定，帳號、設備和資料備齊後 30 天內交付，驗收時間另計
-
-來源: thinkbigtw.com/enterprise/
-
-地端維運
-
-一年
+把 AI 助理裝進你的公司
 
 地端搭建含一年維運；雲端方案的每月維護在驗收後自由選購，最短 6 個月
 
-來源: thinkbigtw.com/enterprise/
+### 問一句
 
-部署選項
+業務問：「這筆運費誰付？」
 
-地端 / 雲端
+助理翻出訂單，把原文和回信草稿放在一起。
 
-部署在公司設備（地端）或雲端主機，依資安需求決定
+「您好，依這筆訂單的第 4 條，運費由買方負擔。需要的話，我可以把條款再寄給您。」
 
-來源: thinkbigtw.com/enterprise/
+查不到資料時，會交由人員確認。
 
-找到適合你的起點
+[看完整說明](https://thinkbigtw.com/enterprise/start/)
 
-## 企業 或 個人？
+### 先談一件事
 
-企業
+先做哪件事、會用到哪些工具
 
-### 企業 AI 導入
+一起挑一件最常做的工作，把範圍談清楚。
 
-AI Agent 建在公司設備或雲端，整合知識庫、流程自動化，由 AI 工具執行、具名負責人負責。
+你會拿到一份列明費用的報價單，確認後才開工。
 
-- 部署在你指定的環境，資料權限由你控管
+[看完整說明](https://thinkbigtw.com/enterprise/start/)
 
-- 知識庫建置與文件整理
+### 安裝
 
-- 財務、業務、客服等部門 Agent
+資料備齊後 30 天內交付
 
-- 範圍談定，帳號、設備和資料備齊後 30 天內交付
+範圍談定，帳號、設備和資料都備齊後起算 30 天內交付，驗收時間另計。
 
-- 地端含一年維運；雲端每月維護可選購
+搭建過程中，我們會以人工與 AI 交互除錯，過程會用到雲端 AI 工具。
 
-[了解企業方案](https://thinkbigtw.com/enterprise/)
+[看完整說明](https://thinkbigtw.com/enterprise/process/)
 
-個人
+### 逐項驗收
 
-### 個人方案
+照清單，一項一項核對
 
-AI 助理裝在你自己的電腦上，支援雲端大模型或本地模型，依需求選配。
+由你的同事照清單逐項核對，留下驗收紀錄。
 
-- 安裝在個人電腦（Mac / Windows）
+[看完整說明](https://thinkbigtw.com/enterprise/process/)
 
-- 雲端模型或本地模型均可選
+### 教到會
 
-- 個人知識庫、文件問答
+每個部門都有教學影片和操作說明
 
-[看個人方案](https://thinkbigtw.com/pricing/personal/)
+教學影片照你的實際設定錄，逐項示範。
 
-→ 轉第 4 版
+使用說明有指令、範例和常見問題。
 
-第 4 版　常見問題與聯絡
+[看完整說明](https://thinkbigtw.com/enterprise/process/)
 
-## 導入前常見問題
+## [部門](https://thinkbigtw.com/enterprise/departments/)
 
-公司想導入 AI，第一步要做什麼？
+行政、財務、業務、客服，先從一個開始
 
-先選一項反覆執行的工作，列出同事用的工具、可查閱的資料，以及誰負責確認結果。
+### 行政
 
-個人和企業方案怎麼選？
+這次開會，誰要做什麼？
 
-自己查文件可選個人助理。多個部門要共用知識庫、分別設定存取權限，就從企業方案開始。
+把會議紀錄裡的待辦事項列出來，標上負責的人。
 
-公司怎麼驗收 AI Agent？
+[看完整說明](https://thinkbigtw.com/enterprise/departments/)
 
-由同事實際操作，逐項對照驗收清單，留下測試紀錄並確認操作說明。
+### 財務
 
-B1
-讀者服務  ·  Classifieds & Reader Services
+哪些單據和帳目對不起來？
 
-Reader Services
+把單據整理成一張表，對不起來的挑出來，交給人確認。
 
-Editorial
+[看完整說明](https://thinkbigtw.com/enterprise/departments/)
 
-讓 AI 成為你下一個部門。
+### 業務
 
-30 分鐘免費評估，了解你的需求，不推銷。評估報告當場給你帶走。
+今天要回覆哪些客戶？
 
-[預約免費評估](https://thinkbigtw.com/enterprise/start/)
-[用 LINE 聯絡我們](https://lin.ee/n5KW430)
+查出上次報給客戶的價格，先把回覆草稿寫好。
 
-Classifieds
+[看完整說明](https://thinkbigtw.com/enterprise/departments/)
 
-探索 AI 實戰體驗
+### 客服
 
-互動式 AI 情境演示，了解 AI Agent 如何在真實業務場景中運作。
+照公司的規定，這封信怎麼回？
 
-[探索體驗](https://thinkbigtw.com/experience/)
+找出公司規定的原文，附上出處，再寫一份回信草稿。
+
+[看完整說明](https://thinkbigtw.com/enterprise/departments/)
+
+### 行銷
+
+這次新品上市，貼文怎麼寫？
+
+先出幾種寫法給你挑，改好再發。
+
+[看完整說明](https://thinkbigtw.com/enterprise/departments/)
+
+### 維運與資安
+
+上次檢查後改了哪些設定？
+
+列出改了什麼、什麼時候改的、是誰核准的。
+
+[看完整說明](https://thinkbigtw.com/enterprise/departments/)
+
+## [個人方案](https://thinkbigtw.com/pricing/personal/)
+
+在自己的電腦上裝一位助理
+
+### 一位助理
+
+適合第一次使用 AI 助理的人
+
+含完整個人技能包，加 1 個客製小幫手、7 天技術諮詢。
+
+無月費、無維運承諾。
+
+[看完整說明](https://thinkbigtw.com/pricing/personal/)
+
+### 兩位助理
+
+適合需要兩個助理分工的人
+
+遠端安裝，無年度維運承諾。
+
+[看完整說明](https://thinkbigtw.com/pricing/personal/)
+
+### 一年照顧
+
+想請專人維護一整年
+
+專屬工程師顧一整年：含一年維運陪跑與 48 小時故障修復。
+
+先訪談，確認做得到再下單。
+
+[看完整說明](https://thinkbigtw.com/pricing/personal/)
+
+### 取消與退款
+
+開工前取消，全額退款
+
+開工前取消：全額退款，不扣任何費用。
+
+因我們的技術因素無法完成安裝或交付：全額退款。
+
+開工後想終止：依已完成步驟的比例，退還其餘款項。完整規定請見服務條款。
+
+[看完整說明](https://thinkbigtw.com/refund.html)
+
+## [作品集](https://thinkbigtw.com/portfolio/)
+
+我們做過的東西
+
+### 工地
+
+一有危險，自動打電話叫人
+
+一家營造公司，把 AI 放在自己公司的電腦裡，天氣或水位到警戒線，自動打電話通知負責人。
+
+真實交付的客戶情境，已去識別化。
+
+[看完整說明](https://thinkbigtw.com/portfolio/)
+
+### 餐飲
+
+每天早上，各店營收整理好了
+
+一家多品牌餐飲公司，員工打開一個網頁就看得到各店營收。
+
+真實交付的客戶情境，已去識別化。
+
+[看完整說明](https://thinkbigtw.com/portfolio/)
+
+### 房仲
+
+一個人，也顧得過來
+
+一位房仲業務，讓 AI 幫忙回 LINE 客人、排看屋、寫貼文。
+
+真實交付的客戶情境，已去識別化。
+
+[看完整說明](https://thinkbigtw.com/portfolio/)
+
+### 室內設計
+
+平面圖變成立體示意圖
+
+也把累積的專業資料，整理成隨時可以問的知識庫。
+
+真實交付的客戶情境，已去識別化。
+
+[看完整說明](https://thinkbigtw.com/portfolio/)
+
+### 自家 App
+
+一天，學一個字詞
+
+讓孩子跟著可愛角色學華語的 App。
+
+這是我們自己的專案，開發中。
+
+[看完整說明](https://thinkbigtw.com/portfolio/)
+
+## [城市漫遊](https://thinkbigtw.com/plaza/taipei/)
+
+用滑鼠走進台北街頭
+
+### 台北
+
+騎上車，逛一圈
+
+用滑鼠和鍵盤，在台北街頭自由逛。
+
+[看完整說明](https://thinkbigtw.com/plaza/taipei/)
+
+### 曼谷
+
+換一座城市
+
+從台北，一路逛到曼谷。
+
+[看完整說明](https://thinkbigtw.com/plaza/bangkok/)
+
+## [AI 實戰體驗](https://thinkbigtw.com/experience/)
+
+自己動手試一次
+
+### 和 AI 同事試做
+
+選一個部門，試做一件事
+
+免登入。示範資料，人名與數字皆為虛構。
+
+對話會送到雲端 AI 處理，請勿輸入個資或機密。
+
+[看完整說明](https://thinkbigtw.com/experience/)
+
+### 進銷存
+
+親手進貨、出貨一次
+
+新增商品、進貨與出貨，走一遍日常營運流程。示範系統，不是客戶資料。
+
+[看完整說明](https://thinkbigtw.com/portfolio/erp-demo/)
+
+## [指南](https://thinkbigtw.com/guides/)
+
+看得懂的 AI 說明，免費讀
+
+### AI 助理有哪些
+
+各家一次看懂
+
+整理各家 AI Agent 的用途與計費方式。
+
+[看完整說明](https://thinkbigtw.com/guides/ai-agents/)
+
+### 怎麼挑導入商
+
+看四件事
+
+流程適配、資料治理、交付驗收、持續維運。
+
+[看完整說明](https://thinkbigtw.com/guides/choose-ai-partner/)
+
+### 公司用雲端 AI
+
+四家怎麼選
+
+ChatGPT、Claude、Gemini、Copilot 的選法、步驟、資安與費用結構。
+
+[看完整說明](https://thinkbigtw.com/guides/cloud-ai-team/)
+
+### 保住舊資料
+
+軟體停止支援前，先做 7 件事
+
+趁軟體還能開啟，完整備份並實際還原，把版本、路徑和授權資料寫下來。
+
+[看完整說明](https://thinkbigtw.com/guides/legacy-erp-data-backup/)
+
+## [資料安全](https://thinkbigtw.com/trust/)
+
+誰能看什麼，先講清楚
+
+### 交付前審查
+
+沒通過，就不交付
+
+每一套系統交付前，程式與設定都先過一道資安審查：比對交付版本、檢查外部連線與權限。
+
+[看完整說明](https://thinkbigtw.com/trust/)
+
+### 誰能看什麼
+
+先講清楚，再開始
+
+依最小權限原則，確認資料來源、處理位置、可讀寫範圍及存取角色。
+
+[看完整說明](https://thinkbigtw.com/trust/)
+
+### 資料去哪裡
+
+一條一條說明
+
+用雲端，對話會傳給服務商。用本地模型，在你的電腦上運算。
+
+接外部工具或安裝除錯時，部分資料可能送出去。簽約前逐項說明。
+
+[看完整說明](https://thinkbigtw.com/trust/)
+
+### 不公開客戶
+
+名稱、標誌、截圖都不公開
+
+客戶資料不作為展示素材。
+
+本頁說明我們的服務方式，不代表第三方資安認證。
+
+[看完整說明](https://thinkbigtw.com/trust/)
 
 ---
 
@@ -26346,6 +26215,8 @@ URL: https://thinkbigtw.com/library/
 
 Library
 
+ 畫面由 AI 生成
+
 # 把正確答案
 整理成 AI 看得見的形式
 
@@ -26366,13 +26237,6 @@ Library
 把你想讓 AI 記住的正確答案，整理成一則一則的問答。每一則都有明確出處、可查證。
 
 瀏覽問答 →](https://thinkbigtw.com/library/qa/)
-[Academy
-
-## 陪你跟上 AI
-
-每個平日一集，用白話講一個 AI 術語、教一招馬上能用的做法。每集附影片、重點與參考資料。
-
-看學堂 →](https://thinkbigtw.com/library/academy/)
 
 ## 一般人學 AI
 
@@ -26410,18 +26274,6 @@ URL: https://thinkbigtw.com/library/news/ai-adoption-nobody-uses-20261021/
 
 AI 導入實測手記 · 第 009 期
 THINKBIGTW.COM
-
-THINK BIG
-
-NEWS
-
-AI DEPLOYMENT FIELD NOTES
-
-2026 年 10 月 21 日　星期三
-|
-AI 導入實測手記
-|
-第 009 期
 
 AI 導入 · 落地卡關 · 使用率
 
@@ -26574,18 +26426,6 @@ URL: https://thinkbigtw.com/library/news/ai-agent-exposure-inventory-20261202/
 AI 導入實測手記 · 第 030 期
 THINKBIGTW.COM
 
-# THINK BIG
-
-NEWS
-
-AI DEPLOYMENT FIELD NOTES
-
-2026 年 12 月 2 日　星期三
-·
-AI 導入實測手記
-·
-第 030 期
-
 AI Agent 攻擊 · 對外服務盤點 · 中小企業資安
 
 ## AI Agent 會自己找門路攻擊：先盤點你有什麼開在網路上
@@ -26717,18 +26557,6 @@ URL: https://thinkbigtw.com/library/news/ai-agent-memory-20261130/
 本地 AI 實測筆記 · 第 028 期
 THINKBIGTW.COM
 
-# THINK BIG
-
-NEWS
-
-LOCAL AI FIELD NOTES
-
-2026 年 11 月 30 日　星期一
-·
-本地 AI 實測筆記
-·
-第 028 期
-
 AI Agent · 長期記憶 · 對話壓縮
 
 ## AI 會記得你說過的話嗎？——對話、摘要與長期記憶要分開管理
@@ -26823,18 +26651,6 @@ URL: https://thinkbigtw.com/library/news/ai-agent-rules-outside-prompt-20261216/
 
 AI 導入實測手記 · 第 033 期
 THINKBIGTW.COM
-
-# THINK BIG
-
-NEWS
-
-AI DEPLOYMENT FIELD NOTES
-
-2026 年 12 月 16 日　星期三
-·
-AI 導入實測手記
-·
-第 033 期
 
 AI Agent 權限 · 最小權限 · 越界測試
 
@@ -26971,18 +26787,6 @@ URL: https://thinkbigtw.com/library/news/ai-agent-usage-limits-20261122/
 AI 導入實測手記 · 第 024 期
 THINKBIGTW.COM
 
-# THINK BIG
-
-NEWS
-
-AI DEPLOYMENT FIELD NOTES
-
-2026 年 11 月 22 日　星期日
-·
-AI 導入實測手記
-·
-第 024 期
-
 AI Agent · 用量上限 · 排程管理
 
 ## AI Agent 跑了一整晚沒停？——排程、用量上限與停止條件要一起設
@@ -27077,18 +26881,6 @@ URL: https://thinkbigtw.com/library/news/ai-attacks-became-automated-20261024/
 
 AI 導入實測手記 · 第 010 期
 THINKBIGTW.COM
-
-# THINK BIG
-
-NEWS
-
-AI DEPLOYMENT FIELD NOTES
-
-2026 年 10 月 24 日　星期六
-·
-AI 導入實測手記
-·
-第 010 期
 
 AI 資安 · 自動化攻擊 · 權限治理
 
@@ -27221,18 +27013,6 @@ URL: https://thinkbigtw.com/library/news/ai-context-length-too-large-20261027/
 本地 AI 實測筆記 · 第 011 期
 THINKBIGTW.COM
 
-# THINK BIG
-
-NEWS
-
-LOCAL AI DEPLOYMENT NOTES
-
-2026 年 10 月 27 日　星期二
-·
-本地 AI 實測筆記
-·
-第 011 期
-
 本地 AI · 上下文長度 · 記憶體管理
 
 ## AI 的「記憶」設太大，反而把整台電腦拖垮——上下文長度要怎麼抓
@@ -27334,18 +27114,6 @@ URL: https://thinkbigtw.com/library/news/ai-hallucination-20261012/
 
 田野紀錄 · 第 006 期
 THINKBIGTW.COM
-
-# THINK BIG
-
-NEWS
-
-AI VISIBILITY FIELD NOTES
-
-2026 年 10 月 12 日　星期一
-·
-AI 導入第一手觀察
-·
-第 006 期
 
 AI 幻覺 · 查證習慣與企業流程
 
@@ -27475,18 +27243,6 @@ URL: https://thinkbigtw.com/library/news/ai-model-shutdown-dates-20261228/
 AI 導入實測手記 · 第 042 期
 THINKBIGTW.COM
 
-# THINK BIG
-
-NEWS
-
-AI DEPLOYMENT FIELD NOTES
-
-2026 年 12 月 28 日　星期一
-·
-AI 導入實測手記
-·
-第 042 期
-
 AI 模型停用 · 通知期 · 更換前測試
 
 ## AI 自動化背後的模型，有停用日期，你知道嗎？
@@ -27600,18 +27356,6 @@ URL: https://thinkbigtw.com/library/news/ai-spend-cap-gaps-20261217/
 
 AI 導入實測手記 · 第 034 期
 THINKBIGTW.COM
-
-# THINK BIG
-
-NEWS
-
-AI DEPLOYMENT FIELD NOTES
-
-2026 年 12 月 17 日　星期四
-·
-AI 導入實測手記
-·
-第 034 期
 
 用量通知 · 花費上限 · 停損自查
 
@@ -27761,18 +27505,6 @@ URL: https://thinkbigtw.com/library/news/ai-toy-delisting-must-not-answer-202612
 AI 導入實測手記 · 第 039 期
 THINKBIGTW.COM
 
-# THINK BIG
-
-NEWS
-
-AI DEPLOYMENT FIELD NOTES
-
-2026 年 12 月 22 日　星期二
-·
-AI 導入實測手記
-·
-第 039 期
-
 對外 AI 窗口 · 上線前測試 · 不該答題組
 
 ## AI 聊天玩具被下架：你的對外 AI 窗口，上線前先測「不該答」的題
@@ -27888,18 +27620,6 @@ URL: https://thinkbigtw.com/library/news/ambient-vs-chat-ai-20261114/
 AI 導入實測手記 · 第 020 期
 THINKBIGTW.COM
 
-# THINK BIG
-
-NEWS
-
-AI DEPLOYMENT FIELD NOTES
-
-2026 年 11 月 14 日　星期六
-·
-AI 導入實測手記
-·
-第 020 期
-
 常駐型 AI · 事件觸發 · 人工確認
 
 ## 「你去找 AI」和「AI 來找你」差在哪？——常駐型 AI Agent 先定義觸發與停止
@@ -27999,18 +27719,6 @@ URL: https://thinkbigtw.com/library/news/backup-local-ai-system-20261120/
 本地 AI 實測筆記 · 第 023 期
 THINKBIGTW.COM
 
-# THINK BIG
-
-NEWS
-
-LOCAL AI FIELD NOTES
-
-2026 年 11 月 20 日　星期五
-·
-本地 AI 實測筆記
-·
-第 023 期
-
 本地 AI · 系統備份 · 還原演練
 
 ## 本地 AI 系統要備份什麼？——模型之外，還有設定、知識庫與運作紀錄
@@ -28106,18 +27814,6 @@ URL: https://thinkbigtw.com/library/news/c2pa-content-credentials-20261118/
 AI 導入實測手記 · 第 022 期
 THINKBIGTW.COM
 
-# THINK BIG
-
-NEWS
-
-AI DEPLOYMENT FIELD NOTES
-
-2026 年 11 月 18 日　星期三
-·
-AI 導入實測手記
-·
-第 022 期
-
 C2PA · 內容憑證 · AI 生成標示
 
 ## 這張圖是 AI 做的嗎？——內容憑證能查來源，真實性仍要另外核實
@@ -28212,18 +27908,6 @@ URL: https://thinkbigtw.com/library/news/chatgpt-tw-citations-20261011/
 
 田野紀錄 · 第 005 期
 THINKBIGTW.COM
-
-# THINK BIG
-
-NEWS
-
-AI VISIBILITY FIELD NOTES
-
-2026 年 10 月 11 日　星期日
-·
-AI 導入第一手觀察
-·
-第 005 期
 
 GEO 來源分析 · 在地品牌佈局
 
@@ -28364,18 +28048,6 @@ URL: https://thinkbigtw.com/library/news/city-tour-open-data/
 AI 導入實測手記 · 城市漫遊
 THINKBIGTW.COM
 
-# THINK BIG
-
-NEWS
-
-AI DEPLOYMENT FIELD NOTES
-
-2026 年 12 月 28 日
-·
-AI 導入實測手記
-·
-城市漫遊
-
 台北城市導覽
 
 ## 用公開資料做一座可以逛的城市
@@ -28441,18 +28113,6 @@ URL: https://thinkbigtw.com/library/news/city-tour-taipei-bangkok/
 AI 導入實測手記 · 城市漫遊
 THINKBIGTW.COM
 
-# THINK BIG
-
-NEWS
-
-AI DEPLOYMENT FIELD NOTES
-
-2026 年 12 月 28 日
-·
-AI 導入實測手記
-·
-城市漫遊
-
 台北城市導覽
 
 ## 在瀏覽器逛台北和曼谷，怎麼玩？
@@ -28515,18 +28175,6 @@ URL: https://thinkbigtw.com/library/news/deepfake-voice-payment-fraud-20261116/
 
 企業資安實務 · 第 021 期
 THINKBIGTW.COM
-
-# THINK BIG
-
-NEWS
-
-ENTERPRISE SECURITY NOTES
-
-2026 年 11 月 16 日　星期一
-·
-企業資安實務
-·
-第 021 期
 
 語音冒名 · 付款核實 · 企業流程
 
@@ -28626,18 +28274,6 @@ URL: https://thinkbigtw.com/library/news/fde-outsourced-engineer-20261013/
 
 田野紀錄 · 第 007 期
 THINKBIGTW.COM
-
-# THINK BIG
-
-NEWS
-
-AI VISIBILITY FIELD NOTES
-
-2026 年 10 月 13 日　星期二
-·
-AI 導入第一手觀察
-·
-第 007 期
 
 AI 落地 · 遠端 FDE · 中小企業
 
@@ -28754,18 +28390,6 @@ URL: https://thinkbigtw.com/library/news/geo-measurement-20261009/
 
 產業實測手記 · 第 004 期
 THINKBIGTW.COM
-
-# THINK BIG
-
-NEWS
-
-被 AI 看見
-
-2026 年 10 月 9 日　星期五
-·
-AI 導入實測手記
-·
-第 004 期
 
 GEO 量測 · AI 能見度
 
@@ -28906,7 +28530,7 @@ URL: https://thinkbigtw.com/library/news/
 產業實測手記
 THINKBIGTW.COM
 
-# THINK BIG
+# Think BIG
 
 NEWS
 
@@ -28927,18 +28551,6 @@ URL: https://thinkbigtw.com/library/news/iso-42001-ai-management-20261106/
 
 AI 導入實測手記 · 第 016 期
 THINKBIGTW.COM
-
-# THINK BIG
-
-NEWS
-
-AI DEPLOYMENT FIELD NOTES
-
-2026 年 11 月 6 日　星期五
-·
-AI 導入實測手記
-·
-第 016 期
 
 ISO/IEC 42001:2023 · AI 治理 · 管理系統
 
@@ -29038,18 +28650,6 @@ URL: https://thinkbigtw.com/library/news/laptop-145b-model-check-20261116/
 
 本地 AI 實測筆記 · 第 029 期
 THINKBIGTW.COM
-
-# THINK BIG
-
-NEWS
-
-LOCAL AI FIELD NOTES
-
-2026 年 11 月 16 日　星期一
-·
-本地 AI 實測筆記
-·
-第 029 期
 
 本地大模型 · 規格解讀 · 導入驗收
 
@@ -29181,18 +28781,6 @@ URL: https://thinkbigtw.com/library/news/lobster-hermes-abandonment-20261003/
 產業實測手記 · 第 001 期
 THINKBIGTW.COM
 
-# THINK BIG
-
-NEWS
-
-被 AI 看見
-
-2026 年 10 月 3 日　星期五
-·
-AI 導入實測手記
-·
-創刊號
-
 AI AGENT 導入
 
 ## 「龍蝦」與「Hermes」棄養潮？先別急著停——AI Agent 怎麼導入才不會被綁死
@@ -29292,18 +28880,6 @@ URL: https://thinkbigtw.com/library/news/local-ai-model-selection-20261031/
 
 本地 AI 實測筆記 · 第 013 期
 THINKBIGTW.COM
-
-# THINK BIG
-
-NEWS
-
-LOCAL AI FIELD NOTES
-
-2026 年 10 月 31 日　星期六
-·
-本地 AI 實測筆記
-·
-第 013 期
 
 本地大模型 · 模型選型 · 顯示記憶體管理
 
@@ -29409,18 +28985,6 @@ URL: https://thinkbigtw.com/library/news/local-llm-gpu-check-20261005/
 
 產業實測手記 · 第 002 期
 THINKBIGTW.COM
-
-# THINK BIG
-
-NEWS
-
-被 AI 看見
-
-2026 年 10 月 5 日　星期一
-·
-AI 導入實測手記
-·
-第 002 期
 
 本機部署 AI · 實測手記
 
@@ -29535,18 +29099,6 @@ URL: https://thinkbigtw.com/library/news/local-vs-cloud-ai-agent-20261019/
 
 田野紀錄 · 第 008 期
 THINKBIGTW.COM
-
-# THINK BIG
-
-NEWS
-
-AI VISIBILITY FIELD NOTES
-
-2026 年 10 月 19 日　星期一
-·
-AI 導入第一手觀察
-·
-第 008 期
 
 地端 vs 雲端 · AI Agent 部署 · 資料安全
 
@@ -29667,18 +29219,6 @@ URL: https://thinkbigtw.com/library/news/mcp-ai-agent-permissions-20261102/
 企業資安實務 · 第 014 期
 THINKBIGTW.COM
 
-# THINK BIG
-
-NEWS
-
-ENTERPRISE SECURITY NOTES
-
-2026 年 11 月 2 日　星期一
-·
-企業資安實務
-·
-第 014 期
-
 MCP · AI Agent · 權限管理
 
 ## MCP 是什麼？AI Agent 接上公司系統前，先看清楚權限邊界
@@ -29777,18 +29317,6 @@ URL: https://thinkbigtw.com/library/news/meeting-ai-local-first-data-path-202612
 
 AI 導入實測手記 · 第 041 期
 THINKBIGTW.COM
-
-# THINK BIG
-
-NEWS
-
-AI DEPLOYMENT FIELD NOTES
-
-2026 年 12 月 26 日　星期六
-·
-AI 導入實測手記
-·
-第 041 期
 
 資料去向 · 本機優先 · 導入前檢查
 
@@ -29903,18 +29431,6 @@ URL: https://thinkbigtw.com/library/news/non-ascii-username-local-ai-20261104/
 本地 AI 實測筆記 · 第 015 期
 THINKBIGTW.COM
 
-# THINK BIG
-
-NEWS
-
-LOCAL AI FIELD NOTES
-
-2026 年 11 月 4 日　星期三
-·
-本地 AI 實測筆記
-·
-第 015 期
-
 Windows · 中文路徑 · 本地 AI
 
 ## Windows 使用者名稱是中文，本地 AI 為什麼可能卡住？——先查路徑與日誌
@@ -30014,18 +29530,6 @@ URL: https://thinkbigtw.com/library/news/office-ai-server-power-cooling-20261124
 本地 AI 實測筆記 · 第 025 期
 THINKBIGTW.COM
 
-# THINK BIG
-
-NEWS
-
-LOCAL AI FIELD NOTES
-
-2026 年 11 月 24 日　星期二
-·
-本地 AI 實測筆記
-·
-第 025 期
-
 本地 AI · 主機散熱 · 電源管理
 
 ## 辦公室放一台 AI 主機——電力、散熱、噪音與重開機後的工作都要先想好
@@ -30120,18 +29624,6 @@ URL: https://thinkbigtw.com/library/news/php2shell-patch-window-20261029/
 
 企業資安實務 · 第 012 期
 THINKBIGTW.COM
-
-# THINK BIG
-
-NEWS
-
-ENTERPRISE SECURITY NOTES
-
-2026 年 10 月 29 日　星期四
-·
-企業資安實務
-·
-第 012 期
 
 PHP2Shell · 企業資安 · 漏洞修補
 
@@ -30246,18 +29738,6 @@ URL: https://thinkbigtw.com/library/news/pin-versions-ai-tools-20261108/
 本地 AI 實測筆記 · 第 017 期
 THINKBIGTW.COM
 
-# THINK BIG
-
-NEWS
-
-LOCAL AI FIELD NOTES
-
-2026 年 11 月 8 日　星期日
-·
-本地 AI 實測筆記
-·
-第 017 期
-
 版本管理 · AI Agent · 更新驗收
 
 ## AI 工具自動更新是方便還是風險？——常駐服務要固定版本，也要安排修補
@@ -30356,18 +29836,6 @@ URL: https://thinkbigtw.com/library/news/rag-retrieval-quality-20261112/
 
 AI 導入實測手記 · 第 019 期
 THINKBIGTW.COM
-
-# THINK BIG
-
-NEWS
-
-AI DEPLOYMENT FIELD NOTES
-
-2026 年 11 月 12 日　星期四
-·
-AI 導入實測手記
-·
-第 019 期
 
 RAG · 切塊 · 檢索品質
 
@@ -30470,18 +29938,6 @@ URL: https://thinkbigtw.com/library/news/review-ai-generated-code-20261126/
 AI 導入實測手記 · 第 026 期
 THINKBIGTW.COM
 
-# THINK BIG
-
-NEWS
-
-AI DEPLOYMENT FIELD NOTES
-
-2026 年 11 月 26 日　星期四
-·
-AI 導入實測手記
-·
-第 026 期
-
 AI 程式碼 · 程式審查 · 安全開發
 
 ## AI 寫的程式可以直接上線嗎？——先確認需求、權限、測試與回復方式
@@ -30576,18 +30032,6 @@ URL: https://thinkbigtw.com/library/news/scheduled-ai-job-did-not-run-20261224/
 
 AI 導入實測手記 · 第 040 期
 THINKBIGTW.COM
-
-# THINK BIG
-
-NEWS
-
-AI DEPLOYMENT FIELD NOTES
-
-2026 年 12 月 24 日　星期四
-·
-AI 導入實測手記
-·
-第 040 期
 
 排程監控 · 心跳監控 · 成果查核
 
@@ -30718,18 +30162,6 @@ URL: https://thinkbigtw.com/library/news/seo-geo-difference-20261007/
 產業實測手記 · 第 003 期
 THINKBIGTW.COM
 
-# THINK BIG
-
-NEWS
-
-被 AI 看見
-
-2026 年 10 月 7 日　星期三
-·
-AI 導入實測手記
-·
-第 003 期
-
 SEO · GEO · AI 能見度
 
 ## Google 排得上去，為什麼 ChatGPT 還是不提你？——SEO 和 GEO 差在哪
@@ -30855,18 +30287,6 @@ URL: https://thinkbigtw.com/library/news/taiwan-ai-basic-act-20261128/
 AI 導入實測手記 · 第 027 期
 THINKBIGTW.COM
 
-# THINK BIG
-
-NEWS
-
-AI DEPLOYMENT FIELD NOTES
-
-2026 年 11 月 28 日　星期六
-·
-AI 導入實測手記
-·
-第 027 期
-
 人工智慧基本法 · AI 治理 · 資料管理
 
 ## 《人工智慧基本法》公布之後——企業先盤點用途、資料與負責人
@@ -30961,18 +30381,6 @@ URL: https://thinkbigtw.com/library/news/vet-ai-agent-skills-20261110/
 
 企業資安實務 · 第 018 期
 THINKBIGTW.COM
-
-# THINK BIG
-
-NEWS
-
-ENTERPRISE SECURITY NOTES
-
-2026 年 11 月 10 日　星期二
-·
-企業資安實務
-·
-第 018 期
 
 AI 技能 · 供應鏈 · 安裝審查
 
@@ -31072,18 +30480,6 @@ URL: https://thinkbigtw.com/library/news/who-controls-agent-internet-access-2026
 
 AI 導入實測手記 · 第 043 期
 THINKBIGTW.COM
-
-# THINK BIG
-
-NEWS
-
-AI DEPLOYMENT FIELD NOTES
-
-2026 年 12 月 30 日　星期三
-·
-AI 導入實測手記
-·
-第 043 期
 
 AI Agent 權限 · 白名單 · 連網限制
 
@@ -44099,7 +43495,7 @@ mockup
 
 ### Local Knowledge Base
 
-Datastays on your hardware
+Modelruns on company hardware
 
 PROBLEM
 Uploading company documents to cloud services raised data sovereignty concerns, but AI-assisted search was still needed.
@@ -44631,6 +44027,10 @@ URL: https://thinkbigtw.com/portfolio/ai-agent/
 
 URL: https://thinkbigtw.com/portfolio/en/
 
+# Portfolio｜Think BIG
+
+AI-generated image
+
 # Portfolio
 
 Think BIG is led by NEO. Our engineering is done by a team of AI agents running on frontier models, and every delivery passes a security review first.
@@ -44917,6 +44317,10 @@ URL: https://thinkbigtw.com/portfolio/erp-demo/
 
 URL: https://thinkbigtw.com/portfolio/
 
+# 作品集｜Think BIG
+
+畫面由 AI 生成
+
 # 作品集
 
 Think BIG 由負責人 NEO 帶領，工程由 AI Agent（會自己動手做事的 AI 助理）團隊以最新一代大模型執行，每次交付前都先過資安審查。
@@ -44929,7 +44333,7 @@ Think BIG 由負責人 NEO 帶領，工程由 AI Agent（會自己動手做事�
 
 真實交付・已去識別化
 
-### 一家營造公司，把 AI 放在自己公司的電腦裡，工地一有危險就自動打電話叫人。
+### 一家營造公司，把 AI 放在自己公司的電腦裡，天氣或水位到警戒線，自動打電話通知負責人。
 
 原本的問題 工地的安全提醒、通知和天氣警報，都要靠人一個一個轉給工班。辦公室同事要找公司文件，得自己翻資料夾。公司資料很敏感，負責人不想把資料放到網路上的 AI 服務。
 
@@ -44979,9 +44383,11 @@ AI 助理每天在做的事 把收到的公文整理進總表；提醒快到期�
 
 真實交付・已去識別化
 
-### 一家行銷顧問工作室，把 AI 大腦裝在自己的筆電裡，做分析、寫報告都不用把資料送上網。
+### 一家行銷顧問工作室，把 AI 大腦裝在自己的筆電裡，協助分析市場資料、整理報告。
 
-原本的問題 顧問工作要處理客戶的市場資料，做產業分析、寫報告、追專案進度。資料不能隨便送到網路上的 AI 服務，但人工做又很花時間。
+搭建過程中，我們會以人工與 AI 交互除錯，過程會用到雲端 AI 工具。
+
+原本的問題 顧問工作要處理客戶的市場資料，做產業分析、寫報告、追專案進度。處理前要先確認資料權限與工具的使用範圍。
 
 我們設計的功能 AI 模型直接跑在顧問自己的筆電上，看得懂文字也看得懂圖片。我們針對行銷顧問的工作設計了一整套技能：產業結構分析、產品生命週期和市場定位判斷、數據趨勢計算、專案追蹤表和主管報告。需要上網查資料時只送出必要的關鍵字。也可以用語音直接下指令。
 
@@ -45420,86 +44826,75 @@ URL: https://thinkbigtw.com/pricing/
 
 # 方案與價格總覽｜個人使用／企業使用兩扇門｜Think BIG! 台灣
 
-方案與價格
+畫面由 AI 生成
 
-# 先從公司的工作，選導入方式。
+# 選擇 AI 方案
 
-Think BIG（大想成業有限公司）是總部位於台灣、服務全球的企業 AI Agent 導入商，以 Think BIG FRAME（我們的四階段導入方法：評估、建置、驗證、維運）方法論協助企業把 AI Agent 部署在公司設備，或公司自己的雲端 AI 平台；地端搭建含一年維運，雲端 AI 團隊的每月維護由你在驗收後決定要不要辦；我們用遠端前線部署工程師（Forward Deployed Engineer，FDE）的做法：從聽懂需求、建置知識庫與 AI Agent，到上線和約定的維護，都由 AI 工具執行、具名負責人負責；另有個人 AI 助理安裝方案。
+## 公司
+依需求報價
 
-搭建過程中，我們會以人工與 AI 交互除錯，過程會用到雲端 AI 工具。雲端模型或外部服務會收到相關請求，須確認模型、外連限制與功能。
+適合有員工、需要多部門共用、分開權限或在合約中約定服務水準的公司。公司方案依需求報價（不含硬體），走需求訪談＋合約制。
 
-## 企業導入優先，個人方案另有專區。
+### [企業方案](https://thinkbigtw.com/enterprise/)
 
-企業導入
+- 雲端輔助版 依訪談報價 使用雲端服務，依合約辦理
 
-### 企業使用
+- 地端版 依訪談報價 在公司設備上安裝，外部服務仍會連出，依合約辦理
 
-有員工、要多部門同時用、需要部門分權，或需要合約 SLA 的公司。公司方案依需求報價（不含硬體），走需求訪談＋合約制。
+[看企業方案 →](https://thinkbigtw.com/enterprise/)
 
-依需求訪談報價 · 本地或雲端
+## 個人
+NT$7,840 起
 
-- 雲端輔助版：低門檻、多部門快速用起來
+把 AI 模型裝在自己的電腦上，電腦規格不夠可改搭雲端大模型，同方案、同價格。
 
-- 地端版：模型在公司主機上執行
+單 Agent 含完整技能包。年約含專屬工程師顧一整年，48 小時故障修復。
 
-- 導入流程：需求訪談 → 報價 → 合約 → 部署
+加 LINE 洽詢下單
 
-[預約訪談 →](https://thinkbigtw.com/pricing/enterprise/)
-[我想了解，請與我聯絡 →](https://thinkbigtw.com/book/)
+[看個人方案](https://thinkbigtw.com/pricing/personal/)
 
-個人方案專區
+比較方案
 
-### 個人使用
+### [個人方案比較](https://thinkbigtw.com/pricing/personal/)
 
-一個人在用：一人公司、自由工作者、個人副業，或公司主管想先給自己裝一套。把 AI 模型裝在自己的電腦上，電腦規格不夠可改搭雲端大模型，同方案、同價格。
+### 個人方案 1｜單 Agent 搭建
 
-NT$7,840 起 · 加 LINE 洽詢下單
+NT$7,840
 
-- 個人方案 1｜單 Agent 搭建：以 OpenClaw 為主（另可選 Hermes），完整技能包，支援 7 天
+適合第一次使用 AI 助理的人。
 
-- 個人方案 2｜雙 Agent：OpenClaw＋Hermes 協作，遠端安裝＋教學影片＋安裝後 7 天技術諮詢
+以 OpenClaw 為主（另可選 Hermes）· 支援 7 天 [看方案內容](https://thinkbigtw.com/pricing/personal/#tier1)
 
-- 個人方案 3｜年約：專屬工程師顧一整年，48 小時故障修復
+### 個人方案 2｜雙 Agent
 
-[進去選 →](https://thinkbigtw.com/pricing/personal/)
+NT$17,920
 
-## 不確定走哪扇門？三題幫你選
+適合要讓兩個助理分工的人。
 
-## 個人方案 3｜年約與維護
+[OpenClaw＋Hermes](https://thinkbigtw.com/dual-agent/) · 記憶互通 · 協作會議室 · 遠端安裝＋教學影片＋安裝後 7 天技術諮詢 [看方案內容](https://thinkbigtw.com/pricing/personal/#tier2)
 
-裝好一個月就晾著、壞了沒人理，是 AI 助理最常見的死法。年約把「有人顧一整年」內建進去：發現即修復、48 小時故障修復、每週維護。兩個年約方案：尊榮年約（單 Agent）首年 NT$39,910／續約 NT$35,910，旗艦年約（雙 Agent）首年 NT$48,010／續約 NT$43,010。流程是先訪談、確認做得到再下單。
+### 個人方案 3｜年約
+
+尊榮年約（單 Agent）
+首年 NT$39,910／續約 NT$35,910
+
+旗艦年約（雙 Agent）
+首年 NT$48,010／續約 NT$43,010
+
+適合需要專人維護的人。年約含一年維護：發現即修復、48 小時故障修復、每週維護。流程是先訪談、確認做得到再下單。
 
 [看年約方案 →](https://thinkbigtw.com/pricing/personal/#tier3)
 
-個人年約維護
+搭建過程中，我們會以人工與 AI 交互除錯，過程會用到雲端 AI 工具。雲端模型或外部服務會收到相關請求，須確認模型、外連限制與功能。
 
-        依你的工作需要選擇
+## 三題幫你選方案
 
-        年約方案，全年有工程師顧
+本地版不另收模型費；雲端版模型費另計
 
-        本地版不另收模型費；雲端版模型費另計
+看加購與自理事項
 
-        確認包含項目與維護範圍
-
-## 全部方案一眼看
-
-這裡只列名字與價格；欄位比較請進各扇門看比較表。
-
-### 企業使用 → [看方案](https://thinkbigtw.com/pricing/enterprise/)
-
-- 雲端輔助版企業雲端大模型 API 部署 · 依合約 依訪談報價
-
-- 地端版本地部署 · 外部服務仍會連出 · 依合約 依訪談報價
-
-### 個人使用 → [看比較表](https://thinkbigtw.com/pricing/personal/)
-
-- 個人方案 1｜單 Agent 搭建以 OpenClaw 為主（另可選 Hermes）· 支援 7 天 NT$7,840
-
-- 個人方案 2｜雙 Agent[OpenClaw＋Hermes](https://thinkbigtw.com/dual-agent/) · 記憶互通 · 協作會議室 · 遠端安裝＋教學影片＋安裝後 7 天技術諮詢 NT$17,920
-
-- 個人方案 3｜年約單 Agent／雙 Agent · 顧一整年 尊榮 NT$39,910／旗艦 NT$48,010
-
-## 加購區（掛在個人門下，不算方案階梯）
+## 個人方案加購與自理事項
 
 品項 價格 給誰／規則 去哪買
 技能包 10／20／40 組 依需求報價 已裝 OpenClaw 或 Hermes 的人，加裝技能不加月費；先談需求再下單 [技能包頁](https://thinkbigtw.com/skill-pack/)
@@ -45524,22 +44919,113 @@ OpenClaw 卸載服務 依需求報價 售後 [LINE 詢問](https://lin.ee/n5KW43
 
 ※ 價格為我方服務費，不含第三方 AI 模型用量費。公司方案依需求訪談報價。
 
+方案與價格
+
+了解我們
+
+Think BIG（大想成業有限公司）是總部位於台灣、服務全球的企業 AI Agent 導入商，以 Think BIG FRAME（我們的四階段導入方法：評估、建置、驗證、維運）方法論協助企業把 AI Agent 部署在公司設備，或公司自己的雲端 AI 平台。
+
+我們用遠端前線部署工程師（Forward Deployed Engineer，FDE）的做法：從聽懂需求、建置知識庫與 AI Agent，到上線和約定的維護，都由 AI 工具執行、具名負責人負責；另有個人 AI 助理安裝方案。
+
+地端搭建含一年維運，雲端 AI 團隊的每月維護由你在驗收後決定要不要辦。
+
 ---
 
 URL: https://thinkbigtw.com/pricing/personal/
 
 # 個人方案｜單 Agent 搭建／雙 Agent／年約｜Think BIG! 台灣
 
-個人使用
+畫面由 AI 生成
 
 # 個人 AI 助理方案
-單 Agent 搭建、雙 Agent 與年約
 
-Think BIG 個人方案：單 Agent 搭建 NT$7,840，雙 Agent NT$17,920，尊榮年約首年 NT$39,910，旗艦年約首年 NT$48,010。雲端版模型用量費另計。
+方案 價格（含稅） 差別 適合誰 一位助理 NT$7,840 個人技能包和客製小幫手 第一次用助理
 
-個人使用是給一個人在用的人：一人公司、自由工作者、個人副業，或想先給自己裝一套的主管。把 AI 模型和 AI Agent 裝在你自己的電腦上運算（Mac、Windows＋NVIDIA、AMD 統一記憶體機都可評估，看設備條件 ），再接到你的 LINE 官方帳號或 Telegram，由負責人 NEO 帶領 AI Agent 工程團隊遠端安裝。電腦規格不夠可改搭雲端大模型，同方案、同價格。依使用需求選擇：單 Agent 搭建含完整技能包＋7 天技術諮詢；雙 Agent 含協作會議室；年約含一年維運。遠端安裝＋教學影片＋安裝後 7 天技術諮詢。
+看詳細 · 一位助理
 
-查看個人方案完整目錄 ↓
+### 個人方案 1｜單 Agent 搭建
+
+適合第一次使用 AI 助理的人。含完整個人技能包＋1 個客製小幫手、7 天技術諮詢（Coding Agent 串接為選配）。
+
+[單 Agent 搭建｜OpenClaw（主推） （含稅）
+完整個人技能包＋1 客製小幫手；Coding Agent 串接為選配
+看單 Agent 頁 →](https://thinkbigtw.com/single-agent/)
+[單 Agent 搭建｜Hermes（選配） NT$7,840（含稅）
+跨對話持久記憶＋完整個人技能包；同價，可選 OpenClaw 或 Hermes
+看單 Agent 頁 →](https://thinkbigtw.com/single-agent/)
+
+無月費、無維運承諾；個人和企業都可以用在自己的工作上；多人共用、以公司資料建知識庫，或替第三方代裝、轉售，請選公司方案。若因我方技術問題無法完成安裝，全額退費。
+
+[LINE 詢問下單](https://lin.ee/n5KW430)
+
+兩位助理 NT$17,920 兩位助理共享紀錄 需要分工
+
+看詳細 · 兩位助理
+
+### 個人方案 2｜雙 Agent
+
+適合需要兩個助理分工的人。
+
+[雙 Agent （含稅）
+OpenClaw＋Hermes MCP 記憶互通；跨 Agent 協作會議室（此方案專屬）；技能數依訪談；遠端安裝＋教學影片＋安裝後 7 天技術諮詢
+看雙 Agent 頁 →](https://thinkbigtw.com/dual-agent/)
+
+AnyDesk／DeskIn 遠端安裝；無年度維運承諾。裝好後要人長期顧，看個人方案 3 或加購「系統健檢故障修復」。
+
+[LINE 詢問下單](https://lin.ee/n5KW430)
+
+一年照顧 NT$39,910 / NT$48,010 專人每週維護 想有人定期維護
+
+看詳細 · 一年照顧
+
+### 個人方案 3｜年約
+
+個人方案 3 是有專屬工程師顧一整年的年約服務，含一年維運陪跑（發現即修復）與 48 小時故障修復，次年可選配續約含每週維護。加 LINE 洽詢下單。
+
+適合想請專人維護一整年，或需要七個部門協作的人。
+
+[尊榮年約（單 Agent） 首年（含稅；續約 NT$35,910）
+OpenClaw 或 Hermes 擇一、全客製；每週維護＋每週新增技能一次（需提出需求，當週未提出不累計）
+看尊榮年約頁 →](https://thinkbigtw.com/annual-pro/)
+[旗艦年約（雙 Agent） 首年（含稅；續約 NT$43,010）
+Hermes × OpenClaw × Claude Code 多 Agent 架構、多部門覆蓋、CRM／雲端硬碟／Google Workspace 整合
+看旗艦年約頁 →](https://thinkbigtw.com/annual-flagship/)
+
+流程：先訪談、確認做得到再下單 → 安排遠端安裝 → 啟動年約。次年可選配續約，含每週維護＋48 小時故障修復。
+
+[LINE 詢問下單](https://lin.ee/n5KW430)
+
+## 取消與退款
+
+個人方案加 LINE 下單，屬於消費者保護法的「通訊交易」。你的權利如下：
+
+- 開工前取消：全額退款，不扣任何費用。
+
+- 7 天解除權：依消費者保護法第 19 條，你可以在接受服務後 7 天內解除契約，不用說明理由，也不用負擔任何費用。
+
+- 客製化服務的例外：個人方案會依你的電腦規格、指定的技能與通訊管道客製安裝。開工前，我們會用文字傳「服務規格表」給你確認；你逐字回覆開工同意後，我們才開始第一次遠端施作。從這次施作開始，依「通訊交易解除權合理例外情事適用準則」第 2 條第 2 款，這項服務不適用 7 天解除權。你沒有回覆開工同意之前，我們不會開工。
+
+- 開工後想終止：依已完成步驟的比例，退還其餘款項。
+
+- 我們的技術問題：因本公司技術因素無法完成安裝或交付，全額退款。
+
+- 取消後的移除：我們免費遠端移除我們安裝的軟體、排程、帳號串接與遠端存取權限，不會刪除你自己的檔案與資料。
+
+- 怎麼申請：寄信到 AI@thinkbigtw.com，或透過 LINE 官方帳號聯繫。我們在收到通知的次日起 15 日內，以原付款方式退款。
+
+完整規定請見[服務條款第四條「取消與退款」](https://thinkbigtw.com/terms.html#refund)。
+
+雲端版模型用量費另計。
+
+我們遠端安裝，附教學影片與安裝後 7 天技術諮詢。電腦規格不夠，也能改用雲端模型，方案價格相同。
+
+設備、安裝方式與各方案內容
+
+適合一人公司、自由工作者、經營副業或想先試用的主管。把 AI 模型和 AI Agent 裝在你自己的電腦上運算（Mac、Windows＋NVIDIA、AMD 統一記憶體機都可評估，看設備條件 ），再接到你的 LINE 官方帳號或 Telegram，由負責人 Neo 帶領 AI Agent 工程團隊遠端安裝。電腦規格不夠可改搭雲端大模型，同方案、同價格。依使用需求選擇：單 Agent 搭建含完整技能包＋7 天技術諮詢；雙 Agent 含協作會議室；年約含一年維運。遠端安裝＋教學影片＋安裝後 7 天技術諮詢。
+
+適合一人公司、自由工作者、經營副業或想先試用的主管。把 AI 模型和 AI Agent 裝在你自己的電腦上運算（Mac、Windows＋NVIDIA、AMD 統一記憶體機都可評估，看設備條件 ），再接到你的 LINE 官方帳號或 Telegram，由負責人 Neo 帶領 AI Agent 工程團隊遠端安裝。電腦規格不夠可改搭雲端大模型，同方案、同價格。依使用需求選擇：單 Agent 搭建含完整技能包＋7 天技術諮詢；雙 Agent 含協作會議室；年約含一年維運。遠端安裝＋教學影片＋安裝後 7 天技術諮詢。
+
+方案目錄
 
 個人方案完整目錄
 
@@ -45561,77 +45047,13 @@ Think BIG 個人方案：單 Agent 搭建 NT$7,840，雙 Agent NT$17,920，尊�
 
 實體版資訊尚未公開，敬請期待。
 
-## 個人方案需求評估
-
-## 個人 4 個方案（年約 2 個）
+個人方案需求評估
 
 選雲端大模型時，對話內容會傳給模型服務商處理；簽約前會說明使用哪一家服務與其資料條款。選本地大模型，模型運算在你自己的電腦上；若用到雲端服務或外部工具，那一段仍會連出去，簽約前逐項說明。
 
-單 Agent 搭建 · 安裝後 7 天技術諮詢
+比較三種方案的支援範圍。
 
-### 個人方案 1｜單 Agent 搭建
-
-個人方案 1 是本地大模型 AI Agent 搭建服務，把 AI 模型和 AI Agent 一起裝在你的電腦上，以 OpenClaw 為主（另可選 Hermes），含完整個人技能包＋1 個客製小幫手、7 天技術諮詢（Coding Agent 串接為選配）。個人和企業都可以用在自己的工作上；多人共用、以公司資料建知識庫，或替第三方代裝、轉售，請選公司方案。電腦規格不夠改搭雲端大模型，同方案、同價格。
-
-給誰：第一次要一個裝在自己電腦上的個人 AI 助理的人。解決的是「想用 AI Agent，但不會裝、想自己選模型版本」。
-
-[單 Agent 搭建｜OpenClaw（主推）
-執行型 · 完整技能包＋客製小幫手
-NT$7,840（含稅）
-完整個人技能包＋1 客製小幫手；Coding Agent 串接為選配
-看單 Agent 頁 →](https://thinkbigtw.com/single-agent/)
-[單 Agent 搭建｜Hermes（選配）
-學習型 · 跨對話持久記憶，越用越懂你
-NT$7,840（含稅）
-跨對話持久記憶＋完整個人技能包；同價，可選 OpenClaw 或 Hermes
-看單 Agent 頁 →](https://thinkbigtw.com/single-agent/)
-
-[LINE 詢問下單](https://lin.ee/n5KW430)
-
-無月費、無維運承諾；個人和企業都可以用在自己的工作上；多人共用、以公司資料建知識庫，或替第三方代裝、轉售，請選公司方案。若因我方技術問題無法完成安裝，全額退費。
-
-雙 Agent · 記憶互通＋協作會議室
-
-### 個人方案 2｜雙 Agent
-
-個人方案 2 是雙 Agent：兩邊 MCP 記憶互通、跨 Agent 協作會議室（此方案專屬）、技能數依訪談，含遠端安裝＋教學影片＋安裝後 7 天技術諮詢。
-
-給誰：想同時裝兩個 AI 助理、讓它們分工的人。
-
-[雙 Agent
-記憶互通＋跨 Agent 協作會議室
-NT$17,920（含稅）
-OpenClaw＋Hermes MCP 記憶互通；跨 Agent 協作會議室（此方案專屬）；技能數依訪談；遠端安裝＋教學影片＋安裝後 7 天技術諮詢
-看雙 Agent 頁 →](https://thinkbigtw.com/dual-agent/)
-
-[LINE 詢問下單](https://lin.ee/n5KW430)
-
-AnyDesk／DeskIn 遠端安裝；無年度維運承諾。裝好後要人長期顧，看個人方案 3 或加購「系統健檢故障修復」。
-
-年約 2 個方案 · 顧一整年 · 主打
-
-### 個人方案 3｜年約
-
-個人方案 3 是有專屬工程師顧一整年的年約服務，含一年維運陪跑（發現即修復）與 48 小時故障修復，次年可選配續約含每週維護。加 LINE 洽詢下單。
-
-給誰：不想自己維護、要有人顧一整年的個人；頂規檔給想把七個部門的事交出去的人。解決的是「裝好一個月就晾著、壞了沒人理」。
-
-[單 Agent
-副標：尊榮年約
-NT$39,910（含稅；續約 35,910）
-OpenClaw 或 Hermes 擇一、全客製；每週維護＋每週新增技能一次（需提出需求，當週未提出不累計）
-看尊榮年約頁 →](https://thinkbigtw.com/annual-pro/)
-[雙 Agent
-副標：旗艦年約
-NT$48,010（含稅；續約 43,010）
-Hermes × OpenClaw × Claude Code 多 Agent 架構、多部門覆蓋、CRM／雲端硬碟／Google Workspace 整合
-看旗艦年約頁 →](https://thinkbigtw.com/annual-flagship/)
-
-[LINE 詢問下單](https://lin.ee/n5KW430)
-
-流程：先訪談、確認做得到再下單 → 安排遠端安裝 → 啟動年約。首年價／續約價：尊榮年約 NT$39,910／NT$35,910、旗艦年約 NT$48,010／NT$43,010；次年可選配續約，含每週維護＋48 小時故障修復。
-
-## 方案比較表
+方案比較表
 
 欄位
 個人方案 1｜單 Agent 搭建
@@ -45658,30 +45080,9 @@ CTA [LINE 詢問下單](https://lin.ee/n5KW430) [雙 Agent](https://thinkbigtw.c
 
 每個方案都附：客戶專屬教學影片（含旁白）與 PDF 使用手冊，手冊最後一頁附「追蹤我們」頁。
 
-## 取消與退款
-
-個人方案加 LINE 下單，屬於消費者保護法的「通訊交易」。你的權利如下：
-
-- 開工前取消：全額退款，不扣任何費用。
-
-- 7 天解除權：依消費者保護法第 19 條，你可以在接受服務後 7 天內解除契約，不用說明理由，也不用負擔任何費用。
-
-- 客製化服務的例外：個人方案會依你的電腦規格、指定的技能與通訊管道客製安裝。開工前，我們會用文字傳「服務規格表」給你確認；你逐字回覆開工同意後，我們才開始第一次遠端施作。從這次施作開始，依「通訊交易解除權合理例外情事適用準則」第 2 條第 2 款，這項服務不適用 7 天解除權。你沒有回覆開工同意之前，我們不會開工。
-
-- 開工後想終止：依已完成步驟的比例，退還其餘款項。
-
-- 我們的技術問題：因本公司技術因素無法完成安裝或交付，全額退款。
-
-- 取消後的移除：我們免費遠端移除我們安裝的軟體、排程、帳號串接與遠端存取權限，不會刪除你自己的檔案與資料。
-
-- 怎麼申請：寄信到 AI@thinkbigtw.com，或透過 LINE 官方帳號聯繫。我們在收到通知的次日起 15 日內，以原付款方式退款。
-
-完整規定請見[服務條款第四條「取消與退款」](https://thinkbigtw.com/terms.html#refund)。
+買家評價（選錄）此為舊方案時期評價，現行方案請以本頁為準
 
 個人服務・買家回饋
-
-## 買家評價（選錄）
-此為舊方案時期評價，現行方案請以本頁為準
 
 擷取自蝦皮賣場評價，買家資訊已遮蔽，擷取日 2026/09/27
 
@@ -45772,7 +45173,7 @@ CP值:優質賣家,值得推薦
 
 點選截圖可放大查看
 
-## 我的電腦可以裝本地大模型嗎？
+我的電腦可以裝本地大模型嗎？
 
 Apple M 系列晶片的 Mac、Windows（或 Linux）＋NVIDIA 獨立顯卡、AMD Ryzen AI Max 系列統一記憶體機都可以評估。只有標「實測」「已有安裝經驗」的是我們做過的，其他為推估，下單前請傳規格截圖確認。規格不足就改用雲端大模型，同方案、同價格。
 
@@ -45819,7 +45220,9 @@ Apple M 系列晶片的 Mac、Windows（或 Linux）＋NVIDIA 獨立顯卡、AMD
 
 ※ 秒數是我們在單一台機器上測到的數字，實際速度依問題長度、技能數量和同時開的程式而變動，以你的電腦為準；本地或雲端以工程師看過截圖的評估為準。雲端版的問題和資料會送到模型廠商的伺服器處理，用量費依用量由你自己的帳號支付。
 
-## 加購區（不算階梯，任一階都可加）
+技能包依需求報價。
+
+加購項目
 
 品項 價格 給誰／規則 去哪買
 技能包 10／20／40 組 依需求報價 已裝 OpenClaw 或 Hermes 的人，加裝技能不加月費；先談需求再下單；0-Token 優先設計 [技能包頁](https://thinkbigtw.com/skill-pack/)
@@ -46173,14 +45576,12 @@ AI Agent Setup ／ AI Agent 搭建
 
 # AI Agent 搭建：把 AI 助理裝在你自己的電腦或公司主機上
 
-Think BIG 是台灣的 AI Agent 搭建團隊，遠端把 AI 助理裝到電腦、公司主機或公司名下雲端主機，可接 LINE 官方帳號或 Telegram。雲端版模型用量費另計。
-
-AI Agent 搭建，是把能自己讀資料、照規則完成工作的 AI 助理，安裝到你的電腦、公司主機或公司名下的雲端主機上，並接到你平常用的 LINE、Telegram 或內部工具。Think BIG（大想成業有限公司）是台灣的 AI Agent 搭建與導入團隊，個人與企業都可以找我們，由負責人 NEO 帶領 AI Agent 工程團隊遠端安裝。
+我們遠端安裝 AI 助理，讓它在你的電腦、公司主機或公司雲端主機上工作，並連接 LINE、Telegram 或內部工具。
 
 [用 LINE 說你的需求](https://lin.ee/n5KW430)
 先看哪一種適合我
 
-## 01 你是哪一種需求？
+你是哪一種需求？
 
 ### 個人使用
 
@@ -46194,7 +45595,7 @@ AI Agent 搭建，是把能自己讀資料、照規則完成工作的 AI 助理�
 
 [2 分鐘需求表](https://thinkbigtw.com/enterprise/start/#quick)[企業導入](https://thinkbigtw.com/enterprise/)[LINE 問](https://lin.ee/n5KW430)
 
-## 02 我們會幫你做什麼
+我們會幫你做什麼
 
 - A 確認需求，以及要接的通道（LINE、Telegram 或內部工具）。
 
@@ -46210,7 +45611,7 @@ AI Agent 搭建，是把能自己讀資料、照規則完成工作的 AI 助理�
 
 - G 交付操作說明，並說明維護窗口。
 
-## 03 流程四步
+流程四步
 
 STEP 01
 
@@ -46236,7 +45637,7 @@ STEP 04
 
 用真實情境驗收，交付說明與維護窗口。
 
-## 04 地端版和雲端輔助版差在哪
+地端版和雲端輔助版差在哪
 
 項目 地端版 雲端輔助版 模型在哪裡跑 你的電腦或公司主機 模型廠商的雲端服務
 
@@ -46248,7 +45649,7 @@ STEP 04
 
 地端部署不等於所有連線都在本機：用到外部服務（例如 LINE、網路搜尋）時，相關請求仍會送出。延伸閱讀：[本地 AI 與公司資料](https://thinkbigtw.com/guides/local-ai-data/)。
 
-## 05 費用怎麼算
+## 費用怎麼算
 
 本頁不列價格。費用由下列幾項組成，報價前會逐項說明：
 
@@ -46262,7 +45663,7 @@ STEP 04
 
 個人方案加 LINE 洽詢下單；企業依流程範圍與部署方式報價。
 
-## 06 安裝前要準備什麼
+安裝前要準備什麼
 
 - 01 電腦或主機規格：顯示卡型號、記憶體容量。
 
@@ -46272,7 +45673,7 @@ STEP 04
 
 不確定規格夠不夠？先看[公司要跑本地大模型，需要什麼硬體](https://thinkbigtw.com/library/qa/local-llm-hardware-sizing/)，或直接用 LINE 傳規格給我們看。
 
-## 07 這些情況可能不適合
+這些情況可能不適合
 
 - — 需要 AI 自動對外回覆，而且不經人確認。
 
@@ -46339,7 +45740,7 @@ Think BIG 搜尋能見度服務
 # 被 Google 找到，
 也被 AI 說出來
 
-SEO、AEO 與 GEO，地基相同，一次顧好。讓 Google 搜尋時找得到你，也讓 ChatGPT、Perplexity、Google AI 在回答時提到你。中小企業、沒有官網都能開始。
+讓 Google 搜尋找得到你，也讓 ChatGPT、Perplexity、Google AI 在回答時提到你。中小企業、沒有官網都能開始。
 
 [加 LINE 直接聊](https://lin.ee/n5KW430)
 [LINE 洽詢](https://lin.ee/n5KW430)
@@ -46718,6 +46119,8 @@ URL: https://thinkbigtw.com/single-agent/
 
 # 單 Agent｜Think BIG!
 
+看圖例
+
 -
 
 -
@@ -46754,6 +46157,8 @@ NT$7,840（含稅）
 
 ## 最多人用 AI 做的事
 
+看最多人用 AI 做的事
+
 - 獲取或學習知識（56.5%）、資料彙整（34.4%） 。來源：行政院公平會「消費者使用生成式 AI 工具之行為問卷調查」，2026 年 5 月，n=1,079，複選。
 
 我們可以幫你設定成：傳文件給它，整理出重點與待辦；需要查資料時，附上來源給你看。
@@ -46776,6 +46181,8 @@ NT$7,840（含稅）
 
 ### 工作
 
+看工作
+
 - 日期與天數計算（含民國年）、台灣工作天與假日計算
 
 - 記事提醒與到期傳訊
@@ -46783,6 +46190,8 @@ NT$7,840（含稅）
 - 每日待辦摘要
 
 ### 文件
+
+看文件
 
 - 整理文件重點（Word、Excel、PDF、簡報、純文字）
 
@@ -46798,6 +46207,8 @@ NT$7,840（含稅）
 
 ### 生活
 
+看生活
+
 - 上網查資料（附來源）
 
 - 查附近地點（依環境評估）
@@ -46806,11 +46217,15 @@ NT$7,840（含稅）
 
 ### 溝通
 
+看溝通
+
 - 文字潤飾與改寫、簡單問答
 
 - 電腦網頁聊天頁（依環境評估）
 
 ### 安全與主機
+
+看安全與主機
 
 - 只限本人使用、不進群組，對文件裡夾帶的可疑指令設有防護
 
@@ -47017,6 +46432,8 @@ URL: https://thinkbigtw.com/trust/
 # AI 治理與資安承諾｜資料主權、變更管理與可稽核性｜Think BIG
 
 AI GOVERNANCE & DATA SOVEREIGNTY
+
+ 畫面由 AI 生成
 
 # 從守護企業資安出發，確立 AI 的運作邊界。
 
