@@ -5,7 +5,7 @@ export const departmentRoles = {
     "owners": "行銷企劃、行銷主管",
     "data": {
       "company": "大想成業（Think BIG；示範資料，人名與數字皆為虛構）",
-      "notice": "示範資料，人名與數字皆為虛構；非真實客戶或真實營收；不儲存、不連外，草稿須人工覆核",
+      "notice": "示範資料，人名與數字皆為虛構；非真實客戶或真實營收；草稿須人工覆核",
       "artifacts": {
         "campaign_results": {
           "rows": [
@@ -83,7 +83,7 @@ export const departmentRoles = {
     "owners": "影音企劃、攝影師、剪輯師",
     "data": {
       "company": "大想成業（Think BIG；示範資料，人名與數字皆為虛構）",
-      "notice": "示範資料，人名與數字皆為虛構；非真實客戶或真實營收；不儲存、不連外，草稿須人工覆核",
+      "notice": "示範資料，人名與數字皆為虛構；非真實客戶或真實營收；草稿須人工覆核",
       "artifacts": {
         "video_script": {
           "rows": [
@@ -161,7 +161,7 @@ export const departmentRoles = {
     "owners": "會計、出納、會計主管",
     "data": {
       "company": "大想成業（Think BIG；示範資料，人名與數字皆為虛構）",
-      "notice": "示範資料，人名與數字皆為虛構；非真實客戶或真實營收；不儲存、不連外，草稿須人工覆核",
+      "notice": "示範資料，人名與數字皆為虛構；非真實客戶或真實營收；草稿須人工覆核",
       "artifacts": {
         "reconcile_accounts": {
           "rows": [
@@ -227,7 +227,7 @@ export const departmentRoles = {
     "owners": "行政專員、採購專員、會議主持人",
     "data": {
       "company": "大想成業（Think BIG；示範資料，人名與數字皆為虛構）",
-      "notice": "示範資料，人名與數字皆為虛構；非真實客戶或真實營收；不儲存、不連外，草稿須人工覆核",
+      "notice": "示範資料，人名與數字皆為虛構；非真實客戶或真實營收；草稿須人工覆核",
       "artifacts": {
         "meeting_notes": {
           "rows": [
@@ -293,7 +293,7 @@ export const departmentRoles = {
     "owners": "訓練專員、店長、帶教店員",
     "data": {
       "company": "大想成業（Think BIG；示範資料，人名與數字皆為虛構）",
-      "notice": "示範資料，人名與數字皆為虛構；非真實客戶或真實營收；不儲存、不連外，草稿須人工覆核",
+      "notice": "示範資料，人名與數字皆為虛構；非真實客戶或真實營收；草稿須人工覆核",
       "artifacts": {
         "onboarding_list": {
           "rows": [
@@ -367,7 +367,7 @@ export const departmentRoles = {
     "owners": "市調專員、行銷主管",
     "data": {
       "company": "大想成業（Think BIG；示範資料，人名與數字皆為虛構）",
-      "notice": "示範資料，人名與數字皆為虛構；非真實客戶或真實營收；不儲存、不連外，草稿須人工覆核",
+      "notice": "示範資料，人名與數字皆為虛構；非真實客戶或真實營收；草稿須人工覆核",
       "artifacts": {
         "competitor_table": {
           "rows": [

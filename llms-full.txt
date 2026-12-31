@@ -6,9 +6,9 @@ THINK BIG
 
 # 關於 Think BIG
 
-Think BIG（大想成業有限公司）是總部位於台灣、服務全球的企業 AI Agent 導入商。我們從守護企業資安出發，以 Think BIG FRAME（我們的四階段導入方法：評估、建置、驗證、維運）把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）；地端搭建含一年維運，雲端 AI 團隊的每月維護由你在驗收後決定要不要辦。選地端版時，模型與文件都在公司設備內處理；選雲端輔助版時，問題與檢索到的文件段落會送到模型廠商處理。我們用遠端前線部署工程師（Forward Deployed Engineer，FDE）的做法：從聽懂需求、建置知識庫與 AI Agent，到上線和約定的維護，都由 AI 工具執行、具名負責人負責；另有個人 AI 助理搭建方案。
+Think BIG（大想成業有限公司）是總部位於台灣、服務全球的企業 AI Agent 導入商。我們從守護企業資安出發，以 Think BIG FRAME（我們的四階段導入方法：評估、建置、驗證、維運）把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）；地端搭建含一年維運，雲端 AI 團隊的每月維護由你在驗收後決定要不要辦。選地端版時，模型在公司主機上執行；選雲端輔助版時，問題與檢索到的文件段落會送到模型廠商處理。我們用遠端前線部署工程師（Forward Deployed Engineer，FDE）的做法：從聽懂需求、建置知識庫與 AI Agent，到上線和約定的維護，都由 AI 工具執行、具名負責人負責；另有個人 AI 助理搭建方案。
 
-地端部署不等於所有連線都在本機。若使用雲端模型或外部服務，相關請求仍會送出；需要資料不出公司時，須確認本機模型、外連限制與可用功能。
+搭建過程中，我們會以人工與 AI 交互除錯，過程會用到雲端 AI 工具。雲端模型或外部服務會收到相關請求，須確認模型、外連限制與功能。
 
 ## 公司與服務範圍
 
@@ -148,7 +148,7 @@ NT$48,010（含稅；續約 NT$43,010）
 
 選雲端大模型時，對話內容會傳給模型服務商處理；簽約前會說明使用哪一家服務與其資料條款。選本地大模型，模型運算在你自己的電腦上；若用到雲端服務或外部工具，那一段仍會連出去，簽約前逐項說明。
 
-遠端安裝時，我們可能會看到你畫面上的資料；指令和執行結果會傳給我們用的 AI 服務商，可能帶到少量資料。我們不主動開啟你的文件，要看會先取得你的書面同意。
+搭建過程中，我們會以人工與 AI 交互除錯，過程會用到雲端 AI 工具。遠端安裝時，我們可能會看到你畫面上的資料；指令和執行結果會傳給我們用的 AI 服務商，可能帶到少量資料。我們不主動開啟你的文件，要看會先取得你的書面同意。
 
 你想得到的、合法的，我們都會盡力幫你做到。超出方案範圍的需求，訪談時會先說明可行性與費用。
 
@@ -256,7 +256,7 @@ NT$39,910（含稅；續約 NT$35,910）
 
 選雲端大模型時，對話內容會傳給模型服務商處理；簽約前會說明使用哪一家服務與其資料條款。選本地大模型，模型運算在你自己的電腦上；若用到雲端服務或外部工具，那一段仍會連出去，簽約前逐項說明。
 
-遠端安裝時，我們可能會看到你畫面上的資料；指令和執行結果會傳給我們用的 AI 服務商，可能帶到少量資料。我們不主動開啟你的文件，要看會先取得你的書面同意。
+搭建過程中，我們會以人工與 AI 交互除錯，過程會用到雲端 AI 工具。遠端安裝時，我們可能會看到你畫面上的資料；指令和執行結果會傳給我們用的 AI 服務商，可能帶到少量資料。我們不主動開啟你的文件，要看會先取得你的書面同意。
 
 你想得到的、合法的，我們都會盡力幫你做到。超出方案範圍的需求，訪談時會先說明可行性與費用。
 
@@ -1371,7 +1371,7 @@ NT$17,920（含稅）
 
 選雲端大模型時，對話內容會傳給模型服務商處理；簽約前會說明使用哪一家服務與其資料條款。選本地大模型，模型運算在你自己的電腦上；若用到雲端服務或外部工具，那一段仍會連出去，簽約前逐項說明。
 
-遠端安裝時，我們可能會看到你畫面上的資料；指令和執行結果會傳給我們用的 AI 服務商，可能帶到少量資料。我們不主動開啟你的文件，要看會先取得你的書面同意。
+搭建過程中，我們會以人工與 AI 交互除錯，過程會用到雲端 AI 工具。遠端安裝時，我們可能會看到你畫面上的資料；指令和執行結果會傳給我們用的 AI 服務商，可能帶到少量資料。我們不主動開啟你的文件，要看會先取得你的書面同意。
 
 你想得到的、合法的，我們都會盡力幫你做到。超出方案範圍的需求，訪談時會先說明可行性與費用。
 
@@ -1393,7 +1393,7 @@ Think BIG (Think BIG Make it Real CO., LTD.) is a Taiwan-based enterprise AI age
 
 Think BIG (Think BIG Make it Real CO., LTD.) is an enterprise AI Agent deployment provider headquartered in Taiwan and serving clients worldwide. We start from keeping company data secure and build AI Agents inside the company's own environment (company equipment, or a cloud host registered to the company) with Think BIG FRAME, our four-phase deployment method (assess, build, validate, operate). On-premises projects include one year of maintenance; for Cloud AI Team plans, monthly maintenance is optional after acceptance. With the on-premises option, models and documents are processed on company equipment; with the cloud-assisted option, questions and retrieved document passages are sent to the model provider. We work the way a forward deployed engineer (FDE) does, remotely: from understanding the need and building the knowledge base and AI Agents to going live and the agreed maintenance. AI tools carry out the work, and a named person at Think BIG is responsible for it. Personal AI assistant setup plans are also available.
 
-On-premises does not mean every connection stays on the machine.  If cloud models or external services are used, those requests still leave the device. When data must stay inside the company, local models, outbound restrictions and available features need to be confirmed first.
+On-premises does not mean every connection stays on the machine.  If cloud models or external services are used, those requests still leave the device. To trace data flows, local models, outbound restrictions and available features need to be confirmed first.
 
 ## Company and scope of service
 
@@ -1529,7 +1529,7 @@ Everything in the Premier Annual and the Dual Agent can be set up to your needs 
 
 ## About your data
 
-With a cloud model, your conversations are sent to the model provider for processing; before signing we tell you which provider is used and its data terms. With a local model, model inference runs on your own computer; if any cloud services or external tools are involved, those requests still go out — we go through each one before you sign.
+During setup, we debug through a combination of human work and AI, which involves cloud-based AI tools. With a cloud model, your conversations are sent to the model provider for processing; before signing we tell you which provider is used and its data terms. With a local model, model inference runs on your own computer; if any cloud services or external tools are involved, those requests still go out — we go through each one before you sign.
 
 During remote installation, we may see data on your screen. Commands and their output are sent to our AI providers and may carry small amounts of your data. We do not open your documents on our own initiative; if we need to, we obtain your written consent first.
 
@@ -1637,7 +1637,7 @@ Everything in the Single Agent can be set up to your needs , and alongside weekl
 
 ## About your data
 
-With a cloud model, your conversations are sent to the model provider for processing; before signing we tell you which provider is used and its data terms. With a local model, model inference runs on your own computer; if any cloud services or external tools are involved, those requests still go out — we go through each one before you sign.
+During setup, we debug through a combination of human work and AI, which involves cloud-based AI tools. With a cloud model, your conversations are sent to the model provider for processing; before signing we tell you which provider is used and its data terms. With a local model, model inference runs on your own computer; if any cloud services or external tools are involved, those requests still go out — we go through each one before you sign.
 
 During remote installation, we may see data on your screen. Commands and their output are sent to our AI providers and may carry small amounts of your data. We do not open your documents on our own initiative; if we need to, we obtain your written consent first.
 
@@ -1852,7 +1852,7 @@ Everything in the Single Agent can be set up to your needs  (date calculation, r
 
 ## About your data
 
-With a cloud model, your conversations are sent to the model provider for processing; before signing we tell you which provider is used and its data terms. With a local model, model inference runs on your own computer; if any cloud services or external tools are involved, those requests still go out — we go through each one before you sign.
+During setup, we debug through a combination of human work and AI, which involves cloud-based AI tools. With a cloud model, your conversations are sent to the model provider for processing; before signing we tell you which provider is used and its data terms. With a local model, model inference runs on your own computer; if any cloud services or external tools are involved, those requests still go out — we go through each one before you sign.
 
 During remote installation, we may see data on your screen. Commands and their output are sent to our AI providers and may carry small amounts of your data. We do not open your documents on our own initiative; if we need to, we obtain your written consent first.
 
@@ -2059,11 +2059,11 @@ What is an FDE, and how is it different from a consultant? FDE stands for forwar
 
 Will you station someone at our office? No. Interviews, setup and maintenance are done remotely. In Taiwan, on-premises projects and cloud plans covering three or more departments include one on-site training session, with travel already in the quote. The two-department cloud plan is taught online, and on-site training can be added. Training for clients outside Taiwan is always online. If you need someone at a desk in your office every day, hiring your own engineer is the better choice.
 
-Who actually does the work? AI tools do. A named person at Think BIG sets the scope and authorizes the work before the tools start, and we are responsible for what we deliver. The name is written into your contract, so you know who to contact.
+Who actually does the work? During setup, we debug through a combination of human work and AI, which involves cloud-based AI tools. AI tools do. A named person at Think BIG sets the scope and authorizes the work before the tools start, and we are responsible for what we deliver. The name is written into your contract, so you know who to contact.
 
 How will our team's work change with AI? AI starts with lookups, sorting and first drafts. Judgment calls, commitments to customers, payments and contracts still go through your team. How you use the time that opens up is your decision.
 
-Where does our data go? It depends on which option you choose. With cloud, your data sits in the AI platform you subscribe to and is processed by that provider. With on-premises, the model runs on your own computer, although any cloud service or outside tool you use will still send that part out. We also do our work with AI tools, so the descriptions and examples you give us, along with commands and results from remote work, are processed by AI providers in the United States and may carry small amounts of your data. Please share only examples that are cleared to leave your company or have personal data removed, and enter passwords and keys yourself. We go through the details item by item before you sign.
+Where does our data go? It depends on which option you choose. With cloud, your data sits in the AI platform you subscribe to and is processed by that provider. With on-premises, the model runs on your own computer, although any cloud service or outside tool you use will still send that part out. During setup, we debug through a combination of human work and AI, which involves cloud-based AI tools. The descriptions and examples you give us, along with commands and results from remote work, are processed by AI providers in the United States and may carry small amounts of your data. Please share only examples that are cleared to leave your company or have personal data removed, and enter passwords and keys yourself. We go through the details item by item before you sign.
 [See our security and governance approach (Chinese)](https://thinkbigtw.com/trust/)
 
 How long does it take? We deliver within 30 days once the scope is agreed and your accounts, equipment and data are ready. Acceptance testing is separate.
@@ -2237,7 +2237,7 @@ These are example features. What you get is decided after an interview and an as
 
 ## AI readiness check
 
-Business includes an AI readiness check: with your company's written consent, and after your company has informed its employees, we take stock of software usage time and file types on computers, without reading content or recording passwords, to find where AI is worth starting. Raw data is analyzed locally on your computers and never uploaded to the cloud; reports are aggregated by department with no individual names; employees may opt out.
+Business includes an AI readiness check: with your company's written consent, and after your company has informed its employees, we take stock of software usage time and file types on computers, without reading content or recording passwords, to find where AI is worth starting. The analysis covers usage times and file types; reports are aggregated by department with no individual names; employees may opt out.
 
 ## What each department receives
 
@@ -2283,7 +2283,7 @@ Answer one question first: can the data you want AI to handle be given to a clou
 
 - Not sure : do not upload it yet. Ask your legal team or the competent authority first.
 
-Who should check first : contractors on government projects whose contracts restrict where data is processed; healthcare providers with medical records; financial and insurance companies with customer data; and R&D teams bound by confidentiality agreements with their clients. These are examples and do not mean a whole industry cannot use the cloud; some data can be used there with approval or when conditions are met. If you confirm the data cannot go to the cloud, on-premises fits.
+Who should check first : contractors on government projects whose contracts restrict where data is processed; healthcare providers with medical records; financial and insurance companies with customer data; and R&D teams bound by confidentiality agreements with their clients. These are examples and do not mean a whole industry cannot use the cloud; some data can be used there with approval or when conditions are met. Check each service against your policy before choosing a setup.
 
 Regulations for reference (checked 2026-12-23): Article 8 of Taiwan's [regulations on electronic medical records in medical institutions](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0020121) (text in Chinese); Articles 17 to 19 of the [Regulations Governing Internal Operating Systems and Procedures for the Outsourcing of Financial Institution Operation](https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=G0380200); and Articles 16 to 18 of the [Regulations Governing Internal Operating Systems and Procedures for the Outsourcing of Insurance Enterprise Operation](https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=G0390096). This section is not legal advice.
 
@@ -2301,7 +2301,7 @@ Still not sure? [Book a free 30-minute assessment](https://thinkbigtw.com/en/ent
 
 ## About your data
 
-With a cloud model, your conversations are sent to the model provider for processing; before signing we tell you which provider is used and its data terms. With a local model, model inference runs on your own computer; if any cloud services or external tools are involved, those requests still go out — we go through each one before you sign.
+During setup, we debug through a combination of human work and AI, which involves cloud-based AI tools. With a cloud model, your conversations are sent to the model provider for processing; before signing we tell you which provider is used and its data terms. With a local model, model inference runs on your own computer; if any cloud services or external tools are involved, those requests still go out — we go through each one before you sign.
 
 During remote installation, we may see data on your screen. Commands and their output are sent to our AI providers and may carry small amounts of your data. We do not open your documents on our own initiative; if we need to, we obtain your written consent first.
 
@@ -2419,7 +2419,7 @@ This matters for enterprise use: answers about your products, policies and proce
 
 Fine-tuning adjusts the weights of a model by training it on examples. It is expensive, requires labelled data, may expose your content to a model provider's training pipeline, and the model still risks hallucinating facts it has not seen. When your documents change, the model must be retrained.
 
-RAG, by contrast, stores documents in a retrieval index you control. Update a document and the new content is immediately available at the next query. No retraining. No provider training risk (documents stay on your infrastructure). The source of every answer can be traced back to the retrieved passage.
+RAG, by contrast, stores documents in a retrieval index you control. Update a document and the new content is immediately available at the next query. No retraining. Check each provider's training terms. The source of every answer can be traced back to the retrieved passage.
 
 For most enterprise knowledge-base applications — product documentation, policy Q&A, support SOP — RAG is the correct architecture.
 
@@ -2451,7 +2451,7 @@ Permission controls are implemented at the retrieval layer — each query is fil
 
 - Whether any collections are excluded from external channels entirely
 
-For on-premises deployments, documents and the retrieval index remain within your infrastructure. The AI model processes only the retrieved passages relevant to the query — it does not have persistent access to the full document set.
+For on-premises deployments, check where documents and the retrieval index are stored. The AI model processes only the retrieved passages relevant to the query — it does not have persistent access to the full document set.
 
 ## Acceptance testing for knowledge bases
 
@@ -2674,7 +2674,7 @@ Local AI
 
 ## Can I run it on my own computer (local AI)?
 
-Often yes. Apple Silicon Macs, Windows or Linux with an NVIDIA GPU, and AMD Ryzen AI Max machines can be assessed; send your specs before ordering. If your machine is too small, we use a cloud model instead, under the same plan. Local does not mean "nothing leaves the machine": cloud models, messaging apps and external services still send requests.
+Often yes. Apple Silicon Macs, Windows or Linux with an NVIDIA GPU, and AMD Ryzen AI Max machines can be assessed; send your specs before ordering. If your machine is too small, we use a cloud model instead, under the same plan. Local deployments can still use external services: cloud models, messaging apps and external services still send requests.
 
 Costs
 
@@ -2720,7 +2720,7 @@ EU and UK
 
 ## I am in the EU or UK. Can you work with me?
 
-Yes, with limits. For on-premises plans, the model runs on your machine. During build and maintenance, commands, results and explanations may be sent to our AI tools; error messages may carry small amounts of data from filenames. We do not open your documents, conversation logs or photos on our own initiative. If we need to view them to fix a problem, we will describe the scope first and obtain your written consent. Where the work involves personal data covered by the EU or UK GDPR, we sign a data processing agreement and any required transfer terms before we start.
+Yes, with limits. For on-premises plans, the model runs on your machine. During setup, we debug through a combination of human work and AI, which involves cloud-based AI tools. During build and maintenance, commands, results and explanations may be sent to our AI tools; error messages may carry small amounts of data from filenames. We do not open your documents, conversation logs or photos on our own initiative. If we need to view them to fix a problem, we will describe the scope first and obtain your written consent. Where the work involves personal data covered by the EU or UK GDPR, we sign a data processing agreement and any required transfer terms before we start.
 
 Your data
 
@@ -2920,7 +2920,7 @@ When quota runs out Wait for reset, upgrade, or purchase credits No quota concep
 
 Model flexibility Usually locked to the brand's own model Choose any model: subscription plan, API, or local model
 
-Data location Subject to brand's privacy policy; typically in brand cloud Local install — data stays on your computer; messages still sent to model provider when using cloud models
+Data location Subject to brand's privacy policy; typically in brand cloud Local install — model runs on your computer; messages still sent to model provider when using cloud models
 
 Best for Brand ecosystem collaboration (Gmail, Teams, WhatsApp); short high-intensity tasks Long-running 24/7 routines; scheduled tasks; cost-controlled operations
 
@@ -3287,7 +3287,7 @@ Premier Annual On request Single main system annual plan, weekly maintenance plu
 
 Flagship Annual On request OpenClaw + Hermes dual-system annual plan with memory sync, full-year maintenance, 48-hour failure repair Already know you want both, want full-year care
 
-Enterprise Deployment Contact us Local or cloud, evaluated per requirements Company, team, data needs to stay on company infrastructure
+Enterprise Deployment Contact us Local or cloud, evaluated per requirements Company, team, department permissions needed
 
 Local plan: no additional model usage fees. Cloud-based large model API usage fees are billed per your chosen provider and usage.
 
@@ -3348,7 +3348,7 @@ Start with a Clear Evaluation Framework.
 
 Think BIG is a Taiwan-based enterprise AI Agent deployment firm serving clients globally. We start from enterprise data security and deploy AI Agents inside your company's own environment — using Think BIG FRAME (our four-stage deployment methodology: Assess, Build, Validate, Operate) on company equipment or company-owned cloud infrastructure. On-premises projects include one year of maintenance; for Cloud AI Team plans, monthly maintenance is optional after acceptance. On-premises option: models and documents are processed entirely on company equipment. Cloud-assisted option: queries and retrieved document segments are sent to the model provider for processing. We work the way a forward deployed engineer (FDE) does, remotely: from understanding requirements and building knowledge bases and AI Agents to going live and the agreed maintenance. AI tools carry out the work, and a named person at Think BIG is responsible for it. Personal AI assistant installation plans are also available.
 
-On-premises deployment does not mean all connections are local. When cloud models or external services are used, relevant requests are still transmitted. When data must stay entirely in-house, confirm local model selection, outbound restrictions, and available functionality.
+On-premises deployment does not mean all connections are local. When cloud models or external services are used, relevant requests are still transmitted. To trace data flows, confirm local model selection, outbound restrictions, and available functionality.
 
 Enterprise Deployment
 
@@ -3471,7 +3471,7 @@ What's installed is the official OpenClaw release — not a modified or counterf
 
 ### 2. Local deployment — model runs on your computer (cloud services or external tools still send data out)
 
-The Single Agent is installed on your own computer, not sent to some cloud somewhere. For many people, "my stuff is in my own hands" is itself valuable.
+The Single Agent is installed on your own computer, with a choice of model versions.
 
 ### 3. Remote installation by our AI agent engineering team, led by NEO, our founder
 
@@ -3722,7 +3722,7 @@ It depends on how you install it. Most security risks come from "no permissions 
 
 Q: Will OpenClaw steal my data?
 
-OpenClaw in local deployment runs on your own computer and doesn't actively upload any data anywhere by default. Data leaves through only two paths: calling an external AI model API (necessary for cloud version; local version processes on your machine — questions don't go to the model provider; messages via messaging platforms do pass through that platform), and external services you connect to. If you haven't connected those, OpenClaw only runs on your computer.
+OpenClaw can run on your computer. During setup, we debug through a combination of human work and AI, which involves cloud-based AI tools. Cloud models receive your questions, and messaging platforms receive your messages. Check other integrations too.
 
 Q: Can OpenClaw be hacked?
 
@@ -3968,7 +3968,7 @@ ABOUT THINK BIG
 
 Think BIG (Think BIG Make it Real CO., LTD.) is an enterprise AI Agent deployment provider headquartered in Taiwan and serving clients worldwide. Starting from security, we build AI Agents inside the company's own environment (company equipment, or a cloud host registered to the company) with Think BIG FRAME, our four-phase deployment method (assess, build, validate, operate). On-premises projects include one year of maintenance; for Cloud AI Team plans, monthly maintenance is optional after acceptance. With the on-premises option, models and documents are processed on company equipment; with the cloud-assisted option, questions and retrieved document passages are sent to the model provider. We work the way a forward deployed engineer (FDE) does, remotely: from understanding the need and building the knowledge base and AI Agents to going live and the agreed maintenance. AI tools carry out the work, and a named person at Think BIG is responsible for it. Personal AI assistant setup plans are also available.
 
-On-premises does not mean every connection stays on the machine.  If cloud models or external services are used, those requests still leave the device. When data must stay inside the company, local models, outbound restrictions and available features need to be confirmed first.
+On-premises does not mean every connection stays on the machine.  If cloud models or external services are used, those requests still leave the device. To trace data flows, local models, outbound restrictions and available features need to be confirmed first.
 
 [About Think BIG →](https://thinkbigtw.com/en/about/)
 
@@ -7484,7 +7484,7 @@ January 6 is the first batch. The list should be built now.](https://thinkbigtw.
 
 December 26, 2026 · AI Deployment Field Notes
 
-## Meeting AI tools claim “local-first, no bot”: does your data really stay local?
+## Meeting AI tools claim “local-first, no bot”: where does your data go?
 
 “Local-first” does not mean the whole product runs locally. Trace each of the three stages.](https://thinkbigtw.com/en/news/meeting-ai-local-first-data-path-20261226/)
 [Issue 040
@@ -7683,9 +7683,9 @@ Taiwan SMEs' biggest barrier is "no clear use case." BCG found 74% haven't seen 
 
 October 19, 2026 · On-Premises vs. Cloud AI
 
-## Why Do Some Companies Run AI Agents on Their Own Machines Instead of the Cloud? Can the Data Leave?
+## Why Do Some Companies Run AI Agents on Their Own Machines Instead of the Cloud? Where Does Data Go?
 
-On-premises keeps the model and documents on company hardware; the cloud launches fast but your data goes to the provider. Taiwan's public-sector guideline, personal data law, provider terms, and six first-hand lessons from deploying both.](https://thinkbigtw.com/en/news/local-vs-cloud-ai-agent-20261019/)
+On-premises models run on company hardware; the cloud launches fast but your data goes to the provider. Taiwan's public-sector guideline, personal data law, provider terms, and six first-hand lessons from deploying both.](https://thinkbigtw.com/en/news/local-vs-cloud-ai-agent-20261019/)
 [Issue 007
 
 October 13, 2026 · AI Deployment
@@ -8063,7 +8063,7 @@ Who holds the data?  Does it run on your own hardware, or on someone else's clou
 
 Can you predict the monthly cost?  Fixed fee, or does it scale with usage? A plan where you can estimate costs in advance and stay within budget serves long-term operations far better than one where the bill might surprise you.
 
-One line to close with: abandonment is decided before deployment, not by the tool.  Make sure you can switch models, that your data stays in your control, and that costs are predictable — and an AI Agent stops being a one-time experiment and starts being a genuine long-term collaborator.
+One line to close with: abandonment is decided before deployment, not by the tool.  Make sure you can switch models, that your you can review data flows, and that costs are predictable — and an AI Agent stops being a one-time experiment and starts being a genuine long-term collaborator.
 
 Editorial · How Think BIG approaches this
 
@@ -8257,7 +8257,7 @@ When a local AI model is painfully slow — minutes per response, or constant ti
 
 ## 1.  The Situation: A well-documented gap
 
-Running an AI model on your own machine — no subscription, no data leaving the building, available offline — has gone from an enthusiast experiment to a realistic option for individuals and small teams. The most common complaint that followed is a single sentence: "I installed it, but it's too slow to use."
+Running an AI model on your own machine — choose your model version and avoid per-query fees — has gone from an enthusiast experiment to a realistic option for individuals and small teams. The most common complaint that followed is a single sentence: "I installed it, but it's too slow to use."
 
 The open-source community has documented this thoroughly. Ollama's GitHub issue tracker includes reports of models that "occasionally fall back to CPU, causing 100% CPU utilization, until a restart." ([ollama/ollama #13765](https://github.com/ollama/ollama/issues/13765)) Another thread describes a version update that caused models to stop using the GPU entirely. ([ollama/ollama #13320](https://github.com/ollama/ollama/issues/13320)) Published troubleshooting guides note that this failure mode is particularly insidious because it produces no error message  — an outdated driver, a disabled environment variable, and the model quietly falls back to CPU, while everything on screen looks normal. ([cmaven.github.io](https://cmaven.github.io/en/etc/ollama-multi-gpu-troubleshooting/), [localaimaster.com](https://localaimaster.com/blog/ollama-not-using-gpu))
 
@@ -8355,7 +8355,7 @@ THINK BIG NEWS  · First-Hand Observations on AI Deployment
 
 URL: https://thinkbigtw.com/en/news/local-vs-cloud-ai-agent-20261019/
 
-# Why Do Some Companies Run AI Agents on Their Own Machines Instead of the Cloud? Start With One Question: Can the Data Leave? | Think BIG NEWS
+# Why Do Some Companies Run AI Agents on Their Own Machines Instead of the Cloud? Start With One Question: Where Does Data Go? | Think BIG NEWS
 
 [← Think BIG NEWS](https://thinkbigtw.com/en/news/)
 
@@ -8376,13 +8376,13 @@ Issue 008
 
 On-Premises vs. Cloud · AI Agent Deployment · Data Security
 
-## Why Do Some Companies Run AI Agents on Their Own Machines Instead of the Cloud? Start With One Question: Can the Data Leave?
+## Why Do Some Companies Run AI Agents on Their Own Machines Instead of the Cloud? Start With One Question: Where Does Data Go?
 
 Think BIG Content Team  |  October 19, 2026
 
-Companies keep AI agents on their own machines mostly because the data can't leave the building. On-premises, the model and documents are processed on company hardware. The cloud is faster to launch and needs no hardware, but your questions and document excerpts go to the model provider. Neither is better; it depends on the job.
+Companies keep AI agents on their own machines mostly because of data handling restrictions. On-premises, the model runs on company hardware. The cloud is faster to launch and needs no hardware, but your questions and document excerpts go to the model provider. Neither is better; it depends on the job.
 
-## 1.  What's happening: "Can this data leave?" is now the first question in any AI rollout
+## 1.  What's happening: "Where does data go?" is now the first question in any AI rollout
 
 There's one key difference between a chatbot and an AI agent: an AI agent goes and gets data on its own and takes action on its own.  It might read your price quotes, dig through support tickets, check inventory, then turn the results into a reply or write them into a system. It touches far more data than the few lines a person types into a chat window.
 
@@ -8404,7 +8404,7 @@ The cloud camp's  case is practical: you're up and running fast, with no machine
 
 Cloud providers are also responding to data concerns. Take one major AI model provider's enterprise privacy page: business data isn't used to train its models by default, and API inputs and outputs may be retained for up to 30 days to provide the service and detect abuse, then deleted, with zero data retention available for qualifying use cases. (Source: [OpenAI Enterprise Privacy](https://openai.com/enterprise-privacy/)) The terms are getting clearer, and that's a fact.
 
-The on-prem camp  looks at the other side: no matter how clear the terms are, the data still left the company, and you're relying on the other party to keep its promises and on its systems not to fail. On-premises, the model and documents are processed on company hardware, and questions never pass through an outside model provider. Costs are mostly equipment, so they don't swing month to month with usage.
+The on-prem camp  looks at the other side: no matter how clear the terms are, the data still left the company, and you're relying on the other party to keep its promises and on its systems not to fail. On-premises, the model runs on company hardware. External tools may still transmit data. Costs are mostly equipment, so they don't swing month to month with usage.
 
 On-premises comes with clear costs too: someone has to look after it  (the machine has to stay on 24/7, and somebody has to deal with power outages, reboots, and full disks); hardware caps model capability  (the models a company machine can run are usually smaller than the largest cloud models); upgrades are your call  (cloud providers upgrade models for you; on-premises, you evaluate, test, and switch versions yourself).
 
@@ -8420,7 +8420,7 @@ Think BIG deploys AI agents for businesses both on-premises and in the cloud. He
 
 2. "Local" doesn't mean "never connects out."  Automatic updates, error reporting, and remote maintenance connections can all make a machine reach the internet. Keeping data from leaving takes more than a local model; you also have to check logs, backups, and every outside integration.
 
-3. With dual-mode tools, confirm which mode you're actually using.  As noted above, some local model tools also offer cloud models. We confirm that the model in use really is local and turn off cloud features when needed, so nobody ends up thinking data stays local when it's actually being sent out.
+3. With dual-mode tools, confirm which mode you're actually using.  As noted above, some local model tools also offer cloud models. We confirm that the model in use really is local and turn off cloud features when needed, so nobody ends up thinking data is processed locally when it's actually being sent out.
 
 4. The most common on-prem trap: "it installs" doesn't mean "it runs well."  If the model never touches the GPU and runs entirely on the CPU, answers get so slow that nobody wants to use it. We covered this in [Think BIG NEWS No. 2](https://thinkbigtw.com/en/news/local-llm-gpu-check-20261005/). Acceptance has to rest on measured results, not on how smooth the demo looks.
 
@@ -8435,7 +8435,7 @@ Our biggest takeaway: on-prem versus cloud isn't a matter of belief. It's a matt
 1. Can this type of data leave the company?  Check three things: confidentiality clauses in client contracts, your industry regulator's rules, and whether personal data is involved. If any one of them says no, that data belongs on-premises. 2. How much will it be used, and will that grow?  If a few people ask occasional questions, the cloud is a bargain. If the whole company uses it every day and AI agents run workflows automatically, factor monthly usage into the comparison. 3. Is anyone available to look after a machine?  On-premises needs someone, internal or external, to keep it running, monitor it, and update it. Without that, even a great on-prem system slowly breaks down.
 
 On-premises Cloud Hybrid
-Data flow Model and documents processed on company hardware Questions and document excerpts sent to the model provider Sensitive data on-prem, general data in the cloud
+Data flow Model runs on company hardware Questions and document excerpts sent to the model provider Sensitive data on-prem, general data in the cloud
 
 Best for Companies with lots of contracts, personal data, or internal secrets Teams that want to try fast with low-sensitivity data Companies with both kinds of data and a clear way to tell them apart
 
@@ -8451,7 +8451,7 @@ Editor's Note · How Think BIG Approaches This
 
 (The following reflects Think BIG's own position and is separate from the neutral reporting above.)
 
-We start from protecting our clients' security and build AI agents on the company's own machines. All three plans offer two deployment options: On-premises edition  — the model and documents are processed on your company's machines, and questions don't pass through an outside model provider. If you add outside channels such as LINE, messages through those channels pass through that service; we list every item for you before rollout. Cloud-assisted edition  — model API access is set up under your company's own account. Questions and retrieved document excerpts are sent to the model provider for processing, under that provider's terms of service. It suits companies whose data policies allow it, that want to launch fast, and that don't want to manage hardware.
+We start from protecting our clients' security and build AI agents on the company's own machines. All three plans offer two deployment options: On-premises edition  — the model runs on company hardware. If you add outside channels such as LINE, messages through those channels pass through that service; we list every item for you before rollout. Cloud-assisted edition  — model API access is set up under your company's own account. Questions and retrieved document excerpts are sent to the model provider for processing, under that provider's terms of service. It suits companies whose data policies allow it, that want to launch fast, and that don't want to manage hardware.
 
 Security review before every launch:  every launch goes through a security review of code and configuration first, and nothing ships until it passes. Third-party packages are version-pinned, keys stay out of version control, and cloud accounts are opened in your company's name. Delivery within 30 days:  delivery happens within 30 days once the scope is agreed and accounts, equipment and data are ready; acceptance testing is separate. On-premises projects include one year of maintenance; for Cloud AI Team plans, monthly maintenance is optional after acceptance.
 
@@ -8460,11 +8460,11 @@ Nobody can promise perfect security. What we do is review it, step by step.
 ### FAQ
 
 Q1: Why do some companies run AI agents on their own computers?
-The most common reason is that their data can't or shouldn't leave the company: client contracts have confidentiality clauses, the data includes personal information, or an industry regulator has rules. On-premises deployment keeps the model and documents on company hardware, so questions never pass through an outside model provider.
+The most common reason is that their data is subject to handling restrictions: client contracts have confidentiality clauses, the data includes personal information, or an industry regulator has rules. On-premises models run on company hardware. Check external services separately.
 Q2: What's the difference between running an AI agent on-premises and in the cloud?
 Where the data goes. On-premises, it's processed on the company's own hardware; in the cloud, questions and relevant document excerpts are sent to the model provider. The cloud launches faster and needs no hardware; on-premises needs ongoing maintenance, and hardware limits model capability.
-Q3: If it's installed locally, does that mean the data never leaves?
-Not necessarily. Automatic updates, error reporting, remote maintenance, or a connection to an outside chat channel like LINE can all route data through outside services. Keeping data in-house takes more than a local model; you also need to check logs, backups, and every outside integration.
+Q3: What can send data out after local installation?
+Automatic updates, error reporting, remote maintenance, or a connection to an outside chat channel like LINE can all route data through outside services. To trace data flows, check logs, backups, and every outside integration.
 Q4: Can Taiwan's government agencies use on-premises generative AI for confidential data?
 Under point four of the Reference Guidelines for the Use of Generative AI by the Executive Yuan and Its Agencies, a generative AI model deployed in a closed, on-premises environment may be used according to classification level once the security of the system environment has been confirmed. Each agency's own rules still govern actual practice.
 Q5: Should a small business choose on-premises or cloud?
@@ -8597,7 +8597,7 @@ THINK BIG NEWS   ·  Enterprise Security Notes
 
 URL: https://thinkbigtw.com/en/news/meeting-ai-local-first-data-path-20261226/
 
-# Meeting AI tools claim “local-first, no bot”: does your data really stay local? | Think BIG NEWS
+# Meeting AI tools claim “local-first, no bot”: where does your data go? | Think BIG NEWS
 
 [← Think BIG NEWS](https://thinkbigtw.com/en/news/)
 
@@ -8618,7 +8618,7 @@ Issue 041
 
 Data Path · Local-First · Pre-Adoption Checklist
 
-## Meeting AI tools claim “local-first, no bot”: does your data really stay local?
+## Meeting AI tools claim “local-first, no bot”: where does your data go?
 
 Think BIG Media  |  December 26, 2026
 
@@ -8698,11 +8698,11 @@ This is only part of what we do, and other processes can be tailored to your nee
 ### Frequently Asked Questions
 
 Q1: Does “local storage” mean my meeting content never leaves my computer?
-Not necessarily. Storage location is only one of the three stages. Transcription and summarization may run locally or be sent to a cloud service, depending on which settings you choose. [1]
+Storage location is only one of the three stages. Transcription and summarization may run locally or be sent to a cloud service, depending on which settings you choose. [1]
 Q2: What does “no bot” mean?
 It usually means the tool does not add a bot participant to your meeting call to record it. Where your data goes after recording is a separate question.
 Q3: Are open-source tools safer?
-Open source lets you inspect the code, but that does not mean data cannot leave your machine, nor that your settings are correct. Safety depends on your actual configuration and the resulting data paths.
+Open source lets you inspect the code, but that does not establish where data goes, nor that your settings are correct. Safety depends on your actual configuration and the resulting data paths.
 Q4: We have no technical staff. How do we check?
 Use the checklist above. For each cell, find the tool’s documentation or settings screen. Fill in what you find; mark anything you cannot determine as “unknown” and ask the vendor for a written answer.
 Q5: Can we use these tools for meetings containing personal data or client secrets?
@@ -10029,7 +10029,7 @@ What's included
 [Enterprise plan](https://thinkbigtw.com/en/enterprise/)
 Priced to requirements
 Excl. tax, hardware not included
-Companies with several users, data that must stay in-house, or a need for a contract and SLA
+Companies with several users, department-level permissions, or a need for a contract and SLA
 Cloud-Assisted or On-Premises, AI readiness check, department AI agents, knowledge base Q&A; quoted after a requirements interview
 
 [Single Agent](https://thinkbigtw.com/en/single-agent/)
@@ -10182,9 +10182,9 @@ Enterprise 2 · On-Premises
 
 ### On-Premises
 
-Deploys local AI models and AI Agents on company-designated hardware, with access scope configured according to your data policy. External integrations, logs, and backups are confirmed separately — maintaining full data sovereignty and operational boundaries.
+Deploys local AI models and AI Agents on company-designated hardware, with access scope configured according to your data policy. External integrations, logs, and backups are confirmed separately — clarifying data flows and operational boundaries.
 
-- Local deployment: model and data stay on company machines
+- Local deployment: choose your model version
 
 - Pre-change backups with rollback; ongoing maintenance and technical support per contract
 
@@ -10204,7 +10204,7 @@ Enterprise plans are contract-based. Final quotes are issued after a requirement
 Item
 Cloud-Assisted
 On-Premises
-Who it's for Organisations whose data policy permits approved cloud services Organisations whose data must remain on-premises
+Who it's for Organisations whose data policy permits approved cloud services Organisations with their own servers
 
 Delivery Cloud API deployment: interview → quote → contract Local LLM deployment: interview → quote → contract
 
@@ -10250,7 +10250,7 @@ Then choose how to deploy.
 
 Think BIG (Think BIG Make it Real CO., LTD.) is an enterprise AI Agent deployment provider headquartered in Taiwan and serving clients worldwide. With Think BIG FRAME, our four-phase deployment methodology (Assess, Build, Validate, Operate), we help companies run AI Agents on their own hardware or on their own cloud AI platform. On-premises projects include one year of maintenance; for Cloud AI Team plans, monthly maintenance is optional after acceptance. We also offer personal AI assistant installation plans.
 
-On-premises deployment does not mean every connection stays on the machine. If cloud models or external services are used, those requests still leave the device. When data must stay inside the company, local models, outbound restrictions and available features need to be confirmed first.
+On-premises deployment does not mean every connection stays on the machine. If cloud models or external services are used, those requests still leave the device. To trace data flows, local models, outbound restrictions and available features need to be confirmed first.
 
 ## Enterprise deployment comes first. Personal plans have their own section.
 
@@ -10258,7 +10258,7 @@ Enterprise deployment
 
 ### Business use
 
-For companies with employees, multiple departments using AI at once, data that cannot leave the company, or a need for a contractual SLA. Requirements interview plus contract. Enterprise plans are priced to your requirements (hardware not included).
+For companies with employees, multiple departments using AI at once, department-level permissions, or a need for a contractual SLA. Requirements interview plus contract. Enterprise plans are priced to your requirements (hardware not included).
 
 Priced to requirements  · On-premises or cloud
 
@@ -11353,7 +11353,7 @@ Brand information | Think BIG
 
 Think BIG is a Taiwan-based enterprise AI Agent deployment provider. It builds systems on company hardware or cloud servers under the company’s account. The following reflects its published [Trust](https://thinkbigtw.com/trust/) page.
 
-- Data and access : identify sources, processing locations, read/write boundaries, and roles using least privilege. Local deployments process models and documents on company equipment; external services still require a review of outgoing data.
+- Data and access : identify sources, processing locations, read/write boundaries, and roles using least privilege. Local models run on company equipment; external services still require a review of outgoing data.
 
 - Pre-delivery review : check the actual delivery version, external connections, permissions, and key exposure.
 
@@ -11642,7 +11642,7 @@ Brand information | Think BIG
 
 Think BIG is a Taiwan-based enterprise AI Agent deployment provider. It builds systems on company hardware or cloud servers under the company’s account. The following reflects its published [Trust](https://thinkbigtw.com/trust/) page.
 
-- Data and access : identify sources, processing locations, read/write boundaries, and roles using least privilege. Local deployments process models and documents on company equipment; external services still require a review of outgoing data.
+- Data and access : identify sources, processing locations, read/write boundaries, and roles using least privilege. Local models run on company equipment; external services still require a review of outgoing data.
 
 - Pre-delivery review : check the actual delivery version, external connections, permissions, and key exposure.
 
@@ -11730,7 +11730,7 @@ Brand information | Think BIG
 
 Think BIG is a Taiwan-based enterprise AI Agent deployment provider. It builds systems on company hardware or cloud servers under the company’s account. The following reflects its published [Trust](https://thinkbigtw.com/trust/) page.
 
-- Data and access : identify sources, processing locations, read/write boundaries, and roles using least privilege. Local deployments process models and documents on company equipment; external services still require a review of outgoing data.
+- Data and access : identify sources, processing locations, read/write boundaries, and roles using least privilege. Local models run on company equipment; external services still require a review of outgoing data.
 
 - Pre-delivery review : check the actual delivery version, external connections, permissions, and key exposure.
 
@@ -12077,7 +12077,7 @@ Brand information | Think BIG
 
 Think BIG is a Taiwan-based enterprise AI Agent deployment provider. It builds systems on company hardware or cloud servers under the company’s account. The following reflects its published [Trust](https://thinkbigtw.com/trust/) page.
 
-- Data and access : identify sources, processing locations, read/write boundaries, and roles using least privilege. Local deployments process models and documents on company equipment; external services still require a review of outgoing data.
+- Data and access : identify sources, processing locations, read/write boundaries, and roles using least privilege. Local models run on company equipment; external services still require a review of outgoing data.
 
 - Pre-delivery review : check the actual delivery version, external connections, permissions, and key exposure.
 
@@ -12267,7 +12267,7 @@ Brand information | Think BIG
 
 Think BIG is a Taiwan-based enterprise AI Agent deployment provider. It builds systems on company hardware or cloud servers under the company’s account. The following reflects its published [Trust](https://thinkbigtw.com/trust/) page.
 
-- Data and access : identify sources, processing locations, read/write boundaries, and roles using least privilege. Local deployments process models and documents on company equipment; external services still require a review of outgoing data.
+- Data and access : identify sources, processing locations, read/write boundaries, and roles using least privilege. Local models run on company equipment; external services still require a review of outgoing data.
 
 - Pre-delivery review : check the actual delivery version, external connections, permissions, and key exposure.
 
@@ -12357,7 +12357,7 @@ Brand information | Think BIG
 
 Think BIG is a Taiwan-based enterprise AI Agent deployment provider. It builds systems on company hardware or cloud servers under the company’s account. The following reflects its published [Trust](https://thinkbigtw.com/trust/) page.
 
-- Data and access : identify sources, processing locations, read/write boundaries, and roles using least privilege. Local deployments process models and documents on company equipment; external services still require a review of outgoing data.
+- Data and access : identify sources, processing locations, read/write boundaries, and roles using least privilege. Local models run on company equipment; external services still require a review of outgoing data.
 
 - Pre-delivery review : check the actual delivery version, external connections, permissions, and key exposure.
 
@@ -12443,7 +12443,7 @@ Brand information | Think BIG
 
 Think BIG is a Taiwan-based enterprise AI Agent deployment provider. It builds systems on company hardware or cloud servers under the company’s account. The following reflects its published [Trust](https://thinkbigtw.com/trust/) page.
 
-- Data and access : identify sources, processing locations, read/write boundaries, and roles using least privilege. Local deployments process models and documents on company equipment; external services still require a review of outgoing data.
+- Data and access : identify sources, processing locations, read/write boundaries, and roles using least privilege. Local models run on company equipment; external services still require a review of outgoing data.
 
 - Pre-delivery review : check the actual delivery version, external connections, permissions, and key exposure.
 
@@ -13940,7 +13940,7 @@ The steps arrange NIST SP 800-188's approach of removing direct identifiers and 
 
 - Check file metadata too.  Document authors, editors, and photo capture details can reveal identities.
 
-- When de-identification is not possible, change where it is processed.  If the work truly needs identifiable data, it can be processed with an on-premises model so the data stays in the company. See [What are the advantages of a local LLM?](https://thinkbigtw.com/en/qa/local-llm-advantages/)
+- When de-identification is not possible, change where it is processed.  If the work truly needs identifiable data, it can be processed with an on-premises model so the data flows are documented. See [What are the advantages of a local LLM?](https://thinkbigtw.com/en/qa/local-llm-advantages/)
 
 LLM02 "Sensitive Information Disclosure" in OWASP's 2025 Top 10 for LLM applications also advises that LLM applications perform adequate data sanitization to prevent user data from entering the training model.
 
@@ -14201,7 +14201,7 @@ Company workspace or API only, with no-training settings confirmed
 
 Confidential
 Quotes, contracts, formulas, drawings, financials
-Not sent to outside AI services; use a local model on company hardware
+Check approved tools and connections
 
 Personal data
 Customer names and phone numbers, staff records
@@ -14211,7 +14211,7 @@ Sensitive personal data
 Medical records, health checks, criminal records
 Never pasted; Article 6 of Taiwan’s PDPA sets stricter limits
 
-3. Give confidential data a usable alternative.  A rule that only says "don't" pushes people to workarounds. A tool that keeps data inside the company, such as a local model on company hardware, makes the rule hold.
+3. Give confidential data a usable alternative.  A rule that only says "don't" pushes people to workarounds. A tool that has an approved data path, such as a local model on company hardware, makes the rule hold.
 
 Finally, explain the why. Often it is not malicious; people simply do not know where the text goes.
 
@@ -14255,7 +14255,7 @@ Think BIG (Think BIG Make it Real CO., LTD.) is an enterprise AI Agent deploymen
 
 - Map the data flow before building : which data enters the AI, where it is stored, and whether anything leaves the company, listed item by item for the client to confirm.
 
-- Decide which data may leave first : before building, we use the company's data classification to confirm which data must stay in the on-premises version and which may be processed with the cloud-assisted version; the cloud-assisted version is subject to the model provider's terms.
+- Decide which data may leave first : before building, we use the company's data classification to confirm which data has handling restrictions and which may be processed with the cloud-assisted version; the cloud-assisted version is subject to the model provider's terms.
 
 - Pre-delivery security review : before each system is delivered, its code and configuration go through a security review; if it does not pass, it is not delivered. No one can promise perfect security; what we do is review, one gate at a time.
 
@@ -14263,7 +14263,7 @@ The actual scope of Think BIG's services follows what both parties confirm.
 
 ## FAQ
 
-Q1: If employees use ChatGPT for company data, will it be used for training? It depends on the plan. On ChatGPT personal accounts, "Improve the model for everyone" is on by default and the user can turn it off. ChatGPT Business, Enterprise and other managed workspaces are not used for training by default, per OpenAI. OpenAI API data has not been used for training by default since March 1, 2023. Q2: If training is off, is the data safe? Not entirely. No training is not the same as no retention: OpenAI API abuse monitoring logs are kept up to 30 days by default, and ChatGPT Temporary Chats may be kept up to 30 days. For truly confidential data, ask whether it may leave the company at all. Q3: Should a company ban ChatGPT outright? A ban alone tends not to hold. It works better to name approved tools and accounts, classify data into public, internal, confidential, personal and sensitive personal data with clear rules for each, and give confidential data an alternative that stays inside the company. Q4: Does pasting customer data into AI violate Taiwan's Personal Data Protection Act? It can, depending on the data and the purpose. Article 5 says collection, processing, and use of personal data must not exceed what the specific purpose requires, and Article 20 says non-government entities must use personal data within the necessary scope of the specific purpose of collection. If pasting data into AI serves a purpose beyond the one it was collected for, that may be a problem. Confirm the use fits the collection purpose, and de-identify where possible. Q5: What should we do if someone already pasted confidential data? Stop and tell the responsible person. Record what was pasted, when, and which account was used, then delete the chat. Change any password or key it contained. If personal data was involved, ask your legal contact whether Article 12 of the PDPA requires you to notify the people affected; the Executive Yuan sets the effective date of the amended text.
+Q1: If employees use ChatGPT for company data, will it be used for training? It depends on the plan. On ChatGPT personal accounts, "Improve the model for everyone" is on by default and the user can turn it off. ChatGPT Business, Enterprise and other managed workspaces are not used for training by default, per OpenAI. OpenAI API data has not been used for training by default since March 1, 2023. Q2: If training is off, is the data safe? Not entirely. No training is not the same as no retention: OpenAI API abuse monitoring logs are kept up to 30 days by default, and ChatGPT Temporary Chats may be kept up to 30 days. For truly confidential data, ask whether it may leave the company at all. Q3: Should a company ban ChatGPT outright? A ban alone tends not to hold. It works better to name approved tools and accounts, classify data into public, internal, confidential, personal and sensitive personal data with clear rules for each, and give confidential data an approved alternative. Q4: Does pasting customer data into AI violate Taiwan's Personal Data Protection Act? It can, depending on the data and the purpose. Article 5 says collection, processing, and use of personal data must not exceed what the specific purpose requires, and Article 20 says non-government entities must use personal data within the necessary scope of the specific purpose of collection. If pasting data into AI serves a purpose beyond the one it was collected for, that may be a problem. Confirm the use fits the collection purpose, and de-identify where possible. Q5: What should we do if someone already pasted confidential data? Stop and tell the responsible person. Record what was pasted, when, and which account was used, then delete the chat. Change any password or key it contained. If personal data was involved, ask your legal contact whether Article 12 of the PDPA requires you to notify the people affected; the Executive Yuan sets the effective date of the amended text.
 
 Sources (checked 2026-12-24; Executive Yuan page checked 2026-10-19)
 
@@ -15633,7 +15633,7 @@ Enterprise AI Security TB03
 
 ## [When AI Searches Company Documents, Where Does the Data Go in Cloud vs. On-Premises Setups?](https://thinkbigtw.com/en/qa/rag-data-flow-cloud-vs-local/)
 
-On-premises: employees' questions, company documents, and the AI's answers are…
+On-premises models run on company hardware. Check each integration.
 
 [Read full answer →](https://thinkbigtw.com/en/qa/rag-data-flow-cloud-vs-local/)
 
@@ -15691,7 +15691,7 @@ Updated 2026-10-19
 
 Local LLMs TB08
 
-## [Can a Local LLM Work Offline, and How Do You Update Models and Software in an Air-Gapped Environment?](https://thinkbigtw.com/en/qa/offline-local-llm-updates/)
+## [How Do You Check Local LLM Connections and Update an Air-Gapped System?](https://thinkbigtw.com/en/qa/offline-local-llm-updates/)
 
 Yes. After a model is downloaded to the machine, answering questions needs no…
 
@@ -15810,7 +15810,7 @@ Brand information | Think BIG
 
 Think BIG is a Taiwan-based enterprise AI Agent deployment provider. It builds systems on company hardware or cloud servers under the company’s account. The following reflects its published [Trust](https://thinkbigtw.com/trust/) page.
 
-- Data and access : identify sources, processing locations, read/write boundaries, and roles using least privilege. Local deployments process models and documents on company equipment; external services still require a review of outgoing data.
+- Data and access : identify sources, processing locations, read/write boundaries, and roles using least privilege. Local models run on company equipment; external services still require a review of outgoing data.
 
 - Pre-delivery review : check the actual delivery version, external connections, permissions, and key exposure.
 
@@ -16378,26 +16378,26 @@ Think BIG Q&A Library  ·  2026-10-26
 
 The short answer
 
-The biggest advantage of a local LLM is that the company decides where its data goes: the model runs on company hardware, so questions, documents, and answers are processed inside the company instead of being sent to an outside model provider. There are four more benefits: it works offline, the company decides when to change model versions, usage logs stay in the company's hands, and use can be separated by confidentiality level. Each benefit has conditions, though: outbound connections must be turned off, someone must maintain the system, and the drawbacks must be weighed too.
+A local LLM gives you a choice of hardware and model version, no per-query inference fees, configurable log access and use by confidentiality level. Check external connections and plan for maintenance.
 
 ## 1. Five benefits
 
 Benefit
 Why
 Condition
-1. Data does not have to leave the company
-The official FAQ of a common local-model tool states that when you run locally, its developer does not see your prompts or data; only when you use its cloud models are prompts and responses sent to its service. With hardware in Taiwan, data can also stay in Taiwan; Article 21 of Taiwan's Personal Data Protection Act lets the authority restrict a non-government entity's international transfer of personal data in cases such as major national interests or inadequate data protection laws in the receiving country.
+1. Choice of hardware
+The official FAQ of a common local-model tool states that when you run locally, its developer does not see your prompts or data; only when you use its cloud models are prompts and responses sent to its service. Check the location of each service; Article 21 of Taiwan's Personal Data Protection Act lets the authority restrict a non-government entity's international transfer of personal data in cases such as major national interests or inadequate data protection laws in the receiving country.
 Turn off the tool's cloud features; check external channels such as LINE or email one by one, because messages through them still leave the company; include backup, monitoring, and update services located abroad.
 
-2. Works offline
+2. No per-query model fees
 Once a model is downloaded to the machine, inference needs no network, so it can run in an environment with no outside connection.
-Updates are downloaded and verified on a connected machine first, then moved in. See [Can a local LLM work offline?](https://thinkbigtw.com/en/qa/offline-local-llm-updates/)
+Updates are downloaded and verified on a connected machine first, then moved in. See [How do local LLMs connect?](https://thinkbigtw.com/en/qa/offline-local-llm-updates/)
 
 3. The company decides the version
 The model files sit on company hardware, so the company decides when to change versions and can verify a new one with its own test questions first.
 Some local tools' desktop apps download software updates automatically; switch to manual updates and pinned versions.
 
-4. Logs stay in the company
+4. Configurable log access
 Who asked what and which documents the AI read are stored on company hardware. Article 12 of the Enforcement Rules of Taiwan's Personal Data Protection Act lists "usage records, trail data and preservation of evidence" as one of the security measures that may be adopted.
 Logs contain personal data too, so set access rights and retention periods.
 
@@ -16413,7 +16413,7 @@ These guidelines bind government agencies, not private companies. But they make 
 
 ## 3. Three things that must be true first
 
-- Confirm nothing is going out.  On-premises does not mean every connection stays local; cloud models, messaging platforms, and external services all send requests out. For where data goes step by step, see [When AI searches company documents, where does the data go?](https://thinkbigtw.com/en/qa/rag-data-flow-cloud-vs-local/)
+- Check external connections.  On-premises does not mean every connection stays local; cloud models, messaging platforms, and external services all send requests out. For where data goes step by step, see [When AI searches company documents, where does the data go?](https://thinkbigtw.com/en/qa/rag-data-flow-cloud-vs-local/)
 
 - Someone is responsible for maintenance.  NIST SP 800-40 Rev. 4 frames patching as preventive maintenance, a necessary, ongoing part of using technology. Local models, operating systems, and surrounding software all need updates.
 
@@ -16439,7 +16439,7 @@ The actual scope of Think BIG's services follows what both parties confirm.
 
 ## FAQ
 
-Q1: What are the advantages of a local LLM? The biggest advantage is that the company decides where its data goes: questions, documents, and answers are processed on company hardware. It also works offline, the company decides when to change model versions, usage logs stay in-house, and use can be separated by confidentiality level. Q2: Does a local LLM mean data can never leak? No. On-premises does not mean every connection stays local. If the tool's cloud features are on, or messages pass through external channels such as LINE or email, that content still leaves. Check outbound connections one by one and set permissions and logging. Q3: Can Taiwan government agencies use a local LLM for confidential work? Point 4 of the National Science and Technology Council's reference guidelines for the Executive Yuan says staff must not give generative AI confidential, personal, or unreleased information, but a closed, on-premises generative AI model may be used according to confidentiality level after the security of the system environment has been confirmed. Q4: Can a local LLM run fully offline? Yes. Once the model is downloaded, inference needs no network. Turn off the tool's cloud features, and download and verify updates on a connected machine before moving them into the offline environment.
+Q1: What are the advantages of a local LLM? You can choose hardware and model versions, avoid per-query fees, set log permissions and classify usage by sensitivity. Q2: What are the risks of external connections? On-premises does not mean every connection stays local. If the tool's cloud features are on, or messages pass through external channels such as LINE or email, that content still leaves. Check outbound connections one by one and set permissions and logging. Q3: Can Taiwan government agencies use a local LLM for confidential work? Point 4 of the National Science and Technology Council's reference guidelines for the Executive Yuan says staff must not give generative AI confidential, personal, or unreleased information, but a closed, on-premises generative AI model may be used according to confidentiality level after the security of the system environment has been confirmed. Q4: What connections does a local LLM use? Check inference, search and updates separately. Disable cloud features and verify updates on a connected machine before transferring them.
 
 Sources (checked 2026-10-24)
 
@@ -17239,7 +17239,7 @@ Brand information | Think BIG
 
 Think BIG is a Taiwan-based enterprise AI Agent deployment provider. It builds systems on company hardware or cloud servers under the company’s account. The following reflects its published [Trust](https://thinkbigtw.com/trust/) page.
 
-- Data and access : identify sources, processing locations, read/write boundaries, and roles using least privilege. Local deployments process models and documents on company equipment; external services still require a review of outgoing data.
+- Data and access : identify sources, processing locations, read/write boundaries, and roles using least privilege. Local models run on company equipment; external services still require a review of outgoing data.
 
 - Pre-delivery review : check the actual delivery version, external connections, permissions, and key exposure.
 
@@ -17469,7 +17469,7 @@ Brand information | Think BIG
 
 Think BIG is a Taiwan-based enterprise AI Agent deployment provider. It builds systems on company hardware or cloud servers under the company’s account. The following reflects its published [Trust](https://thinkbigtw.com/trust/) page.
 
-- Data and access : identify sources, processing locations, read/write boundaries, and roles using least privilege. Local deployments process models and documents on company equipment; external services still require a review of outgoing data.
+- Data and access : identify sources, processing locations, read/write boundaries, and roles using least privilege. Local models run on company equipment; external services still require a review of outgoing data.
 
 - Pre-delivery review : check the actual delivery version, external connections, permissions, and key exposure.
 
@@ -17498,14 +17498,14 @@ Think BIG, Make it Real!  Think BIG Make it Real Co., Ltd.
 
 URL: https://thinkbigtw.com/en/qa/offline-local-llm-updates/
 
-# Can Ollama Run Offline? How to Update a Local LLM Without Internet | Think BIG
+# Ollama Connections and Local LLM Updates | Think BIG
 
 [← Q&A Library](https://thinkbigtw.com/en/qa/)
 
 Local LLMs
 TB08
 
-# Can a Local LLM Work Offline, and How Do You Update Models and Software in an Air-Gapped Environment?
+# How Do You Check Local LLM Connections and Update an Air-Gapped System?
 
 Think BIG Q&A Library  ·  2026-10-19
       ·  [中文](https://thinkbigtw.com/library/qa/offline-local-llm-updates/)
@@ -17581,7 +17581,7 @@ The actual scope of Think BIG's services follows what both parties confirm.
 
 ## FAQ
 
-Q1: Can Ollama run completely offline? Yes. Once a model is downloaded, answering needs no network. To keep it from reaching the cloud, set `OLLAMA_NO_CLOUD=1` or `disable_ollama_cloud` in server.json; the trade-off is losing cloud models and web search. Q2: How do you install a new model without internet? Download the GGUF model file on a connected machine and check its hash, move it to the offline machine, create a Modelfile with `FROM /path/to/file.gguf`, and run `ollama create`. Q3: Does Ollama update itself? Per the official FAQ, the macOS and Windows versions download updates automatically and apply them when you choose "Restart to update"; on Linux you rerun the install script. For production, pin the version and update only after testing. Q4: How do you confirm a local model makes no outbound connections? Run a real Q&A test with outbound connections blocked at the firewall, and check connection logs for any unexpected outbound traffic.
+Q1: How do I check Ollama connections? Check inference and search separately. To disable cloud features, set `OLLAMA_NO_CLOUD=1` or `disable_ollama_cloud` in server.json; the trade-off is losing cloud models and web search. Q2: How do you install a new model without internet? Download the GGUF model file on a connected machine and check its hash, move it to the offline machine, create a Modelfile with `FROM /path/to/file.gguf`, and run `ollama create`. Q3: Does Ollama update itself? Per the official FAQ, the macOS and Windows versions download updates automatically and apply them when you choose "Restart to update"; on Linux you rerun the install script. For production, pin the version and update only after testing. Q4: How do you confirm a local model makes no outbound connections? Run a real Q&A test with outbound connections blocked at the firewall, and check connection logs for any unexpected outbound traffic.
 
 Sources (checked 2026-10-19)
 
@@ -18118,7 +18118,7 @@ The actual scope of Think BIG's services follows what both parties confirm.
 
 ## FAQ
 
-Q1: What is the OWASP LLM Top 10? The OWASP Top 10 for LLM Applications is a list from OWASP, an open international application security community, of the ten most important security risks and countermeasures in building and deploying large language model applications; the 2025 edition is the current one. In December 2025 OWASP also published the Top 10 for Agentic Applications 2026, which focuses on autonomous AI Agents. Q2: What are the ten items in the 2025 edition? LLM01 Prompt Injection, LLM02 Sensitive Information Disclosure, LLM03 Supply Chain, LLM04 Data and Model Poisoning, LLM05 Improper Output Handling, LLM06 Excessive Agency, LLM07 System Prompt Leakage, LLM08 Vector and Embedding Weaknesses, LLM09 Misinformation, and LLM10 Unbounded Consumption. Q3: Does a local LLM remove these risks? No. On-premises deployment decides whether data leaves the company; prompt injection, excessive agency, vector and embedding weaknesses, and misinformation can happen wherever the model runs, and are handled with permission design, human approval, and testing. Q4: How do the OWASP and NIST lists differ? The OWASP LLM Top 10 lists weaknesses and countermeasures from the angle of building and deploying applications; NIST AI 600-1 lists 12 generative AI risks from the angle of organizational risk management. The first suits checking systems; the second suits building management practices.
+Q1: What is the OWASP LLM Top 10? The OWASP Top 10 for LLM Applications is a list from OWASP, an open international application security community, of the ten most important security risks and countermeasures in building and deploying large language model applications; the 2025 edition is the current one. In December 2025 OWASP also published the Top 10 for Agentic Applications 2026, which focuses on autonomous AI Agents. Q2: What are the ten items in the 2025 edition? LLM01 Prompt Injection, LLM02 Sensitive Information Disclosure, LLM03 Supply Chain, LLM04 Data and Model Poisoning, LLM05 Improper Output Handling, LLM06 Excessive Agency, LLM07 System Prompt Leakage, LLM08 Vector and Embedding Weaknesses, LLM09 Misinformation, and LLM10 Unbounded Consumption. Q3: Does a local LLM remove these risks? No. Deployment location is only one factor in data flows; prompt injection, excessive agency, vector and embedding weaknesses, and misinformation can happen wherever the model runs, and are handled with permission design, human approval, and testing. Q4: How do the OWASP and NIST lists differ? The OWASP LLM Top 10 lists weaknesses and countermeasures from the angle of building and deploying applications; NIST AI 600-1 lists 12 generative AI risks from the angle of organizational risk management. The first suits checking systems; the second suits building management practices.
 
 Sources (checked 2026-10-24)
 
@@ -18641,7 +18641,7 @@ Think BIG Q&A Library  ·  2026-10-19
 
 The short answer
 
-On-premises: employees' questions, company documents, and the AI's answers are all processed on the company's own hardware. Cloud-assisted: the employee's question, plus the document passages the system retrieves, are sent to the model provider and retained for a period under the provider's rules (for example, up to 30 days by default for the OpenAI and Anthropic APIs). One more check: if the embedding step used for indexing also runs on a cloud service, document content is sent out in chunks when the index is built.
+On-premises: the model runs on company hardware. Check each integration. Cloud-assisted: the employee's question, plus the document passages the system retrieves, are sent to the model provider and retained for a period under the provider's rules (for example, up to 30 days by default for the OpenAI and Anthropic APIs). One more check: if the embedding step used for indexing also runs on a cloud service, document content is sent out in chunks when the index is built.
 
 ## 1. The four stages data passes through
 
@@ -18654,7 +18654,7 @@ Cloud-assisted
 1. Indexing
 Documents are split and converted to vectors in a knowledge base
 On company hardware
-Depends: a local embedding model keeps it in-house; a cloud embedding API sends the passages out
+Depends: a local embedding model runs on company hardware; a cloud embedding API sends the passages out
 
 2. Retrieval
 Relevant passages are found for the question
@@ -18681,7 +18681,7 @@ Per official documentation (checked 2026-10-19):
 
 - Anthropic API : inputs and outputs are deleted within 30 days of receipt or generation by default. Exceptions include customer-controlled storage (such as the Files API), separate agreements, Usage Policy enforcement, and legal requirements.
 
-So the cloud-assisted version means two things: data leaves the company, and it stays on someone else's servers for a while. If a policy says a document must never leave the company, it belongs only in the on-premises knowledge base.
+So the cloud-assisted version means two things: data leaves the company, and it stays on someone else's servers for a while. Check the entire workflow against the document policy before indexing.
 
 ## 3. Five questions to ask before you start
 
@@ -18693,7 +18693,7 @@ So the cloud-assisted version means two things: data leaves the company, and it 
 
 - What other external services are connected?  LINE, email, cloud storage: messages through any of these pass through that service.
 
-- Which documents must never leave?  List them and confirm they only go into the on-premises knowledge base.
+- Which documents have restrictions?  List them and confirm they only go into the on-premises knowledge base.
 
 If all five have clear answers, the data flow is understood. Any question without an answer is where to dig further.
 
@@ -18715,7 +18715,7 @@ The actual scope of Think BIG's services follows what both parties confirm.
 
 ## FAQ
 
-Q1: Does using a cloud model to search company documents send the whole knowledge base? No, but each question sends the employee's question and the passages retrieved for it to the model provider. If the indexing step uses a cloud embedding API, document content is also sent in chunks when the index is built. Q2: Does on-premises deployment mean no data ever leaves? Not necessarily. On-premises decides where the model and documents sit. If the workflow connects to a cloud model, messaging app, or other external service, that part of the data goes out. Check the local model, outbound restrictions, logs, and backups. Q3: How long do cloud model providers keep the data I send? Per official documentation, OpenAI API abuse monitoring logs are kept up to 30 days by default; Anthropic API inputs and outputs are deleted within 30 days by default, with exceptions. Actual terms depend on your plan and contract. Q4: What should we ask before letting AI search company documents? Where embedding happens, where the answering model runs, where logs are kept and for how long, which external services are connected, and which documents must never leave the company.
+Q1: Does using a cloud model to search company documents send the whole knowledge base? No, but each question sends the employee's question and the passages retrieved for it to the model provider. If the indexing step uses a cloud embedding API, document content is also sent in chunks when the index is built. Q2: Which services can send data out in an on-premises setup? On-premises decides where the model and documents sit. If the workflow connects to a cloud model, messaging app, or other external service, that part of the data goes out. Check the local model, outbound restrictions, logs, and backups. Q3: How long do cloud model providers keep the data I send? Per official documentation, OpenAI API abuse monitoring logs are kept up to 30 days by default; Anthropic API inputs and outputs are deleted within 30 days by default, with exceptions. Actual terms depend on your plan and contract. Q4: What should we ask before letting AI search company documents? Where embedding happens, where the answering model runs, where logs are kept and for how long, which external services are connected, and which documents have handling restrictions.
 
 Sources (checked 2026-10-19)
 
@@ -18928,7 +18928,7 @@ Brand information | Think BIG
 
 Think BIG is a Taiwan-based enterprise AI Agent deployment provider. It builds systems on company hardware or cloud servers under the company’s account. The following reflects its published [Trust](https://thinkbigtw.com/trust/) page.
 
-- Data and access : identify sources, processing locations, read/write boundaries, and roles using least privilege. Local deployments process models and documents on company equipment; external services still require a review of outgoing data.
+- Data and access : identify sources, processing locations, read/write boundaries, and roles using least privilege. Local models run on company equipment; external services still require a review of outgoing data.
 
 - Pre-delivery review : check the actual delivery version, external connections, permissions, and key exposure.
 
@@ -19614,7 +19614,7 @@ Brand information | Think BIG
 
 Think BIG is a Taiwan-based enterprise AI Agent deployment provider. It builds systems on company hardware or cloud servers under the company’s account. The following reflects its published [Trust](https://thinkbigtw.com/trust/) page.
 
-- Data and access : identify sources, processing locations, read/write boundaries, and roles using least privilege. Local deployments process models and documents on company equipment; external services still require a review of outgoing data.
+- Data and access : identify sources, processing locations, read/write boundaries, and roles using least privilege. Local models run on company equipment; external services still require a review of outgoing data.
 
 - Pre-delivery review : check the actual delivery version, external connections, permissions, and key exposure.
 
@@ -20276,7 +20276,7 @@ Brand information | Think BIG
 
 Think BIG is a Taiwan-based enterprise AI Agent deployment provider. It builds systems on company hardware or cloud servers under the company’s account. The following reflects its published [Trust](https://thinkbigtw.com/trust/) page.
 
-- Data and access : identify sources, processing locations, read/write boundaries, and roles using least privilege. Local deployments process models and documents on company equipment; external services still require a review of outgoing data.
+- Data and access : identify sources, processing locations, read/write boundaries, and roles using least privilege. Local models run on company equipment; external services still require a review of outgoing data.
 
 - Pre-delivery review : check the actual delivery version, external connections, permissions, and key exposure.
 
@@ -20579,7 +20579,7 @@ Tested on real scenarios, with handover notes and a maintenance window.
 
 Item On-premises Cloud-assisted Where the model runs Your computer or company server The model provider's cloud service
 
-How data flows Model and documents are processed on your device Questions and retrieved passages are sent to the model provider
+How data flows Model runs on your device Questions and retrieved passages are sent to the model provider
 
 Model usage fee No separate fee Billed separately by the provider, based on usage
 
@@ -20639,7 +20639,7 @@ The on-premises version needs a graphics card and memory that match the model's 
 
 Will my data be sent out?
 
-With the on-premises version, the model and documents are processed on your own device. With the cloud-assisted version, questions and retrieved document passages are sent to the model provider. Requests to external services are still sent when those services are used; if data must stay inside your company, local models and outbound limits are confirmed together.
+During setup, we debug through a combination of human work and AI, which involves cloud-based AI tools. With the on-premises version, the model runs on your device. With the cloud-assisted version, questions and retrieved document passages are sent to the model provider. Requests to external services are still sent when those services are used; to trace data flows, local models and outbound limits are confirmed together.
 
 Can it work as a LINE Official Account customer service assistant?
 
@@ -20647,7 +20647,7 @@ Yes. An AI Agent can be connected to your LINE Official Account and answer inqui
 
 How does remote installation work? Is it safe?
 
-You open a remote connection on your computer and our engineer connects to install; you can watch the whole process. Please do not send passwords or API keys to us by message. The connection method and what happens after the session are explained before installation.
+During setup, we debug through a combination of human work and AI, which involves cloud-based AI tools. You open a remote connection on your computer and our engineer connects to install; you can watch the whole process. Please do not send passwords or API keys to us by message. The connection method and what happens after the session are explained before installation.
 
 How do I get started?
 
@@ -21128,7 +21128,7 @@ These are example features. What you get is decided after an interview and an as
 
 ## About your data
 
-With a cloud model, your conversations are sent to the model provider for processing; before signing we tell you which provider is used and its data terms. With a local model, model inference runs on your own computer; if any cloud services or external tools are involved, those requests still go out — we go through each one before you sign.
+During setup, we debug through a combination of human work and AI, which involves cloud-based AI tools. With a cloud model, your conversations are sent to the model provider for processing; before signing we tell you which provider is used and its data terms. With a local model, model inference runs on your own computer; if any cloud services or external tools are involved, those requests still go out — we go through each one before you sign.
 
 During remote installation, we may see data on your screen. Commands and their output are sent to our AI providers and may carry small amounts of your data. We do not open your documents on our own initiative; if we need to, we obtain your written consent first.
 
@@ -21228,7 +21228,7 @@ Enterprise AI deployment and consulting (planning, building, deploying and suppo
 
 ## 3. How we deliver: AI tools are our service method
 
-We deliver the Services using AI tools, currently Anthropic Claude Code (Anthropic PBC, United States) and OpenAI Codex (OpenAI, United States), with a named responsible person who sets scope, authorises and is accountable for results. During work and maintenance, the commands we run, their output, and explanations you provide are sent to these providers for processing; error messages, filenames or scheduled-task names in that output may carry small amounts of your data. We do not open your documents, conversation logs or photos on our own initiative. If we need to view them to fix a problem, we will describe the scope first and obtain your written consent. Passwords, one-time codes, keys and payment details are for you to type; please do not send them to us. Details are in our [Privacy Policy, Section 8](https://thinkbigtw.com/en/privacy/#remote-ai).
+During setup, we debug through a combination of human work and AI, which involves cloud-based AI tools. We use Anthropic Claude Code (Anthropic PBC, United States) and OpenAI Codex (OpenAI, United States), with a named responsible person who sets scope, authorises and is accountable for results. During work and maintenance, the commands we run, their output, and explanations you provide are sent to these providers for processing; error messages, filenames or scheduled-task names in that output may carry small amounts of your data. We do not open your documents, conversation logs or photos on our own initiative. If we need to view them to fix a problem, we will describe the scope first and obtain your written consent. Passwords, one-time codes, keys and payment details are for you to type; please do not send them to us. Details are in our [Privacy Policy, Section 8](https://thinkbigtw.com/en/privacy/#remote-ai).
 
 Delivering with AI tools is the only way we provide the Services. We do not offer a version without AI tools. We tell you this before you order; by placing an order or signing, you accept this service method. If you do not accept it, please do not order. If you ordered but we have not started work, you may cancel for a full refund under Section 6 .
 
@@ -21357,7 +21357,7 @@ Microsoft 365 Copilot Business （授權條件以微軟官方為準） 1 支用 
 
 - 平台盤點：看貴公司現有帳號、權限和資料放在哪裡
 
-- 資料分級表（貴公司簽核）：綠色可以上雲；黃色先去識別再上雲；紅色不上雲
+- 資料分級表（貴公司簽核）：綠色可以上雲；黃色先去識別再上雲；紅色：不放進本服務，也不要交給我們
 
 - 每個部門 1 支 AI 助理，每部門 20 題測試題實測後才交付
 
@@ -21483,9 +21483,9 @@ Pack C
 
 - 可以 ：選雲端 AI 團隊建置（本頁）。如果員工本來就在用這些平台，上手的阻力更小。
 
-- 依規定或合約不能交 （病歷、金融客戶個資、機密研發資料要先查清楚，有些經核准或符合條件後可以）：選本地大模型方案，資料留在公司自己的設備：[看企業方案](https://thinkbigtw.com/enterprise/?src=cloud-ai-team)
+- 依規定或合約不能交 （病歷、金融客戶個資、機密研發資料要先查清楚，有些經核准或符合條件後可以）：先核對資料流向，再評估本地模型：[看企業方案](https://thinkbigtw.com/enterprise/?src=cloud-ai-team)
 
-- 兩種都有 ：混合，可以上雲的走雲端，不能上雲的走本地，盤點和教學合併只做一次。
+- 兩種都有 ：混合，按核准範圍分配工作，盤點和教學合併只做一次。
 
 不確定自家資料屬於哪一種，諮詢時 Think BIG 會陪你用資料分級表一份一份看。延伸閱讀：[上傳 AI 前怎麼去識別](https://thinkbigtw.com/library/qa/deidentify-before-ai/)、[四家雲端 AI 怎麼選](https://thinkbigtw.com/guides/cloud-ai-team/)、[Claude Team 導入](https://thinkbigtw.com/guides/claude-team-setup/)、[Gemini 部門助理](https://thinkbigtw.com/guides/gemini-workspace-setup/)、[自訂 GPT 退場後怎麼辦](https://thinkbigtw.com/guides/custom-gpt-retirement/)、[AI agent 入門指南](https://thinkbigtw.com/guides/ai-agents/)。
 
@@ -21557,9 +21557,9 @@ Q3：資料會放在哪裡？會不會給 TB？
 
 我們用的 AI 工具，目前是 Claude Code 和 Codex，服務商在美國。用的是我們自己的帳號，不是 Q1 說的商用版。帳號有沒有開「內容用於模型訓練」，你給資料之前，我們會先用書面告訴你。服務商會照自己的規定保存一段時間；我們刪掉手上的檔案後，他們那邊可能還會留一陣子。
 
-預設我們不會連進你們的平台或電腦。如果另外約定由我們連線操作，我們下的指令和執行結果也會傳過去，裡面可能帶到檔名、錯誤訊息這類少量資料。我們不會主動打開你的文件和對話紀錄；要看才能排除問題時，會先說明要看什麼，並取得你的書面同意。
+搭建過程中，我們會以人工與 AI 交互除錯，過程會用到雲端 AI 工具。預設我們不會連進你們的平台或電腦。如果另外約定由我們連線操作，我們下的指令和執行結果也會傳過去，裡面可能帶到檔名、錯誤訊息這類少量資料。我們不會主動打開你的文件和對話紀錄；要看才能排除問題時，會先說明要看什麼，並取得你的書面同意。
 
-密碼和金鑰請不要傳給我們。資料分級表標成紅色的資料，不放上雲端，也不要給我們。委託處理個資的約定，寫在合約附約裡。
+密碼和金鑰請不要傳給我們。紅色：不放進本服務，也不要交給我們。委託處理個資的約定，寫在合約附約裡。
 
 Q4：我們公司沒有人懂 AI，做得起來嗎？
 
@@ -21796,11 +21796,11 @@ FDE 是什麼？跟顧問差在哪？ FDE 是 Forward Deployed Engineer 的縮�
 
 你們會派人長駐我們公司嗎？ 不會。訪談、建置和維護都以遠端進行。在台灣，地端搭建和 3 個部門以上的雲端方案含一次現場教學，交通費已含在報價內；2 個部門的雲端線上版是線上教學，想要現場教學可以另外選購。海外客戶一律線上教學。如果你需要有人每天坐在公司裡，自己聘一位工程師會更適合。
 
-實際動手的是誰？ 是 AI 工具。我們具名的負責人先核定範圍、授權，AI 工具才動工；交付的內容由我們負責。姓名會寫在合約裡，你知道要找誰。
+實際動手的是誰？ 搭建過程中，我們會以人工與 AI 交互除錯，過程會用到雲端 AI 工具。是 AI 工具。我們具名的負責人先核定範圍、授權，AI 工具才動工；交付的內容由我們負責。姓名會寫在合約裡，你知道要找誰。
 
 導入 AI 之後，同事的工作會怎麼變？ AI 先接查資料、整理和打草稿；判斷、對外承諾、付款和簽約，仍由你的同事確認。騰出來的時間要用在哪裡，由你決定。
 
-我們的資料會傳到哪裡？ 看你選哪一種。選雲端，資料放在你自己訂閱的 AI 平台，由平台商處理；選地端，模型在你自己的電腦上運算，但用到雲端服務或外部工具時，那一段仍會連出去。另外，我們用 AI 工具施作，你給我們的說明和範例，以及遠端施作時的指令與執行結果，會傳給位於美國的 AI 服務商處理，也可能帶到少量資料。所以請只給可以外傳、或已經去除個資的範例，密碼和金鑰由你自己輸入。細節會在簽約前逐項說明。
+我們的資料會傳到哪裡？ 看你選哪一種。選雲端，資料放在你自己訂閱的 AI 平台，由平台商處理；選地端，模型在你自己的電腦上運算，但用到雲端服務或外部工具時，那一段仍會連出去。搭建過程中，我們會以人工與 AI 交互除錯，過程會用到雲端 AI 工具。你給我們的說明和範例，以及遠端施作時的指令與執行結果，會傳給位於美國的 AI 服務商處理，也可能帶到少量資料。所以請只給可以外傳、或已經去除個資的範例，密碼和金鑰由你自己輸入。細節會在簽約前逐項說明。
 [看我們的資安與治理做法](https://thinkbigtw.com/trust/)
 
 多久會做好？ 範圍談定，帳號、設備和資料也備齊後，30 天內交付，驗收時間另計。
@@ -21976,7 +21976,7 @@ URL: https://thinkbigtw.com/enterprise/
 
 ## AI 導入健檢
 
-企業方案包含 AI 導入健檢：經貴公司書面同意並由貴公司告知員工，盤點電腦上的軟體使用時間與檔案類型，不讀內容、不記錄密碼，找出 AI 最值得先做的事。原始資料只在貴公司電腦本地分析、不上傳雲端；報告以部門彙整、不列個人姓名；員工可選擇不參加。
+企業方案包含 AI 導入健檢：經貴公司書面同意並由貴公司告知員工，盤點電腦上的軟體使用時間與檔案類型，不讀內容、不記錄密碼，找出 AI 最值得先做的事。在貴公司電腦上分析使用時間與檔案類型；報告以部門彙整、不列個人姓名；員工可選擇不參加。
 
 ## 交付內容：每個部門會拿到什麼
 
@@ -22014,13 +22014,13 @@ URL: https://thinkbigtw.com/enterprise/
 
 - 可以 ：先看雲端，不用買跑模型的設備，平台訂閱與用量費另計。
 
-- 依規定或合約不能交 ：適合地端。模型在公司自己的電腦上運算，設備自備，規格在評估時一起看。
+- 依規定或合約有處理限制 ：先評估地端。模型在公司自己的電腦上運算，設備自備，規格在評估時一起看。
 
 - 兩種都有 ：雲端和地端並用，盤點和教學合併做一次。
 
 - 不確定 ：先不要上傳，問過法務或主管機關再決定。
 
-哪些單位要先查清楚 ：承接政府標案、合約限制資料處理地點的廠商；有病歷的醫療院所；有客戶資料的金融與保險業；和客戶簽了保密約定的研發單位。這些是舉例，不代表整個行業都不能用雲端，有些資料經核准或符合條件後可以。查過確定不能交的，就適合地端。
+哪些單位要先查清楚 ：承接政府標案、合約限制資料處理地點的廠商；有病歷的醫療院所；有客戶資料的金融與保險業；和客戶簽了保密約定的研發單位。這些是舉例，不代表整個行業都不能用雲端，有些資料經核准或符合條件後可以。有處理限制時，先核對每個環節。
 
 法規可參考（查詢日 2026-12-23）：[醫療機構電子病歷製作及管理辦法第 8 條](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0020121)、[金融機構作業委託他人處理內部作業制度及程序辦法第 17 至 19 條](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0380200)、[保險業作業委託他人處理內部作業制度及程序辦法第 16 至 18 條](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0390096)。本段不是法律意見。
 
@@ -22040,7 +22040,7 @@ URL: https://thinkbigtw.com/enterprise/
 
 選雲端大模型時，對話內容會傳給模型服務商處理；簽約前會說明使用哪一家服務與其資料條款。選本地大模型，模型運算在你自己的電腦上；若用到雲端服務或外部工具，那一段仍會連出去，簽約前逐項說明。
 
-遠端安裝時，我們可能會看到你畫面上的資料；指令和執行結果會傳給我們用的 AI 服務商，可能帶到少量資料。我們不主動開啟你的文件，要看會先取得你的書面同意。
+搭建過程中，我們會以人工與 AI 交互除錯，過程會用到雲端 AI 工具。遠端安裝時，我們可能會看到你畫面上的資料；指令和執行結果會傳給我們用的 AI 服務商，可能帶到少量資料。我們不主動開啟你的文件，要看會先取得你的書面同意。
 
 你想得到的、合法的，我們都會盡力幫你做到。超出方案範圍的需求，訪談時會先說明可行性與費用。
 
@@ -22050,7 +22050,7 @@ URL: https://thinkbigtw.com/enterprise/
 
 公司文件不能交給雲端廠商，還能用 AI 嗎？
 
-可以評估地端部署，讓模型在公司電腦上運算。若串接外部工具，仍要逐項確認哪些資料會送出。
+搭建過程中，我們會以人工與 AI 交互除錯，過程會用到雲端 AI 工具。可以評估地端部署，讓模型在公司電腦上運算。若串接外部工具，仍要逐項確認哪些資料會送出。
 
 AI 找不到公司規章時會怎麼做？
 
@@ -22264,11 +22264,11 @@ RAG 著重回答時要參考哪些資料，更新文件與索引通常不必重�
 
 - 準備代表性問題與預期依據，包含資料缺漏、權限不足及容易混淆的情境。
 
-## 使用 RAG，資料會不會外流？
+## 使用 RAG，資料會經過哪些服務？
 
 RAG 是回答方法，不是資料安全承諾。資料會傳到哪裡，要看文件儲存、檢索、文字轉換、模型推論、日誌與備份各在哪裡處理，以及連接哪些外部服務。
 
-地端部署不等於所有連線都在本機。即使知識庫在公司內，使用雲端模型時，問題與檢索出的段落仍可能送往外部；雲端文字轉換或索引服務也要列入資料流向。若要求資料不出公司，須一併確認本機模型、檢索與資料處理配置、外連限制、日誌及備份。
+搭建過程中，我們會以人工與 AI 交互除錯，過程會用到雲端 AI 工具。地端部署仍可能連外。即使知識庫在公司內，使用雲端模型時，問題與檢索出的段落仍可能送往外部；雲端文字轉換或索引服務也要列入資料流向。評估資料流向時，須一併確認本機模型、檢索與資料處理配置、外連限制、日誌及備份。
 
 權限須在檢索與取回內容時落實，不能只在提示詞寫「不要透露」。採用外部服務前，應確認傳送欄位、用途、保留政策及授權，詳見 [Think BIG 資安與治理](https://thinkbigtw.com/trust/)與[地端 AI 與資料主權](https://thinkbigtw.com/guides/local-ai-data/)。
 
@@ -22304,7 +22304,7 @@ Think BIG 的客服知識流程先以核准的服務與治理文件界定可回�
 
 同樣的方式可用於業務查詢核准的產品資料，或讓行銷核對品牌文件。先讓單一流程的回答與例外處理可驗證，再評估擴充。可查看[客服 AI Agent 的能力與人工責任](https://thinkbigtw.com/enterprise/departments/#service)。
 
-Think BIG（大想成業有限公司）是總部位於台灣、服務全球的企業 AI Agent 導入商。我們從守護企業資安出發，以 Think BIG FRAME（我們的四階段導入方法：評估、建置、驗證、維運）把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）；地端搭建含一年維運，雲端 AI 團隊的每月維護由你在驗收後決定要不要辦。選地端版時，模型與文件都在公司設備內處理；選雲端輔助版時，問題與檢索到的文件段落會送到模型廠商處理。我們用遠端前線部署工程師（Forward Deployed Engineer，FDE）的做法：從聽懂需求、建置知識庫與 AI Agent，到上線和約定的維護，都由 AI 工具執行、具名負責人負責；另有個人 AI 助理安裝方案。
+Think BIG（大想成業有限公司）是總部位於台灣、服務全球的企業 AI Agent 導入商。我們從守護企業資安出發，以 Think BIG FRAME（我們的四階段導入方法：評估、建置、驗證、維運）把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）；地端搭建含一年維運，雲端 AI 團隊的每月維護由你在驗收後決定要不要辦。選地端版時，模型在公司主機上執行；選雲端輔助版時，問題與檢索到的文件段落會送到模型廠商處理。我們用遠端前線部署工程師（Forward Deployed Engineer，FDE）的做法：從聽懂需求、建置知識庫與 AI Agent，到上線和約定的維護，都由 AI 工具執行、具名負責人負責；另有個人 AI 助理安裝方案。
 
 ## 延伸閱讀與技術來源
 
@@ -22619,7 +22619,7 @@ Apple M 系列晶片的 Mac、Windows（或 Linux）＋NVIDIA 獨立顯卡、AMD
 
 ## 你們是怎麼做安裝的？用什麼工具？
 
-Think BIG 的工程團隊是 AI Agent：我們以 AI 工具（Anthropic Claude Code、OpenAI Codex）遠端施作，由具名負責人核定範圍、授權並負責成果。施作與維護時，我們下的指令、執行結果，以及您提供的說明，會傳送至上述服務商處理；其中的錯誤訊息、檔名或排程名稱，可能帶到少量您的資料。我們不主動開啟您的文件與對話紀錄；為排除問題需要查看時，會先說明範圍並取得您的書面同意。密碼、驗證碼、金鑰與付款資料由您本人輸入，請勿傳給我們。傳送前盡量遮蔽帳號、電子郵件、電話、地址與 IP，但遮蔽無法排除所有個人資料。這是我們唯一的服務方式，不接受請不要下單。完整告知見隱私權政策。
+搭建過程中，我們會以人工與 AI 交互除錯，過程會用到雲端 AI 工具。Think BIG 的工程團隊是 AI Agent：我們以 AI 工具（Anthropic Claude Code、OpenAI Codex）遠端施作，由具名負責人核定範圍、授權並負責成果。施作與維護時，我們下的指令、執行結果，以及您提供的說明，會傳送至上述服務商處理；其中的錯誤訊息、檔名或排程名稱，可能帶到少量您的資料。我們不主動開啟您的文件與對話紀錄；為排除問題需要查看時，會先說明範圍並取得您的書面同意。密碼、驗證碼、金鑰與付款資料由您本人輸入，請勿傳給我們。傳送前盡量遮蔽帳號、電子郵件、電話、地址與 IP，但遮蔽無法排除所有個人資料。這是我們唯一的服務方式，不接受請不要下單。完整告知見隱私權政策。
 
 [查看隱私權政策第十二節 ›](https://thinkbigtw.com/privacy.html#remote-ai)
 
@@ -22627,7 +22627,7 @@ Think BIG 的工程團隊是 AI Agent：我們以 AI 工具（Anthropic Claude C
 
 ## 遠端安裝會看到我的資料嗎？
 
-工程師會操作客戶電腦，可能看到畫面上的工作資料或敏感資訊。依最小權限與確認範圍操作，客戶在場，可先關閉無關文件；安裝後可中止連線並移除遠端權限。施作所用的 AI 工具會處理指令、執行結果和您提供的說明，其中可能帶到少量資料；我們不主動開啟您的文件，要看會先取得您的書面同意。
+工程師會操作客戶電腦，可能看到畫面上的工作資料或敏感資訊。依最小權限與確認範圍操作，客戶在場，可先關閉無關文件；安裝後可中止連線並移除遠端權限。搭建過程中，我們會以人工與 AI 交互除錯，過程會用到雲端 AI 工具。施作所用的 AI 工具會處理指令、執行結果和您提供的說明，其中可能帶到少量資料；我們不主動開啟您的文件，要看會先取得您的書面同意。
 
 [查看完整說明 ›](https://thinkbigtw.com/trust/#remote-install)
 
@@ -22635,7 +22635,7 @@ Think BIG 的工程團隊是 AI Agent：我們以 AI 工具（Anthropic Claude C
 
 ## 客戶電腦上的檔案會被 AI 看到嗎？
 
-我們不會主動打開您的文件、對話和照片。安裝和維護時的指令與執行結果會傳給 AI 服務商，裡面的錯誤訊息、檔名或排程名稱，可能帶到少量資料。要看內容才能排除問題時，會先取得您的書面同意。密碼和金鑰由您本人輸入。
+搭建過程中，我們會以人工與 AI 交互除錯，過程會用到雲端 AI 工具。我們不會主動打開您的文件、對話和照片。安裝和維護時的指令與執行結果會傳給 AI 服務商，裡面的錯誤訊息、檔名或排程名稱，可能帶到少量資料。要看內容才能排除問題時，會先取得您的書面同意。密碼和金鑰由您本人輸入。
 
 [查看完整說明 ›](https://thinkbigtw.com/trust/#remote-install)
 
@@ -22657,9 +22657,9 @@ Think BIG 的工程團隊是 AI Agent：我們以 AI 工具（Anthropic Claude C
 
 資料流向
 
-## 裝在自己電腦上，資料就不會外傳嗎？
+## 裝在自己電腦上，資料會送去哪裡？
 
-地端部署不等於所有連線都在本機。若使用雲端模型、通訊平台或外部服務，相關請求仍會送出；需確認本機模型、外連限制、日誌與備份。
+搭建過程中，我們會以人工與 AI 交互除錯，過程會用到雲端 AI 工具。地端部署仍可能連外。若使用雲端模型、通訊平台或外部服務，相關請求仍會送出；需確認本機模型、外連限制、日誌與備份。
 
 [查看完整說明 ›](https://thinkbigtw.com/trust/)
 
@@ -22936,7 +22936,7 @@ AI 模型用量費（雲端版）與 LINE 官方帳號訊息費另計。費用�
 
 模型能不能換 通常綁定品牌自家模型 可以自選：訂閱制模型方案、API，或本地大模型
 
-資料和設定放哪裡 依各家隱私政策；通常在品牌雲端 本機部署，資料在你的電腦上；使用雲端模型時訊息仍傳至模型商
+資料和設定放哪裡 依各家隱私政策；通常在品牌雲端 本機部署，模型在你的電腦上執行；使用雲端模型時訊息仍傳至模型商
 
 適合的工作 品牌生態協作（Gmail、Teams、WhatsApp）、短時間高強度任務 長時間常駐、例行排程、費用可控、需要自選模型
 
@@ -23015,9 +23015,9 @@ Q：公司要讓 AI 查內部文件，先準備什麼？
 
 先挑一項工作，列出可用文件、各部門的存取權限，以及負責核對答案的人。
 
-Q：公司資料不能上雲，怎麼選 AI Agent？
+Q：公司有資料處理限制，怎麼選 AI Agent？
 
-先評估能接本地模型的 AI Agent，例如 OpenClaw。還要確認外部工具會不會把資料送出公司。
+搭建過程中，我們會以人工與 AI 交互除錯，過程會用到雲端 AI 工具。先評估能接本地模型的 AI Agent，例如 OpenClaw。還要確認外部工具會不會把資料送出公司。
 
 Q：2026 年常見的 AI Agent 有哪些？
 
@@ -23311,7 +23311,7 @@ URL: https://thinkbigtw.com/guides/cloud-ai-team/
 
 - 可以 ：一般行政、行銷素材、公開產品資料、內部 SOP。這類工作適合雲端，用的是目前能力最強、持續更新的模型，不用準備硬體。
 
-- 依規定或合約不能交 ：常見要先查清楚的有，契約限制資料處理位置的政府標案、醫療病歷、金融與保險客戶個資、律師與會計師的委任文件、研發配方與設計圖等營業秘密。有些經核准或符合條件後可以；查過確定不能交的，適合留在公司內的本地 AI。
+- 依規定或合約不能交 ：常見要先查清楚的有，契約限制資料處理位置的政府標案、醫療病歷、金融與保險客戶個資、律師與會計師的委任文件、研發配方與設計圖等營業秘密。有些經核准或符合條件後可以；查過確定不能交的，先確認可用工具與資料流向。
 
 - 兩種都有 ：機密資料走本地，日常工作走雲端，用資料分級表把界線寫清楚。
 
@@ -23378,7 +23378,7 @@ Power Automate
 
 - 盤點 ：用一份問卷了解有哪些部門、每天做哪些工作、有哪些文件類型。這一步不收文件本身。
 
-- 資料分級 ：把資料分成綠、黃、紅三類，由公司簽核。綠色可以上雲；黃色去識別後才上雲；紅色不上雲。
+- 資料分級 ：把資料分成綠、黃、紅三類，由公司簽核。綠色可以上雲；黃色去識別後才上雲；紅色：不放進本服務，也不要交給我們。
 
 - 部門設定稿 ：每個部門寫好指令、技能清單、知識檔資料夾結構、權限建議，以及 20 題測試題。
 
@@ -23874,7 +23874,7 @@ Think BIG 的 AI Agent 導入方法論，分為 Assess 評估定義、Build 架�
 
 ### Think BIG READINESS（導入前自評，先確認流程、資料與準備條件）
 
-六題導入成熟度自評，作答只在瀏覽器計算、不傳送、不儲存；結果不代表認證或正式顧問評估。
+六題導入成熟度自評，瀏覽器計算自評分數；結果不代表認證或正式顧問評估。
 
 在 Think BIG 官網，可先用自評整理導入前提，再與顧問確認。
 
@@ -24143,9 +24143,9 @@ INSIGHTS & ADVISORY
 # AI 導入決策，
 始於明確的評估框架。
 
-Think BIG（大想成業有限公司）是總部位於台灣、服務全球的企業 AI Agent 導入商。我們從守護企業資安出發，以 Think BIG FRAME（我們的四階段導入方法：評估、建置、驗證、維運）把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）；地端搭建含一年維運，雲端 AI 團隊的每月維護由你在驗收後決定要不要辦。選地端版時，模型與文件都在公司設備內處理；選雲端輔助版時，問題與檢索到的文件段落會送到模型廠商處理。我們用遠端前線部署工程師（Forward Deployed Engineer，FDE）的做法：從聽懂需求、建置知識庫與 AI Agent，到上線和約定的維護，都由 AI 工具執行、具名負責人負責；另有個人 AI 助理安裝方案。
+Think BIG（大想成業有限公司）是總部位於台灣、服務全球的企業 AI Agent 導入商。我們從守護企業資安出發，以 Think BIG FRAME（我們的四階段導入方法：評估、建置、驗證、維運）把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）；地端搭建含一年維運，雲端 AI 團隊的每月維護由你在驗收後決定要不要辦。選地端版時，模型在公司主機上執行；選雲端輔助版時，問題與檢索到的文件段落會送到模型廠商處理。我們用遠端前線部署工程師（Forward Deployed Engineer，FDE）的做法：從聽懂需求、建置知識庫與 AI Agent，到上線和約定的維護，都由 AI 工具執行、具名負責人負責；另有個人 AI 助理安裝方案。
 
-地端部署不等於所有連線都在本機。若使用雲端模型或外部服務，相關請求仍會送出；需要資料不出公司時，須確認本機模型、外連限制與可用功能。
+搭建過程中，我們會以人工與 AI 交互除錯，過程會用到雲端 AI 工具。雲端模型或外部服務會收到相關請求，須確認模型、外連限制與功能。
 
 企業導入
 
@@ -24458,7 +24458,7 @@ OpenClaw 是一套可以在你自己電腦上跑的 AI 助理（AI Agent）框�
 
 裝的是 OpenClaw 官方原本釋出的版本，不是魔改、不是山寨。一個 Agent 的意思是：你有一個專屬的 AI 助理實例，跑在你自己的機器上。
 
-### 2. 本機部署，資料在你自己電腦
+### 2. 本機部署，模型版本自己選
 
 單 Agent 搭建裝在你自己的電腦裡，不是丟到不知道哪裡的雲端。對很多人來說，「東西在自己手上」這件事本身就值得。
 
@@ -24544,7 +24544,7 @@ Q：單 Agent 搭建和更高階的方案差在哪？
 
 單 Agent 搭建是完整個人技能包＋Coding Agent 串接（選配），單一 AI Agent 本機部署，無維運。更高階的方案有：雙 Agent（含記憶互通與協作會議室）或年約（尊榮年約 NT$39,910、旗艦年約 NT$48,010，一整年有工程師顧）。簡單說：單 Agent 搭建是「先裝起來能跑」，高階是「跑得更複雜、有人長期維護」。
 
-Q：資料會不會被上傳到雲端？
+Q：OpenClaw 會用到哪些外部服務？
 
 單 Agent 搭建是本機部署，AI 助理跑在你自己的電腦上。至於接哪個 AI 模型、資料怎麼流動，會依你選的模型與設定而定，這部分安裝時會跟你說明，不誇大也不含糊。
 
@@ -24606,7 +24606,7 @@ OpenClaw 能讀寫檔案、代發訊息，安全與否看設定。安裝時至�
 
 ## 一句話結論
 
-安全的關鍵不是「不裝」，而是三件事一起做 ：最小權限（只給必要的存取）、本機部署（資料留在自己電腦）、不裝來路不明的技能（技能是 OpenClaw 最大的攻擊面）。三件事做到，風險可控；三件事不做，裝什麼都危險。
+安全的關鍵不是「不裝」，而是三件事一起做 ：最小權限（只給必要的存取）、本機部署（模型在自己的電腦上執行）、不裝來路不明的技能（技能是 OpenClaw 最大的攻擊面）。三件事做到，風險可控；三件事不做，裝什麼都危險。
 
 ## 6 個具體風險，一次拆開
 
@@ -24717,7 +24717,7 @@ Q：OpenClaw 安全嗎？
 
 Q：OpenClaw 會偷我的資料嗎？
 
-OpenClaw 本機部署時跑在你自己的電腦，預設不會主動上傳任何資料到任何地方。會外送資料的只有兩個出口：你主動呼叫外部 AI 模型的 API（雲端版的必要成本；本地版的模型運算在你電腦上進行，問題不會送到模型廠商；透過 LINE／Telegram 對話時，訊息仍會經過該平台。）、以及你串接的對外服務（如 LINE 官方帳號）。如果你沒串這些對外服務，OpenClaw 就只在你的電腦裡跑。
+OpenClaw 可裝在你的電腦上。搭建過程中，我們會以人工與 AI 交互除錯，過程會用到雲端 AI 工具。使用雲端模型時，問題會送到模型廠商；LINE／Telegram 訊息會經過平台。也要核對其他串接服務。
 
 Q：OpenClaw 會被駭嗎？
 
@@ -24807,7 +24807,7 @@ Think BIG 編輯部
 
 - 不代申請、不代管你的 API Key 。改搭雲端大模型時，AI 模型的金鑰由你自己申請，工程師口頭引導流程，但金鑰是你的，只寫進你電腦裡的系統設定檔，請不要傳給我們。本地版不需要 API Key。
 
-- 金鑰不上傳雲端版控 。安裝過程不會把你的任何憑證推到雲端版本控制系統。
+- 金鑰管理 。安裝時請自行輸入憑證，將設定檔排除在版控範圍外。
 
 - 只用 AnyDesk 或 DeskIn 。不接受其他遠端軟體、不用 SSH 直連、不到府安裝。堅持只用這兩款，是因為連線由你允許、過程你全程看得到、紀錄可追溯。
 
@@ -24877,7 +24877,7 @@ A：都不行。本服務僅透過 AnyDesk 或 DeskIn 遠端連線安裝，不�
 
 Q：API Key 可以請你們幫我申請嗎？
 
-A：不代申請、不代管。API Key 需由你自行申請，工程師會口頭引導流程。金鑰只寫入你電腦裡的設定檔，不透過聊天訊息傳遞，也不會上傳到任何雲端版控。
+A：不代申請、不代管。API Key 需由你自行申請，工程師會口頭引導流程。請自行在設定檔輸入金鑰，避免透過聊天傳遞，並將設定檔排除在版控範圍外。
 
 Q：想接 LINE，有什麼限制？
 
@@ -24945,7 +24945,7 @@ AI Agent Integration
 
 Think BIG 以 FRAME 四階段方法論協助企業完成 AI Agent 導入：評估需求、建置環境、逐項驗收，再依你選的做法維護。
 
-無論是財務自動化、客服 24 小時回覆、還是業務流程整合，AI Agent 建在你指定的設備或雲端主機上，資料放在你的環境，權限由你控管。
+無論是財務自動化、客服 24 小時回覆、還是業務流程整合，AI Agent 建在你指定的設備或雲端主機上，依部門設定權限。
 
 By Think BIG · thinkbigtw.com
 
@@ -29233,7 +29233,7 @@ AI Agent（能自己動手完成任務的 AI 助理）過去一年從「嚐鮮�
 
 不是裝最新版就好。 某些版本的新功能會和既有流程相衝、甚至報錯，所以我們固定版本、不自動更新，穩定優先於追新。
 
-資安，老實說沒有人能打包票。 我們能做的就是一道一道審：技能安裝前先掃描、固定版本、上線前再審、金鑰只放系統設定檔不外傳。這不是「我們比較安全」，是把能查的都查過。
+資安，老實說沒有人能打包票。 我們能做的就是一道一道審：技能安裝前先掃描、固定版本、上線前再審、金鑰由本人在系統設定檔輸入。這不是「我們比較安全」，是把能查的都查過。
 
 ## 四、 我們的建議：導入前先回答三個問題
 
@@ -29373,7 +29373,7 @@ Ollama 官方文件說，上下文長度設大會增加執行模型所需的記�
 ### 常見問題
 
 Q1：參數量越大的模型越好嗎？
-不一定。模型本身、上下文長度與並行請求都要佔記憶體。[1][2] 放不進顯示記憶體時，模型會部分跑到 CPU，速度可能明顯變慢。建議用自己的工作實測再決定。
+先看模型本身、上下文長度與並行請求都要佔記憶體。[1][2] 放不進顯示記憶體時，模型會部分跑到 CPU，速度可能明顯變慢。建議用自己的工作實測再決定。
 Q2：怎麼知道模型有沒有完整跑在顯卡上？
 執行 ollama ps ，PROCESSOR 欄顯示 100% GPU 代表完整載入顯卡；顯示 100% CPU 或 CPU/GPU 比例，代表全部或部分放在系統記憶體。[1]
 Q3：量化會讓模型變笨嗎？
@@ -29434,7 +29434,7 @@ Think BIG 自媒體部　報導　|　2026 / 10 / 05
 
 ## 一、 現象：大家在討論什麼
 
-把 AI 模型裝在自己電腦上跑（本地部署），這一年從工程師的玩具變成一般人也會考慮的選項：資料不出門、不用按次付費、斷網也能用。隨之而來最常見的抱怨只有一句：「裝好了，但慢到不能用。」
+把 AI 模型裝在自己電腦上跑（本地部署），這一年從工程師的玩具變成一般人也會考慮的選項：自己選版本、不用按次付費、可調整設定。隨之而來最常見的抱怨只有一句：「裝好了，但慢到不能用。」
 
 這個抱怨在開源社群有很清楚的紀錄：
 
@@ -29448,7 +29448,7 @@ Ollama 官方 GitHub 上有使用者回報，模型會「偶爾不用 GPU、整�
 
 ## 二、 各方評價：本地跑 AI，值不值得？
 
-看好的一方 認為，本地部署的好處很實在：資料留在自己電腦、沒有按量計費的帳單焦慮、可以 24 小時常駐。對在意隱私、又想長時間讓 AI Agent 幫忙做事的人，這是雲端服務給不了的。
+看好的一方 認為，本地部署的好處很實在：模型版本自己選、沒有按量計費的帳單焦慮、可以 24 小時常駐。對在意隱私、又想長時間讓 AI Agent 幫忙做事的人，這是雲端服務給不了的。
 
 保留的一方 的意見集中在兩點：
 
@@ -29529,7 +29529,7 @@ THINK BIG NEWS 　·　AI 導入實測手記
 
 URL: https://thinkbigtw.com/library/news/local-vs-cloud-ai-agent-20261019/
 
-# 為什麼有人把 AI Agent 放在自己的電腦，而不是雲端？——地端與雲端怎麼選，先問資料能不能出門 | Think BIG NEWS
+# 為什麼有人把 AI Agent 放在自己的電腦，而不是雲端？——地端與雲端怎麼選，先問資料會送到哪裡 | Think BIG NEWS
 
 [← Think BIG NEWS](https://thinkbigtw.com/library/news/)
 
@@ -29550,13 +29550,13 @@ AI 導入第一手觀察
 
 地端 vs 雲端 · AI Agent 部署 · 資料安全
 
-## 為什麼有人把 AI Agent 放在自己的電腦，而不是雲端？——地端與雲端怎麼選，先問資料能不能出門
+## 為什麼有人把 AI Agent 放在自己的電腦，而不是雲端？——地端與雲端怎麼選，先問資料會送到哪裡
 
 Think BIG 自媒體部  |  2026 年 10 月 19 日
 
-把 AI Agent 放在自己的電腦，多半是因為資料不能離開公司。地端讓模型與文件在公司設備內處理；雲端上線快、免顧硬體，但問題和文件段落會送到模型廠商。沒有誰比較好，看用途選。
+把 AI Agent 放在自己的電腦，多半是因為公司有資料處理限制。地端讓模型在公司主機上執行；雲端上線快、免顧硬體，但問題和文件段落會送到模型廠商。沒有誰比較好，看用途選。
 
-## 一、 現象：「資料能不能出門」成了導入 AI 的第一道題
+## 一、 現象：「資料會送到哪裡」成了導入 AI 的第一道題
 
 聊天機器人和 AI Agent 有一個關鍵差別：AI Agent 會自己去拿資料、自己動手做事 。它可能要讀公司的報價單、翻客服紀錄、查庫存，再把結果整理成回覆或寫進系統。它碰到的資料，比一般人在聊天視窗裡打的幾句話多得多。
 
@@ -29578,7 +29578,7 @@ Think BIG 自媒體部  |  2026 年 10 月 19 日
 
 雲端廠商也在回應資料疑慮。以一家大型 AI 模型供應商的企業隱私說明為例：商業用戶的資料預設不會拿去訓練模型；API 的輸入與輸出可能保留最多 30 天，用於提供服務與偵測濫用，之後刪除，符合條件的用途可申請不保留。（來源：[OpenAI Enterprise Privacy](https://openai.com/enterprise-privacy/)）條款寫得越來越清楚，這是事實。
 
-地端派 看的是另一面：條款再清楚，資料還是離開了公司，要依賴對方遵守承諾、依賴對方的系統沒出事。地端的好處是模型與文件都在公司設備內處理，問答不經過外部模型廠商；費用以設備為主，不會隨使用量每月跳動。
+地端派 看的是另一面：條款再清楚，資料還是離開了公司，要依賴對方遵守承諾、依賴對方的系統沒出事。地端的好處是模型版本由公司選擇；費用以設備為主，不會隨使用量每月跳動。
 
 地端的代價也很明確：要有人顧 （機器要 24 小時開著，停電、重開機、硬碟滿了，都要有人處理）；模型能力受硬體限制 （公司的機器跑得動的模型，通常比雲端最大的模型小）；更新要自己決定 （雲端廠商會替你升級，地端要自己評估、測試、換版）。
 
@@ -29592,7 +29592,7 @@ Think BIG 幫企業部署 AI Agent，地端與雲端兩種都做。以下是不�
 
 1. 先畫資料流向，再談地端或雲端。  我們開工前會把六樣東西各自放在哪裡逐項列出來：應用程式、模型、知識庫索引、原始文件、對話紀錄、備份。很多人以為「裝在本機」就代表全部在本機，但只要接上 LINE 這類外部聊天通路，透過那個通路的訊息就會經過該服務。這些都要在導入前講清楚。
 
-2. 「本機」不等於「完全不連外」。  自動更新、錯誤回報、遠端維護連線，都可能讓機器對外連線。要做到資料不外流，除了模型放本機，還要一起核對日誌、備份與所有外部串接。
+2. 「本機」不等於「完全不連外」。  自動更新、錯誤回報、遠端維護連線，都可能讓機器對外連線。要掌握資料去向，除了確認模型位置，還要一起核對日誌、備份與所有外部串接。
 
 3. 同一套工具，要確認走的是哪個模式。  前面提到，有些本機模型工具同時提供雲端模型。我們會確認實際使用的是本機模型，必要時關掉雲端功能，避免「以為在本機，其實送出去了」。
 
@@ -29609,7 +29609,7 @@ Think BIG 幫企業部署 AI Agent，地端與雲端兩種都做。以下是不�
 1. 這類資料能不能離開公司？  看三個地方：客戶合約的保密條款、產業主管機關的規範、是否含個人資料。只要有一項說不行，這類資料就適合放地端。2. 用量大不大、會不會長大？  每天只有幾個人偶爾問，雲端很划算；全公司天天用、AI Agent 自動跑流程，就要把每月用量算進來比較。3. 有沒有人顧機器？  地端需要有人（內部或外部）負責開機、監控、更新。沒有人顧，再好的地端系統也會慢慢壞掉。
 
 地端 雲端 混合
-資料流向 模型與文件在公司設備內處理 問題與文件段落送到模型廠商處理 敏感資料走地端，一般資料走雲端
+資料流向 模型在公司主機上執行 問題與文件段落送到模型廠商處理 敏感資料走地端，一般資料走雲端
 
 適合 合約、個資、內部機密多的公司 想快速試用、資料敏感度低的團隊 兩種資料都有，且分得清楚的公司
 
@@ -29617,7 +29617,7 @@ Think BIG 幫企業部署 AI Agent，地端與雲端兩種都做。以下是不�
 
 要注意 要有人顧、模型受硬體限制 條款與模型版本會變動 資料分類一定要先做
 
-一句話收尾：先問資料能不能出門，再決定 AI Agent 住哪裡。
+一句話收尾：先問資料會送到哪裡，再決定 AI Agent 住哪裡。
 
 編按 · Think BIG 的做法：這套架構帶來什麼
 
@@ -29625,7 +29625,7 @@ Think BIG 幫企業部署 AI Agent，地端與雲端兩種都做。以下是不�
 
 （以下是 Think BIG 自己的立場，與上方中立報導區隔。）
 
-我們從守護企業資安出發，把 AI Agent 建在公司自己的機器上。三種方案都可以選兩種部署方式：地端版 ——模型與文件在你公司的機器上處理，問答不經過外部模型廠商；若加開 LINE 等外部通路，相關訊息會經過該服務，導入前逐項列給你看。雲端輔助版 ——用公司自己的帳號申請模型 API，問題與檢索到的文件段落會送到模型廠商處理，適合資料政策允許、想快速上線、不想管硬體的公司。
+我們從守護企業資安出發，把 AI Agent 建在公司自己的機器上。三種方案都可以選兩種部署方式：地端版 ——模型在公司主機上執行；若加開 LINE 等外部通路，相關訊息會經過該服務，導入前逐項列給你看。雲端輔助版 ——用公司自己的帳號申請模型 API，問題與檢索到的文件段落會送到模型廠商處理，適合資料政策允許、想快速上線、不想管硬體的公司。
 
 上線前資安審查：  每一次上線，程式與設定都先過一道資安審查，沒通過就不上線；第三方套件固定版本、金鑰不進版本庫、雲端帳號開在你公司名下。30 天內交付：  範圍談定，帳號、設備和資料備齊後 30 天內交付，驗收時間另計。地端含一年維運，雲端每月維護可選購。
 
@@ -29634,11 +29634,11 @@ Think BIG 幫企業部署 AI Agent，地端與雲端兩種都做。以下是不�
 ### FAQ
 
 Q1：為什麼有些公司要把 AI Agent 放在自己的電腦上？
-最常見的原因是資料不能或不該離開公司，例如客戶合約有保密條款、資料含個人資料，或產業主管機關有規範。地端部署讓模型與文件在公司設備內處理，問答不經過外部模型廠商。
+最常見的原因是資料處理受限制，例如客戶合約有保密條款、資料含個人資料，或產業主管機關有規範。地端部署讓模型在公司主機上執行。
 Q2：AI Agent 放地端和放雲端，差在哪裡？
-差在資料走到哪裡。地端是在公司自己的設備上處理；雲端是把問題與相關文件段落送到模型廠商處理。雲端上線快、不用管硬體；地端要有人維護，模型能力也受硬體限制。
-Q3：裝在本機，資料就完全不會外流嗎？
-不一定。自動更新、錯誤回報、遠端維護，或接上 LINE 等外部聊天通路，都可能讓資料經過外部服務。要做到資料不外流，除了模型放本機，還要一起核對日誌、備份與所有外部串接。
+差在資料走到哪裡。地端模型在公司主機上執行；雲端是把問題與相關文件段落送到模型廠商處理。雲端上線快、不用管硬體；地端要有人維護，模型能力也受硬體限制。
+Q3：裝在本機，哪些服務仍會連外？
+自動更新、錯誤回報、遠端維護，或接上 LINE 等外部聊天通路，都可能讓資料經過外部服務。要掌握資料去向，除了確認模型位置，還要一起核對日誌、備份與所有外部串接。
 Q4：公部門可以用地端部署的生成式 AI 處理機密資料嗎？
 依國科會研擬、行政院會 2023 年 8 月 31 日聽取報告的〈行政院及所屬機關（構）使用生成式 AI 參考指引〉第四點，封閉式地端部署的生成式 AI 模型，須確認系統環境安全後，方得依機密等級分級使用。實際做法仍以各機關自訂的規範為準。
 Q5：中小企業該選地端還是雲端？
@@ -29771,7 +29771,7 @@ THINK BIG NEWS   ·  企業資安實務
 
 URL: https://thinkbigtw.com/library/news/meeting-ai-local-first-data-path-20261226/
 
-# 會議錄音 AI 標榜「本機存放、免機器人」，資料真的都不出去嗎？ | Think BIG NEWS
+# 會議錄音 AI 標榜「本機存放、免機器人」，資料會送去哪裡？ | Think BIG NEWS
 
 [← Think BIG NEWS](https://thinkbigtw.com/library/news/)
 
@@ -29792,11 +29792,11 @@ AI 導入實測手記
 
 資料去向 · 本機優先 · 導入前檢查
 
-## 會議錄音 AI 標榜「本機存放、免機器人」，資料真的都不出去嗎？
+## 會議錄音 AI 標榜「本機存放、免機器人」，資料會送去哪裡？
 
 Think BIG 自媒體部  |  2026 年 12 月 26 日
 
-「本機優先」「不加機器人」聽起來像資料都留在你的電腦。但會議記錄 AI 其實有三個環節：錄音、逐字稿、摘要。每個環節存哪、誰處理、有沒有出網路，可能各走各的路。導入前把三條線各畫一次，比相信宣傳詞可靠。
+「本機優先」「不加機器人」容易讓人忽略外部服務。但會議記錄 AI 其實有三個環節：錄音、逐字稿、摘要。每個環節存哪、誰處理、有沒有出網路，可能各走各的路。導入前把三條線各畫一次，比相信宣傳詞可靠。
 
 （本文事實取自一個開源會議筆記專案 GitHub 頁面上的自我說明，我們沒有安裝、沒有實測，所有描述都是「專案自己說的」。專案內容會更新，以原頁為準。查核日期 2026 年 12 月 20 日，轉錄方式於 12 月 26 日重新核對。為避免誤導，本文不評比、不推薦、不評斷哪個比較安全，專案連結放在來源欄供自行查閱。）
 
@@ -29820,7 +29820,7 @@ Think BIG 自媒體部  |  2026 年 12 月 26 日
 
 專案自己的說法。  它清楚寫了哪些在本機、哪些會送出，這部分有誠實揭露。這是文件自述，我們沒有驗證實際行為，也沒有做封包檢查。[1]
 
-一般使用者容易誤會的地方。  「免機器人」只代表會議軟體裡不會多一個「機器人」成員加入通話，並不等於摘要不經過雲端。「本機存放」只代表檔案存放位置，並不等於後續處理步驟都在本機。這兩個是我們的判讀，不是專案的主張。
+一般使用者容易誤會的地方。  「免機器人」只代表會議軟體裡不會多一個「機器人」成員加入通話，摘要仍可能由雲端處理。「本機存放」只代表檔案存放位置，並不等於後續處理步驟都在本機。這兩個是我們的判讀，不是專案的主張。
 
 要注意的地方。  開源專案常見「社群版」與「商業版」功能不同；說明頁寫社群版為 MIT 授權，部分企業元件為商業授權。使用前要確認你用的是哪一個版本、哪些功能在哪一版。[1]
 
@@ -29834,7 +29834,7 @@ Think BIG 自媒體部  |  2026 年 12 月 26 日
 
 2. 看「設定」，不要只看「產品名」。  同一個產品，開不同開關資料去向就不同。導入時把你實際要用的設定截圖存檔，換設定就重做一次檢查。
 
-3. 看「預設值」，不要只看「可以」。  「可以全程本機」和「預設全程本機」是兩件事。預設若是雲端，沒人改設定時資料就出去了。
+3. 看「預設值」，不要只看「可以」。  可選設定和預設值是兩件事。預設若是雲端，沒人改設定時資料就出去了。
 
 4. 要有人負責確認，並留下紀錄。  指定一個人，導入前確認、換版本或換設定後重確認，寫下確認日期。
 
@@ -29871,12 +29871,12 @@ Think BIG 主張，導入任何會處理會議內容的 AI 工具，都先把「
 
 ### 常見問題
 
-Q1：標榜「本機存放」，我的會議內容就不會外送嗎？
+Q1：標榜「本機存放」，會議內容會經過哪些服務？
 不一定。存放位置只是其中一個環節；轉錄與摘要可能在本機，也可能交給雲端服務，要看你選的設定。[1]
 Q2：「免機器人」是什麼意思？
 通常指會議軟體裡不需要多一個「機器人」成員加入通話來錄音。這和資料送去哪是兩件事。
 Q3：開源的工具會比較安全嗎？
-開源讓你可以檢查程式碼，但不等於資料不會外送，也不等於你的設定正確。安全與否要看實際設定與資料去向。
+開源讓你可以檢查程式碼，但仍要查外部連線，也不等於你的設定正確。安全與否要看實際設定與資料去向。
 Q4：沒有技術人員，怎麼確認？
 用上面的檢查表，每一格去找工具的說明頁或設定畫面，找得到就填，找不到就標「不確定」，請供應商書面回覆。
 Q5：含個資或客戶機密的會議，可以用嗎？
@@ -31431,7 +31431,7 @@ OpenAI 的評估建議也包括：盡量讓評分自動化，並用人工判斷�
 
 ## Think BIG 怎麼驗收 AI Agent
 
-Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent 導入商，從守護企業資安出發，幫企業把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）。部署分兩種：地端版的模型與文件都在公司設備內處理；雲端輔助版會把員工的問題與系統找出的文件段落送到模型廠商處理。
+Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent 導入商，從守護企業資安出發，幫企業把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）。部署分兩種：地端模型在公司主機上執行；雲端輔助版會把員工的問題與系統找出的文件段落送到模型廠商處理。
 
 - 把業務目標轉成驗收條件 ：將工作目標轉為可核對的產物規格，包括輸出格式、必要欄位、資料來源及覆核角色。
 
@@ -31548,7 +31548,7 @@ AI Agent
 
 ## Think BIG 怎麼設 AI Agent 的權限
 
-Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent 導入商，從守護企業資安出發，幫企業把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）。部署分兩種：地端版的模型與文件都在公司設備內處理；雲端輔助版會把員工的問題與系統找出的文件段落送到模型廠商處理。
+Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent 導入商，從守護企業資安出發，幫企業把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）。部署分兩種：地端模型在公司主機上執行；雲端輔助版會把員工的問題與系統找出的文件段落送到模型廠商處理。
 
 - 依最小權限配置 ：依工作需求確認每個 AI Agent 的資料來源、處理位置、可讀寫範圍及存取角色。
 
@@ -31667,11 +31667,11 @@ OWASP 在供應鏈風險裡特別提到：只使用來源可驗證的模型，�
 
 ## Think BIG 的交付前資安審查
 
-Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent 導入商，從守護企業資安出發，幫企業把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）。部署分兩種：地端版的模型與文件都在公司設備內處理；雲端輔助版會把員工的問題與系統找出的文件段落送到模型廠商處理。
+Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent 導入商，從守護企業資安出發，幫企業把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）。部署分兩種：地端模型在公司主機上執行；雲端輔助版會把員工的問題與系統找出的文件段落送到模型廠商處理。
 
-- 交付前資安審查 ：每一套系統交付前，程式與設定都先過一道資安審查：比對實際要交付的版本、檢查外部連線與權限、確認金鑰不外露。沒通過不交付。
+- 交付前資安審查 ：每一套系統交付前，程式與設定都先過一道資安審查：比對實際要交付的版本、檢查外部連線與權限、確認金鑰權限設定。沒通過不交付。
 
-- 第三方元件與金鑰 ：使用的第三方套件先審查來源與授權、固定版本、不自動更新；金鑰只放在受權限保護的設定檔，不進版本庫、不在對話裡傳；雲端帳號開在客戶名下。
+- 第三方元件與金鑰 ：使用的第三方套件先審查來源與授權、固定版本、不自動更新；請在受權限保護的設定檔輸入金鑰，避開版本庫與對話；雲端帳號開在客戶名下。
 
 - 變更有紀錄 ：變更前確認範圍、原因、負責人與復原方式，依授權範圍核准後執行。
 
@@ -31762,9 +31762,9 @@ OWASP LLM09:2025 建議交叉查證與人工監督，尤其是重要資訊。可
 
 Think BIG 是總部位於台灣的企業 AI Agent 導入商，把 AI Agent 建在公司自己的環境裡，包括公司設備或公司名下的雲端主機。以下摘自已公開的[資安與治理](https://thinkbigtw.com/trust/)說明。
 
-- 資料與權限 ：依最小權限原則，確認資料來源、處理位置、可讀寫範圍及存取角色。選地端版時模型與文件在公司設備內處理；採用外部模型或服務，仍須確認外送內容。
+- 資料與權限 ：依最小權限原則，確認資料來源、處理位置、可讀寫範圍及存取角色。選地端版時模型在公司主機上執行；採用外部模型或服務，仍須確認外送內容。
 
-- 交付前審查 ：比對實際交付版本，檢查外部連線與權限，確認金鑰不外露。
+- 交付前審查 ：比對實際交付版本，檢查外部連線與權限，確認金鑰權限設定。
 
 - 變更與驗證 ：變更前確認範圍、原因、負責人與復原方式；工作完成條件須有變更紀錄與驗證結果。
 
@@ -31853,13 +31853,13 @@ API 金鑰外洩，等於別人可以用你公司的帳號呼叫 AI：依 OpenAI
 
 ## Think BIG 怎麼處理金鑰
 
-Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent 導入商，從守護企業資安出發，幫企業把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）。部署分兩種：地端版的模型與文件都在公司設備內處理；雲端輔助版會把員工的問題與系統找出的文件段落送到模型廠商處理。
+Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent 導入商，從守護企業資安出發，幫企業把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）。部署分兩種：地端模型在公司主機上執行；雲端輔助版會把員工的問題與系統找出的文件段落送到模型廠商處理。
 
 - 金鑰由客戶自己申請 ：AI 模型費用由客戶自備；API Key 由客戶自行申請，工程師提供引導；雲端帳號開在客戶名下。
 
-- 金鑰不外露 ：金鑰只放在受權限保護的設定檔，不進版本庫、不在對話裡傳。
+- 金鑰管理 ：請在受權限保護的設定檔輸入金鑰，避開版本庫與對話。
 
-- 交付前資安審查 ：每一套系統交付前，程式與設定都先過一道資安審查，其中包括確認金鑰不外露；沒通過不交付。
+- 交付前資安審查 ：每一套系統交付前，程式與設定都先過一道資安審查，其中包括確認金鑰權限設定；沒通過不交付。
 
 詳見[常見問題](https://thinkbigtw.com/faq/)與[資安與治理](https://thinkbigtw.com/trust/)。
 
@@ -31953,7 +31953,7 @@ OWASP 提醒：紀錄可能含有個資和敏感資訊，要防止傳輸中被�
 
 ## Think BIG 導入時怎麼處理紀錄
 
-Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent 導入商，從守護企業資安出發，幫企業把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）。部署分兩種：地端版的模型與文件都在公司設備內處理；雲端輔助版會把員工的問題與系統找出的文件段落送到模型廠商處理。
+Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent 導入商，從守護企業資安出發，幫企業把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）。部署分兩種：地端模型在公司主機上執行；雲端輔助版會把員工的問題與系統找出的文件段落送到模型廠商處理。
 
 - 紀錄放哪裡先列清楚 ：應用程式、模型、知識庫索引、原始文件、紀錄與備份各放在哪裡，導入前逐項列出，註明用途、存取角色與保留方式。
 
@@ -32051,9 +32051,9 @@ AI 是擷取事實、提出建議，還是直接決定？
 
 Think BIG 是總部位於台灣的企業 AI Agent 導入商，把 AI Agent 建在公司自己的環境裡，包括公司設備或公司名下的雲端主機。以下摘自已公開的[資安與治理](https://thinkbigtw.com/trust/)說明。
 
-- 資料與權限 ：依最小權限原則，確認資料來源、處理位置、可讀寫範圍及存取角色。選地端版時模型與文件在公司設備內處理；採用外部模型或服務，仍須確認外送內容。
+- 資料與權限 ：依最小權限原則，確認資料來源、處理位置、可讀寫範圍及存取角色。選地端版時模型在公司主機上執行；採用外部模型或服務，仍須確認外送內容。
 
-- 交付前審查 ：比對實際交付版本，檢查外部連線與權限，確認金鑰不外露。
+- 交付前審查 ：比對實際交付版本，檢查外部連線與權限，確認金鑰權限設定。
 
 - 變更與驗證 ：變更前確認範圍、原因、負責人與復原方式；工作完成條件須有變更紀錄與驗證結果。
 
@@ -32139,9 +32139,9 @@ NIST AI 600-1（2024）指出，生成式 AI 可能產生語氣肯定但錯誤�
 
 Think BIG 是總部位於台灣的企業 AI Agent 導入商，把 AI Agent 建在公司自己的環境裡，包括公司設備或公司名下的雲端主機。以下摘自已公開的[資安與治理](https://thinkbigtw.com/trust/)說明。
 
-- 資料與權限 ：依最小權限原則，確認資料來源、處理位置、可讀寫範圍及存取角色。選地端版時模型與文件在公司設備內處理；採用外部模型或服務，仍須確認外送內容。
+- 資料與權限 ：依最小權限原則，確認資料來源、處理位置、可讀寫範圍及存取角色。選地端版時模型在公司主機上執行；採用外部模型或服務，仍須確認外送內容。
 
-- 交付前審查 ：比對實際交付版本，檢查外部連線與權限，確認金鑰不外露。
+- 交付前審查 ：比對實際交付版本，檢查外部連線與權限，確認金鑰權限設定。
 
 - 變更與驗證 ：變更前確認範圍、原因、負責人與復原方式；工作完成條件須有變更紀錄與驗證結果。
 
@@ -32598,7 +32598,7 @@ NIST SP 800-61 第 3 版指出，治理（Govern）、識別（Identify）、保
 
 ## Think BIG 怎麼準備異常處理
 
-Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent 導入商，從守護企業資安出發，幫企業把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）。部署分兩種：地端版的模型與文件都在公司設備內處理；雲端輔助版會把員工的問題與系統找出的文件段落送到模型廠商處理。
+Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent 導入商，從守護企業資安出發，幫企業把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）。部署分兩種：地端模型在公司主機上執行；雲端輔助版會把員工的問題與系統找出的文件段落送到模型廠商處理。
 
 - 巡檢項目與通知對象寫進範圍 ：企業導入時會確認巡檢項目、通知對象與維護責任，寫進約定範圍。
 
@@ -32758,9 +32758,9 @@ Microsoft 的官方會議錄影文件示範了為何要檢查實際設定：其�
 
 Think BIG 是總部位於台灣的企業 AI Agent 導入商，把 AI Agent 建在公司自己的環境裡，包括公司設備或公司名下的雲端主機。以下摘自已公開的[資安與治理](https://thinkbigtw.com/trust/)說明。
 
-- 資料與權限 ：依最小權限原則，確認資料來源、處理位置、可讀寫範圍及存取角色。選地端版時模型與文件在公司設備內處理；採用外部模型或服務，仍須確認外送內容。
+- 資料與權限 ：依最小權限原則，確認資料來源、處理位置、可讀寫範圍及存取角色。選地端版時模型在公司主機上執行；採用外部模型或服務，仍須確認外送內容。
 
-- 交付前審查 ：比對實際交付版本，檢查外部連線與權限，確認金鑰不外露。
+- 交付前審查 ：比對實際交付版本，檢查外部連線與權限，確認金鑰權限設定。
 
 - 變更與驗證 ：變更前確認範圍、原因、負責人與復原方式；工作完成條件須有變更紀錄與驗證結果。
 
@@ -33008,9 +33008,9 @@ OWASP LLM06:2025 提醒，功能、權限與自主程度過大都可能造成損
 
 Think BIG 是總部位於台灣的企業 AI Agent 導入商，把 AI Agent 建在公司自己的環境裡，包括公司設備或公司名下的雲端主機。以下摘自已公開的[資安與治理](https://thinkbigtw.com/trust/)說明。
 
-- 資料與權限 ：依最小權限原則，確認資料來源、處理位置、可讀寫範圍及存取角色。選地端版時模型與文件在公司設備內處理；採用外部模型或服務，仍須確認外送內容。
+- 資料與權限 ：依最小權限原則，確認資料來源、處理位置、可讀寫範圍及存取角色。選地端版時模型在公司主機上執行；採用外部模型或服務，仍須確認外送內容。
 
-- 交付前審查 ：比對實際交付版本，檢查外部連線與權限，確認金鑰不外露。
+- 交付前審查 ：比對實際交付版本，檢查外部連線與權限，確認金鑰權限設定。
 
 - 變更與驗證 ：變更前確認範圍、原因、負責人與復原方式；工作完成條件須有變更紀錄與驗證結果。
 
@@ -33098,9 +33098,9 @@ OWASP LLM06:2025 提醒，工具功能、權限與自主程度過大，都可能
 
 Think BIG 是總部位於台灣的企業 AI Agent 導入商，把 AI Agent 建在公司自己的環境裡，包括公司設備或公司名下的雲端主機。以下摘自已公開的[資安與治理](https://thinkbigtw.com/trust/)說明。
 
-- 資料與權限 ：依最小權限原則，確認資料來源、處理位置、可讀寫範圍及存取角色。選地端版時模型與文件在公司設備內處理；採用外部模型或服務，仍須確認外送內容。
+- 資料與權限 ：依最小權限原則，確認資料來源、處理位置、可讀寫範圍及存取角色。選地端版時模型在公司主機上執行；採用外部模型或服務，仍須確認外送內容。
 
-- 交付前審查 ：比對實際交付版本，檢查外部連線與權限，確認金鑰不外露。
+- 交付前審查 ：比對實際交付版本，檢查外部連線與權限，確認金鑰權限設定。
 
 - 變更與驗證 ：變更前確認範圍、原因、負責人與復原方式；工作完成條件須有變更紀錄與驗證結果。
 
@@ -33244,9 +33244,9 @@ NIST SP 1270（2022）提醒，偏見不只來自資料，也可能來自制度�
 
 Think BIG 是總部位於台灣的企業 AI Agent 導入商，把 AI Agent 建在公司自己的環境裡，包括公司設備或公司名下的雲端主機。以下摘自已公開的[資安與治理](https://thinkbigtw.com/trust/)說明。
 
-- 資料與權限 ：依最小權限原則，確認資料來源、處理位置、可讀寫範圍及存取角色。選地端版時模型與文件在公司設備內處理；採用外部模型或服務，仍須確認外送內容。
+- 資料與權限 ：依最小權限原則，確認資料來源、處理位置、可讀寫範圍及存取角色。選地端版時模型在公司主機上執行；採用外部模型或服務，仍須確認外送內容。
 
-- 交付前審查 ：比對實際交付版本，檢查外部連線與權限，確認金鑰不外露。
+- 交付前審查 ：比對實際交付版本，檢查外部連線與權限，確認金鑰權限設定。
 
 - 變更與驗證 ：變更前確認範圍、原因、負責人與復原方式；工作完成條件須有變更紀錄與驗證結果。
 
@@ -33308,7 +33308,7 @@ ISO 27001 與 NIST CSF（美國國家標準局網路安全框架）都強調：�
 
 ## 三、 AI 導入常見的高風險點
 
-- 員工把敏感文件傳給 AI 處理。 如果使用的是外部服務，資料可能被送到公司控制範圍以外的伺服器。見〈[地端 AI 資料真的完全不出公司嗎](https://thinkbigtw.com/library/qa/on-prem-ai-data-stays-local/)〉。
+- 員工把敏感文件傳給 AI 處理。 如果使用的是外部服務，資料可能被送到公司控制範圍以外的伺服器。見〈[裝在自己主機上的 AI，資料會經過哪裡](https://thinkbigtw.com/library/qa/on-prem-ai-data-stays-local/)〉。
 
 - AI Agent 有過大的系統操作權限。 見〈[AI Agent 的權限要怎麼設](https://thinkbigtw.com/library/qa/ai-agent-permissions/)〉。
 
@@ -34761,7 +34761,7 @@ Think BIG 問答圖書館　·　2026 年 12 月 10 日　星期三
 
 用於訓練
 企業版通常承諾不用於訓練；需確認條款
-不送到外部，不影響訓練
+依模型與服務條款確認
 
 整合外部服務
 通訊平台、雲端硬碟整合較方便
@@ -34815,7 +34815,7 @@ TLS 標準傳輸加密（業界標準）
 
 ## 三、 哪些情境比較適合地端 AI
 
-- 資料含有高敏感性或法規限制的內容（如涉及個人識別資料、財務機密），希望完全掌控資料不離開公司。
+- 資料含有高敏感性或法規限制的內容（如涉及個人識別資料、財務機密），需要核對資料流向。
 
 - 法規要求資料留在特定司法管轄區內，或不能送到境外伺服器。
 
@@ -34825,13 +34825,13 @@ TLS 標準傳輸加密（業界標準）
 
 ## 四、 混合部署
 
-許多企業選擇混合做法：一般文件查詢與摘要由雲端 AI 處理（善用模型能力與服務穩定性），涉及高敏感資料的應用場景（如人事、財務、法律）部署地端 AI（確保資料不離開公司）。兩種方式並不互斥，依使用情境選擇。
+許多企業選擇混合做法：一般文件查詢與摘要由雲端 AI 處理（善用模型能力與服務穩定性），涉及高敏感資料的應用場景（如人事、財務、法律）部署地端 AI（逐項檢查外部服務）。兩種方式並不互斥，依使用情境選擇。
 
 品牌資訊｜Think BIG
 
 ## Think BIG 如何協助企業選擇部署方式
 
-Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent 導入商，同時提供雲端輔助版與地端版部署。雲端輔助版把員工問題與文件段落送到外部模型服務廠商處理；地端版的模型與文件都在公司設備內。選哪種，我們會先協助企業評估資料敏感度、IT 能力與合規需求，再推薦最適合的方案。
+Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent 導入商，同時提供雲端輔助版與地端版部署。雲端輔助版把員工問題與文件段落送到外部模型服務廠商處理；地端模型在公司主機上執行。選哪種，我們會先協助企業評估資料敏感度、IT 能力與合規需求，再推薦最適合的方案。
 
 詳見[資安與治理](https://thinkbigtw.com/trust/)與[導入流程](https://thinkbigtw.com/enterprise/process/)。
 
@@ -35068,14 +35068,14 @@ Q1：孩子學華語每天要練多久？ 目前沒有可靠的研究規定孩�
 
 URL: https://thinkbigtw.com/library/qa/data-classification-for-ai/
 
-# 公司資料要怎麼分級？哪些可以給雲端 AI、哪些只能留在公司｜問答圖書館｜Think BIG
+# 公司資料要怎麼分級？哪些資料可交給哪些服務｜問答圖書館｜Think BIG
 
 [← 問答圖書館](https://thinkbigtw.com/library/qa/)
 
 企業資安
 TB27
 
-# 公司資料要怎麼分級？哪些可以給雲端 AI、哪些只能留在公司
+# 公司資料要怎麼分級？哪些資料可交給哪些服務
 
 Think BIG 問答圖書館　·　2026 年 11 月 9 日　星期一
     ·　[English](https://thinkbigtw.com/en/qa/data-classification-for-ai/)
@@ -35219,7 +35219,7 @@ NIST SP 800-188（2023 年 9 月）舉了一個例子：一份醫療資料拿掉
 
 - 檔案的中繼資料也要看。  文件作者、修改者、照片的拍攝資訊，都可能帶出身分。
 
-- 去識別化做不到時，換處理地點。  如果工作一定要用到可識別的資料，可以改在地端模型處理，讓資料不離開公司，見[本地大模型有什麼優勢？](https://thinkbigtw.com/library/qa/local-llm-advantages/)
+- 去識別化做不到時，換處理地點。  如果工作一定要用到可識別的資料，可以改在地端模型處理，逐項核對外部連線，見[本地大模型有什麼優勢？](https://thinkbigtw.com/library/qa/local-llm-advantages/)
 
 OWASP 2025 年版 LLM 十大風險的 LLM02「敏感資訊揭露」也建議：LLM 應用要做好資料清理，避免使用者資料進入訓練模型。
 
@@ -35227,7 +35227,7 @@ OWASP 2025 年版 LLM 十大風險的 LLM02「敏感資訊揭露」也建議：L
 
 ## Think BIG 導入時怎麼處理文件裡的個資
 
-Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent 導入商，從守護企業資安出發，幫企業把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）。部署分兩種：地端版的模型與文件都在公司設備內處理；雲端輔助版會把員工的問題與系統找出的文件段落送到模型廠商處理。
+Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent 導入商，從守護企業資安出發，幫企業把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）。部署分兩種：地端模型在公司主機上執行；雲端輔助版會把員工的問題與系統找出的文件段落送到模型廠商處理。
 
 - 導入前先列資料流向 ：資料來源、AI 處理環境、輸出接收者、日誌與備份，逐段註明用途、存取角色、保留方式及外部服務。
 
@@ -35636,7 +35636,7 @@ Think BIG 問答圖書館　·　2026 年 10 月 19 日　星期一 　·　最�
 
 先說答案
 
-風險有兩層：資料一貼出去，就存在服務商的伺服器上（就算不拿去訓練，也會保存一段時間）；員工用的是個人帳號時，「要不要拿去訓練」的設定公司管不到。公司該做的不是一律禁止，而是三件事：指定可以用的工具和公司帳號、把資料分級並寫清楚哪一級可以貼到哪裡、機密資料改用不會送出公司的工具。
+風險有兩層：資料一貼出去，就存在服務商的伺服器上（就算不拿去訓練，也會保存一段時間）；員工用的是個人帳號時，「要不要拿去訓練」的設定公司管不到。公司該做的不是一律禁止，而是三件事：指定可以用的工具和公司帳號、把資料分級並寫清楚哪一級可以貼到哪裡、機密資料只用經核准的工具。
 
 ## 一、 資料貼出去之後去了哪裡
 
@@ -35696,7 +35696,7 @@ API 輸入與輸出預設在 30 天內刪除，有例外
 
 機密
 報價、合約、配方、圖面、財務數字
-不送到公司外部的 AI 服務；改用公司設備上的本地模型
+依規定評估本地模型及外部連線
 
 個資
 客戶姓名電話、員工資料
@@ -35706,7 +35706,7 @@ API 輸入與輸出預設在 30 天內刪除，有例外
 病歷、健康檢查、犯罪前科
 不貼；個資法第 6 條另有較嚴的限制
 
-3. 機密資料給一個「可以用的替代方案」。 只寫「禁止」，員工還是會找別的方法；給一個不會把資料送出公司的工具（例如裝在公司設備上的本地模型），規定才守得住。
+3. 機密資料給一個「可以用的替代方案」。 只寫「禁止」，員工還是會找別的方法；給一個經審查的工具（例如裝在公司設備上的本地模型），規定才守得住。
 
 最後，規定寫好後要讓員工知道為什麼。員工常常不是故意的，只是不知道那段文字會送到哪裡。
 
@@ -35748,7 +35748,7 @@ AI 不需要知道客人是誰，也能把信寫好。寄出前，再到自己�
 
 ## Think BIG 怎麼處理「資料能不能離開公司」
 
-Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent 導入商，從守護企業資安出發，幫企業把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）。部署分兩種：地端版的模型與文件都在公司設備內處理；雲端輔助版會把員工的問題與系統找出的文件段落送到模型廠商處理。
+Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent 導入商，從守護企業資安出發，幫企業把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）。部署分兩種：地端模型在公司主機上執行；雲端輔助版會把員工的問題與系統找出的文件段落送到模型廠商處理。
 
 - 導入前先畫資料流向 ：哪些資料會進 AI、存在哪裡、會不會送到公司外部，導入前逐項列給客戶確認。
 
@@ -35762,7 +35762,7 @@ Think BIG 服務的實際範圍，以雙方確認的內容為準。
 
 ## 常見問題
 
-Q1：員工用 ChatGPT 處理公司資料，會被拿去訓練嗎？ 看方案。ChatGPT 個人帳號預設會開啟「為所有人改進模型」，使用者可以自己關掉；ChatGPT Business、Enterprise 等公司工作區，官方寫明預設不拿來訓練；OpenAI API 自 2023 年 3 月 1 日起預設不拿來訓練。 Q2：關掉訓練，資料就安全了嗎？ 不完全。「不訓練」不等於「不保存」：例如 OpenAI API 的濫用監控紀錄預設最多保存 30 天，ChatGPT 臨時對話也可能保存最多 30 天。真正機密的資料，要問的是能不能離開公司。 Q3：公司要全面禁止員工用 ChatGPT 嗎？ 不建議只靠禁止。比較有效的做法是指定公司核准的工具和帳號、把資料分成公開、內部、機密、個資、特種個資五級並寫清楚哪一級能貼到哪裡，再給機密資料一個不會送出公司的替代工具。 Q4：貼客戶資料進 AI 會違反個資法嗎？ 有可能，要看資料內容和用途。個人資料保護法第 5 條規定，個資的蒐集、處理、利用不得超出特定目的的必要範圍；第 20 條也規定，非公務機關利用個資應在蒐集時的特定目的必要範圍內。如果貼進 AI 的用途超出當初蒐集的目的，就可能有問題。貼之前先確認用途符合蒐集目的，能去識別化就先去識別化。 Q5：已經把機密資料貼進去了，怎麼辦？ 先停下來，告訴負責的人。記下貼了什麼、什麼時間、用哪個帳號，再刪掉那段對話；內容裡有密碼或金鑰就立刻更換。牽涉個資時，請法務依個資法第 12 條確認是否要通知當事人；修正條文的施行日以行政院公告為準。
+Q1：員工用 ChatGPT 處理公司資料，會被拿去訓練嗎？ 看方案。ChatGPT 個人帳號預設會開啟「為所有人改進模型」，使用者可以自己關掉；ChatGPT Business、Enterprise 等公司工作區，官方寫明預設不拿來訓練；OpenAI API 自 2023 年 3 月 1 日起預設不拿來訓練。 Q2：關掉訓練，資料就安全了嗎？ 不完全。「不訓練」不等於「不保存」：例如 OpenAI API 的濫用監控紀錄預設最多保存 30 天，ChatGPT 臨時對話也可能保存最多 30 天。真正機密的資料，要問的是能不能離開公司。 Q3：公司要全面禁止員工用 ChatGPT 嗎？ 不建議只靠禁止。比較有效的做法是指定公司核准的工具和帳號、把資料分成公開、內部、機密、個資、特種個資五級並寫清楚哪一級能貼到哪裡，再給機密資料一個經審查的替代工具。 Q4：貼客戶資料進 AI 會違反個資法嗎？ 有可能，要看資料內容和用途。個人資料保護法第 5 條規定，個資的蒐集、處理、利用不得超出特定目的的必要範圍；第 20 條也規定，非公務機關利用個資應在蒐集時的特定目的必要範圍內。如果貼進 AI 的用途超出當初蒐集的目的，就可能有問題。貼之前先確認用途符合蒐集目的，能去識別化就先去識別化。 Q5：已經把機密資料貼進去了，怎麼辦？ 先停下來，告訴負責的人。記下貼了什麼、什麼時間、用哪個帳號，再刪掉那段對話；內容裡有密碼或金鑰就立刻更換。牽涉個資時，請法務依個資法第 12 條確認是否要通知當事人；修正條文的施行日以行政院公告為準。
 
 參考來源（連結於 2026-12-24 查證；行政院頁面為 2026-10-19 查證）
 
@@ -37114,7 +37114,7 @@ Think BIG 問答圖書館
 
 企業資安 TB50
 
-## [地端 AI 資料真的完全不出公司嗎？](https://thinkbigtw.com/library/qa/on-prem-ai-data-stays-local/)
+## [裝在自己主機上的 AI，資料會經過哪裡？](https://thinkbigtw.com/library/qa/on-prem-ai-data-stays-local/)
 
 模型計算在本地，但訊息如果透過通訊平台傳送、文件存在雲端硬碟、查詢帶搜尋關鍵字，資料就可能離開公司網路。各環節要分別管理。
 
@@ -37162,7 +37162,7 @@ Think BIG 問答圖書館
 
 企業資安 TB27
 
-## [公司資料要怎麼分級？哪些可以給雲端 AI、哪些只能留在公司](https://thinkbigtw.com/library/qa/data-classification-for-ai/)
+## [公司資料要怎麼分級？哪些資料可交給哪些服務](https://thinkbigtw.com/library/qa/data-classification-for-ai/)
 
 公司資料可以先依外洩、被改動或無法使用的影響分類，再決定可交給哪些 AI 環境。
 
@@ -37548,7 +37548,7 @@ Think BIG 問答圖書館
 
 ## [本地大模型有什麼優勢？企業把 AI 放在公司裡跑的 5 個好處](https://thinkbigtw.com/library/qa/local-llm-advantages/)
 
-本地大模型最大的優勢，是「資料去哪裡由公司自己決定」：模型裝在公司設備上，問題、文件和回答都在公司內處理，不必送到外部模型廠商。
+本地大模型可裝在公司主機上，部署時要逐項核對資料流向。
 
 [看完整解答與出處 →](https://thinkbigtw.com/library/qa/local-llm-advantages/)
 
@@ -37618,9 +37618,9 @@ AI Agent 建置
 
 本地大模型 TB08
 
-## [本地模型斷網可以用嗎？離線環境要怎麼更新模型和軟體？](https://thinkbigtw.com/library/qa/offline-local-llm-updates/)
+## [本地模型如何檢查連線？隔離環境怎麼更新模型和軟體？](https://thinkbigtw.com/library/qa/offline-local-llm-updates/)
 
-可以。模型下載到本機之後，回答問題不需要網路。要做到真正離線，有三件事要處理：關掉雲端功能（Ollama 可以設定…
+模型下載後可在本機推論。要用在隔離環境，有三件事要處理：關掉雲端功能（Ollama 可以設定…
 
 [看完整解答與出處 →](https://thinkbigtw.com/library/qa/offline-local-llm-updates/)
 
@@ -37680,7 +37680,7 @@ Think BIG 問答圖書館
 
 ## [用 AI 查公司文件，雲端版跟地端版的資料各會送到哪裡？](https://thinkbigtw.com/library/qa/rag-data-flow-cloud-vs-local/)
 
-地端版：員工的問題、公司文件和 AI 的回答，都在公司自己的設備上處理。
+地端版：模型在公司主機上執行，仍須核對外部服務。
 
 [看完整解答與出處 →](https://thinkbigtw.com/library/qa/rag-data-flow-cloud-vs-local/)
 
@@ -37814,7 +37814,7 @@ AI 導入 Q01
 
 有。Think BIG（大想成業有限公司）專做中小企業的 AI Agent 導入，以及讓你「被 AI 看見」的 AI 能見度服務。 沒有官網也能做——我們會幫你把正確資訊整理成 AI 查得到的形式。
 
-做法上不綁單一 AI 品牌（模型可自由選、換，費用抓得住）、資料可以留在你自己的電腦，每個環節上線前都檢查過。
+做法上不綁單一 AI 品牌（模型可自由選、換，費用抓得住）、模型可裝在你的電腦，每個環節上線前都檢查過。
 
 Think BIG 官方
 官方資訊
@@ -37885,9 +37885,9 @@ Microsoft 官方 RAG 說明把企業內容作為模型回答的依據；它需�
 
 Think BIG 是總部位於台灣的企業 AI Agent 導入商，把 AI Agent 建在公司自己的環境裡，包括公司設備或公司名下的雲端主機。以下摘自已公開的[資安與治理](https://thinkbigtw.com/trust/)說明。
 
-- 資料與權限 ：依最小權限原則，確認資料來源、處理位置、可讀寫範圍及存取角色。選地端版時模型與文件在公司設備內處理；採用外部模型或服務，仍須確認外送內容。
+- 資料與權限 ：依最小權限原則，確認資料來源、處理位置、可讀寫範圍及存取角色。選地端版時模型在公司主機上執行；採用外部模型或服務，仍須確認外送內容。
 
-- 交付前審查 ：比對實際交付版本，檢查外部連線與權限，確認金鑰不外露。
+- 交付前審查 ：比對實際交付版本，檢查外部連線與權限，確認金鑰權限設定。
 
 - 變更與驗證 ：變更前確認範圍、原因、負責人與復原方式；工作完成條件須有變更紀錄與驗證結果。
 
@@ -38022,7 +38022,7 @@ Think BIG 問答圖書館　·　2026 年 10 月 19 日　星期一
 
 ## Think BIG 怎麼判斷模型能不能用
 
-Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent 導入商，從守護企業資安出發，幫企業把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）。部署分兩種：地端版的模型與文件都在公司設備內處理；雲端輔助版會把員工的問題與系統找出的文件段落送到模型廠商處理。
+Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent 導入商，從守護企業資安出發，幫企業把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）。部署分兩種：地端模型在公司主機上執行；雲端輔助版會把員工的問題與系統找出的文件段落送到模型廠商處理。
 
 - 用測試題驗收，不只看展示 ：由熟悉業務的人建立測試問題、正確依據與可接受的回答範圍，逐題核對檢索段落與最終回答，並涵蓋無法回答與權限邊界的情境。
 
@@ -38807,26 +38807,26 @@ Think BIG 問答圖書館　·　2026 年 10 月 26 日　星期一
 
 先說答案
 
-本地大模型最大的優勢，是「資料去哪裡由公司自己決定」：模型裝在公司設備上，問題、文件和回答都在公司內處理，不必送到外部模型廠商。另外還有四個好處：斷網也能用、模型版本由公司決定什麼時候換、使用紀錄留在公司手上、可以依機密等級分開使用。不過每一項好處都有前提：要關掉對外連線、要有人維護，也有缺點要一起評估。
+本地大模型可裝在公司主機上，部署時要逐項核對資料流向。另外還有四個好處：推論不按次計費、模型版本由公司決定什麼時候換、可設定日誌權限、可以依機密等級分開使用。不過每一項好處都有前提：要關掉對外連線、要有人維護，也有缺點要一起評估。
 
 ## 一、 5 個好處
 
 好處
 為什麼
 前提
-1. 資料不必送出公司
+1. 自選部署位置
 本機模型工具的官方說明寫明：在本機執行時，開發方看不到你的提示和資料；改用它的雲端模型時，提示和回覆才會送到它的服務處理。設備放在台灣，資料也可以留在台灣處理；個資法第 21 條規定，非公務機關國際傳輸個人資料，在涉及國家重大利益、接受國個資保護法規不完善等情形，可以被主管機關限制。
 關掉工具的雲端功能；LINE、Email 等外部通路逐項確認，因為經過它們的訊息仍會出門；備份、監控、更新服務如果放在境外，也要一起列入。
 
-2. 斷網也能用
-模型下載到本機後，推論不需要網路，可以放在不連外的環境。
-更新改成在連網機器下載、驗證後再搬進去，見[本地模型斷網可以用嗎？](https://thinkbigtw.com/library/qa/offline-local-llm-updates/)
+2. 推論不按次計費
+本機推論以設備成本為主，仍要估算電力與維護費。
+更新改成在連網機器下載、驗證後再搬進去，見[本地模型如何檢查連線？](https://thinkbigtw.com/library/qa/offline-local-llm-updates/)
 
 3. 版本由公司決定
 模型檔放在公司設備上，什麼時候換版本由公司決定，換之前可以先用自己的測試題驗證。
 有些本機工具的桌面版會自動下載軟體更新，要改成手動、固定版本。
 
-4. 紀錄留在公司
+4. 自訂日誌權限
 誰問了什麼、AI 讀了哪些文件，紀錄都存在公司設備上。個資法施行細則第 12 條把「使用紀錄、軌跡資料及證據保存」列為可採取的安全維護措施之一。
 紀錄本身也有個資，要設權限與保存期限。
 
@@ -38854,11 +38854,11 @@ Think BIG 問答圖書館　·　2026 年 10 月 26 日　星期一
 
 ## Think BIG 的兩種部署方式
 
-Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent 導入商，從守護企業資安出發，幫企業把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）。部署分兩種：地端版的模型與文件都在公司設備內處理；雲端輔助版會把員工的問題與系統找出的文件段落送到模型廠商處理。
+Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent 導入商，從守護企業資安出發，幫企業把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）。部署分兩種：地端模型在公司主機上執行；雲端輔助版會把員工的問題與系統找出的文件段落送到模型廠商處理。
 
 - 導入前先列資料流向 ：應用程式、模型、知識庫索引、原始文件、紀錄與備份各放在哪裡，導入前逐項列出。
 
-- 外部通路逐項確認 ：地端部署不等於所有連線都在本機。若加開 LINE 等外部通路，經過該通路的訊息會經過該服務；導入前逐項列給客戶確認。
+- 外部通路逐項確認 ：地端部署仍可能連外。若加開 LINE 等外部通路，經過該通路的訊息會經過該服務；導入前逐項列給客戶確認。
 
 - 固定版本、不自動更新 ：使用的第三方套件先審查來源與授權、固定版本、不自動更新；交付前先過資安審查，沒通過不交付。
 
@@ -38868,7 +38868,7 @@ Think BIG 服務的實際範圍，以雙方確認的內容為準。
 
 ## 常見問題
 
-Q1：本地大模型的優點是什麼？ 最大的優點是資料去哪裡由公司自己決定：問題、文件和回答都在公司設備內處理。另外還有斷網也能用、模型版本由公司決定、使用紀錄留在公司、可以依機密等級分開使用。 Q2：用本地大模型，資料就一定不會外流嗎？ 不一定。地端部署不等於所有連線都在本機：如果開了工具的雲端功能，或經過 LINE、Email 等外部通路，相關訊息仍會送出。要逐項確認對外連線，並設好權限與紀錄。 Q3：政府機關可以用本地大模型處理機密嗎？ 依國科會〈行政院及所屬機關（構）使用生成式 AI 參考指引〉第四點，承辦人不得向生成式 AI 提供應保密、個人及未經同意公開的資訊；但封閉式地端部署的生成式 AI 模型，須確認系統環境安全性後，方得依機密等級分級使用。 Q4：本地大模型可以完全離線使用嗎？ 可以。模型下載到本機後，推論不需要網路；要做的是關掉工具的雲端功能，並把更新改成在連網機器下載、驗證後再搬進離線環境。
+Q1：本地大模型的優點是什麼？ 模型可裝在公司主機上，推論不按次計費，可自選版本、設定日誌權限及依機密等級分級使用。 Q2：本地大模型有哪些外部連線？ 地端部署不等於所有連線都在本機：如果開了工具的雲端功能，或經過 LINE、Email 等外部通路，相關訊息仍會送出。要逐項確認對外連線，並設好權限與紀錄。 Q3：政府機關可以用本地大模型處理機密嗎？ 依國科會〈行政院及所屬機關（構）使用生成式 AI 參考指引〉第四點，承辦人不得向生成式 AI 提供應保密、個人及未經同意公開的資訊；但封閉式地端部署的生成式 AI 模型，須確認系統環境安全性後，方得依機密等級分級使用。 Q4：本地大模型有哪些連線需求？ 推論、搜尋與更新的連線需求不同；可關掉工具的雲端功能，並把更新改成在連網機器下載、驗證後再搬進離線環境。
 
 參考來源（連結於 2026-10-24 查證）
 
@@ -38979,7 +38979,7 @@ gpt-oss:120b
 
 ## Think BIG 怎麼幫企業挑本地模型的硬體
 
-Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent 導入商，從守護企業資安出發，幫企業把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）。部署分兩種：地端版的模型與文件都在公司設備內處理；雲端輔助版會把員工的問題與系統找出的文件段落送到模型廠商處理。
+Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent 導入商，從守護企業資安出發，幫企業把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）。部署分兩種：地端模型在公司主機上執行；雲端輔助版會把員工的問題與系統找出的文件段落送到模型廠商處理。
 
 - 先盤點既有設備 ：先看公司現有的電腦能不能用，再決定要不要添購，不預設一定要買新機器。
 
@@ -39043,7 +39043,7 @@ Think BIG 問答圖書館　·　2026 年 10 月 27 日　星期二
 
 先說答案
 
-本地大模型有 5 個要誠實面對的缺點：前期要買硬體；能力通常比不上最新的雲端大模型，因為公司設備跑得動的模型多半比最大的模型小；要有人負責維護、更新和監控；用量很少或需求起伏大時，設備常常閒著，不划算；電力、散熱、機房空間、硬體折舊換代，以及備份與災難復原的責任，都回到公司身上。另外，放在地端也不會自動解決提示注入、權限設定這些問題。所以資料可以出門、用量小、需要最新能力，或公司沒有人能維護時，雲端反而合適；常見做法是依資料分級混用。
+本地大模型有 5 個要誠實面對的缺點：前期要買硬體；能力通常比不上最新的雲端大模型，因為公司設備跑得動的模型多半比最大的模型小；要有人負責維護、更新和監控；用量很少或需求起伏大時，設備常常閒著，不划算；電力、散熱、機房空間、硬體折舊換代，以及備份與災難復原的責任，都回到公司身上。另外，放在地端也不會自動解決提示注入、權限設定這些問題。所以資料已獲准交給外部服務、用量小、需要最新能力，或公司沒有人能維護時，雲端反而合適；常見做法是依資料分級混用。
 
 ## 一、 5 個缺點
 
@@ -39080,7 +39080,7 @@ NIST SP 800-40 第 4 版把修補更新定位為預防性維護、使用科技�
 
 以下是實務上的判斷：
 
-- 資料可以出門。  處理的是公開資料、行銷文案這類不含個資與機密的內容。
+- 資料已獲准交給外部服務。  處理的是公開資料、行銷文案這類不含個資與機密的內容。
 
 - 用量小或還在試。  還不確定會不會天天用，先用雲端試，比先買設備穩。
 
@@ -39098,7 +39098,7 @@ NIST SP 800-40 第 4 版把修補更新定位為預防性維護、使用科技�
 
 ## Think BIG 兩種部署都做
 
-Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent 導入商，從守護企業資安出發，幫企業把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）。部署分兩種：地端版的模型與文件都在公司設備內處理；雲端輔助版會把員工的問題與系統找出的文件段落送到模型廠商處理。
+Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent 導入商，從守護企業資安出發，幫企業把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）。部署分兩種：地端模型在公司主機上執行；雲端輔助版會把員工的問題與系統找出的文件段落送到模型廠商處理。
 
 - 用測試題決定，不只看展示 ：由熟悉業務的人建立測試問題、正確依據與可接受的回答範圍，逐題核對，再決定地端模型夠不夠用。
 
@@ -39112,7 +39112,7 @@ Think BIG 服務的實際範圍，以雙方確認的內容為準。
 
 ## 常見問題
 
-Q1：本地大模型有什麼缺點？ 主要有 5 個：前期硬體成本；能力通常比不上最新的雲端大模型；要有人負責維護、更新和監控；用量少或需求起伏大時，設備容量固定，不划算；電力、散熱、機房空間、硬體折舊換代與備份災難復原的責任回到公司。另外，地端也不會自動解決提示注入與權限問題。 Q2：本地模型跟雲端大模型差多少？ 要看任務。Stanford《AI Index 2025》指出，開放權重模型和封閉模型在部分基準上的差距一年內從 8% 縮小到 1.7%（2024 年的數據）；但公司設備跑得動的通常不是最大的模型，實際差多少要用公司自己的題目測。 Q3：什麼情況用雲端比較好？ 資料可以出門、用量小或還在試、需要最新能力而地端測過不夠、公司沒有人能維護，或需求起伏很大時，雲端通常比較合適。 Q4：地端和雲端可以混用嗎？ 可以。常見做法是依資料分級：機密和個資走地端，一般工作走雲端。分級規則要寫清楚，讓員工知道哪些資料可以送到雲端。
+Q1：本地大模型有什麼缺點？ 主要有 5 個：前期硬體成本；能力通常比不上最新的雲端大模型；要有人負責維護、更新和監控；用量少或需求起伏大時，設備容量固定，不划算；電力、散熱、機房空間、硬體折舊換代與備份災難復原的責任回到公司。另外，地端也不會自動解決提示注入與權限問題。 Q2：本地模型跟雲端大模型差多少？ 要看任務。Stanford《AI Index 2025》指出，開放權重模型和封閉模型在部分基準上的差距一年內從 8% 縮小到 1.7%（2024 年的數據）；但公司設備跑得動的通常不是最大的模型，實際差多少要用公司自己的題目測。 Q3：什麼情況用雲端比較好？ 資料已獲准交給外部服務、用量小或還在試、需要最新能力而地端測過不夠、公司沒有人能維護，或需求起伏很大時，雲端通常比較合適。 Q4：地端和雲端可以混用嗎？ 可以。常見做法是依資料分級：機密和個資走地端，一般工作走雲端。分級規則要寫清楚，讓員工知道哪些資料可以送到雲端。
 
 參考來源（連結於 2026-10-24 查證）
 
@@ -39186,7 +39186,7 @@ Excel 也要確認讀到的是公式還是值。openpyxl 的教學說明，data_
 
 我們部署時常見的現象，是轉文字後表格錯位或新舊版本一起被找到。這是內部實務觀察，不是產業統計。建議同時檢查「原檔→抽取結果→檢索段落→回答」，每一步都留下可比較樣本，才容易確認需要修正的位置。
 
-若接上會寫入或送出的 AI Agent，應把文件解析與後續操作分開授權。雲端解析可依核准用途採用；需要留在公司內的內容，則須連同 OCR、模型、日誌與備份一起確認。
+若接上會寫入或送出的 AI Agent，應把文件解析與後續操作分開授權。雲端解析可依核准用途採用；有處理限制的內容，則須連同 OCR、模型、日誌與備份一起確認。
 
 品牌資訊｜Think BIG
 
@@ -39679,9 +39679,9 @@ OWASP LLM01:2025 提醒，多模態輸入也可能夾帶影響模型行為的指
 
 Think BIG 是總部位於台灣的企業 AI Agent 導入商，把 AI Agent 建在公司自己的環境裡，包括公司設備或公司名下的雲端主機。以下摘自已公開的[資安與治理](https://thinkbigtw.com/trust/)說明。
 
-- 資料與權限 ：依最小權限原則，確認資料來源、處理位置、可讀寫範圍及存取角色。選地端版時模型與文件在公司設備內處理；採用外部模型或服務，仍須確認外送內容。
+- 資料與權限 ：依最小權限原則，確認資料來源、處理位置、可讀寫範圍及存取角色。選地端版時模型在公司主機上執行；採用外部模型或服務，仍須確認外送內容。
 
-- 交付前審查 ：比對實際交付版本，檢查外部連線與權限，確認金鑰不外露。
+- 交付前審查 ：比對實際交付版本，檢查外部連線與權限，確認金鑰權限設定。
 
 - 變更與驗證 ：變更前確認範圍、原因、負責人與復原方式；工作完成條件須有變更紀錄與驗證結果。
 
@@ -39968,9 +39968,9 @@ Microsoft 的離職處理官方文件也把阻止登入、保存工作內容與�
 
 Think BIG 是總部位於台灣的企業 AI Agent 導入商，把 AI Agent 建在公司自己的環境裡，包括公司設備或公司名下的雲端主機。以下摘自已公開的[資安與治理](https://thinkbigtw.com/trust/)說明。
 
-- 資料與權限 ：依最小權限原則，確認資料來源、處理位置、可讀寫範圍及存取角色。選地端版時模型與文件在公司設備內處理；採用外部模型或服務，仍須確認外送內容。
+- 資料與權限 ：依最小權限原則，確認資料來源、處理位置、可讀寫範圍及存取角色。選地端版時模型在公司主機上執行；採用外部模型或服務，仍須確認外送內容。
 
-- 交付前審查 ：比對實際交付版本，檢查外部連線與權限，確認金鑰不外露。
+- 交付前審查 ：比對實際交付版本，檢查外部連線與權限，確認金鑰權限設定。
 
 - 變更與驗證 ：變更前確認範圍、原因、負責人與復原方式；工作完成條件須有變更紀錄與驗證結果。
 
@@ -39997,21 +39997,21 @@ Think BIG, Make it Real!　大想成業有限公司
 
 URL: https://thinkbigtw.com/library/qa/offline-local-llm-updates/
 
-# 本地模型斷網可以用嗎？離線環境要怎麼更新模型和軟體？｜問答圖書館｜Think BIG
+# 本地模型如何檢查連線？隔離環境怎麼更新模型和軟體？｜問答圖書館｜Think BIG
 
 [← 問答圖書館](https://thinkbigtw.com/library/qa/)
 
 本地大模型
 TB08
 
-# 本地模型斷網可以用嗎？離線環境要怎麼更新模型和軟體？
+# 本地模型如何檢查連線？隔離環境怎麼更新模型和軟體？
 
 Think BIG 問答圖書館　·　2026 年 10 月 19 日　星期一
     ·　[English](https://thinkbigtw.com/en/qa/offline-local-llm-updates/)
 
 先說答案
 
-可以。模型下載到本機之後，回答問題不需要網路。要做到真正離線，有三件事要處理：關掉雲端功能（Ollama 可以設定 OLLAMA_NO_CLOUD=1 ）、不要直接套用自動更新（Ollama 在 macOS 和 Windows 預設會自動下載更新），以及把更新改成「在連網的機器上下載、核對、測試，再搬進離線環境安裝」。
+模型下載後可在本機推論。要用在隔離環境，有三件事要處理：關掉雲端功能（Ollama 可以設定 OLLAMA_NO_CLOUD=1 ）、不要直接套用自動更新（Ollama 在 macOS 和 Windows 預設會自動下載更新），以及把更新改成「在連網的機器上下載、核對、測試，再搬進離線環境安裝」。
 
 ## 一、 哪些事情需要網路
 
@@ -40044,7 +40044,7 @@ macOS 和 Windows 版會自動下載更新，按「Restart to update」才套用
 
 - 固定版本，不直接套用自動更新。 記下目前使用的版本；自動下載的更新先不要按「Restart to update」，等測試過再更新。
 
-- 只在本機或內網提供服務。 Ollama 預設只綁定 127.0.0.1  的 11434 埠；需要讓內網其他設備使用時，用防火牆只開放給指定設備。
+- 檢查服務綁定位址。 Ollama 預設只綁定 127.0.0.1  的 11434 埠；需要讓內網其他設備使用時，用防火牆只開放給指定設備。
 
 - 指定模型存放位置。 用 OLLAMA_MODELS  指定模型目錄，方便備份、搬移與控管。
 
@@ -40066,7 +40066,7 @@ macOS 和 Windows 版會自動下載更新，按「Restart to update」才套用
 
 ## Think BIG 的地端版怎麼處理連網與更新
 
-Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent 導入商，從守護企業資安出發，幫企業把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）。部署分兩種：地端版的模型與文件都在公司設備內處理；雲端輔助版會把員工的問題與系統找出的文件段落送到模型廠商處理。
+Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent 導入商，從守護企業資安出發，幫企業把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）。部署分兩種：地端模型在公司主機上執行；雲端輔助版會把員工的問題與系統找出的文件段落送到模型廠商處理。
 
 - 外部連線逐項確認 ：地端部署不等於所有連線都在本機；若使用雲端模型、通訊軟體或其他外部服務，相關請求仍會送到該服務，導入前逐項確認。
 
@@ -40080,7 +40080,7 @@ Think BIG 服務的實際範圍，以雙方確認的內容為準。
 
 ## 常見問題
 
-Q1：Ollama 可以完全離線使用嗎？ 可以。模型下載到本機後，回答問題不需要網路。要避免它連到雲端，可以設定 `OLLAMA_NO_CLOUD=1` 或在 server.json 設定 `disable_ollama_cloud`，代價是不能用雲端模型和網路搜尋。 Q2：沒有網路要怎麼安裝新模型？ 在連網的機器下載 GGUF 模型檔並核對雜湊值，搬到離線機器後建立 Modelfile，寫上 `FROM /path/to/file.gguf`，再執行 `ollama create`。 Q3：Ollama 會自己更新嗎？ 依官方 FAQ，macOS 和 Windows 版會自動下載更新，按「Restart to update」才會套用；Linux 要重新執行安裝指令。正式環境建議固定版本，測試過再更新。 Q4：怎麼確認本地模型真的沒有對外連線？ 在防火牆封鎖對外連線的情況下實際測一次問答，並檢查連線紀錄有沒有預期以外的對外連線。
+Q1：Ollama 的連線設定怎麼查？ 模型下載後可在本機推論。要停用雲端功能，可以設定 `OLLAMA_NO_CLOUD=1` 或在 server.json 設定 `disable_ollama_cloud`，代價是不能用雲端模型和網路搜尋。 Q2：沒有網路要怎麼安裝新模型？ 在連網的機器下載 GGUF 模型檔並核對雜湊值，搬到離線機器後建立 Modelfile，寫上 `FROM /path/to/file.gguf`，再執行 `ollama create`。 Q3：Ollama 會自己更新嗎？ 依官方 FAQ，macOS 和 Windows 版會自動下載更新，按「Restart to update」才會套用；Linux 要重新執行安裝指令。正式環境建議固定版本，測試過再更新。 Q4：怎麼確認本地模型真的沒有對外連線？ 在防火牆封鎖對外連線的情況下實際測一次問答，並檢查連線紀錄有沒有預期以外的對外連線。
 
 參考來源（連結於 2026-10-19 查證）
 
@@ -40099,20 +40099,20 @@ Think BIG, Make it Real!　大想成業有限公司
 
 URL: https://thinkbigtw.com/library/qa/on-prem-ai-data-stays-local/
 
-# 地端 AI 資料真的完全不出公司嗎？｜Think BIG
+# 裝在自己主機上的 AI，資料會經過哪裡？｜Think BIG
 
 [← 問答圖書館](https://thinkbigtw.com/library/qa/)
 
 企業資安
 TB50
 
-# 地端 AI 資料真的完全不出公司嗎？
+# 裝在自己主機上的 AI，資料會經過哪裡？
 
 Think BIG 問答圖書館　·　2026 年 12 月 10 日　星期三
 
 先說答案
 
-不一定。模型本身的計算在本地進行 ，員工輸入的問題不會送到模型廠商——這一點是正確的。但整個使用流程中有多個可能的資料出口：訊息如果透過通訊平台傳送，會先到該平台的伺服器；文件如果存在雲端硬碟，讀取時要透過外部連線；AI 如果有網路搜尋功能，查詢關鍵字會送到搜尋服務。各個環節要分別管理。
+不一定。模型本身的計算在本地進行 ，但整個使用流程中有多個可能的資料出口：訊息如果透過通訊平台傳送，會先到該平台的伺服器；文件如果存在雲端硬碟，讀取時要透過外部連線；AI 如果有網路搜尋功能，查詢關鍵字會送到搜尋服務。各個環節要分別管理。
 
 ## 一、 「地端」指的是哪個部分在本地
 
@@ -40151,13 +40151,13 @@ Think BIG 問答圖書館　·　2026 年 12 月 10 日　星期三
 
 這不代表通訊平台必然不能用，但需要確認該平台的資料條款、加密方式與資料保留政策，確認是否符合公司的資安需求。
 
-## 四、 「完全不出公司」的條件
+## 四、 資料流向檢查清單
 
-如果想讓資料真的完全在公司控制範圍內，需要同時做到：
+檢查資料流向時，請逐項核對：
 
 - 模型在公司設備本地推論。
 
-- 使用者透過公司內部的瀏覽器介面或內部部署的通訊介面與 AI 互動，不經過外部通訊平台。
+- 使用者透過公司內部的瀏覽器介面或內部部署的通訊介面與 AI 互動，並核對通訊路徑。
 
 - 知識庫文件存放在公司內部的儲存系統，不存在外部雲端。
 
@@ -40165,7 +40165,7 @@ Think BIG 問答圖書館　·　2026 年 12 月 10 日　星期三
 
 - 限制模型主機的出站流量。
 
-能同時滿足以上條件的，才能說資料「完全不出公司」。見〈[用 AI 查公司文件，雲端版跟地端版的資料各會送到哪裡](https://thinkbigtw.com/library/qa/rag-data-flow-cloud-vs-local/)〉的完整流向說明。
+還要核對實際流量與服務設定。見〈[用 AI 查公司文件，雲端版跟地端版的資料各會送到哪裡](https://thinkbigtw.com/library/qa/rag-data-flow-cloud-vs-local/)〉的完整流向說明。
 
 品牌資訊｜Think BIG
 
@@ -40179,7 +40179,7 @@ Think BIG 服務的實際範圍，以雙方確認的內容為準。
 
 ## 常見問題
 
-Q1：用 LINE 跟地端 AI 對話，LINE 看得到內容嗎？ 取決於整合架構。如果員工透過 LINE 傳訊息給 AI，LINE 的伺服器會收到訊息內容，才能轉發給 AI。若希望完全不經過 LINE，需要改用公司內部部署的介面，或透過瀏覽器直接連接 AI。 Q2：文件存在 Google Drive 再讓 AI 讀，資料會出去嗎？ 讀取時要透過網路連線到 Google 伺服器。如果文件含有敏感資料，建議把需要給 AI 讀的文件存放在公司內部的儲存系統，而不是外部雲端。 Q3：地端 AI 模型本身會把資料傳回模型廠商嗎？ 正規的本地推論部署不會把問題內容傳回廠商。但要確認模型沒有啟用遙測（Telemetry）功能，或遙測只傳送版本資訊而非對話內容。可以透過監控出站流量來確認。
+Q1：用 LINE 跟地端 AI 對話，LINE 看得到內容嗎？ 取決於整合架構。如果員工透過 LINE 傳訊息給 AI，LINE 的伺服器會收到訊息內容，才能轉發給 AI。若希望完全不經過 LINE，需要改用公司內部部署的介面，或透過瀏覽器直接連接 AI。 Q2：文件存在 Google Drive 再讓 AI 讀，資料會出去嗎？ 讀取時要透過網路連線到 Google 伺服器。如果文件含有敏感資料，建議把需要給 AI 讀的文件存放在公司內部的儲存系統，而不是外部雲端。 Q3：地端 AI 模型本身會把資料傳回模型廠商嗎？ 本地推論也要確認模型沒有啟用遙測（Telemetry）功能，或遙測只傳送版本資訊而非對話內容。可以透過監控出站流量來確認。
 
 參考來源（連結於 2026-12-10 查證）
 
@@ -40318,7 +40318,7 @@ NIST SP 800-145（2011）將私有雲定義為供單一組織專用的雲端基�
 不宜直接推定
 地端
 本文指公司指定現場設備上的部署
-所有功能都離線、沒有外連
+各功能的連線需求
 
 私有雲
 單一組織專用的雲端基礎設施
@@ -40450,7 +40450,7 @@ OWASP 在大型語言模型應用的供應鏈風險（LLM03:2025）建議：用�
 
 ## Think BIG 怎麼處理模型與元件的授權
 
-Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent 導入商，從守護企業資安出發，幫企業把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）。部署分兩種：地端版的模型與文件都在公司設備內處理；雲端輔助版會把員工的問題與系統找出的文件段落送到模型廠商處理。
+Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent 導入商，從守護企業資安出發，幫企業把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）。部署分兩種：地端模型在公司主機上執行；雲端輔助版會把員工的問題與系統找出的文件段落送到模型廠商處理。
 
 - 第三方元件先審來源與授權 ：使用的第三方套件先審查來源與授權、固定版本、不自動更新。
 
@@ -40530,7 +40530,7 @@ Hugging Face 的官方授權說明指出，發布者可在模型卡的 metadata 
 
 本文建議做一張清單，分別記錄模型權重、推論程式、tokenizer、外掛與資料來源的版本、發布者、授權網址，以及公司預計的使用方式。條款不清楚時，交由法務或權利人確認，再決定是否採用。這是導入管理建議，供參考，不構成法律意見。
 
-開放權重也不代表資料會留在公司。模型如何執行、是否串接雲端服務、誰能讀取紀錄，仍是部署與資安設計的問題；授權審查與資料流向檢查應分開完成。
+開放權重與資料去向是兩回事。模型如何執行、是否串接雲端服務、誰能讀取紀錄，仍是部署與資安設計的問題；授權審查與資料流向檢查應分開完成。
 
 品牌資訊｜Think BIG
 
@@ -40845,7 +40845,7 @@ Think BIG 問答圖書館　·　2026 年 11 月 1 日　星期日
 
 先說答案
 
-OWASP 2025 年版的大型語言模型應用 10 大風險是：LLM01 提示注入、LLM02 敏感資訊揭露、LLM03 供應鏈、LLM04 資料與模型下毒、LLM05 輸出處理不當、LLM06 過度代理、LLM07 系統提示洩漏、LLM08 向量與嵌入弱點、LLM09 錯誤資訊、LLM10 無限制的資源消耗。企業導入 AI Agent 和公司文件問答時，可以先從 LLM01、LLM02、LLM06、LLM08 檢查起，因為它們直接關係到資料會不會外流、AI 會不會做出不該做的動作。
+OWASP 2025 年版的大型語言模型應用 10 大風險是：LLM01 提示注入、LLM02 敏感資訊揭露、LLM03 供應鏈、LLM04 資料與模型下毒、LLM05 輸出處理不當、LLM06 過度代理、LLM07 系統提示洩漏、LLM08 向量與嵌入弱點、LLM09 錯誤資訊、LLM10 無限制的資源消耗。企業導入 AI Agent 和公司文件問答時，可以先從 LLM01、LLM02、LLM06、LLM08 檢查起，因為它們直接關係到資料外洩風險、AI 會不會做出不該做的動作。
 
 ## 一、 10 項一次看
 
@@ -40923,11 +40923,11 @@ OWASP 這份清單是從「開發與部署 LLM 應用」的角度列出弱點和
 
 ## Think BIG 的交付前資安審查
 
-Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent 導入商，從守護企業資安出發，幫企業把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）。部署分兩種：地端版的模型與文件都在公司設備內處理；雲端輔助版會把員工的問題與系統找出的文件段落送到模型廠商處理。
+Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent 導入商，從守護企業資安出發，幫企業把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）。部署分兩種：地端模型在公司主機上執行；雲端輔助版會把員工的問題與系統找出的文件段落送到模型廠商處理。
 
-- 交付前資安審查 ：每一套系統交付前，程式與設定都先過一道資安審查：比對實際要交付的版本、檢查外部連線與權限、確認金鑰不外露。沒通過不交付。
+- 交付前資安審查 ：每一套系統交付前，程式與設定都先過一道資安審查：比對實際要交付的版本、檢查外部連線與權限、確認金鑰權限設定。沒通過不交付。
 
-- 第三方元件與金鑰 ：使用的第三方套件先審查來源與授權、固定版本、不自動更新；金鑰只放在受權限保護的設定檔，不進版本庫、不在對話裡傳。
+- 第三方元件與金鑰 ：使用的第三方套件先審查來源與授權、固定版本、不自動更新；請在受權限保護的設定檔輸入金鑰，避開版本庫與對話。
 
 - 權限在檢索那一步落實 ：權限須在檢索與取回內容時落實，不能只在提示詞寫「不要透露」。
 
@@ -41341,7 +41341,7 @@ OWASP 也提醒：RAG 和微調可以讓回答更相關、更準確，但研究�
 
 ## Think BIG 怎麼降低提示注入的影響
 
-Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent 導入商，從守護企業資安出發，幫企業把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）。部署分兩種：地端版的模型與文件都在公司設備內處理；雲端輔助版會把員工的問題與系統找出的文件段落送到模型廠商處理。
+Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent 導入商，從守護企業資安出發，幫企業把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）。部署分兩種：地端模型在公司主機上執行；雲端輔助版會把員工的問題與系統找出的文件段落送到模型廠商處理。
 
 - 最小權限 ：依最小權限原則，確認每個 AI Agent 的資料來源、可讀寫範圍及存取角色。
 
@@ -41524,7 +41524,7 @@ OWASP 在 2025 年版的大型語言模型應用十大風險裡，把這類問�
 
 ## Think BIG 怎麼處理知識庫的權限
 
-Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent 導入商，從守護企業資安出發，幫企業把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）。部署分兩種：地端版的模型與文件都在公司設備內處理；雲端輔助版會把員工的問題與系統找出的文件段落送到模型廠商處理。
+Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent 導入商，從守護企業資安出發，幫企業把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）。部署分兩種：地端模型在公司主機上執行；雲端輔助版會把員工的問題與系統找出的文件段落送到模型廠商處理。
 
 - 先確認可讀範圍再檢索 ：先核對提問者身分與文件權限，再從核准文件找出相關段落；權限在檢索與取回內容時落實，不能只在提示詞寫「不要透露」。
 
@@ -41573,7 +41573,7 @@ Think BIG 問答圖書館　·　2026 年 10 月 19 日　星期一
 
 先說答案
 
-地端版：員工的問題、公司文件和 AI 的回答，都在公司自己的設備上處理。雲端輔助版：員工的問題，加上系統從文件裡找出的相關段落，會送到模型廠商處理，並依該廠商的規定保存一段時間（例如 OpenAI 與 Anthropic 的 API 預設最多 30 天）。另外要確認一點：如果建索引時的「向量化」也用雲端服務，文件內容在建索引時就會分段送出。
+地端版：模型在公司主機上執行，仍須核對外部服務。雲端輔助版：員工的問題，加上系統從文件裡找出的相關段落，會送到模型廠商處理，並依該廠商的規定保存一段時間（例如 OpenAI 與 Anthropic 的 API 預設最多 30 天）。另外要確認一點：如果建索引時的「向量化」也用雲端服務，文件內容在建索引時就會分段送出。
 
 ## 一、 先搞懂：用 AI 查公司文件，資料會走哪幾段
 
@@ -41586,7 +41586,7 @@ Think BIG 問答圖書館　·　2026 年 10 月 19 日　星期一
 1. 建索引
 把文件切段、轉成向量存進知識庫
 在公司設備上做
-看設定：向量化用本地模型就留在公司；用雲端 API，文件段落會送出
+看設定：本地模型在公司主機上執行；用雲端 API，文件段落會送出
 
 2. 查詢
 依員工的問題找出相關段落
@@ -41633,9 +41633,9 @@ Think BIG 問答圖書館　·　2026 年 10 月 19 日　星期一
 
 ## Think BIG 的兩種部署方式
 
-Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent 導入商，從守護企業資安出發，幫企業把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）。部署分兩種：地端版的模型與文件都在公司設備內處理；雲端輔助版會把員工的問題與系統找出的文件段落送到模型廠商處理。
+Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent 導入商，從守護企業資安出發，幫企業把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）。部署分兩種：地端模型在公司主機上執行；雲端輔助版會把員工的問題與系統找出的文件段落送到模型廠商處理。
 
-- 外部通路逐項確認 ：地端部署不等於所有連線都在本機。若加開 LINE 等外部通路，經過該通路的訊息會經過該服務；導入前逐項列給客戶確認。
+- 外部通路逐項確認 ：地端部署仍可能連外。若加開 LINE 等外部通路，經過該通路的訊息會經過該服務；導入前逐項列給客戶確認。
 
 - API 帳號開在公司名下 ：選雲端輔助版時，用公司自己的帳號向模型廠商申請 API，適用該廠商的服務條款；費用與用量紀錄都在公司手上。
 
@@ -41647,7 +41647,7 @@ Think BIG 服務的實際範圍，以雙方確認的內容為準。
 
 ## 常見問題
 
-Q1：用雲端模型查公司文件，會把整個知識庫送出去嗎？ 不會整個送出，但每次提問都會把員工的問題和這次找到的相關段落送到模型廠商。另外，如果建索引的向量化用雲端 API，文件內容在建索引時也會分段送出。 Q2：地端部署就代表資料完全不會外流嗎？ 不一定。地端部署決定的是模型和文件放在哪裡；只要流程接了雲端模型、通訊軟體或其他外部服務，那一段的資料就會送出。要確認本機模型、外連限制、日誌與備份。 Q3：雲端模型廠商會保存我送出的資料多久？ 依官方文件，OpenAI API 的濫用監控紀錄預設最多保存 30 天；Anthropic API 的輸入與輸出預設在 30 天內刪除，有例外。實際條件依你的方案與合約為準。 Q4：導入 AI 查詢公司文件前，要先問哪些問題？ 向量化在哪裡做、回答用的模型在哪裡、對話紀錄存哪裡多久、接了哪些外部服務，以及哪些文件絕對不能送出。
+Q1：用雲端模型查公司文件，會把整個知識庫送出去嗎？ 不會整個送出，但每次提問都會把員工的問題和這次找到的相關段落送到模型廠商。另外，如果建索引的向量化用雲端 API，文件內容在建索引時也會分段送出。 Q2：地端部署有哪些外部連線？ 地端部署決定的是模型和文件放在哪裡；只要流程接了雲端模型、通訊軟體或其他外部服務，那一段的資料就會送出。要確認本機模型、外連限制、日誌與備份。 Q3：雲端模型廠商會保存我送出的資料多久？ 依官方文件，OpenAI API 的濫用監控紀錄預設最多保存 30 天；Anthropic API 的輸入與輸出預設在 30 天內刪除，有例外。實際條件依你的方案與合約為準。 Q4：導入 AI 查詢公司文件前，要先問哪些問題？ 向量化在哪裡做、回答用的模型在哪裡、對話紀錄存哪裡多久、接了哪些外部服務，以及哪些文件絕對不能送出。
 
 參考來源（連結於 2026-10-19 查證）
 
@@ -42148,9 +42148,9 @@ NIST AI RMF Playbook 依治理、情境界定、衡量和管理提供自願採�
 
 Think BIG 是總部位於台灣的企業 AI Agent 導入商，把 AI Agent 建在公司自己的環境裡，包括公司設備或公司名下的雲端主機。以下摘自已公開的[資安與治理](https://thinkbigtw.com/trust/)說明。
 
-- 資料與權限 ：依最小權限原則，確認資料來源、處理位置、可讀寫範圍及存取角色。選地端版時模型與文件在公司設備內處理；採用外部模型或服務，仍須確認外送內容。
+- 資料與權限 ：依最小權限原則，確認資料來源、處理位置、可讀寫範圍及存取角色。選地端版時模型在公司主機上執行；採用外部模型或服務，仍須確認外送內容。
 
-- 交付前審查 ：比對實際交付版本，檢查外部連線與權限，確認金鑰不外露。
+- 交付前審查 ：比對實際交付版本，檢查外部連線與權限，確認金鑰權限設定。
 
 - 變更與驗證 ：變更前確認範圍、原因、負責人與復原方式；工作完成條件須有變更紀錄與驗證結果。
 
@@ -43101,9 +43101,9 @@ OWASP LLM08:2025 指出，嵌入的產生、保存與檢索若有弱點，可能
 
 Think BIG 是總部位於台灣的企業 AI Agent 導入商，把 AI Agent 建在公司自己的環境裡，包括公司設備或公司名下的雲端主機。以下摘自已公開的[資安與治理](https://thinkbigtw.com/trust/)說明。
 
-- 資料與權限 ：依最小權限原則，確認資料來源、處理位置、可讀寫範圍及存取角色。選地端版時模型與文件在公司設備內處理；採用外部模型或服務，仍須確認外送內容。
+- 資料與權限 ：依最小權限原則，確認資料來源、處理位置、可讀寫範圍及存取角色。選地端版時模型在公司主機上執行；採用外部模型或服務，仍須確認外送內容。
 
-- 交付前審查 ：比對實際交付版本，檢查外部連線與權限，確認金鑰不外露。
+- 交付前審查 ：比對實際交付版本，檢查外部連線與權限，確認金鑰權限設定。
 
 - 變更與驗證 ：變更前確認範圍、原因、負責人與復原方式；工作完成條件須有變更紀錄與驗證結果。
 
@@ -43762,9 +43762,9 @@ OWASP 指出，授權應在下游系統執行，不能讓模型自行判斷是�
 
 Think BIG 是總部位於台灣的企業 AI Agent 導入商，把 AI Agent 建在公司自己的環境裡，包括公司設備或公司名下的雲端主機。以下摘自已公開的[資安與治理](https://thinkbigtw.com/trust/)說明。
 
-- 資料與權限 ：依最小權限原則，確認資料來源、處理位置、可讀寫範圍及存取角色。選地端版時模型與文件在公司設備內處理；採用外部模型或服務，仍須確認外送內容。
+- 資料與權限 ：依最小權限原則，確認資料來源、處理位置、可讀寫範圍及存取角色。選地端版時模型在公司主機上執行；採用外部模型或服務，仍須確認外送內容。
 
-- 交付前審查 ：比對實際交付版本，檢查外部連線與權限，確認金鑰不外露。
+- 交付前審查 ：比對實際交付版本，檢查外部連線與權限，確認金鑰權限設定。
 
 - 變更與驗證 ：變更前確認範圍、原因、負責人與復原方式；工作完成條件須有變更紀錄與驗證結果。
 
@@ -44104,9 +44104,9 @@ Datastays on your hardware
 PROBLEM
 Uploading company documents to cloud services raised data sovereignty concerns, but AI-assisted search was still needed.
 APPROACH
-Built a local vector database on the company's designated hardware. Vectorisation and retrieval happen entirely on-device.
+Built a local vector database on the company's designated hardware. The model runs on company hardware.
 RESULT
-Models and documents are processed on company hardware; requests to any external service still leave the network. Knowledge queries return results with verifiable source citations.
+Models run on company hardware; requests to any external service still leave the network. Knowledge queries return results with verifiable source citations.
 
 - Ollama
 
@@ -44413,14 +44413,14 @@ AI 讀入來文後自動分類，按對應格式產出初稿，人員審核後�
 
 ### 地端知識庫
 
-資料不離公司設備
+模型公司主機執行
 
 痛點
 將公司文件上傳雲端服務有資料外洩疑慮，但又需要 AI 輔助查詢。
 做法
 在公司指定設備建置本地向量資料庫，向量化與查詢都在設備上完成。
 結果
-資料全程不離公司設備，知識查詢有準確來源標示，可驗收。
+模型在公司主機上執行，知識查詢有準確來源標示，可驗收。
 
 - Ollama
 
@@ -44647,7 +44647,7 @@ Real delivery · de-identified
 
 The problem Site safety reminders, notices and weather warnings had to be passed to field crews by hand, one by one. Office staff had to dig through folders to find company documents. The data is sensitive, and the person in charge did not want it in an online AI service.
 
-What we designed The AI runs on the company's own computers, so models and documents are processed on-site; requests to any external services still leave the network. Each department (safety, quality control, scheduling, admin, finance, HR) has its own AI assistant. Staff just ask in LINE, and the answers cite the company's actual documents. Life-safety alerts are built in: when it gets too hot, the air gets too dirty, or the river nears its warning line, the system automatically phones the on-site leads. Site photos are also turned into inspection reports automatically.
+What we designed The AI runs on the company's own computers, with a model on company hardware; requests to any external services still leave the network. Each department (safety, quality control, scheduling, admin, finance, HR) has its own AI assistant. Staff just ask in LINE, and the answers cite the company's actual documents. Life-safety alerts are built in: when it gets too hot, the air gets too dirty, or the river nears its warning line, the system automatically phones the on-site leads. Site photos are also turned into inspection reports automatically.
 
 What the AI does every day During work hours it keeps an eye on weather, air quality and river levels. It sends site notices to crews, including in the languages they read. It answers questions from every department and turns site photos into reports when needed.
 
@@ -44693,11 +44693,11 @@ What the AI does every day It files incoming documents into the master list, fla
 
 Real delivery · de-identified
 
-### A marketing consultancy runs its AI brain on its own laptop, so analysis and reports never require sending data online.
+### A marketing consultancy runs its AI brain on its own laptop, to analyse markets and draft reports.
 
 The problem Consulting work means handling clients' market data, running industry analyses, writing reports and tracking projects. The data can't simply go to an online AI service, but doing it all by hand takes a lot of time.
 
-What we designed The AI model runs directly on the consultant's own laptop and can read both text and images. We built a full skill set for marketing consulting: industry structure analysis, product life-cycle and market-position assessment, data trend calculations, project trackers and executive reports. The data stays on the consultant's own computer, and when it needs to look something up online, it sends only the keywords it needs. The consultant can also give instructions by voice.
+What we designed The AI model runs directly on the consultant's own laptop and can read both text and images. We built a full skill set for marketing consulting: industry structure analysis, product life-cycle and market-position assessment, data trend calculations, project trackers and executive reports. When it needs to look something up online, it sends only the keywords it needs. The consultant can also give instructions by voice.
 
 What the AI does every day It's ready as soon as the laptop is on, takes on analysis, report writing and project updates on request, and looks up public information with source links when needed.
 
@@ -44983,7 +44983,7 @@ AI 助理每天在做的事 把收到的公文整理進總表；提醒快到期�
 
 原本的問題 顧問工作要處理客戶的市場資料，做產業分析、寫報告、追專案進度。資料不能隨便送到網路上的 AI 服務，但人工做又很花時間。
 
-我們設計的功能 AI 模型直接跑在顧問自己的筆電上，看得懂文字也看得懂圖片。我們針對行銷顧問的工作設計了一整套技能：產業結構分析、產品生命週期和市場定位判斷、數據趨勢計算、專案追蹤表和主管報告。資料留在自己的電腦上，需要上網查資料時只送出必要的關鍵字。也可以用語音直接下指令。
+我們設計的功能 AI 模型直接跑在顧問自己的筆電上，看得懂文字也看得懂圖片。我們針對行銷顧問的工作設計了一整套技能：產業結構分析、產品生命週期和市場定位判斷、數據趨勢計算、專案追蹤表和主管報告。需要上網查資料時只送出必要的關鍵字。也可以用語音直接下指令。
 
 AI 助理每天在做的事 顧問開機就能用，隨時接下分析、寫報告、整理專案進度的工作；需要時幫忙查公開資料並附上來源網址。
 
@@ -45193,7 +45193,7 @@ URL: https://thinkbigtw.com/pricing/ai-assistant-cost/
 [企業方案](https://thinkbigtw.com/enterprise/)
 依需求訪談報價
 未稅，不含硬體
-多人使用、資料不能出公司、需要合約與 SLA 的公司
+多人使用、需要部門分權、需要合約與 SLA 的公司
 雲端輔助版或地端版、AI 導入健檢、部門 AI Agent、知識庫問答；需求訪談後報價
 
 [單 Agent 搭建](https://thinkbigtw.com/single-agent/)
@@ -45238,7 +45238,7 @@ Factor 02
 
 ### 本地大模型還是雲端大模型
 
-本地大模型跑在你自己的設備上，不另收模型用量費，資料留在自己的電腦。雲端大模型對設備要求低，但對話內容會傳給模型服務商處理，用量費另計，簽約前會說明用哪一家與其資料條款。個人方案兩種都可選，同方案、同價格。想了解 [本地大模型需要什麼硬體](https://thinkbigtw.com/library/qa/local-llm-hardware-sizing/)，可以查看說明頁。
+本地大模型跑在你自己的設備上，不另收模型用量費，模型版本自己選。雲端大模型對設備要求低，但對話內容會傳給模型服務商處理，用量費另計，簽約前會說明用哪一家與其資料條款。個人方案兩種都可選，同方案、同價格。想了解 [本地大模型需要什麼硬體](https://thinkbigtw.com/library/qa/local-llm-hardware-sizing/)，可以查看說明頁。
 
 Factor 03
 
@@ -45357,7 +45357,7 @@ Enterprise 2 · 本地
 
 以企業指定設備部署本機模型與 AI Agent，依資料政策配置存取範圍。外部串接、日誌及備份另行確認，落實資料主權與運作邊界。
 
-- 本地部署，模型與資料留在公司自己的機器
+- 本地部署，模型在公司主機上執行
 
 - 異動前備份可回滾、依合約持續維護與技術支援
 
@@ -45377,7 +45377,7 @@ Enterprise 2 · 本地
 欄位
 雲端輔助版
 地端版
-給誰 允許經核准雲端服務的企業 資料不能出公司的企業
+給誰 允許經核准雲端服務的企業 自備主機的企業
 
 交付 雲端 API 部署，訪談 → 報價 → 合約 本地大模型部署，訪談 → 報價 → 合約
 
@@ -45426,7 +45426,7 @@ URL: https://thinkbigtw.com/pricing/
 
 Think BIG（大想成業有限公司）是總部位於台灣、服務全球的企業 AI Agent 導入商，以 Think BIG FRAME（我們的四階段導入方法：評估、建置、驗證、維運）方法論協助企業把 AI Agent 部署在公司設備，或公司自己的雲端 AI 平台；地端搭建含一年維運，雲端 AI 團隊的每月維護由你在驗收後決定要不要辦；我們用遠端前線部署工程師（Forward Deployed Engineer，FDE）的做法：從聽懂需求、建置知識庫與 AI Agent，到上線和約定的維護，都由 AI 工具執行、具名負責人負責；另有個人 AI 助理安裝方案。
 
-地端部署不等於所有連線都在本機。若使用雲端模型或外部服務，相關請求仍會送出；需要資料不出公司時，須確認本機模型、外連限制與可用功能。
+搭建過程中，我們會以人工與 AI 交互除錯，過程會用到雲端 AI 工具。雲端模型或外部服務會收到相關請求，須確認模型、外連限制與功能。
 
 ## 企業導入優先，個人方案另有專區。
 
@@ -45434,13 +45434,13 @@ Think BIG（大想成業有限公司）是總部位於台灣、服務全球的�
 
 ### 企業使用
 
-有員工、要多部門同時用、資料不能出公司，或需要合約 SLA 的公司。公司方案依需求報價（不含硬體），走需求訪談＋合約制。
+有員工、要多部門同時用、需要部門分權，或需要合約 SLA 的公司。公司方案依需求報價（不含硬體），走需求訪談＋合約制。
 
 依需求訪談報價 · 本地或雲端
 
 - 雲端輔助版：低門檻、多部門快速用起來
 
-- 地端版：資料留在公司設備
+- 地端版：模型在公司主機上執行
 
 - 導入流程：需求訪談 → 報價 → 合約 → 部署
 
@@ -45573,7 +45573,7 @@ Think BIG 個人方案：單 Agent 搭建 NT$7,840，雙 Agent NT$17,920，尊�
 
 個人方案 1 是本地大模型 AI Agent 搭建服務，把 AI 模型和 AI Agent 一起裝在你的電腦上，以 OpenClaw 為主（另可選 Hermes），含完整個人技能包＋1 個客製小幫手、7 天技術諮詢（Coding Agent 串接為選配）。個人和企業都可以用在自己的工作上；多人共用、以公司資料建知識庫，或替第三方代裝、轉售，請選公司方案。電腦規格不夠改搭雲端大模型，同方案、同價格。
 
-給誰：第一次要一個裝在自己電腦上的個人 AI 助理的人。解決的是「想用 AI Agent，但不會裝、也不想把資料都放雲端」。
+給誰：第一次要一個裝在自己電腦上的個人 AI 助理的人。解決的是「想用 AI Agent，但不會裝、想自己選模型版本」。
 
 [單 Agent 搭建｜OpenClaw（主推）
 執行型 · 完整技能包＋客製小幫手
@@ -46240,7 +46240,7 @@ STEP 04
 
 項目 地端版 雲端輔助版 模型在哪裡跑 你的電腦或公司主機 模型廠商的雲端服務
 
-資料怎麼走 模型與文件都在你的設備內處理 問題與檢索到的文件段落，會送到模型廠商處理
+資料怎麼走 模型在你的主機上執行，另查外部服務 問題與檢索到的文件段落，會送到模型廠商處理
 
 模型用量費 不另收 依模型廠商用量另計
 
@@ -46300,9 +46300,9 @@ AI Agent 搭建費用怎麼算？
 
 地端版需要符合模型需求的顯示卡與記憶體；規格不夠時可以改用雲端輔助版。安裝前工程師會先看你的設備規格再建議做法。硬體需求可以先看《公司要跑本地大模型，需要什麼硬體》。
 
-資料會不會被送出去？
+資料會送到哪裡？
 
-地端版的模型與文件在你的設備內處理；雲端輔助版會把問題與檢索到的文件段落送到模型廠商處理。用到外部服務時相關請求仍會送出，需要資料不出公司時，要一起確認本機模型與外連限制。
+搭建過程中，我們會以人工與 AI 交互除錯，過程會用到雲端 AI 工具。地端模型在你的主機上執行；雲端輔助版會把問題與檢索到的文件段落送到模型廠商處理。用到外部服務時相關請求仍會送出，評估資料流向時，要一起確認本機模型與外連限制。
 
 可以接 LINE 官方帳號當客服嗎？
 
@@ -46838,7 +46838,7 @@ NT$7,840（含稅）
 
 選雲端大模型時，對話內容會傳給模型服務商處理；簽約前會說明使用哪一家服務與其資料條款。選本地大模型，模型運算在你自己的電腦上；若用到雲端服務或外部工具，那一段仍會連出去，簽約前逐項說明。
 
-遠端安裝時，我們可能會看到你畫面上的資料；指令和執行結果會傳給我們用的 AI 服務商，可能帶到少量資料。我們不主動開啟你的文件，要看會先取得你的書面同意。
+搭建過程中，我們會以人工與 AI 交互除錯，過程會用到雲端 AI 工具。遠端安裝時，我們可能會看到你畫面上的資料；指令和執行結果會傳給我們用的 AI 服務商，可能帶到少量資料。我們不主動開啟你的文件，要看會先取得你的書面同意。
 
 你想得到的、合法的，我們都會盡力幫你做到。超出方案範圍的需求，訪談時會先說明可行性與費用。
 
@@ -47020,11 +47020,11 @@ AI GOVERNANCE & DATA SOVEREIGNTY
 
 # 從守護企業資安出發，確立 AI 的運作邊界。
 
-Think BIG 是台灣 AI Agent 導入商。地端版模型與文件在公司設備內處理；雲端輔助版把問題和檢索段落送模型廠商。使用外部服務仍會送出請求。
+Think BIG 是台灣 AI Agent 導入商。地端版模型在公司主機上執行；雲端輔助版把問題和檢索段落送模型廠商。使用外部服務仍會送出請求。
 
-Think BIG（大想成業有限公司）是總部位於台灣、服務全球的企業 AI Agent 導入商。我們從守護企業資安出發，以 Think BIG FRAME（我們的四階段導入方法：評估、建置、驗證、維運）把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）；地端搭建含一年維運，雲端 AI 團隊的每月維護由你在驗收後決定要不要辦。選地端版時，模型與文件都在公司設備內處理；選雲端輔助版時，問題與檢索到的文件段落會送到模型廠商處理。我們用遠端前線部署工程師（Forward Deployed Engineer，FDE）的做法：從聽懂需求、建置知識庫與 AI Agent，到上線和約定的維護，都由 AI 工具執行、具名負責人負責；另有個人 AI 助理搭建方案。
+Think BIG（大想成業有限公司）是總部位於台灣、服務全球的企業 AI Agent 導入商。我們從守護企業資安出發，以 Think BIG FRAME（我們的四階段導入方法：評估、建置、驗證、維運）把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）；地端搭建含一年維運，雲端 AI 團隊的每月維護由你在驗收後決定要不要辦。選地端版時，模型在公司主機上執行；選雲端輔助版時，問題與檢索到的文件段落會送到模型廠商處理。我們用遠端前線部署工程師（Forward Deployed Engineer，FDE）的做法：從聽懂需求、建置知識庫與 AI Agent，到上線和約定的維護，都由 AI 工具執行、具名負責人負責；另有個人 AI 助理搭建方案。
 
-地端部署不等於所有連線都在本機。若使用雲端模型或外部服務，相關請求仍會送出；需要資料不出公司時，須確認本機模型、外連限制與可用功能。
+搭建過程中，我們會以人工與 AI 交互除錯，過程會用到雲端 AI 工具。雲端模型或外部服務會收到相關請求，須確認模型、外連限制與功能。
 
 [討論你的資料與權限需求
       ›](https://thinkbigtw.com/enterprise/#consult)
@@ -47033,18 +47033,18 @@ GOVERNANCE PRINCIPLES
 
 - ## 交付前資安審查
 
-每一套系統交付前，程式與設定都先過一道資安審查：比對實際要交付的版本、檢查外部連線與權限、確認金鑰不外露。沒通過就不交付。
+每一套系統交付前，程式與設定都先過一道資安審查：比對實際要交付的版本、檢查外部連線與權限、確認金鑰權限設定。沒通過就不交付。
 
 - ## 第三方元件與金鑰
 
-使用的第三方套件先審查來源與授權、固定版本、不自動更新；金鑰只放在受權限保護的設定檔，不進版本庫、不在對話裡傳；雲端帳號開在客戶名下。
+使用的第三方套件先審查來源與授權、固定版本、不自動更新；請在受權限保護的設定檔輸入金鑰，避開版本庫與對話；雲端帳號開在客戶名下。
 
 - ## 資料主權與存取控管
 
-地端配置將工作資料與執行環境部署於企業指定設備。依最小權限原則，確認資料來源、處理位置、可讀寫範圍及存取角色。
+地端版可裝在企業指定主機上。依最小權限原則，確認資料來源、處理位置、可讀寫範圍及存取角色。
 
-地端部署不等於所有連線都在本機。
-        若使用雲端模型、通訊軟體或其他外部服務，相關請求仍會送到該服務。需要資料不出公司時，須一起確認本機模型、外連限制與可用功能。
+地端部署仍可能連外。
+        若使用雲端模型、通訊軟體或其他外部服務，相關請求仍會送到該服務。評估資料流向時，須一起確認本機模型、外連限制與可用功能。
 
 - ## 客戶身分與資訊保密
 
