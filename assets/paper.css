@@ -431,7 +431,7 @@ body.live[data-paper] main {display:flex;max-width:none}
 .paper-leaf #tb-footer > div {flex-wrap:wrap}
 .paper-leaf #tb-footer img {max-width:160px}
 @container (min-width:560px) {
-  .paper-copy .body {column-count:2!important;column-gap:26px;column-rule:1px solid var(--line)}
+  .paper-copy .body {columns:13em 2!important;column-gap:26px;column-rule:1px solid var(--line)}
   .paper-copy .body:lang(en) {column-width:15em}
   .paper-copy .plan-row {grid-template-columns:repeat(3,minmax(0,1fr))!important}
 }
@@ -494,7 +494,7 @@ body[data-paper] .paper-leaf .paper-copy .home-copy {padding:0!important}
 body[data-paper] .paper-leaf .paper-copy .home-video-wrap video {width:100%!important;height:auto!important}
 body[data-paper] .paper-leaf .paper-copy :is(.door,.lead-card,.plan-card,.ov-col) {background:none!important;color:inherit!important}
 @container (min-width:560px) {
-  body[data-paper] .paper-leaf .paper-copy .body {column-count:2!important}
+  body[data-paper] .paper-leaf .paper-copy .body {columns:13em 2!important}
 }
 @container (max-width:900px) {
   body[data-paper] :is(#p1,.paper-front) #tb-nav>.tb-links {display:none!important}
@@ -585,7 +585,7 @@ body[data-paper] .paper-leaf .paper-copy .home-section :is(.home-columns,.home-g
 }
 @container(min-width:550px) {
   :root:not(#np-0) body[data-paper] main .paper-copy .body {
-    column-count:2!important;
+    columns:13em 2!important;
     column-gap:24px!important;
     column-rule:1px solid var(--line)!important;
   }
@@ -863,7 +863,7 @@ body[data-paper] .paper-leaf .paper-copy .pp-gallery {min-width:0}
 body[data-paper] .paper-leaf .paper-copy :is(.pp-gallery,.phone,.erp-wrap,.worksheet,.lab,.chat-main) :is(button,input,select,textarea) {max-width:100%}
 body[data-paper] .paper-leaf .paper-copy :is(.pp-gallery,.phone,.erp-wrap,.worksheet,.lab,.chat-main) button {white-space:normal!important}
 @container (min-width:560px) {
-  body[data-paper] .paper-leaf .paper-copy .art-body {columns:2!important;column-gap:24px;column-rule:1px solid var(--line)}
+  body[data-paper] .paper-leaf .paper-copy .art-body {columns:13em 2!important;column-gap:24px;column-rule:1px solid var(--line)}
   body[data-paper] .paper-leaf .paper-copy .art-body>:is(h2,figure,table,form,section,nav) {column-span:all}
 }
 @container(max-width:460px) {
@@ -1201,7 +1201,7 @@ body[data-paper] .paper-leaf .paper-copy .issue-meta {
 
 body[data-paper] .paper-leaf .paper-copy :is(.about-sections,.cg article,.coach-section,.wrap:has(>.date),.pp-sec,.s-doors .container,.tier,.coach-cta-band .coach-wrap) {
   display:block!important;
-  columns:2!important;
+  columns:13em 2!important;
   column-rule:1px solid var(--line);
   column-gap:26px!important;
 }
@@ -1236,7 +1236,7 @@ body[data-paper] .paper-leaf .paper-copy .pp-top .pp-head {
 }
 
 body[data-paper] .paper-leaf .paper-copy .issue-list {
-  columns:2;
+  columns:13em 2;
   column-rule:1px solid var(--line);
   column-gap:24px;
 }
@@ -1250,7 +1250,7 @@ body[data-paper] .paper-leaf .paper-copy .issue {
 }
 
 body[data-paper] .paper-leaf .paper-copy .about-sections:has(.pp-btn) section {
-  columns:2;
+  columns:13em 2;
   column-rule:1px solid var(--line);
   column-gap:24px;
 }
@@ -1605,13 +1605,13 @@ body[data-paper] .paper-leaf .paper-copy .wrap:has(>.facts)>.facts {
 }
 
 :root:not(#np-0) body[data-paper] main .paper-leaf .paper-copy .coach-examples {
-  columns:2!important;
+  columns:13em 2!important;
   column-rule:1px solid var(--line);
   column-gap:24px;
 }
 
 :root:not(#np-0) body[data-paper] main .paper-leaf .paper-copy .dp-grid {
-  columns:2!important;
+  columns:13em 2!important;
   column-rule:1px solid var(--line);
   column-gap:24px;
 }
@@ -1628,7 +1628,7 @@ body[data-paper] .paper-leaf .paper-copy .wrap:has(>.facts)>.facts {
 }
 
 :root:not(#np-0) body[data-paper] main .paper-leaf .paper-copy .s-hero .tb-definition {
-  columns:2;
+  columns:13em 2;
   column-rule:1px solid var(--line);
   column-gap:24px;
 }
@@ -1953,7 +1953,7 @@ body[data-paper] .paper-leaf .paper-copy .wrap:has(>.facts)>.facts {
 @container (min-width:540px) {
 
 :root:not(#np-0) body[data-paper] main .paper-leaf .paper-copy .pp-sec>.pp-stats {
-  columns:2!important;
+  columns:13em 2!important;
   column-rule:1px solid var(--line);
   column-gap:18px;
 }
@@ -2820,4 +2820,58 @@ body[data-paper] #folio a {
 /* ERP 範例頁手機版：自己的底部選單往上移，不蓋住翻頁箭頭 */
 @media screen and (max-width:760px) {
   :root:not(#np-0) body.live[data-paper].erp-page .erp-nav {bottom:54px!important}
+}
+
+/* 方案卡：一個方案一列，占滿版面橫讀 */
+:root:not(#np-0) body[data-paper] .paper-leaf .paper-copy .tier-grid {
+  display:block!important;
+}
+:root:not(#np-0) body[data-paper] .paper-leaf .paper-copy .tier {
+  width:auto!important;
+  margin:0!important;
+  padding:16px 0!important;
+  border-top:1px solid var(--line)!important;
+}
+:root:not(#np-0) body[data-paper] .paper-leaf .paper-copy .tier>:is(.t-label,h3,.fit) {
+  column-span:all;
+}
+:root:not(#np-0) body[data-paper] .paper-leaf .paper-copy .tier .est {
+  break-inside:avoid;
+}
+:root:not(#np-0) body[data-paper] .paper-leaf .paper-copy .cloud-team .tier ul li::before,
+:root:not(#np-0) body[data-paper].cloud-team .paper-leaf .paper-copy .tier ul li::before {
+  content:""!important;
+}
+:root:not(#np-0) body[data-paper] .paper-leaf .paper-copy .tier .est {
+  padding-left:0!important;
+}
+/* 指南列表：標題、說明、連結由上而下橫讀 */
+:root:not(#np-0) body[data-paper] .paper-leaf .paper-copy .resource {
+  display:block!important;
+}
+:root:not(#np-0) body[data-paper] .paper-leaf .paper-copy .resource>* {
+  width:auto!important;
+  max-width:none!important;
+}
+/* 四步驟與雙按鈕欄：寬度不夠就換列 */
+:root:not(#np-0) body[data-paper] .paper-leaf .paper-copy :has(>.fx-step) {
+  display:grid!important;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr))!important;
+}
+:root:not(#np-0) body[data-paper] .paper-leaf .paper-copy :has(>.cta-col) {
+  display:grid!important;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr))!important;
+}
+:root:not(#np-0) body[data-paper] .paper-leaf .paper-copy .resource>:is(h2,h3) {
+  border-top:0!important;
+}
+/* ERP 示範是操作畫面，不切成報紙欄 */
+:root:root:not(#np-0) body.live[data-paper].erp-page main>.paper-leaf:only-of-type>.paper-copy,
+:root:root:not(#np-0) body[data-paper].erp-page .paper-copy .erp-wrap {
+  columns:auto!important;
+  column-rule:0!important;
+}
+:root:not(#np-0) body[data-paper].erp-page .paper-copy .ops-metrics button small,
+:root:not(#np-0) body[data-paper].erp-page .paper-copy :is(.metrics,.ops-metrics,.kpi-grid) button :is(small,span,em) {
+  color:#d6d6dc!important;
 }
