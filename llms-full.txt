@@ -17524,7 +17524,7 @@ Think BIG, Make it Real!  Think BIG Make it Real Co., Ltd.
 
 URL: https://thinkbigtw.com/en/qa/offline-local-llm-updates/
 
-# Air-Gapped Local LLM Setup & Offline Updates | Think BIG
+# Can Ollama Run Offline? How to Update a Local LLM Without Internet | Think BIG
 
 [← Q&A Library](https://thinkbigtw.com/en/qa/)
 
@@ -17538,11 +17538,11 @@ Think BIG Q&A Library  ·  2026-10-19
 
 The short answer
 
-Yes. After a model is downloaded to the machine, answering questions needs no network. Truly offline operation takes three things: turning off cloud features (Ollama supports OLLAMA_NO_CLOUD=1 ), not applying automatic updates directly (Ollama on macOS and Windows downloads updates automatically), and changing updates to "download, verify, and test on a connected machine, then move into the offline environment and install".
+Yes. Once you download the model, Ollama can answer questions without internet access. Set OLLAMA_NO_CLOUD=1  to disable cloud features. On macOS and Windows, Ollama downloads updates automatically. Keep those updates out of the offline environment until you verify them.
 
 ## 1. What needs a network
 
-Using Ollama as the example (checked against official documentation on 2026-10-19):
+To update an offline machine, download the model or software on a connected computer, check its hash and test it there. Then transfer the verified files and install them offline. The five steps below use Ollama as the example (official documentation checked on 2026-10-19).
 
 Action
 Network needed?
@@ -39108,7 +39108,7 @@ Think BIG, Make it Real!　大想成業有限公司
 
 URL: https://thinkbigtw.com/library/qa/local-llm-hardware-sizing/
 
-# 本地 AI 模型硬體需求：VRAM 要多大？gpt-oss、Qwen3 對照｜Think BIG
+# 本地 LLM 需要多少 VRAM？16GB 能跑哪些模型？｜Think BIG
 
 [← 問答圖書館](https://thinkbigtw.com/library/qa/)
 
@@ -39122,11 +39122,11 @@ Think BIG 問答圖書館　·　2026 年 10 月 19 日　星期一
 
 先說答案
 
-先看顯示記憶體，不是先看 CPU：模型檔要能整個放進顯示記憶體，還要留空間給上下文和同時使用的人數。以 Ollama 官方模型庫的下載大小來看，8B 級模型約 5.2GB、14B 約 9.3GB、32B 約 20GB；OpenAI 的 gpt-oss-20b 官方寫明可以在 16GB 記憶體內執行，gpt-oss-120b 則可以放進單張 80GB 的 GPU。
+16GB 記憶體可以執行 gpt-oss-20b。要估算顯示卡需要多少 VRAM，先看模型檔大小，再留空間給上下文和同時使用的人數。Ollama 官方模型庫的 8B 級模型約 5.2GB、14B 約 9.3GB、32B 約 20GB。
 
 ## 一、 為什麼先看顯示記憶體
 
-本地模型回答問題時，要把整個模型載入記憶體。放得進顯示卡的記憶體，就由 GPU 計算；放不下的部分，會被分到系統記憶體由 CPU 計算，速度明顯變慢。
+想讓 GPU 處理整個模型，顯示記憶體要能容納完整模型檔。放不下的部分會交給 CPU 用系統記憶體計算，速度明顯變慢。OpenAI 官方指出，gpt-oss-120b 可放進單張 80GB 的 GPU。
 
 Ollama 的 ollama ps  指令可以直接看到分配結果：PROCESSOR 欄如果寫 100% GPU ，代表整個模型都在顯示卡上；寫成 48%/52% CPU/GPU  這種比例，代表模型只有一部分放進顯示卡（Ollama 官方 FAQ 的範例）。所以挑硬體的順序是：先決定要跑多大的模型，再算顯示記憶體夠不夠，最後才看其他規格。
 
