@@ -38,7 +38,7 @@ SECTIONS=[
  ('404.html','Notice','找不到頁面','Page not found'),
  ('library/news/','News','新聞','Field notes on AI at work'),('news/','News','新聞','Field notes on AI at work'),
  ('library/qa/','Q&amp;A','問答圖書館','Answers with sources'),('qa/','Q&amp;A','問答圖書館','Answers with sources'),
- ('library/academy/','Academy','TB 學堂','Short lessons'),
+ ('library/academy/','Academy','Think BIG 學堂','Short lessons'),
  ('library/','Library','知識庫','Knowledge library'),
  ('guides/','Guides','指南','Guides'),
  ('trust/','Security','資安與治理','Security and governance'),

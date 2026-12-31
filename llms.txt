@@ -4,7 +4,7 @@
 
 地端部署不等於所有連線都在本機。若使用雲端模型或外部服務，相關請求仍會送出；需要資料不出公司時，須確認本機模型、外連限制與可用功能。
 
-Think BIG 的服務由 FRAME（Assess／Build／Validate／Operate）串起：Think BIG READINESS 導入成熟度自評、Think BIG DELIVERY 導入建置、Think BIG CONTINUITY 治理與維運。地端搭建含一次現場教學和一年維運；雲端方案的每月維護在驗收後自由選購，最短 6 期。企業服務依確認範圍個別報價，範圍談定，帳號、設備和資料備齊後 30 天內交付，驗收時間另計；不公開客戶身分。
+Think BIG 的服務由 FRAME（Assess／Build／Validate／Operate）串起：Think BIG READINESS 導入成熟度自評、Think BIG DELIVERY 導入建置、Think BIG CONTINUITY 治理與維運。地端搭建含一次現場教學和一年維運；雲端方案的每月維護在驗收後自由選購，最短 6 個月。企業服務依確認範圍個別報價，範圍談定，帳號、設備和資料備齊後 30 天內交付，驗收時間另計；不公開客戶身分。
 
 ## 作品集
 - [AI Agent 實戰作品集](https://thinkbigtw.com/portfolio/)：企業導入的真實情境（已去識別化）、自有產品與示範系統、影片製作，以白話說明問題、設計與 AI 每天做的事
@@ -54,7 +54,7 @@ Think BIG 的服務由 FRAME（Assess／Build／Validate／Operate）串起：Th
 - Q：導入適用性是否取決於企業規模？ A：適用性主要取決於流程可定義程度、資料可用性與驗收責任。可先界定單一工作流程進行評估，再依驗證結果規劃擴充；僅需個人助理的需求另有個人方案。
 - Q：導入進度如何規劃與管理？ A：Think BIG FRAME 以評估定義、架構建置、驗證交付與治理維運四階段管理導入。進度依工作範圍、資料整備、系統權限及驗收條件共同確認，以階段交付物追蹤；各方案於範圍凍結與資料到位後 30 天內交付。
 - Q：企業服務如何界定報價範圍？ A：依流程範圍、部署設備、串接需求與維護責任個別報價。導入服務、設備、第三方軟體及模型用量費分項列示，供企業確認採購範圍與後續成本。
-- Q：Think BIG CONTINUITY 包含哪些維運責任？ A：Think BIG CONTINUITY｜AI Agent 治理與維運。地端搭建含一年維運；雲端方案的每月維護在驗收後自由選購，最短 6 期。涵蓋約定範圍內的問題追蹤、維護檢查、變更紀錄與使用調整。服務窗口、責任邊界及新增需求處理方式於合約中確認。
+- Q：Think BIG CONTINUITY 包含哪些維運責任？ A：Think BIG CONTINUITY｜AI Agent 治理與維運。地端搭建含一年維運；雲端方案的每月維護在驗收後自由選購，最短 6 個月。涵蓋約定範圍內的問題追蹤、維護檢查、變更紀錄與使用調整。服務窗口、責任邊界及新增需求處理方式於合約中確認。
 - Q：AI Agent 的自主操作權限如何控管？ A：依最小權限原則配置資料與操作範圍。對外發送、花費及正式系統異動須經指定負責人核准；AI Agent 提供工作產物與執行證據，人員保留關鍵決策權。
 - Q：既有工具與模型能否持續沿用？ A：先盤點既有系統介面、帳號權限與相容性，再評估整合範圍。更換模型時須重新驗證流程與輸出品質，既有配置能否沿用依實際測試結果確認。
 
@@ -279,3 +279,33 @@ English summary: Think BIG (Think BIG Make it Real CO., LTD.) is a Taiwan-based 
 ## Think BIG NEWS — Issue 010（2026-10-24）
 - [AI 已被用來自動化攻擊——你手上的工具，會不會變成別人的入口？](https://thinkbigtw.com/library/news/ai-attacks-became-automated-20261024/)
 - [AI Is Being Used to Automate Attacks — Could Your Tools Become Someone Else's Entry Point?](https://thinkbigtw.com/en/news/ai-attacks-became-automated-20261024/)
+
+## 一般人學 AI
+
+- [快速回答和深度思考，什麼時候切換？](https://thinkbigtw.com/library/qa/ai-choose-model-thinking/)
+- [長信看不完，怎麼請 AI 變成待辦又不亂猜日期？](https://thinkbigtw.com/library/qa/ai-email-to-todo/)
+- [不敢開口，怎麼用語音對話練外語？](https://thinkbigtw.com/library/qa/ai-language-speaking-tutor/)
+- [照片請 AI 修，怎麼修才不會變成另一個人？](https://thinkbigtw.com/library/qa/ai-photo-retouch-natural/)
+- [請 AI 到時間提醒我，為什麼有時沒響？](https://thinkbigtw.com/library/qa/ai-reminder-setup/)
+- [用 AI 做一張會動的生日卡](https://thinkbigtw.com/library/qa/birthday-card-video-ai/)
+- [ChatGPT、Claude、Gemini、Muse，一般人該先學哪一個？](https://thinkbigtw.com/library/qa/chatgpt-claude-gemini-muse-which-one/)
+- [讓 AI 看我的信箱和行事曆前，先確認什麼？](https://thinkbigtw.com/library/qa/connect-ai-to-gmail-calendar/)
+- [刪掉對話，AI 就忘記我了嗎？對話、記憶、紀錄的差別](https://thinkbigtw.com/library/qa/delete-ai-chat-memory/)
+- [60 歲開始學 AI，第一個星期做什麼？](https://thinkbigtw.com/library/qa/learn-ai-at-60/)
+- [AI 要不要付月費？先用這三個問題判斷](https://thinkbigtw.com/library/qa/pay-for-ai-subscription/)
+- [我的對話會被拿去訓練 AI 嗎？四家的設定在哪裡](https://thinkbigtw.com/library/qa/turn-off-ai-training/)
+
+## AI for everyday life
+
+- [When to switch from a quick answer to deeper thinking](https://thinkbigtw.com/en/library/qa/ai-choose-model-thinking/)
+- [How to turn a long email into a to-do list without invented deadlines](https://thinkbigtw.com/en/library/qa/ai-email-to-todo/)
+- [How to practise speaking a new language with AI voice chat](https://thinkbigtw.com/en/library/qa/ai-language-speaking-tutor/)
+- [How can I retouch a photo with AI and still look like myself?](https://thinkbigtw.com/en/library/qa/ai-photo-retouch-natural/)
+- [Why didn’t my AI reminder go off?](https://thinkbigtw.com/en/library/qa/ai-reminder-setup/)
+- [Make an animated birthday card with AI](https://thinkbigtw.com/en/library/qa/birthday-card-video-ai/)
+- [Which AI should I learn first: ChatGPT, Claude, Gemini or Muse?](https://thinkbigtw.com/en/library/qa/chatgpt-claude-gemini-muse-which-one/)
+- [What to check before connecting AI to your inbox and calendar](https://thinkbigtw.com/en/library/qa/connect-ai-to-gmail-calendar/)
+- [Does deleting a chat make AI forget you? Chats, memory and retention explained](https://thinkbigtw.com/en/library/qa/delete-ai-chat-memory/)
+- [Learning AI at 60: a seven-day plan for your first week](https://thinkbigtw.com/en/library/qa/learn-ai-at-60/)
+- [Should I pay for an AI subscription? Three questions to ask first](https://thinkbigtw.com/en/library/qa/pay-for-ai-subscription/)
+- [Are my chats used to train AI? Where to check in four apps](https://thinkbigtw.com/en/library/qa/turn-off-ai-training/)
