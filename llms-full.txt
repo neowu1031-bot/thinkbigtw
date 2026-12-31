@@ -1746,7 +1746,7 @@ Priced to your needs (hardware not included)
 
 - Process: We assess first, then quote.
 
-- Delivery and operations: Delivered within 30 days once the scope is agreed and your accounts, equipment and data are ready; acceptance testing is separate. On-premises projects include one year of maintenance. For cloud plans, monthly maintenance is your choice after acceptance, with a minimum of six monthly terms and no charge if you skip it.
+- Delivery and operations: Delivered within 30 days once the scope is agreed and your accounts, equipment and data are ready; acceptance testing is separate. On-premises projects include one year of maintenance. For cloud plans, monthly maintenance is your choice after acceptance, with a minimum of 6 months and no charge if you skip it.
 
 [Book a free 30-minute assessment](https://thinkbigtw.com/en/enterprise/start/)[WhatsApp us](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20to%20ask%20about%20your%20AI%20Agent%20services.)
 
@@ -1884,7 +1884,7 @@ A system nobody knows how to use is no better than no system. So for every full 
 
 - One live online training session : all departments together. Online only; on-site training is not available for overseas clients.
 
-- Monthly maintenance : your choice after acceptance. If you add it, the minimum is 6 billing periods (6 months); if you skip it, there is no charge. The fee is listed in your quote.
+- Monthly maintenance : your choice after acceptance. If you add it, the minimum is 6 months; if you skip it, there is no charge. The fee is listed in your quote.
 
 ### [Cloud AI Team (page in Chinese)](https://thinkbigtw.com/enterprise/cloud-ai-team/): 2-department online plan (best for up to 11 people)
 
@@ -1892,7 +1892,7 @@ A system nobody knows how to use is no better than no system. So for every full 
 
 - Live online training : online only; on-site training is not available for overseas clients.
 
-- Monthly maintenance : your choice after acceptance. If you add it, the minimum is 6 billing periods (6 months); if you skip it, there is no charge. The fee is listed in your quote.
+- Monthly maintenance : your choice after acceptance. If you add it, the minimum is 6 months; if you skip it, there is no charge. The fee is listed in your quote.
 
 For both cloud options, you pay AI platform subscriptions and usage fees directly to the platform; they are not part of our service fee. Think BIG is an independent service provider and is not affiliated with, sponsored by or endorsed by these platforms.
 
@@ -2086,7 +2086,7 @@ Training in Taiwan One on-site session included, travel in the quote Three or mo
 
 Training outside Taiwan One live online session Live online
 
-Maintenance One year included. Renewing for the second year is your choice, with no automatic charge Not included. After acceptance you can add monthly maintenance, minimum six monthly terms; no charge if you skip it
+Maintenance One year included. Renewing for the second year is your choice, with no automatic charge Not included. After acceptance you can add monthly maintenance, minimum 6 months; no charge if you skip it
 
 You provide A computer that can stay on; we go over the specifications in the assessment A business subscription to the AI platform, paid directly to the platform
 
@@ -2153,7 +2153,7 @@ Where does our data go? It depends on which option you choose. With cloud, your 
 
 How long does it take? We deliver within 30 days once the scope is agreed and your accounts, equipment and data are ready. Acceptance testing is separate.
 
-Who maintains it afterward? The two options work differently. On-premises projects include one year of maintenance; renewing for the second year is your choice, and we never charge you automatically. Cloud plans do not include maintenance. After acceptance you can add monthly maintenance, with a minimum of six monthly terms, and there is no charge if you skip it. The maintenance scope is written into your contract.
+Who maintains it afterward? The two options work differently. On-premises projects include one year of maintenance; renewing for the second year is your choice, and we never charge you automatically. Cloud plans do not include maintenance. After acceptance you can add monthly maintenance, with a minimum of 6 months, and there is no charge if you skip it. The maintenance scope is written into your contract.
 
 ## Pick one task and see whether AI can take it on
 
@@ -2395,7 +2395,7 @@ Pricing
 
 ## How are enterprise projects priced?
 
-Enterprise plans are priced to your needs (hardware not included). Three delivery options: on-premises deployment, [Cloud AI Team (page in Chinese)](https://thinkbigtw.com/enterprise/cloud-ai-team/) for 3+ departments, Cloud AI Team 2-department online edition. On-premises deployment has three knowledge-base tiers: Starter, Standard, and Complete. Training videos and training formats vary by delivery option. Maintenance also differs: on-premises deployment includes first-year maintenance, and renewal from Year 2 is optional, decided by you and never charged automatically; for both Cloud AI Team plans, monthly maintenance is your choice after acceptance; the minimum is 6 billing periods (6 months), and there is no charge if you skip it. Book a needs call for a quote; we send your quote after the call. Payment methods are as stated in your quote. AI model usage fees are paid by you directly to the model provider.
+Enterprise plans are priced to your needs (hardware not included). Three delivery options: on-premises deployment, [Cloud AI Team (page in Chinese)](https://thinkbigtw.com/enterprise/cloud-ai-team/) for 3+ departments, Cloud AI Team 2-department online edition. On-premises deployment has three knowledge-base tiers: Starter, Standard, and Complete. Training videos and training formats vary by delivery option. Maintenance also differs: on-premises deployment includes first-year maintenance, and renewal from Year 2 is optional, decided by you and never charged automatically; for both Cloud AI Team plans, monthly maintenance is your choice after acceptance; the minimum is 6 months, and there is no charge if you skip it. Book a needs call for a quote; we send your quote after the call. Payment methods are as stated in your quote. AI model usage fees are paid by you directly to the model provider.
 
 Fixed-price services
 
@@ -2409,7 +2409,7 @@ Payment
 
 ## How do clients outside Taiwan pay?
 
-This applies to business clients who order directly from Think BIG. After you accept our written quote, we send you a payment link or payment request through Payoneer. You can pay by card or bank transfer; the available methods and currencies depend on your country. You do not need a Payoneer account. We confirm the amount, currency and any processing fee in the quote. We do not post payment links on this website.
+This applies to business clients who order directly from Think BIG. Business clients outside Taiwan pay via a Payoneer link we send after they accept the quote. We do not post payment links on this website.
 
 Contact
 
@@ -4029,7 +4029,7 @@ Editor's Note · How Think BIG Approaches This
 
 (The following reflects Think BIG's own position and is separate from the neutral reporting above.)
 
-We work the way a forward deployed engineer (FDE) does, remotely: AI tools carry out the work, and a named person is responsible for it. We use Think BIG FRAME, our four-stage method (assess, build, verify, maintain), to wire AI agents into your work: Start with one task:  during assessment, we identify the one rule-based task employees actually do every day, then decide what the AI agent will and won't do. Frozen scope, delivery within 30 days:  scope and acceptance questions are written down before work starts, and delivery happens within 30 days once the scope is agreed and accounts, equipment and data are ready; acceptance testing is separate. Acceptance in your employees' words:  we test against known answers before handover; answers cite sources, and the agent says "I don't know" when it can't find something. Training and maintenance:  on-premises projects include one training session (on site in Taiwan, online elsewhere) and one year of maintenance covering repairs, monitoring and security patches; the number of document updates depends on the plan. For cloud plans, monthly maintenance is your choice after acceptance, with a minimum of six monthly terms and no charge if you skip it.
+We work the way a forward deployed engineer (FDE) does, remotely: AI tools carry out the work, and a named person is responsible for it. We use Think BIG FRAME, our four-stage method (assess, build, verify, maintain), to wire AI agents into your work: Start with one task:  during assessment, we identify the one rule-based task employees actually do every day, then decide what the AI agent will and won't do. Frozen scope, delivery within 30 days:  scope and acceptance questions are written down before work starts, and delivery happens within 30 days once the scope is agreed and accounts, equipment and data are ready; acceptance testing is separate. Acceptance in your employees' words:  we test against known answers before handover; answers cite sources, and the agent says "I don't know" when it can't find something. Training and maintenance:  on-premises projects include one training session (on site in Taiwan, online elsewhere) and one year of maintenance covering repairs, monitoring and security patches; the number of document updates depends on the plan. For cloud plans, monthly maintenance is your choice after acceptance, with a minimum of 6 months and no charge if you skip it.
 
 We don't promise sales results. We promise to wire AI into your actual work and let you see that it's running.
 
@@ -19202,7 +19202,7 @@ URL: https://thinkbigtw.com/enterprise/
 
 - 流程： 先評估再報價。
 
-- 交付與維運： 範圍談定，帳號、設備和資料備齊後 30 天內交付，驗收時間另計。地端搭建含一年維運；雲端方案的每月維護在驗收後由你決定，最短 6 期，不辦就不收費。
+- 交付與維運： 範圍談定，帳號、設備和資料備齊後 30 天內交付，驗收時間另計。地端搭建含一年維運；雲端方案的每月維護在驗收後由你決定，最短 6 個月，不辦就不收費。
 
 [預約 30 分鐘免費評估](https://thinkbigtw.com/enterprise/start/)[LINE 洽詢](https://lin.ee/n5KW430)[我想了解，請與我聯絡](https://thinkbigtw.com/book/)
 
@@ -19340,7 +19340,7 @@ URL: https://thinkbigtw.com/enterprise/
 
 - 一次現場教學 ：所有部門合併一場。交通費含在報價內，不另外收；只有你臨時改期或指定加場，才另外討論費用。
 
-- 每月維護 ：驗收通過後由你決定；辦了最短 6 期，不辦就不收費。費用列在報價單。
+- 每月維護 ：驗收通過後由你決定；辦了最短 6 個月，不辦就不收費。費用列在報價單。
 
 ### [雲端 AI 團隊](https://thinkbigtw.com/enterprise/cloud-ai-team/)：2 個部門線上版（適合 11 人以下）
 
@@ -19348,7 +19348,7 @@ URL: https://thinkbigtw.com/enterprise/
 
 - 線上教學 ：不含現場教學，需要的話可以另外選購。
 
-- 每月維護 ：驗收通過後由你決定；辦了最短 6 期，不辦就不收費。費用列在報價單。
+- 每月維護 ：驗收通過後由你決定；辦了最短 6 個月，不辦就不收費。費用列在報價單。
 
 以上兩種雲端做法，AI 平台的訂閱費與用量費都由你直接付給平台，不含在我們的服務費裡。Think BIG 為獨立服務商，與上述平台無合作、贊助或背書關係。
 
@@ -19615,7 +19615,7 @@ FDE（前線部署工程師）直接跟客戶一起工作，看真實流程，�
 
 教學 含一次現場教學，交通費含在報價內 3 個部門以上：含一次現場教學，交通費含在報價內。2 個部門線上版：線上教學，現場教學可另外選購
 
-維護 含一年維運。第二年要不要續約由你決定，不自動扣款 不含。驗收通過後可以選購每月維護，最短 6 期；不辦就不收費
+維護 含一年維運。第二年要不要續約由你決定，不自動扣款 不含。驗收通過後可以選購每月維護，最短 6 個月；不辦就不收費
 
 你要準備 一台能一直開著的電腦，規格評估時一起看 AI 平台的商用版訂閱，費用直接付給平台
 
@@ -19682,7 +19682,7 @@ FDE 是什麼？跟顧問差在哪？ FDE 是 Forward Deployed Engineer 的縮�
 
 多久會做好？ 範圍談定，帳號、設備和資料也備齊後，30 天內交付，驗收時間另計。
 
-做好之後誰維護？ 兩種做法不一樣。地端搭建含一年維運，第二年要不要續約由你決定，不會自動扣款。雲端方案不含維運，驗收通過後你可以選購每月維護；辦了最短 6 期（6 個月），不辦就不收費。維護範圍都寫在合約裡。
+做好之後誰維護？ 兩種做法不一樣。地端搭建含一年維運，第二年要不要續約由你決定，不會自動扣款。雲端方案不含維運，驗收通過後你可以選購每月維護；辦了最短 6 個月，不辦就不收費。維護範圍都寫在合約裡。
 
 ## 先挑一件事，看看 AI 能不能接手
 
@@ -19928,7 +19928,7 @@ Plan 03 · 6 部門
 
 - 更新教學影片（小方案、中方案含，支數依合約；2 部門線上版不含）
 
-每月維護在驗收通過後由你決定；辦了最短 6 期（6 個月），按月付款，之後可以按月停止、下一期生效。不辦就不收費。分 2 部門線上版、小方案、中方案三種，報價時一起列。
+每月維護在驗收通過後由你決定；辦了最短 6 個月，按月付款，之後可以按月停止、下個月生效。不辦就不收費。分 2 部門線上版、小方案、中方案三種，報價時一起列。
 
 可能省下多少（估算）： 每月維護顧的是採用率。以 20 人、小方案為例，採用率維持在 70%，每月約省 154 小時；如果掉到 35%，就只剩約 77 小時，等於每月少省約 NT$22,600 的人力時間成本（假設同上）。
 
@@ -20357,7 +20357,7 @@ THINK BIG
 
 ## 企業如何報價？
 
-企業方案依需求報價（不含硬體）。三種做法：地端搭建、[雲端 AI 團隊](https://thinkbigtw.com/enterprise/cloud-ai-team/) 3 部門以上、雲端 AI 團隊 2 部門線上版。地端搭建的知識庫規模分入門、標準、完整三級。教學影片與教學方式依做法而定。維護也依做法不同：地端搭建含第一年維護，第二年選配續約，由客戶決定是否續約，不自動扣款；雲端 AI 團隊（3 部門以上與 2 部門線上版）每月維護在驗收通過後由你決定；辦了最短 6 期（6 個月），不辦就不收費。費用與付款方式寫在報價單，送出需求後寄給你。AI 模型費用由客戶自備。請[預約需求訪談取得報價](https://thinkbigtw.com/contact/)。
+企業方案依需求報價（不含硬體）。三種做法：地端搭建、[雲端 AI 團隊](https://thinkbigtw.com/enterprise/cloud-ai-team/) 3 部門以上、雲端 AI 團隊 2 部門線上版。地端搭建的知識庫規模分入門、標準、完整三級。教學影片與教學方式依做法而定。維護也依做法不同：地端搭建含第一年維護，第二年選配續約，由客戶決定是否續約，不自動扣款；雲端 AI 團隊（3 部門以上與 2 部門線上版）每月維護在驗收通過後由你決定；辦了最短 6 個月，不辦就不收費。目前的付款方式是信用卡一次付清，或匯款到公司帳戶，兩種金額相同；實際內容以正式報價單為準。AI 模型費用由客戶自備。請[預約需求訪談取得報價](https://thinkbigtw.com/contact/)。
 
 [查看方案說明 ›](https://thinkbigtw.com/enterprise/#packages)
 
@@ -22966,7 +22966,7 @@ Think BIG FRAME
 
 一年
 
-地端搭建含一年維運；雲端方案的每月維護在驗收後自由選購，最短 6 期
+地端搭建含一年維運；雲端方案的每月維護在驗收後自由選購，最短 6 個月
 
 來源: thinkbigtw.com/enterprise/
 
@@ -24322,7 +24322,7 @@ Think BIG 幫企業部署 AI Agent，地端搭建的一年維運含修復、監�
 
 （以下是 Think BIG 自己的立場，與上方中立報導區隔。）
 
-我們用遠端前線部署工程師（Forward Deployed Engineer，FDE）的做法，由 AI 工具執行、具名負責人負責，照 Think BIG FRAME 四階段（評估、建置、驗證、維運）把 AI Agent 接進你的工作：先問一件事： 評估階段先找出員工每天真的會做、規則清楚的那一件事，再決定 AI Agent 要做什麼、不做什麼。範圍凍結、30 天內交付： 開工前寫清楚範圍與驗收題；範圍談定，帳號、設備和資料備齊後 30 天內交付，驗收時間另計。用員工的問法驗收： 交付前用已知答案實測，回答附出處，查不到會說不知道。教學與維護： 地端搭建含一次現場教學和一年維運，範圍包含修復、監控與安全修補，文件更新次數依方案約定。雲端方案的每月維護在驗收後由你決定要不要辦，最短 6 期，不辦就不收費。
+我們用遠端前線部署工程師（Forward Deployed Engineer，FDE）的做法，由 AI 工具執行、具名負責人負責，照 Think BIG FRAME 四階段（評估、建置、驗證、維運）把 AI Agent 接進你的工作：先問一件事： 評估階段先找出員工每天真的會做、規則清楚的那一件事，再決定 AI Agent 要做什麼、不做什麼。範圍凍結、30 天內交付： 開工前寫清楚範圍與驗收題；範圍談定，帳號、設備和資料備齊後 30 天內交付，驗收時間另計。用員工的問法驗收： 交付前用已知答案實測，回答附出處，查不到會說不知道。教學與維護： 地端搭建含一次現場教學和一年維運，範圍包含修復、監控與安全修補，文件更新次數依方案約定。雲端方案的每月維護在驗收後由你決定要不要辦，最短 6 個月，不辦就不收費。
 
 我們不承諾業績，承諾的是把 AI 真正接進你的工作，並且讓你看得到它在動。
 
