@@ -44494,3 +44494,1305 @@ Checked 2026-12-28
 
 THINK BIG NEWS   ·  AI Deployment Field Notes
     Think BIG, Make it Real!
+
+---
+
+URL: https://thinkbigtw.com/en/coach/
+
+# AI Coaching Online | Think BIG
+
+AI Coaching Online · Lessons 1–42 · In preparation
+
+# Use AI for everyday tasks
+
+Practice with ChatGPT, Claude, Gemini and Muse in video lessons from Think BIG.
+
+BIG is an AI-generated instructor with a synthesized voice. Think BIG designs and takes responsibility for the course.
+
+[Get updates on LINE](https://lin.ee/n5KW430?utm_source=coach&utm_medium=website&utm_campaign=coach_wait)
+
+## Seven things you’ll practice
+
+- ### Set your reply preferences
+
+Ask for three key points in Traditional Chinese and a follow-up question when the location is missing. Save the settings and compare answers to the same question.
+
+- ### Set a weekly reminder
+
+Turn “Take out the trash” into a Tuesday reminder at 7 pm. Check the time zone, repeat schedule and next alert.
+
+- ### Spot a scheduling conflict
+
+Compare a 2–3 pm meeting with a 2:30 pm appointment in a sample calendar. Check the overlap before deciding what to move.
+
+- ### Turn a recording into meeting notes
+
+List decisions, owners and deadlines from a practice recording. Replay the relevant lines and flag tasks with no named owner.
+
+- ### Practice asking for directions in Japanese
+
+Ask AI to play a passerby. Practice asking how to get to the station and asking them to speak more slowly.
+
+- ### Make a reusable packing checklist
+
+Write a template with trip length, destination and activities. Try a different trip and check how the packing list changes.
+
+- ### Write a task card for your AI assistant
+
+For a filing task, specify the folder to read, the output and which actions need permission. Lesson 42 introduces Codex and Claude Code installed on your computer.
+
+## What the lessons cover
+
+Check training, history and memory settings. Set preferences and decide which actions need approval. Practice editing portraits, planning short videos, checking email against your calendar and organizing Word files, spreadsheets and slides.
+
+Use ChatGPT for portrait editing and conversation practice, Claude for writing and documents, Gemini for email and reminders, and Muse for images, video and social posts. Review posts before publishing.
+
+Most lessons work on a phone or computer. Some require a computer. You need your own accounts. Subscriptions and service fees are separate. Features vary by account, plan and region. Claude and Muse require users to be at least 18. Check each provider’s age rules.
+
+## Course updates
+
+We haven’t announced the launch date or price. Send “我在等 AI 私教課” to Think BIG on LINE to request a launch notification.
+
+Think BIG stores your LINE display name, ID and messages to send updates and reply. AI support processes messages first. We also use summaries to improve service. We retain data for up to two years, with up to 90 additional days in encrypted archives. You can opt out by sending “停止通知” on LINE or request free access, correction or deletion at AI@thinkbigtw.com . Participation is optional. [Privacy notice](https://thinkbigtw.com/privacy.html#coach-wait)
+
+[Get updates on LINE](https://lin.ee/n5KW430?utm_source=coach&utm_medium=website&utm_campaign=coach_wait)
+
+Think BIG produces this course independently, without partnership, sponsorship, licensing or endorsement from OpenAI, Anthropic, Google or Meta.
+
+---
+
+URL: https://thinkbigtw.com/en/qa/ai-tool-vs-ai-team/
+
+# AI Tools vs an AI Team: What Is the Difference? | Q&A Library | Think BIG
+
+[← Q&A Library](https://thinkbigtw.com/en/qa/)
+
+AI Adoption
+TB59
+
+# AI Tools vs an AI Team: What Is the Difference?
+
+Think BIG Q&A Library　·　Last updated 2026-12-24
+    　·　[中文](https://thinkbigtw.com/library/qa/ai-tool-vs-ai-team/)
+
+The short answer
+
+An AI tool does one job each time you ask and hands the result back to you. An AI team splits a process among several AI roles that pass work along, check it and stop for human approval at set points. For a one-step job, a tool is enough.
+
+## 1. The difference in one table
+
+Compare AI tool AI team What starts it Someone opens it and types An email, a schedule or a request
+
+Scope One job at a time A process with steps in order
+
+Who tracks progress You The system records each step
+
+Who checks The user A checking role first, then a person for important items
+
+What it needs Accounts and usage rules Process, data, permissions, test questions and an owner
+
+Common problem Everyone uses it differently and methods are lost More work to build and maintain; access must be controlled
+
+“AI team” is not a formal technical term, and companies use it differently. Technical writing usually speaks of workflows and agents. Anthropic’s engineering article describes a workflow as following predefined paths, while an agent lets the model direct its own steps and tools. A real AI team often mixes both.
+
+## 2. Example: the same quote request
+
+This company is fictional.  A packaging supplier receives a request for a quote.
+
+With a tool:  a salesperson pastes the email into a chat and asks for a summary, then checks stock, works out the price, pastes it into a reply and sends it. It is a little faster, but the salesperson still connects every step.
+
+With a team:  one role reads the email and lists the items. A second looks up stock and standard prices. A third drafts the reply. A fourth checks that quantities, units and prices match. Then everything stops until the salesperson approves. Their time goes to deciding discounts and talking with the customer. Quoting is only one example; other processes can be tailored to your needs.
+
+Where to stop is the most important decision in the design. Without it, a wrong price travels smoothly all the way to the customer. NIST’s framework addresses a related basic: define roles and responsibilities for how people and AI work together and for oversight.
+
+## 3. Four questions to decide what you need
+
+- Does the work have three or more fixed steps?
+
+- Does it happen every week, with people copying and pasting between steps?
+
+- Can you write down what is right and wrong for each step?
+
+- Will someone take responsibility for approval and upkeep?
+
+Four yes answers mean you can start planning an AI team. If either of the first two is no, start with a tool. If both are yes but either of the last two is no, settle the rules and the owner before building. This is our own way of judging.
+
+## 4. When you do not need an AI team
+
+- You occasionally write copy, translate or tidy one file.
+
+- The method changes every time and only one person does it.
+
+- Software you own already does it, such as a spreadsheet formula or built-in alert.
+
+The same Anthropic article recommends the simplest solution first, adding complexity only when needed, because autonomous systems tend to cost more and errors can compound. If one formula solves it, do not ask four AI roles to do it.
+
+## 5. The order from tool to team
+
+- One person uses a tool until one task runs smoothly and keeps the wording that works.
+
+- Turn that wording into shared rules and templates.
+
+- Connect the fixed steps before and after it, with a person looking at every step.
+
+- Once errors stay low, spot-check low-risk steps. Keep approval for payments and anything sent outside.
+
+Companies that skip the first two steps and buy a full system may find that nobody can explain the rules, so the system has no way to know what is right.
+
+## FAQ
+
+Q1: Does an AI team need many different AI models? No. What matters is clear roles, handovers and checks. One model can take several roles in turn, with software verifying figures. Q2: Can an AI team run without people? We do not recommend it. People set the rules, approve important actions and read the error log. What shrinks is the time spent copying and tidying. Q3: Is the AI tool we already bought wasted? Usually not. It can keep handling one-off work and help you discover the rules. Before connecting it into a process, check its licence and whether it can link to other systems. Q4: Is an AI team the same as an AI agent? An AI agent usually means one system that can choose its next step and use tools. An AI team combines several such roles with a fixed process and human approval.
+
+Brand information | Think BIG
+
+## Which part Think BIG does
+
+We connect AI to company processes, including roles, permissions, checkpoints and upkeep. That is the right-hand column above. If an assessment shows an ordinary tool is enough, a tool is the better place to begin. See examples by team under [AI departments](https://thinkbigtw.com/en/enterprise/departments/).
+
+[Watch online seminars](https://thinkbigtw.com/en/seminar/)
+
+Sources (checked 2026-12-24)
+
+- Anthropic, Building effective agents (workflows, agents and starting simple): [www.anthropic.com](https://www.anthropic.com/engineering/building-effective-agents)
+
+- NIST, AI RMF Core (GOVERN 3.2 human-AI roles): [airc.nist.gov](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/)
+
+This article draws on public official documents to help companies plan AI adoption. The scoring methods, schedules and templates are our own suggestions, and the companies in the examples are fictional. It is not legal advice.
+
+Q&A Library 　·　[Think BIG Home (EN)](https://thinkbigtw.com/en/)
+Think BIG, Make it Real!　Think BIG Make it Real Co., Ltd.
+
+---
+
+URL: https://thinkbigtw.com/en/qa/boss-asked-me-to-adopt-ai/
+
+# My Boss Asked Me to Bring In AI. What Do I Do First? | Q&A Library | Think BIG
+
+[← Q&A Library](https://thinkbigtw.com/en/qa/)
+
+AI Adoption
+TB54
+
+# My Boss Asked Me to Bring In AI. What Do I Do First?
+
+Think BIG Q&A Library　·　Last updated 2026-12-24
+    　·　[中文](https://thinkbigtw.com/library/qa/boss-asked-me-to-adopt-ai/)
+
+The short answer
+
+Do not pick a tool yet. Ask your boss which problem they want fixed, then choose something you can put right if it goes wrong, such as copying quote requests, tidying meeting notes or drafting replies. Trial it for two weeks and return with notes on time, quality and errors.
+
+## 1. Get the question straight with your boss
+
+“Bring in AI” is not a task you can finish. One manager means faster customer replies. Another means no more overtime on month-end reports. Take ten minutes and ask three things:
+
+- What made you think we need AI?  You want a specific moment, such as “a customer asked for a quote and we replied the next day”.
+
+- In three months, what would you need to see to call it useful?  Turn a feeling into something visible, such as “quotes answered the same day”.
+
+- Which data and actions are off limits?  Customer lists, payroll, payments and emails sent straight to customers are common answers.
+
+Many bosses cannot answer the second question. Show them the six situations in the next section and ask them to tick one. A real situation is enough to begin.
+
+## 2. Tick the situations your company has
+
+Ask colleagues “What would you like AI to do?” and you may hear silence. Give them real situations to tick instead:
+
+- Copying items and quantities from quote requests into a table.
+
+- Finding the last quotation sent to the same customer.
+
+- Answering common questions about delivery, specifications and returns.
+
+- Writing up decisions and actions after a meeting.
+
+- Comparing invoices with orders at month-end.
+
+- Combining team updates into one weekly report.
+
+Then ask which of these takes longer than it should. New Zealand’s government site for small businesses also suggests starting with that question, writing down 5 to 10 answers, and picking one with low cost, low risk and a likely benefit. For work involving money, such as invoices, let AI compare figures but not change them.
+
+If several are ticked, use this [four-question score](https://thinkbigtw.com/en/qa/which-process-to-use-ai-first/) to put them in order.
+
+## 3. A two-week trial plan
+
+This is our suggested schedule. One person can run it in a small company. Use tools the company has already approved rather than buying a new system for a trial.
+
+When What to do What you keep Days 1–2 Watch the person who normally does the task and write down each step A step list and the current time taken
+
+Days 3–4 Agree which data AI may see; remove personal data or use made-up records A list of allowed and blocked data
+
+Days 5–9 Run 10 past cases through AI and have the same person check each one What was right and wrong in every case
+
+Day 10 Review the notes and decide to continue, change or stop A one-page report
+
+Treat every AI result as a draft until a person has checked it. NIST’s AI Risk Management Framework also calls for human oversight processes to be defined and documented (MAP 3.5). Past cases help because you already know the right answer.
+
+## 4. Example: a 12-person trading company
+
+This company is fictional.  The owner says, “We should be using AI too.” Lin, who runs the office, asks the three questions and learns that the real worry is quote requests answered a day late. She watches a salesperson handle one: read the email, find the part number, check stock, write back. Copying part numbers and quantities into a table takes longest.
+
+She gives AI 10 old emails. Eight tables are fully correct and two have the wrong unit. She does not write “80% accurate, ready to launch”. She writes: “Sales must check units. Other fields are usable. Next round, AI should flag any email that gives no unit.” The owner can see what needs deciding.
+
+## 5. What goes in the one-page report
+
+- The task you tried, who does it, and how it was done before.
+
+- How many cases you ran, how many were right, and what kind of mistakes appeared.
+
+- Time saved, minus the time spent checking.
+
+- Which points a person must confirm, and who that person is.
+
+- Your recommendation, plus one decision you need from your boss.
+
+Subtracting checking time is the part people forget. If AI is fast but checking is slow, the work has not become faster, and it is better to know that early.
+
+## FAQ
+
+Q1: What if my boss only says that everyone else is using AI? Do not argue about goals. Ask which task recently took too long or went wrong. One real situation is enough to start a trial, and the notes make a later talk about goals easier. Q2: Can I lead this if I am not in IT? Yes. A trial mostly needs someone who knows the work and can judge the result. Bring in IT or an outside provider when accounts, permissions or system connections are involved. Q3: Can we start without a budget? Check whether software your company has already approved includes AI features, and test with old cases that contain no personal data. Look at company accounts and costs before using it for live work. Q4: Should the whole company take a course first? Not necessarily. Work out a method on one task, then use that task as the teaching example. Colleagues can see how it relates to their own job.
+
+Brand information | Think BIG
+
+## How Think BIG handles the first step
+
+Think BIG is an enterprise AI deployment provider based in Taiwan. We also begin with one piece of work: define the scope, data and test questions, then build. The steps are on our [deployment process](https://thinkbigtw.com/en/enterprise/process/) page.
+
+[Watch online seminars](https://thinkbigtw.com/en/seminar/)
+
+Sources (checked 2026-12-24)
+
+- New Zealand Government, business.govt.nz, How to implement AI in your business (updated 30 March 2026): [www.business.govt.nz](https://www.business.govt.nz/operations/getting-started-with-ai/how-to-implement-ai-in-your-business)
+
+- NIST, AI RMF Core (MAP 3.5 human oversight): [airc.nist.gov](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/)
+
+This article draws on public official documents to help companies plan AI adoption. The scoring methods, schedules and templates are our own suggestions, and the companies in the examples are fictional. It is not legal advice.
+
+Q&A Library 　·　[Think BIG Home (EN)](https://thinkbigtw.com/en/)
+Think BIG, Make it Real!　Think BIG Make it Real Co., Ltd.
+
+---
+
+URL: https://thinkbigtw.com/en/qa/how-to-choose-ai-webinar/
+
+# How Do You Choose an AI Webinar? Six Things to Check First | Q&A Library | Think BIG
+
+[← Q&A Library](https://thinkbigtw.com/en/qa/)
+
+AI Adoption
+TB56
+
+# How Do You Choose an AI Webinar? Six Things to Check First
+
+Think BIG Q&A Library　·　Last updated 2026-12-24
+    　·　[中文](https://thinkbigtw.com/library/qa/how-to-choose-ai-webinar/)
+
+The short answer
+
+Check whether it covers the problem you have now, then whether the agenda names real situations, who runs it, what personal data it asks for and what you will be sent afterwards. If it promises trends but shows no agenda, skip it.
+
+## 1. Six things to check before you register
+
+Check Good sign Reason to pause 1. Topic Names the problem it deals with A big headline with no stated problem
+
+2. Agenda Each part has a situation or example Speaker titles but no content
+
+3. Audience Says who it suits and what background is needed “For everyone”
+
+4. Organiser A company name and contact you can look up Nothing but a form
+
+5. Personal data States what is collected, why, and how to delete it Many fields and no explanation
+
+6. Afterwards Tells you about sales content and emails up front You find out after signing up
+
+The fifth check has a legal basis in Taiwan. Article 8 of the Personal Data Protection Act requires organisers to tell you their name, the purpose, the types of data, how the data will be used, and your rights. If a sign-up page has none of this, ask first.
+
+## 2. Match the type to your role
+
+You are Look for You should leave with An owner or manager Workflow, division of work and risk One task to try and a named checker
+
+Leading the rollout Adoption steps and acceptance A list you can take into a meeting
+
+A daily user A demo or hands-on class for one product One method you can use the next day
+
+An engineer Architecture or product documentation An example you can rebuild yourself
+
+Disappointment often comes from choosing the wrong type. A strategy talk feels empty if you wanted to learn which button to press, and a software class feels too detailed if you need to set direction.
+
+## 3. Free sessions and big claims
+
+Most free webinars are run by companies that sell a product or service, so expect some promotion. What matters is how much there is and whether you were told.
+
+When you hear an impressive result, ask where the number came from. In September 2024 the US Federal Trade Commission took action over deceptive AI claims, including business opportunities that promised income from AI-powered online stores. Taiwan’s Fair Trade Act, Article 21, also bars false or misleading statements about goods and services. If a session talks only about earnings, ask the organiser for the method and the source of the figures before deciding.
+
+## 4. Live, premiere or recording
+
+In a live session the speaker is talking at that moment and can answer you. A premiere is a finished video watched together at a set time. On YouTube it has a chat and stays on the channel afterwards. A recording can be watched whenever you like, without live interaction.
+
+None is better by default. Choose live questions if you need to discuss your own company. A premiere or recording is enough for understanding a concept, and you can rewind.
+
+## 5. Our own seminar, checked the same way
+
+[Watch online seminars](https://thinkbigtw.com/en/seminar/)
+
+- Topic and agenda:  our title is a big one too, so judge us by the agenda. It covers how a company fits AI into its workflow, using quote requests, draft replies and progress updates.
+
+- Suits:  owners, managers, people leading a rollout, freelancers and solo founders. Does not suit:  anyone who wants to learn one product or needs full setup steps.
+
+- Organiser:  Think BIG, with contact details on the sign-up page.
+
+- Format:  a pre-produced video premiere hosted by AI-generated characters, not a live talk.
+
+- Data and follow-up:  we ask for your name and email. You receive a confirmation, the viewing link on the day, and an attendee email that evening with our plans and attendee pricing. If you do not opt in to updates, your sign-up data is deleted within 90 days after your session, or earlier on request. If you do opt in, we keep it until you unsubscribe or ask us to delete it.
+
+If you want a software class, ours is the wrong choice. The product’s official tutorials will get you there faster.
+
+## FAQ
+
+Q1: Are free AI webinars worth attending? Judge the content, not the price. A free session with a specific agenda and a clear audience can be worth an hour. Be careful with any session that shows no agenda, paid or free. Q2: Should I sign up for several at once? Pick the one closest to your current problem. Write down one thing to try, try it, and then choose the next session. That helps more than five talks in a row. Q3: Should colleagues join me? Yes, especially the people who do the work being discussed. Afterwards, take ten minutes for everyone to write down one thing to change and compare notes. Q4: What if I no longer want the emails? Use the unsubscribe link or instructions in the email. If there are none, write to the organiser. In Taiwan you can ask them to stop using your data or delete it.
+
+Brand information | Think BIG
+
+## Who we are
+
+Think BIG is an enterprise AI deployment provider based in Taiwan, so we have an interest in this topic. Use the list on any webinar, including ours.
+
+If you would rather read, begin with our [guides](https://thinkbigtw.com/en/guides/), or see our [enterprise AI service](https://thinkbigtw.com/en/enterprise/).
+
+Sources (checked 2026-12-24)
+
+- Laws & Regulations Database of Taiwan, Personal Data Protection Act, Article 8 (Chinese): [law.moj.gov.tw](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=I0050021&flno=8)
+
+- Laws & Regulations Database of Taiwan, Personal Data Protection Act, Article 3 (Chinese): [law.moj.gov.tw](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=I0050021&flno=3)
+
+- Laws & Regulations Database of Taiwan, Fair Trade Act, Article 21 (Chinese): [law.moj.gov.tw](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0150002&flno=21)
+
+- US Federal Trade Commission, Operation AI Comply press release (25 September 2024): [www.ftc.gov](https://www.ftc.gov/news-events/news/press-releases/2024/09/ftc-announces-crackdown-deceptive-ai-claims-schemes)
+
+- YouTube Help, premieres (Chinese page): [support.google.com](https://support.google.com/youtube/answer/9080341?hl=zh-Hant)
+
+This article draws on public official documents to help companies plan AI adoption. The scoring methods, schedules and templates are our own suggestions, and the companies in the examples are fictional. It is not legal advice.
+
+Q&A Library 　·　[Think BIG Home (EN)](https://thinkbigtw.com/en/)
+Think BIG, Make it Real!　Think BIG Make it Real Co., Ltd.
+
+---
+
+URL: https://thinkbigtw.com/en/qa/manage-ai-without-coding/
+
+# Can You Manage AI Without Coding? Five Skills You Need | Q&A Library | Think BIG
+
+[← Q&A Library](https://thinkbigtw.com/en/qa/)
+
+AI Adoption
+TB58
+
+# Can You Manage AI Without Coding? Five Skills You Need
+
+Think BIG Q&A Library　·　Last updated 2026-12-24
+    　·　[中文](https://thinkbigtw.com/library/qa/manage-ai-without-coding/)
+
+The short answer
+
+Yes. Managing AI depends mostly on describing work clearly, defining what counts as done and spotting what is wrong, and people who know the business are good at that. Engineers are needed for permissions, system connections and faults, so split the work.
+
+## 1. Five skills to practise
+
+- Break work into steps.  “Handle complaints” becomes read, look up the order, choose a type, draft a reply, send.
+
+- Define done.  Instead of “sound professional”, write “three paragraphs at most, include the order number, do not promise a refund”.
+
+- Set limits.  Decide which data stays out and which actions need your approval.
+
+- Notice mistakes.  Use what you know about customers and products to find what does not make sense.
+
+- Turn mistakes into rules.  When the same error appears twice, add a rule or an example.
+
+It is like training a new colleague, except that a colleague asks when something is unclear. AI often goes ahead without asking, so your instructions need to be more complete.
+
+## 2. One task, two ways to hand it over
+
+Part Likely to go wrong Clear enough to check Goal Sort out the complaints Sort last week’s complaints into delivery, quality and billing
+
+Data It is all in the inbox Use this folder only; remove phone numbers and addresses before adding files
+
+Output Make a report One table: date, order number, type, one-line summary
+
+If unsure Not mentioned Write “to confirm” and do not guess
+
+Check Looks fine Row count matches the emails; compare 5 rows with the originals
+
+Nothing in the right column is code, yet every line can be checked. This is the part a non-engineer can own.
+
+## 3. When to call an engineer
+
+- AI needs to connect to your order, accounting or customer system.
+
+- Someone must set who can see which data, or look after accounts and keys.
+
+- AI will send email, change records or pay without asking each time.
+
+- Results vary and clearer instructions do not help.
+
+OWASP lists giving AI too much functionality, permission or autonomy as a risk in applications built on large language models. Do not switch on the third item yourself. Ask someone who knows the system to limit access to what the task needs.
+
+## 4. A four-week practice plan
+
+This is a suggested pace. Practise on work you really do.
+
+Week Practise Move on when 1 Write one task as steps A colleague follows them and gets the same result
+
+2 Give AI one step and run it 10 times on old data with personal details removed You can name the usual mistake
+
+3 Add rules, one good example and one bad example That mistake clearly becomes less common
+
+4 Write a one-page guide for another colleague They can use and check it without asking you
+
+## 5. Example: an accounts assistant managing AI
+
+This person is fictional.  Tina, an accounts assistant who does not code, checks 60 supplier invoices a month. She gives AI one step: copy the tax ID, date and amount into a table. She adds two rules: leave unclear fields blank, and never fill in a number yourself.
+
+Four invoices are wrong the first time, all handwritten. She adds a rule: “Put handwritten invoices in a separate pile for me.” Matching purchase orders and paying stay with her. She has not learned to code, but she is managing the process well.
+
+## 6. A skill more jobs may need
+
+Microsoft’s 2025 Work Trend Index surveyed 31,000 knowledge workers in 31 markets. Among leaders, 36% expect managing AI agents to be part of their own or their team’s job within five years, compared with 21% of employees. These are expectations rather than results, but the skill is worth practising now.
+
+## FAQ
+
+Q1: Should I learn Python first? No. Describe one of your own tasks, try it and check it. If you later need to process many files or connect systems, you will have a clear reason to learn coding. Q2: How can I judge a provider if I am not technical? Test with your own questions. Prepare 10 to 20 real situations with known answers, then see whether it gets them right and admits when it does not know. Q3: Do I need to memorise prompt templates? No. Stating the goal, data, output format, what to do when unsure and how to check usually helps more than a memorised template. Q4: What if my questions to engineers sound basic? Bring your step list and an example of the error. “Step three often gets the unit wrong” tells an engineer where to look.
+
+Brand information | Think BIG
+
+## How Think BIG divides the work
+
+When we build AI for a company, we handle the environment, permissions and connections. People who know the process confirm the rules and test questions. You can begin with our [self-assessment](https://thinkbigtw.com/en/enterprise/start/), which needs no technical background.
+
+[Watch online seminars](https://thinkbigtw.com/en/seminar/)
+
+Sources (checked 2026-12-24)
+
+- OWASP LLM06:2025, Excessive Agency: [genai.owasp.org](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)
+
+- Microsoft, 2025 Work Trend Index (31,000 workers, 31 markets): [www.microsoft.com](https://www.microsoft.com/en-us/worklab/work-trend-index/2025-the-year-the-frontier-firm-is-born)
+
+This article draws on public official documents to help companies plan AI adoption. The scoring methods, schedules and templates are our own suggestions, and the companies in the examples are fictional. It is not legal advice.
+
+Q&A Library 　·　[Think BIG Home (EN)](https://thinkbigtw.com/en/)
+Think BIG, Make it Real!　Think BIG Make it Real Co., Ltd.
+
+---
+
+URL: https://thinkbigtw.com/en/qa/which-process-to-use-ai-first/
+
+# Which Process Should a Small Business Use AI for First? | Q&A Library | Think BIG
+
+[← Q&A Library](https://thinkbigtw.com/en/qa/)
+
+AI Adoption
+TB55
+
+# Which Process Should a Small Business Use AI for First?
+
+Think BIG Q&A Library　·　Last updated 2026-12-24
+    　·　[中文](https://thinkbigtw.com/library/qa/which-process-to-use-ai-first/)
+
+The short answer
+
+Start with work that is frequent, has a fixed format, can be corrected and is easy to check, such as meeting notes, quote requests or draft customer replies. Leave payments, personal data and messages sent directly to customers until checking is settled.
+
+## 1. Score the options with four questions
+
+Every team thinks its own work is the most urgent. Write the options down, give each question 0 to 2 points, and try the highest total first. This is our own simple method, not an official standard.
+
+Question 0 points 1 point 2 points How often is it done? Less than monthly Monthly to a few times a week Daily or almost daily
+
+Are the rules clear? Lives in one expert’s head Mostly explainable There is a template
+
+Can a mistake be undone? Money or email has gone out Takes time to correct Fixed internally
+
+Is right or wrong easy to see? Known only much later Needs a specialist Checked at a glance
+
+If the third question scores 0, hold off whatever the total is, or let AI go no further than a draft.
+
+## 2. Six common processes and who does what
+
+Process AI does A person does Order Meeting notes Summarises points and actions Confirms decisions, owners and dates Early
+
+Quote requests Copies items and quantities into a table Checks part numbers and units, sets prices Early
+
+Customer replies Drafts from company documents Reads and sends Early, as drafts
+
+Weekly reports Merges updates and flags gaps Confirms figures and conclusions Middle
+
+Contract review Lists clauses that differ from the template Decides what is acceptable Later
+
+Payments Compares fields across documents Approves and pays Later, comparison only
+
+You do not have to hand over a whole process. Give AI the reading, copying, sorting and drafting, and keep judgement and sending with people. NIST’s framework likewise calls for policies that define and separate human and AI roles (GOVERN 3.2). These are only examples; you can split your own processes the same way.
+
+## 3. Example: a hardware wholesaler
+
+This company is fictional.  A 15-person wholesaler has three candidates:
+
+- Copying quote emails into a table:  daily (2), fixed form (2), fixable internally (2), checked against the email (2). Total 8.
+
+- Replying with prices automatically:  daily (2), mostly rule-based (1), cannot be recalled once sent (0), easy to check (2). Total 5, with a 0 on the third question.
+
+- Forecasting next quarter’s stock:  once a quarter (0), based on the owner’s experience (0), hard to return wrong stock (0), known three months later (0). Total 0.
+
+The choice is clear. Do the table first, keep price replies as drafts, and leave forecasting alone. The owner wanted forecasting most, and the scores explain why it waits.
+
+## 4. Three situations where you should wait
+
+- Everyone does the task differently.  Agree on one method first, or AI will only produce confusion faster.
+
+- The data sits on personal phones or is not saved.  Decide where it lives and who may see it.
+
+- Nobody can check the result.  If you cannot name a checker, the task is not ready to hand over.
+
+## 5. Finish one, then choose the next
+
+OpenAI’s business guide sorts use cases by impact and effort, suggests starting with high impact and low effort, and recommends reviewing the scores every quarter because hard work can become easier. Rescore your own list on the same rhythm.
+
+The second process works best when it follows the first. Once the quote table is steady, draft quotations are a natural next step because the data and the checker are already in place.
+
+## FAQ
+
+Q1: Do we have to begin with office admin? No. What matters is that the work is frequent, has clear rules and can be corrected. Sorting quote requests or factory inspection forms may suit you better. Q2: Can customer service go first? Yes, as drafts. AI writes a reply from company documents and a colleague reads it before sending. Consider automatic replies only after common questions and handover conditions are settled. Q3: Is it faster to do three processes at once? It usually makes problems harder to trace. A small team does better by getting one process used every day, then moving the same checking method to the next. Q4: What if two options score almost the same? Pick the one whose checker is most willing to take part. Someone has to look at results and report errors every day, and that matters more than one point.
+
+Brand information | Think BIG
+
+## How Think BIG helps choose the first process
+
+In an assessment we break a process into steps, mark the data source, what AI does and who approves, and then decide where to begin. Work that suits each team is listed under [AI departments](https://thinkbigtw.com/en/enterprise/departments/).
+
+[Watch online seminars](https://thinkbigtw.com/en/seminar/)
+
+Sources (checked 2026-12-24)
+
+- OpenAI, Identifying and scaling AI use cases (vendor guide, Traditional Chinese edition): [openai.com](https://openai.com/zh-Hant/business/guides-and-resources/identifying-and-scaling-ai-use-cases/)
+
+- NIST, AI RMF Core (GOVERN 3.2 human-AI roles): [airc.nist.gov](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/)
+
+This article draws on public official documents to help companies plan AI adoption. The scoring methods, schedules and templates are our own suggestions, and the companies in the examples are fictional. It is not legal advice.
+
+Q&A Library 　·　[Think BIG Home (EN)](https://thinkbigtw.com/en/)
+Think BIG, Make it Real!　Think BIG Make it Real Co., Ltd.
+
+---
+
+URL: https://thinkbigtw.com/en/qa/who-checks-ai-work/
+
+# Who Should Check Work Done by AI? How to Set Up Review | Q&A Library | Think BIG
+
+[← Q&A Library](https://thinkbigtw.com/en/qa/)
+
+AI Adoption
+TB57
+
+# Who Should Check Work Done by AI? How to Set Up Review
+
+Think BIG Q&A Library　·　Last updated 2026-12-24
+    　·　[中文](https://thinkbigtw.com/library/qa/who-checks-ai-work/)
+
+The short answer
+
+The person who knows the work and answers for the result should check it, not whoever is free. Approve every item that leaves the company or involves money or personal data. Spot-check internal drafts, and let software verify figures, dates and formats first.
+
+## 1. Set the level of review by consequence
+
+Read every word and you give back the time AI saved. Read nothing and mistakes reach customers. A practical answer is to sort work by what happens when it is wrong:
+
+If it is wrong Examples Review Who It cannot be recalled Quotes, contracts, payments, public notices Approve each one before it goes out The person who already has authority
+
+It takes time to correct Draft customer replies, progress reports Check key fields on each one; a colleague approves before sending The colleague who does this work
+
+It is fixed internally Meeting summaries, sorting records Spot-check; return to full review if errors rise The person using the result
+
+These levels are our own. NIST’s AI Risk Management Framework makes a related point: the roles people play in deciding with and overseeing AI should be clearly defined and kept distinct.
+
+## 2. What software checks and what people judge
+
+Software is better at questions with a fixed answer. Do the totals add up? Is the date a working day? Does the part number exist? Is a required field empty? Run these first so people do not spend their attention counting.
+
+People handle judgement. Will this tone upset a long-standing customer? Is the discount reasonable? Should the message go out today? A second AI can help find problems, but it also misses things and should not be the final approver.
+
+## 3. Watch for answers that merely look right
+
+NIST’s document on generative AI risks describes two that matter here. AI can state false content with confidence. People can also rely too heavily on automated systems, which is called automation bias. Together, they make a well-written mistake easy to miss.
+
+- Ask AI to show where each fact came from.  “Email 2, line 3” lets a reviewer go straight to the original.
+
+- Look at the source before the AI answer,  at least for high-consequence work, so the answer does not lead you.
+
+- Give reviewers the power to say no.  For high-risk systems, Article 14 of the EU AI Act asks that overseers be able to disregard or reverse an output and stop the system. That law may not apply to you, but the idea is useful anywhere.
+
+## 4. A review sheet you can copy
+
+Field What to write Task Turn quote requests into draft quotations
+
+Software checks Part number exists, quantity is a number, totals add up
+
+A person checks Unit, discount, delivery date, recipient
+
+Approver and backup Name and role, with cover for days off
+
+When rejecting What was wrong, what is right, and whether it is new
+
+When to stop using it The same error keeps returning, or something goes out unapproved
+
+Keep the rejection notes. NIST suggests collecting how often and why people overrule AI. The pattern tells you whether to change a rule, add information or take the step back.
+
+## 5. Example: when the reviewer becomes the bottleneck
+
+This company is fictional.  A design studio has AI draft 40 client replies a day, all approved by one manager, Jay. The first week goes well. By the third, messages wait in his queue, he reads faster and faster, and one goes out with the wrong delivery date.
+
+The studio does not tell Jay to try harder. It changes the process. Software compares dates with the project table. Project leads check routine updates. Only price changes and delays go to Jay. He now sees 6 messages a day, and any mistake can be traced to a step.
+
+If review cannot keep up, adjust the levels or have AI produce less. Work that nobody has checked is not finished.
+
+## FAQ
+
+Q1: Can AI check AI? Yes, as a first pass to find gaps or contradictions. A person with authority should still approve anything that goes outside the company, moves money or uses personal data. Q2: How many items should we spot-check? No single ratio suits every company. Check every item at first and move to sampling after a steady period without serious errors. Return to full review when the model, data or rules change. Q3: Who is responsible when AI gets it wrong? Inside the company, write down who approves; that person answers for what goes out. Legal responsibility to others depends on the facts and the contract, so ask a lawyer when needed. Q4: Do reviewers need technical skills? They do not need to code. They need to know the work well enough to notice when something is unreasonable. Permission or system faults go to IT.
+
+Brand information | Think BIG
+
+## How Think BIG arranges review
+
+When we build AI for a company, we write down which actions need human approval before we begin, then test with questions whose answers are already known. See our [AI acceptance guide](https://thinkbigtw.com/en/guides/ai-acceptance/).
+
+[Watch online seminars](https://thinkbigtw.com/en/seminar/)
+
+Sources (checked 2026-12-24)
+
+- NIST AI 600-1, Generative AI Profile (Confabulation, Human-AI Configuration): [nvlpubs.nist.gov](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf)
+
+- NIST AI RMF, Appendix C: AI Risk Management and Human-AI Interaction: [airc.nist.gov](https://airc.nist.gov/airmf-resources/airmf/appendices/app-c-ai-risk-management-and-human-ai-interaction)
+
+- EU AI Act, Article 14, Human Oversight (third-party text of the law): [artificialintelligenceact.eu](https://artificialintelligenceact.eu/article/14/)
+
+This article draws on public official documents to help companies plan AI adoption. The scoring methods, schedules and templates are our own suggestions, and the companies in the examples are fictional. It is not legal advice.
+
+Q&A Library 　·　[Think BIG Home (EN)](https://thinkbigtw.com/en/)
+Think BIG, Make it Real!　Think BIG Make it Real Co., Ltd.
+
+---
+
+URL: https://thinkbigtw.com/library/qa/ai-tool-vs-ai-team/
+
+# AI 工具和 AI 團隊差在哪？公司現在需要哪一種｜問答圖書館｜Think BIG
+
+[← 問答圖書館](https://thinkbigtw.com/library/qa/)
+
+AI 導入
+TB59
+
+# AI 工具和 AI 團隊差在哪？公司現在需要哪一種
+
+Think BIG 問答圖書館　·　最後更新 2026 年 12 月 24 日　星期四
+    　·　[English](https://thinkbigtw.com/en/qa/ai-tool-vs-ai-team/)
+
+先說答案
+
+AI 工具是你每次開口、它做一次，結果由你接手；AI 團隊是把一段工作分給幾個 AI 角色，照規則交接、互相檢查，到指定的地方停下來等人核准。工作只有一步，用工具就夠了。
+
+## 一、 用一張表看差別
+
+比較 AI 工具 AI 團隊 怎麼開始 有人打開、輸入問題 收到信件、到了時間或有人交辦
+
+負責範圍 一次一件事 一段有前後順序的流程
+
+誰記得進度 你自己 系統留下每一步的紀錄
+
+誰檢查 使用的人 檢查角色先看，重要的再送人核准
+
+要準備什麼 帳號與使用規範 流程、資料、權限、驗收題與維護的人
+
+常見問題 每個人用法不同，做法留不下來 建置與維護比較花工夫，權限要管好
+
+「AI 團隊」不是正式的技術名詞，各家用法不同。技術文件比較常說「工作流程」和「Agent」：Anthropic 的工程文章把前者定義為照預先寫好的路徑執行，後者則由模型自己決定步驟和要用的工具。實際上的 AI 團隊，常常兩種混著用。
+
+## 二、 舉例：同一封詢價信
+
+以下是虛構的例子。 一家包裝材料商收到詢價信。
+
+用工具： 業務把信貼進聊天視窗，請 AI 整理重點，自己查庫存、算價格、貼回信裡，再寄出。快了一點，但每一步還是業務在串。
+
+用團隊： 第一個角色讀信、抄出品項；第二個查庫存和標準價；第三個擬回信；第四個檢查數量、單位和價格有沒有對上。接著停住，業務看過按同意才寄。業務要做的，變成判斷折扣和跟客人談。詢價只是其中一種流程，其他流程也能依你的需求客製。
+
+一定要停住的那一步，是設計 AI 團隊時最重要的決定。沒有這一步，錯的價格也會一路順順地寄出去。NIST 的框架談的是相關的基礎：人與 AI 怎麼搭配、由誰監督，角色和責任要先定義清楚。
+
+## 三、 四個問題，判斷現在需要哪一種
+
+- 這件事是不是有三個以上固定步驟？
+
+- 是不是每週都發生，而且現在靠人來回複製貼上？
+
+- 能不能寫出每一步的對錯標準？
+
+- 有沒有人願意負責核准和維護？
+
+四題都是「是」，可以開始規劃 AI 團隊。前兩題有任何一題是「否」，先用工具。前兩題都是「是」，但後兩題有任何一題是「否」，先把規則和負責人定下來，不急著建。這是我們的判斷方法，供你參考。
+
+## 四、 這些情況不需要 AI 團隊
+
+- 偶爾寫文案、翻譯、整理一份資料。
+
+- 每次做法都不同，而且只有一個人在做。
+
+- 現成軟體已經有這個功能，例如表格公式或內建的自動通知。
+
+Anthropic 的同一篇文章也建議先用最簡單的做法，需要時才增加複雜度，因為自主的系統通常成本較高，錯誤也可能一路累積。能用一條公式解決的，就不要請四個 AI 來做。
+
+## 五、 從工具走到團隊的順序
+
+- 一個人用工具把一件事做順，留下好用的寫法。
+
+- 把寫法變成大家共用的規則和範本。
+
+- 把固定的前後步驟接起來，每一步都由人看。
+
+- 錯誤穩定變少後，把低風險的步驟改成抽查；對外和付款的核准留著。
+
+跳過前兩步直接買一整套，容易遇到的問題是沒有人說得清楚規則，系統也就不知道什麼叫做對。
+
+## 常見問題
+
+Q1：AI 團隊一定要用很多個 AI 嗎？ 不一定。重點是角色、交接和檢查有分清楚。有時候同一個模型依序做不同角色，加上程式核對，就能完成。 Q2：AI 團隊可以不用人管嗎？ 不建議。人要決定規則、核准重要動作、看錯誤紀錄。可以減少的是來回複製和重複整理的時間。 Q3：公司已經買了 AI 工具，會白花嗎？ 通常不會。工具可以繼續處理單次工作，也能幫你先試出規則。之後要串成流程時，先確認它的授權方式和能不能與其他系統連接。 Q4：AI 團隊和 AI Agent 是一樣的嗎？ AI Agent 通常指一個能判斷下一步並使用工具的系統；AI 團隊則是把幾個這樣的角色，加上固定流程和人的核准，組合起來做一段工作。
+
+品牌資訊｜Think BIG
+
+## Think BIG 做的是哪一段
+
+我們做的是把 AI 接進公司的流程，包含角色分工、權限、檢查點與後續維護，屬於上表右邊那一欄。如果評估後發現一般工具就夠用，先用工具會比較適合。各部門的分工例子見[AI 部門職能](https://thinkbigtw.com/enterprise/departments/)。
+
+[看線上研討會](https://thinkbigtw.com/seminar/)
+
+參考來源（連結於 2026-12-24 查證）
+
+- Anthropic，Building effective agents（工作流程與 Agent 的定義、先求簡單）：[www.anthropic.com](https://www.anthropic.com/engineering/building-effective-agents)
+
+- NIST，AI RMF Core（GOVERN 3.2 人與 AI 的角色區分）：[airc.nist.gov](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/)
+
+本文參考公開的官方文件，供公司規劃導入 AI 時使用。文中的打分方式、時程與範本是我們的建議，例子裡的公司是虛構的。不構成法律意見。
+
+問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
+Think BIG, Make it Real!　大想成業有限公司
+
+---
+
+URL: https://thinkbigtw.com/library/qa/boss-asked-me-to-adopt-ai/
+
+# 老闆叫我導入 AI，第一步要做什麼？｜問答圖書館｜Think BIG
+
+[← 問答圖書館](https://thinkbigtw.com/library/qa/)
+
+AI 導入
+TB54
+
+# 老闆叫我導入 AI，第一步要做什麼？
+
+Think BIG 問答圖書館　·　最後更新 2026 年 12 月 24 日　星期四
+    　·　[English](https://thinkbigtw.com/en/qa/boss-asked-me-to-adopt-ai/)
+
+先說答案
+
+先不要選工具，先問清楚老闆想改善哪件事。接著從抄詢價單、整理會議紀錄、擬客戶回覆這類做錯能補救的事選一件，小試兩週，帶著時間、品質和出錯的紀錄回去討論。
+
+## 一、 先跟老闆把題目問清楚
+
+「導入 AI」不是一個可以交差的題目。同樣一句話，有人想的是客服回得快一點，有人想的是月底報表不要再加班。開工之前，用十分鐘問三件事：
+
+- 哪件事讓你覺得該用 AI 了？ 要的是一個具體場景，例如「上週客人問價，隔天才回」。
+
+- 三個月後看到什麼，你會覺得有用？ 把感覺換成看得到的東西，例如「詢價當天回得完」。
+
+- 哪些資料和動作不能碰？ 例如客戶名單、薪資、付款、直接寄信給客人。
+
+老闆答不出第二題很正常。這時候把下一節的 6 件事拿給老闆勾，先拿到場景就好，標準等試做時再補。
+
+## 二、 從這 6 件常見的事裡，勾出你們有的
+
+直接問同事「你想用 AI 做什麼」，多半得到一陣沉默。換成把具體的事列出來請他勾，比較快：
+
+- 把客人詢價信裡的品項和數量抄成表。
+
+- 找上次給同一個客人的報價單。
+
+- 回覆客人常問的交期、規格、退換貨。
+
+- 會議結束後整理決議和待辦。
+
+- 月底核對發票和訂單的金額。
+
+- 把各部門的進度併成一份週報。
+
+勾完問第二題：「這幾件裡，哪一件花的時間比你覺得合理的還多？」紐西蘭政府的中小企業網站也建議從這類問題開始，寫下 5 到 10 個答案，再選成本低、風險低、可能有幫助的一件來試。月底對帳這類牽涉金額的，先只讓 AI 比對，不讓它改數字。
+
+勾了好幾件，就用[四題打分的方法](https://thinkbigtw.com/library/qa/which-process-to-use-ai-first/)排出先後。
+
+## 三、 兩週試做的時程
+
+下面是我們建議的排法，人少的公司一個人就能跑。先用已經開放給公司使用的工具，不必為了試做就買新系統。
+
+時間 做什麼 留下什麼 第 1–2 天 找平常做這件事的同事，請他照平常的方式做一次，你在旁邊記步驟 步驟清單、現在花多少時間
+
+第 3–4 天 確認哪些資料可以給 AI；有個資就先去掉，或改用編造的資料 可用與不可用的資料清單
+
+第 5–9 天 拿 10 份過去的案子讓 AI 做，由同一位同事逐份檢查 每份對在哪、錯在哪
+
+第 10 天 整理紀錄，決定繼續、修改或停止 一頁報告
+
+試做期間，AI 的結果只當草稿，由人確認後才用。美國 NIST 的 AI 風險管理框架也建議，把人員監督的流程定義並記錄下來（MAP 3.5）。用過去的案子有個好處：正確答案你已經知道，對錯很快就看得出來。
+
+## 四、 舉例：12 人的貿易公司
+
+以下是虛構的例子。 老闆說「我們也該用 AI 了」。負責行政的小林問完三個問題，發現老闆在意的是詢價信常常隔天才回。她看業務處理一次，步驟是讀信、找型號、查庫存、寫回信，其中「把信裡的型號和數量抄成表」最花時間。
+
+她拿 10 封舊信讓 AI 抄成表格，8 封完全正確，2 封把單位看錯。她沒有寫「準確率八成，可以上線」，而是寫：「單位要由業務核對，其他欄位可以先用；下一輪請 AI 遇到沒寫單位的信就標出來。」老闆看完知道下一步要決定什麼。
+
+## 五、 一頁報告可以這樣寫
+
+- 試了哪件事，誰在做，原本怎麼做。
+
+- 用了幾份資料，幾份對，錯的是哪一種錯。
+
+- 省下的時間，扣掉檢查花的時間。
+
+- 哪些地方一定要由人確認，由誰確認。
+
+- 建議：繼續、修改或停止，以及需要老闆決定的一件事。
+
+「扣掉檢查花的時間」這一行最容易漏掉。AI 做得快、檢查卻更久，整體就沒有變快，這也是值得早點知道的結果。
+
+## 常見問題
+
+Q1：老闆只說「別人都在用」，沒有具體目標怎麼辦？ 先不要爭論目標，改問他最近哪件事等太久或常常出錯。拿到一個場景就能開始試，試完用紀錄回頭談目標會比較容易。 Q2：我不是資訊部的人，可以負責嗎？ 可以。試做階段最需要的是懂這件工作的人，來判斷結果對不對。牽涉帳號、權限和系統串接時，再請資訊人員或外部廠商協助。 Q3：沒有預算可以開始嗎？ 可以先看公司已核准的軟體有沒有內建 AI 功能，確認可以使用後，再拿不含個資的舊案試做。要用在正式工作時，再評估公司帳號與費用。 Q4：要先讓全公司上課嗎？ 不一定。先用一件工作試出做法，再用這件工作當教材，同事比較容易聽懂跟自己有什麼關係。
+
+品牌資訊｜Think BIG
+
+## Think BIG 怎麼接手第一步
+
+Think BIG 是總部在台灣的企業 AI 導入服務商。我們的做法也是從一項工作開始：先寫清楚範圍、資料和驗收題，再動手建置。完整步驟寫在[導入流程](https://thinkbigtw.com/enterprise/process/)。
+
+[看線上研討會](https://thinkbigtw.com/seminar/)
+
+參考來源（連結於 2026-12-24 查證）
+
+- 紐西蘭政府 business.govt.nz，How to implement AI in your business（2026-03-30 更新）：[www.business.govt.nz](https://www.business.govt.nz/operations/getting-started-with-ai/how-to-implement-ai-in-your-business)
+
+- NIST，AI RMF Core（MAP 3.5 人員監督）：[airc.nist.gov](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/)
+
+本文參考公開的官方文件，供公司規劃導入 AI 時使用。文中的打分方式、時程與範本是我們的建議，例子裡的公司是虛構的。不構成法律意見。
+
+問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
+Think BIG, Make it Real!　大想成業有限公司
+
+---
+
+URL: https://thinkbigtw.com/library/qa/how-to-choose-ai-webinar/
+
+# AI 研討會怎麼挑？報名前先看 6 件事｜問答圖書館｜Think BIG
+
+[← 問答圖書館](https://thinkbigtw.com/library/qa/)
+
+AI 導入
+TB56
+
+# AI 研討會怎麼挑？報名前先看 6 件事
+
+Think BIG 問答圖書館　·　最後更新 2026 年 12 月 24 日　星期四
+    　·　[English](https://thinkbigtw.com/en/qa/how-to-choose-ai-webinar/)
+
+先說答案
+
+先看它談的是不是你現在卡住的事，再看議程有沒有寫出具體情境、主辦單位是誰、要你留哪些資料、會後會收到什麼。只寫「掌握趨勢」卻看不到議程的，可以先跳過。
+
+## 一、 報名前看 6 件事
+
+看什麼 可以報名的樣子 先停一下的樣子 1. 題目 說得出要解決哪個問題 只有大標題，看不出要解決什麼問題
+
+2. 議程 每段寫出情境或例子 只有講者頭銜，沒有內容
+
+3. 對象 寫明適合誰、需不需要技術底子 人人都適合
+
+4. 主辦單位 查得到公司名稱和聯絡方式 只有一個報名表單
+
+5. 個資 寫清楚蒐集什麼、用在哪、怎麼刪除 要你填一堆欄位卻沒有說明
+
+6. 會後 先講明會不會介紹方案、寄幾封信 報名完才發現是銷售名單
+
+第 5 項有法律依據。個人資料保護法第 8 條要求，蒐集個資時要告知單位名稱、蒐集目的、資料類別、利用的期間地區對象與方式，以及你可以行使的權利。報名頁找不到這些，就先問清楚。
+
+## 二、 依你的角色挑不同類型
+
+你是 適合的類型 聽完應該帶走 老闆、主管 談流程、分工與風險 第一個要試的工作，和誰負責檢查
+
+被指派推動的人 談導入步驟與驗收 一份能拿去開會的清單
+
+天天要用工具的人 特定軟體的操作示範或實作課 隔天就能用在工作上的一個做法
+
+工程師 技術架構、產品文件導讀 可以自己重做一次的範例
+
+很多人失望，是因為挑錯類型。想學怎麼按按鈕，去聽談策略的場次會覺得空；想決定公司方向，去聽軟體操作課會覺得太細。
+
+## 三、 免費場次和誇大說法怎麼看
+
+免費的研討會多半由賣產品或服務的公司主辦，會介紹自家方案很正常。要看的是比例，以及有沒有事先講明。
+
+聽到效果特別好的說法，問一句「這個數字怎麼來的」。公平交易法第 21 條規定，事業不得對商品或服務做虛偽不實或引人錯誤的表示。美國聯邦貿易委員會在 2024 年 9 月也針對誇大 AI 的案件採取行動，其中包括標榜用 AI 開網路商店賺錢的生意機會。遇到只講賺多少的場次，先請主辦單位說明做法和數字來源，再決定要不要聽。
+
+## 四、 直播、首播、錄影差在哪
+
+直播是講者當下在講，可以即時回答問題。首播是影片先做好，在約定時間一起看；YouTube 的首播有聊天室，播完會留在頻道，之後可以補看。錄影課則是隨時看、沒有現場互動。
+
+三種沒有高下。想當場問自己公司的狀況，挑有真人問答的；只想先弄懂概念，首播或錄影就夠了，還可以倒回去重看。
+
+## 五、 用同一份清單檢查我們的研討會
+
+[看線上研討會](https://thinkbigtw.com/seminar/)
+
+- 題目與議程： 我們的標題也很大，所以請直接看議程。內容談公司怎麼把 AI 接進流程，用詢價、客服草稿和進度彙整當例子。
+
+- 適合： 老闆、主管、被指派推動的人、獨立接案者。不適合： 想學特定軟體操作，或想要完整設定步驟的人。
+
+- 主辦單位： 大想成業有限公司（Think BIG），報名頁上有聯絡方式。
+
+- 形式： 預先製作的影片首播，主持人是 AI 生成角色，不是真人直播。
+
+- 個資與會後： 要填稱呼和 Email。你會收到報名確認、當天的觀看連結，以及首播當晚的參加禮信；參加禮信裡有我們的方案說明與參加者限定價格。沒有勾選後續資訊的人，報名資料在場次結束後 90 天內刪除，也可以隨時來信要求刪除；有勾選的人，資料保存到退訂或要求刪除為止。
+
+如果你要的是軟體操作課，這場不適合你，去找該軟體的官方教學會更快。
+
+## 常見問題
+
+Q1：免費的 AI 研討會值得聽嗎？ 看內容，不看價格。議程具體、對象寫得清楚的免費場次很值得花一小時；沒有議程的，付費也一樣要小心。 Q2：一次報名很多場好嗎？ 建議先選一場最接近眼前問題的。聽完寫下要試的一件事，試過再報下一場，比連續聽五場有用。 Q3：可以請同事一起聽嗎？ 可以，而且建議找實際做那件工作的同事。聽完用十分鐘各寫一件想改的事，對照看看有沒有重疊。 Q4：報名後不想收信怎麼辦？ 依個人資料保護法，你可以要求停止利用或刪除資料。先找信末的退訂方式，找不到就寄信給主辦單位。
+
+品牌資訊｜Think BIG
+
+## Think BIG 是誰
+
+Think BIG（大想成業有限公司）是總部在台灣的企業 AI 導入服務商，所以我們談研討會怎麼挑，本身也有立場。上面的清單可以拿來檢查任何一場，包括我們這場。
+
+比較想先讀文字，可以從[指南](https://thinkbigtw.com/guides/)開始；想了解服務內容，看[企業 AI 導入](https://thinkbigtw.com/enterprise/)。
+
+參考來源（連結於 2026-12-24 查證）
+
+- 全國法規資料庫，個人資料保護法第 8 條：[law.moj.gov.tw](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=I0050021&flno=8)
+
+- 全國法規資料庫，個人資料保護法第 3 條（當事人權利）：[law.moj.gov.tw](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=I0050021&flno=3)
+
+- 全國法規資料庫，公平交易法第 21 條：[law.moj.gov.tw](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0150002&flno=21)
+
+- 美國聯邦貿易委員會，Operation AI Comply 新聞稿（2024-09-25）：[www.ftc.gov](https://www.ftc.gov/news-events/news/press-releases/2024/09/ftc-announces-crackdown-deceptive-ai-claims-schemes)
+
+- YouTube 說明，建立新的首播影片：[support.google.com](https://support.google.com/youtube/answer/9080341?hl=zh-Hant)
+
+本文參考公開的官方文件，供公司規劃導入 AI 時使用。文中的打分方式、時程與範本是我們的建議，例子裡的公司是虛構的。不構成法律意見。
+
+問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
+Think BIG, Make it Real!　大想成業有限公司
+
+---
+
+URL: https://thinkbigtw.com/library/qa/manage-ai-without-coding/
+
+# 不會寫程式，可以管理 AI 嗎？非工程背景要會的 5 件事｜問答圖書館｜Think BIG
+
+[← 問答圖書館](https://thinkbigtw.com/library/qa/)
+
+AI 導入
+TB58
+
+# 不會寫程式，可以管理 AI 嗎？非工程背景要會的 5 件事
+
+Think BIG 問答圖書館　·　最後更新 2026 年 12 月 24 日　星期四
+    　·　[English](https://thinkbigtw.com/en/qa/manage-ai-without-coding/)
+
+先說答案
+
+可以。管理 AI 主要靠把工作講清楚、定出做到什麼才算完成，以及看得出結果哪裡不對，這些是懂業務的人的強項。需要工程師的是帳號權限、系統串接和故障排除，兩邊要分工。
+
+## 一、 你要會的 5 件事
+
+- 拆步驟。 把「處理客訴」拆成讀信、查訂單、判斷類型、擬回覆、送出。
+
+- 寫完成標準。 不要寫「回得專業一點」，要寫「三段以內、提到訂單編號、不承諾退款」。
+
+- 決定不能碰的事。 哪些資料不能貼、哪些動作一定要你按下同意。
+
+- 看得出錯。 用你對客人和產品的了解，挑出不合理的地方。
+
+- 把錯誤改成規則。 同一種錯出現第二次，就補一條寫法或一個例子。
+
+這跟帶新同事很像。差別在新同事聽不懂會問你，AI 常常不問就直接做，所以話要講得更完整。
+
+## 二、 同一件事，兩種交辦方式
+
+項目 容易出錯的講法 說得清楚的講法 目標 幫我整理客訴 把上週客訴依「出貨、品質、帳務」分三類
+
+資料 信箱裡都有 只看這個資料夾，放進去前先刪掉客人的電話和地址
+
+輸出 整理成報告 一張表：日期、訂單編號、類別、一句摘要
+
+不確定時 沒有講 分不出類別就寫「待確認」，不要猜
+
+檢查 看起來可以就好 總筆數要和信件數一樣，抽 5 筆對原信
+
+右邊沒有一句是程式語言，但每一句都能拿來檢查。這就是非工程背景的人可以掌握的部分。
+
+## 三、 什麼時候要找工程師
+
+- 要讓 AI 連到公司的訂單、會計或客戶系統。
+
+- 要設定誰能看哪些資料，或保管帳號和金鑰。
+
+- 要讓 AI 自動寄信、改資料、付款，不再逐次按同意。
+
+- 結果時好時壞，換說法也沒有改善。
+
+OWASP 把「給 AI 過多功能、權限或自主性」列為大型語言模型應用的風險之一。所以第三項不要自己開了就用，先請懂系統的人把權限縮到剛好夠用。
+
+## 四、 四週練習表
+
+這是建議進度，挑一件自己真的在做的事來練。
+
+週次 練什麼 做到這樣就往下走 第 1 週 把一件工作寫成步驟 同事照著做得出一樣的結果
+
+第 2 週 選其中一步交給 AI，用去掉個資的舊資料試 10 次 說得出常見的錯是哪一種
+
+第 3 週 補規則、給一個好例子、給一個壞例子 同一種錯明顯變少
+
+第 4 週 寫成一頁說明，請另一位同事用 他不用問你也能用、能檢查
+
+## 五、 舉例：會計助理帶 AI
+
+以下是虛構的例子。 會計助理雅婷不會寫程式，每個月要核對 60 張供應商發票。她讓 AI 做一件事：把發票的統編、日期、金額抄成表。她寫下兩條規則：看不清楚就留空、不要自己補數字。
+
+第一次有 4 張抄錯，她發現都是手寫發票，於是加一條「手寫的另外放一堆，由我處理」。核對採購單、付款這兩步，她沒有交出去。她沒有學會寫程式，但這個流程由她管得好好的。
+
+## 六、 這種能力，以後可能更常用到
+
+微軟 2025 年的工作趨勢報告調查 31 個市場、31,000 位知識工作者，其中 36% 的主管預期五年內「管理 AI Agent」會成為自己或團隊工作的一部分，一般員工則是 21%。這是受訪者的預期，不是已經發生的事，但值得先練起來。
+
+## 常見問題
+
+Q1：要先學 Python 嗎？ 不用。先把一件自己的工作講清楚、試做、檢查。之後如果常常需要處理大量檔案或串接系統，再學程式會更有方向。 Q2：不懂技術，怎麼知道廠商做得好不好？ 用你自己的題目驗收：準備 10 到 20 個已經知道答案的真實情境，看它答得對不對，不知道時會不會說不知道。 Q3：提示詞要背很多範本嗎？ 不需要。把目標、資料、輸出格式、不確定時怎麼辦和檢查方法講清楚，通常比背範本好用。 Q4：我怕問工程師很外行的問題怎麼辦？ 帶著步驟表和出錯的例子去問。你說「第三步常把單位看錯」，工程師就知道從哪裡查。
+
+品牌資訊｜Think BIG
+
+## Think BIG 的交付方式
+
+我們替企業建置 AI 時，由我們處理環境、權限與串接，公司這邊由懂流程的人確認規則和驗收題。合作前可以先做[公司導入自助評估](https://thinkbigtw.com/enterprise/start/)，不需要技術背景。
+
+[看線上研討會](https://thinkbigtw.com/seminar/)
+
+參考來源（連結於 2026-12-24 查證）
+
+- OWASP LLM06:2025，Excessive Agency：[genai.owasp.org](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)
+
+- Microsoft，2025 Work Trend Index（31 市場、31,000 人）：[www.microsoft.com](https://www.microsoft.com/en-us/worklab/work-trend-index/2025-the-year-the-frontier-firm-is-born)
+
+本文參考公開的官方文件，供公司規劃導入 AI 時使用。文中的打分方式、時程與範本是我們的建議，例子裡的公司是虛構的。不構成法律意見。
+
+問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
+Think BIG, Make it Real!　大想成業有限公司
+
+---
+
+URL: https://thinkbigtw.com/library/qa/which-process-to-use-ai-first/
+
+# 中小企業導入 AI，哪個流程先做比較好？｜問答圖書館｜Think BIG
+
+[← 問答圖書館](https://thinkbigtw.com/library/qa/)
+
+AI 導入
+TB55
+
+# 中小企業導入 AI，哪個流程先做比較好？
+
+Think BIG 問答圖書館　·　最後更新 2026 年 12 月 24 日　星期四
+    　·　[English](https://thinkbigtw.com/en/qa/which-process-to-use-ai-first/)
+
+先說答案
+
+先做常做、格式固定、做錯能補救、對錯看得出來的工作，例如會議紀錄整理、詢價資料彙整、客服回覆草稿。直接對外發送、付款、牽涉個資的步驟放後面，等檢查方式確定了再處理。
+
+## 一、 用四題打分，討論有依據
+
+每個部門都覺得自己的事最急。把候選流程寫下來，每題給 0 到 2 分，總分高的先試。這是我們整理的簡易方法，不是官方標準。
+
+題目 0 分 1 分 2 分 多常做？ 一個月不到一次 每月一次到每週幾次 每天或幾乎每天
+
+規則講得清楚嗎？ 靠老師傅的經驗 大部分講得出來 有範本或表格
+
+做錯了補救得回來嗎？ 錢或信已經出去 要花時間更正 內部改掉就好
+
+對錯看得出來嗎？ 要很久才知道 要專人判斷 一眼就能核對
+
+第三題拿 0 分的，不管總分多高都先不做，或只讓 AI 做到草稿為止。
+
+## 二、 六種常見流程，人和 AI 怎麼分
+
+流程 AI 做 人做 建議順序 會議紀錄 整理重點與待辦 確認決議、負責人和日期 先
+
+詢價資料彙整 把信件裡的品項、數量抄成表 核對型號與單位、決定價格 先
+
+客服回覆 照公司文件擬草稿 看過再送出 先做草稿
+
+週報彙整 合併各部門文字、標出缺漏 確認數字來源與結論 中
+
+合約審閱 列出和範本不同的條文 判斷能不能接受 後
+
+付款與請款 比對單據欄位是否一致 核准與放款 後，只做比對
+
+同一個流程不用整條交給 AI。先切出「讀、抄、整理、擬稿」這幾步，判斷和送出留給人，出錯時還有人能攔下來。NIST 的框架也建議訂出規則，區分人和 AI 各自的角色與責任（GOVERN 3.2）。表裡只是幾種例子，你的流程可以照同樣的方式拆。
+
+## 三、 舉例：五金批發行怎麼選
+
+以下是虛構的例子。 一家 15 人的五金批發行有三個候選：
+
+- 把詢價信抄成表格： 每天做 2 分、有固定表格 2 分、內部能改 2 分、對照原信就知道對錯 2 分，合計 8 分。
+
+- 自動回覆客人價格： 每天做 2 分、大部分有規則 1 分、信寄出去就收不回 0 分、能核對 2 分，合計 5 分，而且第三題是 0 分。
+
+- 預測下一季進貨量： 一季一次 0 分、靠老闆經驗 0 分、進錯貨很難退 0 分、三個月後才知道 0 分，合計 0 分。
+
+結果很清楚：先做抄表，回價先停在草稿，進貨預測暫時不碰。老闆原本最想做的是第三個，看完分數就知道為什麼要排後面。
+
+## 四、 這三種情況先不要做
+
+- 流程本身每個人做法不同。 先統一做法，不然 AI 只會把混亂做得更快。
+
+- 資料散在個人手機或沒有存檔。 先決定資料放哪裡、誰能看。
+
+- 沒有人能檢查結果。 找不到負責檢查的人，代表這件事還不適合交出去。
+
+## 五、 做完第一個，再選第二個
+
+OpenAI 的企業指南用「影響大小」和「投入多少」把使用案例分成四格，建議從影響高、投入低的開始，並且每季重看一次，因為原本很難的工作可能變容易。你也可以每季把候選清單重新打一次分。
+
+第二個流程最好接在第一個後面。例如詢價抄表穩定之後，下一步做報價草稿，資料和檢查的人都已經在位。
+
+## 常見問題
+
+Q1：一定要從行政工作開始嗎？ 不一定。重點是常做、規則清楚、做錯能補救。業務的詢價整理、工廠的檢查表彙整，都可能比行政工作更適合。 Q2：客服可以第一個做嗎？ 可以從草稿開始：AI 照公司文件擬回覆，同事看過再送。直接自動回覆客人，等常見問題和轉人工的條件都確定後再評估。 Q3：一次做三個流程會比較快嗎？ 通常比較難看出問題出在哪裡。人手少的公司先把一個做到每天有人用，再把同樣的檢查方法搬到下一個。 Q4：打分很接近時怎麼選？ 選檢查的人最願意配合的那一個。第一次需要有人每天看結果、回報錯誤，這比差一分重要。
+
+品牌資訊｜Think BIG
+
+## Think BIG 怎麼協助選第一個流程
+
+我們評估導入時，會先把流程拆成步驟，逐步標出資料來源、AI 做的事和由誰核准，再決定從哪一步開始。各部門可以交給 AI 的工作類型，整理在[AI 部門職能](https://thinkbigtw.com/enterprise/departments/)。
+
+[看線上研討會](https://thinkbigtw.com/seminar/)
+
+參考來源（連結於 2026-12-24 查證）
+
+- OpenAI，找出並擴大 AI 使用案例（廠商指南，影響與投入四象限）：[openai.com](https://openai.com/zh-Hant/business/guides-and-resources/identifying-and-scaling-ai-use-cases/)
+
+- NIST，AI RMF Core（GOVERN 3.2 人與 AI 的角色區分）：[airc.nist.gov](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/)
+
+本文參考公開的官方文件，供公司規劃導入 AI 時使用。文中的打分方式、時程與範本是我們的建議，例子裡的公司是虛構的。不構成法律意見。
+
+問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
+Think BIG, Make it Real!　大想成業有限公司
+
+---
+
+URL: https://thinkbigtw.com/library/qa/who-checks-ai-work/
+
+# AI 做完的工作，誰來檢查？怎麼排檢查的人｜問答圖書館｜Think BIG
+
+[← 問答圖書館](https://thinkbigtw.com/library/qa/)
+
+AI 導入
+TB57
+
+# AI 做完的工作，誰來檢查？怎麼排檢查的人
+
+Think BIG 問答圖書館　·　最後更新 2026 年 12 月 24 日　星期四
+    　·　[English](https://thinkbigtw.com/en/qa/who-checks-ai-work/)
+
+先說答案
+
+由懂這件工作、也能對結果負責的人檢查，不是誰有空就誰看。會送到公司外面、牽涉錢或個資的，每一份都要有人核准；內部草稿可以抽查；數字、日期、格式交給程式先核對。
+
+## 一、 先看出錯的後果，再決定檢查多嚴
+
+全部逐字看，AI 省下的時間又還回去了；全部不看，錯誤會直接送到客人手上。比較實際的是依後果分三種：
+
+後果 例子 檢查方式 誰負責 送出去就收不回 報價、合約、付款、對外公告 每一份核准後才送 本來就有權決定的人
+
+錯了要花時間更正 客服回覆草稿、進度報告 逐份看重點欄位，寄出前由同事按同意 平常做這件事的同事
+
+內部改掉就好 會議重點、資料分類 抽查，錯誤變多就改回逐份看 使用結果的人
+
+這三種是我們整理的分法。美國 NIST 的 AI 風險管理框架也強調，人在決策和監督 AI 時各自的角色，要清楚定義並區分開來。
+
+## 二、 哪些交給程式，哪些一定要人看
+
+有標準答案的，程式比人可靠：總和有沒有對上、日期是不是工作日、型號在不在清單裡、必填欄位有沒有空白。這些先跑一遍，人就不必把力氣花在數數字。
+
+需要判斷的留給人：語氣會不會得罪老客戶、這個折扣合不合理、這封信該不該現在寄。請另一個 AI 先挑錯可以幫忙縮小範圍，但它也會漏，不能當成最後核准的人。
+
+## 三、 檢查的人要小心「看起來很對」
+
+NIST 的生成式 AI 風險文件列出兩個相關的風險。一個是 AI 會很有自信地寫出錯的內容；另一個是人會過度相信自動化系統的結果，稱為自動化偏誤。兩個加在一起，最容易放過的就是寫得很順的錯誤。
+
+三個簡單的做法可以降低這種情況：
+
+- 請 AI 附上來源位置。 例如「第 2 封信第 3 行」，檢查的人直接對原文，不用重讀全部。
+
+- 先看原始資料，再看 AI 的答案。 至少對高後果的項目這樣做，才不會被答案帶著走。
+
+- 給檢查的人退回的權力。 歐盟 AI 法第 14 條對高風險系統的監督要求，就包括能決定不採用、推翻結果，以及中止系統。你的公司不一定適用這條法律，道理一樣用得上。
+
+## 四、 一張可以照抄的檢查單
+
+欄位 填什麼 工作 詢價信整理成報價草稿
+
+程式先核對 型號存在、數量是數字、小計加總正確
+
+人要看 單位、折扣、交期、收件人
+
+核准的人與代理人 寫職稱與姓名，請假時有人接
+
+退回時寫什麼 哪裡錯、正確的是什麼、是不是第一次出現
+
+什麼時候停用 同一種錯連續出現，或送出未核准的內容
+
+「退回時寫什麼」要認真留。NIST 也建議收集人推翻 AI 結果的頻率與理由，這些紀錄會告訴你該改規則、補資料，還是把這一步收回來自己做。
+
+## 五、 舉例：檢查的人變成瓶頸怎麼辦
+
+以下是虛構的例子。 一家設計公司讓 AI 每天擬 40 封客戶回覆，全部由主管阿哲核准。第一週很順，第三週信件開始卡在他那裡，他越看越快，結果漏掉一封寫錯交件日的信。
+
+他們沒有叫阿哲更認真，而是改流程：交件日由程式對照專案表；一般進度回覆交給各專案負責人看；只有改價和延期才送阿哲。阿哲每天要看的剩下 6 封，錯誤也找得到是在哪一關漏的。
+
+檢查做不完，通常是該調整分級，或減少 AI 的產量。做得多卻沒有人看，不算完成。
+
+## 常見問題
+
+Q1：可以讓 AI 檢查 AI 嗎？ 可以當第一關，幫忙找缺漏或前後不一致的地方。對外、付款和個資相關的內容，最後仍由有權決定的人核准。 Q2：抽查要抽多少？ 沒有適用所有公司的比例。剛開始先逐份看，連續一段時間沒有重大錯誤再改抽查；換了模型、資料或規則，就回到逐份看。 Q3：AI 做錯了，算誰的責任？ 內部要先寫清楚由誰核准，核准的人對送出的結果負責。對外的法律責任要看個案與契約，需要時請教律師。 Q4：檢查的人需要懂技術嗎？ 不需要會寫程式，但要懂這件工作，看得出不合理的地方。技術問題，例如權限或系統錯誤，再交給資訊人員。
+
+品牌資訊｜Think BIG
+
+## Think BIG 怎麼安排檢查
+
+我們替企業建置 AI 時，會在動手前就寫下哪些動作要人核准，並用事先準備好答案的題目驗收。做法整理在[AI 驗收指南](https://thinkbigtw.com/guides/ai-acceptance/)與[資安承諾](https://thinkbigtw.com/trust/)。
+
+[看線上研討會](https://thinkbigtw.com/seminar/)
+
+參考來源（連結於 2026-12-24 查證）
+
+- NIST AI 600-1，生成式 AI 風險文件（Confabulation、Human-AI Configuration）：[nvlpubs.nist.gov](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf)
+
+- NIST AI RMF 附錄 C，AI 風險管理與人機互動：[airc.nist.gov](https://airc.nist.gov/airmf-resources/airmf/appendices/app-c-ai-risk-management-and-human-ai-interaction)
+
+- 歐盟 AI 法第 14 條，人為監督（第三方整理的條文頁）：[artificialintelligenceact.eu](https://artificialintelligenceact.eu/article/14/)
+
+本文參考公開的官方文件，供公司規劃導入 AI 時使用。文中的打分方式、時程與範本是我們的建議，例子裡的公司是虛構的。不構成法律意見。
+
+問答圖書館 　·　[Library 首頁](https://thinkbigtw.com/library/)
+Think BIG, Make it Real!　大想成業有限公司
