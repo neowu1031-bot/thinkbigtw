@@ -205,7 +205,7 @@ def page(repo, a):
 
   <div class="colophon"><b>問答圖書館</b>　·　<a href="/library/" style="color:inherit">Library 首頁</a><span class="sig">Think BIG, Make it Real!　大想成業有限公司</span></div>
 </article>
-</main><script src="/nav.js" defer></script>
+</main><script src="/nav.js?v=1231" defer></script>
 {askai}{foot}
 </body>
 </html>
@@ -383,7 +383,7 @@ def overview_page(repo, brand, lang):
 
   <div class="colophon"><b>{sig_lbl}</b>　·　<a href="/library/" style="color:inherit">Library</a><span class="sig">Think BIG, Make it Real!　大想成業有限公司</span></div>
 </div>
-</main><script src="/nav.js" defer></script>
+</main><script src="/nav.js?v=1231" defer></script>
 {askai}{foot}
 </body>
 </html>
@@ -557,7 +557,7 @@ def page_en(repo, a):
 
   <div class="colophon"><b>Q&amp;A Library</b>　·　<a href="/library/" style="color:inherit">Library home</a><span class="sig">Think BIG, Make it Real!　Think BIG Make it Real CO., LTD.</span></div>
 </article>
-</main><script src="/nav.js" defer></script>
+</main><script src="/nav.js?v=1231" defer></script>
 {askai}{foot}
 </body>
 </html>
