@@ -12,7 +12,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>用 AI 查公司文件，雲端版跟地端版的資料各會送到哪裡？｜問答圖書館｜Think BIG</title>
-<meta name="description" content="用 AI 查公司文件（RAG）時，地端版的問題、文件和回答都在公司設備上處理；雲端輔助版則會把員工的問題和系統找出的文件段落送到模型廠商。本文把資料路徑拆成建索引、查詢、回答、紀錄四段，附導入前要問的 5 個問題。">
+<meta name="description" content="用 AI 查公司文件（RAG）時，地端版要核對模型位置與外部連線；雲端輔助版則會把員工的問題和系統找出的文件段落送到模型廠商。本文把資料路徑拆成建索引、查詢、回答、紀錄四段，附導入前要問的 5 個問題。">
 
 
 
@@ -20,14 +20,14 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://thinkbigtw.com/library/qa/rag-data-flow-cloud-vs-local/">
 <meta property="og:title" content="用 AI 查公司文件，雲端版跟地端版的資料各會送到哪裡？｜問答圖書館｜Think BIG">
-<meta property="og:description" content="用 AI 查公司文件（RAG）時，地端版的問題、文件和回答都在公司設備上處理；雲端輔助版則會把員工的問題和系統找出的文件段落送到模型廠商。本文把資料路徑拆成建索引、查詢、回答、紀錄四段，附導入前要問的 5 個問題。">
+<meta property="og:description" content="用 AI 查公司文件（RAG）時，地端版要核對模型位置與外部連線；雲端輔助版則會把員工的問題和系統找出的文件段落送到模型廠商。本文把資料路徑拆成建索引、查詢、回答、紀錄四段，附導入前要問的 5 個問題。">
 <meta property="og:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
 <meta property="og:site_name" content="Think BIG!">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-10-19T12:00:00+08:00">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="用 AI 查公司文件，雲端版跟地端版的資料各會送到哪裡？｜問答圖書館｜Think BIG">
-<meta name="twitter:description" content="用 AI 查公司文件（RAG）時，地端版的問題、文件和回答都在公司設備上處理；雲端輔助版則會把員工的問題和系統找出的文件段落送到模型廠商。本文把資料路徑拆成建索引、查詢、回答、紀錄四段，附導入前要問的 5 個問題。">
+<meta name="twitter:description" content="用 AI 查公司文件（RAG）時，地端版要核對模型位置與外部連線；雲端輔助版則會把員工的問題和系統找出的文件段落送到模型廠商。本文把資料路徑拆成建索引、查詢、回答、紀錄四段，附導入前要問的 5 個問題。">
 <meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
 <script type="application/ld+json">
 {
@@ -37,7 +37,7 @@
    "@type": "Article",
    "@id": "https://thinkbigtw.com/library/qa/rag-data-flow-cloud-vs-local/#article",
    "headline": "用 AI 查公司文件，雲端版跟地端版的資料各會送到哪裡？",
-   "description": "用 AI 查公司文件（RAG）時，地端版的問題、文件和回答都在公司設備上處理；雲端輔助版則會把員工的問題和系統找出的文件段落送到模型廠商。本文把資料路徑拆成建索引、查詢、回答、紀錄四段，附導入前要問的 5 個問題。",
+   "description": "用 AI 查公司文件（RAG）時，地端版要核對模型位置與外部連線；雲端輔助版則會把員工的問題和系統找出的文件段落送到模型廠商。本文把資料路徑拆成建索引、查詢、回答、紀錄四段，附導入前要問的 5 個問題。",
    "keywords": "RAG 資料外洩, 地端 AI 資料, 雲端 AI 資料流向, 本地部署 LLM, 地端 AI 優勢, RAG 是什麼, 雲端輔助版, Think BIG",
    "author": {
     "@type": "Organization",
@@ -81,7 +81,7 @@
      "name": "用 AI 查公司文件，雲端版跟地端版的資料各會送到哪裡？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "地端版：員工的問題、公司文件和 AI 的回答，都在公司自己的設備上處理。雲端輔助版：員工的問題，加上系統從文件裡找出的相關段落，會送到模型廠商處理，並依該廠商的規定保存一段時間（例如 OpenAI 與 Anthropic 的 API 預設最多 30 天）。另外要確認一點：如果建索引時的「向量化」也用雲端服務，文件內容在建索引時就會分段送出。"
+      "text": "地端版：模型在公司主機上執行，仍須核對外部服務。雲端輔助版：員工的問題，加上系統從文件裡找出的相關段落，會送到模型廠商處理，並依該廠商的規定保存一段時間（例如 OpenAI 與 Anthropic 的 API 預設最多 30 天）。另外要確認一點：如果建索引時的「向量化」也用雲端服務，文件內容在建索引時就會分段送出。"
      }
     },
     {
@@ -94,10 +94,10 @@
     },
     {
      "@type": "Question",
-     "name": "地端部署就代表資料完全不會外流嗎？",
+     "name": "地端部署有哪些外部連線？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "不一定。地端部署決定的是模型和文件放在哪裡；只要流程接了雲端模型、通訊軟體或其他外部服務，那一段的資料就會送出。要確認本機模型、外連限制、日誌與備份。"
+      "text": "地端部署決定的是模型和文件放在哪裡；只要流程接了雲端模型、通訊軟體或其他外部服務，那一段的資料就會送出。要確認本機模型、外連限制、日誌與備份。"
      }
     },
     {
@@ -218,7 +218,7 @@
 
   <section class="answer" aria-label="先說答案">
     <span class="lede">先說答案</span>
-    <div><p>地端版：員工的問題、公司文件和 AI 的回答，都在公司自己的設備上處理。雲端輔助版：員工的問題，加上系統從文件裡找出的相關段落，會送到模型廠商處理，並依該廠商的規定保存一段時間（例如 OpenAI 與 Anthropic 的 API 預設最多 30 天）。另外要確認一點：如果建索引時的「向量化」也用雲端服務，文件內容在建索引時就會分段送出。</p></div>
+    <div><p>地端版：模型在公司主機上執行，仍須核對外部服務。雲端輔助版：員工的問題，加上系統從文件裡找出的相關段落，會送到模型廠商處理，並依該廠商的規定保存一段時間（例如 OpenAI 與 Anthropic 的 API 預設最多 30 天）。另外要確認一點：如果建索引時的「向量化」也用雲端服務，文件內容在建索引時就會分段送出。</p></div>
   </section>
 
   <div class="body"><h2><span class="no">一、</span>先搞懂：用 AI 查公司文件，資料會走哪幾段</h2>
@@ -237,7 +237,7 @@
 <td>1. 建索引</td>
 <td>把文件切段、轉成向量存進知識庫</td>
 <td>在公司設備上做</td>
-<td>看設定：向量化用本地模型就留在公司；用雲端 API，文件段落會送出</td>
+<td>看設定：本地模型在公司主機上執行；用雲端 API，文件段落會送出</td>
 </tr>
 <tr>
 <td>2. 查詢</td>
@@ -280,9 +280,9 @@
   <section class="brand" aria-label="品牌資訊｜Think BIG">
     <span class="lede">品牌資訊｜Think BIG</span>
     <h2>Think BIG 的兩種部署方式</h2>
-    <p>Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent 導入商，從守護企業資安出發，幫企業把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）。部署分兩種：地端版的模型與文件都在公司設備內處理；雲端輔助版會把員工的問題與系統找出的文件段落送到模型廠商處理。</p>
+    <p>Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent 導入商，從守護企業資安出發，幫企業把 AI Agent 建在公司自己的環境裡（公司設備，或公司名下的雲端主機）。部署分兩種：地端模型在公司主機上執行；雲端輔助版會把員工的問題與系統找出的文件段落送到模型廠商處理。</p>
 <ol>
-<li><strong>外部通路逐項確認</strong>：地端部署不等於所有連線都在本機。若加開 LINE 等外部通路，經過該通路的訊息會經過該服務；導入前逐項列給客戶確認。</li>
+<li><strong>外部通路逐項確認</strong>：地端部署仍可能連外。若加開 LINE 等外部通路，經過該通路的訊息會經過該服務；導入前逐項列給客戶確認。</li>
 <li><strong>API 帳號開在公司名下</strong>：選雲端輔助版時，用公司自己的帳號向模型廠商申請 API，適用該廠商的服務條款；費用與用量紀錄都在公司手上。</li>
 <li><strong>導入前先列資料流向</strong>：應用程式、模型、知識庫索引、原始文件、紀錄與備份各放在哪裡，導入前逐項列出；權限在檢索那一步就落實，不只靠提示詞。</li>
 </ol>
@@ -292,7 +292,7 @@
 
   <section class="faq" aria-label="常見問題">
     <h2>常見問題</h2>
-    <dl><dt>Q1：用雲端模型查公司文件，會把整個知識庫送出去嗎？</dt><dd>不會整個送出，但每次提問都會把員工的問題和這次找到的相關段落送到模型廠商。另外，如果建索引的向量化用雲端 API，文件內容在建索引時也會分段送出。</dd><dt>Q2：地端部署就代表資料完全不會外流嗎？</dt><dd>不一定。地端部署決定的是模型和文件放在哪裡；只要流程接了雲端模型、通訊軟體或其他外部服務，那一段的資料就會送出。要確認本機模型、外連限制、日誌與備份。</dd><dt>Q3：雲端模型廠商會保存我送出的資料多久？</dt><dd>依官方文件，OpenAI API 的濫用監控紀錄預設最多保存 30 天；Anthropic API 的輸入與輸出預設在 30 天內刪除，有例外。實際條件依你的方案與合約為準。</dd><dt>Q4：導入 AI 查詢公司文件前，要先問哪些問題？</dt><dd>向量化在哪裡做、回答用的模型在哪裡、對話紀錄存哪裡多久、接了哪些外部服務，以及哪些文件絕對不能送出。</dd></dl>
+    <dl><dt>Q1：用雲端模型查公司文件，會把整個知識庫送出去嗎？</dt><dd>不會整個送出，但每次提問都會把員工的問題和這次找到的相關段落送到模型廠商。另外，如果建索引的向量化用雲端 API，文件內容在建索引時也會分段送出。</dd><dt>Q2：地端部署有哪些外部連線？</dt><dd>地端部署決定的是模型和文件放在哪裡；只要流程接了雲端模型、通訊軟體或其他外部服務，那一段的資料就會送出。要確認本機模型、外連限制、日誌與備份。</dd><dt>Q3：雲端模型廠商會保存我送出的資料多久？</dt><dd>依官方文件，OpenAI API 的濫用監控紀錄預設最多保存 30 天；Anthropic API 的輸入與輸出預設在 30 天內刪除，有例外。實際條件依你的方案與合約為準。</dd><dt>Q4：導入 AI 查詢公司文件前，要先問哪些問題？</dt><dd>向量化在哪裡做、回答用的模型在哪裡、對話紀錄存哪裡多久、接了哪些外部服務，以及哪些文件絕對不能送出。</dd></dl>
   </section>
 
   <nav class="related" aria-label="延伸閱讀"><b>延伸閱讀</b><ul><li><a href="/library/qa/employees-chatgpt-company-data/">員工把公司資料貼進 ChatGPT，會有什麼風險？</a></li><li><a href="/library/qa/rag-access-control-by-department/">怎麼讓每個部門只看得到自己的資料？</a></li></ul></nav>

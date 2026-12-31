@@ -108,7 +108,7 @@
      "name": "Should a company ban ChatGPT outright?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "A ban alone tends not to hold. It works better to name approved tools and accounts, classify data into public, internal, confidential, personal and sensitive personal data with clear rules for each, and give confidential data an alternative that stays inside the company."
+      "text": "A ban alone tends not to hold. It works better to name approved tools and accounts, classify data into public, internal, confidential, personal and sensitive personal data with clear rules for each, and give confidential data an approved alternative."
      }
     },
     {
@@ -294,7 +294,7 @@
 <tr>
 <td>Confidential</td>
 <td>Quotes, contracts, formulas, drawings, financials</td>
-<td>Not sent to outside AI services; use a local model on company hardware</td>
+<td>Check approved tools and connections</td>
 </tr>
 <tr>
 <td>Personal data</td>
@@ -308,7 +308,7 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>3. Give confidential data a usable alternative.</strong> A rule that only says "don't" pushes people to workarounds. A tool that keeps data inside the company, such as a local model on company hardware, makes the rule hold.</p>
+<p><strong>3. Give confidential data a usable alternative.</strong> A rule that only says "don't" pushes people to workarounds. A tool that has an approved data path, such as a local model on company hardware, makes the rule hold.</p>
 <p>Finally, explain the why. Often it is not malicious; people simply do not know where the text goes.</p></div></article></div><a class="next" href="#p4">→ Continue on page 4</a></section><section class="paper-leaf" id="p4"><header class="paper-meta"><strong>Questions & Answers</strong><time></time><b>Page 4 / 4</b></header><div class="paper-copy"><article data-paper-fragment="" class="wrap"><div data-paper-fragment="" class="body"><h2><span class="no">4. </span>A company AI policy template: eight lines to adapt</h2>
 <p>New Zealand’s government guide for small businesses suggests that an AI policy cover approved tools, information that must not be entered, human review and how AI outputs are recorded. We turned those points, plus what we consider necessary, into one page. Replace the brackets and have your legal or data protection contact read it.</p>
 <ol>
@@ -336,7 +336,7 @@
     <p>Think BIG (Think BIG Make it Real CO., LTD.) is an enterprise AI Agent deployment provider headquartered in Taiwan. Starting from protecting company data, we build AI Agents inside the client's own environment (company hardware, or a cloud server under the company's account). There are two deployment options: with the on-premises version, models and documents are processed on company hardware; with the cloud-assisted version, employees' questions and the document passages the system retrieves are sent to the model provider for processing.</p>
 <ol>
 <li><strong>Map the data flow before building</strong>: which data enters the AI, where it is stored, and whether anything leaves the company, listed item by item for the client to confirm.</li>
-<li><strong>Decide which data may leave first</strong>: before building, we use the company's data classification to confirm which data must stay in the on-premises version and which may be processed with the cloud-assisted version; the cloud-assisted version is subject to the model provider's terms.</li>
+<li><strong>Decide which data may leave first</strong>: before building, we use the company's data classification to confirm which data has handling restrictions and which may be processed with the cloud-assisted version; the cloud-assisted version is subject to the model provider's terms.</li>
 <li><strong>Pre-delivery security review</strong>: before each system is delivered, its code and configuration go through a security review; if it does not pass, it is not delivered. No one can promise perfect security; what we do is review, one gate at a time.</li>
 </ol>
     <p class="brand-src">The actual scope of Think BIG&#x27;s services follows what both parties confirm.</p>
@@ -344,10 +344,10 @@
 
   <section class="faq" aria-label="FAQ">
     <h2>FAQ</h2>
-    <dl><dt>Q1: If employees use ChatGPT for company data, will it be used for training?</dt><dd>It depends on the plan. On ChatGPT personal accounts, &quot;Improve the model for everyone&quot; is on by default and the user can turn it off. ChatGPT Business, Enterprise and other managed workspaces are not used for training by default, per OpenAI. OpenAI API data has not been used for training by default since March 1, 2023.</dd><dt>Q2: If training is off, is the data safe?</dt><dd>Not entirely. No training is not the same as no retention: OpenAI API abuse monitoring logs are kept up to 30 days by default, and ChatGPT Temporary Chats may be kept up to 30 days. For truly confidential data, ask whether it may leave the company at all.</dd><dt>Q3: Should a company ban ChatGPT outright?</dt><dd>A ban alone tends not to hold. It works better to name approved tools and accounts, classify data into public, internal, confidential, personal and sensitive personal data with clear rules for each, and give confidential data an alternative that stays inside the company.</dd><dt>Q4: Does pasting customer data into AI violate Taiwan&#x27;s Personal Data Protection Act?</dt><dd>It can, depending on the data and the purpose. Article 5 says collection, processing, and use of personal data must not exceed what the specific purpose requires, and Article 20 says non-government entities must use personal data within the necessary scope of the specific purpose of collection. If pasting data into AI serves a purpose beyond the one it was collected for, that may be a problem. Confirm the use fits the collection purpose, and de-identify where possible.</dd><dt>Q5: What should we do if someone already pasted confidential data?</dt><dd>Stop and tell the responsible person. Record what was pasted, when, and which account was used, then delete the chat. Change any password or key it contained. If personal data was involved, ask your legal contact whether Article 12 of the PDPA requires you to notify the people affected; the Executive Yuan sets the effective date of the amended text.</dd></dl>
+    <dl><dt>Q1: If employees use ChatGPT for company data, will it be used for training?</dt><dd>It depends on the plan. On ChatGPT personal accounts, &quot;Improve the model for everyone&quot; is on by default and the user can turn it off. ChatGPT Business, Enterprise and other managed workspaces are not used for training by default, per OpenAI. OpenAI API data has not been used for training by default since March 1, 2023.</dd><dt>Q2: If training is off, is the data safe?</dt><dd>Not entirely. No training is not the same as no retention: OpenAI API abuse monitoring logs are kept up to 30 days by default, and ChatGPT Temporary Chats may be kept up to 30 days. For truly confidential data, ask whether it may leave the company at all.</dd><dt>Q3: Should a company ban ChatGPT outright?</dt><dd>A ban alone tends not to hold. It works better to name approved tools and accounts, classify data into public, internal, confidential, personal and sensitive personal data with clear rules for each, and give confidential data an approved alternative.</dd><dt>Q4: Does pasting customer data into AI violate Taiwan&#x27;s Personal Data Protection Act?</dt><dd>It can, depending on the data and the purpose. Article 5 says collection, processing, and use of personal data must not exceed what the specific purpose requires, and Article 20 says non-government entities must use personal data within the necessary scope of the specific purpose of collection. If pasting data into AI serves a purpose beyond the one it was collected for, that may be a problem. Confirm the use fits the collection purpose, and de-identify where possible.</dd><dt>Q5: What should we do if someone already pasted confidential data?</dt><dd>Stop and tell the responsible person. Record what was pasted, when, and which account was used, then delete the chat. Change any password or key it contained. If personal data was involved, ask your legal contact whether Article 12 of the PDPA requires you to notify the people affected; the Executive Yuan sets the effective date of the amended text.</dd></dl>
   </section>
 
-  <nav class="related" aria-label="Related reading"><b>Related</b><ul><li><a href="/en/qa/rag-data-flow-cloud-vs-local/">When AI Searches Company Documents, Where Does the Data Go in Cloud vs. On-Premises Setups?</a></li><li><a href="/en/qa/ai-api-key-leak/">What Happens If an AI API Key Leaks, and How Should a Company Store It?</a></li><li><a href="/en/qa/offline-local-llm-updates/">Can a Local LLM Work Offline, and How Do You Update Models and Software in an Air-Gapped Environment?</a></li><li><a href="/en/qa/who-checks-ai-work/">Who Should Check Work Done by AI?</a></li></ul></nav>
+  <nav class="related" aria-label="Related reading"><b>Related</b><ul><li><a href="/en/qa/rag-data-flow-cloud-vs-local/">When AI Searches Company Documents, Where Does the Data Go in Cloud vs. On-Premises Setups?</a></li><li><a href="/en/qa/ai-api-key-leak/">What Happens If an AI API Key Leaks, and How Should a Company Store It?</a></li><li><a href="/en/qa/offline-local-llm-updates/">How Do You Check Local LLM Connections and Update an Air-Gapped System?</a></li><li><a href="/en/qa/who-checks-ai-work/">Who Should Check Work Done by AI?</a></li></ul></nav>
 
   <div class="sources">
     <span class="lede">Sources (checked 2026-12-24; Executive Yuan page checked 2026-10-19)</span>

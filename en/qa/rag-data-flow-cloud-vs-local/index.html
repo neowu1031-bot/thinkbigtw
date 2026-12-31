@@ -81,7 +81,7 @@
      "name": "When AI Searches Company Documents, Where Does the Data Go in Cloud vs. On-Premises Setups?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "On-premises: employees' questions, company documents, and the AI's answers are all processed on the company's own hardware. Cloud-assisted: the employee's question, plus the document passages the system retrieves, are sent to the model provider and retained for a period under the provider's rules (for example, up to 30 days by default for the OpenAI and Anthropic APIs). One more check: if the embedding step used for indexing also runs on a cloud service, document content is sent out in chunks when the index is built."
+      "text": "On-premises: the model runs on company hardware. Check each integration. Cloud-assisted: the employee's question, plus the document passages the system retrieves, are sent to the model provider and retained for a period under the provider's rules (for example, up to 30 days by default for the OpenAI and Anthropic APIs). One more check: if the embedding step used for indexing also runs on a cloud service, document content is sent out in chunks when the index is built."
      }
     },
     {
@@ -94,10 +94,10 @@
     },
     {
      "@type": "Question",
-     "name": "Does on-premises deployment mean no data ever leaves?",
+     "name": "Which services can send data out in an on-premises setup?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Not necessarily. On-premises decides where the model and documents sit. If the workflow connects to a cloud model, messaging app, or other external service, that part of the data goes out. Check the local model, outbound restrictions, logs, and backups."
+      "text": "On-premises decides where the model and documents sit. If the workflow connects to a cloud model, messaging app, or other external service, that part of the data goes out. Check the local model, outbound restrictions, logs, and backups."
      }
     },
     {
@@ -113,7 +113,7 @@
      "name": "What should we ask before letting AI search company documents?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Where embedding happens, where the answering model runs, where logs are kept and for how long, which external services are connected, and which documents must never leave the company."
+      "text": "Where embedding happens, where the answering model runs, where logs are kept and for how long, which external services are connected, and which documents have handling restrictions."
      }
     }
    ]
@@ -212,7 +212,7 @@
 
   <section class="answer" aria-label="The short answer">
     <span class="lede">The short answer</span>
-    <div><p>On-premises: employees' questions, company documents, and the AI's answers are all processed on the company's own hardware. Cloud-assisted: the employee's question, plus the document passages the system retrieves, are sent to the model provider and retained for a period under the provider's rules (for example, up to 30 days by default for the OpenAI and Anthropic APIs). One more check: if the embedding step used for indexing also runs on a cloud service, document content is sent out in chunks when the index is built.</p></div>
+    <div><p>On-premises: the model runs on company hardware. Check each integration. Cloud-assisted: the employee's question, plus the document passages the system retrieves, are sent to the model provider and retained for a period under the provider's rules (for example, up to 30 days by default for the OpenAI and Anthropic APIs). One more check: if the embedding step used for indexing also runs on a cloud service, document content is sent out in chunks when the index is built.</p></div>
   </section>
 
   <div class="body"><h2><span class="no">1. </span>The four stages data passes through</h2>
@@ -231,7 +231,7 @@
 <td>1. Indexing</td>
 <td>Documents are split and converted to vectors in a knowledge base</td>
 <td>On company hardware</td>
-<td>Depends: a local embedding model keeps it in-house; a cloud embedding API sends the passages out</td>
+<td>Depends: a local embedding model runs on company hardware; a cloud embedding API sends the passages out</td>
 </tr>
 <tr>
 <td>2. Retrieval</td>
@@ -260,14 +260,14 @@
 <li><strong>OpenAI API</strong>: since March 1, 2023, API data is not used for training by default. Abuse monitoring logs, which may include prompts and responses, are retained up to 30 days by default. Eligible customers can apply for Zero Data Retention, subject to OpenAI's prior approval.</li>
 <li><strong>Anthropic API</strong>: inputs and outputs are deleted within 30 days of receipt or generation by default. Exceptions include customer-controlled storage (such as the Files API), separate agreements, Usage Policy enforcement, and legal requirements.</li>
 </ul>
-<p>So the cloud-assisted version means two things: data leaves the company, and it stays on someone else's servers for a while. If a policy says a document must never leave the company, it belongs only in the on-premises knowledge base.</p>
+<p>So the cloud-assisted version means two things: data leaves the company, and it stays on someone else's servers for a while. Check the entire workflow against the document policy before indexing.</p>
 <h2><span class="no">3. </span>Five questions to ask before you start</h2>
 <ol>
 <li><strong>Where does embedding happen?</strong> A local model or a cloud API? With a cloud API, document content leaves when the index is built.</li>
 <li><strong>Where is the answering model?</strong> Local or a cloud provider? Under whose account?</li>
 <li><strong>Where are chat logs and system logs kept, and for how long?</strong> Who can see them?</li>
 <li><strong>What other external services are connected?</strong> LINE, email, cloud storage: messages through any of these pass through that service.</li>
-<li><strong>Which documents must never leave?</strong> List them and confirm they only go into the on-premises knowledge base.</li>
+<li><strong>Which documents have restrictions?</strong> List them and confirm they only go into the on-premises knowledge base.</li>
 </ol>
 <p>If all five have clear answers, the data flow is understood. Any question without an answer is where to dig further.</p></div>
 
@@ -286,7 +286,7 @@
 
   <section class="faq" aria-label="FAQ">
     <h2>FAQ</h2>
-    <dl><dt>Q1: Does using a cloud model to search company documents send the whole knowledge base?</dt><dd>No, but each question sends the employee&#x27;s question and the passages retrieved for it to the model provider. If the indexing step uses a cloud embedding API, document content is also sent in chunks when the index is built.</dd><dt>Q2: Does on-premises deployment mean no data ever leaves?</dt><dd>Not necessarily. On-premises decides where the model and documents sit. If the workflow connects to a cloud model, messaging app, or other external service, that part of the data goes out. Check the local model, outbound restrictions, logs, and backups.</dd><dt>Q3: How long do cloud model providers keep the data I send?</dt><dd>Per official documentation, OpenAI API abuse monitoring logs are kept up to 30 days by default; Anthropic API inputs and outputs are deleted within 30 days by default, with exceptions. Actual terms depend on your plan and contract.</dd><dt>Q4: What should we ask before letting AI search company documents?</dt><dd>Where embedding happens, where the answering model runs, where logs are kept and for how long, which external services are connected, and which documents must never leave the company.</dd></dl>
+    <dl><dt>Q1: Does using a cloud model to search company documents send the whole knowledge base?</dt><dd>No, but each question sends the employee&#x27;s question and the passages retrieved for it to the model provider. If the indexing step uses a cloud embedding API, document content is also sent in chunks when the index is built.</dd><dt>Q2: Which services can send data out in an on-premises setup?</dt><dd>On-premises decides where the model and documents sit. If the workflow connects to a cloud model, messaging app, or other external service, that part of the data goes out. Check the local model, outbound restrictions, logs, and backups.</dd><dt>Q3: How long do cloud model providers keep the data I send?</dt><dd>Per official documentation, OpenAI API abuse monitoring logs are kept up to 30 days by default; Anthropic API inputs and outputs are deleted within 30 days by default, with exceptions. Actual terms depend on your plan and contract.</dd><dt>Q4: What should we ask before letting AI search company documents?</dt><dd>Where embedding happens, where the answering model runs, where logs are kept and for how long, which external services are connected, and which documents have handling restrictions.</dd></dl>
   </section>
 
   <nav class="related" aria-label="Related reading"><b>Related</b><ul><li><a href="/en/qa/employees-chatgpt-company-data/">What Are the Risks When Employees Paste Company Data into ChatGPT, and How Should a Company Manage It?</a></li><li><a href="/en/qa/rag-access-control-by-department/">When AI Searches Company Documents, How Do You Make Sure Each Department Sees Only Its Own Data?</a></li></ul></nav>

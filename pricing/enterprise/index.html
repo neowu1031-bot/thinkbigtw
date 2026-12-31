@@ -255,7 +255,7 @@ table.cmp tbody th{background:var(--gray);font-family:var(--mono);font-size:11px
 <legend>1. 資料政策是否允許公司雲端處理？</legend>
 <div class="opts">
 <label><input name="q1" type="radio" value="cloud"/> 可以（→ 雲端輔助版）</label>
-<label><input name="q1" type="radio" value="local"/> 不行，要留在公司內（→ 地端版）</label>
+<label><input name="q1" type="radio" value="local"/> 需評估公司主機（→ 地端版）</label>
 </div>
 </fieldset>
 <fieldset>
@@ -302,7 +302,7 @@ table.cmp tbody th{background:var(--gray);font-family:var(--mono);font-size:11px
 <h3>地端版</h3>
 <p class="define">以企業指定設備部署本機模型與 AI Agent，依資料政策配置存取範圍。外部串接、日誌及備份另行確認，落實資料主權與運作邊界。</p>
 <ul>
-<li>本地部署，模型與資料留在公司自己的機器</li>
+<li>本地部署，模型在公司主機上執行</li>
 <li>異動前備份可回滾、依合約持續維護與技術支援</li>
 <li>導入流程：需求訪談 → 報價 → 合約 → 部署</li>
 <li>支援期與 SLA：依合約</li>
@@ -330,7 +330,7 @@ table.cmp tbody th{background:var(--gray);font-family:var(--mono);font-size:11px
 </tr>
 </thead>
 <tbody>
-<tr><th scope="row">給誰</th><td>允許經核准雲端服務的企業</td><td>資料不能出公司的企業</td></tr>
+<tr><th scope="row">給誰</th><td>允許經核准雲端服務的企業</td><td>自備主機的企業</td></tr>
 <tr><th scope="row">交付</th><td>雲端 API 部署，訪談 → 報價 → 合約</td><td>本地大模型部署，訪談 → 報價 → 合約</td></tr>
 <tr><th scope="row">AI Agent 組合／技能數</th><td>依訪談</td><td>依訪談</td></tr>
 <tr><th scope="row">支援期／SLA</th><td>依合約</td><td>依合約</td></tr>
@@ -369,7 +369,7 @@ table.cmp tbody th{background:var(--gray);font-family:var(--mono);font-size:11px
   form.addEventListener('change',function(){
     var q1=v('q1'),q2=v('q2'),q3=v('q3');
     if(q3==='yes'){out.innerHTML='個人使用需求：參閱 <a href="/pricing/personal/#tier3">個人方案 3｜年約 · 雙 Agent</a>。企業資料與協作需求另依企業條件評估。';return;}
-    if(q1==='local'){out.innerHTML='資料要留在公司內：<a href="#tier2">地端版</a>。用 LINE 預約需求訪談，我們依訪談報價。';return;}
+    if(q1==='local'){out.innerHTML='評估公司主機：<a href="#tier2">地端版</a>。用 LINE 預約需求訪談，我們依訪談報價。';return;}
     if(q1==='cloud'){
       if(q2==='local'){out.innerHTML='允許雲端處理並可評估地端建置：參閱 <a href="#tier1">雲端輔助版</a>，訪談時一併確認地端版配置。';return;}
       out.innerHTML='優先評估既有雲端服務：<a href="#tier1">雲端輔助版</a>。用 LINE 預約需求訪談。';return;

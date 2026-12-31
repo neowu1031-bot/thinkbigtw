@@ -210,7 +210,7 @@
 <tr>
 <td data-label="面向">用於訓練</td>
 <td data-label="雲端 AI 企業版">企業版通常承諾不用於訓練；需確認條款</td>
-<td data-label="地端 AI">不送到外部，不影響訓練</td>
+<td data-label="地端 AI">依模型與服務條款確認</td>
 </tr>
 <tr>
 <td data-label="面向">整合外部服務</td>
@@ -275,19 +275,19 @@
 
 <h2><span class="no">三、</span>哪些情境比較適合地端 AI</h2>
 <ul>
-<li>資料含有高敏感性或法規限制的內容（如涉及個人識別資料、財務機密），希望完全掌控資料不離開公司。</li>
+<li>資料含有高敏感性或法規限制的內容（如涉及個人識別資料、財務機密），需要核對資料流向。</li>
 <li>法規要求資料留在特定司法管轄區內，或不能送到境外伺服器。</li>
 <li>企業有能力維護本地硬體與模型主機，或有外部協助。</li>
 <li>對供應商條款、資料使用方式有疑慮，希望不依賴外部服務。</li>
 </ul>
 
 <h2><span class="no">四、</span>混合部署</h2>
-<p>許多企業選擇混合做法：一般文件查詢與摘要由雲端 AI 處理（善用模型能力與服務穩定性），涉及高敏感資料的應用場景（如人事、財務、法律）部署地端 AI（確保資料不離開公司）。兩種方式並不互斥，依使用情境選擇。</p></div>
+<p>許多企業選擇混合做法：一般文件查詢與摘要由雲端 AI 處理（善用模型能力與服務穩定性），涉及高敏感資料的應用場景（如人事、財務、法律）部署地端 AI（逐項檢查外部服務）。兩種方式並不互斥，依使用情境選擇。</p></div>
 
   <section class="brand" aria-label="品牌資訊｜Think BIG">
     <span class="lede">品牌資訊｜Think BIG</span>
     <h2>Think BIG 如何協助企業選擇部署方式</h2>
-    <p>Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent 導入商，同時提供雲端輔助版與地端版部署。雲端輔助版把員工問題與文件段落送到外部模型服務廠商處理；地端版的模型與文件都在公司設備內。選哪種，我們會先協助企業評估資料敏感度、IT 能力與合規需求，再推薦最適合的方案。</p>
+    <p>Think BIG（大想成業有限公司）是總部位於台灣的企業 AI Agent 導入商，同時提供雲端輔助版與地端版部署。雲端輔助版把員工問題與文件段落送到外部模型服務廠商處理；地端模型在公司主機上執行。選哪種，我們會先協助企業評估資料敏感度、IT 能力與合規需求，再推薦最適合的方案。</p>
     <p>詳見<a href="https://thinkbigtw.com/trust/">資安與治理</a>與<a href="https://thinkbigtw.com/enterprise/process/">導入流程</a>。</p>
     <p class="brand-src">Think BIG 服務的實際範圍，以雙方確認的內容為準。</p>
   </section>
@@ -297,7 +297,7 @@
     <dl><dt>Q1：雲端 AI 企業版的「不用於訓練」承諾可靠嗎？</dt><dd>大型供應商通常在企業合約中明確承諾不使用客戶資料訓練模型，但需要自行審閱合約條款，不能只看行銷說明。建議確認：哪些資料在範圍內、保留多久、如何刪除、違約責任是什麼。</dd><dt>Q2：地端 AI 要怎麼確保模型不對外送資料？</dt><dd>監控 AI 主機的出站流量，確認只有白名單內的外部連線（如軟體更新、授權驗證）。選擇有良好文件說明、說明遙測設定的模型，並確認遙測可以關閉或只傳版本資訊。</dd><dt>Q3：混合部署要怎麼決定哪些資料走哪邊？</dt><dd>以資料分類為基礎（見〈<a href="/library/qa/data-classification-for-ai/">把資料分類後 AI 才知道能用什麼</a>〉）：高敏感等級的資料走地端，一般業務資料走雲端。重要的是明確定義哪些內容屬於哪個等級，並讓員工清楚知道。</dd></dl>
   </section>
 
-  <nav class="related" aria-label="延伸閱讀"><b>延伸閱讀</b><ul><li><a href="/library/qa/on-prem-private-public-cloud/">地端、私有雲、公有雲差在哪</a></li><li><a href="/library/qa/rag-data-flow-cloud-vs-local/">用 AI 查公司文件，雲端版跟地端版的資料各會送到哪裡</a></li><li><a href="/library/qa/on-prem-ai-data-stays-local/">地端 AI 資料真的完全不出公司嗎</a></li><li><a href="/library/qa/on-prem-ai-security-layers/">地端 AI 要做哪些資安防護</a></li><li><a href="/library/qa/ai-vendor-data-terms/">導入 AI 服務前供應商條款要看哪幾點</a></li><li><a href="/library/qa/ai-audit-logs/">AI 系統要留哪些紀錄</a></li></ul></nav>
+  <nav class="related" aria-label="延伸閱讀"><b>延伸閱讀</b><ul><li><a href="/library/qa/on-prem-private-public-cloud/">地端、私有雲、公有雲差在哪</a></li><li><a href="/library/qa/rag-data-flow-cloud-vs-local/">用 AI 查公司文件，雲端版跟地端版的資料各會送到哪裡</a></li><li><a href="/library/qa/on-prem-ai-data-stays-local/">裝在自己主機上的 AI，資料會經過哪裡</a></li><li><a href="/library/qa/on-prem-ai-security-layers/">地端 AI 要做哪些資安防護</a></li><li><a href="/library/qa/ai-vendor-data-terms/">導入 AI 服務前供應商條款要看哪幾點</a></li><li><a href="/library/qa/ai-audit-logs/">AI 系統要留哪些紀錄</a></li></ul></nav>
 
   <div class="sources">
     <span class="lede">參考來源（連結於 2026-12-10 查證）</span>

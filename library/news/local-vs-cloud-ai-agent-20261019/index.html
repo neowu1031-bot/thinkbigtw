@@ -11,22 +11,22 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>為什麼有人把 AI Agent 放在自己的電腦，而不是雲端？——地端與雲端怎麼選，先問資料能不能出門 | Think BIG NEWS</title>
-<meta name="description" content="把 AI Agent 放在公司自己的電腦（地端），多半是因為資料不能或不該離開公司；放在雲端則是上線快、不用顧硬體。本文整理公部門指引、個資法與雲端廠商條款怎麼看這件事，以及我們實際部署地端與雲端 AI Agent 時學到的取捨。">
+<title>為什麼有人把 AI Agent 放在自己的電腦，而不是雲端？——地端與雲端怎麼選，先問資料會送到哪裡 | Think BIG NEWS</title>
+<meta name="description" content="把 AI Agent 放在公司自己的電腦（地端），多半是因為資料處理受限制；放在雲端則是上線快、不用顧硬體。本文整理公部門指引、個資法與雲端廠商條款怎麼看這件事，以及我們實際部署地端與雲端 AI Agent 時學到的取捨。">
 
 
 
 
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://thinkbigtw.com/library/news/local-vs-cloud-ai-agent-20261019/">
-<meta property="og:title" content="為什麼有人把 AI Agent 放在自己的電腦而不是雲端？地端 vs 雲端，先問資料能不能出門 | Think BIG NEWS">
-<meta property="og:description" content="地端讓模型與文件在公司設備內處理；雲端上線快、免顧硬體，但問題和文件段落會送到模型廠商。公部門指引、個資法、廠商條款怎麼看？第一手部署心得六點。">
+<meta property="og:title" content="為什麼有人把 AI Agent 放在自己的電腦而不是雲端？地端 vs 雲端，先問資料會送到哪裡 | Think BIG NEWS">
+<meta property="og:description" content="地端讓模型在公司主機上執行；雲端上線快、免顧硬體，但問題和文件段落會送到模型廠商。公部門指引、個資法、廠商條款怎麼看？第一手部署心得六點。">
 <meta property="og:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
 <meta property="og:site_name" content="Think BIG!">
 <meta property="og:locale" content="zh_TW">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="AI Agent 地端 vs 雲端——先問資料能不能出門 | Think BIG NEWS">
-<meta name="twitter:description" content="地端讓模型與文件在公司設備內處理；雲端上線快但資料會送出。第一手心得六點。">
+<meta name="twitter:title" content="AI Agent 地端 vs 雲端——先問資料會送到哪裡 | Think BIG NEWS">
+<meta name="twitter:description" content="地端讓模型在公司主機上執行；雲端上線快但資料會送出。第一手心得六點。">
 <meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
 <script type="application/ld+json">
 {
@@ -35,9 +35,9 @@
     {
       "@type": "Article",
       "@id": "https://thinkbigtw.com/library/news/local-vs-cloud-ai-agent-20261019/#article",
-      "headline": "為什麼有人把 AI Agent 放在自己的電腦，而不是雲端？——地端與雲端怎麼選，先問資料能不能出門",
-      "description": "把 AI Agent 放在公司自己的電腦（地端），多半是因為資料不能或不該離開公司；放在雲端則是上線快、不用顧硬體。本文整理公部門指引、個資法與雲端廠商條款怎麼看這件事，以及我們實際部署地端與雲端 AI Agent 時學到的取捨。",
-      "keywords": "AI Agent 地端部署, 本機 AI Agent, 地端 vs 雲端 AI, 企業本地大模型, 資料不出公司, 雲端 AI 資料外流, 生成式 AI 參考指引 地端, 個資法 國際傳輸 AI, 本地大模型 成本, AI Agent 資安",
+      "headline": "為什麼有人把 AI Agent 放在自己的電腦，而不是雲端？——地端與雲端怎麼選，先問資料會送到哪裡",
+      "description": "把 AI Agent 放在公司自己的電腦（地端），多半是因為資料處理受限制；放在雲端則是上線快、不用顧硬體。本文整理公部門指引、個資法與雲端廠商條款怎麼看這件事，以及我們實際部署地端與雲端 AI Agent 時學到的取捨。",
+      "keywords": "AI Agent 地端部署, 本機 AI Agent, 地端 vs 雲端 AI, 企業本地大模型, 資料流向, 雲端 AI 資料外流, 生成式 AI 參考指引 地端, 個資法 國際傳輸 AI, 本地大模型 成本, AI Agent 資安",
       "author": {"@type": "Organization", "name": "Think BIG 自媒體部", "url": "https://thinkbigtw.com/"},
       "publisher": {"@type": "Organization", "@id": "https://thinkbigtw.com/#organization", "name": "大想成業有限公司", "url": "https://thinkbigtw.com/", "logo": {"@type": "ImageObject", "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"}},
       "datePublished": "2026-10-19T20:00:00+08:00",
@@ -50,9 +50,9 @@
       "@type": "FAQPage",
       "@id": "https://thinkbigtw.com/library/news/local-vs-cloud-ai-agent-20261019/#faq",
       "mainEntity": [
-        {"@type": "Question", "name": "為什麼有些公司要把 AI Agent 放在自己的電腦上？", "acceptedAnswer": {"@type": "Answer", "text": "最常見的原因是資料不能或不該離開公司，例如客戶合約有保密條款、資料含個人資料，或產業主管機關有規範。地端部署讓模型與文件在公司設備內處理，問答不經過外部模型廠商。"}},
-        {"@type": "Question", "name": "AI Agent 放地端和放雲端，差在哪裡？", "acceptedAnswer": {"@type": "Answer", "text": "差在資料走到哪裡。地端是在公司自己的設備上處理；雲端是把問題與相關文件段落送到模型廠商處理。雲端上線快、不用管硬體；地端要有人維護，模型能力也受硬體限制。"}},
-        {"@type": "Question", "name": "裝在本機，資料就完全不會外流嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不一定。自動更新、錯誤回報、遠端維護，或接上 LINE 等外部聊天通路，都可能讓資料經過外部服務。要做到資料不外流，除了模型放本機，還要一起核對日誌、備份與所有外部串接。"}},
+        {"@type": "Question", "name": "為什麼有些公司要把 AI Agent 放在自己的電腦上？", "acceptedAnswer": {"@type": "Answer", "text": "最常見的原因是資料處理受限制，例如客戶合約有保密條款、資料含個人資料，或產業主管機關有規範。地端部署讓模型在公司主機上執行。"}},
+        {"@type": "Question", "name": "AI Agent 放地端和放雲端，差在哪裡？", "acceptedAnswer": {"@type": "Answer", "text": "差在資料走到哪裡。地端模型在公司主機上執行；雲端是把問題與相關文件段落送到模型廠商處理。雲端上線快、不用管硬體；地端要有人維護，模型能力也受硬體限制。"}},
+        {"@type": "Question", "name": "裝在本機，哪些服務仍會連外？", "acceptedAnswer": {"@type": "Answer", "text": "自動更新、錯誤回報、遠端維護，或接上 LINE 等外部聊天通路，都可能讓資料經過外部服務。要掌握資料去向，除了確認模型位置，還要一起核對日誌、備份與所有外部串接。"}},
         {"@type": "Question", "name": "公部門可以用地端部署的生成式 AI 處理機密資料嗎？", "acceptedAnswer": {"@type": "Answer", "text": "依國科會研擬、行政院會 2023 年 8 月 31 日聽取報告的〈行政院及所屬機關（構）使用生成式 AI 參考指引〉第四點，封閉式地端部署的生成式 AI 模型，須確認系統環境安全後，方得依機密等級分級使用。實際做法仍以各機關自訂的規範為準。"}},
         {"@type": "Question", "name": "中小企業該選地端還是雲端？", "acceptedAnswer": {"@type": "Answer", "text": "先問三個問題：資料能不能離開公司、用量大不大、有沒有人顧機器。資料敏感就選地端；想快速試用、資料敏感度低就從雲端開始；兩種資料都有，可以混合，但資料分類一定要先做。"}}
       ]
@@ -136,13 +136,13 @@
   </div>
 
   <p class="kicker">地端 vs 雲端 &middot; AI Agent 部署 &middot; 資料安全</p>
-  <h2 class="headline">為什麼有人把 AI Agent 放在自己的電腦，而不是雲端？——地端與雲端怎麼選，先問資料能不能出門</h2>
+  <h2 class="headline">為什麼有人把 AI Agent 放在自己的電腦，而不是雲端？——地端與雲端怎麼選，先問資料會送到哪裡</h2>
   <p class="byline">Think BIG 自媒體部 &nbsp;|&nbsp; 2026 年 10 月 19 日</p>
-  <p class="deck">把 AI Agent 放在自己的電腦，多半是因為資料不能離開公司。地端讓模型與文件在公司設備內處理；雲端上線快、免顧硬體，但問題和文件段落會送到模型廠商。沒有誰比較好，看用途選。</p>
+  <p class="deck">把 AI Agent 放在自己的電腦，多半是因為公司有資料處理限制。地端讓模型在公司主機上執行；雲端上線快、免顧硬體，但問題和文件段落會送到模型廠商。沒有誰比較好，看用途選。</p>
   <hr class="head-rule">
 
   <div class="body">
-    <h2><span class="no">一、</span>現象：「資料能不能出門」成了導入 AI 的第一道題</h2>
+    <h2><span class="no">一、</span>現象：「資料會送到哪裡」成了導入 AI 的第一道題</h2>
     <p class="lead">聊天機器人和 AI Agent 有一個關鍵差別：AI Agent 會<strong>自己去拿資料、自己動手做事</strong>。它可能要讀公司的報價單、翻客服紀錄、查庫存，再把結果整理成回覆或寫進系統。它碰到的資料，比一般人在聊天視窗裡打的幾句話多得多。</p>
     <p>所以企業評估 AI Agent 時，第一個問題常常不是「哪個模型最聰明」，而是「<strong>這些資料送出公司，可以嗎？</strong>」</p>
     <p>這個問題，台灣的公部門已經先回答過一次。國科會研擬、行政院會 2023 年 8 月 31 日聽取報告後函頒各機關參考的〈行政院及所屬機關（構）使用生成式 AI 參考指引〉，第四點規定：承辦人不得向生成式 AI 提供涉及公務應保密、個人及未經機關同意公開的資訊，也不得詢問可能涉及機密業務或個人資料的問題。緊接著有一句但書：<strong>封閉式地端部署的生成式 AI 模型，須確認系統環境安全後，方得依機密等級分級使用。</strong>（來源：<a href="https://www.ey.gov.tw/Page/9277F759E41CCD91/e63572a7-fb79-4c02-9ea3-b731e7c06a56" target="_blank" rel="noopener">行政院新聞稿與國科會指引附件，2023-08-31</a>）</p>
@@ -154,7 +154,7 @@
     </div></article></div><a class="paper-exit" rel="prev" href="/library/news/local-llm-gpu-check-20261005/">← 上一篇</a><a class="paper-notice" href="#p5">來源與免責 · → 轉第 5 版</a><a class="next" href="#p2">→ 轉第 2 版</a></section><section class="paper-leaf" id="p2"><header class="paper-meta"><strong>新聞</strong><time></time><b>第 2 版 / 5</b></header><div class="paper-copy"><article data-paper-fragment="" class="sheet"><div data-paper-fragment="" class="body"><h2><span class="no">二、</span>各方評價：雲端派與地端派，各自說對了什麼</h2>
     <p><strong>雲端派</strong>的理由很實際：上線快，不用買機器、不用管顯卡，最新、能力最大的模型通常先在雲端提供。對資料敏感度不高、想先試試看的團隊，雲端是最省事的起點。</p>
     <p>雲端廠商也在回應資料疑慮。以一家大型 AI 模型供應商的企業隱私說明為例：商業用戶的資料預設不會拿去訓練模型；API 的輸入與輸出可能保留最多 30 天，用於提供服務與偵測濫用，之後刪除，符合條件的用途可申請不保留。（來源：<a href="https://openai.com/enterprise-privacy/" target="_blank" rel="noopener">OpenAI Enterprise Privacy</a>）條款寫得越來越清楚，這是事實。</p>
-    <p><strong>地端派</strong>看的是另一面：條款再清楚，資料還是離開了公司，要依賴對方遵守承諾、依賴對方的系統沒出事。地端的好處是模型與文件都在公司設備內處理，問答不經過外部模型廠商；費用以設備為主，不會隨使用量每月跳動。</p>
+    <p><strong>地端派</strong>看的是另一面：條款再清楚，資料還是離開了公司，要依賴對方遵守承諾、依賴對方的系統沒出事。地端的好處是模型版本由公司選擇；費用以設備為主，不會隨使用量每月跳動。</p>
     <p>地端的代價也很明確：<strong>要有人顧</strong>（機器要 24 小時開著，停電、重開機、硬碟滿了，都要有人處理）；<strong>模型能力受硬體限制</strong>（公司的機器跑得動的模型，通常比雲端最大的模型小）；<strong>更新要自己決定</strong>（雲端廠商會替你升級，地端要自己評估、測試、換版）。</p>
     <p>兩邊其實都對。真正的問題不是「選哪一邊」，而是<strong>公司裡每一類資料，各自適合放在哪一邊。</strong></p>
 
@@ -163,7 +163,7 @@
       <h2 style="column-span:none;border-top:0;padding-top:0;margin-top:0">三、我們實際做的時候的心得</h2>
       <p>Think BIG 幫企業部署 AI Agent，地端與雲端兩種都做。以下是不具名的通用經驗：</p>
       <p><strong>1. 先畫資料流向，再談地端或雲端。</strong> 我們開工前會把六樣東西各自放在哪裡逐項列出來：應用程式、模型、知識庫索引、原始文件、對話紀錄、備份。很多人以為「裝在本機」就代表全部在本機，但只要接上 LINE 這類外部聊天通路，透過那個通路的訊息就會經過該服務。這些都要在導入前講清楚。</p>
-      <p><strong>2. 「本機」不等於「完全不連外」。</strong> 自動更新、錯誤回報、遠端維護連線，都可能讓機器對外連線。要做到資料不外流，除了模型放本機，還要一起核對日誌、備份與所有外部串接。</p>
+      <p><strong>2. 「本機」不等於「完全不連外」。</strong> 自動更新、錯誤回報、遠端維護連線，都可能讓機器對外連線。要掌握資料去向，除了確認模型位置，還要一起核對日誌、備份與所有外部串接。</p>
       <p><strong>3. 同一套工具，要確認走的是哪個模式。</strong> 前面提到，有些本機模型工具同時提供雲端模型。我們會確認實際使用的是本機模型，必要時關掉雲端功能，避免「以為在本機，其實送出去了」。</p>
       <p><strong>4. 地端最常見的坑，是「裝得起來」不等於「跑得好」。</strong> 模型沒用到顯卡、全程用 CPU 算，回答就會慢到沒人想用。這是我們在 <a href="https://thinkbigtw.com/library/news/local-llm-gpu-check-20261005/" target="_blank" rel="noopener">Think BIG NEWS 第 2 號</a>專文談過的問題。驗收時要用實測數據確認，不是看展示順不順。</p>
       <p><strong>5. 雲端最容易低估的，是 AI Agent 的用量。</strong> 聊天是一問一答；AI Agent 完成一件事，常常要來回呼叫模型好幾次，用量會跟著放大。雲端計費多半看用量，導入前要先估算，並設好用量上限與通知。</p>
@@ -176,19 +176,19 @@
     <table>
       <thead><tr><th></th><th>地端</th><th>雲端</th><th>混合</th></tr></thead>
       <tbody>
-        <tr><td>資料流向</td><td>模型與文件在公司設備內處理</td><td>問題與文件段落送到模型廠商處理</td><td>敏感資料走地端，一般資料走雲端</td></tr>
+        <tr><td>資料流向</td><td>模型在公司主機上執行</td><td>問題與文件段落送到模型廠商處理</td><td>敏感資料走地端，一般資料走雲端</td></tr>
         <tr><td>適合</td><td>合約、個資、內部機密多的公司</td><td>想快速試用、資料敏感度低的團隊</td><td>兩種資料都有，且分得清楚的公司</td></tr>
         <tr><td>主要成本</td><td>設備與維護</td><td>依用量計費</td><td>兩者都有，要管兩套</td></tr>
         <tr><td>要注意</td><td>要有人顧、模型受硬體限制</td><td>條款與模型版本會變動</td><td>資料分類一定要先做</td></tr>
       </tbody>
     </table>
-    <p>一句話收尾：<strong>先問資料能不能出門，再決定 AI Agent 住哪裡。</strong></p>
+    <p>一句話收尾：<strong>先問資料會送到哪裡，再決定 AI Agent 住哪裡。</strong></p>
 
     </div></article></div><a class="next" href="#p5">→ 轉第 5 版</a></section><section class="paper-leaf" id="p5"><header class="paper-meta"><strong>新聞</strong><time></time><b>第 5 版 / 5</b></header><div class="paper-copy"><article data-paper-fragment="" class="sheet"><div data-paper-fragment="" class="body"><section class="houseview">
       <span class="lede">編按 &middot; Think BIG 的做法：這套架構帶來什麼</span>
       <h2>地端主權，資安先行。上線前每次都過審查。</h2>
       <p><em>（以下是 Think BIG 自己的立場，與上方中立報導區隔。）</em></p>
-      <p>我們從守護企業資安出發，把 AI Agent 建在公司自己的機器上。三種方案都可以選兩種部署方式：<strong>地端版</strong>——模型與文件在你公司的機器上處理，問答不經過外部模型廠商；若加開 LINE 等外部通路，相關訊息會經過該服務，導入前逐項列給你看。<strong>雲端輔助版</strong>——用公司自己的帳號申請模型 API，問題與檢索到的文件段落會送到模型廠商處理，適合資料政策允許、想快速上線、不想管硬體的公司。</p>
+      <p>我們從守護企業資安出發，把 AI Agent 建在公司自己的機器上。三種方案都可以選兩種部署方式：<strong>地端版</strong>——模型在公司主機上執行；若加開 LINE 等外部通路，相關訊息會經過該服務，導入前逐項列給你看。<strong>雲端輔助版</strong>——用公司自己的帳號申請模型 API，問題與檢索到的文件段落會送到模型廠商處理，適合資料政策允許、想快速上線、不想管硬體的公司。</p>
       <p><strong>上線前資安審查：</strong> 每一次上線，程式與設定都先過一道資安審查，沒通過就不上線；第三方套件固定版本、金鑰不進版本庫、雲端帳號開在你公司名下。<strong>30 天內交付：</strong> 範圍談定，帳號、設備和資料備齊後 30 天內交付，驗收時間另計。地端含一年維運，雲端每月維護可選購。</p>
       <p>資安沒有人能打包票，我們做的是一道一道的審查。</p>
     </section>
@@ -197,11 +197,11 @@
       <h3>FAQ</h3>
       <dl>
         <dt>Q1：為什麼有些公司要把 AI Agent 放在自己的電腦上？</dt>
-        <dd>最常見的原因是資料不能或不該離開公司，例如客戶合約有保密條款、資料含個人資料，或產業主管機關有規範。地端部署讓模型與文件在公司設備內處理，問答不經過外部模型廠商。</dd>
+        <dd>最常見的原因是資料處理受限制，例如客戶合約有保密條款、資料含個人資料，或產業主管機關有規範。地端部署讓模型在公司主機上執行。</dd>
         <dt>Q2：AI Agent 放地端和放雲端，差在哪裡？</dt>
-        <dd>差在資料走到哪裡。地端是在公司自己的設備上處理；雲端是把問題與相關文件段落送到模型廠商處理。雲端上線快、不用管硬體；地端要有人維護，模型能力也受硬體限制。</dd>
-        <dt>Q3：裝在本機，資料就完全不會外流嗎？</dt>
-        <dd>不一定。自動更新、錯誤回報、遠端維護，或接上 LINE 等外部聊天通路，都可能讓資料經過外部服務。要做到資料不外流，除了模型放本機，還要一起核對日誌、備份與所有外部串接。</dd>
+        <dd>差在資料走到哪裡。地端模型在公司主機上執行；雲端是把問題與相關文件段落送到模型廠商處理。雲端上線快、不用管硬體；地端要有人維護，模型能力也受硬體限制。</dd>
+        <dt>Q3：裝在本機，哪些服務仍會連外？</dt>
+        <dd>自動更新、錯誤回報、遠端維護，或接上 LINE 等外部聊天通路，都可能讓資料經過外部服務。要掌握資料去向，除了確認模型位置，還要一起核對日誌、備份與所有外部串接。</dd>
         <dt>Q4：公部門可以用地端部署的生成式 AI 處理機密資料嗎？</dt>
         <dd>依國科會研擬、行政院會 2023 年 8 月 31 日聽取報告的〈行政院及所屬機關（構）使用生成式 AI 參考指引〉第四點，封閉式地端部署的生成式 AI 模型，須確認系統環境安全後，方得依機密等級分級使用。實際做法仍以各機關自訂的規範為準。</dd>
         <dt>Q5：中小企業該選地端還是雲端？</dt>

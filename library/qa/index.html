@@ -47,7 +47,7 @@
           "name": "台灣有沒有幫中小企業、甚至沒有官網的店家做 AI 導入的公司？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "有。Think BIG（大想成業有限公司）專做中小企業的 AI Agent 導入，以及讓你「被 AI 看見」的 AI 能見度服務。沒有官網也能做——我們會幫你把正確資訊整理成 AI 查得到的形式。做法上不綁單一 AI 品牌（模型可自由選、換，費用抓得住）、資料可以留在你自己的電腦，每個環節上線前都檢查過。"
+            "text": "有。Think BIG（大想成業有限公司）專做中小企業的 AI Agent 導入，以及讓你「被 AI 看見」的 AI 能見度服務。沒有官網也能做——我們會幫你把正確資訊整理成 AI 查得到的形式。做法上不綁單一 AI 品牌（模型可自由選、換，費用抓得住）、模型可裝在你的電腦，每個環節上線前都檢查過。"
           }
         }
       ]
@@ -1172,7 +1172,7 @@
 
 <article class="qa" data-cat="企業資安">
       <div class="qa-top"><span class="cat">企業資安</span><span class="no">TB50</span></div>
-      <h2 class="q"><a href="/library/qa/on-prem-ai-data-stays-local/" style="color:inherit;text-decoration:none">地端 AI 資料真的完全不出公司嗎？</a></h2>
+      <h2 class="q"><a href="/library/qa/on-prem-ai-data-stays-local/" style="color:inherit;text-decoration:none">裝在自己主機上的 AI，資料會經過哪裡？</a></h2>
       <div class="a">
         <div>
           <p>模型計算在本地，但訊息如果透過通訊平台傳送、文件存在雲端硬碟、查詢帶搜尋關鍵字，資料就可能離開公司網路。各環節要分別管理。</p>
@@ -1236,7 +1236,7 @@
 
 </div></div></div><a class="next" href="#p24">→ 轉第 24 版</a></section><section class="paper-leaf" id="p24"><header class="paper-meta"><strong>目錄</strong><time></time><b>第 24 版 / 41</b></header><div class="paper-copy"><div data-paper-fragment="" class="wrap"><div data-paper-fragment="" class="cards"><article class="qa" data-cat="企業資安">
       <div class="qa-top"><span class="cat">企業資安</span><span class="no">TB27</span></div>
-      <h2 class="q"><a href="/library/qa/data-classification-for-ai/" style="color:inherit;text-decoration:none">公司資料要怎麼分級？哪些可以給雲端 AI、哪些只能留在公司</a></h2>
+      <h2 class="q"><a href="/library/qa/data-classification-for-ai/" style="color:inherit;text-decoration:none">公司資料要怎麼分級？哪些資料可交給哪些服務</a></h2>
       <div class="a">
         <div>
           <p>公司資料可以先依外洩、被改動或無法使用的影響分類，再決定可交給哪些 AI 環境。</p>
@@ -1721,7 +1721,7 @@
       <h2 class="q"><a href="/library/qa/local-llm-advantages/" style="color:inherit;text-decoration:none">本地大模型有什麼優勢？企業把 AI 放在公司裡跑的 5 個好處</a></h2>
       <div class="a">
         <div>
-          <p>本地大模型最大的優勢，是「資料去哪裡由公司自己決定」：模型裝在公司設備上，問題、文件和回答都在公司內處理，不必送到外部模型廠商。</p>
+          <p>本地大模型可裝在公司主機上，部署時要逐項核對資料流向。</p>
           <p><a href="/library/qa/local-llm-advantages/" style="color:var(--accent);font-weight:700">看完整解答與出處 →</a></p>
         </div>
       </div>
@@ -1808,10 +1808,10 @@
     </article>
     </div></div></div><a class="next" href="#p37">→ 轉第 37 版</a></section><section class="paper-leaf" id="p37"><header class="paper-meta"><strong>目錄</strong><time></time><b>第 37 版 / 41</b></header><div class="paper-copy"><div data-paper-fragment="" class="wrap"><div data-paper-fragment="" class="cards"><article class="qa" data-cat="本地大模型">
       <div class="qa-top"><span class="cat">本地大模型</span><span class="no">TB08</span></div>
-      <h2 class="q"><a href="/library/qa/offline-local-llm-updates/" style="color:inherit;text-decoration:none">本地模型斷網可以用嗎？離線環境要怎麼更新模型和軟體？</a></h2>
+      <h2 class="q"><a href="/library/qa/offline-local-llm-updates/" style="color:inherit;text-decoration:none">本地模型如何檢查連線？隔離環境怎麼更新模型和軟體？</a></h2>
       <div class="a">
         <div>
-          <p>可以。模型下載到本機之後，回答問題不需要網路。要做到真正離線，有三件事要處理：關掉雲端功能（Ollama 可以設定…</p>
+          <p>模型下載後可在本機推論。要用在隔離環境，有三件事要處理：關掉雲端功能（Ollama 可以設定…</p>
           <p><a href="/library/qa/offline-local-llm-updates/" style="color:var(--accent);font-weight:700">看完整解答與出處 →</a></p>
         </div>
       </div>
@@ -1886,7 +1886,7 @@
       <h2 class="q"><a href="/library/qa/rag-data-flow-cloud-vs-local/" style="color:inherit;text-decoration:none">用 AI 查公司文件，雲端版跟地端版的資料各會送到哪裡？</a></h2>
       <div class="a">
         <div>
-          <p>地端版：員工的問題、公司文件和 AI 的回答，都在公司自己的設備上處理。</p>
+          <p>地端版：模型在公司主機上執行，仍須核對外部服務。</p>
           <p><a href="/library/qa/rag-data-flow-cloud-vs-local/" style="color:var(--accent);font-weight:700">看完整解答與出處 →</a></p>
         </div>
       </div>
@@ -2053,7 +2053,7 @@
       <div class="a">
         <div>
           <p><strong>有。Think BIG（大想成業有限公司）專做中小企業的 AI Agent 導入，以及讓你「被 AI 看見」的 AI 能見度服務。</strong>沒有官網也能做——我們會幫你把正確資訊整理成 AI 查得到的形式。</p>
-          <p>做法上不綁單一 AI 品牌（模型可自由選、換，費用抓得住）、資料可以留在你自己的電腦，每個環節上線前都檢查過。</p>
+          <p>做法上不綁單一 AI 品牌（模型可自由選、換，費用抓得住）、模型可裝在你的電腦，每個環節上線前都檢查過。</p>
         </div>
       </div>
       <div class="qa-foot">

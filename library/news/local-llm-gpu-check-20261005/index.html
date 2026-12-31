@@ -241,7 +241,7 @@
 
   <div class="body">
     <h2><span class="no">一、</span>現象：大家在討論什麼</h2>
-    <p class="lead">把 AI 模型裝在自己電腦上跑（本地部署），這一年從工程師的玩具變成一般人也會考慮的選項：資料不出門、不用按次付費、斷網也能用。隨之而來最常見的抱怨只有一句：「裝好了，但慢到不能用。」</p>
+    <p class="lead">把 AI 模型裝在自己電腦上跑（本地部署），這一年從工程師的玩具變成一般人也會考慮的選項：自己選版本、不用按次付費、可調整設定。隨之而來最常見的抱怨只有一句：「裝好了，但慢到不能用。」</p>
     <p>這個抱怨在開源社群有很清楚的紀錄：</p>
     <p>Ollama 官方 GitHub 上有使用者回報，模型會「偶爾不用 GPU、整個載入 CPU，CPU 使用率 100%，重開才恢復」。（來源：<a href="https://github.com/ollama/ollama/issues/13765" target="_blank" rel="noopener">ollama/ollama #13765</a>）</p>
     <p>也有使用者回報，更新到某個版本後，模型不再自動使用 GPU，全部載入記憶體用 CPU 跑。（來源：<a href="https://github.com/ollama/ollama/issues/13320" target="_blank" rel="noopener">ollama/ollama #13320</a>）</p>
@@ -249,7 +249,7 @@
     <p>也就是說，「本地 AI 很慢」通常不是一個效能問題，而是一個<strong>沒被發現的設定問題</strong>。</p>
 
     <h2><span class="no">二、</span>各方評價：本地跑 AI，值不值得？</h2>
-    <p><strong>看好的一方</strong>認為，本地部署的好處很實在：資料留在自己電腦、沒有按量計費的帳單焦慮、可以 24 小時常駐。對在意隱私、又想長時間讓 AI Agent 幫忙做事的人，這是雲端服務給不了的。</p>
+    <p><strong>看好的一方</strong>認為，本地部署的好處很實在：模型版本自己選、沒有按量計費的帳單焦慮、可以 24 小時常駐。對在意隱私、又想長時間讓 AI Agent 幫忙做事的人，這是雲端服務給不了的。</p>
     <p><strong>保留的一方</strong>的意見集中在兩點：</p>
     <p><strong>1. 門檻比想像高：</strong>驅動、環境變數、模型大小、記憶體配置，任何一環沒對上，效果就差很多，而且一般人不知道從哪裡查起。</p>
     <p><strong>2. 硬體要對：</strong>模型如果比顯示記憶體大，放不下的部分會被分到 CPU 去算，速度明顯掉下來。官方說明裡也寫了，模型可能出現「部分 CPU、部分 GPU」的分配狀態。（來源：<a href="https://docs.ollama.com/faq" target="_blank" rel="noopener">Ollama 官方 FAQ</a>）</p>

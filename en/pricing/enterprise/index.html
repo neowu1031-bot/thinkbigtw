@@ -66,7 +66,7 @@
       "serviceType": "Enterprise local LLM and AI Agent deployment",
       "provider": {"@id": "https://thinkbigtw.com/#organization"},
       "areaServed": "Worldwide",
-      "description": "Enterprise on-premises AI Agent deployment on company-designated hardware. Data sovereignty maintained; external integrations, logs, and backups confirmed per data policy. Scope and SLA confirmed per contract.",
+      "description": "Enterprise on-premises AI Agent deployment on company-designated hardware. Review data flows; external integrations, logs, and backups confirmed per data policy. Scope and SLA confirmed per contract.",
       "url": "https://thinkbigtw.com/en/pricing/enterprise/#local"
     }
   ]
@@ -195,7 +195,7 @@ table.cmp tbody th{background:var(--gray);font-family:var(--mono);font-size:11px
 <legend>1. Does your data policy allow cloud processing of company data?</legend>
 <div class="opts">
 <label><input name="q1" type="radio" value="cloud"> Yes (→ Cloud-Assisted)</label>
-<label><input name="q1" type="radio" value="local"> No, data must stay on-premises (→ On-Premises)</label>
+<label><input name="q1" type="radio" value="local"> Assess company hardware (→ On-Premises)</label>
 </div>
 </fieldset>
 <fieldset>
@@ -241,9 +241,9 @@ table.cmp tbody th{background:var(--gray);font-family:var(--mono);font-size:11px
 <article class="tier" id="local">
 <p class="t-label">Enterprise 2 · On-Premises</p>
 <h3>On-Premises</h3>
-<p class="define">Deploys local AI models and AI Agents on company-designated hardware, with access scope configured according to your data policy. External integrations, logs, and backups are confirmed separately — maintaining full data sovereignty and operational boundaries.</p>
+<p class="define">Deploys local AI models and AI Agents on company-designated hardware, with access scope configured according to your data policy. External integrations, logs, and backups are confirmed separately — clarifying data flows and operational boundaries.</p>
 <ul>
-<li>Local deployment: model and data stay on company machines</li>
+<li>Local deployment: choose your model version</li>
 <li>Pre-change backups with rollback; ongoing maintenance and technical support per contract</li>
 <li>Deployment process: requirements interview → quote → contract → deployment</li>
 <li>Support period and SLA: per contract</li>
@@ -272,7 +272,7 @@ table.cmp tbody th{background:var(--gray);font-family:var(--mono);font-size:11px
 </tr>
 </thead>
 <tbody>
-<tr><th scope="row">Who it's for</th><td>Organisations whose data policy permits approved cloud services</td><td>Organisations whose data must remain on-premises</td></tr>
+<tr><th scope="row">Who it's for</th><td>Organisations whose data policy permits approved cloud services</td><td>Organisations with their own servers</td></tr>
 <tr><th scope="row">Delivery</th><td>Cloud API deployment: interview → quote → contract</td><td>Local LLM deployment: interview → quote → contract</td></tr>
 <tr><th scope="row">AI Agent configuration / skills</th><td>Based on requirements</td><td>Based on requirements</td></tr>
 <tr><th scope="row">Support period / SLA</th><td>Per contract</td><td>Per contract</td></tr>
@@ -315,7 +315,7 @@ table.cmp tbody th{background:var(--gray);font-family:var(--mono);font-size:11px
   form.addEventListener('change',function(){
     var q1=v('q1'),q2=v('q2'),q3=v('q3');
     if(q3==='yes'){out.innerHTML='Personal use: see <a href="/en/pricing/personal/#tier3">Flagship Annual (Dual Agent)</a>. Requirements involving company data and team collaboration should be assessed under the enterprise criteria.';return;}
-    if(q1==='local'){out.innerHTML='Data must stay on-premises: <a href="#local">On-Premises</a>. Contact us on WhatsApp to schedule a requirements interview — we quote after the interview.';return;}
+    if(q1==='local'){out.innerHTML='Assess company hardware: <a href="#local">On-Premises</a>. Contact us on WhatsApp to schedule a requirements interview — we quote after the interview.';return;}
     if(q1==='cloud'){
       if(q2==='local'){out.innerHTML='Cloud processing permitted, open to on-premises setup: see <a href="#cloud">Cloud-Assisted</a>, and we can discuss on-premises configuration during the interview.';return;}
       out.innerHTML='Prioritising existing cloud services: <a href="#cloud">Cloud-Assisted</a>. Contact us on WhatsApp to schedule a requirements interview.';return;

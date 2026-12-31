@@ -229,7 +229,7 @@ a{color:var(--red);text-decoration:none}
           "name": "OpenClaw 會偷我的資料嗎？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "OpenClaw 本機部署時跑在你自己的電腦，預設不會主動上傳任何資料到任何地方。會外送資料的只有兩個出口：你主動呼叫外部 AI 模型的 API（雲端版的必要成本；本地版的模型運算在你電腦上進行，問題不會送到模型廠商；透過 LINE／Telegram 對話時，訊息仍會經過該平台。）、以及你串接的對外服務（如 LINE 官方帳號）。如果你沒串這些對外服務，OpenClaw 就只在你的電腦裡跑。"
+            "text": "OpenClaw 可裝在你的電腦上。搭建過程中，我們會以人工與 AI 交互除錯，過程會用到雲端 AI 工具。使用雲端模型時，問題會送到模型廠商；LINE／Telegram 訊息會經過平台。也要核對其他串接服務。"
           }
         },
         {
@@ -314,7 +314,7 @@ a{color:var(--red);text-decoration:none}
       <hr style="border:none;border-top:1px solid var(--gray2);margin:32px 0">
 
       <h2>一句話結論</h2>
-      <div class="callout">安全的關鍵不是「不裝」，而是<strong>三件事一起做</strong>：最小權限（只給必要的存取）、本機部署（資料留在自己電腦）、不裝來路不明的技能（技能是 OpenClaw 最大的攻擊面）。三件事做到，風險可控；三件事不做，裝什麼都危險。</div>
+      <div class="callout">安全的關鍵不是「不裝」，而是<strong>三件事一起做</strong>：最小權限（只給必要的存取）、本機部署（模型在自己的電腦上執行）、不裝來路不明的技能（技能是 OpenClaw 最大的攻擊面）。三件事做到，風險可控；三件事不做，裝什麼都危險。</div>
 
       <h2>6 個具體風險，一次拆開</h2>
 
@@ -423,7 +423,7 @@ a{color:var(--red);text-decoration:none}
 
       <div class="faq-item">
         <div class="faq-q">Q：OpenClaw 會偷我的資料嗎？</div>
-        <p class="faq-a">OpenClaw 本機部署時跑在你自己的電腦，預設不會主動上傳任何資料到任何地方。會外送資料的只有兩個出口：你主動呼叫外部 AI 模型的 API（雲端版的必要成本；本地版的模型運算在你電腦上進行，問題不會送到模型廠商；透過 LINE／Telegram 對話時，訊息仍會經過該平台。）、以及你串接的對外服務（如 LINE 官方帳號）。如果你沒串這些對外服務，OpenClaw 就只在你的電腦裡跑。</p>
+        <p class="faq-a">OpenClaw 可裝在你的電腦上。搭建過程中，我們會以人工與 AI 交互除錯，過程會用到雲端 AI 工具。使用雲端模型時，問題會送到模型廠商；LINE／Telegram 訊息會經過平台。也要核對其他串接服務。</p>
       </div>
 
       <div class="faq-item">
