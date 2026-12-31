@@ -268,6 +268,10 @@ URL: https://thinkbigtw.com/bearsay/child-safety/en/
 
 # BearSay Mandarin Child Safety
 
+BearSay Mandarin
+
+# BearSay Mandarin Child Safety
+
 Version 2.0
 
 Current status (2026-11-24): mobile version 1.0 (iOS and Android) has no accounts and no paid features, no analytics and no ads, and does not collect or upload personal data; it does not connect to any AI speech service while running. Accounts on the web version are not live yet. Sections on accounts, sync and payments describe how those features will work once enabled; we will update this page and announce it before enabling them.
@@ -336,6 +340,10 @@ URL: https://thinkbigtw.com/bearsay/child-safety/
 
 # 熊好學 兒童安全說明
 
+熊好學
+
+# 熊好學 兒童安全說明
+
 版本 2.0
 
 目前狀態（2026-11-24）：手機版 1.0（iOS、Android）未提供帳號與付費功能，沒有分析、沒有廣告，不蒐集、不上傳個人資料；執行時不連線任何 AI 語音服務。網頁版的帳號功能尚未上線。本頁說明帳號、同步、付費的段落，是這些功能未來啟用時的做法；啟用前會更新本頁並公告。
@@ -401,6 +409,10 @@ URL: https://thinkbigtw.com/bearsay/child-safety/
 ---
 
 URL: https://thinkbigtw.com/bearsay/privacy/en/
+
+# BearSay Mandarin Privacy Policy
+
+BearSay Mandarin
 
 # BearSay Mandarin Privacy Policy
 
@@ -616,6 +628,10 @@ URL: https://thinkbigtw.com/bearsay/privacy/
 
 # 熊好學 隱私權政策
 
+熊好學
+
+# 熊好學 隱私權政策
+
 版本 2.0　生效日期：2026-11-24
 
 目前狀態（2026-11-24）：手機版 1.0（iOS、Android）未提供帳號與付費功能，沒有分析、沒有廣告，不蒐集、不上傳個人資料；執行時不連線任何 AI 語音服務。網頁版的帳號功能尚未上線。本頁說明帳號、同步、付費的段落，是這些功能未來啟用時的做法；啟用前會更新本頁並公告。
@@ -828,6 +844,10 @@ URL: https://thinkbigtw.com/bearsay/support/en/
 
 # BearSay Mandarin Support
 
+BearSay Mandarin
+
+# BearSay Mandarin Support
+
 Version 2.0
 
 Current status (2026-11-24): mobile version 1.0 (iOS and Android) has no accounts and no paid features, no analytics and no ads, and does not collect or upload personal data; it does not connect to any AI speech service while running. Accounts on the web version are not live yet. Sections on accounts, sync and payments describe how those features will work once enabled; we will update this page and announce it before enabling them.
@@ -933,6 +953,10 @@ Account deletion requires email OTP verification within the last 10 minutes. Aft
 ---
 
 URL: https://thinkbigtw.com/bearsay/support/
+
+# 熊好學 支援頁
+
+熊好學
 
 # 熊好學 支援頁
 
@@ -3679,6 +3703,10 @@ URL: https://thinkbigtw.com/en/
 
 # Enterprise AI Agent Deployment and Governance in Taiwan | Think BIG
 
+Skip to main content
+
+Think BIG · Front Page  Page 1 / 4
+
 AI THAT WORKS. FOR YOUR BUSINESS.
 
 # Replies, lookups, reports: hand them to your AI assistant.
@@ -3695,10 +3723,6 @@ Go local and the AI model runs on your own machines.
 
 Delivered within 30 days once the scope is agreed and accounts, equipment and data are ready; acceptance testing is separate. Questions? Ask us on WhatsApp.
 
-AI-generated virtual host — not a real person
-
-[Book a free 30-minute assessment →](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20to%20book%20a%20free%2030-minute%20assessment.)
-
 Plans and pricing
 
 - [Cloud / Local LLM Single Agent On request Your first personal AI assistant, on your own computer](https://thinkbigtw.com/en/single-agent/)
@@ -3711,9 +3735,15 @@ Plans and pricing
 
 - [Cloud / Local LLM Enterprise plan priced to your needs Companies with several users and a knowledge base](https://thinkbigtw.com/en/enterprise/)
 
+Think BIG · Front Page  Page 2 / 4
+
 Workflow integration
 Permissions and review
 Ongoing operations
+
+AI-generated virtual host — not a real person
+
+[Book a free 30-minute assessment →](https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20to%20book%20a%20free%2030-minute%20assessment.)
 
 ABOUT THINK BIG
 
@@ -3746,6 +3776,8 @@ From market and customer to operating data, help teams see what matters and act 
 Connect tools and workflows, cut repetitive work, and let people focus on higher-value work.
 
 [See the deployment process →](https://thinkbigtw.com/en/enterprise/process/)
+
+Think BIG · Front Page  Page 3 / 4
 
 02 / TRY IT YOURSELF
 
@@ -3814,6 +3846,8 @@ Test in real scenarios and confirm the results meet the need.
 ### Operate
 
 Keep improving and supporting, so AI creates value over the long term.
+
+Think BIG · Front Page  Page 4 / 4
 
 GOVERNANCE
 
@@ -6165,6 +6199,7 @@ November 30, 2026 · Local AI Field Notes
 ## Will an AI Assistant Remember This? — Manage History, Summaries, and Memory
 
 Ask where memory lives, when it is retrieved, and who can correct or delete it.](https://thinkbigtw.com/en/news/ai-agent-memory-20261130/)
+
 [Issue 027
 
 November 28, 2026 · AI Deployment Field Notes
@@ -6228,6 +6263,7 @@ November 16, 2026 · Local AI Field Notes
 ## A Vendor Says a Laptop Can Run a 145B Model. Can Yours? Total Parameters, Active Parameters, and Measured Memory Are Three Different Numbers
 
 Total parameters, active parameters, and reported peak memory are three different numbers. Ask which machine each came from, then test on your own.](https://thinkbigtw.com/en/news/laptop-145b-model-check-20261116/)
+
 [Issue 020
 
 November 14, 2026 · AI Deployment Field Notes
@@ -6284,6 +6320,7 @@ October 31, 2026 · Local AI Field Notes
 ## Choosing a Local AI Model: Bigger Isn’t Automatically Better — Test It on Your Own Work
 
 Model size, context length, and concurrency all draw on the same VRAM. A large model that doesn’t fit can run slower than a smaller one fully on the GPU. Four steps: define tasks and metrics, do the memory math, test on your own questions, pick the smallest that passes.](https://thinkbigtw.com/en/news/local-ai-model-selection-20261031/)
+
 [Issue 012
 
 October 29, 2026 · Enterprise Security Notes
@@ -6326,6 +6363,7 @@ October 13, 2026 · AI Deployment
 ## What Is a Forward Deployed Engineer, and Why Is It AI's Most Wanted Role? What Small Businesses Can Do Without an FDE Budget
 
 FDE postings grew more than 800% in 2025. In 2026, major companies invested billions in forward-deployed units. AI's bottleneck has moved from building models to putting them to work. Six lessons from doing this remotely.](https://thinkbigtw.com/en/news/fde-outsourced-engineer-20261013/)
+
 [Issue 006
 
 October 12, 2026 · AI Hallucinations
@@ -20193,6 +20231,10 @@ LINE ID
 
 URL: https://thinkbigtw.com/experience/
 
+# 每個部門，都有 AI 同事｜Think BIG
+
+跳至體驗內容
+
 # 一家公司，
 每個部門都有 AI 同事。
 
@@ -20215,6 +20257,8 @@ URL: https://thinkbigtw.com/experience/
 URL: https://thinkbigtw.com/experience/retail/
 
 # AI 實戰體驗｜AI 門市主管 — Think BIG
+
+跳至體驗內容
 
 [← 所有實戰體驗](https://thinkbigtw.com/experience/)
 
@@ -39987,6 +40031,8 @@ Q1：孩子幾歲開始學注音？ 台灣的孩子在國小一年級正式學�
 URL: https://thinkbigtw.com/portfolio/ai-agent/deck/en/
 
 # AI Agent Portfolio｜Think BIG
+
+[](https://thinkbigtw.com/en/)
 
 PORTFOLIO
 
