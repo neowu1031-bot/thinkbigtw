@@ -80,7 +80,7 @@
 
   function init() {
     // Experience remains reachable from page content, but not global navigation.
-    document.querySelectorAll('#tb-nav a[href="/experience/"], footer a[href="/experience/"]').forEach(function (link) { link.remove(); });
+    document.querySelectorAll('#tb-nav a[href="/experience/"], footer a[href="/experience/"]').forEach(function (link) { if (!link.closest('main .edition')) link.remove(); });
     var nav = document.getElementById('tb-nav');
     if (!nav) return;
     var path = location.pathname.replace(/index\.html?$/, '');

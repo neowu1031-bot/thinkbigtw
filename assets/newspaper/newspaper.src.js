@@ -19,9 +19,27 @@
     if (doc.querySelector('.np-masthead')) return;
     /*NP_FALLBACK*/
     var old = doc.getElementById('tb-nav');
-    if (old) old.remove();
     var box = doc.createElement('div');
     box.innerHTML = en ? EN_HTML : ZH_HTML;
+    if (old && old.closest('main .edition')) {
+      // Keep the article's language switch and merge the shared menu in place.
+      var menu = old.querySelector('.tb-menu .tb-links');
+      if (menu) {
+        var seen = new Set(Array.from(menu.querySelectorAll('a'), function (a) {
+          return a.getAttribute('href');
+        }));
+        [old, box].forEach(function (source) {
+          source.querySelectorAll('#tb-nav a[href], .tb-links a[href]').forEach(function (a) {
+            var href = a.getAttribute('href');
+            if (seen.has(href) || a.classList.contains('tb-logo')) return;
+            menu.appendChild(a.cloneNode(true));
+            seen.add(href);
+          });
+        });
+      }
+      return;
+    }
+    if (old) old.remove();
     while (box.lastChild) doc.body.insertBefore(box.lastChild, doc.body.firstChild);
   }
 
