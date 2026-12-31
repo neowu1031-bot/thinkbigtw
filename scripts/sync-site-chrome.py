@@ -234,7 +234,7 @@ for p in ROOT.rglob('*.html'):
  if not is_homepage:
   if not has_style(s,'/assets/brand/chrome.css'):s=s.replace('</head>','<link rel="stylesheet" href="/assets/brand/chrome.css">\n</head>')
   if not has_style(s,'/assets/homesplit/apple.css'):s=s.replace('</head>','<link rel="stylesheet" href="/assets/homesplit/apple.css">\n</head>')
-  if '/nav.js' not in s:s=s.replace('</body>','<script src="/nav.js" defer></script>\n</body>')
+  if '/nav.js' not in s:s=s.replace('</body>','<script src="/nav.js?v=1231" defer></script>\n</body>')
   s=np_marks(np_head(s))
  if s != original:
   changed.append(rel)

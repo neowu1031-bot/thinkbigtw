@@ -44,7 +44,7 @@
         var j = await res.json().catch(function () { return {}; });
         return j && j.accepted ? { accepted: true } : { retry: true, code: 'not_accepted' };
       }
-      if (res.status === 400 || res.status === 409) return { fatal: true, code: 'invalid_' + res.status };
+      if (res.status === 400 || res.status === 409 || res.status === 410) return { fatal: true, code: 'invalid_' + res.status };
       if (res.status === 429) return { later: true, code: 'rate_limited' };
       return { retry: true, code: 'server_' + res.status };
     } catch (e) {
@@ -72,6 +72,7 @@
     upsert(item);
     return deliver(item, DELAYS).then(function (r) {
       if (r.accepted) return { accepted: true };
+      if (r.code === 'invalid_410') return { accepted: false, message: '研討會改成隨時看，不用報名' };
       if (r.fatal) return { accepted: false, message: '送出資料有誤，請確認後重試' };
       if (r.later) return { accepted: false, queued: true, message: '送出次數較多，已先存在這台裝置，稍後會自動補送' };
       return { accepted: false, queued: true, message: '網路不穩，已先存在這台裝置，下次開啟本站會自動補送' };

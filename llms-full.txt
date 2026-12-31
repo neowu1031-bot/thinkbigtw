@@ -1157,7 +1157,7 @@ BIG，AI 生成虛擬講師
 - Muse
       課裡用它做圖像、短片和社群貼文；貼文發出去前，要先經過你核准
 
-工具訂閱與其他服務費另計。各功能依帳號、方案與地區而定，以各公司官方說明為準。Claude 須滿 18 歲或當地更高門檻。Muse 訂閱須滿 18 歲或當地成年年齡，一般使用年齡未查到，其他工具的年齡規定請看官方說明。
+工具訂閱與其他服務費另計。各功能依帳號、方案與地區而定，以各公司官方說明為準。Claude 須滿 18 歲或當地更高門檻。Muse 訂閱須滿 18 歲或當地成年年齡，一般使用年齡以 Meta 官方說明為準，其他工具的年齡規定請看官方說明。
 
 ## 適合誰
 
@@ -1697,7 +1697,7 @@ Check training, history and memory settings. Set preferences and decide which ac
 
 Use ChatGPT for portrait editing and conversation practice, Claude for writing and documents, Gemini for email and reminders, and Muse for images, video and social posts. Review posts before publishing.
 
-Most lessons work on a phone or computer. Some require a computer. You need your own accounts. Subscriptions and service fees are separate. Features vary by account, plan and region. Claude requires age 18 or a higher local minimum. Muse subscriptions require age 18 or local adulthood. The general age requirement is unconfirmed. Check each provider’s age rules.
+Most lessons work on a phone or computer. Some require a computer. You need your own accounts. Subscriptions and service fees are separate. Features vary by account, plan and region. Claude requires age 18 or a higher local minimum. Muse subscriptions require age 18 or local adulthood. For general use, check Meta’s official age rules. Check each provider’s age rules.
 
 ## Course updates
 
@@ -4878,7 +4878,7 @@ Give me three short sign ideas for a Sunday book swap. Use six words or fewer pe
 
 ## If you get stuck
 
-Claude requires age 18 or a higher local minimum. ChatGPT requires age 13 or the local minimum, with parental or legal guardian consent under 18. Self-managed Gemini accounts generally require age 13 or the local minimum. Check Family Link for supervised accounts. Work accounts require age 18. Muse subscriptions require age 18 or local adulthood. The general age requirement is unconfirmed.
+Claude requires age 18 or a higher local minimum. ChatGPT requires age 13 or the local minimum, with parental or legal guardian consent under 18. Self-managed Gemini accounts generally require age 13 or the local minimum. Check Family Link for supervised accounts. Work accounts require age 18. Muse subscriptions require age 18 or local adulthood. For general use, check Meta’s official age rules.
 
 ## A quick check
 
@@ -34644,7 +34644,7 @@ Think BIG · [English](https://thinkbigtw.com/en/library/qa/chatgpt-claude-gemin
 
 要四個都試嗎？ 先用一個做完一件事就好。等你碰到具體限制，再用同一份示範資料試第二個。 回答太長代表選錯了嗎？ 先指定行數和用途。跟它說你要把結果貼在門口，通常更容易看出哪些字能省。 換工具要重新學嗎？ 先帶走自己的問法。用途、材料和希望拿到的格式，換一個聊天工具也能照樣交代。
 
-Claude 須滿 18 歲，當地門檻較高時從其規定。ChatGPT 須滿 13 歲或當地最低年齡，未滿 18 歲須家長或法定監護人同意。自行管理 Gemini 個人帳戶通常須滿 13 歲或當地規定年齡，受監護帳戶另看 Family Link，公司帳戶須滿 18 歲。Muse 訂閱須滿 18 歲或當地成年年齡，一般使用年齡未查到。
+Claude 須滿 18 歲，當地門檻較高時從其規定。ChatGPT 須滿 13 歲或當地最低年齡，未滿 18 歲須家長或法定監護人同意。自行管理 Gemini 個人帳戶通常須滿 13 歲或當地規定年齡，受監護帳戶另看 Family Link，公司帳戶須滿 18 歲。Muse 訂閱須滿 18 歲或當地成年年齡，一般使用年齡以 Meta 官方說明為準。
 
 ## 延伸閱讀
 
@@ -43147,7 +43147,7 @@ Think BIG · [English](https://thinkbigtw.com/en/library/qa/turn-off-ai-training
 
 ## 常見卡關
 
-Claude 須滿 18 歲，當地門檻較高時從其規定。ChatGPT 須滿 13 歲或當地最低年齡，未滿 18 歲須家長或法定監護人同意。自行管理 Gemini 個人帳戶通常須滿 13 歲或當地規定年齡，受監護帳戶另看 Family Link，公司帳戶須滿 18 歲。Muse 訂閱須滿 18 歲或當地成年年齡，一般使用年齡未查到。
+Claude 須滿 18 歲，當地門檻較高時從其規定。ChatGPT 須滿 13 歲或當地最低年齡，未滿 18 歲須家長或法定監護人同意。自行管理 Gemini 個人帳戶通常須滿 13 歲或當地規定年齡，受監護帳戶另看 Family Link，公司帳戶須滿 18 歲。Muse 訂閱須滿 18 歲或當地成年年齡，一般使用年齡以 Meta 官方說明為準。
 
 ## 小檢查
 
