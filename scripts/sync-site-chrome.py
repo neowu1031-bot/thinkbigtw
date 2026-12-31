@@ -56,10 +56,10 @@ SECTIONS=[
  ('pricing/','Personal','個人方案','Personal plans'),('skill-pack/','Personal','個人方案','Personal plans'),
 ]
 # Order set 2026-12-28 from page views; AI Academy goes third when it opens
-PRIMARY={'zh':[('企業導入', '/enterprise/'),('AI 部門', '/enterprise/departments/'),('個人方案', '/pricing/personal/'),('指南', '/guides/'),('SEO / GEO', '/services/ai-visibility/')],
- 'en':[('Enterprise', '/en/enterprise/'),('AI Departments', '/en/enterprise/departments/'),('Personal plans', '/en/pricing/'),('Guides', '/en/guides/'),('SEO / GEO', '/en/services/seo-geo/')]}
-MORE={'zh':[('作品集', '/portfolio/'),('AI 實戰體驗', '/experience/'),('城市漫遊', '/plaza/taipei/'),('Library', '/library/'),('導入流程', '/enterprise/process/'),('資安與治理', '/trust/')],
- 'en':[('Portfolio', '/portfolio/en/'),('City Tour', '/plaza/taipei/?lang=en'),('News', '/en/news/'),('Deployment Process', '/en/enterprise/process/'),('Security (Chinese)', '/trust/')]}
+PRIMARY={'zh':[('企業導入', '/enterprise/'),('AI 部門', '/enterprise/departments/'),('個人方案', '/pricing/personal/'),('SEO / GEO', '/services/ai-visibility/')],
+ 'en':[('Enterprise', '/en/enterprise/'),('AI Departments', '/en/enterprise/departments/'),('Personal plans', '/en/pricing/'),('SEO / GEO', '/en/services/seo-geo/')]}
+MORE={'zh':[('AI 實戰體驗', '/experience/'),('城市漫遊', '/plaza/taipei/'),('Library', '/library/'),('導入流程', '/enterprise/process/'),('資安與治理', '/trust/'),('指南', '/guides/'),('作品集', '/portfolio/')],
+ 'en':[('City Tour', '/plaza/taipei/?lang=en'),('News', '/en/news/'),('Deployment Process', '/en/enterprise/process/'),('Security (Chinese)', '/trust/'),('Guides', '/en/guides/'),('Portfolio', '/portfolio/en/')]}
 HOME_CTA=''' onclick="gtag('event','click_cta',{cta_id:'nav_top',page_section:'nav'})"'''
 def section_of(rel,lang):
  key=rel[3:] if rel.startswith('en/') else rel

@@ -2875,3 +2875,25 @@ body[data-paper] #folio a {
 :root:not(#np-0) body[data-paper].erp-page .paper-copy :is(.metrics,.ops-metrics,.kpi-grid) button :is(small,span,em) {
   color:#d6d6dc!important;
 }
+/* 比較表外層若留在單欄，表格就被壓窄：外層一起橫跨整版 */
+:root:not(#np-0) body[data-paper] main .paper-leaf .paper-copy :is(.compare-wrap,.table-wrap,.tbl-wrap,.fde-table-wrap,.wk-scroll,.cg-t,div:has(>table)) {
+  column-span:all!important;
+  width:100%!important;
+  max-width:none!important;
+}
+/* 文章目錄跟著版面走，不黏在畫面上，才不會疊到內文 */
+:root:root:not(#np-0) body[data-paper] .paper-leaf .paper-copy .article-layout>aside {
+  position:static!important;
+  top:auto!important;
+  column-span:all;
+}
+:root:root:not(#np-0) body[data-paper] .paper-leaf .paper-copy .article-layout>aside nav {
+  display:flex!important;
+  flex-wrap:wrap!important;
+  gap:4px 18px!important;
+}
+/* 直接放在內文裡的表格同樣用滿整版 */
+:root:root:root:not(#np-0) body[data-paper] main .paper-leaf .paper-copy .art-body>table {
+  max-width:none!important;
+  width:100%!important;
+}
