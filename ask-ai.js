@@ -11,7 +11,7 @@
     { label: 'LINE 聯繫', icon: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.4 1.3 4.6 3.4 6.1-.2.8-.7 2.9-.8 3.3 0 0 0 .1.1.1.1 0 .1 0 .2-.1l3.9-2.4C9.8 18.3 10.9 18.4 12 18.4c5.5 0 10-3.6 10-8s-4.5-7.4-10-7.4z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>', href: line },
   ];
   const css = document.createElement('link');
-  css.rel = 'stylesheet'; css.href = '/assets/brand/assistant.css?v=0928social'; document.head.appendChild(css);
+  css.rel = 'stylesheet'; css.href = '/assets/brand/assistant.css?v=20270101'; document.head.appendChild(css);
   const arrow = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const launcher = document.createElement('button');
   launcher.id = 'tb-ai-launcher'; launcher.type = 'button';

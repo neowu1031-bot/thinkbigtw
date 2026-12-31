@@ -31,7 +31,7 @@ def chrome(root):
     idx = (root / 'library/qa/index.html').read_text(encoding='utf-8')
     g = lambda pat, f=0: re.search(pat, idx, f).group(0)
     return (g(r'<!-- Google tag \(gtag\.js\) -->.*?</script>\s*<script>.*?</script>', re.S),
-            g(r'<link rel="stylesheet" href="/assets/generated/site-[^"]+\.css">'),
+            g(r'<link rel="stylesheet" href="/assets/(?:generated/site-[^"]+|night)\.css(?:\?v=[^"]*)?">'),
             g(r'<!-- TB:NAV:START -->.*?<!-- TB:NAV:END -->', re.S),
             g(r'<!-- TB:FOOTER:START -->.*?<!-- TB:FOOTER:END -->', re.S),
             g(r'<script src="/ask-ai\.js[^"]*" defer></script>'))

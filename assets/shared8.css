@@ -1,0 +1,7 @@
+html body #tb-nav a,html body #tb-nav summary {font-size:15px!important;min-height:44px}
+html body #tb-nav a.np-nav-cta {display:inline-flex!important;align-items:center;background:#b32139!important;color:white!important;border-radius:24px!important;padding:0 16px!important;border:none!important}
+html body #tb-nav .tb-logo img,html body #tb-footer .tb-f-logo img {content:none!important}
+@media(max-width:420px){
+ html body #tb-nav .tb-logo img {width:100px}
+ html body #tb-nav a.np-nav-cta {padding-inline:10px!important}
+}

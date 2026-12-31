@@ -12,75 +12,9 @@
 <title>預約 30 分鐘免費評估｜Think BIG</title>
 <link rel="icon" href="/favicon.ico" sizes="32x32 48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<style>
-:root{--ink:#191a1d;--paper:#f7f6f2;--card:#fff;--muted:#6b6c72;--line:#e4e2dc;--rose:#91344f;--brand:#eea4bb;--soft:#f3eef0;--ok:#2f6b4f;--radius:20px;
-  --font:-apple-system,BlinkMacSystemFont,"SF Pro TC","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;--mono:ui-monospace,"SF Mono",Menlo,monospace}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);line-height:1.7;-webkit-font-smoothing:antialiased}
-button,input,select,textarea{font:inherit;color:inherit}
-.wrap{max-width:640px;margin:0 auto;padding:28px 16px 72px}
-.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--rose);margin:0 0 14px}
-h1{font-size:clamp(28px,7vw,40px);line-height:1.2;letter-spacing:-.01em;margin:0 0 14px;font-weight:700}
-.lead{color:var(--muted);font-size:16px;margin:0 0 28px}
-.facts{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 36px;padding:0;list-style:none}
-.facts li{font-size:12.5px;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px 20px;box-shadow:0 1px 0 rgba(25,26,29,.02),0 12px 32px -18px rgba(25,26,29,.18)}
-.step{display:flex;align-items:baseline;gap:10px;margin:0 0 20px}
-.step .n{font-family:var(--mono);font-size:12px;color:var(--rose)}
-.step h2{font-size:16px;margin:0;font-weight:650}
-/* fields */
-.field{margin:0 0 18px}
-.field label,.field .flabel{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin:0 0 7px}
-.field label small,.field .flabel small{font-weight:400;color:var(--muted)}
-.field input[type="text"],.field input[type="email"],.field input[type="tel"],.field textarea{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:16px;outline:none;transition:border-color .15s,box-shadow .15s}
-.field input:focus,.field textarea:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(145,52,79,.12)}
-.field textarea{resize:vertical;min-height:52px;line-height:1.6}
-/* channel selector */
-.channel-group{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:0 0 4px}
-@media(min-width:420px){.channel-group{grid-template-columns:repeat(4,1fr)}}
-.channel-opt{position:relative}
-.channel-opt input{position:absolute;opacity:0;width:0;height:0}
-.channel-opt label{display:block;padding:11px 8px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:13.5px;font-weight:600;text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
-.channel-opt input:checked+label{border-color:var(--ink);background:var(--ink);color:#fff}
-.channel-opt label:hover{border-color:#bdbab2}
-/* time checkboxes */
-.time-checks{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}
-.time-check-opt{position:relative}
-.time-check-opt input{position:absolute;opacity:0;width:0;height:0}
-.time-check-opt label{display:block;padding:9px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:13.5px;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s}
-.time-check-opt input:checked+label{border-color:var(--ink);background:var(--ink);color:#fff}
-.time-check-opt label:hover{border-color:#bdbab2}
-/* privacy */
-.privacy-box{background:var(--soft);border-radius:12px;padding:16px;font-size:13px;color:var(--muted);line-height:1.75;margin:0 0 16px}
-.privacy-box p{margin:0 0 8px}
-.privacy-box p:last-of-type{margin-bottom:0}
-.privacy-box a{color:var(--ink)}
-.book-consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.7;margin:0 0 20px}
-.book-consent input{margin-top:5px;width:17px;height:17px;accent-color:var(--rose);flex:none}
-/* submit */
-.primary{width:100%;padding:15px;border:0;border-radius:999px;background:var(--ink);color:#fff;font-size:16px;font-weight:650;cursor:pointer;transition:opacity .15s}
-.primary:disabled{opacity:.45;cursor:not-allowed}
-/* success */
-.book-success{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:32px 24px;text-align:center;margin:28px 0}
-.book-success .check{width:56px;height:56px;border-radius:50%;background:var(--ok);display:grid;place-items:center;margin:0 auto 16px}
-.book-success .check svg{width:26px;height:26px;stroke:#fff;stroke-width:2.4;fill:none;stroke-dasharray:28;stroke-dashoffset:28;animation:dr .5s .1s forwards}
-@keyframes dr{to{stroke-dashoffset:0}}
-.book-success h2{font-size:20px;margin:0 0 8px}
-.book-success p{color:var(--muted);font-size:15px;margin:0}
-/* status msg */
-.msg{font-size:14px;color:var(--rose);margin:12px 0 0;display:none}
-.msg.visible{display:block}
-/* footer note */
-.foot{margin:44px 0 0;font-size:12px;color:var(--muted);text-align:center}
-.foot a{color:var(--muted)}
-/* handle toggle */
-.handle-wrap{display:none;margin-top:12px}
-.handle-wrap.show{display:block}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
-<link rel="stylesheet" href="/assets/brand/chrome.css">
-<link rel="stylesheet" href="/assets/homesplit/apple.css">
+
+
+
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -120,115 +54,106 @@ h1{font-size:clamp(28px,7vw,40px);line-height:1.2;letter-spacing:-.01em;margin:0
     }
   ]
 }</script>
-<link rel="stylesheet" href="/assets/newspaper.css?v=1231b">
-<script src="/assets/newspaper.js?v=20261226" defer></script>
-<link rel="stylesheet" href="/assets/paper.css?v=1231b"><script defer src="/assets/paper.js?v=9"></script></head>
-<body data-paper="contact">
+
+
+<script defer src="/assets/paper.js?v=20270101"></script><link rel="stylesheet" href="/assets/night.css?v=20270101"></head>
+<body class="night" data-edition="7" data-paper="contact">
+
 <!-- TB:NAV:START -->
-<main><section class="paper-leaf" id="p1"><div class="edition"><div class="np-masthead" role="banner"><div class="np-masthead-inner"><div class="np-masthead-topbar"><span>Taiwan Edition &middot; thinkbigtw.com</span><span>AI Agent Integration &amp; Governance</span><span>AI@thinkbigtw.com</span></div><div class="np-masthead-title"><a href="/" aria-label="Think BIG 首頁"><img src="/assets/brand/thinkbig-light.png" width="1509" height="327" alt="Think BIG"></a></div><div class="np-masthead-bottombar"><span><strong>AI Agent Integration &amp; Governance &middot; AI Agent 導入與治理</strong></span><span class="np-issue">Vol. I</span><span class="np-date">Taipei</span></div></div></div>
-<nav id="tb-nav" class="np-nav" aria-label="主要導覽"><a class="tb-logo" href="/" aria-label="Think BIG 首頁"><img src="/assets/brand/thinkbig-light.png" width="1509" height="327" alt="Think BIG"></a><div class="tb-links"><a href="/enterprise/">企業導入</a><a href="/enterprise/departments/">AI 部門</a><a href="/pricing/personal/">個人方案</a><a href="/services/ai-visibility/">SEO / GEO</a><details class="np-more"><summary>更多</summary><div><a href="/experience/">AI 實戰體驗</a><a href="/plaza/taipei/">城市漫遊</a><a href="/library/">Library</a><a href="/enterprise/process/">導入流程</a><a href="/trust/">資安與治理</a><a href="/guides/">指南</a><a href="/portfolio/">作品集</a></div></details><a class="np-lang" href="/en/" lang="en">EN</a></div><a class="np-nav-cta" href="/enterprise/start/">預約評估</a><details class="tb-menu"><summary>選單</summary><div class="tb-links"><a href="/enterprise/">企業導入</a><a href="/enterprise/departments/">AI 部門</a><a href="/pricing/personal/">個人方案</a><a href="/services/ai-visibility/">SEO / GEO</a><a href="/experience/">AI 實戰體驗</a><a href="/plaza/taipei/">城市漫遊</a><a href="/library/">Library</a><a href="/enterprise/process/">導入流程</a><a href="/trust/">資安與治理</a><a href="/guides/">指南</a><a href="/portfolio/">作品集</a><a class="np-lang" href="/en/" lang="en">EN</a><a class="np-nav-cta" href="/enterprise/start/">預約評估</a></div></details></nav></div><div class="folio-line">
-<div class="np-section-bar"><div><span class="np-label-tag">Reader Services</span><span class="np-label-sub">讀者服務</span></div></div>
-<!-- TB:NAV:END --><header class="paper-meta"><strong>讀者服務</strong><time></time><span data-paper-added="" class="paper-destination">下一份：台灣企業 AI Agent 導入與治理</span><b>第 1 版 / 1</b></header></div><div class="paper-copy"><div class="wrap">
-
-  <p class="eyebrow">FREE CONSULTATION</p>
-  <h1>我想了解<br>請與我聯絡</h1>
-  <p class="lead">留下聯絡方式，我們會在 1 個工作天內回覆你，安排一次 30 分鐘免費 AI 評估。</p>
-  <ul class="facts"><li>30 分鐘</li><li>全程免費</li><li>不先收任何費用</li></ul>
-
-  <section class="panel" aria-labelledby="form-title">
-    <div class="step"><span class="n">01</span><h2 id="form-title">填寫聯絡方式</h2></div>
-
-    <form id="book-form" novalidate>
-      <div class="field">
-        <label for="book-name">怎麼稱呼你 <small>必填</small></label>
-        <input type="text" id="book-name" name="name" maxlength="40" autocomplete="name" placeholder="例如：王小姐、陳經理" required>
-      </div>
-
-      <div class="field">
-        <label for="book-email">Email <small>必填</small></label>
-        <input type="email" id="book-email" name="email" maxlength="254" autocomplete="email" inputmode="email" placeholder="name@company.com" required>
-      </div>
-
-      <div class="field">
-        <div class="flabel"><span>偏好聯絡管道</span><small>單選</small></div>
-        <div class="channel-group" role="radiogroup" aria-label="偏好聯絡管道">
-          <div class="channel-opt">
-            <input type="radio" name="channel" id="ch-line" value="line">
-            <label for="ch-line">LINE</label>
-          </div>
-          <div class="channel-opt">
-            <input type="radio" name="channel" id="ch-tg" value="telegram">
-            <label for="ch-tg">Telegram</label>
-          </div>
-          <div class="channel-opt">
-            <input type="radio" name="channel" id="ch-wa" value="whatsapp">
-            <label for="ch-wa">WhatsApp</label>
-          </div>
-          <div class="channel-opt">
-            <input type="radio" name="channel" id="ch-email" value="email">
-            <label for="ch-email">只用 Email</label>
-          </div>
-        </div>
-        <div class="handle-wrap" id="handle-wrap">
-          <div class="field" style="margin:0">
-            <label for="book-handle" style="margin-top:4px">帳號名稱 <small>選填，方便我們找到你</small></label>
-            <input type="text" id="book-handle" name="handle" maxlength="80" placeholder="你在該平台上顯示的名字或 ID">
-          </div>
-        </div>
-      </div>
-
-      <div class="field">
-        <div class="flabel"><span>方便聯繫的時段</span><small>可複選</small></div>
-        <div class="time-checks" role="group" aria-label="方便聯繫的時段">
-          <div class="time-check-opt">
-            <input type="checkbox" name="timeslot" id="ts-wd" value="平日白天">
-            <label for="ts-wd">平日白天</label>
-          </div>
-          <div class="time-check-opt">
-            <input type="checkbox" name="timeslot" id="ts-we" value="平日晚上">
-            <label for="ts-we">平日晚上</label>
-          </div>
-          <div class="time-check-opt">
-            <input type="checkbox" name="timeslot" id="ts-wk" value="週末">
-            <label for="ts-wk">週末</label>
-          </div>
-        </div>
-        <div class="field" style="margin:12px 0 0">
-          <input type="text" id="book-time-note" name="time-note" maxlength="80" placeholder="備注（選填）：例如「平日 10:00–12:00 為主」">
-        </div>
-      </div>
-
-      <div class="field">
-        <label for="book-inquiry">想了解什麼 <small>選填</small></label>
-        <input type="text" id="book-inquiry" name="inquiry" maxlength="120" placeholder="例如：想了解企業 AI 助理導入費用">
-      </div>
-
-      <div class="privacy-box" role="note">
-        <p>我們只用你選的方式聯絡你，不會加入任何廣告名單。</p>
-        <p>你提供的姓名、Email 及聯絡偏好，蒐集目的為「回覆本次諮詢並安排評估」，僅供 Think BIG（大想成業有限公司）內部使用，不對外提供予第三方。資料自送出日起保存 2 年，期滿刪除（加密封存最多再 90 天）；你也可以隨時要求提早刪除（與<a href="/privacy.html">隱私權政策</a>保存期間表「官網詢問」列相同）。如果你選擇以 LINE、Telegram 或 WhatsApp 聯絡，我們會透過該平台回覆你，平台如何處理訊息依該平台的隱私權政策。如需查詢、更正或刪除，請寄信至 <a href="mailto:AI@thinkbigtw.com">AI@thinkbigtw.com</a>，我們將於 7 個工作日內處理。</p>
-      </div>
-
-      <label class="book-consent">
-        <input type="checkbox" id="book-consent" name="consent" required>
+<nav id="tb-nav" class="night-nav"><a href="/">Think BIG</a><a class="np-lang" href="/en/">English</a><details class="np-more"><summary>更多</summary><a href="/enterprise/">企業方案</a><a href="/enterprise/departments/">部門</a><a href="/pricing/personal/">個人方案</a><a href="/portfolio/">作品集</a><a href="/plaza/taipei/">城市漫遊</a><a href="/experience/">AI 實戰體驗</a><a href="/guides/">指南</a><a href="/trust/">資料安全</a><a href="/pricing/">價格</a><a href="/library/">資料庫</a><a href="/faq/">FAQ</a><a href="/book/">預約免費評估</a><a href="#tb-footer">聯絡資訊與條款</a></details></nav>
+<!-- TB:NAV:END -->
+<main id="main" class="paper"><span id="p1"></span><header class="opening"><div><img class="night-cover" src="/assets/home/cards/ent-check.webp" alt=""><small class="cover-note">畫面由 AI 生成</small><h1>預約免費<br>AI 評估</h1><p class="lead">留下聯絡方式，我們會在 1 個工作天內回覆你，安排一次 30 分鐘免費 AI 評估。</p><ul class="facts"><li>30 分鐘</li><li>全程免費</li><li>不先收任何費用</li></ul></div></header><section aria-labelledby="form-title" class="panel">
+<div class="step"><span class="number">01</span><h2 id="form-title">填寫聯絡方式</h2></div>
+<form id="book-form" novalidate="">
+<div class="field">
+<label for="book-name">怎麼稱呼你 <small>必填</small></label>
+<input autocomplete="name" id="book-name" maxlength="40" name="name" placeholder="例如：王小姐、陳經理" required="" type="text"/>
+</div>
+<div class="field">
+<label for="book-email">Email <small>必填</small></label>
+<input autocomplete="email" id="book-email" inputmode="email" maxlength="254" name="email" placeholder="name@company.com" required="" type="email"/>
+</div>
+<div class="field">
+<div class="flabel"><span>偏好聯絡管道</span><small>單選</small></div>
+<div aria-label="偏好聯絡管道" class="channel-group" role="radiogroup">
+<div class="channel-opt">
+<input id="ch-line" name="channel" type="radio" value="line"/>
+<label for="ch-line">LINE</label>
+</div>
+<div class="channel-opt">
+<input id="ch-tg" name="channel" type="radio" value="telegram"/>
+<label for="ch-tg">Telegram</label>
+</div>
+<div class="channel-opt">
+<input id="ch-wa" name="channel" type="radio" value="whatsapp"/>
+<label for="ch-wa">WhatsApp</label>
+</div>
+<div class="channel-opt">
+<input id="ch-email" name="channel" type="radio" value="email"/>
+<label for="ch-email">只用 Email</label>
+</div>
+</div>
+<div class="handle-wrap" id="handle-wrap">
+<div class="field" style="margin:0">
+<label for="book-handle" style="margin-top:4px">帳號名稱 <small>選填，方便我們找到你</small></label>
+<input id="book-handle" maxlength="80" name="handle" placeholder="你在該平台上顯示的名字或 ID" type="text"/>
+</div>
+</div>
+</div>
+<div class="field">
+<div class="flabel"><span>方便聯繫的時段</span><small>可複選</small></div>
+<div aria-label="方便聯繫的時段" class="time-checks" role="group">
+<div class="time-check-opt">
+<input id="ts-wd" name="timeslot" type="checkbox" value="平日白天"/>
+<label for="ts-wd">平日白天</label>
+</div>
+<div class="time-check-opt">
+<input id="ts-we" name="timeslot" type="checkbox" value="平日晚上"/>
+<label for="ts-we">平日晚上</label>
+</div>
+<div class="time-check-opt">
+<input id="ts-wk" name="timeslot" type="checkbox" value="週末"/>
+<label for="ts-wk">週末</label>
+</div>
+</div>
+<div class="field" style="margin:12px 0 0">
+<input id="book-time-note" maxlength="80" name="time-note" placeholder="備注（選填）：例如「平日 10:00–12:00 為主」" type="text"/>
+</div>
+</div>
+<div class="field">
+<label for="book-inquiry">想了解什麼 <small>選填</small></label>
+<input id="book-inquiry" maxlength="120" name="inquiry" placeholder="例如：想了解企業 AI 助理導入費用" type="text"/>
+</div>
+<div class="privacy-box" role="note">
+<p>我們只用你選的方式聯絡你，不會加入任何廣告名單。</p>
+<p>你提供的姓名、Email 及聯絡偏好，蒐集目的為「回覆本次諮詢並安排評估」，僅供 Think BIG（大想成業有限公司）內部使用，不對外提供予第三方。資料自送出日起保存 2 年，期滿刪除（加密封存最多再 90 天）；你也可以隨時要求提早刪除（與<a href="/privacy.html">隱私權政策</a>保存期間表「官網詢問」列相同）。如果你選擇以 LINE、Telegram 或 WhatsApp 聯絡，我們會透過該平台回覆你，平台如何處理訊息依該平台的隱私權政策。如需查詢、更正或刪除，請寄信至 <a href="mailto:AI@thinkbigtw.com">AI@thinkbigtw.com</a>，我們將於 7 個工作日內處理。</p>
+</div>
+<label class="book-consent">
+<input id="book-consent" name="consent" required="" type="checkbox"/>
         我已閱讀上方個資告知，同意 Think BIG 為回覆這次諮詢蒐集與利用我的資料。
       </label>
-
-      <button class="primary" id="book-submit" type="submit">送出</button>
-      <p class="msg" id="book-msg" role="alert"></p>
-    </form>
-
-    <div class="book-success" id="book-success" tabindex="-1" aria-live="polite" role="status" hidden>
-      <div class="check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-      <h2>已收到，1 個工作天內回覆你</h2>
-      <p>我們會用你選的方式聯絡你，不會加任何廣告名單。</p>
-    </div>
-  </section>
-
-  <p class="foot">大想成業有限公司・統編 62136066　<a href="/privacy.html">隱私權政策</a></p>
+<button class="primary" id="book-submit" type="submit">送出</button>
+<p class="msg" id="book-msg" role="alert"></p>
+</form>
+<div aria-live="polite" class="book-success" hidden="" id="book-success" role="status" tabindex="-1">
+<div class="check"><svg viewbox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></div>
+<h2>已收到，1 個工作天內回覆你</h2>
+<p>我們會用你選的方式聯絡你，不會加任何廣告名單。</p>
 </div>
-
-<script src="/assets/tb-intake-outbox.js?v=1231" defer></script>
-<script>
+</section><p class="foot">大想成業有限公司・統編 62136066　<a href="/privacy.html">隱私權政策</a></p></main><footer id="tb-footer"><div><a aria-label="Think BIG 首頁" class="tb-f-logo" href="/">Think BIG</a><p>替公司安裝 AI 助理。<br/>雲端 AI 團隊・公司設備安裝・流程整合・年度維運</p><div class="tb-f-social">
+<a aria-label="Instagram" href="https://www.instagram.com/think_big_ai/" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><rect height="20" rx="5" width="20" x="2" y="2"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
+</a>
+<a aria-label="YouTube" href="https://www.youtube.com/@think_big_ai_tw" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"></path><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"></polygon></svg>
+</a>
+<a aria-label="LINE" href="https://lin.ee/n5KW430" onclick="gtag('event','click_line',{cta_id:'footer_social',page_section:'footer'});gtag('event','line_click',{cta_id:'footer_social',page_section:'footer'})" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" viewbox="0 0 32 32"><path d="M16 2C8 2 1 7 1 14s6 11 13 12l-1 5c6-3 18-10 18-17S24 2 16 2Z" fill="currentColor"></path><text fill="white" font-size="10" font-weight="bold" x="4" y="18">LINE</text></svg>
+</a>
+<a aria-label="Threads" href="https://www.threads.net/@think_big_ai" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="M19 8C18 4 15 2 11 2C5 2 2 6 2 12s3 10 9 10c5 0 9-3 9-7s-4-5-8-5c-6 0-6 7-1 7 4 0 5-4 5-7s-2-4-5-4q-2 0-4 2"></path></svg>
+</a>
+</div></div><div class="tb-f-links"><a href="/enterprise/process/">導入步驟</a><a href="/enterprise/fde/">現場服務</a><a href="/enterprise/">企業</a><a href="/enterprise/departments/">部門</a><a href="/pricing/personal/">個人</a><a href="/guides/">指南</a><a href="/services/ai-visibility/">搜尋曝光</a><a href="/portfolio/">作品集</a><a href="/experience/">AI 實戰體驗</a><a href="/plaza/taipei/">城市漫遊</a><a href="/library/">Library</a><i aria-hidden="true" class="tb-f-break"></i><a href="/enterprise/process/">導入流程</a><a href="/trust/">資料安全</a><a href="/book/">我想了解，請與我聯絡</a><a href="https://lin.ee/n5KW430" rel="noopener noreferrer" target="_blank">LINE 洽詢 ↗</a><a href="mailto:AI@thinkbigtw.com">AI@thinkbigtw.com</a></div><div class="tb-copy"><span>© 2026 Think BIG・台灣<br/>大想成業有限公司 Think BIG Make it Real CO., LTD.｜統一編號 62136066<br/>營業所：臺中市南區五權南路 167 號地下一層之 6｜<a href="tel:+886908898903">0908-898-903</a>｜AI@thinkbigtw.com</span><div class="tb-legal"><a href="/about/">關於 Think BIG</a><a href="/guides/glossary/">術語表</a><a href="/privacy.html">隱私權政策</a><a href="#cookie-settings">Cookie 設定</a><a href="/terms.html">服務條款</a><a href="/refund.html">退款政策</a><a href="/contact/">聯絡我們</a><a href="/faq/">常見問題</a><a href="/en/" lang="en">English</a></div></div></footer><script src="/assets/tb-intake-outbox.js?v=1231" defer></script><script>
 (function(){
   function newId(){try{return crypto.randomUUID()}catch(e){var t=Date.now();return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){var r=(t+Math.random()*16)%16|0;t=Math.floor(t/16);return(c==='x'?r:(r&0x3|0x8)).toString(16)})}}
 
@@ -338,8 +263,7 @@ h1{font-size:clamp(28px,7vw,40px);line-height:1.2;letter-spacing:-.01em;margin:0
     doSubmit();
   });
 })();
-</script><script src="/nav.js?v=1231" defer></script><!-- TB:FOOTER:START -->
-</div><a class="paper-exit" rel="prev" href="/contact/">← 上一欄</a><footer id="tb-footer"><div><a class="tb-f-logo" href="/" aria-label="Think BIG 首頁"><img src="/assets/brand/thinkbig-dark.png" width="1509" height="327" alt="Think BIG"></a><p>企業 AI Agent 導入與治理。<br>雲端 AI 團隊・地端部署・流程整合・年度維運</p><div class="tb-f-social"><a href="https://www.instagram.com/think_big_ai/" target="_blank" rel="noopener" aria-label="Instagram @think_big_ai"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a><a href="https://lin.ee/n5KW430" target="_blank" rel="noopener noreferrer" aria-label="LINE 官方帳號"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg></a><a href="https://www.youtube.com/@think_big_ai_tw" target="_blank" rel="noopener noreferrer" aria-label="YouTube @think_big_ai_tw"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg></a></div></div><div class="tb-f-links"><a href="/enterprise/">企業導入</a><a href="/enterprise/departments/">AI 部門</a><a href="/pricing/personal/">個人方案</a><a href="/guides/">指南</a><a href="/services/ai-visibility/">SEO／AEO／GEO</a><a href="/portfolio/">作品集</a><a href="/experience/">AI 實戰體驗</a><a href="/plaza/taipei/">城市漫遊</a><a href="/library/">Library</a><i class="tb-f-break" aria-hidden="true"></i><a href="/enterprise/process/">導入流程</a><a href="/trust/">資安與治理</a><a href="/book/">我想了解，請與我聯絡</a><a href="https://lin.ee/n5KW430" target="_blank" rel="noopener noreferrer">LINE 洽詢 ↗</a></div><div class="tb-copy"><span>© 2026 Think BIG・台灣<br>大想成業有限公司 Think BIG Make it Real CO., LTD.｜統一編號 62136066<br>營業所：臺中市南區五權南路 167 號地下一層之 6｜<a href="tel:+886908898903">0908-898-903</a>｜AI@thinkbigtw.com</span><div class="tb-legal"><a href="/about/">關於 Think BIG</a><a href="/guides/glossary/">術語表</a><a href="/privacy.html">隱私權政策</a><a href="#cookie-settings">Cookie 設定</a><a href="/terms.html">服務條款</a><a href="/refund.html">退款政策</a><a href="/contact/">聯絡我們</a><a href="/faq/">常見問題</a></div></div></footer><a class="paper-exit" rel="next" href="/">下一欄 →</a></section></main><nav id="folio" aria-label="版次"><button type="button" aria-label="上一版">←</button><a href="#p1">1</a><button type="button" aria-label="下一版">→</button><button type="button" class="paper-all">全文</button></nav>
+</script>
 <!-- TB:FOOTER:END -->
-</body>
+<script defer src="/ask-ai.js?v=20270101"></script></body>
 </html>
