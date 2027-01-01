@@ -272,7 +272,6 @@ body #main-content>h2:first-of-type+a,body #motion .go{
  .night .process li>span{display:block}
 }
 .night .issue-list .issue{border-bottom:0}
-.night .issue-list .issue:last-child{border-bottom:1px solid var(--line)}
 .night .plans-intro h1{word-break:keep-all}
 /* 2027-01-01 design review round 1 */
 #tb-footer svg[fill="none"]{fill:none}
@@ -282,9 +281,7 @@ html body.night main a.cta-btn{display:inline-flex;align-items:center;min-height
 .night .paper-copy .body dt{margin-top:20px;font-weight:600}
 .night .issue-list .issue:has(.issue-meta span + span) .issue-no{display:none}
 .night .issue-list .issue-meta{font-size:14px;opacity:.75}
-.night .issue-list:has(~ .issue-list) .issue:last-child{border-bottom:0}
 @media(max-width:600px){
- .night table:has(tr>:nth-child(5)) :is(td,th){min-width:128px;overflow-wrap:break-word}
  .night .paper-copy .body :is(td,th){font-size:15px;padding:10px 8px}
 }
 @media(min-width:1000px){
@@ -297,3 +294,7 @@ body.night a.home,body.night h1{border-color:var(--line)}
 .night[data-paper="pricing"] main .crumb{display:none}
 @media(min-width:1000px){html:lang(en) .night .opening h1:has(+ .pp-lead){font-size:56px;max-width:520px}}
 @media(max-width:600px){.night main table{padding:0;border:0}}
+.night table:has(tr>:nth-child(5)) :is(td,th){min-width:128px;overflow-wrap:break-word}
+.night table:has(tr>:nth-child(5)) :is(td,th):first-child{max-width:210px}
+body:has(#tb-ai-launcher) #tb-footer a[href*="lin.ee"]{margin-right:16px!important}
+@media(max-width:600px){.night .paper-copy .body table:not(:has(tr>:nth-child(4))) td:first-child{min-width:104px}}
