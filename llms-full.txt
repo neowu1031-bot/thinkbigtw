@@ -46533,3 +46533,390 @@ GOVERNANCE ADVISORY
 ## 遠端安裝與存取權限
 
 遠端安裝期間，工程師會透過 AnyDesk／DeskIn 操作客戶電腦，可能看到畫面上的工作資料或敏感資訊。僅依安裝所需的最小權限與客戶確認的範圍操作；客戶在場確認，可先關閉無關文件與視窗。安裝後客戶可中止連線並移除遠端存取權限，後續連線須另行取得授權。
+
+URL: https://thinkbigtw.com/en/news/year-boundary-week-number-bug-20270101/
+
+# New Year week: could your automated report print the wrong year and week? | Think BIG NEWS
+
+[← Think BIG NEWS](https://thinkbigtw.com/en/news/)
+
+AI Deployment Field Notes · Issue 044
+THINKBIGTW.COM
+
+# THINK BIG
+
+NEWS
+
+AI 導入實測手記
+
+January 1, 2027 · Friday
+·
+AI Deployment Field Notes
+·
+Issue 044
+
+ISO Week Numbers · Year Boundary · Automation Tests
+
+## New Year week: could your automated report print the wrong year and week?
+
+Think BIG Media  |  January 1, 2027
+
+It can, if the year and the week number come from different rules. January 1 to 3, 2027 belong to week 53 of 2026 in the ISO week system. Join the calendar year to the ISO week number and you get 2027-W53, which is wrong. Weekly reports, backup file names, and schedules that work out "last week" can be checked today.
+
+## 1.  On New Year's Day, the year and the week do not match
+
+ISO weeks start on Monday, and week 1 is the week containing January 4. Python's official documentation lists the ISO year (%G) separately from the calendar year (%Y), and uses %G with the ISO week number %V.
+
+| Date | %Y-W%V (wrong) | %G-W%V (right) |
+|------|----------------|----------------|
+| Fri 2027-01-01 | 2027-W53 | 2026-W53 |
+| Mon 2027-01-04 | 2027-W01 | 2027-W01 |
+
+The spreadsheet WEEKNUM function uses different rules by default. For ISO week numbers, use return type 21.
+
+## 2.  What we suggest: five places to check today
+
+1. File names and report titles — look for %Y used together with %V.
+2. How "last week" is worked out — week number minus 1 gives week 0 in week 1.
+3. Years typed into templates, including other calendar systems.
+4. Dates in prompts — have your program pass today's date in.
+5. Ranges that cross months and years.
+
+## 3.  Year-boundary test table
+
+| Test date | What to check |
+|-----------|---------------|
+| 2026-12-31 | Year-week is 2026-W53 |
+| 2027-01-01 | Still 2026-W53, not 2027-W53 |
+| 2027-01-04 | Becomes 2027-W01; "last week" is 2026-W53 |
+| 2027-01-05 | "Last month" is December 2026 |
+
+## Frequently Asked Questions
+
+Q: Why is January 1, 2027 in week 53 of 2026?
+
+ISO weeks start on Monday, and week 1 must contain January 4. Week 1 of 2027 starts on January 4, so the days before it belong to the last week of 2026.
+
+Q: What is the difference between %Y and %G?
+
+%Y is the calendar year; %G is the ISO week-numbering year. Pair %V with %G.
+
+Q: Why does the spreadsheet week differ from my script?
+
+WEEKNUM uses another rule by default. For ISO week numbers, use return type 21.
+
+Q: Is this only a New Year problem?
+
+The wrong year appears only around the year boundary, but last-week and last-month logic is worth checking at the start of each month and year.
+
+Q: We have no developers. How do we check?
+
+Open this week's report and backup folder. If you see 2027-W53 in the names or titles, it needs fixing.
+
+Sources:
+[1] Python documentation, datetime module. https://docs.python.org/3/library/datetime.html
+[2] WEEKNUM function documentation. https://support.microsoft.com/en-us/office/weeknum-function-e5c43a03-b4ab-426c-b411-b18c13c75340
+
+---
+
+URL: https://thinkbigtw.com/library/news/year-boundary-week-number-bug-20270101/
+
+# 跨年這週，自動化報表會不會寫錯年份和週次？｜Think BIG NEWS
+
+[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
+
+AI 導入實測手記 · 第 044 期
+THINKBIGTW.COM
+
+# THINK BIG
+
+NEWS
+
+AI DEPLOYMENT FIELD NOTES
+
+2027 年 1 月 1 日　星期五
+·
+AI 導入實測手記
+·
+第 044 期
+
+ISO 週數 · 跨年 · 自動化測試
+
+## 跨年這週，自動化報表會不會寫錯年份和週次？
+
+Think BIG 自媒體部　|　2027 年 1 月 1 日
+
+會，如果年份和週次取自兩套不同的算法。2027 年 1 月 1 日到 3 日，在 ISO 週制裡屬於 2026 年第 53 週。把「曆年」和「ISO 週數」直接拼起來，會得到 2027-W53，這是錯的。週報、備份檔名、判斷「上週」的排程，今天就可以檢查一次。
+
+## 一　元旦那天，年和週對不上
+
+ISO 週制的一週從星期一開始，第 1 週是含 1 月 4 日的那一週。Python 官方文件把 ISO 年（%G）和曆年（%Y）分開列，並寫明兩者不能互換；ISO 週數（%V）要搭配 %G。
+
+| 日期 | %Y-W%V（錯） | %G-W%V（對） |
+|------|-------------|-------------|
+| 2027-01-01（五） | 2027-W53 | 2026-W53 |
+| 2027-01-04（一） | 2027-W01 | 2027-W01 |
+
+試算表的 WEEKNUM 函數預設用不同算法。需要 ISO 週數時，改用回傳類型 21。
+
+## 二　我們建議今天檢查五個地方
+
+1. 檔名與週報標題的年週寫法。2. 「上週」怎麼算。3. 範本裡寫死的年份（含民國年）。4. 提示詞裡的日期。5. 跨月跨年的區間。
+
+## 三　跨年測試表
+
+| 測試日期 | 要看什麼 |
+|---------|---------|
+| 2026-12-31 | 年週是 2026-W53 |
+| 2027-01-01 | 仍是 2026-W53，不是 2027-W53 |
+| 2027-01-04 | 變成 2027-W01；「上週」是 2026-W53 |
+| 2027-01-05 | 「上個月」是 2026 年 12 月 |
+
+## 常見問題
+
+Q1：為什麼 2027 年 1 月 1 日算在 2026 年第 53 週？ISO 週制以星期一起算，第 1 週要含 1 月 4 日。2027 年的第 1 週從 1 月 4 日開始，之前幾天屬於 2026 年最後一週。
+
+Q2：%Y 和 %G 差在哪？%Y 是曆年，%G 是 ISO 週年。用到 %V 時要配 %G。
+
+Q3：試算表的週次為什麼和程式不一樣？WEEKNUM 預設用另一套算法，需要 ISO 週數時改用回傳類型 21。
+
+Q4：只有跨年會出問題嗎？年份錯置只在跨年前後幾天，但上週上個月的區間每月初都值得看。
+
+Q5：沒有程式人員怎麼檢查？打開這週的週報和備份資料夾，看年份週次是否合理。出現 2027-W53 就要修。
+
+來源：
+[1] https://docs.python.org/3/library/datetime.html
+[2] https://support.microsoft.com/en-us/office/weeknum-function-e5c43a03-b4ab-426c-b411-b18c13c75340
+
+---
+
+
+---
+
+URL: https://thinkbigtw.com/en/news/local-ai-11-months-behind-20270103/
+
+# Is laptop AI only a year behind? It depends on the job | Think BIG NEWS
+
+[← Think BIG NEWS](https://thinkbigtw.com/en/news/)
+
+AI Deployment Field Notes · Issue 045
+THINKBIGTW.COM
+
+Local AI · Open Weights · Task Evaluation
+
+## Is laptop AI only a year behind? It depends on the job
+
+Think BIG Media Team  |  January 3, 2027
+
+"About 11 months behind" is an average, not a figure that applies to every task. In the same analysis, the gap is roughly 5 to 7 months for coding and technical reasoning, and about 28.5 months for answering factual questions from memory. So decide one job at a time: test it on your own questions, and move it if it passes.
+
+(Based on an analysis published by the research organization Epoch AI on December 22, 2026, and one community discussion. Checked January 1, 2027.)
+
+## 1.  What the research says, and under what conditions
+
+The analysis compares two trend lines: the best models of any kind, and open-weight models under 40 billion parameters. [1]
+
+- Since January 2024, the smaller models have reached the frontier's level about 11.2 months later on average (90% confidence interval: 9.8 to 12.2 months).
+
+- The yardstick is a composite index that combines many benchmarks.
+
+- "Runs on a laptop" means a MacBook Pro with 48GB of memory. The researchers gave the three top small models a coding task on that machine, and all three finished the coding portion within an hour. They note that measurements from a single task do not represent every workload.
+
+- Fitting a model on a machine like this generally takes a compressed version, while the lag figures above use scores from uncompressed versions. In three separate comparisons, versions compressed to about 4-bit showed either no consistent penalty or a gap within the uncertainty of the scores. The author says the evidence is limited to those three, with no data on other precisions.
+
+The gap varies by type of work (as of December 21, 2026): [1]
+
+Type of work
+How far small models trail the frontier
+Coding agents, technical reasoning
+About 5 to 7 months (some figures are lower bounds)
+
+Factual questions answered from memory, with no lookup
+About 28.5 months
+
+One point is easy to lose behind the headline. On the trend lines, the overall gap grew from 6.3 months in January 2024 to 16.2 months in December 2026. [1] Small models keep improving; the frontier is just moving faster.
+
+The analysis also offers a clue about the large gap on factual questions: those scores track a model's size closely and its release date hardly at all. [1] Our reading is that attaching the source material will help more than waiting for the next small model.
+
+## 2.  Limits and objections
+
+Not everyone accepts the composite score.  Some commenters argue that merging different kinds of tests does not compare like with like, and that some pairings in the chart do not match their experience in use. [2]
+
+Models may be tuned to the tests.  Some suspect this inflates certain scores. [2] Others counter that an aggregate of benchmarks is less likely to be flawed than any single one. [2]
+
+48GB is not a typical office laptop.  Commenters raised this too. [2] The MacBook Pro was also the only laptop the researchers tested. If yours has 16GB or 32GB, or is a different type of machine, do not assume these numbers carry over.
+
+## 3.  How we suggest you decide
+
+1. Compare on your own questions.  Take questions your team really asks, such as "How long is the warranty on this product?" or "When does this contract expire?" Write down the correct answers, run the local model and your current cloud service on both, and look at where each goes wrong. See [how to choose a local model](https://thinkbigtw.com/en/news/local-ai-model-selection-20261031/).
+
+2. Count three things in memory: the model, the context, and the number of people using it at once.  A file that fits may not fit once three people are using it. See [what an oversized context does](https://thinkbigtw.com/en/news/ai-context-length-too-large-20261027/).
+
+3. Check that it has not spilled onto the CPU.  Loading and answering does not mean the whole model is running on the graphics chip. See [the GPU check](https://thinkbigtw.com/en/news/local-llm-gpu-check-20261005/) and [how to verify a vendor's hardware claim](https://thinkbigtw.com/en/news/laptop-145b-model-check-20261116/).
+
+## 4.  What we suggest: three columns
+
+This table is a suggested starting point, not a test result. Jobs in the first column still have to pass your own question set.
+
+Try locally first
+Move only with source documents attached
+Don't move yet
+Small tools and script edits that someone will test
+Looking up company policies or product specs
+Factual questions with no document to attach
+
+Step-by-step calculations where right and wrong are clear
+Answering from a contract or manual
+Errors would hit customers or money and nobody reviews (true in the cloud too: assign a reviewer first)
+
+Fixed-format cleanup a person can check at a glance
+Summarizing a set of meeting notes or emails
+Jobs that have not passed your question set
+
+For factual lookups, give the model the document and ask it to point to the passage it used, so a person can check.
+
+## Editor's note · How Think BIG works
+
+(This is Think BIG's suggestion, separate from the reporting above.)
+
+We suggest deciding one job at a time. For each, write down a question set, the errors you can accept, and who reviews. Move what passes, leave the rest where it is, and rerun the same questions when you change models.
+
+## FAQ
+
+Q1: Are local models just one year behind cloud models?
+That is the average on a composite index. Factual recall trails by about 28.5 months; coding and technical reasoning by about 5 to 7. [1]
+Q2: Will any laptop do?
+No. The research tested a MacBook Pro with 48GB of memory. [1] For any other machine, you need to test it yourself.
+Q3: Does compression make a model worse?
+Three comparisons at about 4-bit showed no consistent loss, but that is a small sample and says nothing about other precisions. [1] Test with your own questions.
+Q4: Can a local model answer questions about our own documents?
+Worth trying, as long as you attach the source documents instead of relying on the model's memory, and spot-check the passages it cites.
+Q5: Where do we start?
+Choose one of these three: putting meeting notes into a fixed format, sorting customer emails by type, or editing a small script that someone will test. Write 10 to 20 test questions with correct answers, run them on both the local model and the cloud service, compare, then decide.
+
+## Sources
+
+Checked: 2027-01-01. The originals govern.
+
+- Epoch AI, Avery Yen, "Frontier AI performance arrives in laptop-sized open models approximately 11 months later" (published 2026-12-22, CC BY). [https://epoch.ai/data-insights/laptop-open-models-eci-gap](https://epoch.ai/data-insights/laptop-open-models-eci-gap)
+
+- Hacker News discussion (from 2026-12-26; comments are personal opinions). [https://news.ycombinator.com/item?id=51062875](https://news.ycombinator.com/item?id=51062875)
+
+The suggestions and the editor's note reflect Think BIG's own practice views and are not industry statistics or evidence of client results.
+
+Think BIG, Make it Real! Think BIG Make it Real CO., LTD.
+
+---
+
+URL: https://thinkbigtw.com/library/news/local-ai-11-months-behind-20270103/
+
+# 筆電跑的 AI 只落後一年？先看你要它做哪件事 | Think BIG NEWS
+
+[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
+
+AI 導入實測手記 · 第 045 期
+THINKBIGTW.COM
+
+本機 AI · 開放權重 · 工作評估
+
+## 筆電跑的 AI 只落後一年？先看你要它做哪件事
+
+Think BIG 自媒體部  |  2027 年 1 月 3 日
+
+「落後約 11 個月」是平均值，不是每件工作都落後 11 個月。同一份研究裡，寫程式與理工推理類的差距約 5 到 7 個月，不靠外部資料回答事實問題的差距約 28.5 個月。要不要搬到本機，一件一件決定：先用自己的題目測，通過的再搬。
+
+（本文依研究機構 Epoch AI 2026 年 12 月 22 日發布的分析與一則社群討論撰寫。查核日期 2027 年 1 月 1 日。）
+
+## 一、 現象：研究說了什麼，條件是什麼
+
+這份研究比較兩條趨勢線：所有模型的最前線，以及參數量 400 億以下、權重公開的模型。[1]
+
+- 2024 年 1 月以來，後者平均約 11.2 個月後達到前者的水準（90% 信賴區間 9.8 到 12.2 個月）。
+
+- 衡量方式是一個把多種測驗合併起來的綜合指標。
+
+- 「筆電跑得動」指的是 48GB 記憶體的 MacBook Pro。研究者用排名前三的小模型，在這台機器上各跑了一個寫程式任務，三個都在一小時內做完寫程式的部分。研究也寫明，單一任務的量測不代表所有工作。
+
+- 要塞進這樣的機器，通常得用壓縮過的版本，而上面的落後月數是用未壓縮版本的分數算的。研究另外比了三組約 4 位元的壓縮版，沒有看到一致的退步，或差距在誤差內；作者也說明只比了這三組，其他精度沒有資料。
+
+差距依工作類型不同（以 2026 年 12 月 21 日的資料計算）：[1]
+
+工作類型
+小模型落後最前線
+寫程式的 AI Agent、理工推理
+約 5 到 7 個月（其中部分是下限值，實際可能更久）
+
+不查資料、單靠記憶回答事實問題
+約 28.5 個月
+
+還有一點容易被標題蓋掉：依趨勢線估算，整體差距從 2024 年 1 月的 6.3 個月，拉長到 2026 年 12 月的 16.2 個月。[1] 小模型一直在進步，只是最前線走得更快。
+
+事實題落後特別多，研究也給了線索：這類分數和模型大小關係密切，和發布時間幾乎無關。[1] 我們的解讀是，與其等下一版小模型，不如把資料直接附給它。
+
+## 二、 限制與質疑
+
+綜合指標怎麼合併，有人不買單。  社群討論中有人認為，把性質不同的測驗合成一個分數，比的不是同一件事；也有人覺得某些模型被說成和較早的大型模型差不多，和實際使用感受不符。[2]
+
+模型可能針對測驗調過。  討論裡有人懷疑部分模型的分數因此偏高。[2] 另有人主張，多個測驗的合併值，比單一測驗不容易失準。[2]
+
+48GB 不是一般辦公筆電。  也有留言指出，拿這種規格當代表並不典型。[2] 研究實測的也只有 MacBook Pro 這一種筆電。你手上的機器如果是 16GB、32GB 或其他機型，上面的數字不能直接套用。
+
+## 三、 我們建議怎麼判斷
+
+1. 用自己的題目比。  挑你們真的會問的問題，例如「這項產品的保固多久」「這份合約哪一天到期」，附上標準答案，本機模型和現在用的雲端服務各跑一次，比對錯在哪裡。怎麼挑模型，可參考[本地 AI 模型怎麼選](https://thinkbigtw.com/library/news/local-ai-model-selection-20261031/)。
+
+2. 記憶體要算三樣：模型、上下文、同時使用人數。  模型檔放得下，不代表三個人一起用還放得下。上下文開太大的影響，見[這篇](https://thinkbigtw.com/library/news/ai-context-length-too-large-20261027/)。
+
+3. 確認沒有掉到 CPU。  能載入、能回答，不代表整個模型都在顯示晶片上跑。查法見[本地模型 GPU 檢查](https://thinkbigtw.com/library/news/local-llm-gpu-check-20261005/)。廠商宣稱跑得動的規格怎麼核對，見[這篇](https://thinkbigtw.com/library/news/laptop-145b-model-check-20261116/)。
+
+## 四、 我們的建議：三欄分法
+
+下表是建議的起點，不是實測結果。分到第一欄的工作，也要先通過自己的題組。
+
+可以先拿本機試
+附上原始文件才考慮搬
+先不要搬
+寫小工具、改腳本，有人會執行測試
+查公司規章、產品規格
+沒有資料可附、要靠模型記憶回答的事實問題
+
+有明確步驟、算得出對錯的推算
+依合約或手冊回覆問題
+答錯會直接影響客戶或金錢、又沒有人覆核（放在雲端也一樣，要先安排覆核的人）
+
+固定格式整理，人看一眼就知道對不對
+整理某一批會議紀錄或信件
+自己的題組還沒通過的工作
+
+事實查詢類的工作，重點是把文件交給它，並要求回答指出出自哪一段，讓人能回頭對。
+
+## 編按 · Think BIG 的做法
+
+（以下是 Think BIG 的建議，與上方報導區隔。）
+
+我們建議：搬到本機以「一件工作」為單位決定。每件工作寫下題組、可接受的錯誤、覆核的人；通過的先搬，沒通過的留在原處，換模型時用同一組題目重測。
+
+## FAQ
+
+Q1：本機模型是不是只比雲端差一年？
+那是綜合指標的平均值。事實記憶類的差距約 28.5 個月，寫程式與理工推理類約 5 到 7 個月。[1]
+Q2：任何筆電都跑得動嗎？
+不是。研究測的是 48GB 記憶體的 MacBook Pro。[1] 其他機器要自己測過才知道。
+Q3：壓縮過的版本會不會變差？
+研究比了三組約 4 位元的版本，沒看到一致的退步，但樣本少，其他精度沒有資料。[1] 用你的題組比一次。
+Q4：要查公司自己的資料，本機模型可以嗎？
+可以試，但要把原始文件附給它，不要靠模型記憶，並抽查它引用的段落。
+Q5：從哪裡開始？
+從這三件裡選一件：把會議紀錄整理成固定格式、把客人來信分類、改一支有人會測試的小程式。寫 10 到 20 題含標準答案的題組，本機和雲端各跑一次，比完再決定。
+
+## 參考來源
+
+查核日期：2027-01-01。中文為本文摘譯，以原文為準。
+
+- Epoch AI，Avery Yen，筆電尺寸開放模型與最前線的差距（2026-12-22 發布，CC BY 授權）。[https://epoch.ai/data-insights/laptop-open-models-eci-gap](https://epoch.ai/data-insights/laptop-open-models-eci-gap)
+
+- Hacker News 討論串（2026-12-26 起；留言屬個人意見）。[https://news.ycombinator.com/item?id=51062875](https://news.ycombinator.com/item?id=51062875)
+
+「我們建議」與編按為 Think BIG 的實作觀點，不作為產業統計或客戶成效證據。
+
+Think BIG, Make it Real!　大想成業有限公司
