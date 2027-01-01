@@ -54,12 +54,20 @@ function revealPaperAnchor() {
 }
 if (location.hash) revealPaperAnchor();
 window.addEventListener('hashchange', revealPaperAnchor);
+// Scheduled issues can arrive with the headline marked as a section title.
+const headline = document.querySelector('main .sheet h2.headline');
+if (headline && !document.querySelector('h1')) {
+ const title = document.createElement('h1');
+ for (const attr of headline.attributes) title.setAttribute(attr.name, attr.value);
+ title.append(...headline.childNodes);
+ headline.replaceWith(title);
+}
 // Old scheduled news issues still carry the original paper markup.
 if (document.querySelector('main .sheet,main .issue-list') && !document.querySelector('.night-nav')) {
  document.body.classList.add('night');
  const layout=document.createElement('link');
  layout.rel='stylesheet';
- layout.href='/assets/night.css';
+ layout.href='/assets/night.css?v=20270101b';
  document.head.append(layout);
  const nav=document.getElementById('tb-nav');
  if(nav)nav.className='night-nav';

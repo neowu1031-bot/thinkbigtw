@@ -4077,7 +4077,7 @@ URL: https://thinkbigtw.com/en/
 
 AI-generated images
 
-# Think BIG
+## Think BIG
 
 [Talk to us](https://thinkbigtw.com/book/en/)
 
@@ -5395,7 +5395,7 @@ THINKBIGTW.COM
 
 AI Agent Attacks · Exposure Inventory · Small Business Security
 
-## AI Agents Can Find Their Own Way In: Start by Listing What You Expose to the Internet
+# AI Agents Can Find Their Own Way In: Start by Listing What You Expose to the Internet
 
 Think BIG Media  |  December 2, 2026
 
@@ -5526,7 +5526,7 @@ THINKBIGTW.COM
 
 AI agents · long-term memory · conversation compaction
 
-## Will an AI Assistant Remember This? — Manage History, Summaries, and Memory
+# Will an AI Assistant Remember This? — Manage History, Summaries, and Memory
 
 Think BIG Media  |  November 30, 2026
 
@@ -5621,7 +5621,7 @@ THINKBIGTW.COM
 
 AI Agent Permissions · Least Privilege · Boundary Tests
 
-## Should Your AI Agent's Rules Live in the Prompt, or Somewhere It Can't Change Them?
+# Should Your AI Agent's Rules Live in the Prompt, or Somewhere It Can't Change Them?
 
 Think BIG Media  |  December 16, 2026
 
@@ -5756,7 +5756,7 @@ THINKBIGTW.COM
 
 AI agents · usage limits · scheduling
 
-## An AI Agent Ran All Night? — Set Limits, Schedules, and Stop Conditions
+# An AI Agent Ran All Night? — Set Limits, Schedules, and Stop Conditions
 
 Think BIG Media  |  November 22, 2026
 
@@ -5851,7 +5851,7 @@ THINKBIGTW.COM
 
 AI Security · Automated Attacks · Permissions
 
-## AI Is Being Used to Automate Attacks — Could Your Tools Become Someone Else's Entry Point?
+# AI Is Being Used to Automate Attacks — Could Your Tools Become Someone Else's Entry Point?
 
 Think BIG Content Team  |  October 24, 2026
 
@@ -5982,7 +5982,7 @@ THINKBIGTW.COM
 
 Local AI · Context Length · Memory Management
 
-## Give Your Local AI Too Much “Memory” and It Can Drag Down the Whole Machine — How to Size the Context Length
+# Give Your Local AI Too Much “Memory” and It Can Drag Down the Whole Machine — How to Size the Context Length
 
 Think BIG Content Team  |  October 27, 2026
 
@@ -6084,7 +6084,7 @@ THINKBIGTW.COM
 
 AI Hallucinations · Verification Habits & Business Workflow
 
-## Confidently Wrong: What We Learned When an AI Said Our AI Company Had Nothing to Do with AI
+# Confidently Wrong: What We Learned When an AI Said Our AI Company Had Nothing to Do with AI
 
 Think BIG Content Team  |  October 12, 2026
 
@@ -6208,7 +6208,7 @@ THINKBIGTW.COM
 
 Model Deprecation · Notice Period · Pre-Switch Tests
 
-## The AI model behind your automation has a shutdown date. Do you know it?
+# The AI model behind your automation has a shutdown date. Do you know it?
 
 Think BIG Media Team  |  December 28, 2026
 
@@ -6322,7 +6322,7 @@ THINKBIGTW.COM
 
 Usage Alerts · Spend Caps · Stop-Loss Checklist
 
-## A Usage Alert Is Not a Stop-Loss: What Still Gets Through a Hard Spend Cap?
+# A Usage Alert Is Not a Stop-Loss: What Still Gets Through a Hard Spend Cap?
 
 Think BIG Media  |  December 17, 2026
 
@@ -6470,7 +6470,7 @@ THINKBIGTW.COM
 
 Customer-Facing AI · Pre-Launch Testing · Must-Not-Answer Set
 
-## AI toys pulled from shelves: test what your AI must not answer
+# AI toys pulled from shelves: test what your AI must not answer
 
 Think BIG Media  |  December 22, 2026
 
@@ -6585,7 +6585,7 @@ THINKBIGTW.COM
 
 Ambient AI · Event Triggers · Human Review
 
-## Chat AI or an Ambient Agent? Define Triggers and Stop Conditions
+# Chat AI or an Ambient Agent? Define Triggers and Stop Conditions
 
 Think BIG Media  |  November 14, 2026
 
@@ -6684,7 +6684,7 @@ THINKBIGTW.COM
 
 local AI · system backup · recovery drills
 
-## What Should You Back Up in a Local AI System? — Beyond Model Files
+# What Should You Back Up in a Local AI System? — Beyond Model Files
 
 Think BIG Media  |  November 20, 2026
 
@@ -6779,7 +6779,7 @@ THINKBIGTW.COM
 
 C2PA · Content Credentials · AI disclosure
 
-## Was This Image Made with AI? — What Content Credentials Can Tell You
+# Was This Image Made with AI? — What Content Credentials Can Tell You
 
 Think BIG Media  |  November 18, 2026
 
@@ -6874,7 +6874,7 @@ THINKBIGTW.COM
 
 GEO Source Analysis · Local Brand Placement
 
-## Who Does ChatGPT Cite When It Answers Questions About Taiwan? — Where Local Brands Should Put Their Information
+# Who Does ChatGPT Cite When It Answers Questions About Taiwan? — Where Local Brands Should Put Their Information
 
 Think BIG Content Team  |  October 11, 2026
 
@@ -7013,7 +7013,7 @@ THINKBIGTW.COM
 
 Taipei City Tour
 
-## How open data turns a map into a city you can explore
+# How open data turns a map into a city you can explore
 
 Think BIG Media  |  December 28, 2026
 
@@ -7088,7 +7088,7 @@ THINKBIGTW.COM
 
 Taipei City Tour
 
-## How to explore Taipei and Bangkok in your browser
+# How to explore Taipei and Bangkok in your browser
 
 Think BIG Media  |  December 28, 2026
 
@@ -7159,7 +7159,7 @@ THINKBIGTW.COM
 
 Voice Impersonation · Payment Verification · Business Procedures
 
-## A Familiar Voice Asks You to Transfer Funds. Verify the Request Through a Trusted Channel
+# A Familiar Voice Asks You to Transfer Funds. Verify the Request Through a Trusted Channel
 
 Think BIG Media  |  November 16, 2026
 
@@ -7258,7 +7258,7 @@ THINKBIGTW.COM
 
 AI Deployment · Embedded Engineering · Small Business
 
-## What Is a Forward Deployed Engineer, and Why Is It AI’s Most Wanted Role? — What Small Businesses Can Do Without an FDE Budget
+# What Is a Forward Deployed Engineer, and Why Is It AI’s Most Wanted Role? — What Small Businesses Can Do Without an FDE Budget
 
 Think BIG Content Team  |  October 13, 2026
 
@@ -7372,7 +7372,7 @@ THINKBIGTW.COM
 
 GEO Measurement · AI Visibility
 
-## Asked AI Once and Called It? — AI Answers Are Probabilities, Not Rankings: How to Measure GEO Properly
+# Asked AI Once and Called It? — AI Answers Are Probabilities, Not Rankings: How to Measure GEO Properly
 
 Think BIG Editorial  |  October 9, 2026
 
@@ -7503,7 +7503,7 @@ THINK BIG NEWS   ·  First-hand observations on AI deployment
 
 URL: https://thinkbigtw.com/en/news/
 
-# Think BIG NEWS | First-Hand Observations on AI Deployment
+# Think BIG NEWS
 
 Field notes written from our own deployment experience. One issue per week — the real problems behind the tools, lessons learned on-site, and what to confirm before you start.
 
@@ -7814,7 +7814,7 @@ THINKBIGTW.COM
 
 ISO/IEC 42001:2023 · AI Governance · Management Systems
 
-## What Is ISO/IEC 42001? Documenting How a Business Governs AI
+# What Is ISO/IEC 42001? Documenting How a Business Governs AI
 
 Think BIG Media  |  November 6, 2026
 
@@ -7913,7 +7913,7 @@ THINKBIGTW.COM
 
 Local LLMs · Reading Specs · Acceptance Testing
 
-## A Vendor Says a Laptop Can Run a 145B Model. Can Yours? Total Parameters, Active Parameters, and Measured Memory Are Three Different Numbers
+# A Vendor Says a Laptop Can Run a 145B Model. Can Yours? Total Parameters, Active Parameters, and Measured Memory Are Three Different Numbers
 
 Think BIG Media  |  November 16, 2026
 
@@ -8043,7 +8043,7 @@ THINKBIGTW.COM
 
 AI Agent Deployment
 
-## Thinking about abandoning your AI Agent? Ask these three questions first — and stop getting locked in
+# Thinking about abandoning your AI Agent? Ask these three questions first — and stop getting locked in
 
 Think BIG Editorial  |  October 3, 2026
 
@@ -8144,7 +8144,7 @@ THINKBIGTW.COM
 
 Local LLM · Model Selection · VRAM Management
 
-## Choosing a Local AI Model: Bigger Isn’t Automatically Better — Test It on Your Own Work
+# Choosing a Local AI Model: Bigger Isn’t Automatically Better — Test It on Your Own Work
 
 Think BIG Media  |  October 31, 2026
 
@@ -8249,7 +8249,7 @@ THINKBIGTW.COM
 
 Local AI Deployment
 
-## Is your local AI actually using the GPU? "Installed" doesn't mean "running well"
+# Is your local AI actually using the GPU? "Installed" doesn't mean "running well"
 
 Think BIG Editorial  |  October 5, 2026
 
@@ -8366,7 +8366,7 @@ THINKBIGTW.COM
 
 On-Premises vs. Cloud · AI Agent Deployment · Data Security
 
-## Why Do Some Companies Run AI Agents on Their Own Machines Instead of the Cloud? Start With One Question: Where Does Data Go?
+# Why Do Some Companies Run AI Agents on Their Own Machines Instead of the Cloud? Start With One Question: Where Does Data Go?
 
 Think BIG Content Team  |  October 19, 2026
 
@@ -8485,7 +8485,7 @@ THINKBIGTW.COM
 
 MCP · AI Agents · Access Control
 
-## What Is MCP? Set Permission Boundaries Before Connecting an AI Agent
+# What Is MCP? Set Permission Boundaries Before Connecting an AI Agent
 
 Think BIG Media  |  November 2, 2026
 
@@ -8584,7 +8584,7 @@ THINKBIGTW.COM
 
 Data Path · Local-First · Pre-Adoption Checklist
 
-## Meeting AI tools claim “local-first, no bot”: where does your data go?
+# Meeting AI tools claim “local-first, no bot”: where does your data go?
 
 Think BIG Media  |  December 26, 2026
 
@@ -8697,7 +8697,7 @@ THINKBIGTW.COM
 
 Windows · Unicode Paths · Local AI
 
-## Can a Chinese Windows Username Disrupt Local AI? Check Paths and Logs
+# Can a Chinese Windows Username Disrupt Local AI? Check Paths and Logs
 
 Think BIG Media  |  November 4, 2026
 
@@ -8796,7 +8796,7 @@ THINKBIGTW.COM
 
 local AI · host cooling · power management
 
-## An AI Host in the Office — Plan Power, Cooling, Noise, and Recovery
+# An AI Host in the Office — Plan Power, Cooling, Noise, and Recovery
 
 Think BIG Media  |  November 24, 2026
 
@@ -8891,7 +8891,7 @@ THINKBIGTW.COM
 
 PHP2Shell · Enterprise Security · Patch Management
 
-## AI Joins the Bug Hunt, and the Patch Window Shrinks — What PHP2Shell Means for Enterprise IT
+# AI Joins the Bug Hunt, and the Patch Window Shrinks — What PHP2Shell Means for Enterprise IT
 
 Think BIG Media  |  October 29, 2026
 
@@ -9004,7 +9004,7 @@ THINKBIGTW.COM
 
 Version Management · AI Agents · Update Acceptance
 
-## Should AI Tools Update Automatically? Pin Versions and Plan Patches
+# Should AI Tools Update Automatically? Pin Versions and Plan Patches
 
 Think BIG Media  |  November 8, 2026
 
@@ -9103,7 +9103,7 @@ THINKBIGTW.COM
 
 RAG · Chunking · Retrieval Quality
 
-## AI Keeps Missing the Point in Company Documents? Inspect Retrieval Before Changing Models
+# AI Keeps Missing the Point in Company Documents? Inspect Retrieval Before Changing Models
 
 Think BIG Media  |  November 12, 2026
 
@@ -9204,7 +9204,7 @@ THINKBIGTW.COM
 
 AI-generated code · code review · secure development
 
-## Can AI-Generated Code Go Straight to Production? — Review Before Release
+# Can AI-Generated Code Go Straight to Production? — Review Before Release
 
 Think BIG Media  |  November 26, 2026
 
@@ -9299,7 +9299,7 @@ THINKBIGTW.COM
 
 Scheduled Jobs · Heartbeat Monitoring · Output Checks
 
-## When a scheduled AI job does not run, who finds out?
+# When a scheduled AI job does not run, who finds out?
 
 Think BIG Media  |  December 24, 2026
 
@@ -9428,7 +9428,7 @@ THINKBIGTW.COM
 
 SEO · GEO · AI Visibility
 
-## You Rank on Google. So Why Doesn’t ChatGPT Mention You? — SEO vs. GEO, Explained
+# You Rank on Google. So Why Doesn’t ChatGPT Mention You? — SEO vs. GEO, Explained
 
 Think BIG Editorial  |  October 7, 2026
 
@@ -9555,7 +9555,7 @@ THINKBIGTW.COM
 
 Artificial Intelligence Basic Act · AI governance · data management
 
-## Taiwan’s Artificial Intelligence Basic Act — Start with Uses, Data, and Owners
+# Taiwan’s Artificial Intelligence Basic Act — Start with Uses, Data, and Owners
 
 Think BIG Media  |  November 28, 2026
 
@@ -9650,7 +9650,7 @@ THINKBIGTW.COM
 
 AI Skills · Supply Chain · Installation Review
 
-## Should Every AI Skill Be Reviewed? Treat It as Part of the Supply Chain
+# Should Every AI Skill Be Reviewed? Treat It as Part of the Supply Chain
 
 Think BIG Media  |  November 10, 2026
 
@@ -9749,7 +9749,7 @@ THINKBIGTW.COM
 
 AI Agent Permissions · Allowlist · Network Limits
 
-## Can your AI agent go online? Who set that, and who can change it?
+# Can your AI agent go online? Who set that, and who can change it?
 
 Think BIG Media Team  |  December 30, 2026
 
@@ -24788,7 +24788,7 @@ URL: https://thinkbigtw.com/
 
 畫面由 AI 生成
 
-# Think BIG
+## Think BIG
 
 [預約免費評估](https://thinkbigtw.com/book/)
 
@@ -26277,7 +26277,7 @@ URL: https://thinkbigtw.com/library/news/ai-adoption-nobody-uses-20261021/
 
 # AI 導入失敗、沒人用怎麼辦？5 個原因與補救步驟｜Think BIG NEWS
 
-[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
+[← 返回新聞列表](https://thinkbigtw.com/library/news/)
 
 AI 導入實測手記 · 第 009 期
 THINKBIGTW.COM
@@ -26428,14 +26428,14 @@ URL: https://thinkbigtw.com/library/news/ai-agent-exposure-inventory-20261202/
 
 # AI Agent 會自己找門路攻擊：先盤點你有什麼開在網路上 | Think BIG NEWS
 
-[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
+[← 返回新聞列表](https://thinkbigtw.com/library/news/)
 
 AI 導入實測手記 · 第 030 期
 THINKBIGTW.COM
 
 AI Agent 攻擊 · 對外服務盤點 · 中小企業資安
 
-## AI Agent 會自己找門路攻擊：先盤點你有什麼開在網路上
+# AI Agent 會自己找門路攻擊：先盤點你有什麼開在網路上
 
 Think BIG 自媒體部  |  2026 年 12 月 2 日
 
@@ -26559,14 +26559,14 @@ URL: https://thinkbigtw.com/library/news/ai-agent-memory-20261130/
 
 # AI 會記得你說過的話嗎？——對話、摘要與長期記憶要分開管理 | Think BIG NEWS
 
-[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
+[← 返回新聞列表](https://thinkbigtw.com/library/news/)
 
 本地 AI 實測筆記 · 第 028 期
 THINKBIGTW.COM
 
 AI Agent · 長期記憶 · 對話壓縮
 
-## AI 會記得你說過的話嗎？——對話、摘要與長期記憶要分開管理
+# AI 會記得你說過的話嗎？——對話、摘要與長期記憶要分開管理
 
 Think BIG 自媒體部  |  2026 年 11 月 30 日
 
@@ -26654,14 +26654,14 @@ URL: https://thinkbigtw.com/library/news/ai-agent-rules-outside-prompt-20261216/
 
 # AI Agent 的規矩寫在提示詞裡，還是放在它改不到的地方？ | Think BIG NEWS
 
-[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
+[← 返回新聞列表](https://thinkbigtw.com/library/news/)
 
 AI 導入實測手記 · 第 033 期
 THINKBIGTW.COM
 
 AI Agent 權限 · 最小權限 · 越界測試
 
-## AI Agent 的規矩寫在提示詞裡，還是放在它改不到的地方？
+# AI Agent 的規矩寫在提示詞裡，還是放在它改不到的地方？
 
 Think BIG 自媒體部  |  2026 年 12 月 16 日
 
@@ -26789,14 +26789,14 @@ URL: https://thinkbigtw.com/library/news/ai-agent-usage-limits-20261122/
 
 # AI Agent 跑了一整晚沒停？——排程、用量上限與停止條件要一起設 | Think BIG NEWS
 
-[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
+[← 返回新聞列表](https://thinkbigtw.com/library/news/)
 
 AI 導入實測手記 · 第 024 期
 THINKBIGTW.COM
 
 AI Agent · 用量上限 · 排程管理
 
-## AI Agent 跑了一整晚沒停？——排程、用量上限與停止條件要一起設
+# AI Agent 跑了一整晚沒停？——排程、用量上限與停止條件要一起設
 
 Think BIG 自媒體部  |  2026 年 11 月 22 日
 
@@ -26884,14 +26884,14 @@ URL: https://thinkbigtw.com/library/news/ai-attacks-became-automated-20261024/
 
 # AI 已被用來自動化攻擊——你手上的工具，會不會變成別人的入口？ | Think BIG NEWS
 
-[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
+[← 返回新聞列表](https://thinkbigtw.com/library/news/)
 
 AI 導入實測手記 · 第 010 期
 THINKBIGTW.COM
 
 AI 資安 · 自動化攻擊 · 權限治理
 
-## AI 已被用來自動化攻擊——你手上的工具，會不會變成別人的入口？
+# AI 已被用來自動化攻擊——你手上的工具，會不會變成別人的入口？
 
 Think BIG 自媒體部  |  2026 年 10 月 24 日
 
@@ -27015,14 +27015,14 @@ URL: https://thinkbigtw.com/library/news/ai-context-length-too-large-20261027/
 
 # AI 的「記憶」設太大，反而把整台電腦拖垮——上下文長度要怎麼抓 | Think BIG NEWS
 
-[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
+[← 返回新聞列表](https://thinkbigtw.com/library/news/)
 
 本地 AI 實測筆記 · 第 011 期
 THINKBIGTW.COM
 
 本地 AI · 上下文長度 · 記憶體管理
 
-## AI 的「記憶」設太大，反而把整台電腦拖垮——上下文長度要怎麼抓
+# AI 的「記憶」設太大，反而把整台電腦拖垮——上下文長度要怎麼抓
 
 Think BIG 自媒體部  |  2026 年 10 月 27 日
 
@@ -27117,14 +27117,14 @@ URL: https://thinkbigtw.com/library/news/ai-hallucination-20261012/
 
 # AI 講錯還很有自信，怎麼辦？——我們被 AI 說成「跟 AI 無關的公司」之後學到的事 | Think BIG NEWS
 
-[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
+[← 返回新聞列表](https://thinkbigtw.com/library/news/)
 
 田野紀錄 · 第 006 期
 THINKBIGTW.COM
 
 AI 幻覺 · 查證習慣與企業流程
 
-## AI 講錯還很有自信，怎麼辦？——我們被 AI 說成「跟 AI 無關的公司」之後學到的事
+# AI 講錯還很有自信，怎麼辦？——我們被 AI 說成「跟 AI 無關的公司」之後學到的事
 
 Think BIG 自媒體部  |  2026 年 10 月 12 日
 
@@ -27245,14 +27245,14 @@ URL: https://thinkbigtw.com/library/news/ai-model-shutdown-dates-20261228/
 
 # AI 自動化背後的模型，有停用日期，你知道嗎？ | Think BIG NEWS
 
-[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
+[← 返回新聞列表](https://thinkbigtw.com/library/news/)
 
 AI 導入實測手記 · 第 042 期
 THINKBIGTW.COM
 
 AI 模型停用 · 通知期 · 更換前測試
 
-## AI 自動化背後的模型，有停用日期，你知道嗎？
+# AI 自動化背後的模型，有停用日期，你知道嗎？
 
 Think BIG 自媒體部  |  2026 年 12 月 28 日
 
@@ -27359,14 +27359,14 @@ URL: https://thinkbigtw.com/library/news/ai-spend-cap-gaps-20261217/
 
 # 用量通知不是停損：設了硬上限，還有哪些漏口？ | Think BIG NEWS
 
-[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
+[← 返回新聞列表](https://thinkbigtw.com/library/news/)
 
 AI 導入實測手記 · 第 034 期
 THINKBIGTW.COM
 
 用量通知 · 花費上限 · 停損自查
 
-## 用量通知不是停損：設了硬上限，還有哪些漏口？
+# 用量通知不是停損：設了硬上限，還有哪些漏口？
 
 Think BIG 自媒體部  |  2026 年 12 月 17 日
 
@@ -27507,14 +27507,14 @@ URL: https://thinkbigtw.com/library/news/ai-toy-delisting-must-not-answer-202612
 
 # AI 聊天玩具被下架：你的對外 AI 窗口，上線前先測「不該答」的題 | Think BIG NEWS
 
-[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
+[← 返回新聞列表](https://thinkbigtw.com/library/news/)
 
 AI 導入實測手記 · 第 039 期
 THINKBIGTW.COM
 
 對外 AI 窗口 · 上線前測試 · 不該答題組
 
-## AI 聊天玩具被下架：你的對外 AI 窗口，上線前先測「不該答」的題
+# AI 聊天玩具被下架：你的對外 AI 窗口，上線前先測「不該答」的題
 
 Think BIG 自媒體部  |  2026 年 12 月 22 日
 
@@ -27622,14 +27622,14 @@ URL: https://thinkbigtw.com/library/news/ambient-vs-chat-ai-20261114/
 
 # 「你去找 AI」和「AI 來找你」差在哪？——常駐型 AI Agent 先定義觸發與停止 | Think BIG NEWS
 
-[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
+[← 返回新聞列表](https://thinkbigtw.com/library/news/)
 
 AI 導入實測手記 · 第 020 期
 THINKBIGTW.COM
 
 常駐型 AI · 事件觸發 · 人工確認
 
-## 「你去找 AI」和「AI 來找你」差在哪？——常駐型 AI Agent 先定義觸發與停止
+# 「你去找 AI」和「AI 來找你」差在哪？——常駐型 AI Agent 先定義觸發與停止
 
 Think BIG 自媒體部  |  2026 年 11 月 14 日
 
@@ -27721,14 +27721,14 @@ URL: https://thinkbigtw.com/library/news/backup-local-ai-system-20261120/
 
 # 本地 AI 系統要備份什麼？——模型之外，還有設定、知識庫與運作紀錄 | Think BIG NEWS
 
-[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
+[← 返回新聞列表](https://thinkbigtw.com/library/news/)
 
 本地 AI 實測筆記 · 第 023 期
 THINKBIGTW.COM
 
 本地 AI · 系統備份 · 還原演練
 
-## 本地 AI 系統要備份什麼？——模型之外，還有設定、知識庫與運作紀錄
+# 本地 AI 系統要備份什麼？——模型之外，還有設定、知識庫與運作紀錄
 
 Think BIG 自媒體部  |  2026 年 11 月 20 日
 
@@ -27816,14 +27816,14 @@ URL: https://thinkbigtw.com/library/news/c2pa-content-credentials-20261118/
 
 # 這張圖是 AI 做的嗎？——內容憑證能查來源，真實性仍要另外核實 | Think BIG NEWS
 
-[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
+[← 返回新聞列表](https://thinkbigtw.com/library/news/)
 
 AI 導入實測手記 · 第 022 期
 THINKBIGTW.COM
 
 C2PA · 內容憑證 · AI 生成標示
 
-## 這張圖是 AI 做的嗎？——內容憑證能查來源，真實性仍要另外核實
+# 這張圖是 AI 做的嗎？——內容憑證能查來源，真實性仍要另外核實
 
 Think BIG 自媒體部  |  2026 年 11 月 18 日
 
@@ -27911,14 +27911,14 @@ URL: https://thinkbigtw.com/library/news/chatgpt-tw-citations-20261011/
 
 # ChatGPT 回答台灣問題時，引用的都是誰？——在地品牌該把資訊放哪裡 | Think BIG NEWS
 
-[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
+[← 返回新聞列表](https://thinkbigtw.com/library/news/)
 
 田野紀錄 · 第 005 期
 THINKBIGTW.COM
 
 GEO 來源分析 · 在地品牌佈局
 
-## ChatGPT 回答台灣問題時，引用的都是誰？——在地品牌該把資訊放哪裡
+# ChatGPT 回答台灣問題時，引用的都是誰？——在地品牌該把資訊放哪裡
 
 Think BIG 自媒體部  |  2026 年 10 月 11 日
 
@@ -28050,14 +28050,14 @@ URL: https://thinkbigtw.com/library/news/city-tour-open-data/
 
 # 用公開資料做一座可以逛的城市 | Think BIG NEWS
 
-[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
+[← 返回新聞列表](https://thinkbigtw.com/library/news/)
 
 AI 導入實測手記 · 城市漫遊
 THINKBIGTW.COM
 
 台北城市導覽
 
-## 用公開資料做一座可以逛的城市
+# 用公開資料做一座可以逛的城市
 
 Think BIG 自媒體部  |  2026 年 12 月 28 日
 
@@ -28115,14 +28115,14 @@ URL: https://thinkbigtw.com/library/news/city-tour-taipei-bangkok/
 
 # 在瀏覽器逛台北和曼谷，怎麼玩？ | Think BIG NEWS
 
-[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
+[← 返回新聞列表](https://thinkbigtw.com/library/news/)
 
 AI 導入實測手記 · 城市漫遊
 THINKBIGTW.COM
 
 台北城市導覽
 
-## 在瀏覽器逛台北和曼谷，怎麼玩？
+# 在瀏覽器逛台北和曼谷，怎麼玩？
 
 Think BIG 自媒體部  |  2026 年 12 月 28 日
 
@@ -28178,14 +28178,14 @@ URL: https://thinkbigtw.com/library/news/deepfake-voice-payment-fraud-20261116/
 
 # 老闆來電要你匯款，聲音很像？——AI 語音冒名與公司的核實流程 | Think BIG NEWS
 
-[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
+[← 返回新聞列表](https://thinkbigtw.com/library/news/)
 
 企業資安實務 · 第 021 期
 THINKBIGTW.COM
 
 語音冒名 · 付款核實 · 企業流程
 
-## 老闆來電要你匯款，聲音很像？——AI 語音冒名與公司的核實流程
+# 老闆來電要你匯款，聲音很像？——AI 語音冒名與公司的核實流程
 
 Think BIG 自媒體部  |  2026 年 11 月 16 日
 
@@ -28277,14 +28277,14 @@ URL: https://thinkbigtw.com/library/news/fde-outsourced-engineer-20261013/
 
 # FDE 是什麼？為什麼 AI 落地最缺的是「前線部署工程師」——中小企業沒有預算養 FDE 怎麼辦 | Think BIG NEWS
 
-[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
+[← 返回新聞列表](https://thinkbigtw.com/library/news/)
 
 田野紀錄 · 第 007 期
 THINKBIGTW.COM
 
 AI 落地 · 遠端 FDE · 中小企業
 
-## FDE 是什麼？為什麼 AI 落地最缺的是「前線部署工程師」——中小企業沒有預算養 FDE 怎麼辦
+# FDE 是什麼？為什麼 AI 落地最缺的是「前線部署工程師」——中小企業沒有預算養 FDE 怎麼辦
 
 Think BIG 自媒體部  |  2026 年 10 月 13 日
 
@@ -28393,14 +28393,14 @@ URL: https://thinkbigtw.com/library/news/geo-measurement-20261009/
 
 # 問 AI 一次就下結論？AI 的回答是機率，不是名次——GEO 該怎麼量才算數｜Think BIG NEWS
 
-[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
+[← 返回新聞列表](https://thinkbigtw.com/library/news/)
 
 產業實測手記 · 第 004 期
 THINKBIGTW.COM
 
 GEO 量測 · AI 能見度
 
-## 問 AI 一次就下結論？——AI 的回答是機率，不是名次，GEO 該怎麼量才算數
+# 問 AI 一次就下結論？——AI 的回答是機率，不是名次，GEO 該怎麼量才算數
 
 Think BIG 自媒體部　報導　|　2026 / 10 / 09
 
@@ -28532,14 +28532,12 @@ URL: https://thinkbigtw.com/library/news/
 
 # Think BIG NEWS｜AI 導入實測手記
 
-[← Library](https://thinkbigtw.com/library/)
+[← 資料庫](https://thinkbigtw.com/library/)
 
 產業實測手記
 THINKBIGTW.COM
 
-# Think BIG
-
-NEWS
+# Think BIG NEWS
 
 被 AI 看見
 
@@ -28554,14 +28552,14 @@ URL: https://thinkbigtw.com/library/news/iso-42001-ai-management-20261106/
 
 # ISO/IEC 42001 是什麼？——企業管理 AI，要留下哪些決定與證據 | Think BIG NEWS
 
-[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
+[← 返回新聞列表](https://thinkbigtw.com/library/news/)
 
 AI 導入實測手記 · 第 016 期
 THINKBIGTW.COM
 
 ISO/IEC 42001:2023 · AI 治理 · 管理系統
 
-## ISO/IEC 42001 是什麼？——企業管理 AI，要留下哪些決定與證據
+# ISO/IEC 42001 是什麼？——企業管理 AI，要留下哪些決定與證據
 
 Think BIG 自媒體部  |  2026 年 11 月 6 日
 
@@ -28653,14 +28651,14 @@ URL: https://thinkbigtw.com/library/news/laptop-145b-model-check-20261116/
 
 # 廠商說筆電能跑 145B，你的機器能嗎？——總參數、活躍參數、實測記憶體是三個不同的數字 | Think BIG NEWS
 
-[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
+[← 返回新聞列表](https://thinkbigtw.com/library/news/)
 
 本地 AI 實測筆記 · 第 029 期
 THINKBIGTW.COM
 
 本地大模型 · 規格解讀 · 導入驗收
 
-## 廠商說筆電能跑 145B，你的機器能嗎？——總參數、活躍參數、實測記憶體是三個不同的數字
+# 廠商說筆電能跑 145B，你的機器能嗎？——總參數、活躍參數、實測記憶體是三個不同的數字
 
 Think BIG 自媒體部  |  2026 年 11 月 16 日
 
@@ -28783,14 +28781,14 @@ URL: https://thinkbigtw.com/library/news/lobster-hermes-abandonment-20261003/
 
 # AI Agent 怎麼導入才不會被綁死？先問清楚三件事｜Think BIG NEWS
 
-[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
+[← 返回新聞列表](https://thinkbigtw.com/library/news/)
 
 產業實測手記 · 第 001 期
 THINKBIGTW.COM
 
 AI AGENT 導入
 
-## 「龍蝦」與「Hermes」棄養潮？先別急著停——AI Agent 怎麼導入才不會被綁死
+# 「龍蝦」與「Hermes」棄養潮？先別急著停——AI Agent 怎麼導入才不會被綁死
 
 Think BIG 自媒體部　報導　|　2026 / 10 / 03
 
@@ -28883,14 +28881,14 @@ URL: https://thinkbigtw.com/library/news/local-ai-model-selection-20261031/
 
 # 本地 AI 模型怎麼選？參數量不是越大越好——用自己的工作實測再決定 | Think BIG NEWS
 
-[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
+[← 返回新聞列表](https://thinkbigtw.com/library/news/)
 
 本地 AI 實測筆記 · 第 013 期
 THINKBIGTW.COM
 
 本地大模型 · 模型選型 · 顯示記憶體管理
 
-## 本地 AI 模型怎麼選？參數量不是越大越好——用自己的工作實測再決定
+# 本地 AI 模型怎麼選？參數量不是越大越好——用自己的工作實測再決定
 
 Think BIG 自媒體部  |  2026 年 10 月 31 日
 
@@ -28988,14 +28986,14 @@ URL: https://thinkbigtw.com/library/news/local-llm-gpu-check-20261005/
 
 # 本地跑大模型，GPU 真的有在動嗎？——「裝得起來」不等於「跑得好」｜Think BIG NEWS
 
-[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
+[← 返回新聞列表](https://thinkbigtw.com/library/news/)
 
 產業實測手記 · 第 002 期
 THINKBIGTW.COM
 
 本機部署 AI · 實測手記
 
-## 本地跑大模型，GPU 真的有在動嗎？——「裝得起來」不等於「跑得好」
+# 本地跑大模型，GPU 真的有在動嗎？——「裝得起來」不等於「跑得好」
 
 Think BIG 自媒體部　報導　|　2026 / 10 / 05
 
@@ -29102,14 +29100,14 @@ URL: https://thinkbigtw.com/library/news/local-vs-cloud-ai-agent-20261019/
 
 # 為什麼有人把 AI Agent 放在自己的電腦，而不是雲端？——地端與雲端怎麼選，先問資料會送到哪裡 | Think BIG NEWS
 
-[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
+[← 返回新聞列表](https://thinkbigtw.com/library/news/)
 
 田野紀錄 · 第 008 期
 THINKBIGTW.COM
 
 地端 vs 雲端 · AI Agent 部署 · 資料安全
 
-## 為什麼有人把 AI Agent 放在自己的電腦，而不是雲端？——地端與雲端怎麼選，先問資料會送到哪裡
+# 為什麼有人把 AI Agent 放在自己的電腦，而不是雲端？——地端與雲端怎麼選，先問資料會送到哪裡
 
 Think BIG 自媒體部  |  2026 年 10 月 19 日
 
@@ -29221,14 +29219,14 @@ URL: https://thinkbigtw.com/library/news/mcp-ai-agent-permissions-20261102/
 
 # MCP 是什麼？AI Agent 接上公司系統前，先看清楚權限邊界 | Think BIG NEWS
 
-[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
+[← 返回新聞列表](https://thinkbigtw.com/library/news/)
 
 企業資安實務 · 第 014 期
 THINKBIGTW.COM
 
 MCP · AI Agent · 權限管理
 
-## MCP 是什麼？AI Agent 接上公司系統前，先看清楚權限邊界
+# MCP 是什麼？AI Agent 接上公司系統前，先看清楚權限邊界
 
 Think BIG 自媒體部  |  2026 年 11 月 2 日
 
@@ -29320,14 +29318,14 @@ URL: https://thinkbigtw.com/library/news/meeting-ai-local-first-data-path-202612
 
 # 會議錄音 AI 標榜「本機存放、免機器人」，資料會送去哪裡？ | Think BIG NEWS
 
-[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
+[← 返回新聞列表](https://thinkbigtw.com/library/news/)
 
 AI 導入實測手記 · 第 041 期
 THINKBIGTW.COM
 
 資料去向 · 本機優先 · 導入前檢查
 
-## 會議錄音 AI 標榜「本機存放、免機器人」，資料會送去哪裡？
+# 會議錄音 AI 標榜「本機存放、免機器人」，資料會送去哪裡？
 
 Think BIG 自媒體部  |  2026 年 12 月 26 日
 
@@ -29433,14 +29431,14 @@ URL: https://thinkbigtw.com/library/news/non-ascii-username-local-ai-20261104/
 
 # Windows 使用者名稱是中文，本地 AI 為什麼可能卡住？——先查路徑與日誌 | Think BIG NEWS
 
-[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
+[← 返回新聞列表](https://thinkbigtw.com/library/news/)
 
 本地 AI 實測筆記 · 第 015 期
 THINKBIGTW.COM
 
 Windows · 中文路徑 · 本地 AI
 
-## Windows 使用者名稱是中文，本地 AI 為什麼可能卡住？——先查路徑與日誌
+# Windows 使用者名稱是中文，本地 AI 為什麼可能卡住？——先查路徑與日誌
 
 Think BIG 自媒體部  |  2026 年 11 月 4 日
 
@@ -29532,14 +29530,14 @@ URL: https://thinkbigtw.com/library/news/office-ai-server-power-cooling-20261124
 
 # 辦公室放一台 AI 主機——電力、散熱、噪音與重開機後的工作都要先想好 | Think BIG NEWS
 
-[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
+[← 返回新聞列表](https://thinkbigtw.com/library/news/)
 
 本地 AI 實測筆記 · 第 025 期
 THINKBIGTW.COM
 
 本地 AI · 主機散熱 · 電源管理
 
-## 辦公室放一台 AI 主機——電力、散熱、噪音與重開機後的工作都要先想好
+# 辦公室放一台 AI 主機——電力、散熱、噪音與重開機後的工作都要先想好
 
 Think BIG 自媒體部  |  2026 年 11 月 24 日
 
@@ -29627,14 +29625,14 @@ URL: https://thinkbigtw.com/library/news/php2shell-patch-window-20261029/
 
 # AI 加入找漏洞的行列，修補時間跟著被壓縮——PHP2Shell 給企業 IT 的功課 | Think BIG NEWS
 
-[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
+[← 返回新聞列表](https://thinkbigtw.com/library/news/)
 
 企業資安實務 · 第 012 期
 THINKBIGTW.COM
 
 PHP2Shell · 企業資安 · 漏洞修補
 
-## AI 加入找漏洞的行列，修補時間跟著被壓縮——PHP2Shell 給企業 IT 的功課
+# AI 加入找漏洞的行列，修補時間跟著被壓縮——PHP2Shell 給企業 IT 的功課
 
 Think BIG 自媒體部  |  2026 年 10 月 29 日
 
@@ -29740,14 +29738,14 @@ URL: https://thinkbigtw.com/library/news/pin-versions-ai-tools-20261108/
 
 # AI 工具自動更新是方便還是風險？——常駐服務要固定版本，也要安排修補 | Think BIG NEWS
 
-[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
+[← 返回新聞列表](https://thinkbigtw.com/library/news/)
 
 本地 AI 實測筆記 · 第 017 期
 THINKBIGTW.COM
 
 版本管理 · AI Agent · 更新驗收
 
-## AI 工具自動更新是方便還是風險？——常駐服務要固定版本，也要安排修補
+# AI 工具自動更新是方便還是風險？——常駐服務要固定版本，也要安排修補
 
 Think BIG 自媒體部  |  2026 年 11 月 8 日
 
@@ -29839,14 +29837,14 @@ URL: https://thinkbigtw.com/library/news/rag-retrieval-quality-20261112/
 
 # AI 查公司文件總是答非所問？——先檢查切塊與檢索，不急著換模型 | Think BIG NEWS
 
-[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
+[← 返回新聞列表](https://thinkbigtw.com/library/news/)
 
 AI 導入實測手記 · 第 019 期
 THINKBIGTW.COM
 
 RAG · 切塊 · 檢索品質
 
-## AI 查公司文件總是答非所問？——先檢查切塊與檢索，不急著換模型
+# AI 查公司文件總是答非所問？——先檢查切塊與檢索，不急著換模型
 
 Think BIG 自媒體部  |  2026 年 11 月 12 日
 
@@ -29940,14 +29938,14 @@ URL: https://thinkbigtw.com/library/news/review-ai-generated-code-20261126/
 
 # AI 寫的程式可以直接上線嗎？——先確認需求、權限、測試與回復方式 | Think BIG NEWS
 
-[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
+[← 返回新聞列表](https://thinkbigtw.com/library/news/)
 
 AI 導入實測手記 · 第 026 期
 THINKBIGTW.COM
 
 AI 程式碼 · 程式審查 · 安全開發
 
-## AI 寫的程式可以直接上線嗎？——先確認需求、權限、測試與回復方式
+# AI 寫的程式可以直接上線嗎？——先確認需求、權限、測試與回復方式
 
 Think BIG 自媒體部  |  2026 年 11 月 26 日
 
@@ -30035,14 +30033,14 @@ URL: https://thinkbigtw.com/library/news/scheduled-ai-job-did-not-run-20261224/
 
 # 排程的 AI 工作沒跑，誰會發現？ | Think BIG NEWS
 
-[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
+[← 返回新聞列表](https://thinkbigtw.com/library/news/)
 
 AI 導入實測手記 · 第 040 期
 THINKBIGTW.COM
 
 排程監控 · 心跳監控 · 成果查核
 
-## 排程的 AI 工作沒跑，誰會發現？
+# 排程的 AI 工作沒跑，誰會發現？
 
 Think BIG 自媒體部  |  2026 年 12 月 24 日
 
@@ -30164,14 +30162,14 @@ URL: https://thinkbigtw.com/library/news/seo-geo-difference-20261007/
 
 # Google 排得上去，為什麼 ChatGPT 還是不提你？SEO 和 GEO 差在哪｜Think BIG NEWS
 
-[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
+[← 返回新聞列表](https://thinkbigtw.com/library/news/)
 
 產業實測手記 · 第 003 期
 THINKBIGTW.COM
 
 SEO · GEO · AI 能見度
 
-## Google 排得上去，為什麼 ChatGPT 還是不提你？——SEO 和 GEO 差在哪
+# Google 排得上去，為什麼 ChatGPT 還是不提你？——SEO 和 GEO 差在哪
 
 Think BIG 自媒體部　報導　|　2026 / 10 / 07
 
@@ -30289,14 +30287,14 @@ URL: https://thinkbigtw.com/library/news/taiwan-ai-basic-act-20261128/
 
 # 《人工智慧基本法》公布之後——企業先盤點用途、資料與負責人 | Think BIG NEWS
 
-[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
+[← 返回新聞列表](https://thinkbigtw.com/library/news/)
 
 AI 導入實測手記 · 第 027 期
 THINKBIGTW.COM
 
 人工智慧基本法 · AI 治理 · 資料管理
 
-## 《人工智慧基本法》公布之後——企業先盤點用途、資料與負責人
+# 《人工智慧基本法》公布之後——企業先盤點用途、資料與負責人
 
 Think BIG 自媒體部  |  2026 年 11 月 28 日
 
@@ -30384,14 +30382,14 @@ URL: https://thinkbigtw.com/library/news/vet-ai-agent-skills-20261110/
 
 # 裝進電腦的 AI 技能，都要先審查嗎？——把技能當成供應鏈的一部分 | Think BIG NEWS
 
-[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
+[← 返回新聞列表](https://thinkbigtw.com/library/news/)
 
 企業資安實務 · 第 018 期
 THINKBIGTW.COM
 
 AI 技能 · 供應鏈 · 安裝審查
 
-## 裝進電腦的 AI 技能，都要先審查嗎？——把技能當成供應鏈的一部分
+# 裝進電腦的 AI 技能，都要先審查嗎？——把技能當成供應鏈的一部分
 
 Think BIG 自媒體部  |  2026 年 11 月 10 日
 
@@ -30483,14 +30481,14 @@ URL: https://thinkbigtw.com/library/news/who-controls-agent-internet-access-2026
 
 # AI Agent 能不能上網，是誰設定的？誰能改掉？ | Think BIG NEWS
 
-[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
+[← 返回新聞列表](https://thinkbigtw.com/library/news/)
 
 AI 導入實測手記 · 第 043 期
 THINKBIGTW.COM
 
 AI Agent 權限 · 白名單 · 連網限制
 
-## AI Agent 能不能上網，是誰設定的？誰能改掉？
+# AI Agent 能不能上網，是誰設定的？誰能改掉？
 
 Think BIG 自媒體部  |  2026 年 12 月 30 日
 
@@ -43337,7 +43335,7 @@ URL: https://thinkbigtw.com/plaza/bangkok/
 
 URL: https://thinkbigtw.com/plaza/taipei/
 
-# Think BIG CITY TOUR 台北｜騎車逛台北互動街景
+# Think BIG CITY TOUR 台北
 
 [](https://thinkbigtw.com/)
 
@@ -44981,7 +44979,7 @@ AnyDesk／DeskIn 遠端安裝；無年度維運承諾。裝好後要人長期顧
 
 [LINE 詢問下單](https://lin.ee/n5KW430)
 
-一年照顧 NT$39,910 / NT$48,010 專人每週維護 想有人定期維護
+一年照顧 NT$39,910  / NT$48,010 專人每週維護 想有人定期維護
 
 看詳細 · 一年照顧
 
@@ -46554,7 +46552,7 @@ THINKBIGTW.COM
 
 ISO Week Numbers · Year Boundary · Automation Tests
 
-## New Year week: could your automated report print the wrong year and week?
+# New Year week: could your automated report print the wrong year and week?
 
 Think BIG Media Team  |  January 1, 2027
 
@@ -46658,14 +46656,14 @@ URL: https://thinkbigtw.com/library/news/year-boundary-week-number-bug-20270101/
 
 # 跨年這週，自動化報表會不會寫錯年份和週次？ | Think BIG NEWS
 
-[← Think BIG NEWS](https://thinkbigtw.com/library/news/)
+[← 返回新聞列表](https://thinkbigtw.com/library/news/)
 
 AI 導入實測手記 · 第 044 期
 THINKBIGTW.COM
 
 ISO 週數 · 跨年 · 自動化測試
 
-## 跨年這週，自動化報表會不會寫錯年份和週次？
+# 跨年這週，自動化報表會不會寫錯年份和週次？
 
 Think BIG 自媒體部  |  2027 年 1 月 1 日
 
