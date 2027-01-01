@@ -36,8 +36,8 @@
     try { document.dispatchEvent(new CustomEvent('tb:consent', { detail: v })); } catch (e) {}
   }
 
-  var el = null;
-  function hide() { if (el) { el.remove(); el = null; } }
+  var el = null, opener = null;
+  function hide() { if (el) { el.remove(); el = null; if (opener) opener.focus(); opener = null; } }
 
   function show() {
     if (el || !document.body) return;
@@ -73,18 +73,34 @@
     var yes = document.createElement('button'); yes.type = 'button'; yes.className = 'tbc-yes'; yes.textContent = t.yes;
     no.addEventListener('click', function () { apply(D); });
     yes.addEventListener('click', function () { apply(G); });
-    row.appendChild(no); row.appendChild(yes);
+    var close = document.createElement('button');
+    close.type = 'button';
+    close.textContent = en ? 'Close' : '關閉';
+    close.addEventListener('click', hide);
+    el.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') { event.preventDefault(); hide(); }
+    });
+    row.appendChild(no); row.appendChild(yes); row.appendChild(close);
     el.appendChild(p); el.appendChild(row);
     document.body.appendChild(el);
   }
 
-  window.tbConsent = { get: stored, allowed: allowed, set: function (v) { if (v === G || v === D) apply(v); }, open: show };
+  function openSettings(trigger) {
+    show();
+    if (el) {
+      opener = trigger || document.activeElement;
+      el.querySelector('button').focus();
+    }
+  }
+
+  window.tbConsent = { get: stored, allowed: allowed, set: function (v) { if (v === G || v === D) apply(v); }, open: openSettings };
 
   function init() {
-    if (location.hash === '#cookie-settings' || (!stored() && inConsentRegion())) show();
+    if (location.hash === '#cookie-settings') openSettings();
+    else if (!stored() && inConsentRegion()) show();
     runQueue();
   }
-  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href="#cookie-settings"]'); if (a) { e.preventDefault(); show(); } });
-  window.addEventListener('hashchange', function () { if (location.hash === '#cookie-settings') show(); });
+  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href="#cookie-settings"]'); if (a) { e.preventDefault(); openSettings(a); } });
+  window.addEventListener('hashchange', function () { if (location.hash === '#cookie-settings') openSettings(); });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
