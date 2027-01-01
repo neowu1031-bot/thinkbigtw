@@ -3,22 +3,29 @@ const en=document.documentElement.lang==='en';
 let chosen=false;
 try{chosen=sessionStorage.tbMotion==='on'}catch{}
 window.tbMotion=chosen;
-const showButton=reload=>{
- if(document.querySelector('#play-motion'))return;
+// 不播動畫時：首屏放同一台筆電的靜態圖，能播的話附播放鈕
+const still=button=>{
+ const main=document.querySelector('#main-content');
+ if(document.querySelector('#still'))return;
+ document.body.classList.add('still');
+ const im=new Image(1170,900);im.id='still';im.src='/assets/home/still.webp';im.alt='Think BIG. Make it real.';main.prepend(im);
+ const h=main.querySelector('h2'),line=main.querySelector('p');if(line){h.textContent=line.textContent;line.remove()}
+ if(!button)return;
  const b=document.createElement('button');
  b.id='play-motion';b.type='button';b.textContent=en?'Play the animated version':'看動畫版';
  b.onclick=()=>{
   window.tbMotion=true;
   try{sessionStorage.tbMotion='on'}catch{}
-  if(reload)return location.reload();
-  b.remove();scrollTo(0,0);play();
+  if(button==='reload')return location.reload();
+  document.body.classList.remove('still');im.remove();b.remove();scrollTo(0,0);
+  play().then(()=>{const c=document.querySelector('canvas');c.tabIndex=-1;c.focus({preventScroll:true})});
  };
- document.querySelector('#main-content h2+a').after(b);
+ main.querySelector('small').after(b);
 };
-window.tbStill=()=>showButton(true);
-const play=()=>import('/assets/home/motion.js?v=20270101c').catch(()=>{
- document.body.classList.remove('live');document.querySelector('#motion').hidden=true;showButton(true);
+window.tbStill=()=>still('reload');
+const play=()=>import('/assets/home/motion.js?v=20270102a').catch(()=>{
+ document.body.classList.remove('live');document.querySelector('#motion').hidden=true;still('reload');
 });
-if(document.createElement('canvas').getContext('webgl2')){
- if(!reduce||chosen)play();else showButton(false);
-}
+if(!document.createElement('canvas').getContext('webgl2'))still();
+else if(!reduce||chosen)play();
+else still('play');
