@@ -44,3 +44,4 @@ body #pg .read{bottom:calc(4vh + 30px);padding:8px 0}
 @media(max-height:500px){.touch.exo #explore{grid-template-columns:1fr 1fr;padding-right:140px}.touch.exo #explore b{grid-column:1/-1}}
 .still #main-content>h2:first-of-type{font-size:clamp(23px,6.4vw,34px);text-wrap:balance}
 .touch.exo .go{opacity:0!important;pointer-events:none}
+.touch.live #tb-ai-launcher{bottom:4vh!important;right:calc(3vw + 50px)!important}

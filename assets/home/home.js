@@ -9,7 +9,7 @@ const still=button=>{
  if(document.querySelector('#still'))return;
  document.body.classList.add('still');
  const im=new Image(1170,900);im.id='still';im.src='/assets/home/still.webp';im.alt='Think BIG. Make it real.';main.prepend(im);
- const h=main.querySelector('h2'),line=main.querySelector('p');if(line){h.textContent=line.textContent;line.remove()}
+ const h=main.querySelector('h2'),line=main.querySelector('p');if(line&&!h.dataset.still){h.dataset.still='1';h.textContent=line.textContent;line.remove()}
  if(!button)return;
  const b=document.createElement('button');
  b.id='play-motion';b.type='button';b.textContent=en?'Play the animated version':'看動畫版';
