@@ -120,7 +120,7 @@ def episode_html(root, e, prev, nxt):
 {PLAYER_JS}'''
     ld = {'@context': 'https://schema.org', '@type': 'VideoObject', 'name': e['title'], 'description': e['summary'], 'uploadDate': e['date'] + 'T00:00:00+08:00',
           'thumbnailUrl': thumb_url(root, e), 'embedUrl': f"https://www.youtube-nocookie.com/embed/{e['youtube_id']}"}
-    return page(root, e['title'], e['summary'][:150], url, body, ld)
+    return page(root, e.get('seo_title') or e['title'], e.get('seo_desc') or e['summary'][:150], url, body, ld)
 
 
 def overview_html(root, eps):
