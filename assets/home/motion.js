@@ -1,4 +1,4 @@
-import{mountDeck}from'/assets/home/deck.js?v=20270101';import*as SD from'/assets/home/sound.js?v=20270101';import{mountChip}from'/assets/home/chipC.js?v=20270101';
+import{mountDeck}from'/assets/home/deck.js?v=20270101';import*as SD from'/assets/home/sound.js?v=20270101';import{mountChip}from'/assets/home/chipC.js?v=20270101c';
 const en=document.documentElement.lang==='en',touch=matchMedia('(hover:none)').matches;const cards=[{e:'Enterprise',de:'AI inside your company',t:'企業方案',d:'把 AI 助理裝進你的公司',img:'cardimg/ent.jpg',ai:1,p:['先談一件最常做的事，列清楚費用，再安裝。','你和同事逐項核對，驗收通過才算完成。']},{e:'Teams',de:'Start with one department',t:'部門',d:'行政、財務、業務、客服，先從一個開始',img:'cardimg/dep.jpg',p:['行政：把會議紀錄裡的待辦事項列出來。','財務：把這個月的單據整理成一張表。','業務：查上次報給客戶的價格。']},{e:'Personal',de:'An assistant on your own computer',t:'個人方案',d:'在自己的電腦上裝一位助理',img:'cardimg/per.jpg',ai:1,p:['幫你查文件，裝在自己的 Mac 或 Windows。']},{e:'Work',de:'Things we have built',t:'作品集',d:'我們做過的東西',img:'cardimg/pf.jpg',ai:1,p:['對話、文件、檢索、流程，一次串好。']},{e:'City Ride',de:'Ride through Taipei',t:'城市漫遊',d:'用滑鼠走進台北街頭',img:'cardimg/city.jpg',p:['騎上車，在台北街上逛一圈。']},{e:'Try It',de:'Hands on with AI',t:'AI 實戰體驗',d:'自己動手試一次',img:'cardimg/exp.jpg',p:['不用先懂 AI，照著做就會。']},{e:'Guides',de:'AI in plain words',t:'指南',d:'看得懂的 AI 說明，免費讀',img:'cardimg/gd.jpg',ai:1,p:['用白話講清楚，想到再來查。']},{e:'Data Safety',de:'Who sees what, made clear',t:'資料安全',d:'誰能看什麼，先講清楚',img:'cardimg/sec.jpg',p:['哪些工作要先經人確認，先講清楚。']}];
 const sections=[...document.querySelectorAll('main section')];
 cards.forEach(c=>{c.img='/assets/home/'+c.img;if(en){c.t=c.e;c.d=c.de}});
@@ -7,7 +7,7 @@ document.querySelector('#motion').hidden=false;const cv=document.querySelector('
 const song='/assets/home/music/night-code.m4a';
 // 開場：wait＝游標閃著等人點；dir＝-1 倒帶回筆電
 let dir=1,wait=0,rested=0,up=0,lastN=0,ent=0,lit=0;const go_=()=>{wait=0;nud=0;document.body.classList.remove('nud');rested=1;dir=1},back_=()=>{if(still)return;dir=-1;up=0;ty=cy=0;own=false};
-let ty=0,cy=0,own=false,s=0,it=0,t=0,hold=false,last=performance.now(),slow=0;const still=matchMedia('(prefers-reduced-motion:reduce)').matches;if(still)it=9;
+let ty=0,cy=0,own=false,s=0,it=0,t=0,hold=false,last=performance.now(),slow=0;const still=matchMedia('(prefers-reduced-motion:reduce)').matches&&!window.tbMotion;if(still)it=9;
 cards.forEach((c,i)=>{const b=document.createElement('button');b.textContent=touch?c.t:c.e;b.setAttribute('aria-label',c.t);b.onclick=()=>open_(i);nav.append(b);bt.push(b)});
 for(const e of['pointerdown','pointerup','touchend','click'])addEventListener(e,()=>SD.arm(),{capture:true,passive:true});let nud=0;const slide=async()=>{SD.arm();await new Promise(r=>setTimeout(r,60));if(!wait)return;if(SD.state()==='running'||SD.off()||nud&&performance.now()-nud>900)return go_();if(!nud){nud=performance.now();document.body.classList.add('nud')}};addEventListener('keydown',e=>{SD.arm();if(tgt||e.target.closest("#tb-ai-dialog,#tb-ai-launcher"))return;if(wait&&(e.key==='Enter'||e.key===' '||e.key==='ArrowDown'))go_();else if(it>=5&&scrollY<2&&(e.key==='ArrowUp'||e.key==='PageUp'))back_()});addEventListener('click',e=>{if(wait&&!e.target.closest('.night-nav,#snd,#tb-ai-dialog,#tb-ai-launcher'))go_()});{let y0=0;addEventListener('touchstart',e=>y0=e.touches[0].clientY,{passive:true});addEventListener('touchmove',e=>{if(!tgt&&it>=5&&scrollY<2&&e.touches[0].clientY-y0>70)back_()},{passive:true})}
 {const b=document.querySelector('#snd');let m=false;try{m=localStorage.tbMusic==='off'}catch{}SD.mute(m);b.classList.toggle('m',m);b.setAttribute('aria-pressed',!m);b.onclick=e=>{e.stopPropagation();m=!m;SD.hush(m);SD.mute(m);if(!m){SD.arm();setTimeout(()=>SD.hush(false),80)}b.classList.toggle('m',m);b.setAttribute('aria-pressed',!m);try{localStorage.tbMusic=m?'off':'on'}catch{}}}const status=()=>({it,dir,wait:!!wait,snd:SD.state(),mu:SD.playing()});
@@ -45,7 +45,7 @@ cv.addEventListener('webglcontextlost',()=>{
  document.body.classList.remove('live');
  document.querySelector('#motion').hidden=true;
  document.querySelector('main').inert=false;
- hold=true;
+ hold=true;window.tbStill?.();
 });
 let restoring=false;const restore=()=>{const i=sections.findIndex(a=>'#'+a.id===location.hash);
 if(i>=0)open_(i,true);else if(tgt){clearTimeout(timer);tgt=0;document.body.classList.remove('pgon');pg.classList.remove('o');restoring=true;while(deck.on)deck.back();restoring=false}}

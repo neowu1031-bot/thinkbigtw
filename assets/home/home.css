@@ -22,3 +22,6 @@
 @media(max-width:760px){#pg .ic .s{font-size:17px}#pg .ic.x .tx{max-height:64dvh}#pg .top{font-size:15px!important;gap:12px!important}#h .bi>*{white-space:normal}#explore button.on{padding:14px 0}#explore:focus-within button{display:block}}
 
 #hint small{display:block;font-size:14px;margin-top:8px;opacity:0;transition:opacity .4s}body.nud.wt #hint{animation:none;opacity:1;transform:scale(1.18);transition:transform .5s cubic-bezier(.16,1,.3,1)}body.nud #hint small{opacity:.9}
+
+#play-motion{display:block;margin:16px 0 0;padding:13px 22px;min-height:44px;font:inherit;font-weight:600;color:#fff8f0;background:transparent;border:1px solid #b8877a;border-radius:99px;cursor:pointer}#play-motion:focus-visible{outline:2px solid #fff8f0;outline-offset:3px}
+@media(max-width:760px){body #tb-ai-launcher{bottom:154px!important}}
