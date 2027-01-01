@@ -274,3 +274,26 @@ body #main-content>h2:first-of-type+a,body #motion .go{
 .night .issue-list .issue{border-bottom:0}
 .night .issue-list .issue:last-child{border-bottom:1px solid var(--line)}
 .night .plans-intro h1{word-break:keep-all}
+/* 2027-01-01 design review round 1 */
+#tb-footer svg[fill="none"]{fill:none}
+html body.night main a.cta-btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;text-decoration:none}
+.night .home-video-btns{display:flex;flex-wrap:wrap;gap:12px}
+.night .paper-copy .body table{padding:0;border:0;width:fit-content}
+.night .paper-copy .body dt{margin-top:20px;font-weight:600}
+.night .issue-list .issue:has(.issue-meta span + span) .issue-no{display:none}
+.night .issue-list .issue-meta{font-size:14px;opacity:.75}
+.night .issue-list:has(~ .issue-list) .issue:last-child{border-bottom:0}
+@media(max-width:600px){
+ .night table:has(tr>:nth-child(5)) :is(td,th){min-width:128px;overflow-wrap:break-word}
+ .night .paper-copy .body :is(td,th){font-size:15px;padding:10px 8px}
+}
+@media(min-width:1000px){
+ .night main .pp-hero h1,.night main h1:has(+ .pp-lead){max-width:760px}
+}
+.night .paper-leaf #tb-footer{padding-inline:0}
+.night main .movie-link{text-decoration:none}
+body.night a.home,body.night h1{border-color:var(--line)}
+.night main label:has(>input[type=radio]){display:flex;align-items:center;gap:10px;min-height:44px}
+.night[data-paper="pricing"] main .crumb{display:none}
+@media(min-width:1000px){html:lang(en) .night .opening h1:has(+ .pp-lead){font-size:56px;max-width:520px}}
+@media(max-width:600px){.night main table{padding:0;border:0}}

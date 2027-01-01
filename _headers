@@ -2,6 +2,3 @@
   X-Robots-Tag: noindex
 /webinar-kit/*.pdf
   X-Robots-Tag: noindex
-
-/assets/night.css
-  Cache-Control: no-cache, must-revalidate

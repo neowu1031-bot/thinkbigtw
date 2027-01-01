@@ -7,6 +7,7 @@
  */
 (function () {
   'use strict';
+  if (window.tbConsent) return;
   var KEY = 'tb_consent', G = 'granted', D = 'denied';
 
   function stored() { try { var v = localStorage.getItem(KEY); return v === G || v === D ? v : null; } catch (e) { return null; } }
