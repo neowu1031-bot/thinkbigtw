@@ -46762,3 +46762,281 @@ Q5：沒有程式人員怎麼檢查？
 
 THINK BIG NEWS   ·  AI 導入實測手記
     Think BIG, Make it Real!　大想成業有限公司
+
+---
+
+URL: https://thinkbigtw.com/en/news/ai-wrong-answer-add-a-rule-20270105/
+
+# Your AI Support Agent Got One Wrong. Should You Add a Rule? | Think BIG NEWS
+
+[← Think BIG NEWS](https://thinkbigtw.com/en/news/)
+
+AI Deployment Field Notes · Issue 046
+THINKBIGTW.COM
+
+AI Customer Service · Wrong Answers · Test Questions
+
+# Your AI Support Agent Got One Wrong. Should You Add a Rule?
+
+Think BIG Media Team  |  January 5, 2027
+
+Usually not. First find out whether the gap is in the data, the process, the prompt, or the model, and fix it there. Then add the question to your test set and rerun the whole set after every change. Save fixed rules for things that can't go wrong, such as login, permissions, and prices.
+
+(Based on three public documents from two model vendors, checked January 2, 2027. The customer conversations below are made up.)
+
+## 1. What happens: the rules pile up, and the next phrasing still fails
+
+Say a customer asks, "How long is the warranty on this dehumidifier?" The AI says one year. The right answer is two. The quickest patch is a rule: when you see "warranty," answer "two years."
+
+The next day someone asks, "I've had it for a year and a half and it broke. Is the repair free?" The word "warranty" never appears, so the rule does nothing. The day after, someone asks about a fan that really does have a one-year warranty, and now the rule causes the mistake.
+
+In an article on context design, the model vendor Anthropic describes two similar patterns: [1]
+
+- Hardcoding complex, brittle logic into a prompt makes the system fragile and harder to maintain over time.
+
+- Some teams pack a prompt with a long list of edge cases, trying to spell out every rule. The article says it does not recommend this and suggests a varied set of representative examples instead.
+
+## 2. The other side: fewer rules isn't the goal, and tests have limits
+
+Being too vague fails as well.  The same article warns about the opposite extreme, where high-level guidance gives the AI nothing concrete to work with. It recommends a middle ground: specific enough to guide, flexible enough to adapt. [1] So the point isn't to delete every rule.
+
+On retesting, the two vendors point the same way.  OpenAI's evaluation guide recommends running evaluations on every change, watching for new cases where the same input gets different answers, and growing the test set over time. It lists "it seems like it's working" as an approach to avoid. [3] Anthropic's documentation recommends test questions that mirror real-world work, include edge cases, and are graded automatically where possible. [2]
+
+Passing doesn't mean it will never be wrong again.  A test set covers only the phrasings you thought of. That is our reading, and it is why the set has to keep growing.
+
+## 3. How we suggest you diagnose it: which layer is missing something?
+
+Start with one small test: paste the correct passage from your documents into the chat and ask the same question again.
+
+- If it gets it right this time, the problem is probably upstream. The information was missing, or the AI didn't find it.
+
+- If it still gets it wrong, look at the prompt and the model.
+
+Then use this table. It is a suggested order for checking, not a statistical finding.
+
+What's missing
+How you can tell
+What we suggest changing
+Data
+The document doesn't say, is out of date, or conflicts with another one
+Add or update the document and retire the old version
+
+Process
+The document is right, but the AI didn't look, checked the wrong model, or should have handed off to a person
+Change the steps: "Ask for the model number, then check the warranty table"
+
+Prompt
+It found the right passage but overstated it or dropped a condition
+Write a general instruction and add one or two good examples
+
+Model
+The first three are fine, and it still misreads the same type of question
+Run the same test set on another model
+
+Back to the dehumidifier. If your documents list the warranty for every product but the AI never checked which product the customer meant, the gap is in the process. "Confirm the model before answering warranty questions" works for the dehumidifier, the fan, and the next phrasing too.
+
+## 4. What we recommend: turn the mistake into a test, in six steps
+
+1. Take care of the customer first.  Correct the answer. Until the fix is in, route that type of question to a person.
+
+2. Write down the miss.  Record the customer's wording, the correct answer, and the document it comes from. Remove names, phone numbers, and order numbers before saving. OpenAI's guide also advises removing unnecessary personal data before logging an example, while keeping a typo if the typo changed the answer. [3]
+
+3. Turn one question into four.  Keep the original, add two rephrasings, and add one that looks similar but has a different answer. Here, that means three ways of asking about the dehumidifier and one question about the fan.
+
+4. Fix the general layer.  Use the table above to find it. Change one thing at a time so you know what worked.
+
+5. Rerun the whole set.  The new questions should pass, and the ones that used to pass should still pass. We suggest holding back a few questions you don't tune against and checking them last, so you aren't just teaching to the test.
+
+6. Remove the old rule.  Once the new approach passes, delete the keyword rule you added for the same question. With both in place, it gets hard to tell which one is answering.
+
+Where do fixed rules belong?  Where there is only one right answer and a single mistake is costly. For example:
+
+- No login, no order lookup.
+
+- No permission, no access to someone else's data.
+
+- Prices come from the price list or system and are verified exactly. The AI doesn't calculate or write them on its own.
+
+Don't leave rules like these in the prompt alone. Put them where the AI can't change them. See [Should your AI agent's rules live in the prompt, or somewhere it can't change them?](https://thinkbigtw.com/en/news/ai-agent-rules-outside-prompt-20261216/)
+
+Already sitting on a big pile of rules?  You don't have to clear it in one go. Write a test question for each rule, switch that rule off in a test environment, and run the test. If it passes, delete the rule. If not, go back to the table in section 3.
+
+## Editor's note · How Think BIG sees it
+
+(This is Think BIG's suggestion, separate from the reporting above.)
+
+We suggest treating the test set as part of the support system. For each question, record the wording, the correct answer, and the source, and have someone who knows the business confirm it. Rerun the same set whenever you change the model, the documents, or the process.
+
+For building your first test set, see [AI agent acceptance testing](https://thinkbigtw.com/en/qa/ai-agent-acceptance-testing/). That guide covers what to do before launch. This article covers what comes after.
+
+## FAQ
+
+Q1: Can I add a rule as a stopgap?
+Yes, as a temporary measure. Put a removal date and an owner on it. A simpler option is to send that type of question to a person until the fix is ready.
+Q2: Can we build a test set without an engineer?
+Yes. Start with a spreadsheet and four columns: how the customer asked, the correct answer, which document it came from, and whether the AI got it right this time. Begin with the 10 to 20 questions you hear most. That number is a suggested starting point.
+Q3: Do we really need to rerun everything after a small change?
+We suggest you do. OpenAI's guide also recommends running evaluations on every change. [3] Automate the questions that can be checked by matching the answer, and have a person review only the ones that need judgment.
+Q4: It gets the same question right sometimes and wrong other times. Is that a pass?
+We'd count it as a fail. Ask it several times and record every result. If the question involves prices or permissions, handle it with a fixed rule.
+Q5: What can I do today?
+Take the most recent wrong answer, paste in the correct passage, and ask again. Whether it gets it right gives you a first idea of where to look next: data and process, or prompt and model.
+
+## Related reading
+
+- [AI agent acceptance testing](https://thinkbigtw.com/en/qa/ai-agent-acceptance-testing/): five types of test questions to prepare before launch.
+
+- [Who is responsible when an AI chatbot gives a wrong answer?](https://thinkbigtw.com/en/qa/ai-chatbot-wrong-answer-liability/): safeguards to set up before launch.
+
+## Sources
+
+Checked: 2027-01-02. The originals govern.
+
+- Anthropic, "Effective context engineering for AI agents," September 29, 2025. [https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
+
+- Anthropic, "Define success criteria and build evaluations." [https://platform.claude.com/docs/en/test-and-evaluate/develop-tests](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests)
+
+- OpenAI, "Evaluation best practices." [https://platform.openai.com/docs/guides/evaluation-best-practices](https://platform.openai.com/docs/guides/evaluation-best-practices)
+
+The suggestions and the editor's note are Think BIG's views. They are not industry statistics or evidence of client results.
+
+Think BIG, Make it Real! Think BIG Make it Real CO., LTD.
+
+---
+
+URL: https://thinkbigtw.com/library/news/ai-wrong-answer-add-a-rule-20270105/
+
+# AI 客服答錯一題，要不要加一條規則？ | Think BIG NEWS
+
+[← 返回新聞列表](https://thinkbigtw.com/library/news/)
+
+AI 導入實測手記 · 第 046 期
+THINKBIGTW.COM
+
+AI 客服 · 錯題處理 · 測試題
+
+# AI 客服答錯一題，要不要加一條規則？
+
+Think BIG 自媒體部  |  2027 年 1 月 5 日
+
+多半不要。先查出缺的是資料、流程、提示詞還是模型，改那一層；再把這一題放進考題，每次修改都整份重考。固定規則留給不能出錯的事，例如登入、權限和金額。
+
+（本文依兩家模型廠商的三份公開文件整理，查核日期 2027 年 1 月 2 日。文中的客服對話是虛構範例。）
+
+## 一、 現象：規則越加越多，換個問法還是錯
+
+假設客人問：「這台除濕機保固多久？」AI 客服答一年，正確答案是兩年。最快的補法，是加一條規則：看到「保固」，就回「兩年」。
+
+隔天客人問：「買一年半了，壞掉還能免費修嗎？」句子裡沒有「保固」，規則沒有作用。再隔天，有人問另一款只保固一年的電扇，規則反而讓它答錯。
+
+模型廠商 Anthropic 在一篇談上下文設計的文章裡，寫到兩種相近的狀況：[1]
+
+- 把複雜又脆弱的判斷邏輯寫死在提示詞裡，會讓系統變得容易壞，維護也越來越麻煩。
+
+- 把一長串特殊案例塞進提示詞，想寫完每一條規則。文章明講不建議這樣做，改為建議挑一組多樣、有代表性的範例。
+
+## 二、 各方評價：規則不是越少越好，考題也有限制
+
+太籠統一樣會出錯。  同一篇文章也提醒另一個極端：指示寫得太模糊，AI 得不到具體的依據。它建議的是中間值，夠具體，又留有彈性。[1] 所以重點不在把規則刪光。
+
+改完要重測，兩家的文件方向一致。  OpenAI 的評測指南建議，每次變更都執行評測，留意同樣輸入卻答案不一的新狀況，並讓題庫隨時間增加。它也把「看起來能用」就當作通過，列為應該避免的做法。[3] Anthropic 的評測文件則建議，題目要貼近真實工作的分布，記得放入邊界案例，能自動評分的就自動評分。[2]
+
+考題過關，不代表以後都不會答錯。  題庫只涵蓋你想得到的問法。這是我們的判讀，所以題庫要一直補。
+
+## 三、 我們建議怎麼判斷：先問缺的是哪一層
+
+建議先做一個小測試：把正確的那段文件直接貼給 AI，再問一次同樣的問題。
+
+- 這次答對了，問題多半在前面：資料沒有，或是它沒查到。
+
+- 這次還是答錯，再看提示詞和模型。
+
+接著對照下表。這是建議的判斷順序，不是統計結果。
+
+缺的是
+怎麼看出來
+建議改哪裡
+資料
+文件裡沒寫、寫的是舊版，或兩份文件互相矛盾
+補上或更新文件，撤下舊版
+
+流程
+文件是對的，但它沒去查、查錯款式，或該轉真人卻沒有轉
+改步驟，例如「先問型號，再查保固表」
+
+提示詞
+查到對的內容，卻講得太滿、漏掉條件
+改成通用的說明，再附一兩個好範例
+
+模型
+前三樣都對，同一類題目仍然常讀錯
+用同一份考題，比較另一個模型
+
+回到除濕機的例子。如果文件裡各款保固年限寫得清楚，AI 卻沒有先確認是哪一款，缺的就是流程。改成「回答保固前先確認型號」，除濕機和電扇都適用，換個問法也適用。
+
+## 四、 我們的建議：錯題放進考題，照這六步做
+
+1. 先處理眼前的客人。  更正答案。還沒修好之前，這類問題先轉給真人。
+
+2. 記下錯題。  寫下客人的原話、正確答案、答案出自哪份文件。存檔前先拿掉姓名、電話、訂單編號。OpenAI 的指南同樣建議，記錄案例前先移除不需要的個人資料；如果是錯字影響了答案，那個錯字要留著。[3]
+
+3. 一題變成四題。  原題一題、換說法兩題，再加一題「看起來很像，答案卻不同」的。例如除濕機問三種說法，電扇問一題。
+
+4. 改通用的那一層。  照上一節的表找出來，一次只改一個地方，才知道是哪個改動有效。
+
+5. 整份重考。  新題要過，原本答對的舊題也不能變錯。建議另外留幾題平常不拿來調整，最後才考，避免只是把題目背起來。
+
+6. 拿掉舊規則。  新做法考過之後，把當初為同一題加的關鍵字規則移除。兩套並存，日後很難分辨是誰在回答。
+
+哪些事適合固定規則？  答案只有一種、錯一次後果就很大的事。例如：
+
+- 沒登入，就不能查訂單。
+
+- 沒有權限，就不能看別人的資料。
+
+- 金額從價目表或系統帶出，逐字核對，不讓 AI 自己算或自己寫。
+
+這類規則不要只寫在提示詞裡，要放在 AI 改不到的地方。做法見〈[AI Agent 的規矩寫在提示詞裡，還是放在它改不到的地方？](https://thinkbigtw.com/library/news/ai-agent-rules-outside-prompt-20261216/)〉。
+
+已經堆了一大疊規則怎麼辦？  不用一次刪光。每條規則先寫一題考題，在測試環境關掉那條規則再考。考過就刪，沒過就照第三節的表找原因。
+
+## 編按 · Think BIG 的做法
+
+（以下是 Think BIG 的建議，與上方報導區隔。）
+
+我們建議把考題當成客服系統的一部分來保管。每一題寫清楚問法、正確答案和出處，由熟悉業務的人確認。換模型、改文件、改流程時，都拿同一份考題重考。
+
+上線前怎麼出第一份考題，見〈[AI Agent 導入後要怎麼驗收？測試題要怎麼準備？](https://thinkbigtw.com/library/qa/ai-agent-acceptance-testing/)〉。那篇講上線前，這篇講上線後。
+
+## FAQ
+
+Q1：答錯了，可以先加一條規則擋著嗎？
+可以當成暫時的處理，但建議寫上移除日期和負責人。比較單純的做法，是讓這類問題先轉給真人，修好再開回來。
+Q2：沒有工程師，也能做考題嗎？
+可以從試算表開始。四欄就夠：客人怎麼問、正確答案、出自哪份文件、這次答對了嗎。先放 10 到 20 題最常被問的。這個題數是建議的起點。
+Q3：每次小修改都要整份重考嗎？
+建議要。OpenAI 的評測指南也建議每次變更都執行評測。[3] 題目能自動比對答案的先自動化，人只看需要判斷的幾題。
+Q4：同一題有時答對、有時答錯，算過嗎？
+建議算沒過。同一題多問幾次，把每次結果都記下來。如果是金額或權限，改用固定規則處理。
+Q5：今天可以先做哪一件事？
+找出最近一次答錯的問題，把正確的文件段落貼給 AI 再問一次。看它答對還是答錯，可以先判斷下一步該查資料和流程，還是提示詞和模型。
+
+## 延伸閱讀
+
+- 〈[AI Agent 導入後要怎麼驗收？測試題要怎麼準備？](https://thinkbigtw.com/library/qa/ai-agent-acceptance-testing/)〉：上線前的五類考題。
+
+- 〈[AI 客服答錯了，誰要負責？](https://thinkbigtw.com/library/qa/ai-chatbot-wrong-answer-liability/)〉：上線前要設好的防線。
+
+## 參考來源
+
+查核日期：2027-01-02。中文為本文摘譯，以原文為準。
+
+- Anthropic，〈Effective context engineering for AI agents〉，2025-09-29。[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
+
+- Anthropic，〈Define success criteria and build evaluations〉。[https://platform.claude.com/docs/en/test-and-evaluate/develop-tests](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests)
+
+- OpenAI，〈Evaluation best practices〉。[https://platform.openai.com/docs/guides/evaluation-best-practices](https://platform.openai.com/docs/guides/evaluation-best-practices)
+
+「我們建議」與編按為 Think BIG 的觀點，不作為產業統計或客戶成效證據。
+
+Think BIG, Make it Real!　大想成業有限公司

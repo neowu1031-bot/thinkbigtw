@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7V41XYLLP5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}/*tb-consent*/(function(){var D='denied',G='granted',c=null;gtag('consent','default',{ad_storage:D,ad_user_data:D,ad_personalization:D,analytics_storage:D,wait_for_update:500,region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('consent','default',{ad_storage:G,ad_user_data:G,ad_personalization:G,analytics_storage:G});gtag('set','ads_data_redaction',true);try{c=localStorage.getItem('tb_consent')}catch(e){}if(c===G||c===D)gtag('consent','update',{ad_storage:c,ad_user_data:c,ad_personalization:c,analytics_storage:c});var s=document.createElement('script');s.src='/assets/consent.js';s.async=true;document.head.appendChild(s);})();
+  gtag('js', new Date());
+  gtag('config', 'G-7V41XYLLP5');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your AI Support Agent Got One Wrong. Should You Add a Rule? | Think BIG NEWS</title>
+<meta name="description" content="Adding an &quot;if you see this word, say this&quot; rule after every mistake stops working as soon as a customer phrases it differently. Here is how to tell whether the gap is in your data, process, prompt, or model, how to turn a wrong answer into a test question, and where fixed rules do belong.">
+
+
+
+
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://thinkbigtw.com/en/news/ai-wrong-answer-add-a-rule-20270105/">
+<meta property="og:title" content="Your AI Support Agent Got One Wrong. Should You Add a Rule? | Think BIG NEWS">
+<meta property="og:description" content="Adding an &quot;if you see this word, say this&quot; rule after every mistake stops working as soon as a customer phrases it differently. Here is how to tell whether the gap is in your data, process, prompt, or model, how to turn a wrong answer into a test question, and where fixed rules do belong.">
+<meta property="og:image" content="https://thinkbigtw.com/assets/brand/og-tb-20270102.jpg">
+<meta property="og:site_name" content="Think BIG!">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2027-01-05T20:00:00+08:00">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Your AI Support Agent Got One Wrong. Should You Add a Rule? | Think BIG NEWS">
+<meta name="twitter:description" content="Adding an &quot;if you see this word, say this&quot; rule after every mistake stops working as soon as a customer phrases it differently. Here is how to tell whether the gap is in your data, process, prompt, or model, how to turn a wrong answer into a test question, and where fixed rules do belong.">
+<meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/og-tb-20270102.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://thinkbigtw.com/en/news/ai-wrong-answer-add-a-rule-20270105/#article",
+      "headline": "Your AI Support Agent Got One Wrong. Should You Add a Rule?",
+      "description": "Adding an \"if you see this word, say this\" rule after every mistake stops working as soon as a customer phrases it differently. Here is how to tell whether the gap is in your data, process, prompt, or model, how to turn a wrong answer into a test question, and where fixed rules do belong.",
+      "keywords": "AI customer service wrong answers, AI support agent maintenance, prompt rules, AI test questions, keyword rules, small business AI support",
+      "author": {
+        "@type": "Organization",
+        "name": "Think BIG Media Team",
+        "url": "https://thinkbigtw.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://thinkbigtw.com/#organization",
+        "name": "Think BIG Make it Real CO., LTD.",
+        "url": "https://thinkbigtw.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
+        }
+      },
+      "datePublished": "2027-01-05T20:00:00+08:00",
+      "dateModified": "2027-01-05T20:00:00+08:00",
+      "url": "https://thinkbigtw.com/en/news/ai-wrong-answer-add-a-rule-20270105/",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@type": "Periodical",
+        "name": "Think BIG NEWS",
+        "url": "https://thinkbigtw.com/en/news/"
+      },
+      "citation": [
+        "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+        "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+        "https://platform.openai.com/docs/guides/evaluation-best-practices"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://thinkbigtw.com/en/news/ai-wrong-answer-add-a-rule-20270105/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Q1: Can I add a rule as a stopgap?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, as a temporary measure. Put a removal date and an owner on it. A simpler option is to send that type of question to a person until the fix is ready."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Q2: Can we build a test set without an engineer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Start with a spreadsheet and four columns: how the customer asked, the correct answer, which document it came from, and whether the AI got it right this time. Begin with the 10 to 20 questions you hear most. That number is a suggested starting point."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Q3: Do we really need to rerun everything after a small change?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We suggest you do. OpenAI's guide also recommends running evaluations on every change. [3] Automate the questions that can be checked by matching the answer, and have a person review only the ones that need judgment."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Q4: It gets the same question right sometimes and wrong other times. Is that a pass?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We'd count it as a fail. Ask it several times and record every result. If the question involves prices or permissions, handle it with a fixed rule."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Q5: What can I do today?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Take the most recent wrong answer, paste in the correct passage, and ask again. Whether it gets it right gives you a first idea of where to look next: data and process, or prompt and model."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://thinkbigtw.com/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Think BIG NEWS",
+          "item": "https://thinkbigtw.com/en/news/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Year-boundary week number bug",
+          "item": "https://thinkbigtw.com/en/news/ai-wrong-answer-add-a-rule-20270105/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+
+<script defer src="/assets/paper.js?v=20270102c"></script>
+<link rel="stylesheet" href="/assets/night.css?v=20270102e">
+<link rel="canonical" href="https://thinkbigtw.com/en/news/ai-wrong-answer-add-a-rule-20270105/">
+<link rel="alternate" hreflang="en" href="https://thinkbigtw.com/en/news/ai-wrong-answer-add-a-rule-20270105/">
+<link rel="alternate" hreflang="zh-Hant" href="https://thinkbigtw.com/library/news/ai-wrong-answer-add-a-rule-20270105/">
+<link rel="alternate" hreflang="x-default" href="https://thinkbigtw.com/library/news/ai-wrong-answer-add-a-rule-20270105/">
+<link rel="stylesheet" href="/autolang.css">
+<script defer src="/autolang.js"></script>
+</head>
+<body class="night" data-paper="news">
+
+<!-- TB:NAV:START -->
+<nav id="tb-nav" class="night-nav"><a href="/en/"><img src="/assets/brand/thinkbig-dark.png" width="1509" height="297" alt="Think BIG"></a><a class="np-lang" href="/library/news/ai-wrong-answer-add-a-rule-20270105/" lang="zh-Hant">中文</a><details class="np-more"><summary>More</summary><a href="/en/enterprise/">Enterprise</a><a href="/en/enterprise/departments/">Teams</a><a href="/en/pricing/personal/">Personal</a><a href="/portfolio/en/">Work</a><a href="/plaza/taipei/">City Ride</a><a href="/experience/">Try It</a><a href="/en/guides/">Guides</a><a href="/trust/">Data Safety</a><a href="/en/pricing/">Pricing</a><a href="/en/library/">Library</a><a href="/en/faq/">FAQ</a><a href="/book/en/">Talk to us</a><a href="#tb-footer">Contact & policies</a></details></nav>
+<!-- TB:NAV:END -->
+<main><section class="paper-leaf" data-plain-initial="" id="p1"><div class="paper-copy">
+<article class="sheet">
+  <a class="back-link" href="/en/news/">&larr; Think BIG NEWS</a>
+  <div class="topbar">
+    <span>AI Deployment Field Notes &middot; Issue 046</span>
+    <span>THINKBIGTW.COM</span>
+  </div>
+  <p class="kicker">AI Customer Service &middot; Wrong Answers &middot; Test Questions</p>
+  <h1 class="headline">Your AI Support Agent Got One Wrong. Should You Add a Rule?</h1>
+  <p class="byline">Think BIG Media Team &nbsp;|&nbsp; January 5, 2027</p>
+  <p class="deck">Usually not. First find out whether the gap is in the data, the process, the prompt, or the model, and fix it there. Then add the question to your test set and rerun the whole set after every change. Save fixed rules for things that can't go wrong, such as login, permissions, and prices.</p>
+  <hr class="head-rule">
+  <div class="body">
+<p style="column-span:all">(Based on three public documents from two model vendors, checked January 2, 2027. The customer conversations below are made up.)</p>
+</div></article></div><a class="paper-exit" rel="prev" href="/en/news/local-ai-11-months-behind-20270103/">← Previous story</a></section><section class="paper-leaf" id="p2"><div class="paper-copy"><article data-paper-fragment="" class="sheet"><div data-paper-fragment="" class="body"><h2><span class="no">1. </span>What happens: the rules pile up, and the next phrasing still fails</h2>
+<p>Say a customer asks, "How long is the warranty on this dehumidifier?" The AI says one year. The right answer is two. The quickest patch is a rule: when you see "warranty," answer "two years."</p>
+<p>The next day someone asks, "I've had it for a year and a half and it broke. Is the repair free?" The word "warranty" never appears, so the rule does nothing. The day after, someone asks about a fan that really does have a one-year warranty, and now the rule causes the mistake.</p>
+<p>In an article on context design, the model vendor Anthropic describes two similar patterns: [1]</p>
+<ul>
+<li>Hardcoding complex, brittle logic into a prompt makes the system fragile and harder to maintain over time.</li>
+<li>Some teams pack a prompt with a long list of edge cases, trying to spell out every rule. The article says it does not recommend this and suggests a varied set of representative examples instead.</li>
+</ul>
+<h2><span class="no">2. </span>The other side: fewer rules isn't the goal, and tests have limits</h2>
+<p><strong>Being too vague fails as well.</strong> The same article warns about the opposite extreme, where high-level guidance gives the AI nothing concrete to work with. It recommends a middle ground: specific enough to guide, flexible enough to adapt. [1] So the point isn't to delete every rule.</p>
+<p><strong>On retesting, the two vendors point the same way.</strong> OpenAI's evaluation guide recommends running evaluations on every change, watching for new cases where the same input gets different answers, and growing the test set over time. It lists "it seems like it's working" as an approach to avoid. [3] Anthropic's documentation recommends test questions that mirror real-world work, include edge cases, and are graded automatically where possible. [2]</p>
+<p><strong>Passing doesn't mean it will never be wrong again.</strong> A test set covers only the phrasings you thought of. That is our reading, and it is why the set has to keep growing.</p>
+<h2><span class="no">3. </span>How we suggest you diagnose it: which layer is missing something?</h2>
+<p>Start with one small test: <strong>paste the correct passage from your documents into the chat and ask the same question again.</strong></p>
+<ul>
+<li>If it gets it right this time, the problem is probably upstream. The information was missing, or the AI didn't find it.</li>
+<li>If it still gets it wrong, look at the prompt and the model.</li>
+</ul>
+<p>Then use this table. It is a suggested order for checking, not a statistical finding.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>What's missing</th>
+<th>How you can tell</th>
+<th>What we suggest changing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data</td>
+<td>The document doesn't say, is out of date, or conflicts with another one</td>
+<td>Add or update the document and retire the old version</td>
+</tr>
+<tr>
+<td>Process</td>
+<td>The document is right, but the AI didn't look, checked the wrong model, or should have handed off to a person</td>
+<td>Change the steps: "Ask for the model number, then check the warranty table"</td>
+</tr>
+<tr>
+<td>Prompt</td>
+<td>It found the right passage but overstated it or dropped a condition</td>
+<td>Write a general instruction and add one or two good examples</td>
+</tr>
+<tr>
+<td>Model</td>
+<td>The first three are fine, and it still misreads the same type of question</td>
+<td>Run the same test set on another model</td>
+</tr>
+</tbody>
+</table></div>
+<p>Back to the dehumidifier. If your documents list the warranty for every product but the AI never checked which product the customer meant, the gap is in the process. "Confirm the model before answering warranty questions" works for the dehumidifier, the fan, and the next phrasing too.</p>
+<h2><span class="no">4. </span>What we recommend: turn the mistake into a test, in six steps</h2>
+<p><strong>1. Take care of the customer first.</strong> Correct the answer. Until the fix is in, route that type of question to a person.</p>
+<p><strong>2. Write down the miss.</strong> Record the customer's wording, the correct answer, and the document it comes from. Remove names, phone numbers, and order numbers before saving. OpenAI's guide also advises removing unnecessary personal data before logging an example, while keeping a typo if the typo changed the answer. [3]</p>
+<p><strong>3. Turn one question into four.</strong> Keep the original, add two rephrasings, and add one that looks similar but has a different answer. Here, that means three ways of asking about the dehumidifier and one question about the fan.</p>
+<p><strong>4. Fix the general layer.</strong> Use the table above to find it. Change one thing at a time so you know what worked.</p>
+<p><strong>5. Rerun the whole set.</strong> The new questions should pass, and the ones that used to pass should still pass. We suggest holding back a few questions you don't tune against and checking them last, so you aren't just teaching to the test.</p>
+<p><strong>6. Remove the old rule.</strong> Once the new approach passes, delete the keyword rule you added for the same question. With both in place, it gets hard to tell which one is answering.</p>
+<p><strong>Where do fixed rules belong?</strong> Where there is only one right answer and a single mistake is costly. For example:</p>
+<ul>
+<li>No login, no order lookup.</li>
+<li>No permission, no access to someone else's data.</li>
+<li>Prices come from the price list or system and are verified exactly. The AI doesn't calculate or write them on its own.</li>
+</ul>
+<p>Don't leave rules like these in the prompt alone. Put them where the AI can't change them. See <a href="/en/news/ai-agent-rules-outside-prompt-20261216/">Should your AI agent's rules live in the prompt, or somewhere it can't change them?</a></p>
+<p><strong>Already sitting on a big pile of rules?</strong> You don't have to clear it in one go. Write a test question for each rule, switch that rule off in a test environment, and run the test. If it passes, delete the rule. If not, go back to the table in section 3.</p>
+<hr/>
+<blockquote>
+<h2>Editor's note · How Think BIG sees it</h2>
+<p><em>(This is Think BIG's suggestion, separate from the reporting above.)</em></p>
+<p>We suggest treating the test set as part of the support system. For each question, record the wording, the correct answer, and the source, and have someone who knows the business confirm it. Rerun the same set whenever you change the model, the documents, or the process.</p>
+<p>For building your first test set, see <a href="/en/qa/ai-agent-acceptance-testing/">AI agent acceptance testing</a>. That guide covers what to do before launch. This article covers what comes after.</p>
+</blockquote>
+<hr/>
+<h2>FAQ</h2>
+<dl>
+<dt><strong>Q1: Can I add a rule as a stopgap?</strong></dt>
+<dd>Yes, as a temporary measure. Put a removal date and an owner on it. A simpler option is to send that type of question to a person until the fix is ready.</dd>
+<dt><strong>Q2: Can we build a test set without an engineer?</strong></dt>
+<dd>Yes. Start with a spreadsheet and four columns: how the customer asked, the correct answer, which document it came from, and whether the AI got it right this time. Begin with the 10 to 20 questions you hear most. That number is a suggested starting point.</dd>
+<dt><strong>Q3: Do we really need to rerun everything after a small change?</strong></dt>
+<dd>We suggest you do. OpenAI's guide also recommends running evaluations on every change. [3] Automate the questions that can be checked by matching the answer, and have a person review only the ones that need judgment.</dd>
+<dt><strong>Q4: It gets the same question right sometimes and wrong other times. Is that a pass?</strong></dt>
+<dd>We'd count it as a fail. Ask it several times and record every result. If the question involves prices or permissions, handle it with a fixed rule.</dd>
+<dt><strong>Q5: What can I do today?</strong></dt>
+<dd>Take the most recent wrong answer, paste in the correct passage, and ask again. Whether it gets it right gives you a first idea of where to look next: data and process, or prompt and model.</dd>
+</dl>
+<hr/>
+<h2>Related reading</h2>
+<ul>
+<li><a href="/en/qa/ai-agent-acceptance-testing/">AI agent acceptance testing</a>: five types of test questions to prepare before launch.</li>
+<li><a href="/en/qa/ai-chatbot-wrong-answer-liability/">Who is responsible when an AI chatbot gives a wrong answer?</a>: safeguards to set up before launch.</li>
+</ul>
+<hr/>
+<h2>Sources</h2>
+<p>Checked: 2027-01-02. The originals govern.</p>
+<ol>
+<li>Anthropic, "Effective context engineering for AI agents," September 29, 2025. <a style="overflow-wrap:anywhere" href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" rel="noopener noreferrer" target="_blank">https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents</a></li>
+<li>Anthropic, "Define success criteria and build evaluations." <a style="overflow-wrap:anywhere" href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests" rel="noopener noreferrer" target="_blank">https://platform.claude.com/docs/en/test-and-evaluate/develop-tests</a></li>
+<li>OpenAI, "Evaluation best practices." <a style="overflow-wrap:anywhere" href="https://platform.openai.com/docs/guides/evaluation-best-practices" rel="noopener noreferrer" target="_blank">https://platform.openai.com/docs/guides/evaluation-best-practices</a></li>
+</ol>
+<p>The suggestions and the editor's note are Think BIG's views. They are not industry statistics or evidence of client results.</p>
+<p>Think BIG, Make it Real! Think BIG Make it Real CO., LTD.</p>
+</div></article>
+</div><footer id="tb-footer"><div><a aria-label="Think BIG home" class="tb-f-logo" href="/en/"><img src="/assets/brand/thinkbig-dark.png" width="1509" height="297" alt="Think BIG"></a><p>AI assistants for companies.<br/>Cloud AI Team · On-premises setup · Workflow integration · Annual operations</p><div class="tb-f-social">
+<a aria-label="Instagram" href="https://www.instagram.com/think_big_ai/" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><rect height="20" rx="5" width="20" x="2" y="2"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
+</a>
+<a aria-label="YouTube" href="https://www.youtube.com/@think_big_ai_tw" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"></path><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"></polygon></svg>
+</a>
+<a aria-label="Threads" href="https://www.threads.net/@think_big_ai" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="M19 8C18 4 15 2 11 2C5 2 2 6 2 12s3 10 9 10c5 0 9-3 9-7s-4-5-8-5c-6 0-6 7-1 7 4 0 5-4 5-7s-2-4-5-4q-2 0-4 2"></path></svg>
+</a>
+<a aria-label="Think BIG on WhatsApp" href="https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20to%20ask%20about%20your%20AI%20Agent%20services." rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" focusable="false" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg></a></div></div><div class="tb-f-links"><a href="/book/en/">Book an assessment</a><a href="/en/enterprise/rag/">Enterprise knowledge use cases</a><a href="/en/enterprise/">Enterprise</a><a href="/en/enterprise/departments/">Departments</a><a href="/en/pricing/personal/">Personal</a><a href="/en/guides/">Guides</a><a href="/en/services/seo-geo/">Search visibility</a><a href="/portfolio/en/">Portfolio</a><a href="/plaza/taipei/?lang=en">City Tour</a><a href="/en/news/">News</a><a href="/en/enterprise/process/">How it works</a><a href="/trust/">Security (Chinese)</a><a href="https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20to%20ask%20about%20your%20AI%20Agent%20services." rel="noopener noreferrer" target="_blank">Think BIG on WhatsApp ↗</a><!-- TB:TELEGRAM:RESERVED --></div><div class="tb-copy"><span>© 2026–2027 Think BIG · Taiwan<br/>Think BIG Make it Real CO., LTD. | Unified Business No. 62136066<br/>B1-6, No. 167, Wuquan S. Rd., South Dist., Taichung City 402011, Taiwan | <a href="tel:+886908898903">+886 908 898 903</a> | AI@thinkbigtw.com</span><div class="tb-legal"><a href="/en/about/">About Think BIG</a><a href="/en/guides/glossary/">Glossary</a><a href="/en/privacy/">Privacy Policy</a><a href="#cookie-settings">Cookie settings</a><a href="/en/terms/">Terms of Service</a><a href="/en/refund/">Refund Policy</a><a href="/en/contact/">Contact Us</a><a href="/en/faq/">FAQ</a><a href="/" lang="zh-Hant">Chinese</a></div></div></footer><a class="paper-exit" rel="next" href="/en/news/">Next story →</a></section></main><!-- TB:FOOTER:START -->
+
+<!-- TB:FOOTER:END -->
+<script defer src="/ask-ai.js?v=20270101"></script></body>
+</html>
