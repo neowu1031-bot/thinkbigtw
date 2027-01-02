@@ -789,3 +789,11 @@ body.live .night-nav>a:first-child{position:relative;z-index:2}
 body .go .bi>span{font-size:14px!important}
 }
 @media(max-width:359px){body.live .night-nav>a:first-child img{width:104px!important;height:auto!important}body.live .go{right:60px;padding:0 12px!important}}
+#explore button{white-space:nowrap}
+/* Nav contact: same weight as Menu, glass with a hairline, fills only on hover */
+html body.live #motion .go{color:#fff8f0!important;background:#fff8f00f!important;border:1px solid #e8c9a080!important;box-shadow:none!important;box-sizing:border-box;min-width:0;height:36px;top:14px!important;padding:0 17px!important;font-size:15px!important;font-weight:400!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:opacity .6s,background .25s,color .25s,border-color .25s}
+html body.live #motion .go .bi>*{color:inherit;font-size:15px!important}
+html body.live #motion .go:hover,html body.live #motion .go:focus-visible{color:#111!important;background:#fff8f0!important;border-color:#fff8f0!important}
+body.live.in:not(.pgon) .night-nav{padding-right:calc(3.4vw + 178px)}html[lang=en] body.live.in:not(.pgon) .night-nav{padding-right:calc(3.4vw + 140px)}
+@media(max-width:760px){body.live.in:not(.pgon) .night-nav,html[lang=en] body.live.in:not(.pgon) .night-nav{padding-right:16px}html body.live #motion .go{padding:0 14px!important}}
+@media(max-width:359px){html body.live #motion .go{padding:0 11px!important}}
