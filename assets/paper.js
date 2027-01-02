@@ -89,6 +89,8 @@ function formatReadingText(main) {
     if (!br.closest(blocks) || br.closest(preserve) || br.closest('p')?.querySelector('a[href^="tel:"]')) continue;
     const before = br.previousSibling?.textContent || '';
     const after = br.nextSibling?.textContent || '';
+    // Outside headings, a break without punctuation separates two facts (address and email, price and renewal).
+    if (!br.closest('h1,h2,h3,h4') && !/[。，、；：！？,.!?;:）)]\s*$/.test(before)) continue;
     br.replaceWith(/[a-z0-9]$/i.test(before) || /^[a-z0-9]/i.test(after) ? ' ' : '');
   }
   const units = /NT\$\s*\d[\d,]*(?:\s*起)?|\d[\d,.]*\s*(?:分鐘|小時|個月|工作天|天|週|年|月|日|組|人|次|頁|元|萬|件|份|個|%|GB|MB|TB|hours?|minutes?|days?|weeks?|months?|years?)(?![a-z])/gi;
