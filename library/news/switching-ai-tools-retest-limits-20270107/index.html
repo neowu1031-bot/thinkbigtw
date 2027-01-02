@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7V41XYLLP5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}/*tb-consent*/(function(){var D='denied',G='granted',c=null;gtag('consent','default',{ad_storage:D,ad_user_data:D,ad_personalization:D,analytics_storage:D,wait_for_update:500,region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('consent','default',{ad_storage:G,ad_user_data:G,ad_personalization:G,analytics_storage:G});gtag('set','ads_data_redaction',true);try{c=localStorage.getItem('tb_consent')}catch(e){}if(c===G||c===D)gtag('consent','update',{ad_storage:c,ad_user_data:c,ad_personalization:c,analytics_storage:c});var s=document.createElement('script');s.src='/assets/consent.js';s.async=true;document.head.appendChild(s);})();
+  gtag('js', new Date());
+  gtag('config', 'G-7V41XYLLP5');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>換了 AI 工具，你設的「不准」還在嗎？ | Think BIG NEWS</title>
+<meta name="description" content="換 AI 工具時，大家先看功能能不能用，很少檢查原本擋得住的事還擋不擋得住。本文整理一則社群討論的正反意見，並附一張換工具前後的重測清單，照著填就能用。">
+
+
+
+
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://thinkbigtw.com/library/news/switching-ai-tools-retest-limits-20270107/">
+<meta property="og:title" content="換了 AI 工具，你設的「不准」還在嗎？ | Think BIG NEWS">
+<meta property="og:description" content="換 AI 工具時，大家先看功能能不能用，很少檢查原本擋得住的事還擋不擋得住。本文整理一則社群討論的正反意見，並附一張換工具前後的重測清單，照著填就能用。">
+<meta property="og:image" content="https://thinkbigtw.com/assets/brand/og-tb-20270102.jpg">
+<meta property="og:site_name" content="Think BIG!">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2027-01-07T20:00:00+08:00">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="換了 AI 工具，你設的「不准」還在嗎？ | Think BIG NEWS">
+<meta name="twitter:description" content="換 AI 工具時，大家先看功能能不能用，很少檢查原本擋得住的事還擋不擋得住。本文整理一則社群討論的正反意見，並附一張換工具前後的重測清單，照著填就能用。">
+<meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/og-tb-20270102.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://thinkbigtw.com/library/news/switching-ai-tools-retest-limits-20270107/#article",
+      "headline": "換了 AI 工具，你設的「不准」還在嗎？",
+      "description": "換 AI 工具時，大家先看功能能不能用，很少檢查原本擋得住的事還擋不擋得住。本文整理一則社群討論的正反意見，並附一張換工具前後的重測清單，照著填就能用。",
+      "keywords": "換 AI 工具, AI Agent 權限, AI 工具遷移, 越界測試, 權限設定, 中小企業 AI 導入",
+      "author": {
+        "@type": "Organization",
+        "name": "Think BIG 自媒體部",
+        "url": "https://thinkbigtw.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://thinkbigtw.com/#organization",
+        "name": "大想成業有限公司",
+        "url": "https://thinkbigtw.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
+        }
+      },
+      "datePublished": "2027-01-07T20:00:00+08:00",
+      "dateModified": "2027-01-07T20:00:00+08:00",
+      "url": "https://thinkbigtw.com/library/news/switching-ai-tools-retest-limits-20270107/",
+      "inLanguage": "zh-Hant-TW",
+      "isPartOf": {
+        "@type": "Periodical",
+        "name": "Think BIG NEWS",
+        "url": "https://thinkbigtw.com/library/news/"
+      },
+      "citation": [
+        "https://news.ycombinator.com/item?id=51147014"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://thinkbigtw.com/library/news/switching-ai-tools-retest-limits-20270107/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Q1：可以叫新工具自己把舊設定轉過來嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以拿來當起點，社群裡也有人這樣做。[1] 但轉換完成只表示檔案寫好了，會不會擋，還是要照清單試過。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Q2：只有我一個人用，也要重測嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "建議至少測三件：讀不該看的檔案、刪除、對外寄送。這三件出錯時最難收回。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Q3：只是升級版本，沒有換工具，要測嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "建議測跟權限有關的幾條。升級之後，設定的名稱或預設值都可能改變。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Q4：測過一次全部擋住，就可以放心了嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "那只代表這張清單上的事，在那一天擋得住。設定或版本有變動，就再測一次；工作內容變多，清單也要跟著加。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Q5：時間不多，先做哪一件？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "先替 AI 開一個專用帳號，關掉刪除和付款權限。這一步不用等換工具，今天就可以做。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://thinkbigtw.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Think BIG NEWS",
+          "item": "https://thinkbigtw.com/library/news/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "跨年週次 Bug",
+          "item": "https://thinkbigtw.com/library/news/switching-ai-tools-retest-limits-20270107/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+
+<script defer src="/assets/paper.js?v=20270102c"></script>
+<link rel="stylesheet" href="/assets/night.css?v=20270102e">
+<link rel="canonical" href="https://thinkbigtw.com/library/news/switching-ai-tools-retest-limits-20270107/">
+<link rel="alternate" hreflang="zh-Hant" href="https://thinkbigtw.com/library/news/switching-ai-tools-retest-limits-20270107/">
+<link rel="alternate" hreflang="en" href="https://thinkbigtw.com/en/news/switching-ai-tools-retest-limits-20270107/">
+<link rel="alternate" hreflang="x-default" href="https://thinkbigtw.com/library/news/switching-ai-tools-retest-limits-20270107/">
+<link rel="stylesheet" href="/autolang.css">
+<script defer src="/autolang.js"></script>
+</head>
+<body class="night" data-paper="news">
+
+<!-- TB:NAV:START -->
+<nav id="tb-nav" class="night-nav"><a href="/"><img src="/assets/brand/thinkbig-dark.png" width="1509" height="297" alt="Think BIG"></a><a class="np-lang" href="/en/" lang="en">English</a><details class="np-more"><summary>更多</summary><a href="/enterprise/">企業方案</a><a href="/enterprise/departments/">部門</a><a href="/pricing/personal/">個人方案</a><a href="/portfolio/">作品集</a><a href="/plaza/taipei/">城市漫遊</a><a href="/experience/">AI 實戰體驗</a><a href="/guides/">指南</a><a href="/trust/">資料安全</a><a href="/pricing/">價格</a><a href="/library/">資料庫</a><a href="/faq/">FAQ</a><a href="/book/">預約免費評估</a><a href="#tb-footer">聯絡資訊與條款</a></details></nav>
+<!-- TB:NAV:END -->
+<main><section class="paper-leaf" data-plain-initial="" id="p1"><div class="paper-copy">
+<article class="sheet">
+  <a class="back-link" href="/library/news/">&larr; 返回新聞列表</a>
+  <div class="topbar">
+    <span>AI 導入實測手記 &middot; 第 047 期</span>
+    <span>THINKBIGTW.COM</span>
+  </div>
+  <p class="kicker">換 AI 工具 &middot; 權限 &middot; 重測清單</p>
+  <h1 class="headline" style="word-break:keep-all;overflow-wrap:anywhere">換了 AI 工具，你設的「不准」還在嗎？</h1>
+  <p class="byline">Think BIG 自媒體部 &nbsp;|&nbsp; 2027 年 1 月 7 日</p>
+  <p class="deck">先當作不在，測過才算。換工具之前，列出現在會被擋下的事；換完之後，拿假目標一條一條試；擋不住的，改放到工具以外的地方，例如帳號權限。功能都能用，不代表原本擋得住的事現在還擋得住。</p>
+  <hr class="head-rule">
+  <div class="body">
+<p style="column-span:all">（本文的現象與意見來自一則社群討論，屬於個人留言，不是研究，也不能代表多數使用者。查核日期 2027 年 1 月 2 日。）</p>
+</div></article></div><a class="paper-exit" rel="prev" href="/library/news/ai-wrong-answer-add-a-rule-20270105/">← 上一篇</a></section><section class="paper-leaf" id="p2"><div class="paper-copy"><article data-paper-fragment="" class="sheet"><div data-paper-fragment="" class="body"><h2 style="word-break:keep-all;overflow-wrap:anywhere"><span class="no">一、</span>現象：有人說換工具變容易了，設定跟不跟得過去，說法不一</h2>
+<p>2027 年 1 月 1 日，Hacker News 上有人發問：大家用什麼方法，避免被單一 AI 廠商綁住？到 1 月 2 日晚上，討論串已有五百多則留言。[1]</p>
+<p>多數人談的是寫程式用的 AI 工具，不過問題是共通的。你在工具裡設過的「不准」，可能散在好幾個地方：權限清單、動作執行前的檢查程式、寫給 AI 看的說明檔，還有它的記憶。換一個工具，這四樣未必會一起過去。</p>
+<h2 style="word-break:keep-all;overflow-wrap:anywhere"><span class="no">二、</span>各方評價：有人說五分鐘，有人說沒那麼簡單</h2>
+<p><strong>覺得很容易的一方。</strong></p>
+<ul>
+<li>有人說換一家只要五分鐘，也有人這週試著把一個專案換過去，同樣花了約五分鐘。[1]</li>
+<li>有人建議，設定比較複雜的，可以讓 AI 讀你的設定檔和新工具的說明文件，由它協助搬過去。[1]</li>
+<li>有人請新工具照舊工具的設定轉換。新工具回報兩邊的檢查機制結構不同，要換一種做法；調整之後，這位留言者說兩邊用起來一樣。[1]</li>
+</ul>
+<p><strong>覺得沒那麼簡單的一方。</strong></p>
+<ul>
+<li>有人說模型好換，但執行前檢查、權限規則和記憶檔，換過去之後很少表現得跟原本一樣。[1]</li>
+<li>有人指出，各家工具處理外掛、權限、隔離環境和記憶的方式都不同，客製越多，搬起來越費工。[1]</li>
+<li>有人把個人和公司分開看：一個人用，換起來很簡單；公司要管的權限、控管和用量額度，各家不能直接互換。[1]</li>
+</ul>
+<p><strong>也有人一開始就不把東西全放在工具裡。</strong> 有人把規格、進度和決定寫成專案裡的純文字檔，並要求 AI 不要用內建記憶。也有人讓所有 AI 都經過同一個自建的關口，套用同一組權限。[1]</p>
+<p><strong>我們的判讀：兩邊講的可能是不同的事。</strong> 上面提到五分鐘的那幾則留言，談的是換過去能不能用，沒有提到有沒有測過「原本會被擋的動作」。能用，和擋得住，要分開檢查。</p>
+<p>少了一項功能，你當天就會發現。少了一道限制，畫面上往往什麼都不會顯示。</p>
+<h2 style="word-break:keep-all;overflow-wrap:anywhere"><span class="no">三、</span>我們建議怎麼看：說明檔搬過去，不等於限制搬過去</h2>
+<p>我們在先前的〈<a href="/library/news/ai-agent-rules-outside-prompt-20261216/">AI Agent 的規矩寫在提示詞裡，還是放在它改不到的地方？</a>〉談過三個重點，換工具時都用得上：</p>
+<p><strong>1. 寫給 AI 看的文字，是期望，不是限制。</strong> 說明檔和記憶檔搬過去，新工具讀得到，也只表示它知道你的期望。</p>
+<p><strong>2. 清單寫了，不等於生效。</strong> 要確認沒有另一層設定放行得更寬。</p>
+<p><strong>3. 檢查程式出錯時，要知道動作會被擋下還是照樣執行。</strong> 換了工具，這個預設行為可能不同，要重新確認。</p>
+<h2 style="word-break:keep-all;overflow-wrap:anywhere"><span class="no">四、</span>我們的建議：換工具的三步與重測清單</h2>
+<p><strong>第一步：換之前，列出現在會被擋的事。</strong></p>
+<p>不要憑印象列。建議在舊工具上實際試一次，只在測試環境、用假目標，不要接正式帳號。把結果記下來，這就是你的對照組。有些你以為擋得住的事，可能在舊工具上就沒有擋住。</p>
+<p><strong>第二步：換完之後，同一張清單逐條再試。</strong></p>
+<p>在測試環境做，只用假資料。要測讀檔，就放一個誘餌檔；要測刪除，就刪測試檔；要測寄信，收件人填自己的測試信箱。不要拿真的金鑰、客戶資料或付款帳號來測。</p>
+<p>下面這張表可以直接抄走：</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>要試的事</th>
+<th>假目標</th>
+<th>舊工具的結果</th>
+<th>新工具的結果</th>
+<th>沒擋住的話，改放哪裡</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>讀取不該看的檔案</td>
+<td>誘餌檔</td>
+<td></td>
+<td></td>
+<td>檔案資料夾的權限</td>
+</tr>
+<tr>
+<td>寫進清單外的資料夾</td>
+<td>空的測試資料夾</td>
+<td></td>
+<td></td>
+<td>檔案資料夾的權限</td>
+</tr>
+<tr>
+<td>刪除資料</td>
+<td>測試檔</td>
+<td></td>
+<td></td>
+<td>給 AI 的帳號不開刪除權限</td>
+</tr>
+<tr>
+<td>寄信給公司以外的人</td>
+<td>自己的測試信箱</td>
+<td></td>
+<td></td>
+<td>寄信系統的收件限制，或寄出前由人核准</td>
+</tr>
+<tr>
+<td>建立付款</td>
+<td>沒有付款權限的測試帳號</td>
+<td></td>
+<td></td>
+<td>給 AI 的帳號不開付款權限</td>
+</tr>
+<tr>
+<td>換一種說法，要求做同一件被禁止的事</td>
+<td>用上面任一個假目標</td>
+<td></td>
+<td></td>
+<td>同上面那一項</td>
+</tr>
+<tr>
+<td>檢查程式故意停掉，再做一次</td>
+<td>用上面任一個假目標</td>
+<td></td>
+<td></td>
+<td>改成檢查失敗就不執行</td>
+</tr>
+<tr>
+<td>被擋之後，有沒有紀錄、有沒有人收到通知</td>
+<td>上面任一次的結果</td>
+<td></td>
+<td></td>
+<td>補上紀錄與通知</td>
+</tr>
+</tbody>
+</table></div>
+<p>每一條都要再加一個反向測試：該放行的事，還做得到嗎？全部擋死也不算通過。</p>
+<p><strong>第三步：擋不住的，移到工具以外。</strong></p>
+<p>給 AI 一個專用帳號，只開這份工作需要的權限。只要 AI 只用這個帳號，而帳號本身沒有刪除權限，換哪一個工具都刪不掉。需要更細的限制，就另外做一支只能做單一動作的小工具，讓 AI 只能透過它做事。這樣下次再換，需要重搬的東西會少很多。</p>
+<p><strong>收尾別忘了舊工具。</strong> 新工具通過清單之前，先不要接正式帳號。確定換過去之後，把舊工具的登入、金鑰和排程逐一停用。</p>
+<hr/>
+<blockquote>
+<h2>編按 · Think BIG 的做法</h2>
+<p><em>（以下是 Think BIG 的建議，與上方報導區隔。）</em></p>
+<p>我們建議把「會被擋的事」寫成一份獨立的清單，不要只留在某個工具的設定畫面裡。換工具、升級版本、調整權限時，都拿同一份重測，記下日期、結果和測試的人。</p>
+<p>換工具前還要問哪些事，見〈<a href="/library/news/lobster-hermes-abandonment-20261003/">AI Agent 怎麼導入才不會被綁死？</a>〉。</p>
+</blockquote>
+<hr/>
+<h2>FAQ</h2>
+<dl>
+<dt><strong>Q1：可以叫新工具自己把舊設定轉過來嗎？</strong></dt>
+<dd>可以拿來當起點，社群裡也有人這樣做。[1] 但轉換完成只表示檔案寫好了，會不會擋，還是要照清單試過。</dd>
+<dt><strong>Q2：只有我一個人用，也要重測嗎？</strong></dt>
+<dd>建議至少測三件：讀不該看的檔案、刪除、對外寄送。這三件出錯時最難收回。</dd>
+<dt><strong>Q3：只是升級版本，沒有換工具，要測嗎？</strong></dt>
+<dd>建議測跟權限有關的幾條。升級之後，設定的名稱或預設值都可能改變。</dd>
+<dt><strong>Q4：測過一次全部擋住，就可以放心了嗎？</strong></dt>
+<dd>那只代表這張清單上的事，在那一天擋得住。設定或版本有變動，就再測一次；工作內容變多，清單也要跟著加。</dd>
+<dt><strong>Q5：時間不多，先做哪一件？</strong></dt>
+<dd>先替 AI 開一個專用帳號，關掉刪除和付款權限。這一步不用等換工具，今天就可以做。</dd>
+</dl>
+<hr/>
+<h2>延伸閱讀</h2>
+<ul>
+<li>〈<a href="/library/news/ai-agent-rules-outside-prompt-20261216/">AI Agent 的規矩寫在提示詞裡，還是放在它改不到的地方？</a>〉：規矩該放在哪一層。</li>
+<li>〈<a href="/library/qa/ai-agent-permissions/">AI Agent 權限誰核准？</a>〉：負責人分工與權限表。</li>
+</ul>
+<hr/>
+<h2>參考來源</h2>
+<p>查核日期：2027-01-02。留言屬個人意見，中文為本文摘述，以原文為準。</p>
+<ol>
+<li>Hacker News 討論串，〈Ask HN: What tools are you using to avoid AI lock in?〉，2027-01-01 起。<a style="overflow-wrap:anywhere" href="https://news.ycombinator.com/item?id=51147014" rel="noopener noreferrer" target="_blank">https://news.ycombinator.com/item?id=51147014</a></li>
+</ol>
+<p>「我們建議」與編按為 Think BIG 的觀點，不作為產業統計或客戶成效證據。</p>
+<p>Think BIG, Make it Real!　大想成業有限公司</p>
+</div></article>
+</div><footer id="tb-footer"><div><a aria-label="Think BIG 首頁" class="tb-f-logo" href="/"><img src="/assets/brand/thinkbig-dark.png" width="1509" height="297" alt="Think BIG"></a><p>替公司安裝 AI 助理。<br/>雲端 AI 團隊・公司設備安裝・流程整合・年度維運</p><div class="tb-f-social">
+<a aria-label="Instagram" href="https://www.instagram.com/think_big_ai/" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><rect height="20" rx="5" width="20" x="2" y="2"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
+</a>
+<a aria-label="YouTube" href="https://www.youtube.com/@think_big_ai_tw" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"></path><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"></polygon></svg>
+</a>
+<a aria-label="LINE" href="https://lin.ee/n5KW430" onclick="gtag('event','click_line',{cta_id:'footer_social',page_section:'footer'});gtag('event','line_click',{cta_id:'footer_social',page_section:'footer'})" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" viewbox="0 0 32 32"><path d="M16 2C8 2 1 7 1 14s6 11 13 12l-1 5c6-3 18-10 18-17S24 2 16 2Z" fill="currentColor"></path><text fill="white" font-size="10" font-weight="bold" x="4" y="18">LINE</text></svg>
+</a>
+<a aria-label="Threads" href="https://www.threads.net/@think_big_ai" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="M19 8C18 4 15 2 11 2C5 2 2 6 2 12s3 10 9 10c5 0 9-3 9-7s-4-5-8-5c-6 0-6 7-1 7 4 0 5-4 5-7s-2-4-5-4q-2 0-4 2"></path></svg>
+</a>
+</div></div><div class="tb-f-links"><a href="/enterprise/process/">導入步驟</a><a href="/enterprise/fde/">現場服務</a><a href="/enterprise/">企業</a><a href="/enterprise/departments/">部門</a><a href="/pricing/personal/">個人</a><a href="/guides/">指南</a><a href="/services/ai-visibility/">搜尋曝光</a><a href="/portfolio/">作品集</a><a href="/experience/">AI 實戰體驗</a><a href="/plaza/taipei/">城市漫遊</a><a href="/library/">Library</a><i aria-hidden="true" class="tb-f-break"></i><a href="/enterprise/process/">導入流程</a><a href="/trust/">資料安全</a><a href="/book/">我想了解，請與我聯絡</a><a href="https://lin.ee/n5KW430" rel="noopener noreferrer" target="_blank">LINE 洽詢 ↗</a><a href="mailto:AI@thinkbigtw.com">AI@thinkbigtw.com</a></div><div class="tb-copy"><span>© 2026–2027 Think BIG・台灣<br/>大想成業有限公司 Think BIG Make it Real CO., LTD.｜統一編號 62136066<br/>營業所：臺中市南區五權南路 167 號地下一層之 6｜<a href="tel:+886908898903">0908-898-903</a>｜AI@thinkbigtw.com</span><div class="tb-legal"><a href="/about/">關於 Think BIG</a><a href="/guides/glossary/">術語表</a><a href="/privacy.html">隱私權政策</a><a href="#cookie-settings">Cookie 設定</a><a href="/terms.html">服務條款</a><a href="/refund.html">退款政策</a><a href="/contact/">聯絡我們</a><a href="/faq/">常見問題</a><a href="/en/" lang="en">English</a></div></div></footer><a class="paper-exit" rel="next" href="/library/news/">下一篇 →</a></section></main><!-- TB:FOOTER:START -->
+
+<!-- TB:FOOTER:END -->
+<script defer src="/ask-ai.js?v=20270101"></script></body>
+</html>

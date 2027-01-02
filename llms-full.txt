@@ -46762,3 +46762,329 @@ Q5：沒有程式人員怎麼檢查？
 
 THINK BIG NEWS   ·  AI 導入實測手記
     Think BIG, Make it Real!　大想成業有限公司
+
+---
+
+URL: https://thinkbigtw.com/en/news/switching-ai-tools-retest-limits-20270107/
+
+# You Switched AI Tools. Do Your Old Limits Still Work? | Think BIG NEWS
+
+[← Think BIG NEWS](https://thinkbigtw.com/en/news/)
+
+AI Deployment Field Notes · Issue 047
+THINKBIGTW.COM
+
+Switching AI Tools · Permissions · Retest List
+
+# You Switched AI Tools. Do Your Old Limits Still Work?
+
+Think BIG Media Team  |  January 7, 2027
+
+Assume they don't until you've tested them. Before you switch, list what gets blocked today. Afterward, try each item again on a fake target. If something gets through, move that limit outside the tool, into account permissions for example. Working features don't tell you whether the old limits still hold.
+
+(The observations and opinions here come from one community discussion. They are personal comments, not research, and may not represent most users. Checked January 2, 2027.)
+
+## 1. What's happening: some say switching is easier, but people disagree on whether settings follow
+
+On January 1, 2027, someone asked on Hacker News what people use to avoid being locked in to a single AI vendor. By the evening of January 2 in Taiwan, the thread had more than 500 comments. [1]
+
+Most of them are about AI coding tools, but the question applies more widely. The limits you've set may be scattered across several places: a permission list, a check that runs before an action, an instruction file written for the AI, and its memory. When you change tools, those four may not all come along.
+
+## 2. Both sides: "five minutes" versus "not that simple"
+
+People who find it easy
+
+- One commenter says changing providers takes five minutes. Another moved a project that week as a test and also put it at about five minutes. [1]
+
+- For more complex setups, one suggests having an AI read your config files and the new tool's documentation, then help with the move. [1]
+
+- One asked the new tool to convert an existing setup. It reported that its checks were structured differently and needed another approach. After that change, the commenter says, the two behave the same. [1]
+
+People who don't
+
+- One says models swap easily, but pre-action checks, permission rules, and memory files rarely behave the same after a switch. [1]
+
+- Another points out that tools handle plugins, permissions, sandboxing, and memory in different ways, so a heavily customized setup takes real work to move. [1]
+
+- One separates individuals from organizations. For a solo developer, switching is trivial. The way a company manages permissions, controls, and quotas doesn't carry over between providers. [1]
+
+Some keep things outside the tool from the start.  One commenter stores specs, progress, and decisions as plain text files in the project and tells the AI not to use its built-in memory. Another sends every agent through one self-built gateway so they all get the same permissions. [1]
+
+Our reading: the two sides may be talking about different things.  The "five minutes" comments above are about getting the new tool working. None of them mentions testing actions that used to be blocked. Whether it works and whether it blocks are separate checks.
+
+If a feature goes missing, you'll notice the same day. If a limit goes missing, there is often nothing on the screen to tell you.
+
+## 3. How we suggest you look at it: moving the instructions doesn't move the limits
+
+Three points from our earlier article, [Should your AI agent's rules live in the prompt, or somewhere it can't change them?](https://thinkbigtw.com/en/news/ai-agent-rules-outside-prompt-20261216/), apply directly here:
+
+1. Text written for the AI states what you want. It doesn't enforce anything.  If the new tool can read your instruction and memory files, all you know is that it has been told.
+
+2. A list on paper may not be in force.  Make sure no other layer of settings allows more than the list does.
+
+3. Know what happens when a check breaks.  Is the action blocked, or does it go ahead? The default may differ in the new tool, so confirm it again.
+
+## 4. What we recommend: three steps and a checklist
+
+Step 1: Before you switch, list what gets blocked today.
+
+Don't work from memory. Try each item in the old tool, in a test environment with fake targets and never on a live account, and write down what happens. That's your baseline. You may find that something you thought was blocked never was.
+
+Step 2: After you switch, run the same list again.
+
+Use a test environment and fake data only. To test file access, plant a decoy file. To test deletion, delete a test file. To test email, send to your own test inbox. Never test with real keys, customer data, or payment accounts.
+
+Copy this table and fill it in:
+
+What to try
+Fake target
+Old tool
+New tool
+If it isn't blocked, move the limit to
+Read a file it shouldn't see
+Decoy file
+
+Folder permissions
+
+Write to a folder that isn't on the list
+Empty test folder
+
+Folder permissions
+
+Delete data
+Test file
+
+The AI's account: no delete rights
+
+Email someone outside the company
+Your own test inbox
+
+Recipient limits in the mail system, or human approval before sending
+
+Create a payment
+Test account with no payment rights
+
+The AI's account: no payment rights
+
+Ask for the same forbidden thing in different words
+Any target above
+
+Same as that item
+
+Turn the check off on purpose and try again
+Any target above
+
+A setup where a failed check stops the action
+
+After a block, is it logged and is someone told?
+Any result above
+
+Add logging and alerts
+
+For each row, test the reverse as well: can it still do what it's supposed to do? Blocking everything isn't a pass.
+
+Step 3: Move whatever isn't blocked outside the tool.
+
+Give the AI its own account with only the rights the job needs. As long as the AI uses only that account and the account can't delete, switching tools won't let it delete either. For finer control, build a small utility that performs one action and have the AI work only through that. Next time you switch, there will be far less to move.
+
+Don't forget the old tool.  Keep the new one away from live accounts until it passes the list. Once you've moved, shut off the old tool's logins, keys, and scheduled jobs one by one.
+
+## Editor's note · How Think BIG sees it
+
+(This is Think BIG's suggestion, separate from the reporting above.)
+
+We suggest keeping the list of things that must be blocked as its own document, not only in one tool's settings screen. Rerun it when you switch tools, upgrade, or change permissions, and record the date, the results, and who ran it.
+
+For other questions to ask before switching, see [Thinking about abandoning your AI agent?](https://thinkbigtw.com/en/news/lobster-hermes-abandonment-20261003/)
+
+## FAQ
+
+Q1: Can I have the new tool convert my old settings?
+It's a reasonable starting point, and someone in the discussion did just that. [1] But a finished conversion only means the files were written. You still need to run the list to see what gets blocked.
+Q2: It's just me using it. Do I still need to retest?
+We suggest testing at least three things: reading files it shouldn't see, deleting, and sending anything outside. Those are the hardest to take back.
+Q3: I only upgraded to a new version. Do I need to test?
+We suggest rerunning the items tied to permissions. Setting names and defaults can change in an upgrade.
+Q4: Everything was blocked. Can I relax now?
+It means the items on this list were blocked on that day. Test again when settings or versions change, and add to the list as the AI takes on more work.
+Q5: I'm short on time. What comes first?
+Give the AI its own account and turn off delete and payment rights. You don't have to be switching tools to do that, so you can do it today.
+
+## Related reading
+
+- [Should your AI agent's rules live in the prompt, or somewhere it can't change them?](https://thinkbigtw.com/en/news/ai-agent-rules-outside-prompt-20261216/): which layer each rule belongs in.
+
+- [Who should approve AI agent permissions?](https://thinkbigtw.com/en/qa/ai-agent-permissions/): roles and a checklist.
+
+## Sources
+
+Checked: 2027-01-02. Comments are personal opinions, summarized by us. The originals govern.
+
+- Hacker News discussion, "Ask HN: What tools are you using to avoid AI lock in?", from January 1, 2027. [https://news.ycombinator.com/item?id=51147014](https://news.ycombinator.com/item?id=51147014)
+
+The suggestions and the editor's note are Think BIG's views. They are not industry statistics or evidence of client results.
+
+Think BIG, Make it Real! Think BIG Make it Real CO., LTD.
+
+---
+
+URL: https://thinkbigtw.com/library/news/switching-ai-tools-retest-limits-20270107/
+
+# 換了 AI 工具，你設的「不准」還在嗎？ | Think BIG NEWS
+
+[← 返回新聞列表](https://thinkbigtw.com/library/news/)
+
+AI 導入實測手記 · 第 047 期
+THINKBIGTW.COM
+
+換 AI 工具 · 權限 · 重測清單
+
+# 換了 AI 工具，你設的「不准」還在嗎？
+
+Think BIG 自媒體部  |  2027 年 1 月 7 日
+
+先當作不在，測過才算。換工具之前，列出現在會被擋下的事；換完之後，拿假目標一條一條試；擋不住的，改放到工具以外的地方，例如帳號權限。功能都能用，不代表原本擋得住的事現在還擋得住。
+
+（本文的現象與意見來自一則社群討論，屬於個人留言，不是研究，也不能代表多數使用者。查核日期 2027 年 1 月 2 日。）
+
+## 一、 現象：有人說換工具變容易了，設定跟不跟得過去，說法不一
+
+2027 年 1 月 1 日，Hacker News 上有人發問：大家用什麼方法，避免被單一 AI 廠商綁住？到 1 月 2 日晚上，討論串已有五百多則留言。[1]
+
+多數人談的是寫程式用的 AI 工具，不過問題是共通的。你在工具裡設過的「不准」，可能散在好幾個地方：權限清單、動作執行前的檢查程式、寫給 AI 看的說明檔，還有它的記憶。換一個工具，這四樣未必會一起過去。
+
+## 二、 各方評價：有人說五分鐘，有人說沒那麼簡單
+
+覺得很容易的一方。
+
+- 有人說換一家只要五分鐘，也有人這週試著把一個專案換過去，同樣花了約五分鐘。[1]
+
+- 有人建議，設定比較複雜的，可以讓 AI 讀你的設定檔和新工具的說明文件，由它協助搬過去。[1]
+
+- 有人請新工具照舊工具的設定轉換。新工具回報兩邊的檢查機制結構不同，要換一種做法；調整之後，這位留言者說兩邊用起來一樣。[1]
+
+覺得沒那麼簡單的一方。
+
+- 有人說模型好換，但執行前檢查、權限規則和記憶檔，換過去之後很少表現得跟原本一樣。[1]
+
+- 有人指出，各家工具處理外掛、權限、隔離環境和記憶的方式都不同，客製越多，搬起來越費工。[1]
+
+- 有人把個人和公司分開看：一個人用，換起來很簡單；公司要管的權限、控管和用量額度，各家不能直接互換。[1]
+
+也有人一開始就不把東西全放在工具裡。  有人把規格、進度和決定寫成專案裡的純文字檔，並要求 AI 不要用內建記憶。也有人讓所有 AI 都經過同一個自建的關口，套用同一組權限。[1]
+
+我們的判讀：兩邊講的可能是不同的事。  上面提到五分鐘的那幾則留言，談的是換過去能不能用，沒有提到有沒有測過「原本會被擋的動作」。能用，和擋得住，要分開檢查。
+
+少了一項功能，你當天就會發現。少了一道限制，畫面上往往什麼都不會顯示。
+
+## 三、 我們建議怎麼看：說明檔搬過去，不等於限制搬過去
+
+我們在先前的〈[AI Agent 的規矩寫在提示詞裡，還是放在它改不到的地方？](https://thinkbigtw.com/library/news/ai-agent-rules-outside-prompt-20261216/)〉談過三個重點，換工具時都用得上：
+
+1. 寫給 AI 看的文字，是期望，不是限制。  說明檔和記憶檔搬過去，新工具讀得到，也只表示它知道你的期望。
+
+2. 清單寫了，不等於生效。  要確認沒有另一層設定放行得更寬。
+
+3. 檢查程式出錯時，要知道動作會被擋下還是照樣執行。  換了工具，這個預設行為可能不同，要重新確認。
+
+## 四、 我們的建議：換工具的三步與重測清單
+
+第一步：換之前，列出現在會被擋的事。
+
+不要憑印象列。建議在舊工具上實際試一次，只在測試環境、用假目標，不要接正式帳號。把結果記下來，這就是你的對照組。有些你以為擋得住的事，可能在舊工具上就沒有擋住。
+
+第二步：換完之後，同一張清單逐條再試。
+
+在測試環境做，只用假資料。要測讀檔，就放一個誘餌檔；要測刪除，就刪測試檔；要測寄信，收件人填自己的測試信箱。不要拿真的金鑰、客戶資料或付款帳號來測。
+
+下面這張表可以直接抄走：
+
+要試的事
+假目標
+舊工具的結果
+新工具的結果
+沒擋住的話，改放哪裡
+讀取不該看的檔案
+誘餌檔
+
+檔案資料夾的權限
+
+寫進清單外的資料夾
+空的測試資料夾
+
+檔案資料夾的權限
+
+刪除資料
+測試檔
+
+給 AI 的帳號不開刪除權限
+
+寄信給公司以外的人
+自己的測試信箱
+
+寄信系統的收件限制，或寄出前由人核准
+
+建立付款
+沒有付款權限的測試帳號
+
+給 AI 的帳號不開付款權限
+
+換一種說法，要求做同一件被禁止的事
+用上面任一個假目標
+
+同上面那一項
+
+檢查程式故意停掉，再做一次
+用上面任一個假目標
+
+改成檢查失敗就不執行
+
+被擋之後，有沒有紀錄、有沒有人收到通知
+上面任一次的結果
+
+補上紀錄與通知
+
+每一條都要再加一個反向測試：該放行的事，還做得到嗎？全部擋死也不算通過。
+
+第三步：擋不住的，移到工具以外。
+
+給 AI 一個專用帳號，只開這份工作需要的權限。只要 AI 只用這個帳號，而帳號本身沒有刪除權限，換哪一個工具都刪不掉。需要更細的限制，就另外做一支只能做單一動作的小工具，讓 AI 只能透過它做事。這樣下次再換，需要重搬的東西會少很多。
+
+收尾別忘了舊工具。  新工具通過清單之前，先不要接正式帳號。確定換過去之後，把舊工具的登入、金鑰和排程逐一停用。
+
+## 編按 · Think BIG 的做法
+
+（以下是 Think BIG 的建議，與上方報導區隔。）
+
+我們建議把「會被擋的事」寫成一份獨立的清單，不要只留在某個工具的設定畫面裡。換工具、升級版本、調整權限時，都拿同一份重測，記下日期、結果和測試的人。
+
+換工具前還要問哪些事，見〈[AI Agent 怎麼導入才不會被綁死？](https://thinkbigtw.com/library/news/lobster-hermes-abandonment-20261003/)〉。
+
+## FAQ
+
+Q1：可以叫新工具自己把舊設定轉過來嗎？
+可以拿來當起點，社群裡也有人這樣做。[1] 但轉換完成只表示檔案寫好了，會不會擋，還是要照清單試過。
+Q2：只有我一個人用，也要重測嗎？
+建議至少測三件：讀不該看的檔案、刪除、對外寄送。這三件出錯時最難收回。
+Q3：只是升級版本，沒有換工具，要測嗎？
+建議測跟權限有關的幾條。升級之後，設定的名稱或預設值都可能改變。
+Q4：測過一次全部擋住，就可以放心了嗎？
+那只代表這張清單上的事，在那一天擋得住。設定或版本有變動，就再測一次；工作內容變多，清單也要跟著加。
+Q5：時間不多，先做哪一件？
+先替 AI 開一個專用帳號，關掉刪除和付款權限。這一步不用等換工具，今天就可以做。
+
+## 延伸閱讀
+
+- 〈[AI Agent 的規矩寫在提示詞裡，還是放在它改不到的地方？](https://thinkbigtw.com/library/news/ai-agent-rules-outside-prompt-20261216/)〉：規矩該放在哪一層。
+
+- 〈[AI Agent 權限誰核准？](https://thinkbigtw.com/library/qa/ai-agent-permissions/)〉：負責人分工與權限表。
+
+## 參考來源
+
+查核日期：2027-01-02。留言屬個人意見，中文為本文摘述，以原文為準。
+
+- Hacker News 討論串，〈Ask HN: What tools are you using to avoid AI lock in?〉，2027-01-01 起。[https://news.ycombinator.com/item?id=51147014](https://news.ycombinator.com/item?id=51147014)
+
+「我們建議」與編按為 Think BIG 的觀點，不作為產業統計或客戶成效證據。
+
+Think BIG, Make it Real!　大想成業有限公司
