@@ -46762,3 +46762,338 @@ Q5：沒有程式人員怎麼檢查？
 
 THINK BIG NEWS   ·  AI 導入實測手記
     Think BIG, Make it Real!　大想成業有限公司
+
+---
+
+URL: https://thinkbigtw.com/en/news/ai-handoff-notes-five-fields-20270109/
+
+# Your AI Assistant Can't Pick Up Where It Left Off. What Goes in a Handoff Note? | Think BIG NEWS
+
+[← Think BIG NEWS](https://thinkbigtw.com/en/news/)
+
+AI Deployment Field Notes · Issue 048
+THINKBIGTW.COM
+
+AI Assistants · Handoff Notes · Workflow
+
+# Your AI Assistant Can't Pick Up Where It Left Off. What Goes in a Handoff Note?
+
+Think BIG Media Team  |  January 9, 2027
+
+We suggest five fields: where things stand, where the proof is, the next step, who is waiting on whom, and what's already decided. Have the AI write the note before you stop, and read it yourself. The next day, open a new chat and have it read the note before it does anything.
+
+(Based on three public documents from the model vendor Anthropic and one community comment, checked January 2, 2027. The example is made up.)
+
+## 1. What happens: old chats drag on, and new ones start from zero
+
+Maybe you've kept a single chat going for weeks. You don't want to close it because a new one won't remember anything.
+
+Both choices have a cost. Anthropic's documentation says there is a limit to how much an AI can refer to when it answers, and that more isn't automatically better: accuracy and recall drop as the content grows. [1]
+
+Starting over has its own problem. An Anthropic article on long-running work compares it to engineers working in shifts, where each new arrival remembers nothing from the shift before. [2]
+
+The article describes two common failures: [2]
+
+- The AI runs out of room halfway through and leaves nothing written down. The next session has to guess what happened and spend time getting things working again.
+
+- A later session sees that progress has been made and declares the whole job done.
+
+## 2. The other side: notes help, but old notes can mislead
+
+The vendor's approach is to leave a record.  In the same article, the AI updates a progress file before it stops, and the next session reads that file first. [2] For software projects that span several sessions, a separate document on the memory tool recommends recording what was completed and what remains before a session ends, and marking something complete only after checking it from end to end. [3]
+
+Automatic summaries may not be enough.  Some tools condense earlier parts of a long chat. The article cautions that this doesn't always pass perfectly clear instructions to the next session. [2]
+
+These methods were tested in a specific setting.  The experiments in that article involved building web apps, and the author describes applying the lessons to other fields as future work. [2] Using them for admin, marketing, or customer service is our own extension.
+
+Notes go stale.  One community commenter reports AI agents being misled a few times by write-ups that were out of date or wrong, and is now cautious about keeping them in a project. [4] Keep a handoff note short, and keep it current.
+
+## 3. The five fields we suggest
+
+Field
+What to write
+What happens without it
+1. Where things stand
+Done, half done, and not started, listed separately
+The next session assumes it's all finished
+
+2. Where the proof is
+File names, links, time sent: things you can open and check
+"Done" is just a word
+
+3. Next step
+The next action, and only one
+Every session starts by replanning
+
+4. Who is waiting on whom
+Whose reply, about what, and when to follow up
+Nobody follows up, or work goes ahead without the answer
+
+5. Already decided
+What was decided, by whom, and when
+Yesterday's agreement gets changed today
+
+Pay special attention to the fifth field. The AI doesn't know what you've already talked through, and it may helpfully "improve" it.
+
+Here is a filled-in example, all made up:
+
+Handoff note | Spring catalog | 2027-01-08 18:00 | Written by: AI, checked by: Dana
+
+1. Where things stand
+   Done: cover text, pages 1-6
+   Half done: page 7, size chart missing
+   Not started: pages 8-12
+2. Where the proof is
+   Shared drive, "Spring catalog" folder, file "catalog_0108"
+   Pages 1-6 reviewed by Dana (Jan 8, afternoon)
+3. Next step
+   Add the size chart to page 7; data is in "Size master," second tab
+4. Who is waiting on whom
+   We're waiting for the printer to confirm paper stock.
+   If there's no reply by the morning of Jan 11, call them.
+5. Already decided, do not change
+   Cover headline stays as is (Dana, Jan 6)
+   No prices anywhere in the catalog (Dana, Jan 7)
+Unconfirmed: product weight on page 5, not yet checked against the source
+
+The last line isn't one of the five fields, but we suggest keeping it. If the doubtful items are written down, the next session knows what to check.
+
+## 4. What we recommend: one prompt to close, one to open
+
+Before you stop, paste this:
+
+That's it for today. Write a handoff note with five fields: where things stand, where the proof is, the next step (only one), who is waiting on whom, and what's already decided and shouldn't change. Write out dates in full. If there's no proof for something, write "unconfirmed" and don't fill it in yourself.
+
+Then take a minute to check three things:
+
+- Open one item of proof at random. Is it really there?
+
+- Is the next step clear, and is there only one?
+
+- Did you really decide the items listed as decided?
+
+The next day, open a new chat, paste in the note, and add this:
+
+Read this handoff note first. Tell me in three sentences where things stand, what you'll do next, and anything you don't understand. Wait for my reply before you start.
+
+If its answer doesn't match what you had in mind, fix the note before you let it begin.
+
+When should you start a new chat?  We suggest three moments: at the end of the day, when you move to a different job, or when it starts repeating the same mistake.
+
+Three more things to watch:
+
+- Keep passwords, keys, and customers' personal information out of the note. Write where to look or whom to ask.
+
+- Keep one current note per job. Move old ones to another folder, and don't paste them in along with the new one.
+
+- There's no rush to delete the old chat. You can look things up in it, but work from the note.
+
+## Editor's note · How Think BIG sees it
+
+(This is Think BIG's suggestion, separate from the reporting above.)
+
+We suggest treating the handoff note as part of the work and keeping it in the same folder as the finished files. Whether an AI or a colleague picks it up tomorrow, they'll be reading the same page.
+
+For where an AI's memory is stored and who can correct or delete it, see [Will an AI assistant remember this?](https://thinkbigtw.com/en/news/ai-agent-memory-20261130/) That article is about managing memory. This one covers only the fields in a handoff.
+
+## FAQ
+
+Q1: My AI has a memory feature. Do I still need a handoff note?
+We suggest writing one anyway. You may not be able to see everything the memory feature has kept. A note is something you can open, edit, and hand to a colleague.
+Q2: How long should it be?
+One page at most. If it's longer, nobody checks it and mistakes slip by. Leave the details in the original files and say where to find them.
+Q3: Can I let the AI write it and skip the review?
+We don't recommend it. It may list something half done as done. At a minimum, read the proof and the decisions.
+Q4: Do I need one for a short chat?
+Not for small things you finish the same day. Write one when the work continues tomorrow or someone else will take over.
+Q5: What can I do today?
+Open the chat you've kept going the longest, paste in the closing prompt, and get your first note. Check it, then carry on in a new chat.
+
+## Related reading
+
+- [Will an AI assistant remember this?](https://thinkbigtw.com/en/news/ai-agent-memory-20261130/): managing chats, summaries, and long-term memory.
+
+- [Give your local AI too much "memory" and it can drag down the whole machine](https://thinkbigtw.com/en/news/ai-context-length-too-large-20261027/): for anyone running AI on their own computer.
+
+## Sources
+
+Checked: 2027-01-02. The originals govern.
+
+- Anthropic, "Context windows." [https://platform.claude.com/docs/en/build-with-claude/context-windows](https://platform.claude.com/docs/en/build-with-claude/context-windows)
+
+- Anthropic, "Effective harnesses for long-running agents," November 26, 2025. [https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)
+
+- Anthropic, "Memory tool," section on multisession work. [https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool)
+
+- Hacker News comment, January 2, 2027 (personal opinion). [https://news.ycombinator.com/item?id=51154809](https://news.ycombinator.com/item?id=51154809)
+
+The suggestions and the editor's note are Think BIG's views. They are not industry statistics or evidence of client results.
+
+Think BIG, Make it Real! Think BIG Make it Real CO., LTD.
+
+---
+
+URL: https://thinkbigtw.com/library/news/ai-handoff-notes-five-fields-20270109/
+
+# AI 助理隔天接不下去：交接筆記要寫哪幾欄？ | Think BIG NEWS
+
+[← 返回新聞列表](https://thinkbigtw.com/library/news/)
+
+AI 導入實測手記 · 第 048 期
+THINKBIGTW.COM
+
+AI 助理 · 交接筆記 · 工作流程
+
+# AI 助理隔天接不下去：交接筆記要寫哪幾欄？
+
+Think BIG 自媒體部  |  2027 年 1 月 9 日
+
+建議寫五欄：做到哪、證據在哪、下一步、誰在等誰、已經定案不要再改的事。收工前請 AI 寫好，你看過一遍；隔天開新對話，先讓它讀這份筆記再動手。
+
+（本文依模型廠商 Anthropic 的三份公開文件與一則社群留言整理，查核日期 2027 年 1 月 2 日。範例是虛構的。）
+
+## 一、 現象：舊對話越拖越長，新對話從零開始
+
+也許你同一個對話已經用了好幾週。捨不得關，是怕開新的，它就全忘了。
+
+兩邊都有代價。Anthropic 的文件寫到，AI 每次回答時能參考的內容有上限，而且放得多不一定更好：內容越長，正確率和回想能力會下降。[1]
+
+開新對話也有問題。Anthropic 一篇談長時間工作的文章打了個比方：像一群輪班的工程師，每個接班的人，都不記得上一班發生過什麼事。[2]
+
+文章描述了兩種常見的失敗：[2]
+
+- 做到一半，可用的空間就滿了，又沒有留下紀錄。接手的只能猜前面做過什麼，再花時間把東西修回能用的狀態。
+
+- 後來接手的看到已經有進度，就認定整件事做完了。
+
+## 二、 各方評價：筆記有用，但舊筆記也會誤導
+
+官方的做法是留下紀錄。  同一篇文章讓 AI 每次收工前更新進度檔，下一次開工先讀。[2] 另一份談記憶工具的文件，針對跨多次對話的軟體專案也建議：每次結束前，寫下完成了什麼、還剩什麼；而且要實際從頭到尾驗證過，才能標成完成。[3]
+
+自動摘要不一定夠。  有些工具會在對話太長時自動濃縮前面的內容。文章提醒，濃縮之後，不一定能把清楚的指示完整傳給下一棒。[2]
+
+這些做法有它的範圍。  那篇文章的實驗是做網站程式。作者也說，能不能推廣到其他領域，是未來的方向。[2] 用在行政、行銷或客服工作上，是我們的延伸建議。
+
+筆記會過期。  一則社群留言提到，自己的 AI 有幾次被過時或寫錯的紀錄帶偏，所以對把紀錄檔留在專案裡比較謹慎。[4] 所以交接筆記要短，也要更新。
+
+## 三、 我們建議的五欄
+
+欄位
+要寫什麼
+少了這欄會怎樣
+1. 做到哪
+完成的、做一半的、還沒開始的，分開寫
+接手的以為全部做完
+
+2. 證據在哪
+檔案名稱、網址、寄出時間，打得開、查得到
+「做完了」只是一句話
+
+3. 下一步
+下一個動作，只寫一個
+一開工就重新規劃
+
+4. 誰在等誰
+等誰回覆、等什麼、什麼時候要追
+該追的沒追，或沒等到回覆就先做
+
+5. 已經定案的事
+決定了什麼、誰決定的、哪天決定的
+昨天談好的，今天又被改掉
+
+第五欄建議特別留意。AI 不知道哪些事討論過了，可能好心幫你「改得更好」。
+
+下面是一份填好的虛構範例：
+
+交接筆記｜春季型錄｜2027-01-08 18:00｜整理：AI，確認：小林
+
+1. 做到哪
+   完成：封面文字、第 1 到 6 頁
+   做一半：第 7 頁，還缺尺寸表
+   還沒開始：第 8 到 12 頁
+2. 證據在哪
+   雲端「春季型錄」資料夾，檔名「型錄_0108」
+   第 1 到 6 頁已由小林看過（1/8 下午）
+3. 下一步
+   補第 7 頁的尺寸表，資料在「尺寸總表」第二個分頁
+4. 誰在等誰
+   我們在等印刷廠回覆紙張，1/11 上午沒回就打電話
+5. 已經定案，不要再改
+   封面標題不動（小林，1/6）
+   價格一律不放進型錄（小林，1/7）
+未確認：第 5 頁的產品重量，還沒對過原始資料
+
+最後一行「未確認」不算一欄，但建議留著。沒把握的事寫出來，接手的才知道要查。
+
+## 四、 我們的建議：收工一段話，開工一段話
+
+收工前，貼這段：
+
+今天先到這裡。請寫一份交接筆記，分五欄：做到哪、證據在哪、下一步（只寫一個）、誰在等誰、已經定案不要再改的事。日期寫成幾月幾日。沒有證據的寫「未確認」，不要自己補。
+
+花一分鐘檢查三件事：
+
+- 隨便打開一個「證據」，看它是不是真的在。
+
+- 「下一步」看得懂，而且只有一個。
+
+- 「已經定案」的那幾條，真的是你決定的。
+
+隔天開新對話，貼上筆記，再加這段：
+
+先讀這份交接筆記。用三句話告訴我：現在做到哪、你接下來要做什麼、有哪裡看不懂。我回覆之後再開始。
+
+它說的和你想的不一樣，先改筆記，再讓它動手。
+
+什麼時候該換新對話？  建議的時機有三個：一天工作結束、換到另一件事，或它開始重複犯同樣的錯。
+
+還有三件事要注意：
+
+- 密碼、金鑰、客戶的個人資料不要寫進筆記，只寫「去哪裡查、問誰」。
+
+- 每件工作只留一份最新的筆記。舊的移到另一個資料夾，不要一起貼給 AI。
+
+- 舊對話不必急著刪，需要時可以回頭查，但接續工作以筆記為準。
+
+## 編按 · Think BIG 的做法
+
+（以下是 Think BIG 的建議，與上方報導區隔。）
+
+我們建議把交接筆記當成工作的一部分，和成品放在同一個資料夾。這樣不管明天接手的是 AI 還是同事，看的都是同一份。
+
+記憶存在哪裡、誰能更正或刪除，見〈[AI 會記得你說過的話嗎？](https://thinkbigtw.com/library/news/ai-agent-memory-20261130/)〉。那篇講怎麼管理記憶，這篇只講交接時要寫的欄位。
+
+## FAQ
+
+Q1：我用的 AI 有記憶功能，還需要交接筆記嗎？
+建議還是寫。記憶功能記了什麼，你不一定看得到全部。筆記打開就能看、能改，也能交給同事。
+Q2：筆記要寫多長？
+建議一頁以內。太長沒有人會檢查，寫錯也不容易發現。細節留在原本的檔案，筆記只寫去哪裡找。
+Q3：可以讓 AI 自己寫，我不看嗎？
+不建議。它可能把做一半的寫成做完。至少看「證據在哪」和「已經定案」這兩欄。
+Q4：對話很短，也要寫嗎？
+當天就做完的小事不用。隔天還要繼續，或會換人接手的，再寫。
+Q5：今天可以先做哪一件事？
+打開你拖最久的那個對話，貼上收工那段文字，讓它寫出第一份筆記。檢查過後，開新對話接著做。
+
+## 延伸閱讀
+
+- 〈[AI 會記得你說過的話嗎？](https://thinkbigtw.com/library/news/ai-agent-memory-20261130/)〉：對話、摘要與長期記憶怎麼管理。
+
+- 〈[AI 的「記憶」設太大，反而把整台電腦拖垮](https://thinkbigtw.com/library/news/ai-context-length-too-large-20261027/)〉：在自己電腦上跑 AI 的人可以看。
+
+## 參考來源
+
+查核日期：2027-01-02。中文為本文摘譯，以原文為準。
+
+- Anthropic，〈Context windows〉。[https://platform.claude.com/docs/en/build-with-claude/context-windows](https://platform.claude.com/docs/en/build-with-claude/context-windows)
+
+- Anthropic，〈Effective harnesses for long-running agents〉，2025-11-26。[https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)
+
+- Anthropic，〈Memory tool〉，多次工作階段一節。[https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool)
+
+- Hacker News 留言，2027-01-02（個人意見）。[https://news.ycombinator.com/item?id=51154809](https://news.ycombinator.com/item?id=51154809)
+
+「我們建議」與編按為 Think BIG 的觀點，不作為產業統計或客戶成效證據。
+
+Think BIG, Make it Real!　大想成業有限公司
