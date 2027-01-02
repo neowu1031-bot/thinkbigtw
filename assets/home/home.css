@@ -92,3 +92,8 @@ body.live.in:not(.pgon) .night-nav{padding-right:calc(3.4vw + 178px)}html[lang=e
 @media(max-width:359px){html body.live #motion .go{padding:0 11px!important}}
 /* Boot: no plain page before the motion starts */
 html.boot{background:#000}html.boot main,html.boot footer,html.boot #tb-ai-launcher{visibility:hidden!important}html.boot .night-nav{border-bottom-color:transparent!important}
+/* Opened menu: same hover language as the top links */
+@media(hover:hover){#tb-nav.night-nav .np-more>a{transition:color .25s,padding-left .3s cubic-bezier(.2,.8,.2,1),border-color .25s;white-space:nowrap;overflow:hidden}
+#tb-nav.night-nav .np-more>a:hover{color:#e8c9a0!important;padding-left:10px!important;border-color:#e8c9a0!important}}
+#tb-nav.night-nav .np-more>a:focus-visible{color:#e8c9a0!important;border-color:#e8c9a0!important}
+@media(prefers-reduced-motion:reduce){#tb-nav.night-nav .np-more>a{transition:none}#tb-nav.night-nav .np-more>a:hover{padding-left:0!important}}

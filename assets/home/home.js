@@ -26,7 +26,7 @@ const still=button=>{
 window.tbStill=()=>still('reload');
 clearTimeout(window.tbBoot);
 const play=()=>{setTimeout(()=>document.documentElement.classList.remove('boot'),30000);return load()};
-const load=()=>import('/assets/home/motion.js?v=20270102c').catch(()=>{
+const load=()=>import('/assets/home/motion.js?v=20270102d').catch(()=>{
  document.body.classList.remove('live');document.querySelector('#motion').hidden=true;still('reload');
 });
 if(!document.createElement('canvas').getContext('webgl2'))still();
