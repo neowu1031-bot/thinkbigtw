@@ -5,6 +5,7 @@ try{chosen=sessionStorage.tbMotion==='on'}catch{}
 window.tbMotion=chosen;
 // 不播動畫時：首屏放同一台筆電的靜態圖，能播的話附播放鈕
 const still=button=>{
+ document.documentElement.classList.remove('boot');
  const main=document.querySelector('#main-content');
  if(document.querySelector('#still'))return;
  document.body.classList.add('still');
@@ -23,7 +24,9 @@ const still=button=>{
  main.querySelector('small').after(b);
 };
 window.tbStill=()=>still('reload');
-const play=()=>import('/assets/home/motion.js?v=20270102b').catch(()=>{
+clearTimeout(window.tbBoot);
+const play=()=>{setTimeout(()=>document.documentElement.classList.remove('boot'),30000);return load()};
+const load=()=>import('/assets/home/motion.js?v=20270102c').catch(()=>{
  document.body.classList.remove('live');document.querySelector('#motion').hidden=true;still('reload');
 });
 if(!document.createElement('canvas').getContext('webgl2'))still();
