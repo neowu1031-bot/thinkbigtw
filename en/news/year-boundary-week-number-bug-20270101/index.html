@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7V41XYLLP5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}/*tb-consent*/(function(){var D='denied',G='granted',c=null;gtag('consent','default',{ad_storage:D,ad_user_data:D,ad_personalization:D,analytics_storage:D,wait_for_update:500,region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('consent','default',{ad_storage:G,ad_user_data:G,ad_personalization:G,analytics_storage:G});gtag('set','ads_data_redaction',true);try{c=localStorage.getItem('tb_consent')}catch(e){}if(c===G||c===D)gtag('consent','update',{ad_storage:c,ad_user_data:c,ad_personalization:c,analytics_storage:c});var s=document.createElement('script');s.src='/assets/consent.js';s.async=true;document.head.appendChild(s);})();
+  gtag('js', new Date());
+  gtag('config', 'G-7V41XYLLP5');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New Year week: could your automated report print the wrong year and week? | Think BIG NEWS</title>
+<meta name="description" content="In the ISO week system, January 1, 2027 belongs to week 53 of 2026. Joining the calendar year to the ISO week number gives a wrong 2027-W53. Reproducible results and a test table.">
+
+
+
+
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://thinkbigtw.com/en/news/year-boundary-week-number-bug-20270101/">
+<meta property="og:title" content="New Year week: could your automated report print the wrong year and week? | Think BIG NEWS">
+<meta property="og:description" content="It ran. No error. The result is wrong. That kind is the hardest to find.">
+<meta property="og:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
+<meta property="og:site_name" content="Think BIG!">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2027-01-01T20:00:00+08:00">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Year-boundary week number bug | Think BIG NEWS">
+<meta name="twitter:description" content="It ran. No error. The result is wrong. That kind is the hardest to find.">
+<meta name="twitter:image" content="https://thinkbigtw.com/assets/brand/thinkbig-og.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://thinkbigtw.com/en/news/year-boundary-week-number-bug-20270101/#article",
+      "headline": "New Year week: could your automated report print the wrong year and week?",
+      "description": "In the ISO week system, January 1, 2027 belongs to week 53 of 2026. Joining the calendar year to the ISO week number gives a wrong 2027-W53. Reproducible results and a test table.",
+      "keywords": "ISO week number, year boundary bug, WEEKNUM, weekly report automation, AI automation",
+      "author": {
+        "@type": "Organization",
+        "name": "Think BIG Media Team",
+        "url": "https://thinkbigtw.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://thinkbigtw.com/#organization",
+        "name": "Think BIG Make it Real CO., LTD.",
+        "url": "https://thinkbigtw.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://thinkbigtw.com/assets/brand/thinkbig-dark.png"
+        }
+      },
+      "datePublished": "2027-01-01T20:00:00+08:00",
+      "dateModified": "2027-01-01T20:00:00+08:00",
+      "url": "https://thinkbigtw.com/en/news/year-boundary-week-number-bug-20270101/",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@type": "Periodical",
+        "name": "Think BIG NEWS",
+        "url": "https://thinkbigtw.com/en/news/"
+      },
+      "citation": [
+        "https://docs.python.org/3/library/datetime.html",
+        "https://support.microsoft.com/en-us/office/weeknum-function-e5c43a03-b4ab-426c-b411-b18c13c75340"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://thinkbigtw.com/en/news/year-boundary-week-number-bug-20270101/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why is January 1, 2027 in week 53 of 2026?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ISO weeks start on Monday, and week 1 must contain January 4. Week 1 of 2027 starts on January 4, so the days before it belong to the last week of 2026."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between %Y and %G?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "%Y is the calendar year; %G is the ISO week-numbering year. Pair %V with %G."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does the spreadsheet week differ from my script?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "WEEKNUM uses another rule by default. For ISO week numbers, use return type 21."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this only a New Year problem?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The wrong year appears only around the year boundary, but last-week and last-month logic is worth checking at the start of each month and year."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "We have no developers. How do we check?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Open this week's report and backup folder and look at the year and week in the names and titles. If you see 2027-W53, it needs fixing."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://thinkbigtw.com/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Think BIG NEWS",
+          "item": "https://thinkbigtw.com/en/news/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Year-boundary week number bug",
+          "item": "https://thinkbigtw.com/en/news/year-boundary-week-number-bug-20270101/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+
+<script defer src="/assets/paper.js?v=20270101"></script>
+<link rel="stylesheet" href="/assets/night.css?v=20270101b">
+<link rel="canonical" href="https://thinkbigtw.com/en/news/year-boundary-week-number-bug-20270101/">
+<link rel="alternate" hreflang="en" href="https://thinkbigtw.com/en/news/year-boundary-week-number-bug-20270101/">
+<link rel="alternate" hreflang="zh-Hant" href="https://thinkbigtw.com/library/news/year-boundary-week-number-bug-20270101/">
+<link rel="alternate" hreflang="x-default" href="https://thinkbigtw.com/library/news/year-boundary-week-number-bug-20270101/">
+<link rel="stylesheet" href="/autolang.css">
+<script defer src="/autolang.js"></script>
+</head>
+<body class="night" data-paper="news">
+
+<!-- TB:NAV:START -->
+<nav id="tb-nav" class="night-nav"><a href="/en/"><img src="/assets/brand/thinkbig-dark.png" width="1509" height="297" alt="Think BIG"></a><a class="np-lang" href="/library/news/year-boundary-week-number-bug-20270101/" lang="zh-Hant">中文</a><details class="np-more"><summary>More</summary><a href="/en/enterprise/">Enterprise</a><a href="/en/enterprise/departments/">Teams</a><a href="/en/pricing/personal/">Personal</a><a href="/portfolio/en/">Work</a><a href="/plaza/taipei/">City Ride</a><a href="/experience/">Try It</a><a href="/en/guides/">Guides</a><a href="/trust/">Data Safety</a><a href="/en/pricing/">Pricing</a><a href="/en/library/">Library</a><a href="/en/faq/">FAQ</a><a href="/book/en/">Talk to us</a><a href="#tb-footer">Contact & policies</a></details></nav>
+<!-- TB:NAV:END -->
+<main><section class="paper-leaf" data-plain-initial="" id="p1"><div class="paper-copy">
+<article class="sheet">
+  <a class="back-link" href="/en/news/">&larr; Think BIG NEWS</a>
+  <div class="topbar">
+    <span>AI Deployment Field Notes &middot; Issue 044</span>
+    <span>THINKBIGTW.COM</span>
+  </div>
+  <p class="kicker">ISO Week Numbers &middot; Year Boundary &middot; Automation Tests</p>
+  <h1 class="headline">New Year week: could your automated report print the wrong year and week?</h1>
+  <p class="byline">Think BIG Media Team &nbsp;|&nbsp; January 1, 2027</p>
+  <p class="deck">It can, if the year and the week number come from different rules. January 1 to 3, 2027 belong to week 53 of 2026 in the ISO week system. Join the calendar year to the ISO week number and you get <code>2027-W53</code>, which is wrong. Weekly reports, backup file names, and schedules that work out "last week" can be checked today.</p>
+  <hr class="head-rule">
+  <div class="body">
+<p style="column-span:all">(Based on official documentation; the results in the tables were computed by us with code. Checked December 26, 2026.)</p>
+</div></article></div><a class="paper-exit" rel="prev" href="/en/news/who-controls-agent-internet-access-20261230/">← Previous story</a></section><section class="paper-leaf" id="p2"><div class="paper-copy"><article data-paper-fragment="" class="sheet"><div data-paper-fragment="" class="body"><h2><span class="no">1.</span> On New Year's Day, the year and the week do not match</h2>
+<p>An ISO week starts on Monday, and week 1 is the week containing January 4, so the first days of a year may belong to the previous one. Python's official documentation lists the ISO year (<code>%G</code>) separately from the calendar year (<code>%Y</code>), states that they are not interchangeable, and uses <code>%G</code> with the ISO week number <code>%V</code>. [1]</p>
+<div class="table-wrap">
+<table class="data-table" style="margin:0">
+<thead><tr><th>Date</th><th><code>%Y-W%V</code> (wrong)</th><th><code>%G-W%V</code> (right)</th></tr></thead>
+<tbody>
+<tr><td>Thu 2026-12-31</td><td>2026-W53</td><td>2026-W53</td></tr>
+<tr><td>Fri 2027-01-01</td><td><strong>2027-W53</strong></td><td>2026-W53</td></tr>
+<tr><td>Sun 2027-01-03</td><td><strong>2027-W53</strong></td><td>2026-W53</td></tr>
+<tr><td>Mon 2027-01-04</td><td>2027-W01</td><td>2027-W01</td></tr>
+</tbody>
+</table>
+</div>
+<p>The spreadsheet <code>WEEKNUM</code> function is a different matter. Its documentation describes two systems: the default counts the week containing January 1 as week 1, with weeks starting on Sunday; the other counts the week containing the first Thursday of the year as week 1. [2]</p>
+<div class="table-wrap">
+<table class="data-table" style="margin:0">
+<thead><tr><th>Date</th><th>Default <code>WEEKNUM</code></th><th>ISO week</th></tr></thead>
+<tbody>
+<tr><td>2026-12-31</td><td>53</td><td>53</td></tr>
+<tr><td>2027-01-01</td><td>1</td><td>53</td></tr>
+<tr><td>2027-01-04</td><td>2</td><td>1</td></tr>
+</tbody>
+</table>
+</div>
+<p>Merge data from both by week number and it will not line up.</p>
+<h2><span class="no">2.</span> What people say: niche, but it comes back every year</h2>
+<p><strong>The developer's view.</strong> This is an old date-handling trap that the documentation already covers. [1] The right format codes avoid it.</p>
+<p><strong>The user's view.</strong> People who build weekly reports often do not know that the spreadsheet and the script use different rules; each looks reasonable on its own.</p>
+<p><strong>Our read.</strong> This kind of error runs, raises nothing, and is still wrong. Automation scripts written with AI help need the same boundary-date tests.</p>
+<h2><span class="no">3.</span> Five places we suggest checking today</h2>
+<ol style="margin:0 0 15px;padding-left:1.4em">
+<li style="margin-bottom:6px"><strong>How year and week appear in file names and report titles.</strong> Search for <code>%Y</code> used together with <code>%V</code>.</li>
+<li style="margin-bottom:6px"><strong>How "last week" is worked out.</strong> Week number minus 1 gives week 0 in week 1. Subtract 7 days from the date, then derive year and week.</li>
+<li style="margin-bottom:6px"><strong>Years typed into templates,</strong> including other calendar systems. In Taiwan, 2027 is year 116 of the Minguo calendar, and a typed "115" will not update itself.</li>
+<li style="margin-bottom:6px"><strong>Dates in prompts.</strong> Do not assume the AI knows today's date; have your program pass it in.</li>
+<li style="margin-bottom:6px"><strong>Ranges that cross months and years.</strong> Run in January, "last month" should be December 2026.</li>
+</ol>
+<section class="houseview"><span class="lede">Editor's note &middot; How Think BIG works: let code do the dates, then test the edges</span>
+<p><em>(This is Think BIG's own practice position, separate from the reporting above.)</em></p>
+<p>We suggest computing dates in code before handing them to AI, using one week rule throughout, and running year-end and month-end dates before going live.</p>
+<p>This is only part of what we do, and other processes can be tailored to your needs.</p>
+</section>
+<h2><span class="no">4.</span> What we suggest: a year-boundary test table</h2>
+<p>Set the input date to each of these and run once. Use a test environment; do not change the clock on a live server.</p>
+<div class="table-wrap">
+<table class="data-table" style="margin:0">
+<thead><tr><th>Test date</th><th>What to check</th></tr></thead>
+<tbody>
+<tr><td>2026-12-31</td><td>Year-week is 2026-W53</td></tr>
+<tr><td>2027-01-01</td><td>Still 2026-W53, not 2027-W53</td></tr>
+<tr><td>2027-01-04</td><td>Becomes 2027-W01; "last week" is 2026-W53</td></tr>
+<tr><td>2027-01-05</td><td>"Last month" is December 2026</td></tr>
+</tbody>
+</table>
+</div>
+    <section class="faq">
+      <h3>Frequently Asked Questions</h3>
+      <dl>
+        <dt>Q1: Why is January 1, 2027 in week 53 of 2026?</dt>
+        <dd>ISO weeks start on Monday, and week 1 must contain January 4. Week 1 of 2027 starts on January 4, so the days before it belong to the last week of 2026. [1]</dd>
+        <dt>Q2: What is the difference between <code>%Y</code> and <code>%G</code>?</dt>
+        <dd><code>%Y</code> is the calendar year; <code>%G</code> is the ISO week-numbering year. Pair <code>%V</code> with <code>%G</code>. [1]</dd>
+        <dt>Q3: Why does the spreadsheet week differ from my script?</dt>
+        <dd><code>WEEKNUM</code> uses another rule by default. For ISO week numbers, use return type 21. [2]</dd>
+        <dt>Q4: Is this only a New Year problem?</dt>
+        <dd>The wrong year appears only around the year boundary, but "last week" and "last month" logic is worth checking at the start of each month and year.</dd>
+        <dt>Q5: We have no developers. How do we check?</dt>
+        <dd>Open this week's report and backup folder and look at the year and week in the names and titles. If you see <code>2027-W53</code>, it needs fixing.</dd>
+      </dl>
+    </section>
+  </div>
+  <div class="sources">
+    <span class="lede">Sources</span>
+    Checked: 2026-12-26. The originals govern.<br>
+    [1] Python documentation, <code>datetime</code> module (ISO 8601 format codes). <a href="https://docs.python.org/3/library/datetime.html" target="_blank" rel="noopener">docs.python.org</a><br>
+    [2] Official documentation for the spreadsheet <code>WEEKNUM</code> function. <a href="https://support.microsoft.com/en-us/office/weeknum-function-e5c43a03-b4ab-426c-b411-b18c13c75340" target="_blank" rel="noopener">support.microsoft.com</a>
+  </div>
+  <p class="disclaimer">The suggestions and the editor's note reflect Think BIG's own practice views and are not industry statistics or evidence of client results.</p>
+  <div class="colophon">
+    <b>THINK BIG NEWS</b> &nbsp;&middot;&nbsp; AI Deployment Field Notes
+    <span class="brand">Think BIG, Make it Real! Think BIG Make it Real CO., LTD.</span>
+  </div>
+</article>
+</div><footer id="tb-footer"><div><a aria-label="Think BIG home" class="tb-f-logo" href="/en/"><img src="/assets/brand/thinkbig-dark.png" width="1509" height="297" alt="Think BIG"></a><p>AI assistants for companies.<br/>Cloud AI Team · On-premises setup · Workflow integration · Annual operations</p><div class="tb-f-social">
+<a aria-label="Instagram" href="https://www.instagram.com/think_big_ai/" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><rect height="20" rx="5" width="20" x="2" y="2"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
+</a>
+<a aria-label="YouTube" href="https://www.youtube.com/@think_big_ai_tw" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"></path><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"></polygon></svg>
+</a>
+<a aria-label="Threads" href="https://www.threads.net/@think_big_ai" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="M19 8C18 4 15 2 11 2C5 2 2 6 2 12s3 10 9 10c5 0 9-3 9-7s-4-5-8-5c-6 0-6 7-1 7 4 0 5-4 5-7s-2-4-5-4q-2 0-4 2"></path></svg>
+</a>
+<a aria-label="Think BIG on WhatsApp" href="https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20to%20ask%20about%20your%20AI%20Agent%20services." rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" focusable="false" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg></a></div></div><div class="tb-f-links"><a href="/book/en/">Book an assessment</a><a href="/en/enterprise/rag/">Enterprise knowledge use cases</a><a href="/en/enterprise/">Enterprise</a><a href="/en/enterprise/departments/">Departments</a><a href="/en/pricing/personal/">Personal</a><a href="/en/guides/">Guides</a><a href="/en/services/seo-geo/">Search visibility</a><a href="/portfolio/en/">Portfolio</a><a href="/plaza/taipei/?lang=en">City Tour</a><a href="/en/news/">News</a><a href="/en/enterprise/process/">How it works</a><a href="/trust/">Security (Chinese)</a><a href="https://wa.me/886908898903?text=Hi%20Think%20BIG%2C%20I%27d%20like%20to%20ask%20about%20your%20AI%20Agent%20services." rel="noopener noreferrer" target="_blank">Think BIG on WhatsApp ↗</a><!-- TB:TELEGRAM:RESERVED --></div><div class="tb-copy"><span>© 2026–2027 Think BIG · Taiwan<br/>Think BIG Make it Real CO., LTD. | Unified Business No. 62136066<br/>B1-6, No. 167, Wuquan S. Rd., South Dist., Taichung City 402011, Taiwan | <a href="tel:+886908898903">+886 908 898 903</a> | AI@thinkbigtw.com</span><div class="tb-legal"><a href="/en/about/">About Think BIG</a><a href="/en/guides/glossary/">Glossary</a><a href="/en/privacy/">Privacy Policy</a><a href="#cookie-settings">Cookie settings</a><a href="/en/terms/">Terms of Service</a><a href="/en/refund/">Refund Policy</a><a href="/en/contact/">Contact Us</a><a href="/en/faq/">FAQ</a><a href="/" lang="zh-Hant">Chinese</a></div></div></footer><a class="paper-exit" rel="next" href="/en/news/">Next story →</a></section></main><!-- TB:FOOTER:START -->
+
+<!-- TB:FOOTER:END -->
+<script defer src="/ask-ai.js?v=20270101"></script></body>
+</html>
