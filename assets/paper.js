@@ -11,6 +11,24 @@
   if (!menu) return;
   const label = menu.querySelector('.np-more>summary');
   if (label && !label.children.length) label.textContent = { '更多': '選單', More: 'Menu' }[label.textContent.trim()] || label.textContent;
+  // Same letter scramble as the home menu. It always settles on the original label.
+  if (matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches) {
+    menu.querySelectorAll('.np-more>a').forEach(link => {
+      if (link.children.length) return;
+      const label = link.textContent, set = 'THINKBIG01<>/+#';
+      let timer;
+      link.setAttribute('aria-label', label);
+      link.addEventListener('pointerenter', () => {
+        const start = performance.now(), length = Math.max(300, Math.min(600, label.length * 60));
+        clearInterval(timer);
+        timer = setInterval(() => {
+          const done = (performance.now() - start) / length;
+          link.textContent = done < 1 ? [...label].map((c, i) => i < done * label.length ? c : set[Math.random() * set.length | 0]).join('') : label;
+          if (done >= 1) clearInterval(timer);
+        }, 30);
+      });
+    });
+  }
   const close = () => menu.querySelectorAll('details[open]').forEach(d => d.open = false);
   document.addEventListener('click', event => {
     if (!menu.contains(event.target) || event.target.closest('a')) close();

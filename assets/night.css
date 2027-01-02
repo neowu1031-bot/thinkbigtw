@@ -679,3 +679,6 @@ html body.night.erp-page main :is(.erp-nav,#tour,[class*=coach],[class*=tour],[c
 body.night.erp-page main details>summary{padding-inline-end:40px}
 html body.night.erp-page #undo-toast:not(#_){background:#000!important}
 html body.night.erp-page #undo-toast :is(p,span,button):not(#_){color:#fff!important}
+/* Opened menu hover: a small slide and a darker rule */
+@media(hover:hover){body.night #tb-nav .np-more>a{transition:padding-left .3s cubic-bezier(.2,.8,.2,1),border-color .25s;white-space:nowrap;overflow:hidden}body.night #tb-nav .np-more>a:hover{padding-left:10px;border-bottom-color:currentColor}}
+@media(prefers-reduced-motion:reduce){body.night #tb-nav .np-more>a{transition:none}body.night #tb-nav .np-more>a:hover{padding-left:0}}
