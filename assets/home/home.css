@@ -55,8 +55,12 @@ body.live .night-nav>.np-lang{font-size:15px;opacity:.85}
 .night-nav .np-more:not([open]){background:none!important;padding:0!important}
 .night-nav .np-more summary{list-style:none;display:flex;align-items:center;justify-content:flex-end;gap:10px;min-width:44px;height:44px;font-size:15px}
 .night-nav .np-more summary::-webkit-details-marker{display:none}
-.night-nav .mi{width:20px;height:8px;border:solid currentColor;border-width:1.5px 0;transition:height .25s}
-.night-nav [open] .mi{height:0;border-bottom-width:0}
+.night-nav .mi{position:relative;flex:none;width:20px;height:8px}
+.night-nav .mi::before,.night-nav .mi::after{content:"";position:absolute;left:0;width:100%;height:1.5px;background:currentColor;transition:transform .25s}
+.night-nav .mi::before{top:0}.night-nav .mi::after{bottom:0}
+.night-nav [open] .mi::before{transform:translateY(3.25px) rotate(45deg)}
+.night-nav [open] .mi::after{transform:translateY(-3.25px) rotate(-45deg)}
+body.live .go::after{content:"";position:absolute;inset:-4px 0}
 .night-nav details[open]{padding:10px 3.4vw 26px 32px!important}
 .night-nav .ol{display:none}
 body.live .go{top:12px!important;right:3.4vw;z-index:1001;height:40px;padding:0 20px!important;display:flex!important;justify-content:center;min-width:140px;align-items:center;font-size:15px;line-height:1;white-space:nowrap}
@@ -71,7 +75,10 @@ body.live .night-nav>.np-lang,.night-nav .ml{position:absolute;width:1px;height:
 body.live .night-nav>.np-lang{display:none}
 .night-nav .ol{display:block!important}
 body.live .go{top:14px!important;right:68px;height:36px;min-width:0;padding:0 15px!important}
-.night-nav details[open]{padding-right:16px!important;padding-left:24px!important}
+.night-nav details[open]{left:0!important;right:0!important;width:auto!important;max-width:none!important;padding-right:16px!important;padding-left:18px!important}
+body.live .night-nav>a:first-child{position:relative;z-index:2}
+.night-nav details[open]{padding-top:0!important}
+.night-nav .np-more[open] summary{position:sticky;top:0;z-index:1;height:64px;background:#100d0c!important}
 body .go .bi>span{font-size:14px!important}
 }
 @media(max-width:359px){body.live .night-nav>a:first-child img{width:104px!important;height:auto!important}body.live .go{right:60px;padding:0 12px!important}}
