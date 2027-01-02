@@ -23,7 +23,7 @@ const still=button=>{
  main.querySelector('small').after(b);
 };
 window.tbStill=()=>still('reload');
-const play=()=>import('/assets/home/motion.js?v=20270102a').catch(()=>{
+const play=()=>import('/assets/home/motion.js?v=20270102b').catch(()=>{
  document.body.classList.remove('live');document.querySelector('#motion').hidden=true;still('reload');
 });
 if(!document.createElement('canvas').getContext('webgl2'))still();
