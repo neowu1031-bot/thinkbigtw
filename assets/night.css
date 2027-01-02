@@ -21,6 +21,13 @@ a:hover,summary:hover{color:var(--pink)}
 #tb-footer img{max-width:150px;height:auto}
 body:not(.live) main:not(.chat-main),body.night .portfolio-wrap{margin:0 auto;padding:120px 6vw 80px;max-width:var(--column,1220px);overflow-wrap:normal}
 body:not(.live) main:not(.chat-main) h1,body.night h2,body.night h3,main:not(.chat-main) h2,main:not(.chat-main) h3{font-weight:600;letter-spacing:normal;color:var(--ink)}
+/* Home pages (no .night on body) keep the live rules, same specificity as before. */
+body:where(:not(.night)):not(.live) main:not(.chat-main){margin:0 auto;padding:120px 6vw 80px;max-width:1220px;overflow-wrap:anywhere}
+body:where(:not(.night)):not(.live) main:not(.chat-main) h1,:where(body:not(.night)) main:not(.chat-main) h2,:where(body:not(.night)) main:not(.chat-main) h3{font-weight:400;line-height:1.25;letter-spacing:.01em;color:var(--ink)}
+body:where(:not(.night)):not(.live) main:not(.chat-main) h1{font-size:clamp(40px,6vw,78px);margin:0 0 32px}
+:where(body:not(.night)) main:not(.chat-main) h2{font-size:clamp(30px,4vw,48px);margin:48px 0 22px}
+:where(body:not(.night)) main h3{font-size:26px}
+:where(body:not(.night)) .cover-note{display:block;font-size:13px;color:#c6b6ae}
 body:not(.live) main:not(.chat-main) h1{margin:0 0 32px}
 main:not(.chat-main) h2,body.night h2{margin:48px 0 22px}
 
@@ -135,7 +142,7 @@ body:not(.live) main:not(.chat-main){display:block;position:static;width:auto;mi
 /* Shared components */
 body.night{background:var(--paper)!important;color:var(--ink)!important}
 .night :is(main,.portfolio-wrap,.pf-hero,.pf-section) :is(section,article,header,div,ul,ol,li,dl,dt,dd,p,figure,aside,fieldset,legend,label,blockquote,pre,thead,tbody,tr,nav,details,summary):not(:empty){background-color:transparent!important;color:inherit!important}
-.night :is(main,.portfolio-wrap,.pf-hero,.pf-section) :is(details,table,td,th,blockquote,pre,fieldset){background-color:var(--surface)!important;color:var(--ink)!important}
+.night :is(main,.portfolio-wrap,.pf-hero,.pf-section) :is(blockquote,pre){background-color:var(--surface)!important;color:var(--ink)!important}
 .night :is(td,th,li,p,dd) :is(strong,b,em,span):not(a *):not(button *){color:inherit!important}
 .night :is(main,.portfolio-wrap,.pf-hero,.pf-section) table{display:block;max-width:100%;overflow-x:auto;min-width:0!important}
 .night [data-demo] .employee-list button,.night[data-demo] .employee-list button{background:var(--surface)!important;color:var(--ink)!important}
@@ -147,7 +154,7 @@ body.night{background:var(--paper)!important;color:var(--ink)!important}
 .night form label:has(>input:is([type=radio],[type=checkbox])){display:flex;align-items:center;gap:8px}
 .night input:is([type=radio],[type=checkbox]){width:auto;margin:0;flex:none}
 html body.night :is(input:not([type=radio],[type=checkbox],[type=submit],[type=button]),select,textarea){background:var(--paper)!important;color:var(--ink)!important;border-color:var(--muted)!important}
-html body.night :is(.picker,#ent-picker,.result,.tag,.badge,.note,.data-notice,.upsell-note){background-color:var(--surface)!important;color:var(--ink)!important}
+html body.night :is(.result,.tag,.badge,.note,.data-notice,.upsell-note){background-color:var(--surface)!important;color:var(--ink)!important}
 html body.night :is(main,.portfolio-wrap,.pf-main,#main) :is(h1,h2,h3,h4,h5,legend,.eyebrow,.fx-step b){color:var(--ink)!important}
 html body.night .pf-hero-text :is(p,h1,span){color:var(--ink)!important}
 html body.night :is(main,.portfolio-wrap,.pf-hero,.pf-section) :is(p,li,td,dd,.byline) a:not([class*=btn],[class*=cta]){color:var(--link,var(--warm))!important}
@@ -162,7 +169,7 @@ html body.night :is(.project-card,.project-body){background:var(--surface)!impor
 html body.night .project-body *{background-color:transparent!important}
 html body.night .pc-dots{overflow-x:auto!important}
 #tb-footer .tb-f-social{display:flex;flex-wrap:wrap}
-html body.night :is(main,.portfolio-wrap,.pf-section) form{background-color:var(--surface)!important;color:var(--ink)!important}
+html body.night :is(main,.portfolio-wrap,.pf-section) form{background-color:transparent!important;color:var(--ink)!important}
 html body.night :is(main,.portfolio-wrap,.pf-section) :is(.pack strong,.three b,.page-toc a,h6){color:var(--ink)!important}
 html body.night :is(.page-toc,.page-toc a){background-color:var(--surface)!important}
 html body.night :is(.skip-link,.skip){color:#fff!important;background:#000!important}
@@ -412,7 +419,7 @@ body.night #tb-nav summary{padding:8px 0}
 body.night #tb-nav details[open]{box-shadow:none;border:1px solid var(--line)}
 body.night #tb-footer{background:var(--surface);font:var(--small);padding-inline:max(6vw,calc((100% - 1080px)/2))}
 body.night #tb-footer :is(.tb-copy,.tb-legal){color:var(--muted)}
-body.night :is(#tb-nav,#tb-footer) img[src*="thinkbig-dark.png"]{content:url(brand/thinkbig-light.png)}
+body.night :is(#tb-nav,#tb-footer) img[src*="thinkbig-dark.png"]{content:url(brand/thinkbig-outline.png)}
 body.night #tb-footer p br{display:none}
 body.night :is(#tb-ai-dialog,#tb-ai-launcher,#tb-consent){
  color-scheme:light!important;
@@ -486,3 +493,189 @@ body.night .chat-main .phone #send{background:#000;color:#fff}
 body.night #tb-ai-dialog :is(.ai-message,.ai-inquiry,.ai-social-card) a[href^="http"]{overflow-wrap:anywhere}
 body.night main a[href^="http"]:not([class*="btn"],[class*="cta"]){overflow-wrap:break-word}
 body.night main a.url{overflow-wrap:anywhere}
+
+/* Design review 2027-01-02: top bar shared with the home page, on white. */
+body.night #tb-nav{gap:28px;padding-inline:3.4vw}
+body.night #tb-nav>a:first-child{position:relative;z-index:2}
+body.night #tb-nav>a:first-child img{width:152px}
+body.night #tb-nav>.np-lang{display:flex;align-items:center;min-height:44px;font-size:15px}
+body.night #tb-nav summary{
+ position:relative;display:flex;align-items:center;justify-content:flex-end;
+ height:44px;min-width:44px;margin:0;padding:0 0 0 30px;font-size:15px;list-style:none;
+}
+body.night #tb-nav summary::-webkit-details-marker{display:none}
+body.night #tb-nav summary::before,body.night #tb-nav summary::after{
+ content:"";position:absolute;left:0;top:calc(50% - 4px);width:20px;height:1.5px;
+ background:currentColor;transition:transform .2s;
+}
+body.night #tb-nav summary::after{top:calc(50% + 2.5px)}
+body.night #tb-nav [open]>summary::before{transform:translateY(3.25px) rotate(45deg)}
+body.night #tb-nav [open]>summary::after{transform:translateY(-3.25px) rotate(-45deg)}
+body.night #tb-nav details[open]{padding:10px 3.4vw 26px 32px;border:solid var(--line);border-width:0 0 1px 1px}
+body.night #tb-nav details[open]>summary{width:fit-content;margin:0 0 12px auto}
+body.night #tb-nav details a{padding:8px 0}
+@media(max-width:760px){
+ body.night #tb-nav{gap:8px;padding-inline:5vw}
+ body.night #tb-nav summary{padding:0;font-size:0}
+ body.night #tb-nav summary::before,body.night #tb-nav summary::after{left:auto;right:0}
+ body.night #tb-nav details[open]{
+  left:0;right:0;width:auto;height:100dvh;padding:0 5vw 26px;border:0;
+ }
+ body.night #tb-nav details[open]>summary{
+  position:sticky;top:0;z-index:1;width:auto;height:64px;margin:0 0 8px;background:var(--paper);
+ }
+}
+@media(max-width:359px){body.night #tb-nav>a:first-child img{width:132px}}
+@media(prefers-reduced-motion:reduce){body.night #tb-nav summary::before,body.night #tb-nav summary::after{transition:none}}
+
+/* Collapsible sections use one quiet plus sign. */
+body.night main details>summary{position:relative;padding-right:32px;list-style:none}
+body.night main details>summary::-webkit-details-marker{display:none}
+body.night main details>summary::before,body.night main details>summary::after{
+ content:"";position:absolute;right:2px;top:.9em;width:14px;height:1.5px;background:var(--muted);transition:transform .2s;
+}
+body.night main details:not([open])>summary::after{transform:rotate(90deg)}
+
+/* Forms sit on the page itself. Only results keep a padded panel. */
+body.night main form{padding:0;border:0}
+body.night main form>fieldset{margin:0 0 20px}
+html body.night main form .result:not(:empty,#_){padding:14px 16px;border-radius:10px;background:var(--surface)!important}
+body.night main legend{padding-inline:6px}
+
+/* Descriptive links: one per row. */
+body.night main .recovery-links{display:grid;border-top:1px solid var(--line)}
+body.night main .recovery-links a{display:block;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none}
+body.night main .recovery-links a :is(strong,span){display:block}
+body.night main .recovery-links a span{color:var(--muted)}
+body.night main .pp-btn+span{display:inline-block;white-space:nowrap}
+body.night:has(#tb-ai-launcher) main a[href*="lin.ee"]{margin-right:10px}
+:lang(zh) body.night main :is(em,cite,i,address){font-style:normal}
+
+body.night main .flabel small{margin-inline-start:8px}
+body.night main .handle-wrap{margin-top:16px}
+body.night main :is(.opts,.channel-group,.time-checks){gap:8px 28px}
+
+/* One left edge: old page wrappers add no extra inset or empty space. */
+body.night main .paper-copy>div{max-width:var(--measure);padding:0}
+body.night main section.paper-leaf{margin-block:0 24px}
+body.night main h1{border:0;padding:0}
+body.night main :is(.date,.foot){font:var(--small);color:var(--muted)}
+body.night main .enterprise-subnav,body.night main .enterprise-subnav div{display:flex;flex-wrap:wrap;gap:4px 20px}
+body.night main .enterprise-subnav{margin-bottom:32px}
+body.night main .enterprise-subnav a{font:var(--small);text-decoration:none}
+body.night main dd{margin-inline-start:0}
+body.night main dt:not(:first-child){margin-top:12px}
+body.night main blockquote cite{margin-inline-start:.5em}
+body.night main :is(details,.extras) :is(.lead,.answer-lead){font:var(--body)}
+
+/* Tables: white, row lines only, full column width. */
+body.night main table{background:none;border:0}
+body.night main :is(td,th){background:none;border:0;border-bottom:1px solid var(--line)}
+body.night main :is(td,th):first-child{width:auto;padding-inline-start:0}
+body.night main tr>[colspan]{padding-inline:0}
+@media(min-width:761px){html body.night main table:not(#_){display:table;width:100%}}
+@media(max-width:760px){
+ body.night.personal-hub main .plans,body.night.personal-hub main .plans tbody{display:block;width:100%;overflow:visible}
+ body.night.personal-hub main .plans thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ body.night.personal-hub main .plans tr{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding-top:16px}
+ body.night.personal-hub main .plans tr:has([colspan]),body.night.personal-hub main .plans [colspan]{display:block;padding-top:0}
+ html body.night.personal-hub main .plans tr>:is(td,th):not(#_){width:auto;min-width:0;padding:0;border:0}
+ body.night.personal-hub main .plans tr>:nth-child(n+3){grid-column:1/-1;color:var(--muted)}
+}
+
+/* Buttons and cards wrap instead of hiding text. */
+body.night main button:has(>strong){white-space:normal;text-align:start}
+body.night main .employee-list button :is(span,strong,b,small){white-space:normal}
+@media(max-width:760px){
+ body.night main :is(.pp-btn,.cta-btn,.btn,.btn-primary,.pf-btn,.button,button){white-space:normal;overflow:visible;text-wrap:balance}
+}
+body.night main .playlist{padding-inline:0}
+body.night main .playlist article{border:0}
+body.night main .seminar-video{padding:0;border-radius:12px}
+html body.night main .seminar-video span:not(#_){color:var(--ink)!important;border-radius:99px;font:var(--small)}
+
+/* Older bundles style their own header and footer. */
+body.night #tb-nav{border-bottom:1px solid var(--line)}
+body.night #tb-footer .tb-f-logo{display:inline-block;padding:0;background:none}
+body.night #tb-footer .tb-f-logo img{width:150px}
+body.night #tb-footer :is(p,div,span,small,a){font:var(--small)}
+body.night #tb-footer a{min-height:0;padding:0;margin:4px 16px 4px 0;text-decoration:underline}
+body.night #tb-footer .tb-f-social a{width:auto;height:auto;border:0;background:none}
+body.night main .employee-list button{padding:0;vertical-align:top}
+body.night main .employee-list button .department-copy{padding:24px 20px}
+
+/* Links that carry several lines of text, and links placed side by side. */
+body.night main :is(.variants,.plan-list){display:grid;gap:0;border-top:1px solid var(--line);margin-block:16px}
+body.night main :is(a.variant,a.plan-card){display:block;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none}
+body.night main :is(a.variant,a.plan-card)>span{display:block;color:var(--ink)}
+body.night main :is(a.variant,a.plan-card)>span:first-child{font-weight:600}
+body.night main :is(a.variant,a.plan-card)>span:last-child{color:var(--link)}
+body.night main :is(.fx-links,.chapter-nav,.page-toc,.glossary-nav,.foot,nav:not([class]),div:not([class]))>a:not([class]):has(+a){margin-inline-end:20px}
+body.night main td a[href*="lin.ee"]{white-space:nowrap;margin:0}
+@media(min-width:761px){html body.night main :is(td,th){min-width:112px}}
+body.night main details>:last-child,body.night main details>article>:last-child,body.night main details>article{margin-bottom:0}
+body.night main .employee-list button strong{font:var(--subheading)}
+body.night main form label:has(>input[type=checkbox]){margin-bottom:16px}
+html body.night main .msg:not(:empty,#_){margin:16px 0 0;color:var(--pink)!important;font-weight:600}
+body.night #tb-ai-dialog .ai-input-row :is(input,textarea):focus{outline:0!important}
+body.night #tb-ai-dialog .ai-tools button{border:0!important;padding-inline:0!important}
+
+/* List pages: headlines lead, descriptions stay neutral. */
+html body.night main :is(.issue-list .issue,.resource-grid .resource) :is(p,div,span):not(.issue-title,#_){color:var(--muted)!important}
+html body.night main .issue-list .issue-title:not(#_){color:var(--ink)!important}
+body.night main .issue-list .issue-deck{font:var(--body)}
+body.night main .resource-grid .resource>span{color:var(--link)!important}
+body.night main :is(a.button,a.pp-btn,a.btn):not([class*=ghost],[class*=outline],[class*=secondary]){color:#fff!important}
+
+/* One text scale and neutral rules on every inner page (451-page sweep). */
+html body.night main :is(.back-link,.sig,.brand-src,.t-label,.flow-num,.phase-sub,.phase-note,.tl-when,.brands-lead,.brands a,.tb-personal-context a,.pf-lang-link,.pf-metric-label,.art-breadcrumb,.art-breadcrumb a,.hint):not(#_){font-size:14px!important}
+html body.night main :is(.related b,.flow-text strong,.btn-white,.hero-desc,.hero-desc strong,.definition,.redline-x,legend,.fit,td.pv,th,td,td strong,.pack strong):not(#_,small){font-size:17px!important}
+html body.night main :is(.price,.sub-h):not(#_){font:var(--subheading)!important}
+html body.night main :is(.lead,.quote p):not(#_,details *,.extras *){font-size:20px!important}
+html body.night main .unit:not(#_){font-size:inherit!important}
+html body.night main :is(.phase-no,.pf-metric-num):not(#_){font-size:32px!important}
+html body.night main :is(.art-meta-tag,.callout,.fx-note,.btn-outline,.timeline,.result,.define,.brands a,.track-tag,.definition,.promo-plan-box,blockquote,.flow-note):not(#_){border-color:var(--line)!important}
+html body.night main :is(.callout strong,.store strong):not(#_){color:var(--ink)!important}
+html body.night main .cats .on:not(#_){color:#fff!important;background:#000!important;border-color:#000!important}
+html body.night main :is(.hero,.erp-wrap,.metric) small:not(#_){color:var(--muted)!important}
+body.night main .store{gap:16px}
+body.night main .store strong{white-space:nowrap}
+body.night main .page-toc{flex-wrap:wrap}
+/* ERP demo: scrolling tables stay inside their frame; menu and figures are plain, not black blocks. */
+html body.night.erp-page main :is([class*=scroll],[class*=table-wrap],.table-wrapper,.stock-list):not(#_){overflow:auto!important}
+html body.night.erp-page main :is(.erp-nav button,.ops-metrics button,.metric):not(#_){background:#fff!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:10px!important;white-space:normal!important;text-align:start;padding:10px 14px!important}
+html body.night.erp-page main :is(.erp-nav button,.ops-metrics button,.metric) :is(small,strong,span):not(#_){color:var(--ink)!important;white-space:normal!important}
+html body.night.erp-page main .erp-nav button{border-color:transparent!important;font-weight:400!important}
+html body.night.erp-page main .erp-nav button[aria-current=page]:not(#_){background:var(--surface)!important;font-weight:600!important}
+html body.night.erp-page main :is(.ops-metrics,.metrics){gap:12px!important;border:0!important;box-shadow:none}
+html body.night.erp-page:not(#_){background:#fff!important}
+/* The example gallery has no pictures: hide the empty box. */
+body.night main details:has(.pc-slide:empty):not(:has(.pc-slide:not(:empty))){display:none}
+body.night main :is(.pp-btn,.cta-btn,.form-submit-btn){justify-content:center;text-align:center}
+html body.night main .btn-outline:not(#_){border-width:1px!important;border-radius:999px!important;min-height:44px;padding:10px 24px!important;display:inline-flex;align-items:center}
+body.night main .hero-cta{align-items:center;margin-bottom:32px}
+body.night main table>caption{display:block;text-align:start;white-space:normal}
+@media(min-width:761px){body.night main table>caption{display:table-caption}}
+body.night main .tb-personal-context a{margin-inline-end:12px}
+body.night main .department-copy{align-self:start;justify-content:flex-start}
+body.night main button:has(.department-copy){align-items:start;align-content:start}
+html body.night main .qa :is(.q,.q a,.q::before,.a::before):not(#_){color:var(--ink)!important}
+html body.night main .qa .a::before{color:var(--ink)!important;font-family:var(--family)!important}
+html body.night main .qa .q::before{color:var(--ink)!important}
+html body.night main .qa .by::before{background:var(--pink)!important}
+html body.night main .qa .qa-top .no:not(#_){font-family:var(--family)!important}
+html body.night main :is(.qa-top span,.qa-foot span,.cats span,.cats a):not(#_){font-size:14px!important}
+html body.night #tb-ai-dialog .ai-input-row:not(#_){background:#fff!important}
+html body.night footer:not(#tb-footer,#_){background:var(--surface)!important;border-top:1px solid var(--line)}
+html body.night footer:not(#tb-footer,#_) :is(p,span){color:var(--muted)!important;font-size:14px!important}
+html body.night footer:not(#tb-footer,#_) a:not(#_){color:var(--link)!important}
+body.night :is(main,footer) img[src$="/thinkbig-dark.png"]{content:url(/assets/brand/thinkbig-outline.png)}
+@media(max-width:600px){html body.night footer:not(#tb-footer,#_) .wrap>div:first-child{grid-template-columns:1fr!important}}
+html body.night main strong[style*="color"]:not(#_){color:var(--ink)!important}
+html body.night main .risk-do strong:not(#_){color:var(--ink)!important}
+body.night main .sheet :is(footer,.footer,.colophon,.foot){word-break:keep-all;overflow-wrap:anywhere}
+body.night main .pp-btn+span{vertical-align:middle;margin-bottom:10px}
+html body.night.erp-page main :is(.erp-nav,#tour,[class*=coach],[class*=tour],[class*=guide]):not(#_){background:#fff!important}
+body.night.erp-page main details>summary{padding-inline-end:40px}
+html body.night.erp-page #undo-toast:not(#_){background:#000!important}
+html body.night.erp-page #undo-toast :is(p,span,button):not(#_){color:#fff!important}

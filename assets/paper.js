@@ -4,8 +4,13 @@
   if (!main) return;
   const nav = main.querySelector('#tb-nav');
   if (nav) main.before(nav);
+  // The footer spans the page, not the reading column.
+  const footer = main.querySelector('#tb-footer');
+  if (footer) main.after(footer);
   const menu = document.querySelector('#tb-nav');
   if (!menu) return;
+  const label = menu.querySelector('.np-more>summary');
+  if (label && !label.children.length) label.textContent = { '更多': '選單', More: 'Menu' }[label.textContent.trim()] || label.textContent;
   const close = () => menu.querySelectorAll('details[open]').forEach(d => d.open = false);
   document.addEventListener('click', event => {
     if (!menu.contains(event.target) || event.target.closest('a')) close();
@@ -67,7 +72,7 @@ if (document.querySelector('main .sheet,main .issue-list') && !document.querySel
  document.body.classList.add('night');
  const layout=document.createElement('link');
  layout.rel='stylesheet';
- layout.href='/assets/night.css?v=20270101b';
+ layout.href='/assets/night.css?v=20270102d';
  if (!document.querySelector('link[href*="assets/night.css"]')) document.head.append(layout);
  const nav=document.getElementById('tb-nav');
  if(nav)nav.className='night-nav';
