@@ -68,13 +68,52 @@ if (document.querySelector('main .sheet,main .issue-list') && !document.querySel
  const layout=document.createElement('link');
  layout.rel='stylesheet';
  layout.href='/assets/night.css?v=20270101b';
- document.head.append(layout);
+ if (!document.querySelector('link[href*="assets/night.css"]')) document.head.append(layout);
  const nav=document.getElementById('tb-nav');
  if(nav)nav.className='night-nav';
 }
 
+// Keep quantities together without changing the text or form controls.
+function formatReadingText(main) {
+  for (const link of main.querySelectorAll('a[href^="http"]')) {
+    if (/^https?:\/\//i.test(link.textContent.trim())) link.classList.add('url');
+  }
+  const blocks = 'h1,h2,h3,h4,p,li,td,th,dd,dt,summary';
+  const preserve = 'address,pre,code,blockquote,form,button,script,style,svg,[class*="poem"],[contenteditable]';
+  for (const br of main.querySelectorAll('br')) {
+    if (!br.closest(blocks) || br.closest(preserve) || br.closest('p')?.querySelector('a[href^="tel:"]')) continue;
+    const before = br.previousSibling?.textContent || '';
+    const after = br.nextSibling?.textContent || '';
+    br.replaceWith(/[a-z0-9]$/i.test(before) || /^[a-z0-9]/i.test(after) ? ' ' : '');
+  }
+  const units = /NT\$\s*\d[\d,]*(?:\s*起)?|\d[\d,.]*\s*(?:分鐘|小時|個月|工作天|天|週|年|月|日|組|人|次|頁|元|萬|件|份|個|%|GB|MB|TB|hours?|minutes?|days?|weeks?|months?|years?)(?![a-z])/gi;
+  const walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    if (node.parentElement.closest(blocks) && !node.parentElement.closest(preserve + ',.unit,.price-amount,.v-price')) nodes.push(node);
+  }
+  for (const node of nodes) {
+    const matches = [...node.data.matchAll(units)];
+    if (!matches.length) continue;
+    const fragment = document.createDocumentFragment();
+    let start = 0;
+    for (const match of matches) {
+      fragment.append(node.data.slice(start, match.index));
+      const span = document.createElement('span');
+      span.className = 'unit';
+      span.textContent = match[0];
+      fragment.append(span);
+      start = match.index + match[0].length;
+    }
+    fragment.append(node.data.slice(start));
+    node.replaceWith(fragment);
+  }
+}
+
 if(document.querySelector('main')){
  document.body.classList.add('night');
+ if (document.querySelector('link[href*="assets/night.css"]')) formatReadingText(document.querySelector('main'));
  if(!document.querySelector('script[src*="ask-ai.js"]')){
   const ai=document.createElement('script');
   ai.src='/ask-ai.js';
