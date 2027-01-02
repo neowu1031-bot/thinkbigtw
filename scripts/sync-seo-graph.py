@@ -60,7 +60,7 @@ for p,url,soup in pages():
    # Preserve existing datePublished and headline; only use computed values as fallback
    orig_pub=n.get('datePublished') or git_date(p,True)
    orig_headline=n.get('headline') or h1
-   n.update({'@id':url+'#article','headline':orig_headline,'description':desc,'author':{'@id':EDITOR['@id']},'publisher':{'@id':ORG['@id']},'image':[BASE+'assets/brand/thinkbig-og.jpg'],'datePublished':orig_pub,'dateModified':git_date(p),'inLanguage':lang,'mainEntityOfPage':{'@id':web['@id']},'isPartOf':{'@id':BASE+('guides/#collection' if '/guides/' in url else 'enterprise/#webpage')}})
+   n.update({'@id':url+'#article','headline':orig_headline,'description':desc,'author':{'@id':EDITOR['@id']},'publisher':{'@id':ORG['@id']},'image':[BASE+'assets/brand/og-tb-20270102.jpg'],'datePublished':orig_pub,'dateModified':git_date(p),'inLanguage':lang,'mainEntityOfPage':{'@id':web['@id']},'isPartOf':{'@id':BASE+('guides/#collection' if '/guides/' in url else 'enterprise/#webpage')}})
   if n.get('@type')=='FAQPage' and '/harness/' in url:
    n['mainEntity']=[{'@type':'Question','name':d.summary.get_text(' ',strip=True),'acceptedAnswer':{'@type':'Answer','text':d.p.get_text(' ',strip=True)}} for d in soup.select('#faq details')]
   if n.get('@type')=='FAQPage' and soup.select('.faq details'):

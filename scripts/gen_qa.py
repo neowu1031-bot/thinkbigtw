@@ -158,14 +158,14 @@ def page(repo, a):
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(og_desc)}">
-<meta property="og:image" content="{BASE}/assets/brand/thinkbig-og.jpg">
+<meta property="og:image" content="{BASE}/assets/brand/og-tb-20270102.jpg">
 <meta property="og:site_name" content="Think BIG!">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="{iso}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(og_desc)}">
-<meta name="twitter:image" content="{BASE}/assets/brand/thinkbig-og.jpg">
+<meta name="twitter:image" content="{BASE}/assets/brand/og-tb-20270102.jpg">
 <script type="application/ld+json">
 {json.dumps(ld, ensure_ascii=False, indent=1)}
 </script>
@@ -340,13 +340,13 @@ def overview_page(repo, brand, lang):
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{esc(o['title'])}">
 <meta property="og:description" content="{esc(o['desc'])}">
-<meta property="og:image" content="{BASE}/assets/brand/thinkbig-og.jpg">
+<meta property="og:image" content="{BASE}/assets/brand/og-tb-20270102.jpg">
 <meta property="og:site_name" content="Think BIG!">
 <meta property="og:locale" content="{loc}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(o['title'])}">
 <meta name="twitter:description" content="{esc(o['desc'])}">
-<meta name="twitter:image" content="{BASE}/assets/brand/thinkbig-og.jpg">
+<meta name="twitter:image" content="{BASE}/assets/brand/og-tb-20270102.jpg">
 <script type="application/ld+json">
 {json.dumps(ld, ensure_ascii=False, indent=1)}
 </script>
@@ -510,14 +510,14 @@ def page_en(repo, a):
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(e['desc'])}">
-<meta property="og:image" content="{BASE}/assets/brand/thinkbig-og.jpg">
+<meta property="og:image" content="{BASE}/assets/brand/og-tb-20270102.jpg">
 <meta property="og:site_name" content="Think BIG!">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="{iso}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(e['desc'])}">
-<meta name="twitter:image" content="{BASE}/assets/brand/thinkbig-og.jpg">
+<meta name="twitter:image" content="{BASE}/assets/brand/og-tb-20270102.jpg">
 <script type="application/ld+json">
 {json.dumps(ld, ensure_ascii=False, indent=1)}
 </script>

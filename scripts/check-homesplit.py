@@ -84,7 +84,7 @@ record('llms.txt has no TB price amounts and links preserved',not prices((ROOT/'
 for f in ['thinkbig-dark.png','thinkbig-light.png']:
  im=Image.open(ROOT/'assets/brand'/f)
  record(f+': transparent PNG',im.mode=='RGBA' and im.getextrema()[3][0]==0 and im.getextrema()[3][1]==255,str(im.size))
-record('OG dimensions',Image.open(ROOT/'assets/brand/thinkbig-og.jpg').size==(1200,630))
+record('OG dimensions',Image.open(ROOT/'assets/brand/og-tb-20270102.jpg').size==(1200,630))
 tracked=subprocess.check_output(['git','ls-files'],cwd=ROOT,text=True).splitlines()
 record('no existing tracked URLs/files deleted',all((ROOT/p).exists() for p in tracked))
 changes=subprocess.check_output(['git','diff','--name-only'],cwd=ROOT,text=True).splitlines()
