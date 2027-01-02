@@ -90,3 +90,5 @@ html body.live #motion .go:hover,html body.live #motion .go:focus-visible{color:
 body.live.in:not(.pgon) .night-nav{padding-right:calc(3.4vw + 178px)}html[lang=en] body.live.in:not(.pgon) .night-nav{padding-right:calc(3.4vw + 140px)}
 @media(max-width:760px){body.live.in:not(.pgon) .night-nav,html[lang=en] body.live.in:not(.pgon) .night-nav{padding-right:16px}html body.live #motion .go{padding:0 14px!important}}
 @media(max-width:359px){html body.live #motion .go{padding:0 11px!important}}
+/* Boot: no plain page before the motion starts */
+html.boot{background:#000}html.boot main,html.boot footer,html.boot #tb-ai-launcher{visibility:hidden!important}html.boot .night-nav{border-bottom-color:transparent!important}
